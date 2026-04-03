@@ -30,3 +30,12 @@ export function getAIChatHref(prompt: string, context?: string) {
   if (context) params.set('context', context);
   return `/ai-chat?${params.toString()}`;
 }
+
+/** Story retellings use the public companion route; scripture remains in Pathshala. */
+export function getGitaStoryHref(_standalone = false) {
+  return '/gita-story';
+}
+
+export function getGitaStoryEpisodeHref(episodeId: string, standalone = false) {
+  return `${getGitaStoryHref(standalone)}/${encodeURIComponent(episodeId)}`;
+}
