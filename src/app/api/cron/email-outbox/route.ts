@@ -26,7 +26,7 @@ export async function GET(request: Request) {
   try {
     const limitParam = Number(new URL(request.url).searchParams.get('limit') ?? 20);
     const limit = Number.isInteger(limitParam) ? Math.min(Math.max(limitParam, 1), 20) : 20;
-    const supabase = createServiceRoleSupabaseClient(DEFAULT_SUPABASE_HEALTH_TIMEOUT_MS);
+    const supabase = createServiceRoleSupabaseClient({ timeoutMs: DEFAULT_SUPABASE_HEALTH_TIMEOUT_MS });
     const [result, authHealth] = await Promise.all([
       processEmailOutboxBatch(supabase, undefined, limit),
       probeSupabaseAuthHealth(DEFAULT_SUPABASE_HEALTH_TIMEOUT_MS),

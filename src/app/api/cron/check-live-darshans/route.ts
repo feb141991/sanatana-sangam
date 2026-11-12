@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createAdminClient } from '@/lib/supabase-admin';
+import { SUPABASE_BATCH_TIMEOUT_MS } from '@/lib/supabase-timeouts';
 import { emitError, emitEvent } from '@/lib/monitoring/events';
 import { fetchYouTubeVideoMeta, isValidYouTubeChannelId, isValidYouTubeVideoId } from '@/lib/live-darshan-validation';
 import type { LiveDarshanHealthStatus } from '@/lib/live-streams';
@@ -61,7 +62,7 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
 
-  const supabase = createAdminClient();
+  const supabase = createAdminClient({ timeoutMs: SUPABASE_BATCH_TIMEOUT_MS });
   const startTime = Date.now();
   const now = new Date().toISOString();
 

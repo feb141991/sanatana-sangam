@@ -23,7 +23,7 @@
     },
     {
       "path": "/api/cron/observance-schedule?daysAhead=30",
-      "schedule": "0 6 * * *"
+      "schedule": "8 6 * * *"
     },
     {
       "path": "/api/cron/observance-series-candidates",
@@ -67,11 +67,11 @@
     },
     {
       "path": "/api/cron/sync-live-darshans",
-      "schedule": "0 5 * * *"
+      "schedule": "8 5 * * *"
     },
     {
       "path": "/api/cron/check-live-darshans",
-      "schedule": "30 5 * * *"
+      "schedule": "38 5 * * *"
     },
     {
       "path": "/api/cron/aarti-notify?slot=morning",
@@ -151,7 +151,7 @@
     },
     {
       "path": "/api/cron/telemetry-audit",
-      "schedule": "0 */4 * * *"
+      "schedule": "9 */4 * * *"
     }
   ],
   "regions": [

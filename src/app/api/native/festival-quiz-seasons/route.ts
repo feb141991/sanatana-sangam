@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 
 import { getApiAuthFailureResponse, getApiUser } from '@/lib/api-auth';
 import { createAdminClient } from '@/lib/supabase-admin';
+import { SUPABASE_INTERACTIVE_TIMEOUT_MS } from '@/lib/supabase-timeouts';
 import { resolveFestivalQuizSeriesForUser } from '@/lib/calendar/resolve-festival-quiz-series';
 
 export const runtime = 'nodejs';
@@ -34,7 +35,7 @@ export async function GET(request: NextRequest) {
   const { user, error } = await getApiUser(request);
   if (error || !user) return getApiAuthFailureResponse(error);
 
-  const admin = createAdminClient();
+  const admin = createAdminClient({ timeoutMs: SUPABASE_INTERACTIVE_TIMEOUT_MS });
 
   const { data: seasons } = await admin
     .from('festival_quiz_seasons')

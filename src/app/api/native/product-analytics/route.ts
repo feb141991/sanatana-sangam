@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { checkDurableRateLimit, rejectLargeRequest } from '@/lib/api-security';
 import { getApiAuthFailureResponse, getApiUser } from '@/lib/api-auth';
 import { createAdminClient } from '@/lib/supabase-admin';
+import { SUPABASE_INTERACTIVE_TIMEOUT_MS } from '@/lib/supabase-timeouts';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -31,7 +32,7 @@ export async function POST(request: NextRequest) {
   const auth = await authenticated(request);
   if (auth.response || !auth.user || !auth.supabase) return auth.response;
 
-  const admin = createAdminClient();
+  const admin = createAdminClient({ timeoutMs: SUPABASE_INTERACTIVE_TIMEOUT_MS });
   const rateLimit = await checkDurableRateLimit(`product-analytics:user:${auth.user.id}`, 60, 60_000, admin);
   if (rateLimit) return rateLimit;
 

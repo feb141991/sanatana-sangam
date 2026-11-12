@@ -3,6 +3,7 @@ export const dynamic = 'force-dynamic';
 
 import { NextRequest, NextResponse } from 'next/server';
 import { createAdminClient } from '@/lib/supabase-admin';
+import { SUPABASE_BATCH_TIMEOUT_MS } from '@/lib/supabase-timeouts';
 import { materializeOccurrencesForYears } from '@/lib/calendar/materialize';
 import { ensureYearMaterialized } from '@/lib/calendar/resolve-occurrences';
 import { readProfilePlaces } from '@/lib/calendar/profile-places';
@@ -60,7 +61,7 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
 
-  const supabase = createAdminClient() as any;
+  const supabase = createAdminClient({ timeoutMs: SUPABASE_BATCH_TIMEOUT_MS }) as any;
 
   const searchParams = request.nextUrl.searchParams;
   const yearParam = searchParams.get('year');

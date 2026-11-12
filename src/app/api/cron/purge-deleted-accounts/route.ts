@@ -3,6 +3,7 @@ import { NextResponse } from 'next/server';
 import { purgeDueDeletedAccounts } from '@/lib/account-deletion';
 import { enqueueDueDeletionReminders } from '@/lib/account-deletion-notices';
 import { createServiceRoleSupabaseClient } from '@/lib/admin';
+import { SUPABASE_BATCH_TIMEOUT_MS } from '@/lib/supabase-timeouts';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
@@ -51,7 +52,7 @@ export async function GET(request: Request) {
   try {
     // 7-day / 1-day reminder emails first (never on dryRun, never blocks the
     // purge); see src/lib/account-deletion-notices.ts.
-    const reminders = dryRun ? null : await enqueueDueDeletionReminders(createServiceRoleSupabaseClient());
+    const reminders = dryRun ? null : await enqueueDueDeletionReminders(createServiceRoleSupabaseClient({ timeoutMs: SUPABASE_BATCH_TIMEOUT_MS }));
     if (reminders?.error) console.error('purge-deleted-accounts: reminder lookup failed:', reminders.error);
     const purge = await purgeDueDeletedAccounts({ dryRun });
     return NextResponse.json(reminders ? { ...purge, reminders } : purge);

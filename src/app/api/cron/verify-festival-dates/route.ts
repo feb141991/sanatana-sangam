@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { createAdminClient } from '@/lib/supabase-admin';
+import { SUPABASE_BATCH_TIMEOUT_MS } from '@/lib/supabase-timeouts';
 import { attachFestivalTrust, mapOccurrenceToFestival, getFallbackFestivalCalendar, type FestivalSourceRow } from '@/lib/festivals';
 import { verifyFestivalDatesWithAI, type VerificationReport } from '@/lib/festival-verify';
 import { applyAiCheckResults } from '@/lib/calendar/ai-check-write';
@@ -20,7 +21,7 @@ export async function GET(request: Request) {
   }
 
   const year = new Date().getFullYear();
-  const supabase = createAdminClient() as any;
+  const supabase = createAdminClient({ timeoutMs: SUPABASE_BATCH_TIMEOUT_MS }) as any;
 
   let report: VerificationReport;
   let usedFallback = false;

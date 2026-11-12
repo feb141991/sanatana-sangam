@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createAdminClient } from '@/lib/supabase-admin';
+import { SUPABASE_CRON_TIMEOUT_MS } from '@/lib/supabase-timeouts';
 import { localSpiritualDate } from '@/lib/sacred-time';
 import {
   generateDailyPersonalisation,
@@ -49,7 +50,7 @@ async function handleBatchPersonalise(req: NextRequest) {
   }
 
   try {
-    const admin = createAdminClient() as any;
+    const admin = createAdminClient({ timeoutMs: SUPABASE_CRON_TIMEOUT_MS }) as any;
 
     // ── 1. Target spiritual day ───────────────────────────────────────────────
     // When run at pre-dawn lean hours (e.g. 21:30 UTC / 03:00 AM IST), add 3 hours

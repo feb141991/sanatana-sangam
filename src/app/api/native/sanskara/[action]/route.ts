@@ -4,6 +4,7 @@ import { getApiAuthFailureResponse, getApiUser } from '@/lib/api-auth';
 import { checkDurableRateLimit, rejectLargeRequest } from '@/lib/api-security';
 import { findSanskaraAction, mapSanskaraError, queryToInput } from '@/lib/native-sanskara';
 import { createAdminClient } from '@/lib/supabase-admin';
+import { SUPABASE_INTERACTIVE_TIMEOUT_MS } from '@/lib/supabase-timeouts';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -41,7 +42,7 @@ async function handle(request: NextRequest, context: RouteContext, method: 'GET'
     `sanskara:${method === 'GET' ? 'read' : 'write'}:user:${auth.user.id}`,
     method === 'GET' ? READ_LIMIT : WRITE_LIMIT,
     60_000,
-    createAdminClient(),
+    createAdminClient({ timeoutMs: SUPABASE_INTERACTIVE_TIMEOUT_MS }),
   );
   if (rateLimited) return rateLimited;
 

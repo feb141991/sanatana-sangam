@@ -4,6 +4,7 @@ import { getApiAuthFailureResponse, getApiUser } from '@/lib/api-auth';
 import { assertNotBanned } from '@/lib/api-guards';
 import { rejectLargeRequest, rateLimitByIp } from '@/lib/api-security';
 import { createAdminClient } from '@/lib/supabase-admin';
+import { SUPABASE_INTERACTIVE_TIMEOUT_MS } from '@/lib/supabase-timeouts';
 import { resolveFestivalQuizSeriesForUser } from '@/lib/calendar/resolve-festival-quiz-series';
 
 export const runtime = 'nodejs';
@@ -16,7 +17,7 @@ export async function POST(request: NextRequest) {
   const { user, error } = await getApiUser(request);
   if (error || !user) return getApiAuthFailureResponse(error);
 
-  const admin = createAdminClient();
+  const admin = createAdminClient({ timeoutMs: SUPABASE_INTERACTIVE_TIMEOUT_MS });
   const banned = await assertNotBanned(admin, user.id);
   if (banned) return banned;
 

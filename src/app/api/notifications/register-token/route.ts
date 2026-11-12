@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { createServiceRoleSupabaseClient } from '@/lib/admin';
+import { SUPABASE_INTERACTIVE_TIMEOUT_MS } from '@/lib/supabase-timeouts';
 import { getApiAuthFailureResponse, getApiUser } from '@/lib/api-auth';
 import { recordPushTokenEvent, recordPushTokenEventBatch, type PushTokenEventPayload } from '@/lib/push-token-audit';
 
@@ -87,7 +88,7 @@ export async function POST(request: NextRequest) {
     return json({ error: 'A valid Expo push token is required' }, 400);
   }
   try {
-    const supabase = createServiceRoleSupabaseClient();
+    const supabase = createServiceRoleSupabaseClient({ timeoutMs: SUPABASE_INTERACTIVE_TIMEOUT_MS });
     const { data, error: rpcError } = await supabase.rpc('register_native_push_token', {
       p_user_id: user.id, p_token: token, p_platform: platform,
     });
@@ -129,7 +130,7 @@ export async function DELETE(request: NextRequest) {
   const version = body.bindingVersion ?? null;
   if (version !== null && (typeof version !== 'string' || !UUID.test(version))) return json({ error: 'Invalid binding version' }, 400);
   try {
-    const supabase = createServiceRoleSupabaseClient();
+    const supabase = createServiceRoleSupabaseClient({ timeoutMs: SUPABASE_INTERACTIVE_TIMEOUT_MS });
     const { data, error: rpcError } = await supabase.rpc('remove_native_push_token', {
       p_user_id: user.id, p_token: token, p_binding_version: version,
     });

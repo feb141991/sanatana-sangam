@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createAdminClient } from '@/lib/supabase-admin';
+import { SUPABASE_BATCH_TIMEOUT_MS } from '@/lib/supabase-timeouts';
 
 export const dynamic = 'force-dynamic';
 export const maxDuration = 300;
@@ -81,7 +82,7 @@ export async function GET(request: NextRequest) {
     return new NextResponse('Missing YOUTUBE_API_KEY', { status: 500 });
   }
 
-  const supabase = createAdminClient();
+  const supabase = createAdminClient({ timeoutMs: SUPABASE_BATCH_TIMEOUT_MS });
   const now = new Date().toISOString();
 
   const { data: darshans, error: fetchError } = await supabase

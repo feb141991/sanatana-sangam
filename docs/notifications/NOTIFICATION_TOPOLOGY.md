@@ -33,7 +33,7 @@
 | `/api/cron/nitya-reminder-madhyahn` | `scheduled_queue_producer` | `30 6 * * *` | no | yes | `wants_madhyahn_reminder` |
 | `/api/cron/nitya-reminder-sandhya` | `scheduled_queue_producer` | `0 13 * * *` | no | yes | `wants_evening_reminder` |
 | `/api/cron/notification-dispatch` | `delivery_worker` | not in vercel.json | yes | no | `dharm_veer_reminder_enabled`, `japa_reminder_enabled`, `quiz_reminder_enabled`, `wants_brahma_muhurta_reminders`, `wants_evening_reminder`, `wants_family_notifications`, `wants_family_remembrance_reminders`, `wants_festival_reminders`, `wants_madhyahn_reminder`, `wants_mood_reminders`, `wants_nitya_reminders`, `wants_sankalpa_midpoint_reminders`, `wants_sattvic_reminders`, `wants_shloka_reminders`, `wants_tithi_reminders`, `wants_vrat_reminders` |
-| `/api/cron/observance-schedule` | `scheduled_queue_producer` | `0 6 * * *` | no | yes | `wants_festival_reminders`, `wants_tithi_reminders`, `wants_vrat_reminders` |
+| `/api/cron/observance-schedule` | `scheduled_queue_producer` | `8 6 * * *` | no | yes | `wants_festival_reminders`, `wants_tithi_reminders`, `wants_vrat_reminders` |
 | `/api/cron/pitru-paksha-reminder` | `direct_send_legacy` | `10 3 * * *` | yes | no | `wants_festival_reminders` |
 | `/api/cron/tithi-reminder` | `direct_send_legacy` | `0 5 * * *` | yes | no | `wants_festival_reminders`, `wants_tithi_reminders` |
 | `/api/cron/vrat-reminder` | `direct_send_legacy` | `20 4 * * *` | yes | no | `wants_vrat_reminders` |

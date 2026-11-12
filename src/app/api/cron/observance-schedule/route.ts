@@ -19,7 +19,7 @@ function isMissingObservanceModel(error: unknown): boolean {
 }
 
 // ─── Observance Schedule Enqueuer Cron ──────────────────────────────────────
-// Schedule: runs daily (e.g. 06:00 UTC).
+// Schedule: runs daily (06:08 UTC per vercel.json; kept off 06:00 so it does not share a slot with shloka-reminder).
 //
 // Evaluates reviewed canonical occurrences across user preferences, traditions,
 // timezones, and lead days (D-7, D-1, D0). Generates deterministic pending rows
