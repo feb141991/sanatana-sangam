@@ -12,6 +12,7 @@ import {
   getPushPayloadType,
   getScheduledNotificationActionPath,
 } from "@/lib/notification-delivery-policy";
+import { withCronTelemetry } from '@/lib/monitoring/with-cron-telemetry';
 
 // ─── Notification Dispatcher Cron ───────────────────────────────────────────
 // Schedule: every 10 minutes, triggered by a Supabase pg_cron job (via
@@ -35,7 +36,7 @@ import {
 
 const BATCH_LIMIT = 200;
 
-export async function GET(request: Request) {
+async function handleGET(request: Request) {
   const startTime = Date.now();
   const cronSecret = process.env.CRON_SECRET;
   const dispatchSecret = process.env.INTERNAL_DISPATCH_SECRET;
@@ -876,3 +877,5 @@ export async function GET(request: Request) {
     );
   }
 }
+
+export const GET = withCronTelemetry('/api/cron/notification-dispatch', handleGET, { record: 'slow_or_failed', triggeredBy: 'pg_cron' });

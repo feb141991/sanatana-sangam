@@ -12,6 +12,7 @@ import {
   produceJapaCandidate,
 } from '@/lib/japa-candidate-producer';
 import type { NotificationCandidateInsert } from '@/types/database';
+import { withCronTelemetry } from '@/lib/monitoring/with-cron-telemetry';
 
 export const dynamic = 'force-dynamic';
 
@@ -38,7 +39,7 @@ type UserDateGroup = {
   notification_quiet_hours_end?: number | null;
 };
 
-export async function GET(request: Request) {
+async function handleGET(request: Request) {
   // Auth
   const cronSecret = process.env.CRON_SECRET;
   if (!cronSecret) {
@@ -295,3 +296,5 @@ export async function GET(request: Request) {
     );
   }
 }
+
+export const GET = withCronTelemetry('/api/cron/japa-reminder', handleGET);

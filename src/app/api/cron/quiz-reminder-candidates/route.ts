@@ -8,6 +8,7 @@ import {
   type DevoteeProfileForQuiz,
   type QuizReminderStage,
 } from '@/lib/quiz-candidate-producer';
+import { withCronTelemetry } from '@/lib/monitoring/with-cron-telemetry';
 
 const PROFILE_PAGE_SIZE = 500;
 
@@ -25,7 +26,7 @@ function isValidTimeZone(timezone: string): boolean {
   }
 }
 
-export async function GET(request: Request) {
+async function handleGET(request: Request) {
   const allowedSecrets = [process.env.CRON_SECRET, process.env.INTERNAL_DISPATCH_SECRET]
     .filter((secret): secret is string => Boolean(secret));
   if (allowedSecrets.length === 0) {
@@ -148,3 +149,5 @@ export async function GET(request: Request) {
     return NextResponse.json({ error: error instanceof Error ? error.message : 'Quiz candidate generation failed' }, { status: 503 });
   }
 }
+
+export const GET = withCronTelemetry('/api/cron/quiz-reminder-candidates', handleGET, { record: 'slow_or_failed', triggeredBy: 'pg_cron' });

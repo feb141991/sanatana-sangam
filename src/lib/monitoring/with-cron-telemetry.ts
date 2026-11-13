@@ -1,0 +1,103 @@
+import { after } from 'next/server';
+import { recordCronTelemetry } from '@/lib/monitoring/cron-telemetry';
+
+/**
+ * Records how long a cron route ran and how it ended, without changing what it returns.
+ *
+ * Why: on 2026-11-12 the database stalled and nobody could say how long the cron routes normally run, or
+ * whether two of them overlapped, because almost none recorded a duration (docs/INFRA_LOAD_SHEDDING_2026-11-12.md).
+ * A statement timeout for the service role cannot be chosen without that.
+ *
+ * Rules this wrapper keeps:
+ *  - It never changes the response and never throws because of the recording. A thrown handler is recorded as a
+ *    500 and re-thrown unchanged.
+ *  - A call that was refused (401, 403) is NOT recorded. Anyone can request a cron URL; a refused request must not
+ *    be able to write to the database.
+ *  - The write runs after the response (`after()`), so it cannot push a route that is near its `maxDuration` over
+ *    it. The write itself is bounded (see recordCronTelemetry).
+ *  - It reads nothing from the response body. Only status and elapsed time are recorded.
+ *  - A route that runs more than a few times a day records only runs that are slow or failed (`slow_or_failed`):
+ *    a write every five minutes is load on a database that is already marginal, and it would fill the admin
+ *    matrix's 1,000-row window with no-ops. Every run is still written to the function log.
+ */
+export type CronRecordMode = 'always' | 'slow_or_failed';
+export type CronTrigger = 'vercel_cron' | 'pg_cron' | 'admin_manual';
+
+export type CronTelemetryOptions = {
+  /** `always` (default) for jobs that run a few times a day or less. */
+  record?: CronRecordMode;
+  /** Who calls the route. Vercel cron by default; pg_cron for jobs started from the database. */
+  triggeredBy?: CronTrigger;
+};
+
+/** A run at least this long is recorded even in `slow_or_failed` mode. */
+export const SLOW_CRON_RUN_MS = 5_000;
+
+/**
+ * The admin dashboard's "run now" button calls the cron URL over HTTP and records that run itself (with the
+ * response data and `admin_manual`). It sends this header so the route does not record the same run a second time.
+ * The header only suppresses the route's own record, and only matters to a caller that already holds CRON_SECRET.
+ */
+export const CRON_TRIGGER_HEADER = 'x-shoonaya-cron-trigger';
+
+function isRecordedByCaller(firstArg: unknown): boolean {
+  const headers = (firstArg as { headers?: { get?: (name: string) => string | null } } | null | undefined)?.headers;
+  try {
+    return headers?.get?.(CRON_TRIGGER_HEADER) === 'admin_manual';
+  } catch {
+    return false;
+  }
+}
+
+export function shouldRecordCronRun(mode: CronRecordMode, statusCode: number, durationMs: number): boolean {
+  if (statusCode === 401 || statusCode === 403) return false;
+  if (mode === 'always') return true;
+  return statusCode >= 400 || durationMs >= SLOW_CRON_RUN_MS;
+}
+
+function schedulePostResponse(task: () => Promise<void>): void {
+  try {
+    after(task);
+  } catch {
+    // Outside a request scope (a script or a test): run it now, never let it reject.
+    void task();
+  }
+}
+
+export function withCronTelemetry<Args extends unknown[]>(
+  route: string,
+  handler: (...args: Args) => Promise<Response>,
+  options: CronTelemetryOptions = {},
+): (...args: Args) => Promise<Response> {
+  const mode = options.record ?? 'always';
+  const triggeredBy = options.triggeredBy ?? 'vercel_cron';
+
+  const finish = (statusCode: number, startedAt: number, error?: unknown) => {
+    if (statusCode === 401 || statusCode === 403) return;
+    const durationMs = Math.max(0, Date.now() - startedAt);
+    // One line per run for the function log, whatever the mode. No body, no identifiers.
+    console.info('[cron-run]', JSON.stringify({ route, status: statusCode, durationMs }));
+    if (!shouldRecordCronRun(mode, statusCode, durationMs)) return;
+    schedulePostResponse(async () => {
+      try {
+        await recordCronTelemetry({ route, statusCode, durationMs, error, triggeredBy });
+      } catch (recordingError) {
+        console.warn('[cron-run] duration was not recorded:', recordingError instanceof Error ? recordingError.message : 'unknown');
+      }
+    });
+  };
+
+  return async (...args: Args): Promise<Response> => {
+    const startedAt = Date.now();
+    const callerRecords = isRecordedByCaller(args[0]);
+    let response: Response;
+    try {
+      response = await handler(...args);
+    } catch (error) {
+      if (!callerRecords) finish(500, startedAt, error);
+      throw error;
+    }
+    if (!callerRecords) finish(response.status, startedAt);
+    return response;
+  };
+}

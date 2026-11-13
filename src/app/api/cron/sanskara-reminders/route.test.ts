@@ -2,6 +2,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const createClient = vi.fn();
 vi.mock('@supabase/supabase-js', () => ({ createClient: (...args: unknown[]) => createClient(...args) }));
+// These tests count the Supabase clients the route creates; the duration record is not what they are about.
+vi.mock('@/lib/monitoring/cron-telemetry', () => ({ recordCronTelemetry: vi.fn(async () => undefined) }));
 
 import { GET } from './route';
 

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createAdminClient } from '@/lib/supabase-admin';
 import { SUPABASE_BATCH_TIMEOUT_MS } from '@/lib/supabase-timeouts';
+import { withCronTelemetry } from '@/lib/monitoring/with-cron-telemetry';
 
 export const dynamic = 'force-dynamic';
 export const maxDuration = 300;
@@ -70,7 +71,7 @@ async function findLiveVideoId(
   return null;
 }
 
-export async function GET(request: NextRequest) {
+async function handleGET(request: NextRequest) {
   const cronSecret = process.env.CRON_SECRET;
   const authHeader = request.headers.get('authorization');
   if (!cronSecret || authHeader !== `Bearer ${cronSecret}`) {
@@ -140,3 +141,5 @@ export async function GET(request: NextRequest) {
 
   return NextResponse.json({ success: true, updates });
 }
+
+export const GET = withCronTelemetry('/api/cron/sync-live-darshans', handleGET);

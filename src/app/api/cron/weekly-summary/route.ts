@@ -4,6 +4,7 @@ import { generateWithProvider } from '@/lib/ai/providers/inference';
 import { buildSpiritualDateRange, getNextLocalHourUtc, localSpiritualDate, resolveTimeZone } from '@/lib/sacred-time';
 import { enqueueNotificationSchedule } from '@/lib/notification-schedule-queue';
 import type { NotificationScheduleDraft } from '@/lib/notification-schedule-queue';
+import { withCronTelemetry } from '@/lib/monitoring/with-cron-telemetry';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
@@ -72,7 +73,7 @@ function buildPrompt(tradition: string, totalDays: number, perfectDays: number, 
   };
 }
 
-export async function GET(request: Request) {
+async function handleGET(request: Request) {
   const cronSecret = process.env.CRON_SECRET;
   if (!cronSecret) {
     return NextResponse.json({ error: 'CRON_SECRET is not configured' }, { status: 500 });
@@ -226,3 +227,5 @@ export async function GET(request: Request) {
     );
   }
 }
+
+export const GET = withCronTelemetry('/api/cron/weekly-summary', handleGET);

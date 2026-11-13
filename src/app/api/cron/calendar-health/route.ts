@@ -8,6 +8,7 @@ import { readAllRows } from '@/lib/calendar/read-all-rows';
 import { whereCalculationPlace } from '@/lib/calendar/response-location';
 import * as fs from 'fs';
 import * as path from 'path';
+import { withCronTelemetry } from '@/lib/monitoring/with-cron-telemetry';
 
 function getPanchangEngineVersion(): string {
   try {
@@ -41,7 +42,7 @@ function isMissingObservanceModel(error: unknown): boolean {
 const ADMIN_EMAIL = 'career.prince@gmail.com';
 const LOW_THRESHOLD = 60; // warn when fewer than this many festivals remain
 
-export async function GET(request: Request) {
+async function handleGET(request: Request) {
   const cronSecret = process.env.CRON_SECRET;
   if (!cronSecret) {
     return NextResponse.json({ error: 'CRON_SECRET is not configured' }, { status: 500 });
@@ -284,3 +285,5 @@ export async function GET(request: Request) {
     ...report,
   });
 }
+
+export const GET = withCronTelemetry('/api/cron/calendar-health', handleGET);

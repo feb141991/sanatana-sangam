@@ -6,6 +6,7 @@ import { enqueueNotificationSchedule } from "@/lib/notification-schedule-queue";
 import { getRoutinePipelineMode } from "@/lib/notification-candidate-pipeline-mode";
 import { produceSattvicCandidate } from "@/lib/sattvic-candidate-producer";
 import type { NotificationCandidateInsert } from "@/types/database";
+import { withCronTelemetry } from '@/lib/monitoring/with-cron-telemetry';
 
 // ─── Sattvic Mode Evening Reminder Enqueuer Cron ────────────────────────────
 // Schedule: runs daily (e.g. 11:00 AM UTC ≈ 4:30 PM IST).
@@ -40,7 +41,7 @@ const SANDHYA_NUDGE: Record<string, { title: string; body: string }> = {
   },
 };
 
-export async function GET(request: Request) {
+async function handleGET(request: Request) {
   const startTime = Date.now();
   const cronSecret = process.env.CRON_SECRET;
   if (!cronSecret) {
@@ -237,3 +238,5 @@ export async function GET(request: Request) {
     );
   }
 }
+
+export const GET = withCronTelemetry('/api/cron/sattvic-reminder', handleGET);

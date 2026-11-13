@@ -6,6 +6,7 @@ import {
   generateDailyPersonalisation,
   type PersonaliseSuggestion,
 } from '@/lib/daily-personalise';
+import { withCronTelemetry } from '@/lib/monitoring/with-cron-telemetry';
 
 export const runtime = 'nodejs';
 export const maxDuration = 60; // 60s max execution
@@ -22,11 +23,11 @@ interface ProfileRow {
   consent_religious_data: boolean | null;
 }
 
-export async function GET(req: NextRequest) {
+async function handleGET(req: NextRequest) {
   return handleBatchPersonalise(req);
 }
 
-export async function POST(req: NextRequest) {
+async function handlePOST(req: NextRequest) {
   return handleBatchPersonalise(req);
 }
 
@@ -235,3 +236,6 @@ async function handleBatchPersonalise(req: NextRequest) {
     );
   }
 }
+
+export const GET = withCronTelemetry('/api/cron/personalise', handleGET);
+export const POST = withCronTelemetry('/api/cron/personalise', handlePOST);

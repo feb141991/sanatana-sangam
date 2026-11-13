@@ -5,6 +5,7 @@ import { getNextLocalHourUtc, resolveTimeZone } from '@/lib/sacred-time';
 import { enqueueNotificationSchedule } from '@/lib/notification-schedule-queue';
 import type { NotificationScheduleDraft } from '@/lib/notification-schedule-queue';
 import { getPlanById } from '@/lib/guided-paths';
+import { withCronTelemetry } from '@/lib/monitoring/with-cron-telemetry';
 
 // ─── Guided Plan Milestone Reminder Cron ─────────────────────────────────────
 // Schedule: runs daily at 6 AM UTC.
@@ -15,7 +16,7 @@ import { getPlanById } from '@/lib/guided-paths';
 
 const TARGET_LOCAL_HOUR = 8; // 8 AM in user's local timezone
 
-export async function GET(request: Request) {
+async function handleGET(request: Request) {
   const cronSecret = process.env.CRON_SECRET;
   if (!cronSecret) {
     return NextResponse.json({ error: 'CRON_SECRET is not configured' }, { status: 500 });
@@ -132,3 +133,5 @@ export async function GET(request: Request) {
     );
   }
 }
+
+export const GET = withCronTelemetry('/api/cron/guided-plan-reminder', handleGET);

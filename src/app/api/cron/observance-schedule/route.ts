@@ -12,6 +12,7 @@ import {
 } from '@/lib/observance-notification-source';
 import { fetchIncompleteSeriesOccurrenceIds } from '@/lib/calendar/observance-series-eligibility';
 import { shiftCivilDate } from '@/lib/observance-timing';
+import { withCronTelemetry } from '@/lib/monitoring/with-cron-telemetry';
 
 function isMissingObservanceModel(error: unknown): boolean {
   const message = error instanceof Error ? error.message : String(error ?? '');
@@ -32,7 +33,7 @@ function isMissingObservanceModel(error: unknown): boolean {
 // When category pipeline mode is 'schedule', legacy crons abort and this job
 // safely schedules notifications to be delivered by notification-dispatch.
 
-export async function GET(request: Request) {
+async function handleGET(request: Request) {
   const cronSecret = process.env.CRON_SECRET;
   if (!cronSecret) {
     return NextResponse.json({ error: 'CRON_SECRET is not configured' }, { status: 500 });
@@ -265,3 +266,5 @@ export async function GET(request: Request) {
     );
   }
 }
+
+export const GET = withCronTelemetry('/api/cron/observance-schedule', handleGET);

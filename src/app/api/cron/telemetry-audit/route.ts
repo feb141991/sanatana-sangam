@@ -4,10 +4,11 @@ import { postSlackOperationalAlert } from '@/lib/slack-alerts';
 import { isChunkLoadError } from '@/lib/chunk-load-recovery';
 import { auditResolverBacklog } from '@/lib/notification-resolver-health';
 import { createTimedFetch, DEFAULT_SUPABASE_HEALTH_TIMEOUT_MS } from '@/lib/supabase-timed-fetch';
+import { withCronTelemetry } from '@/lib/monitoring/with-cron-telemetry';
 
 export const dynamic = 'force-dynamic';
 
-export async function GET(request: Request) {
+async function handleGET(request: Request) {
   const cronSecret = process.env.CRON_SECRET;
   if (!cronSecret) {
     return NextResponse.json({ error: 'CRON_SECRET is not configured' }, { status: 500 });
@@ -292,3 +293,5 @@ export async function GET(request: Request) {
     return NextResponse.json({ error: 'Telemetry audit crashed', details: errorMsg }, { status: 500 });
   }
 }
+
+export const GET = withCronTelemetry('/api/cron/telemetry-audit', handleGET, { record: 'slow_or_failed' });

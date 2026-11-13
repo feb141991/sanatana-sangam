@@ -4,6 +4,7 @@ export const dynamic = 'force-dynamic';
 import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
 import { warmDiagnosticsForYear } from '@/lib/calendar/fixture-engine-hint';
+import { withCronTelemetry } from '@/lib/monitoring/with-cron-telemetry';
 
 // ─── Warm Calendar Governance Diagnostics Cron ────────────────────────────
 // Schedule: daily (see vercel.json)
@@ -23,7 +24,7 @@ function adminSupabase() {
   );
 }
 
-export async function GET(request: NextRequest) {
+async function handleGET(request: NextRequest) {
   const cronSecret = process.env.CRON_SECRET;
   if (!cronSecret) {
     return NextResponse.json({ error: 'CRON_SECRET is not configured' }, { status: 500 });
@@ -56,3 +57,5 @@ export async function GET(request: NextRequest) {
 
   return NextResponse.json({ success: true, years: Array.from(years), results });
 }
+
+export const GET = withCronTelemetry('/api/cron/warm-calendar-governance-diagnostics', handleGET);

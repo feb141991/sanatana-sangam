@@ -19,6 +19,7 @@ import {
 } from '@/lib/observance-notification-source';
 import { fetchIncompleteSeriesOccurrenceIds } from '@/lib/calendar/observance-series-eligibility';
 import { ownReading } from '@/lib/calendar/own-reading';
+import { withCronTelemetry } from '@/lib/monitoring/with-cron-telemetry';
 
 // ─── Vrat Reminder Cron ──────────────────────────────────────────────────────
 // Sends occurrence-backed reminders for reviewed recurring vrats. General
@@ -63,7 +64,7 @@ function buildVratTitle(
   return `${vrat.emoji} ${label} — ${suffix}`;
 }
 
-export async function GET(request: Request) {
+async function handleGET(request: Request) {
   const cronSecret = process.env.CRON_SECRET;
   if (!cronSecret) {
     return NextResponse.json({ error: 'CRON_SECRET is not configured' }, { status: 500 });
@@ -326,3 +327,5 @@ export async function GET(request: Request) {
     );
   }
 }
+
+export const GET = withCronTelemetry('/api/cron/vrat-reminder', handleGET);

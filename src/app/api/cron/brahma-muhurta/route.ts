@@ -3,6 +3,7 @@ import { createClient } from '@supabase/supabase-js';
 import { emitEvent } from '@/lib/monitoring/events';
 import { getLocalDateIso, isHourInQuietWindow, getLocalHour, resolveTimeZone } from '@/lib/sacred-time';
 import { getNextBrahmaMuhurtaInstant } from '@/lib/panchang';
+import { withCronTelemetry } from '@/lib/monitoring/with-cron-telemetry';
 
 // ─── Brahma Muhurta Sacred Alert Enqueuer ────────────────────────────────────
 //
@@ -49,7 +50,7 @@ const TRADITION_COPY: Record<string, { title: string; body: string }> = {
   },
 };
 
-export async function GET(request: Request) {
+async function handleGET(request: Request) {
   const startTime = Date.now();
   const cronSecret = process.env.CRON_SECRET;
   if (!cronSecret) {
@@ -218,3 +219,5 @@ export async function GET(request: Request) {
     );
   }
 }
+
+export const GET = withCronTelemetry('/api/cron/brahma-muhurta', handleGET);

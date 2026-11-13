@@ -2,12 +2,13 @@ import { NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
 import { getNextLocalHourUtc, resolveTimeZone } from '@/lib/sacred-time';
 import { enqueueNotificationSchedule } from '@/lib/notification-schedule-queue';
+import { withCronTelemetry } from '@/lib/monitoring/with-cron-telemetry';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
 
 
-export async function GET(request: Request) {
+async function handleGET(request: Request) {
   const cronSecret = process.env.CRON_SECRET;
   if (!cronSecret) {
     return NextResponse.json({ error: 'CRON_SECRET is not configured' }, { status: 500 });
@@ -153,3 +154,5 @@ export async function GET(request: Request) {
     );
   }
 }
+
+export const GET = withCronTelemetry('/api/cron/journal-anniversary', handleGET);

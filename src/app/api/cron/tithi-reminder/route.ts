@@ -7,6 +7,7 @@ import { canSendInLocalWindow, getLocalDateIso, resolveTimeZone } from '@/lib/sa
 import { OCCURRENCE_BACKED_TITHI_INDICES } from '@/lib/observance-notification-source';
 import { getPanchangTimes, isInWindow } from '@/lib/panchang';
 import { unscheduledTithiReminder } from '@/lib/tithi-day-names';
+import { withCronTelemetry } from '@/lib/monitoring/with-cron-telemetry';
 
 // ─── Tithi Reminder Cron ──────────────────────────────────────────────────────
 // Schedule: 2 AM UTC + 8 AM UTC daily (catches 7 AM IST and ~9 AM for Europe).
@@ -17,7 +18,7 @@ import { unscheduledTithiReminder } from '@/lib/tithi-day-names';
 
 const TARGET_LOCAL_HOUR = 8; // ~8 AM local — after sunrise, before the day gets busy
 
-export async function GET(request: Request) {
+async function handleGET(request: Request) {
   const cronSecret = process.env.CRON_SECRET;
   if (!cronSecret) {
     return NextResponse.json({ error: 'CRON_SECRET is not configured' }, { status: 500 });
@@ -222,3 +223,5 @@ export async function GET(request: Request) {
     );
   }
 }
+
+export const GET = withCronTelemetry('/api/cron/tithi-reminder', handleGET);

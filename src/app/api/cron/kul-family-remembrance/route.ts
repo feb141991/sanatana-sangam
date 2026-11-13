@@ -12,6 +12,7 @@ import {
   type FamilyRemembranceProfile,
 } from '@/lib/kul-family-remembrance-candidate';
 import { readPitruPakshaChoices } from '@/lib/kul-pitru-paksha';
+import { withCronTelemetry } from '@/lib/monitoring/with-cron-telemetry';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -110,7 +111,7 @@ async function readOptedInProfiles(supabase: SupabaseClient): Promise<FamilyReme
   return profiles;
 }
 
-export async function GET(request: Request) {
+async function handleGET(request: Request) {
   const secret = process.env.CRON_SECRET;
   if (!secret) return NextResponse.json({ error: 'CRON_SECRET is not configured' }, { status: 500 });
   if (request.headers.get('authorization') !== `Bearer ${secret}`) {
@@ -240,3 +241,5 @@ export async function GET(request: Request) {
     return NextResponse.json({ error: 'Family remembrance candidate generation failed' }, { status: 503 });
   }
 }
+
+export const GET = withCronTelemetry('/api/cron/kul-family-remembrance', handleGET);

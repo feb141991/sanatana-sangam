@@ -5,6 +5,7 @@ import { enqueueShoonayaEmail } from '@/lib/email-outbox';
 import { filterEligibleMarketingObservances } from '@/lib/marketing/sources/published-observance';
 import { whereReferenceCalendar } from '@/lib/calendar/reference-calendar';
 import { resolveRecipientEmails } from '@/lib/server/recipient-emails';
+import { withCronTelemetry } from '@/lib/monitoring/with-cron-telemetry';
 
 // filterEligibleMarketingObservances applies the same three-stage safety gate the
 // admin marketing pipeline uses (publication_status='published', then
@@ -31,7 +32,7 @@ function chunk<T>(arr: T[], size: number): T[][] {
   return chunks;
 }
 
-export async function GET(request: Request) {
+async function handleGET(request: Request) {
   const cronSecret = process.env.CRON_SECRET;
   if (!cronSecret) {
     return NextResponse.json({ error: 'CRON_SECRET is not configured' }, { status: 500 });
@@ -186,3 +187,5 @@ export async function GET(request: Request) {
   // delivery and records sent/suppressed/retried/dead outcomes separately.
   return NextResponse.json({ queued: totalQueued, alreadyQueued: totalAlreadyQueued, failed: totalFailed });
 }
+
+export const GET = withCronTelemetry('/api/cron/festival-email', handleGET);

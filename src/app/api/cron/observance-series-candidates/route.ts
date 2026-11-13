@@ -8,10 +8,11 @@ import { getLocalDateIso, isHourInQuietWindow } from '@/lib/sacred-time';
 import { shiftCivilDate } from '@/lib/observance-timing';
 import type { NotificationCandidateInsert } from '@/types/database';
 import { DEFAULT_CALENDAR_PROFILE } from '@/lib/calendar/request-profile';
+import { withCronTelemetry } from '@/lib/monitoring/with-cron-telemetry';
 
 const PROFILE_PAGE_SIZE = 500;
 
-export async function GET(request: Request) {
+async function handleGET(request: Request) {
   const secret = process.env.CRON_SECRET;
   if (!secret) return NextResponse.json({ error: 'CRON_SECRET is not configured' }, { status: 500 });
   if (request.headers.get('authorization') !== `Bearer ${secret}`) {
@@ -177,3 +178,5 @@ function isValidTimeZone(timezone: string): boolean {
     return false;
   }
 }
+
+export const GET = withCronTelemetry('/api/cron/observance-series-candidates', handleGET);

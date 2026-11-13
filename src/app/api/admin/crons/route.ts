@@ -3,6 +3,7 @@ import { verifyAdminCookieAuth } from "@/lib/admin-auth";
 import { requireAdminAccess } from "@/lib/admin";
 import { fetchCronStatusMatrix, recordCronTelemetry, CRON_CATALOGUE } from "@/lib/monitoring/cron-telemetry";
 import { createAdminClient } from "@/lib/supabase-admin";
+import { CRON_TRIGGER_HEADER } from "@/lib/monitoring/with-cron-telemetry";
 
 export async function GET(request: NextRequest) {
   const authError = await verifyAdminCookieAuth(request);
@@ -62,7 +63,8 @@ export async function POST(request: NextRequest) {
   try {
     const res = await fetch(cronUrl, {
       method: matched.method,
-      headers: secret ? { Authorization: `Bearer ${secret}` } : {},
+      // The cron route would otherwise record this run a second time as a Vercel run; this route records it below.
+      headers: { ...(secret ? { Authorization: `Bearer ${secret}` } : {}), [CRON_TRIGGER_HEADER]: 'admin_manual' },
     });
 
     const data = await res.json().catch(() => ({}));

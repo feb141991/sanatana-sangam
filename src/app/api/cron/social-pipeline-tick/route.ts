@@ -3,6 +3,7 @@ import { createClient } from "@supabase/supabase-js";
 import { reserveSocialPost } from "@/lib/marketing/social/reservation";
 import { advancePostCaptions, generateCardForPost, publishApprovedPost } from "@/lib/marketing/social/pipeline";
 import { localDateInZone } from "@/lib/marketing/social/schedule-time";
+import { withCronTelemetry } from '@/lib/monitoring/with-cron-telemetry';
 
 // ─── Social Publishing Pipeline Tick ────────────────────────────────────────
 // Scheduled via Supabase pg_cron (pg_net -> net.http_get), NOT a Vercel cron
@@ -25,7 +26,7 @@ const TARGET_TIMEZONE = "Asia/Kolkata"; // Shoonaya's primary audience timezone;
 // via target_timezone remains available for a future region-specific config row.
 const RESERVE_DAYS_AHEAD = 1; // draft-ahead scheduling (plan section 10): reserve tomorrow's post today
 
-export async function GET(request: Request) {
+async function handleGET(request: Request) {
   const cronSecret = process.env.CRON_SECRET;
   const tickSecret = process.env.SOCIAL_PIPELINE_TICK_SECRET;
   if (!cronSecret && !tickSecret) {
@@ -105,3 +106,5 @@ export async function GET(request: Request) {
 
   return NextResponse.json({ ok: true, targetDate, ...results });
 }
+
+export const GET = withCronTelemetry('/api/cron/social-pipeline-tick', handleGET, { record: 'slow_or_failed', triggeredBy: 'pg_cron' });

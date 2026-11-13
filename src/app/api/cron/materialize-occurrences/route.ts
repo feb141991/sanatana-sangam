@@ -9,6 +9,7 @@ import { ensureYearMaterialized } from '@/lib/calendar/resolve-occurrences';
 import { readProfilePlaces } from '@/lib/calendar/profile-places';
 import { saveReferenceHinduCalendar } from '@/lib/calendar/save-hindu-calendar';
 import { invalidatePublicCalendarSnapshot } from '@/lib/calendar/public-calendar-snapshot';
+import { withCronTelemetry } from '@/lib/monitoring/with-cron-telemetry';
 
 // Working out a year at one place takes many seconds, so a run starts no new place after this long. What is left is
 // done by the next run, or when someone at that place opens the app.
@@ -51,7 +52,7 @@ async function saveProfilePlaces(supabase: any, targetYears: number[], startedAt
   return { places: places.length, attempted: tasks.length - deferred, failed, deferred };
 }
 
-export async function GET(request: NextRequest) {
+async function handleGET(request: NextRequest) {
   const cronSecret = process.env.CRON_SECRET;
   if (!cronSecret) {
     return NextResponse.json({ error: 'CRON_SECRET is not configured' }, { status: 500 });
@@ -122,6 +123,9 @@ export async function GET(request: NextRequest) {
   }
 }
 
-export async function POST(request: NextRequest) {
-  return GET(request);
+async function handlePOST(request: NextRequest) {
+  return handleGET(request);
 }
+
+export const GET = withCronTelemetry('/api/cron/materialize-occurrences', handleGET);
+export const POST = withCronTelemetry('/api/cron/materialize-occurrences', handlePOST);

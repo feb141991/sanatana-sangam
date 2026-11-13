@@ -1,6 +1,9 @@
 import { createAdminClient } from '@/lib/supabase-admin';
 import { emitEvent, type MonitoringEvent } from '@/lib/monitoring/events';
 
+/** Upper bound for the monitoring_events write that records one cron run. */
+export const CRON_TELEMETRY_WRITE_TIMEOUT_MS = 5_000;
+
 export type CronCategory = 'reminders' | 'calendar' | 'ai' | 'maintenance';
 
 export interface CronDefinition {
@@ -24,7 +27,7 @@ export interface CronExecutionTelemetry {
   errorMessage?: string | null;
   errorCode?: string | null;
   payloadSummary?: Record<string, unknown> | null;
-  triggeredBy: 'vercel_cron' | 'admin_manual';
+  triggeredBy: 'vercel_cron' | 'pg_cron' | 'admin_manual';
 }
 
 export interface HourlyBucket24h {
@@ -373,7 +376,7 @@ export async function recordCronTelemetry(params: {
   durationMs: number;
   error?: unknown;
   responseData?: unknown;
-  triggeredBy?: "vercel_cron" | "admin_manual";
+  triggeredBy?: "vercel_cron" | "pg_cron" | "admin_manual";
 }): Promise<void> {
   const { route, statusCode, durationMs, error, responseData, triggeredBy = "vercel_cron" } = params;
 
@@ -414,7 +417,8 @@ export async function recordCronTelemetry(params: {
 
   // Immediate durable insert to Supabase so that status matrix reflects changes instantly
   try {
-    const supabase = createAdminClient() as any;
+    // Bounded: recording a run must never hold a function open behind a database that cannot answer.
+    const supabase = createAdminClient({ timeoutMs: CRON_TELEMETRY_WRITE_TIMEOUT_MS }) as any;
     await supabase.from("monitoring_events").insert([eventPayload]);
   } catch (err) {
     console.warn("[Cron Telemetry] Immediate insert warning:", err);

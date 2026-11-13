@@ -8,6 +8,7 @@ import { getTraditionMeta } from '@/lib/tradition-config';
 import { getRoutinePipelineMode } from '@/lib/notification-candidate-pipeline-mode';
 import { produceShlokaCandidate, SHLOKA_REMINDER_LOCAL_HOUR } from '@/lib/shloka-candidate-producer';
 import type { NotificationCandidateInsert } from '@/types/database';
+import { withCronTelemetry } from '@/lib/monitoring/with-cron-telemetry';
 
 export const dynamic = 'force-dynamic';
 
@@ -20,7 +21,7 @@ export const dynamic = 'force-dynamic';
 // user's next local slot without sending at cron time.
 // In disabled mode: halts cleanly without sending.
 
-export async function GET(request: Request) {
+async function handleGET(request: Request) {
   const cronSecret = process.env.CRON_SECRET;
   if (!cronSecret) {
     return NextResponse.json({ error: 'CRON_SECRET is not configured' }, { status: 500 });
@@ -214,3 +215,5 @@ export async function GET(request: Request) {
     );
   }
 }
+
+export const GET = withCronTelemetry('/api/cron/shloka-reminder', handleGET);

@@ -9,8 +9,9 @@ import type { Database } from '@/types/database';
 import { invalidatePublicCalendarSnapshot } from '@/lib/calendar/public-calendar-snapshot';
 import { readAllRows } from '@/lib/calendar/read-all-rows';
 import { whereCalculationPlace } from '@/lib/calendar/response-location';
+import { withCronTelemetry } from '@/lib/monitoring/with-cron-telemetry';
 
-export async function GET(request: Request) {
+async function handleGET(request: Request) {
   const cronSecret = process.env.CRON_SECRET;
   if (!cronSecret) {
     return NextResponse.json({ error: 'CRON_SECRET is not configured' }, { status: 500 });
@@ -112,3 +113,5 @@ export async function GET(request: Request) {
     leftAsSettled,
   });
 }
+
+export const GET = withCronTelemetry('/api/cron/verify-festival-dates', handleGET);

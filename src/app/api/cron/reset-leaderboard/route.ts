@@ -1,10 +1,11 @@
 import { NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
+import { withCronTelemetry } from '@/lib/monitoring/with-cron-telemetry';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
 
-export async function GET(request: Request) {
+async function handleGET(request: Request) {
   // 1. Verify cron secret
   const cronSecret = process.env.CRON_SECRET;
   if (!cronSecret) {
@@ -65,3 +66,5 @@ export async function GET(request: Request) {
     updates 
   });
 }
+
+export const GET = withCronTelemetry('/api/cron/reset-leaderboard', handleGET);

@@ -128,3 +128,40 @@ It would not have prevented the 06:03 episode: those were tiny statements that c
 ## 7. Rollback of this branch
 
 Revert the commit. The schedule change takes effect on the next deploy; the client limits take effect on the next deploy. Neither touches data.
+
+## 8. Duration recording for cron routes (follow-up, same branch family)
+
+Section 4 could not show how long the routes involved in the collisions run, because they recorded nothing. Every one of the 41 cron
+routes now exports its handlers through `withCronTelemetry` (`src/lib/monitoring/with-cron-telemetry.ts`).
+
+**What is recorded.** Route, HTTP status, elapsed milliseconds and who started it (`vercel_cron`, or `pg_cron` for the four routes the database
+calls), as a `monitoring_events` row with `domain = 'cron'`, the same shape the admin Cron dashboard already reads. Nothing from the response body.
+
+**Rules it keeps** (each has a test, and 27 of 27 deliberate breakages turn the tests red):
+* A refused call (401 or 403) is never recorded, so anyone requesting a cron URL cannot make the database write.
+* The write runs after the response (`after()`), so it cannot push a route near its `maxDuration` over it, and it is bounded at 5 s.
+* A thrown handler is recorded as a 500 and re-thrown unchanged. A failing write changes nothing for the caller.
+* Seven routes run more than four times a day (`email-outbox`, `sanskara-reminders`, `telemetry-audit` and the four pg_cron routes). They write a
+  row only for a slow (5 s or more) or failed run, so a starved database is not asked for a write every five minutes. Every run of every route still
+  writes one `[cron-run]` line to the function log. A test fails if a new frequent route is not on that list.
+* The dashboard's "run now" button already records its own run, so it sends `x-shoonaya-cron-trigger: admin_manual` and the route skips its own record.
+
+**Read it** (after a deploy, once a few days have passed):
+
+```sql
+select route, count(*) runs, round(avg(latency_ms)) avg_ms, max(latency_ms) max_ms
+from monitoring_events where domain = 'cron' and timestamp > now() - interval '7 days'
+group by 1 order by max_ms desc;
+```
+
+`timestamp` is when the row was written (the end of the run), so a run started at `timestamp - latency_ms`; two runs overlapped if their intervals do.
+
+**Side effects to know about.**
+* Roughly 35 rows a day more in `monitoring_events` (plus slow or failed runs of the seven frequent routes). The table has 2,774 rows (4.8 MB) and
+  **no retention job**: migration `20261102150000` unscheduled the purge. Growth is small, but nothing removes the rows.
+* The admin matrix reads the newest 1,000 `domain = 'cron'` rows. At the new rate that is about 25 days, so a monthly cron (`calendar-health`,
+  `verify-festival-dates`) can fall out of the matrix between runs. The dashboard query was not changed.
+* Two route tests (`kul-family-remembrance`, `sanskara-reminders`) count the Supabase clients a route creates; they now mock the recorder, because
+  the duration write is not what they are about.
+
+**Not done.** Nothing is deployed, so there is no data yet. The decision on a `service_role` statement timeout waits for a few days of it.

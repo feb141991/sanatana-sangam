@@ -8,12 +8,13 @@ import {
   isDatabaseOutageMessage,
   probeSupabaseAuthHealth,
 } from '@/lib/supabase-timed-fetch';
+import { withCronTelemetry } from '@/lib/monitoring/with-cron-telemetry';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
 export const maxDuration = 60;
 
-export async function GET(request: Request) {
+async function handleGET(request: Request) {
   const cronSecret = process.env.CRON_SECRET;
   if (!cronSecret) return NextResponse.json({ error: 'CRON_SECRET is not configured' }, { status: 500 });
   if (request.headers.get('authorization') !== `Bearer ${cronSecret}`) {
@@ -63,3 +64,5 @@ export async function GET(request: Request) {
     return NextResponse.json({ error: 'Email delivery run failed' }, { status: 500 });
   }
 }
+
+export const GET = withCronTelemetry('/api/cron/email-outbox', handleGET, { record: 'slow_or_failed' });

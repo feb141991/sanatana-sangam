@@ -13,6 +13,7 @@ import {
 } from '@/lib/observance-notification-source';
 import { fetchIncompleteSeriesOccurrenceIds } from '@/lib/calendar/observance-series-eligibility';
 import { ownReading } from '@/lib/calendar/own-reading';
+import { withCronTelemetry } from '@/lib/monitoring/with-cron-telemetry';
 
 function isMissingObservanceModel(error: unknown): boolean {
   const message = error instanceof Error ? error.message : String(error ?? '');
@@ -45,7 +46,7 @@ function buildFestivalReminderBody(tradition: string | null | undefined, festiva
 // Sends only tradition-relevant or shared festivals.
 // The app notification surfaces read from this notifications table.
 
-export async function GET(request: Request) {
+async function handleGET(request: Request) {
   // Verify this is called by Vercel Cron (not a random request).
   // Vercel automatically adds "Authorization: Bearer <CRON_SECRET>" if CRON_SECRET
   // is set in the project's environment variables. If CRON_SECRET is not set we skip
@@ -331,3 +332,5 @@ export async function GET(request: Request) {
     );
   }
 }
+
+export const GET = withCronTelemetry('/api/cron/festival-reminder', handleGET);
