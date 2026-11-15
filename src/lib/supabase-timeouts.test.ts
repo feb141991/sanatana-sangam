@@ -32,10 +32,12 @@ const hangingFetch = ((_input: unknown, init?: RequestInit) =>
   })) as typeof fetch;
 
 describe('createTimeoutFetch', () => {
-  it('gives up on a request that never answers, with a TimeoutError', async () => {
+  it('gives up on a request that never answers, with an AbortError that says it timed out', async () => {
     const bounded = createTimeoutFetch(30, hangingFetch);
     const started = Date.now();
-    await expect(bounded('https://example.test/rest/v1/profiles')).rejects.toMatchObject({ name: 'TimeoutError' });
+    await expect(bounded('https://example.test/rest/v1/profiles')).rejects.toMatchObject({
+      name: 'AbortError', message: expect.stringContaining('timed out after 30 ms'),
+    });
     expect(Date.now() - started).toBeLessThan(1000);
   });
 
@@ -65,6 +67,20 @@ describe('createTimeoutFetch', () => {
     await expect(bounded('https://example.test/x', { signal: already.signal })).rejects.toBe('already');
   });
 
+  it('honours BOTH signals when a Request and an init each carry one, whichever aborts', async () => {
+    // Regression: signals were linked with Array.map, which passes the index as a second argument; the second signal
+    // then received a number where a reason callback was expected and threw when it fired.
+    const bounded = createTimeoutFetch(5000, hangingFetch);
+    for (const abortSecond of [false, true]) {
+      const fromInit = new AbortController();
+      const fromRequest = new AbortController();
+      const request = new Request('https://example.test/x', { signal: fromRequest.signal });
+      const pending = bounded(request, { signal: fromInit.signal });
+      (abortSecond ? fromRequest : fromInit).abort(abortSecond ? 'request signal' : 'init signal');
+      await expect(pending).rejects.toBe(abortSecond ? 'request signal' : 'init signal');
+    }
+  });
+
   it('honours the abort signal carried by a Request input', async () => {
     const bounded = createTimeoutFetch(5000, hangingFetch);
     const caller = new AbortController();
@@ -84,7 +100,7 @@ describe('createTimeoutFetch', () => {
     expect(signal!.aborted).toBe(false);
     await new Promise((resolve) => setTimeout(resolve, 120));
     expect(signal!.aborted).toBe(true);
-    expect(signal!.reason).toMatchObject({ name: 'TimeoutError' });
+    expect(signal!.reason).toMatchObject({ name: 'AbortError' });
   });
 
   it('does not leave a listener on a long-lived caller signal after the response settles', async () => {

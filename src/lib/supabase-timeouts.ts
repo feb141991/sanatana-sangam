@@ -48,22 +48,28 @@ export function createTimeoutFetch(timeoutMs: number, baseFetch?: FetchLike): Fe
   }
   return (input, init) => {
     const controller = new AbortController();
-    const link = (signal: AbortSignal): (() => void) | null => {
+    const link = (signal: AbortSignal, reasonFor?: () => unknown): (() => void) | null => {
       if (signal.aborted) {
-        controller.abort(signal.reason);
+        controller.abort(reasonFor ? reasonFor() : signal.reason);
         return null;
       }
-      const onAbort = () => controller.abort(signal.reason);
+      const onAbort = () => controller.abort(reasonFor ? reasonFor() : signal.reason);
       signal.addEventListener('abort', onAbort, { once: true });
       return () => signal.removeEventListener('abort', onAbort);
     };
 
     // The timeout signal is unref'd by the runtime and stays linked after the headers arrive, so a
     // stall while the body is being read is bounded too. Aborting a finished request is a no-op.
-    link(AbortSignal.timeout(timeoutMs));
+    //
+    // The reason is named `AbortError`, deliberately, and not the runtime's own `TimeoutError`: postgrest-js
+    // (2.112.3) retries a failed GET or HEAD three more times (waiting 1 s, 2 s, 4 s) unless the error is named
+    // `AbortError`. With `TimeoutError` a read stuck behind a stalled database was sent four times and took four
+    // times the limit plus seven seconds, which adds load exactly when the database is struggling. Proven against
+    // the real client in src/lib/supabase-timeouts-client.test.ts.
+    link(AbortSignal.timeout(timeoutMs), () => new DOMException(`The request timed out after ${timeoutMs} ms`, 'AbortError'));
     // The caller's own signals are detached once the response settles, so a long-lived shared
     // signal does not collect one listener per request.
-    const detachCaller = signalsOf(input, init).map(link);
+    const detachCaller = signalsOf(input, init).map((signal) => link(signal));
     const release = () => {
       for (const detach of detachCaller) detach?.();
     };

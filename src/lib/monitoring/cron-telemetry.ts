@@ -377,8 +377,14 @@ export async function recordCronTelemetry(params: {
   error?: unknown;
   responseData?: unknown;
   triggeredBy?: "vercel_cron" | "pg_cron" | "admin_manual";
-}): Promise<void> {
-  const { route, statusCode, durationMs, error, responseData, triggeredBy = "vercel_cron" } = params;
+  /**
+   * Also pass the event to emitEvent (default true, as before): that keeps it in the in-process buffer, queues a
+   * SECOND insert of the same row for the next flush, and posts a Slack alert for every 5xx. `withCronTelemetry`
+   * passes false: it wants exactly one durable row and no page.
+   */
+  emit?: boolean;
+}): Promise<boolean> {
+  const { route, statusCode, durationMs, error, responseData, triggeredBy = "vercel_cron", emit = true } = params;
 
   const isOk = statusCode >= 200 && statusCode < 300;
   const severity: "P0" | "P1" | "P2" | "P3" = isOk ? "P3" : statusCode >= 500 ? "P1" : "P2";
@@ -416,15 +422,23 @@ export async function recordCronTelemetry(params: {
   };
 
   // Immediate durable insert to Supabase so that status matrix reflects changes instantly
+  let written = false;
   try {
     // Bounded: recording a run must never hold a function open behind a database that cannot answer.
     const supabase = createAdminClient({ timeoutMs: CRON_TELEMETRY_WRITE_TIMEOUT_MS }) as any;
-    await supabase.from("monitoring_events").insert([eventPayload]);
+    const { error: insertError } = await supabase.from("monitoring_events").insert([eventPayload]);
+    if (insertError) {
+      // supabase-js reports a failed insert (a timeout, a constraint, a full table) as a value, not a throw.
+      console.warn("[Cron Telemetry] Immediate insert failed:", insertError.code || insertError.name || "unknown");
+    } else {
+      written = true;
+    }
   } catch (err) {
     console.warn("[Cron Telemetry] Immediate insert warning:", err);
   }
 
-  emitEvent(eventPayload);
+  if (emit) emitEvent(eventPayload);
+  return written;
 }
 
 export async function fetchCronStatusMatrix(): Promise<CronStatusSummary[]> {

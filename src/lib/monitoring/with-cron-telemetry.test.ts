@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-const recordCronTelemetry = vi.fn(async (_params: Record<string, unknown>) => undefined);
+const recordCronTelemetry = vi.fn(async (_params: Record<string, unknown>) => true);
 const after = vi.fn((task: () => Promise<void> | void) => { void task(); });
 vi.mock('@/lib/monitoring/cron-telemetry', () => ({ recordCronTelemetry: (p: Record<string, unknown>) => recordCronTelemetry(p) }));
 vi.mock('next/server', () => ({ after: (task: () => Promise<void> | void) => after(task) }));
@@ -17,7 +17,7 @@ const flush = () => new Promise((resolve) => setTimeout(resolve, 0));
 const respond = (status = 200, body: unknown = { ok: true }) => async (..._args: unknown[]) => new Response(JSON.stringify(body), { status });
 
 beforeEach(() => {
-  recordCronTelemetry.mockReset().mockResolvedValue(undefined);
+  recordCronTelemetry.mockReset().mockResolvedValue(true);
   after.mockReset().mockImplementation((task) => { void task(); });
   vi.useRealTimers();
   vi.spyOn(console, 'info').mockImplementation(() => undefined);
@@ -55,7 +55,7 @@ describe('withCronTelemetry', () => {
     await vi.runAllTimersAsync();
     expect(recordCronTelemetry).toHaveBeenCalledTimes(1);
     expect(recordCronTelemetry).toHaveBeenCalledWith({
-      route: ROUTE, statusCode: 200, durationMs: 2500, error: undefined, triggeredBy: 'vercel_cron',
+      route: ROUTE, statusCode: 200, durationMs: 2500, error: undefined, triggeredBy: 'vercel_cron', emit: false,
     });
   });
 
@@ -124,7 +124,7 @@ describe('withCronTelemetry', () => {
 
   it('writes after the response through after(), not before returning', async () => {
     let release!: () => void;
-    recordCronTelemetry.mockImplementation(() => new Promise<undefined>((resolve) => { release = () => resolve(undefined); }));
+    recordCronTelemetry.mockImplementation(() => new Promise<boolean>((resolve) => { release = () => resolve(true); }));
     after.mockImplementation((task) => { void task(); });
     const returned = await withCronTelemetry(ROUTE, respond(200))();
     expect(returned.status).toBe(200); // returned although the write has not finished
@@ -148,13 +148,28 @@ describe('withCronTelemetry', () => {
     expect(console.warn).toHaveBeenCalled();
   });
 
+  it('asks for exactly one durable row and no alert, whatever the status', async () => {
+    for (const status of [200, 500, 503]) await withCronTelemetry(ROUTE, respond(status))();
+    await flush();
+    expect(recordCronTelemetry).toHaveBeenCalledTimes(3);
+    for (const [call] of recordCronTelemetry.mock.calls) expect(call).toMatchObject({ emit: false });
+  });
+
+  it('says so when the row could not be written, and still changes nothing for the caller', async () => {
+    recordCronTelemetry.mockResolvedValue(false);
+    const response = await withCronTelemetry(ROUTE, respond(200, { ok: 1 }))();
+    await flush();
+    expect(response.status).toBe(200);
+    expect(console.warn).toHaveBeenCalledWith('[cron-run] duration was not recorded for', ROUTE);
+  });
+
   it('never touches the response body', async () => {
     const response = await withCronTelemetry(ROUTE, respond(200, { sent: 7, private: 'not read' }))();
     await flush();
     expect(response.bodyUsed).toBe(false);
     expect(await response.json()).toEqual({ sent: 7, private: 'not read' });
     const call = recordCronTelemetry.mock.calls[0][0];
-    expect(Object.keys(call).sort()).toEqual(['durationMs', 'error', 'route', 'statusCode', 'triggeredBy']);
+    expect(Object.keys(call).sort()).toEqual(['durationMs', 'emit', 'error', 'route', 'statusCode', 'triggeredBy']);
   });
 
   it('writes one line to the function log for every run, whatever the mode, but none for a refused call', async () => {

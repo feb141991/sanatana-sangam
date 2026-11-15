@@ -80,7 +80,11 @@ export function withCronTelemetry<Args extends unknown[]>(
     if (!shouldRecordCronRun(mode, statusCode, durationMs)) return;
     schedulePostResponse(async () => {
       try {
-        await recordCronTelemetry({ route, statusCode, durationMs, error, triggeredBy });
+        // emit: false = write the one durable row and nothing else. The default also queues a second copy through
+        // emitEvent (a duplicate row five seconds later) and posts a P1 Slack alert for every 5xx, which during a
+        // database stall would be one page per failing cron run.
+        const written = await recordCronTelemetry({ route, statusCode, durationMs, error, triggeredBy, emit: false });
+        if (!written) console.warn('[cron-run] duration was not recorded for', route);
       } catch (recordingError) {
         console.warn('[cron-run] duration was not recorded:', recordingError instanceof Error ? recordingError.message : 'unknown');
       }
