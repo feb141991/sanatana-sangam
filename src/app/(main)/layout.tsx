@@ -37,6 +37,26 @@ function profileUsername(user: User) {
   return `${base || 'seeker'}_${user.id.slice(0, 8)}`;
 }
 
+const LAYOUT_PROFILE_COLUMNS =
+  'latitude, longitude, city, country, country_code, tradition, full_name, username, app_language, is_banned';
+
+/**
+ * Thrown when the profile cannot be read or created. A failed read is not a missing row: signing the person out, or
+ * writing a fresh profile over theirs, because the database was slow would be wrong. Next shows the "Try again" page.
+ */
+// Not exported: Next.js only allows its own named exports from a layout file.
+class ProfileUnavailableError extends Error {
+  constructor() {
+    super('profile_unavailable');
+    this.name = 'ProfileUnavailableError';
+  }
+}
+
+/**
+ * Creates the profile row only if it is still missing. It must never write over a row that exists: the read that said
+ * "missing" can be wrong (a failed read, or the row appearing a moment later), and the row holds tradition, language,
+ * location and onboarding progress.
+ */
 async function repairMissingProfile(user: User) {
   if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.SUPABASE_SERVICE_ROLE_KEY) {
     return null;
@@ -53,17 +73,31 @@ async function repairMissingProfile(user: User) {
     onboarding_completed: false,
   };
 
-  const { error } = await admin
+  const { data: inserted, error } = await admin
     .from('profiles')
-    .upsert(insertProfile, { onConflict: 'id' });
+    .upsert(insertProfile, { onConflict: 'id', ignoreDuplicates: true })
+    .select('id');
 
   if (error) {
     console.error('[main-layout] profile repair failed:', {
       userId: user.id.slice(0, 8),
       code: error.code,
-      message: error.message,
     });
-    return null;
+    throw new ProfileUnavailableError();
+  }
+
+  if (!inserted || inserted.length === 0) {
+    // The row exists after all. Use it as it is.
+    const { data: existing, error: readError } = await admin
+      .from('profiles')
+      .select(LAYOUT_PROFILE_COLUMNS)
+      .eq('id', user.id)
+      .maybeSingle();
+    if (readError || !existing) {
+      console.error('[main-layout] profile re-read failed:', { userId: user.id.slice(0, 8), code: readError?.code });
+      throw new ProfileUnavailableError();
+    }
+    return existing;
   }
 
   return {
@@ -100,12 +134,21 @@ export default async function MainLayout({
   let appLanguage: AppLang            = 'en';
 
   if (user) {
-    let { data: profile } = await supabase
+    const { data, error: profileError } = await supabase
       .from('profiles')
-      .select('latitude, longitude, city, country, country_code, tradition, full_name, username, app_language, is_banned')
+      .select(LAYOUT_PROFILE_COLUMNS)
       .eq('id', user.id)
       .maybeSingle();
 
+    if (profileError) {
+      // A failed read says nothing about the row. Do not repair, sign out, or show defaults as if they were the
+      // person's tradition and language: fail closed (this also means a suspended account is never let through
+      // because the suspension could not be read).
+      console.error('[main-layout] profile read failed:', { userId: user.id.slice(0, 8), code: profileError.code });
+      throw new ProfileUnavailableError();
+    }
+
+    let profile = data;
     if (!profile) {
       profile = await repairMissingProfile(user);
       if (!profile) {
