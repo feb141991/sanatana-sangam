@@ -16,6 +16,9 @@ import { resolve } from 'node:path';
 const r = (p: string) => resolve(__dirname, p);
 
 export default defineConfig({
+  // tsconfig sets `jsx: preserve` for Next, which leaves JSX untransformed and makes Vitest fail to parse any module
+  // that contains it (Vite 8 transforms with oxc). Compile JSX here so a test can import a layout or component (see src/app/(main)/layout.test.ts).
+  oxc: { jsx: { runtime: 'automatic' } },
   resolve: {
     alias: {
       // MUST precede the bare '@sangam/dharma-rules' entry. Vite string aliases
