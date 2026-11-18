@@ -10,6 +10,7 @@ import { getRoutinePipelineMode } from '@/lib/notification-candidate-pipeline-mo
 import { produceMorningNityaCandidate } from '@/lib/nitya-candidate-producer';
 import type { NotificationCandidateInsert } from '@/types/database';
 import { withCronTelemetry } from '@/lib/monitoring/with-cron-telemetry';
+import { SUPABASE_CRON_TIMEOUT_MS, supabaseGlobalOptions } from '@/lib/supabase-timeouts';
 
 // ─── Nitya Karma Morning Reminder Cron ───────────────────────────────────────
 // Schedule: runs twice daily — 10:30 PM UTC (≈ 4 AM IST) and 6 AM UTC.
@@ -45,7 +46,7 @@ async function handleGET(request: Request) {
     );
   }
 
-  const supabase = createClient(supabaseUrl, serviceRoleKey);
+  const supabase = createClient(supabaseUrl, serviceRoleKey, supabaseGlobalOptions(SUPABASE_CRON_TIMEOUT_MS));
   // Pipeline Mode check: legacy | candidate | disabled
   const pipelineMode = getRoutinePipelineMode('nitya');
   if (pipelineMode === 'disabled') {

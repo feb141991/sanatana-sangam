@@ -1,5 +1,6 @@
 import { createAdminClient } from '@/lib/supabase-admin';
 import { decodeFeedCursor, encodeFeedCursor, formatIdListLiteral } from '@/lib/mandali-cursor';
+import { SUPABASE_CRON_TIMEOUT_MS } from '@/lib/supabase-timeouts';
 
 /**
  * The read-only Mandali feed a signed-out person sees in the app (founder decision 2026-11-12: guests may read posts; reacting,
@@ -73,7 +74,7 @@ type Admin = ReturnType<typeof createAdminClient>;
 
 export async function loadPublicMandaliFeedPage(
   { cursor, limit }: { cursor?: string | null; limit?: number } = {},
-  admin: Admin = createAdminClient(),
+  admin: Admin = createAdminClient({ timeoutMs: SUPABASE_CRON_TIMEOUT_MS }),
 ): Promise<PublicMandaliFeedPage> {
   const pageSize = clampPublicFeedLimit(limit);
   const decoded = cursor ? decodeFeedCursor(cursor) : null;

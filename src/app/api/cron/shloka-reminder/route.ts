@@ -9,6 +9,7 @@ import { getRoutinePipelineMode } from '@/lib/notification-candidate-pipeline-mo
 import { produceShlokaCandidate, SHLOKA_REMINDER_LOCAL_HOUR } from '@/lib/shloka-candidate-producer';
 import type { NotificationCandidateInsert } from '@/types/database';
 import { withCronTelemetry } from '@/lib/monitoring/with-cron-telemetry';
+import { SUPABASE_CRON_TIMEOUT_MS, supabaseGlobalOptions } from '@/lib/supabase-timeouts';
 
 export const dynamic = 'force-dynamic';
 
@@ -52,7 +53,7 @@ async function handleGET(request: Request) {
     );
   }
 
-  const supabase = createClient(supabaseUrl, serviceRoleKey);
+  const supabase = createClient(supabaseUrl, serviceRoleKey, supabaseGlobalOptions(SUPABASE_CRON_TIMEOUT_MS));
 
   try {
     const actionPath = '/home?focus=shloka';

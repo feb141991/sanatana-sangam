@@ -2,6 +2,7 @@ import { NextResponse, type NextRequest } from 'next/server';
 
 import { getApiAuthFailureResponse, getApiUser } from '@/lib/api-auth';
 import { createServiceRoleSupabaseClient } from '@/lib/admin';
+import { SUPABASE_INTERACTIVE_TIMEOUT_MS } from '@/lib/supabase-timeouts';
 
 // Clears the signed-in user's in-app notification inbox. This is intentionally
 // an API route instead of a direct client delete because public.notifications
@@ -13,7 +14,7 @@ export async function POST(request: NextRequest) {
   }
 
   try {
-    const supabase = createServiceRoleSupabaseClient();
+    const supabase = createServiceRoleSupabaseClient({ timeoutMs: SUPABASE_INTERACTIVE_TIMEOUT_MS });
     const { count, error: deleteError } = await supabase
       .from('notifications')
       .delete({ count: 'exact' })

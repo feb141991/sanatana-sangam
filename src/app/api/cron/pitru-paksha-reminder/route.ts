@@ -8,6 +8,7 @@ import { withAfternoonMahalaya } from '@/lib/pitru-paksha-shraddha';
 import { REFERENCE_LOCATION_UJJAIN } from '@/lib/panchang';
 import { getCandidateTypePipelineMode, isCandidateResolverGloballyEnabled } from '@/lib/notification-candidate-pipeline-mode';
 import { withCronTelemetry } from '@/lib/monitoring/with-cron-telemetry';
+import { SUPABASE_CRON_TIMEOUT_MS, supabaseGlobalOptions } from '@/lib/supabase-timeouts';
 
 // ─── Pitru Paksha Morning Reminder ───────────────────────────────────────────
 // Schedule: 0 3 * * * (3 AM UTC = 8:30 AM IST — before the Shraddha window)
@@ -42,7 +43,7 @@ async function handleGET(request: Request) {
     return NextResponse.json({ error: 'Missing Supabase env vars' }, { status: 500 });
   }
 
-  const supabase = createClient(supabaseUrl, serviceRoleKey);
+  const supabase = createClient(supabaseUrl, serviceRoleKey, supabaseGlobalOptions(SUPABASE_CRON_TIMEOUT_MS));
   const { isDryRun, skipDelivery, disabledReason } = getNotificationSafetyState('pitru_paksha', request);
 
   try {

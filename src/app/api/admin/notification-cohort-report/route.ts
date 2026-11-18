@@ -3,6 +3,7 @@ import { verifyAdminCookieAuth } from '@/lib/admin-auth';
 import { requireAdminAccess } from '@/lib/admin';
 import { createAdminClient } from '@/lib/supabase-admin';
 import { classifyCohort, cohortKey, type CohortProfileInput } from '@/lib/notification-cohort';
+import { SUPABASE_CRON_TIMEOUT_MS } from '@/lib/supabase-timeouts';
 
 export const dynamic = 'force-dynamic';
 
@@ -35,7 +36,7 @@ export async function GET(request: NextRequest) {
   if ('response' in admin) return admin.response;
 
   try {
-    const supabase = createAdminClient();
+    const supabase = createAdminClient({ timeoutMs: SUPABASE_CRON_TIMEOUT_MS });
 
     const { data: profiles, error } = await supabase
       .from('profiles')

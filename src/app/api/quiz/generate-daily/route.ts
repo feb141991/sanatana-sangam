@@ -7,6 +7,7 @@ import { recordCronTelemetry } from '@/lib/monitoring/cron-telemetry';
 import { getDailyFallbackQuiz } from '@/lib/quiz-fallback';
 import { getQuizJobTerminalState } from '@/lib/content-job-policy';
 import { normalizeQuizPayload } from '@/lib/quiz-normalizer';
+import { SUPABASE_INTERACTIVE_TIMEOUT_MS } from '@/lib/supabase-timeouts';
 
 const TRADITION_CONTEXT: Record<string, string> = {
   hindu:    'Hindu scriptures, deities, festivals, temples, philosophy (Vedanta, Yoga, Bhakti), rivers, sacred geography, Sanskrit terms, and Puranic stories',
@@ -109,7 +110,7 @@ async function handleGenerateDaily(req: NextRequest) {
   const traditions = body.tradition ? [body.tradition] : TRADITIONS;
   const languages = body.language ? [body.language] : LANGUAGES;
 
-  const supabase = createAdminClient();
+  const supabase = createAdminClient({ timeoutMs: SUPABASE_INTERACTIVE_TIMEOUT_MS });
   const requestedJobs = traditions.flatMap((tradition) =>
     languages.map((language) => ({ quiz_date: dateStr, tradition, language })),
   );

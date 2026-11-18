@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createAdminClient } from '@/lib/supabase-admin';
+import { SUPABASE_INTERACTIVE_TIMEOUT_MS } from '@/lib/supabase-timeouts';
 
 export const runtime = 'nodejs';
 
@@ -11,7 +12,7 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ error: 'slug parameter is required' }, { status: 400 });
   }
 
-  const db = createAdminClient() as any;
+  const db = createAdminClient({ timeoutMs: SUPABASE_INTERACTIVE_TIMEOUT_MS }) as any;
 
   const { data: def, error: defError } = await db
     .from('observance_definitions')

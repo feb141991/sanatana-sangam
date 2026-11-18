@@ -21,6 +21,7 @@ import {
   type SanskaraEarlyApprovalDueRow,
 } from '@/lib/sanskara-early-approval-candidate';
 import { withCronTelemetry } from '@/lib/monitoring/with-cron-telemetry';
+import { SUPABASE_CRON_TIMEOUT_MS, supabaseGlobalOptions } from '@/lib/supabase-timeouts';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -113,7 +114,7 @@ async function handleGET(request: Request) {
   const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!url || !serviceKey) return NextResponse.json({ error: 'Missing Supabase environment' }, { status: 500 });
 
-  const supabase = createClient(url, serviceKey);
+  const supabase = createClient(url, serviceKey, supabaseGlobalOptions(SUPABASE_CRON_TIMEOUT_MS));
   try {
     const now = new Date();
     const { data, error } = await supabase.rpc('sanskara_reminders_due').limit(MAX_ROWS_PER_RUN);

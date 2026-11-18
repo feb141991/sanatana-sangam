@@ -3,8 +3,9 @@ import { createClient } from '@supabase/supabase-js';
 import { postSlackOperationalAlert } from '@/lib/slack-alerts';
 import { isChunkLoadError } from '@/lib/chunk-load-recovery';
 import { auditResolverBacklog } from '@/lib/notification-resolver-health';
-import { createTimedFetch, DEFAULT_SUPABASE_HEALTH_TIMEOUT_MS } from '@/lib/supabase-timed-fetch';
+import { DEFAULT_SUPABASE_HEALTH_TIMEOUT_MS } from '@/lib/supabase-timed-fetch';
 import { withCronTelemetry } from '@/lib/monitoring/with-cron-telemetry';
+import { supabaseGlobalOptions } from '@/lib/supabase-timeouts';
 
 export const dynamic = 'force-dynamic';
 
@@ -32,7 +33,7 @@ async function handleGET(request: Request) {
 
   const supabase = createClient(supabaseUrl, serviceRoleKey, {
     auth: { autoRefreshToken: false, persistSession: false },
-    global: { fetch: createTimedFetch(DEFAULT_SUPABASE_HEALTH_TIMEOUT_MS) },
+    ...supabaseGlobalOptions(DEFAULT_SUPABASE_HEALTH_TIMEOUT_MS),
   });
 
   if (isTest) {

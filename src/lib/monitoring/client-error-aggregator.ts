@@ -1,5 +1,6 @@
 import { createAdminClient } from '@/lib/supabase-admin';
 import type { Database } from '@/types/database';
+import { SUPABASE_CRON_TIMEOUT_MS } from '@/lib/supabase-timeouts';
 
 type ClientErrorEventRow = Database['public']['Tables']['client_error_events']['Row'];
 
@@ -38,7 +39,7 @@ export interface ClientErrorMonitoringMetrics {
 }
 
 export async function fetchClientErrorMonitoringMetrics(): Promise<ClientErrorMonitoringMetrics> {
-  const supabase = createAdminClient();
+  const supabase = createAdminClient({ timeoutMs: SUPABASE_CRON_TIMEOUT_MS });
   const now = new Date();
   const oneHourAgo = new Date(now.getTime() - 60 * 60 * 1000).toISOString();
   const twentyFourHoursAgo = new Date(now.getTime() - 24 * 60 * 60 * 1000).toISOString();
@@ -158,7 +159,7 @@ export async function fetchClientErrorMonitoringMetrics(): Promise<ClientErrorMo
 }
 
 export async function purgeOldClientErrorEvents(retentionDays = 30): Promise<{ deletedCount: number }> {
-  const supabase = createAdminClient();
+  const supabase = createAdminClient({ timeoutMs: SUPABASE_CRON_TIMEOUT_MS });
   const cutoff = new Date(Date.now() - retentionDays * 24 * 60 * 60 * 1000).toISOString();
 
   const { data, error } = await supabase

@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
 import { cookies } from 'next/headers';
 import { verifyAdminToken, ADMIN_COOKIE } from '@/lib/admin-auth';
-import { supabaseGlobalOptions, type SupabaseClientTimeoutOptions } from '@/lib/supabase-timeouts';
+import { SUPABASE_CRON_TIMEOUT_MS, supabaseGlobalOptions, type SupabaseClientTimeoutOptions } from '@/lib/supabase-timeouts';
 
 // ── Service-role Supabase client (for admin DB operations) ────────────────────
 
@@ -52,6 +52,6 @@ export async function requireAdminAccess(req?: NextRequest): Promise<AdminContex
 
   return {
     username: session.username,
-    supabase: createServiceRoleSupabaseClient(),
+    supabase: createServiceRoleSupabaseClient({ timeoutMs: SUPABASE_CRON_TIMEOUT_MS }),
   };
 }

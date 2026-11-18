@@ -9,6 +9,7 @@ import { whereCalculationPlace } from '@/lib/calendar/response-location';
 import * as fs from 'fs';
 import * as path from 'path';
 import { withCronTelemetry } from '@/lib/monitoring/with-cron-telemetry';
+import { SUPABASE_CRON_TIMEOUT_MS, supabaseGlobalOptions } from '@/lib/supabase-timeouts';
 
 function getPanchangEngineVersion(): string {
   try {
@@ -61,6 +62,7 @@ async function handleGET(request: Request) {
 
   const supabase = createClient(supabaseUrl, serviceRoleKey, {
     auth: { autoRefreshToken: false, persistSession: false },
+    ...supabaseGlobalOptions(SUPABASE_CRON_TIMEOUT_MS),
   });
 
   const today = new Date().toISOString().split('T')[0];

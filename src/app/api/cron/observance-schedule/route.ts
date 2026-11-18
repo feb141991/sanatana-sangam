@@ -13,6 +13,7 @@ import {
 import { fetchIncompleteSeriesOccurrenceIds } from '@/lib/calendar/observance-series-eligibility';
 import { shiftCivilDate } from '@/lib/observance-timing';
 import { withCronTelemetry } from '@/lib/monitoring/with-cron-telemetry';
+import { SUPABASE_CRON_TIMEOUT_MS, supabaseGlobalOptions } from '@/lib/supabase-timeouts';
 
 function isMissingObservanceModel(error: unknown): boolean {
   const message = error instanceof Error ? error.message : String(error ?? '');
@@ -50,7 +51,7 @@ async function handleGET(request: Request) {
     return NextResponse.json({ error: 'Missing Supabase env vars' }, { status: 500 });
   }
 
-  const supabase = createClient(supabaseUrl, serviceRoleKey);
+  const supabase = createClient(supabaseUrl, serviceRoleKey, supabaseGlobalOptions(SUPABASE_CRON_TIMEOUT_MS));
   const url = new URL(request.url);
   const isPreview = url.searchParams.get('preview') === 'true' || url.searchParams.get('dryRun') === 'true';
   const categoryParamRaw = url.searchParams.get('category')?.toLowerCase();

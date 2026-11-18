@@ -14,6 +14,7 @@ import {
 import { fetchIncompleteSeriesOccurrenceIds } from '@/lib/calendar/observance-series-eligibility';
 import { ownReading } from '@/lib/calendar/own-reading';
 import { withCronTelemetry } from '@/lib/monitoring/with-cron-telemetry';
+import { SUPABASE_CRON_TIMEOUT_MS, supabaseGlobalOptions } from '@/lib/supabase-timeouts';
 
 function isMissingObservanceModel(error: unknown): boolean {
   const message = error instanceof Error ? error.message : String(error ?? '');
@@ -70,7 +71,7 @@ async function handleGET(request: Request) {
     );
   }
 
-  const supabase = createClient(supabaseUrl, serviceRoleKey);
+  const supabase = createClient(supabaseUrl, serviceRoleKey, supabaseGlobalOptions(SUPABASE_CRON_TIMEOUT_MS));
   const { isDryRun, skipDelivery, disabledReason } = getNotificationSafetyState('festival', request);
 
   const pipelineMode = getObservancePipelineMode('festival');

@@ -4,6 +4,7 @@ import { generateHealthReport } from "@/lib/monitoring/aggregation";
 import type { MonitoringEvent } from "@/lib/monitoring/events";
 import { createAdminClient } from "@/lib/supabase-admin";
 import MonitoringClient from "./MonitoringClient";
+import { SUPABASE_CRON_TIMEOUT_MS } from '@/lib/supabase-timeouts';
 
 interface Props {
   searchParams?: Promise<{ aiReportStatus?: string }>;
@@ -11,7 +12,7 @@ interface Props {
 
 export default async function MonitoringPage({ searchParams }: Props) {
   const resolvedSearchParams = await searchParams;
-  const adminSupabase = createAdminClient();
+  const adminSupabase = createAdminClient({ timeoutMs: SUPABASE_CRON_TIMEOUT_MS });
 
   // 1. Measure DB Query Latency & Pool Responsiveness
   const t0 = Date.now();

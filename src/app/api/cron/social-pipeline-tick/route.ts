@@ -4,6 +4,7 @@ import { reserveSocialPost } from "@/lib/marketing/social/reservation";
 import { advancePostCaptions, generateCardForPost, publishApprovedPost } from "@/lib/marketing/social/pipeline";
 import { localDateInZone } from "@/lib/marketing/social/schedule-time";
 import { withCronTelemetry } from '@/lib/monitoring/with-cron-telemetry';
+import { SUPABASE_CRON_TIMEOUT_MS, supabaseGlobalOptions } from '@/lib/supabase-timeouts';
 
 // ─── Social Publishing Pipeline Tick ────────────────────────────────────────
 // Scheduled via Supabase pg_cron (pg_net -> net.http_get), NOT a Vercel cron
@@ -44,7 +45,7 @@ async function handleGET(request: Request) {
   const supabase = createClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
     process.env.SUPABASE_SERVICE_ROLE_KEY!,
-    { auth: { persistSession: false, autoRefreshToken: false } }
+    { auth: { persistSession: false, autoRefreshToken: false }, ...supabaseGlobalOptions(SUPABASE_CRON_TIMEOUT_MS) }
   );
 
   const results: Record<string, unknown> = {};

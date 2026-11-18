@@ -1,5 +1,6 @@
 import { createAdminClient } from '@/lib/supabase-admin';
 import { emitEvent, type MonitoringEvent } from '@/lib/monitoring/events';
+import { SUPABASE_CRON_TIMEOUT_MS } from '@/lib/supabase-timeouts';
 
 /** Upper bound for the monitoring_events write that records one cron run. */
 export const CRON_TELEMETRY_WRITE_TIMEOUT_MS = 5_000;
@@ -442,7 +443,7 @@ export async function recordCronTelemetry(params: {
 }
 
 export async function fetchCronStatusMatrix(): Promise<CronStatusSummary[]> {
-  const supabase = createAdminClient();
+  const supabase = createAdminClient({ timeoutMs: SUPABASE_CRON_TIMEOUT_MS });
   const twentyFourHoursAgo = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
 
   const { data: eventsData } = await supabase

@@ -9,6 +9,7 @@ import { shiftCivilDate } from '@/lib/observance-timing';
 import type { NotificationCandidateInsert } from '@/types/database';
 import { DEFAULT_CALENDAR_PROFILE } from '@/lib/calendar/request-profile';
 import { withCronTelemetry } from '@/lib/monitoring/with-cron-telemetry';
+import { SUPABASE_CRON_TIMEOUT_MS, supabaseGlobalOptions } from '@/lib/supabase-timeouts';
 
 const PROFILE_PAGE_SIZE = 500;
 
@@ -28,7 +29,7 @@ async function handleGET(request: Request) {
   const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!url || !serviceKey) return NextResponse.json({ error: 'Missing Supabase environment' }, { status: 500 });
 
-  const supabase = createClient(url, serviceKey);
+  const supabase = createClient(url, serviceKey, supabaseGlobalOptions(SUPABASE_CRON_TIMEOUT_MS));
   const now = new Date();
 
   try {

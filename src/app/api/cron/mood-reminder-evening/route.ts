@@ -6,6 +6,7 @@ import { getRoutinePipelineMode } from '@/lib/notification-candidate-pipeline-mo
 import { produceMoodCandidate } from '@/lib/mood-candidate-producer';
 import type { NotificationCandidateInsert } from '@/types/database';
 import { withCronTelemetry } from '@/lib/monitoring/with-cron-telemetry';
+import { SUPABASE_CRON_TIMEOUT_MS, supabaseGlobalOptions } from '@/lib/supabase-timeouts';
 
 // ─── Evening Mood Check-In Reminder ──────────────────────────────────────────
 // Schedule: 30 12 * * * (12:30 PM UTC = ~6 PM IST, early evening UK time)
@@ -45,7 +46,7 @@ async function handleGET(request: Request) {
     return NextResponse.json({ error: 'Missing Supabase env vars' }, { status: 500 });
   }
 
-  const supabase = createClient(supabaseUrl, serviceRoleKey);
+  const supabase = createClient(supabaseUrl, serviceRoleKey, supabaseGlobalOptions(SUPABASE_CRON_TIMEOUT_MS));
 
   try {
     const now = new Date();

@@ -6,6 +6,7 @@ import {
   invalidateNotificationTemplateCache,
   type NotificationTemplateItem,
 } from '@/lib/notification-templates';
+import { SUPABASE_CRON_TIMEOUT_MS } from '@/lib/supabase-timeouts';
 
 export const dynamic = 'force-dynamic';
 
@@ -13,7 +14,7 @@ export async function GET(request: NextRequest) {
   const authError = await verifyAdminCookieAuth(request);
   if (authError) return authError;
 
-  const supabase = createServiceRoleSupabaseClient();
+  const supabase = createServiceRoleSupabaseClient({ timeoutMs: SUPABASE_CRON_TIMEOUT_MS });
   let dbRows: any[] = [];
   try {
     const { data, error } = await supabase
@@ -73,7 +74,7 @@ export async function PATCH(request: NextRequest) {
     return NextResponse.json({ error: 'Body must be 300 characters or fewer' }, { status: 400 });
   }
 
-  const supabase = createServiceRoleSupabaseClient();
+  const supabase = createServiceRoleSupabaseClient({ timeoutMs: SUPABASE_CRON_TIMEOUT_MS });
   const now = new Date().toISOString();
 
   try {

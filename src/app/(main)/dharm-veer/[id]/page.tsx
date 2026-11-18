@@ -3,6 +3,7 @@ import DharmVeerClient from './DharmVeerClient';
 import { notFound } from 'next/navigation';
 import { createServerSupabaseClient } from '@/lib/supabase-server';
 import { createAdminClient } from '@/lib/supabase-admin';
+import { SUPABASE_INTERACTIVE_TIMEOUT_MS } from '@/lib/supabase-timeouts';
 
 type DharmVeerProfilePreferences = {
   app_language: string | null;
@@ -20,7 +21,7 @@ export default async function DharmVeerPage({ params }: { params: Promise<{ id: 
   const [rawHero, supabase] = await Promise.all([
     getDharmVeerBySlug(
       // Inline a lightweight admin client for the parallel hero fetch
-      createAdminClient(),
+      createAdminClient({ timeoutMs: SUPABASE_INTERACTIVE_TIMEOUT_MS }),
       id
     ),
     createServerSupabaseClient(),

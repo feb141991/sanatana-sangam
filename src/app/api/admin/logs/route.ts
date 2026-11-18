@@ -13,6 +13,7 @@ import type {
 } from "@/lib/admin-log-explorer-types";
 import { _eventSink, type MonitoringEvent } from "@/lib/monitoring/events";
 import { CRON_CATALOGUE } from "@/lib/monitoring/cron-telemetry";
+import { SUPABASE_CRON_TIMEOUT_MS } from '@/lib/supabase-timeouts';
 
 export const dynamic = "force-dynamic";
 
@@ -21,7 +22,7 @@ export async function GET(request: NextRequest) {
   if (authError) return authError;
 
   const filters = parseLogFiltersFromSearchParams(request.nextUrl.searchParams);
-  const supabase = createAdminClient();
+  const supabase = createAdminClient({ timeoutMs: SUPABASE_CRON_TIMEOUT_MS });
 
   const now = new Date();
   const defaultStart = new Date(now.getTime() - 24 * 60 * 60 * 1000).toISOString();

@@ -839,4 +839,10 @@ Rules:
   same row and posts a Slack alert for every 5xx, which during a database stall is one page per failing run. A refused call (401/403) is never recorded. A run still going after
   55 s writes a 504 "still running" row at once, because a run the platform ends never reaches the normal record; that row is written immediately, never through `after()`.
 - Origin: the 2026-11-15 end-to-end review of the 2026-11-13 request-bound and duration-recording work found the retry amplification, the double rows and alerts, and the layout overwrite.
-  Not verified: any of this against production, a live deploy, or the layout in a running Next server (the cron path was run in `next dev` against a fake Supabase on 2026-11-18).
+- Closed 2026-11-18: every `createAdminClient()`/`createServiceRoleSupabaseClient()` in `src` now passes `timeoutMs` (10 s for pages and app-facing routes, 55 s for crons, admin, user/calendar/ai routes and
+  shared libraries, 125 s for 300 s crons) and every cron route that builds its own service-role client uses `supabaseGlobalOptions`. `supabase-timeouts-reach.test.ts` scans the whole tree, so a new
+  unbounded client fails the build. Only the send log stays unbounded. Run in `next dev` against a fake Supabase: a failed profile read renders the error page with no repair write and no sign-out; a missing
+  row is inserted with `ignore-duplicates`; a hung read ends at 10.09 s with one request received; a failing cron run leaves one P1 row and no second row.
+- `monitoring_events` has no retention by founder decision (2026-11-01: the purge was unscheduled because the table holds the only record of AI-provider usage; a daily rollup comes before any raw-row
+  deletion). Do not schedule a purge without that rollup. At the current rate the table grows by about 60 rows a day (about 4.8 MB at 3,278 rows on 2026-11-18).
+  Not verified: any of this against production or a live deploy.

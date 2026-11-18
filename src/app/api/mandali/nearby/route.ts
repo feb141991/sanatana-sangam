@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { getApiAuthFailureResponse, getApiUser } from '@/lib/api-auth';
 import { createAdminClient } from '@/lib/supabase-admin';
 import { filterProfileRows, getUserSafetyState } from '@/lib/user-safety';
+import { SUPABASE_INTERACTIVE_TIMEOUT_MS } from '@/lib/supabase-timeouts';
 
 const RADIUS_KM = 80;
 const LAT_DELTA = RADIUS_KM / 111;
@@ -31,7 +32,7 @@ export async function GET(request: NextRequest) {
   const { user, error: authError } = await getApiUser(request);
   if (!user) return getApiAuthFailureResponse(authError);
 
-  const admin = createAdminClient();
+  const admin = createAdminClient({ timeoutMs: SUPABASE_INTERACTIVE_TIMEOUT_MS });
   const [{ data: owner, error: ownerError }, safety] = await Promise.all([
     admin.from('profiles').select('latitude, longitude, city').eq('id', user.id).single(),
     getUserSafetyState(admin, user.id),

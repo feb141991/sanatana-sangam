@@ -2,6 +2,7 @@ import { postSlackModerationReport, scheduleSlack } from '@/lib/slack-alerts';
 import { NextRequest, NextResponse } from 'next/server';
 import { createServerSupabaseClient } from '@/lib/supabase-server';
 import { createAdminClient } from '@/lib/supabase-admin';
+import { SUPABASE_INTERACTIVE_TIMEOUT_MS } from '@/lib/supabase-timeouts';
 
 /**
  * POST /api/live-darshan/report
@@ -39,7 +40,7 @@ export async function POST(req: NextRequest) {
   // Use service-role client so content_reports insert is not blocked by RLS.
   // Supabase postgrest-js v2 resolves .insert() to `never` for content_reports due to
   // deferred conditional types. Cast through unknown — runtime call is correct.
-  const admin = createAdminClient();
+  const admin = createAdminClient({ timeoutMs: SUPABASE_INTERACTIVE_TIMEOUT_MS });
   const insertPayload = {
     reported_by:       user.id,
     content_author_id: user.id, // no author user for a stream; reporter as placeholder

@@ -5,6 +5,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
 import { warmDiagnosticsForYear } from '@/lib/calendar/fixture-engine-hint';
 import { withCronTelemetry } from '@/lib/monitoring/with-cron-telemetry';
+import { SUPABASE_BATCH_TIMEOUT_MS, supabaseGlobalOptions } from '@/lib/supabase-timeouts';
 
 // ─── Warm Calendar Governance Diagnostics Cron ────────────────────────────
 // Schedule: daily (see vercel.json)
@@ -21,6 +22,7 @@ function adminSupabase() {
   return createClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
     process.env.SUPABASE_SERVICE_ROLE_KEY!,
+    supabaseGlobalOptions(SUPABASE_BATCH_TIMEOUT_MS),
   );
 }
 

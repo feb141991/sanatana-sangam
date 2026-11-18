@@ -5,6 +5,7 @@ import path from "path";
 import { createAdminClient } from "@/lib/supabase-admin";
 import { summarizeChatObservability, type ChatMonitoringEvent } from "@/lib/admin-ai-telemetry";
 import RagRetrievalClient, { type RetrievalEvent } from "./RagRetrievalClient";
+import { SUPABASE_CRON_TIMEOUT_MS } from '@/lib/supabase-timeouts';
 
 function readReportIfPresent(fileName: string): string | null {
   try {
@@ -17,7 +18,7 @@ function readReportIfPresent(fileName: string): string | null {
 }
 
 export default async function RagRetrievalPage() {
-  const adminSupabase = createAdminClient();
+  const adminSupabase = createAdminClient({ timeoutMs: SUPABASE_CRON_TIMEOUT_MS });
 
   let events: RetrievalEvent[] = [];
   let chatEvents: ChatMonitoringEvent[] = [];

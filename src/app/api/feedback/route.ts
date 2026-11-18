@@ -4,6 +4,7 @@ import { createAdminClient } from '@/lib/supabase-admin';
 import { rateLimitByIp, rejectLargeRequest } from '@/lib/api-security';
 import { postSlackModerationReport, scheduleSlack } from '@/lib/slack-alerts';
 import { parseFeedbackInput } from '@/lib/feedback-contract';
+import { SUPABASE_INTERACTIVE_TIMEOUT_MS } from '@/lib/supabase-timeouts';
 
 /**
  * Customer Feedback & App Review endpoint.
@@ -33,7 +34,7 @@ export async function POST(request: NextRequest) {
   }
 
   const { user } = await getApiUser(request);
-  const admin = createAdminClient();
+  const admin = createAdminClient({ timeoutMs: SUPABASE_INTERACTIVE_TIMEOUT_MS });
 
   // If user is authenticated, use user.id. If guest, attempt finding an official/system profile or first profile.
   let reporterId = user?.id;

@@ -4,6 +4,7 @@ import { assertNotBanned } from '@/lib/api-guards';
 import { rejectLargeRequest, rateLimitByIp } from '@/lib/api-security';
 import { parseMandaliPostInput } from '@/lib/mandali-write-contract';
 import { createAdminClient } from '@/lib/supabase-admin';
+import { SUPABASE_INTERACTIVE_TIMEOUT_MS } from '@/lib/supabase-timeouts';
 
 // Explicit return type is required here: without it, TS infers a widened
 // shape across these differently-keyed return-object literals where
@@ -16,7 +17,7 @@ async function authenticate(request: NextRequest): Promise<
 > {
   const { user, error: authError } = await getApiUser(request);
   if (!user) return { response: getApiAuthFailureResponse(authError) };
-  const admin = createAdminClient();
+  const admin = createAdminClient({ timeoutMs: SUPABASE_INTERACTIVE_TIMEOUT_MS });
   const banned = await assertNotBanned(admin, user.id);
   if (banned) return { response: banned };
   return { admin, user };

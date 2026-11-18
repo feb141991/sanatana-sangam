@@ -5,6 +5,7 @@ import { isCandidateResolverGloballyEnabled } from '@/lib/notification-candidate
 import { executeCandidateResolverPipeline } from '@/lib/notification-resolver-pipeline';
 import { reportResolverCrash, reportResolverRun } from '@/lib/notification-resolver-health';
 import { withCronTelemetry } from '@/lib/monitoring/with-cron-telemetry';
+import { SUPABASE_CRON_TIMEOUT_MS, supabaseGlobalOptions } from '@/lib/supabase-timeouts';
 
 // A run takes new users for 20 seconds and one save may run to the 8 second statement timeout.
 export const maxDuration = 60;
@@ -32,7 +33,7 @@ async function handleGET(request: Request) {
     return NextResponse.json({ error: 'Missing Supabase env vars' }, { status: 500 });
   }
 
-  const supabase = createClient(supabaseUrl, serviceRoleKey);
+  const supabase = createClient(supabaseUrl, serviceRoleKey, supabaseGlobalOptions(SUPABASE_CRON_TIMEOUT_MS));
   const url = new URL(request.url);
   const dryRun = url.searchParams.get('dryRun') === 'true' || url.searchParams.get('preview') === 'true';
   const batchLimit = Math.max(1, Math.min(1000, Number(url.searchParams.get('batchLimit') ?? 200) || 200));

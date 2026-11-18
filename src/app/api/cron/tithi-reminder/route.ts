@@ -8,6 +8,7 @@ import { OCCURRENCE_BACKED_TITHI_INDICES } from '@/lib/observance-notification-s
 import { getPanchangTimes, isInWindow } from '@/lib/panchang';
 import { unscheduledTithiReminder } from '@/lib/tithi-day-names';
 import { withCronTelemetry } from '@/lib/monitoring/with-cron-telemetry';
+import { SUPABASE_CRON_TIMEOUT_MS, supabaseGlobalOptions } from '@/lib/supabase-timeouts';
 
 // ─── Tithi Reminder Cron ──────────────────────────────────────────────────────
 // Schedule: 2 AM UTC + 8 AM UTC daily (catches 7 AM IST and ~9 AM for Europe).
@@ -38,7 +39,7 @@ async function handleGET(request: Request) {
     );
   }
 
-  const supabase = createClient(supabaseUrl, serviceRoleKey);
+  const supabase = createClient(supabaseUrl, serviceRoleKey, supabaseGlobalOptions(SUPABASE_CRON_TIMEOUT_MS));
   const { isDryRun, skipDelivery, disabledReason } = getNotificationSafetyState('tithi', request);
 
   const pipelineMode = getObservancePipelineMode('tithi');

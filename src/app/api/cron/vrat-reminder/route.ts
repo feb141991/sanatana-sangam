@@ -20,6 +20,7 @@ import {
 import { fetchIncompleteSeriesOccurrenceIds } from '@/lib/calendar/observance-series-eligibility';
 import { ownReading } from '@/lib/calendar/own-reading';
 import { withCronTelemetry } from '@/lib/monitoring/with-cron-telemetry';
+import { SUPABASE_CRON_TIMEOUT_MS, supabaseGlobalOptions } from '@/lib/supabase-timeouts';
 
 // ─── Vrat Reminder Cron ──────────────────────────────────────────────────────
 // Sends occurrence-backed reminders for reviewed recurring vrats. General
@@ -80,7 +81,7 @@ async function handleGET(request: Request) {
     return NextResponse.json({ error: 'Missing Supabase env vars' }, { status: 500 });
   }
 
-  const supabase = createClient(supabaseUrl, serviceRoleKey);
+  const supabase = createClient(supabaseUrl, serviceRoleKey, supabaseGlobalOptions(SUPABASE_CRON_TIMEOUT_MS));
   const { isDryRun, skipDelivery, disabledReason } = getNotificationSafetyState('vrat', request);
 
   const pipelineMode = getObservancePipelineMode('vrat');

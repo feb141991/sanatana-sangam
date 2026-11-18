@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { verifyAdminCookieAuth } from "@/lib/admin-auth";
 import { createAdminClient } from "@/lib/supabase-admin";
 import { calculateObservanceCandidateDiagnosticsForYear } from "@/lib/calendar/engine";
+import { SUPABASE_CRON_TIMEOUT_MS } from '@/lib/supabase-timeouts';
 
 // GET /api/admin/calendar-governance/integrity
 export async function GET(request: NextRequest) {
@@ -15,7 +16,7 @@ export async function GET(request: NextRequest) {
   const slug = searchParams.get("slug");
   const findingId = searchParams.get("id");
 
-  const supabase = createAdminClient();
+  const supabase = createAdminClient({ timeoutMs: SUPABASE_CRON_TIMEOUT_MS });
 
   try {
     let query = (supabase.from("calendar_integrity_findings") as any)
@@ -89,7 +90,7 @@ export async function POST(request: NextRequest) {
 
   const body = await request.json().catch(() => null);
   const action = body?.action; // "resolve" | "resolve_all" | "unresolve" | "diagnose"
-  const supabase = createAdminClient();
+  const supabase = createAdminClient({ timeoutMs: SUPABASE_CRON_TIMEOUT_MS });
 
   try {
     if (action === "resolve" && body?.id) {

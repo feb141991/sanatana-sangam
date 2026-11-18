@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { normalizeContentLanguage } from '@/lib/language-runtime';
 import { createAdminClient } from '@/lib/supabase-admin';
 import { getDailyFallbackQuiz } from '@/lib/quiz-fallback';
+import { SUPABASE_INTERACTIVE_TIMEOUT_MS } from '@/lib/supabase-timeouts';
 
 export async function GET(req: NextRequest) {
   const { searchParams } = new URL(req.url);
@@ -14,7 +15,7 @@ export async function GET(req: NextRequest) {
   const requestedLanguage = normalizeContentLanguage(rawLanguage);
   
   // 1. Look up in DB using Admin Client
-  const supabase = createAdminClient();
+  const supabase = createAdminClient({ timeoutMs: SUPABASE_INTERACTIVE_TIMEOUT_MS });
   const { data } = await supabase
     .from('daily_quiz' as unknown as 'quiz_responses')
     .select('id, question, options, answer_index, explanation, fact, source, tradition, date')

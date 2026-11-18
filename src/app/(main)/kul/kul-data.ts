@@ -1,5 +1,6 @@
 import { redirect } from 'next/navigation';
 import { createServerSupabaseClient } from '@/lib/supabase-server';
+import { SUPABASE_INTERACTIVE_TIMEOUT_MS } from '@/lib/supabase-timeouts';
 
 export async function getKulPageData() {
   const supabase = await createServerSupabaseClient();
@@ -19,7 +20,7 @@ export async function getKulPageData() {
   // requires profiles.kul_id to be set (auth_kul_id()), which creates a catch-22.
   if (!kulId) {
     const { createServiceRoleSupabaseClient } = await import('@/lib/admin');
-    const adminSupabase = createServiceRoleSupabaseClient();
+    const adminSupabase = createServiceRoleSupabaseClient({ timeoutMs: SUPABASE_INTERACTIVE_TIMEOUT_MS });
     
     const { data: membership } = await adminSupabase
       .from('kul_members')
@@ -45,7 +46,7 @@ export async function getKulPageData() {
 
   if (kulId) {
     const { createServiceRoleSupabaseClient } = await import('@/lib/admin');
-    const adminSupabase = createServiceRoleSupabaseClient();
+    const adminSupabase = createServiceRoleSupabaseClient({ timeoutMs: SUPABASE_INTERACTIVE_TIMEOUT_MS });
 
     const [kulRes, membersRes, tasksRes, msgsRes, familyRes, eventsRes] = await Promise.all([
       adminSupabase.from('kuls').select('id, name, invite_code, avatar_emoji, cover_url, created_by, created_at').eq('id', kulId).maybeSingle(),

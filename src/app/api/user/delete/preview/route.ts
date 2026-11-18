@@ -3,6 +3,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { getApiAuthFailureResponse, getApiUser } from '@/lib/api-auth';
 import { createServiceRoleSupabaseClient } from '@/lib/admin';
 import { buildDeletionPreview, type DeletionPreview } from '@/lib/account-deletion-preview';
+import { SUPABASE_CRON_TIMEOUT_MS } from '@/lib/supabase-timeouts';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
@@ -28,7 +29,7 @@ export async function GET(req: NextRequest) {
     return getApiAuthFailureResponse(authError);
   }
 
-  const result = await buildDeletionPreview(supabase, createServiceRoleSupabaseClient(), user.id);
+  const result = await buildDeletionPreview(supabase, createServiceRoleSupabaseClient({ timeoutMs: SUPABASE_CRON_TIMEOUT_MS }), user.id);
   if (!result.ok) {
     return NextResponse.json(
       { success: false, error: result.error },

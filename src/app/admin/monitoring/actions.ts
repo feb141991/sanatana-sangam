@@ -4,6 +4,7 @@ import { cookies } from 'next/headers';
 import { createAdminClient } from '@/lib/supabase-admin';
 import { verifyAdminToken, ADMIN_COOKIE } from '@/lib/admin-auth';
 import { revalidatePath } from 'next/cache';
+import { SUPABASE_CRON_TIMEOUT_MS } from '@/lib/supabase-timeouts';
 
 export type ReportStatus = 'pending' | 'reviewed' | 'actioned' | 'dismissed';
 
@@ -24,7 +25,7 @@ export async function resolveContentReport(
     throw new Error('Forbidden');
   }
 
-  const adminSupabase = createAdminClient();
+  const adminSupabase = createAdminClient({ timeoutMs: SUPABASE_CRON_TIMEOUT_MS });
   const updatePayload: { status: ReportStatus; admin_note?: string | null } = { status };
   if (adminNote !== undefined) {
     updatePayload.admin_note = adminNote;

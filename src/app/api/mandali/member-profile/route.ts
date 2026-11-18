@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { getApiAuthFailureResponse, getApiUser } from '@/lib/api-auth';
 import { createAdminClient } from '@/lib/supabase-admin';
 import { SACRED_RELICS } from '@/lib/relics';
+import { SUPABASE_INTERACTIVE_TIMEOUT_MS } from '@/lib/supabase-timeouts';
 
 type ProfileRow = {
   id: string;
@@ -44,7 +45,7 @@ export async function GET(request: NextRequest) {
   const id = new URL(request.url).searchParams.get('id');
   if (!id) return NextResponse.json({ error: 'id is required.' }, { status: 400 });
 
-  const admin = createAdminClient();
+  const admin = createAdminClient({ timeoutMs: SUPABASE_INTERACTIVE_TIMEOUT_MS });
   const profileQuery = await admin.from('profiles').select(PUBLIC_PROFILE_FIELDS).eq('id', id).maybeSingle();
   const data = profileQuery.data as ProfileRow | null;
   const error = profileQuery.error;

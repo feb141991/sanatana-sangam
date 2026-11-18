@@ -5,6 +5,7 @@ import { getLocalDateIso, isValidTimeZone } from '@/lib/sacred-time';
 import { produceSankalpaMidpointCandidate } from '@/lib/sankalpa-midpoint-candidate';
 import type { NotificationCandidateInsert } from '@/types/database';
 import { withCronTelemetry } from '@/lib/monitoring/with-cron-telemetry';
+import { SUPABASE_CRON_TIMEOUT_MS, supabaseGlobalOptions } from '@/lib/supabase-timeouts';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
@@ -77,7 +78,7 @@ async function handleGET(request: Request) {
     return NextResponse.json({ error: 'Missing Supabase environment' }, { status: 500 });
   }
 
-  const supabase = createClient(supabaseUrl, serviceRoleKey);
+  const supabase = createClient(supabaseUrl, serviceRoleKey, supabaseGlobalOptions(SUPABASE_CRON_TIMEOUT_MS));
   const now = new Date();
 
   try {

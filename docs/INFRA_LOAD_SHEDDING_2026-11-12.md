@@ -157,11 +157,32 @@ group by 1 order by max_ms desc;
 `timestamp` is when the row was written (the end of the run), so a run started at `timestamp - latency_ms`; two runs overlapped if their intervals do.
 
 **Side effects to know about.**
-* Roughly 35 rows a day more in `monitoring_events` (plus slow or failed runs of the seven frequent routes). The table has 2,774 rows (4.8 MB) and
-  **no retention job**: migration `20261102150000` unscheduled the purge. Growth is small, but nothing removes the rows.
+* Roughly 35 rows a day more in `monitoring_events` (plus slow or failed runs of the seven frequent routes). The table has 3,278 rows (4.8 MB) and
+  **no retention job, by decision**: the founder unscheduled the purge on 2026-11-01 (migration `20261102150000`) because the table holds the only record of AI-provider
+  usage, and asked for a daily rollup before any raw-row deletion is scheduled again. No purge is proposed here; the rollup is the prerequisite.
 * The admin matrix reads the newest 1,000 `domain = 'cron'` rows. At the new rate that is about 25 days, so a monthly cron (`calendar-health`,
   `verify-festival-dates`) can fall out of the matrix between runs. The dashboard query was not changed.
 * Two route tests (`kul-family-remembrance`, `sanskara-reminders`) count the Supabase clients a route creates; they now mock the recorder, because
   the duration write is not what they are about.
 
 **Not done.** Nothing is deployed, so there is no data yet. The decision on a `service_role` statement timeout waits for a few days of it.
+
+## 9. Closing the remaining items (2026-11-18)
+
+* **Every Supabase client in `src` is now bounded**, except the send log (`notification-delivery-audit.ts`, deliberately; see its comment). About 120 call sites: 10 s for server-rendered pages and
+  app-facing routes; 55 s for crons, the admin console, the `user`/`calendar`/`ai` routes and the shared libraries (they are also used by crons); 125 s for the 300 s crons. 32 crons that built their own
+  service-role client with `createClient` now use `supabaseGlobalOptions`. A limit applies to one HTTP request, not to a whole route, so a route that makes many short requests is unaffected.
+* **Guard:** `src/lib/supabase-timeouts-reach.test.ts` scans all of `src` and fails on any unbounded client that is not listed with a reason.
+* **Run in a real Next server** (`next dev`, dummy credentials, a fake Supabase that logs every request):
+
+| Case | Result |
+|---|---|
+| Signed-in page, profile reads fine | 1 read, 0 writes, the person's tradition rendered |
+| Profile read fails with a 500 | error page, 0 writes to `profiles`, no sign-out redirect (HTTP status is 200: Next streams the error UI) |
+| Profile really missing | 1 insert with `Prefer: resolution=ignore-duplicates` |
+| Missing, then a conflict | 1 insert, then a re-read; the existing row is used |
+| Profile read hangs | ends at 10.09 s with exactly 1 request received (4 would mean retries) |
+| Cron run that fails (500) | exactly 1 P1 row, no second row after 9 s |
+
+* **Not done, by decision:** a `monitoring_events` purge (section 8). **Not done, not requested:** the Native client, the compute upgrade, a `service_role` statement timeout (wait for duration data).
+* **Not verified:** production, a live deploy, a 5xx run's Slack path (no webhook was configured; the absence of a second row is the evidence), and the Android or iOS apps.

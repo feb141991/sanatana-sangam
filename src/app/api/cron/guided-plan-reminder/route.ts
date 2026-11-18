@@ -6,6 +6,7 @@ import { enqueueNotificationSchedule } from '@/lib/notification-schedule-queue';
 import type { NotificationScheduleDraft } from '@/lib/notification-schedule-queue';
 import { getPlanById } from '@/lib/guided-paths';
 import { withCronTelemetry } from '@/lib/monitoring/with-cron-telemetry';
+import { SUPABASE_CRON_TIMEOUT_MS, supabaseGlobalOptions } from '@/lib/supabase-timeouts';
 
 // ─── Guided Plan Milestone Reminder Cron ─────────────────────────────────────
 // Schedule: runs daily at 6 AM UTC.
@@ -32,7 +33,7 @@ async function handleGET(request: Request) {
     return NextResponse.json({ error: 'Missing env vars' }, { status: 500 });
   }
 
-  const supabase = createClient(supabaseUrl, serviceRoleKey);
+  const supabase = createClient(supabaseUrl, serviceRoleKey, supabaseGlobalOptions(SUPABASE_CRON_TIMEOUT_MS));
   const safetyState = getNotificationSafetyState('guided-plan', request);
   const now      = new Date();
 

@@ -5,6 +5,7 @@ import { createServerSupabaseClient } from '@/lib/supabase-server';
 import { createServiceRoleSupabaseClient } from '@/lib/admin';
 import { buildDeletionPreview } from '@/lib/account-deletion-preview';
 import DeleteAccountClient from './DeleteAccountClient';
+import { SUPABASE_INTERACTIVE_TIMEOUT_MS } from '@/lib/supabase-timeouts';
 
 export default async function DeleteAccountPage() {
   const supabase = await createServerSupabaseClient();
@@ -16,7 +17,7 @@ export default async function DeleteAccountPage() {
   // the same numbers, reasons and Kul warning. A failed read renders the
   // "couldn't load your summary" state, never a zero-filled one.
   const [previewResult, { data: profileRow }, { data: firstEntry }, { data: lastEntry }] = await Promise.all([
-    buildDeletionPreview(supabase, createServiceRoleSupabaseClient(), user.id),
+    buildDeletionPreview(supabase, createServiceRoleSupabaseClient({ timeoutMs: SUPABASE_INTERACTIVE_TIMEOUT_MS }), user.id),
     supabase.from('profiles').select('id, tradition').eq('id', user.id).maybeSingle(),
     supabase
       .from('journal_entries')

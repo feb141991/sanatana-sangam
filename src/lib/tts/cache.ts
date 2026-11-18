@@ -1,6 +1,7 @@
 import crypto from 'crypto';
 import { createAdminClient } from '@/lib/supabase-admin';
 import { emitEvent } from '@/lib/monitoring/events';
+import { SUPABASE_CRON_TIMEOUT_MS } from '@/lib/supabase-timeouts';
 
 // Interim in-memory cache for TTS audio buffers.
 // In a serverless environment (Vercel), this will only persist for the life of the lambda execution.
@@ -72,7 +73,7 @@ function bufferToBase64(buffer: ArrayBuffer | Uint8Array): string {
  */
 export async function fetchFromStorage(key: string): Promise<string | null> {
   try {
-    const supabase = createAdminClient();
+    const supabase = createAdminClient({ timeoutMs: SUPABASE_CRON_TIMEOUT_MS });
     const path = getStoragePath(key);
     
     const { data, error } = await supabase.storage
@@ -108,7 +109,7 @@ export async function fetchFromStorage(key: string): Promise<string | null> {
  */
 export async function uploadToStorage(key: string, audioBase64: string): Promise<void> {
   try {
-    const supabase = createAdminClient();
+    const supabase = createAdminClient({ timeoutMs: SUPABASE_CRON_TIMEOUT_MS });
     const path = getStoragePath(key);
     
     // Convert base64 to buffer

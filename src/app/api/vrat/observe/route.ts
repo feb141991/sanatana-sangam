@@ -5,6 +5,7 @@ import { localSpiritualDate } from "@/lib/sacred-time";
 import { createServiceRoleSupabaseClient } from "@/lib/admin";
 import { UUID_REGEX } from "@/lib/vrat-observation";
 import { resolveObservableVratOccurrence } from "@/lib/calendar/vrat-observable-resolver";
+import { SUPABASE_INTERACTIVE_TIMEOUT_MS } from '@/lib/supabase-timeouts';
 
 // ── GET /api/vrat/observe?occurrence_id=X or ?vrat_id=X ──────────────────────
 // Returns observation state strictly for the authenticated user.
@@ -158,7 +159,7 @@ export async function POST(req: NextRequest) {
   }
 
   // Execute internal service-role transaction RPC
-  const adminClient = createServiceRoleSupabaseClient();
+  const adminClient = createServiceRoleSupabaseClient({ timeoutMs: SUPABASE_INTERACTIVE_TIMEOUT_MS });
   const { data: rpcResult, error: rpcErr } = await adminClient.rpc("record_vrat_observation", {
     p_user_id: user.id,
     p_occurrence_id: occurrence_id,

@@ -5,6 +5,7 @@ import { rejectLargeRequest, rateLimitByIp } from '@/lib/api-security';
 import { parseMandaliCommentInput, parseMandaliCommentEditInput, parseMandaliCommentDeleteInput } from '@/lib/mandali-write-contract';
 import { loadPostComments, loadSingleComment } from '@/lib/mandali-data-server';
 import { createAdminClient } from '@/lib/supabase-admin';
+import { SUPABASE_INTERACTIVE_TIMEOUT_MS } from '@/lib/supabase-timeouts';
 
 // Bounded, keyset-paginated comment thread for one post -- the "expand"
 // path in the paginated Mandali feed DTO, which ships only a 2-comment
@@ -49,7 +50,7 @@ export async function POST(request: NextRequest) {
   if (rejected) return rejected;
   const { user, error: authError } = await getApiUser(request);
   if (!user) return getApiAuthFailureResponse(authError);
-  const admin = createAdminClient();
+  const admin = createAdminClient({ timeoutMs: SUPABASE_INTERACTIVE_TIMEOUT_MS });
   const banned = await assertNotBanned(admin, user.id);
   if (banned) return banned;
   const input = parseMandaliCommentInput(await request.json().catch(() => null));
@@ -119,7 +120,7 @@ export async function PATCH(request: NextRequest) {
   if (rejected) return rejected;
   const { user, error: authError } = await getApiUser(request);
   if (!user) return getApiAuthFailureResponse(authError);
-  const admin = createAdminClient();
+  const admin = createAdminClient({ timeoutMs: SUPABASE_INTERACTIVE_TIMEOUT_MS });
   const banned = await assertNotBanned(admin, user.id);
   if (banned) return banned;
   const input = parseMandaliCommentEditInput(await request.json().catch(() => null));
@@ -143,7 +144,7 @@ export async function DELETE(request: NextRequest) {
   if (rejected) return rejected;
   const { user, error: authError } = await getApiUser(request);
   if (!user) return getApiAuthFailureResponse(authError);
-  const admin = createAdminClient();
+  const admin = createAdminClient({ timeoutMs: SUPABASE_INTERACTIVE_TIMEOUT_MS });
   const banned = await assertNotBanned(admin, user.id);
   if (banned) return banned;
   const input = parseMandaliCommentDeleteInput(await request.json().catch(() => null));

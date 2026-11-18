@@ -3,6 +3,7 @@ import { NextResponse } from 'next/server';
 import { createServiceRoleSupabaseClient } from '@/lib/admin';
 import { hashEmailAddress } from '@/lib/email-outbox';
 import { readResendSuppressionEvent, verifyResendWebhookSignature } from '@/lib/resend-webhook';
+import { SUPABASE_INTERACTIVE_TIMEOUT_MS } from '@/lib/supabase-timeouts';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
@@ -79,7 +80,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: 'Could not process email event' }, { status: 503 });
   }
 
-  const { data, error } = await createServiceRoleSupabaseClient().rpc('process_resend_email_suppression_event', {
+  const { data, error } = await createServiceRoleSupabaseClient({ timeoutMs: SUPABASE_INTERACTIVE_TIMEOUT_MS }).rpc('process_resend_email_suppression_event', {
     p_event_id: headers.id,
     p_event_type: event.eventType,
     p_suppression_reason: event.reason,

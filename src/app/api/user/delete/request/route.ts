@@ -7,6 +7,7 @@ import { describeDeletionFeedback } from '@/lib/account-deletion-reasons';
 import { createServiceRoleSupabaseClient } from '@/lib/admin';
 import { shouldUseVercelWorkflowRuntime } from '@/lib/workflow-runtime';
 import { accountDeletionCooloffWorkflow } from '@/workflows/account-deletion';
+import { SUPABASE_CRON_TIMEOUT_MS } from '@/lib/supabase-timeouts';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
@@ -56,7 +57,7 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  const adminSupabase = createServiceRoleSupabaseClient();
+  const adminSupabase = createServiceRoleSupabaseClient({ timeoutMs: SUPABASE_CRON_TIMEOUT_MS });
 
   // 1. Immediately revoke push tokens for this user so device push notifications
   // cease today across all background crons and queues.

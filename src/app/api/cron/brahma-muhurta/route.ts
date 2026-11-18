@@ -4,6 +4,7 @@ import { emitEvent } from '@/lib/monitoring/events';
 import { getLocalDateIso, isHourInQuietWindow, getLocalHour, resolveTimeZone } from '@/lib/sacred-time';
 import { getNextBrahmaMuhurtaInstant } from '@/lib/panchang';
 import { withCronTelemetry } from '@/lib/monitoring/with-cron-telemetry';
+import { SUPABASE_CRON_TIMEOUT_MS, supabaseGlobalOptions } from '@/lib/supabase-timeouts';
 
 // ─── Brahma Muhurta Sacred Alert Enqueuer ────────────────────────────────────
 //
@@ -70,7 +71,7 @@ async function handleGET(request: Request) {
     );
   }
 
-  const supabase = createClient(supabaseUrl, serviceRoleKey);
+  const supabase = createClient(supabaseUrl, serviceRoleKey, supabaseGlobalOptions(SUPABASE_CRON_TIMEOUT_MS));
   const now = new Date();
 
   try {

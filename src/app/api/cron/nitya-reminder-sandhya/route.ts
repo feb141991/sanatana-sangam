@@ -7,6 +7,7 @@ import { getRoutinePipelineMode } from '@/lib/notification-candidate-pipeline-mo
 import { produceSandhyaNityaCandidate } from '@/lib/nitya-candidate-producer';
 import type { NotificationCandidateInsert } from '@/types/database';
 import { withCronTelemetry } from '@/lib/monitoring/with-cron-telemetry';
+import { SUPABASE_CRON_TIMEOUT_MS, supabaseGlobalOptions } from '@/lib/supabase-timeouts';
 
 // ─── Nitya Karma Sandhya Reminder Enqueuer Cron ─────────────────────────────
 // Schedule: runs daily (e.g. 1:00 PM UTC ≈ 6:30 PM IST).
@@ -66,7 +67,7 @@ async function handleGET(request: Request) {
     return NextResponse.json({ error: "Missing Supabase env vars" }, { status: 500 });
   }
 
-  const supabase = createClient(supabaseUrl, serviceRoleKey);
+  const supabase = createClient(supabaseUrl, serviceRoleKey, supabaseGlobalOptions(SUPABASE_CRON_TIMEOUT_MS));
   const now      = new Date();
 
   try {

@@ -13,6 +13,7 @@ import {
   getScheduledNotificationActionPath,
 } from "@/lib/notification-delivery-policy";
 import { withCronTelemetry } from '@/lib/monitoring/with-cron-telemetry';
+import { SUPABASE_CRON_TIMEOUT_MS, supabaseGlobalOptions } from '@/lib/supabase-timeouts';
 
 // ─── Notification Dispatcher Cron ───────────────────────────────────────────
 // Schedule: every 10 minutes, triggered by a Supabase pg_cron job (via
@@ -58,7 +59,7 @@ async function handleGET(request: Request) {
     return NextResponse.json({ error: "Missing Supabase env vars" }, { status: 500 });
   }
 
-  const supabase = createClient(supabaseUrl, serviceRoleKey);
+  const supabase = createClient(supabaseUrl, serviceRoleKey, supabaseGlobalOptions(SUPABASE_CRON_TIMEOUT_MS));
   const now      = new Date();
   const nowIso   = now.toISOString();
   const twoHoursAgoIso = new Date(now.getTime() - 2 * 60 * 60 * 1000).toISOString();

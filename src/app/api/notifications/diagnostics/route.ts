@@ -3,6 +3,7 @@ import { createServerSupabaseClient } from '@/lib/supabase-server';
 import { createServiceRoleSupabaseClient } from '@/lib/admin';
 import { canSendPush } from '@/lib/push-server';
 import { getDisabledNotificationTypes, getNotificationSafetyState } from '@/lib/notification-safety';
+import { SUPABASE_INTERACTIVE_TIMEOUT_MS } from '@/lib/supabase-timeouts';
 
 // --- Notification Diagnostics Endpoint ---------------------------------------
 // GET /api/notifications/diagnostics
@@ -39,7 +40,7 @@ export async function GET(request: Request) {
   // -- 2. This user's registered Expo push tokens (native app) --------------
   let tokenCount = 0;
   try {
-    const serviceSupabase = createServiceRoleSupabaseClient();
+    const serviceSupabase = createServiceRoleSupabaseClient({ timeoutMs: SUPABASE_INTERACTIVE_TIMEOUT_MS });
     const { count, error } = await serviceSupabase
       .from('push_tokens')
       .select('id', { count: 'exact', head: true })
@@ -83,7 +84,7 @@ export async function GET(request: Request) {
 
   // -- 4. DB: Can we reach the notifications table? --------------------------
   try {
-    const serviceSupabase = createServiceRoleSupabaseClient();
+    const serviceSupabase = createServiceRoleSupabaseClient({ timeoutMs: SUPABASE_INTERACTIVE_TIMEOUT_MS });
 
     // Check if notification_key column exists (added in migration-v18)
     const { data: colRows, error: colError } = await serviceSupabase
@@ -122,7 +123,7 @@ export async function GET(request: Request) {
   }
 
   try {
-    const serviceSupabase = createServiceRoleSupabaseClient();
+    const serviceSupabase = createServiceRoleSupabaseClient({ timeoutMs: SUPABASE_INTERACTIVE_TIMEOUT_MS });
     const { count, error } = await serviceSupabase
       .from('notification_deliveries')
       .select('id', { count: 'exact', head: true })
@@ -162,7 +163,7 @@ export async function GET(request: Request) {
 
   // -- 6. DB: Try inserting a real in-app notification ------------------------
   try {
-    const serviceSupabase = createServiceRoleSupabaseClient();
+    const serviceSupabase = createServiceRoleSupabaseClient({ timeoutMs: SUPABASE_INTERACTIVE_TIMEOUT_MS });
     const { error: insertError } = await serviceSupabase
       .from('notifications')
       .insert({

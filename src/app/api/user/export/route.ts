@@ -2,6 +2,7 @@ import { NextResponse, NextRequest } from 'next/server';
 import { getApiAuthFailureResponse, getApiUser } from '@/lib/api-auth';
 import { createAdminClient } from '@/lib/supabase-admin';
 import { describeExport, readAllRows, readExportSources, USER_EXPORT_SOURCES, type ExportIncomplete } from '@/lib/user-data-export';
+import { SUPABASE_CRON_TIMEOUT_MS } from '@/lib/supabase-timeouts';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
@@ -20,7 +21,7 @@ export async function GET(request: NextRequest) {
     return getApiAuthFailureResponse(authError);
   }
 
-  const admin = createAdminClient();
+  const admin = createAdminClient({ timeoutMs: SUPABASE_CRON_TIMEOUT_MS });
   const read = (table: string, orderBy: Array<string | { column: string; ascending: boolean }>, select?: string) =>
     readAllRows(admin, { table, userColumns: ['user_id'], orderBy, select }, user.id);
 

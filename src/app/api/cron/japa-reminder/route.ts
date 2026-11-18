@@ -13,6 +13,7 @@ import {
 } from '@/lib/japa-candidate-producer';
 import type { NotificationCandidateInsert } from '@/types/database';
 import { withCronTelemetry } from '@/lib/monitoring/with-cron-telemetry';
+import { SUPABASE_CRON_TIMEOUT_MS, supabaseGlobalOptions } from '@/lib/supabase-timeouts';
 
 export const dynamic = 'force-dynamic';
 
@@ -69,7 +70,7 @@ async function handleGET(request: Request) {
   }
 
   const { isDryRun, skipDelivery, disabledReason } = getNotificationSafetyState('japa', request);
-  const supabase = createClient(supabaseUrl, serviceRoleKey);
+  const supabase = createClient(supabaseUrl, serviceRoleKey, supabaseGlobalOptions(SUPABASE_CRON_TIMEOUT_MS));
   const now = new Date();
 
   try {

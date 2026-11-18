@@ -4,6 +4,7 @@ import { checkDurableRateLimit, clientIp, rejectLargeRequest } from '@/lib/api-s
 import { createServiceRoleSupabaseClient } from '@/lib/admin';
 import { escapeEmailHtml } from '@/lib/email';
 import { boundedText, isValidIanaTimezone, normalizeWaitlistEmail } from '@/lib/early-access-policy';
+import { SUPABASE_INTERACTIVE_TIMEOUT_MS } from '@/lib/supabase-timeouts';
 
 // ─── /api/waitlist ─────────────────────────────────────────────────────────────
 // GET  — returns { count: number } (waitlist size for the landing page counter)
@@ -16,7 +17,7 @@ export const dynamic = 'force-dynamic';
 // Lazily initialized so route imports remain safe during builds without env vars.
 let _sb: ReturnType<typeof createServiceRoleSupabaseClient> | undefined;
 function db() {
-  return (_sb ??= createServiceRoleSupabaseClient());
+  return (_sb ??= createServiceRoleSupabaseClient({ timeoutMs: SUPABASE_INTERACTIVE_TIMEOUT_MS }));
 }
 
 const BASE_URL = process.env.NEXT_PUBLIC_APP_URL ?? 'https://www.shoonaya.com';

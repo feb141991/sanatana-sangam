@@ -13,6 +13,7 @@ import {
 } from '@/lib/kul-family-remembrance-candidate';
 import { readPitruPakshaChoices } from '@/lib/kul-pitru-paksha';
 import { withCronTelemetry } from '@/lib/monitoring/with-cron-telemetry';
+import { SUPABASE_CRON_TIMEOUT_MS, supabaseGlobalOptions } from '@/lib/supabase-timeouts';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -135,7 +136,7 @@ async function handleGET(request: Request) {
   const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!url || !serviceKey) return NextResponse.json({ error: 'Missing Supabase environment' }, { status: 500 });
 
-  const supabase = createClient(url, serviceKey);
+  const supabase = createClient(url, serviceKey, supabaseGlobalOptions(SUPABASE_CRON_TIMEOUT_MS));
   try {
     const profiles = await readOptedInProfiles(supabase);
     if (profiles.length === 0) {

@@ -1,5 +1,6 @@
 import { postSlackOperationalAlert, scheduleSlack } from '@/lib/slack-alerts';
 import { createAdminClient } from '@/lib/supabase-admin';
+import { SUPABASE_CRON_TIMEOUT_MS } from '@/lib/supabase-timeouts';
 
 export type SeverityLevel = 'P0' | 'P1' | 'P2' | 'P3';
 export type DomainCategory = 'app' | 'ai' | 'tts' | 'translation' | 'auth' | 'notifications' | 'cron' | 'storage';
@@ -34,7 +35,7 @@ async function flushToSupabase() {
   if (batch.length === 0) return;
 
   try {
-    const supabase = createAdminClient();
+    const supabase = createAdminClient({ timeoutMs: SUPABASE_CRON_TIMEOUT_MS });
     const monitoringTable = supabase.from('monitoring_events' as never) as unknown as {
       insert: (values: MonitoringEvent[]) => PromiseLike<{ error: { code?: string; message: string } | null }>;
     };

@@ -3,6 +3,7 @@ import { createServiceRoleSupabaseClient } from '@/lib/admin';
 import { getApiAuthFailureResponse, getApiUser } from '@/lib/api-auth';
 import { getNextLocalHourUtc, resolveTimeZone } from '@/lib/sacred-time';
 import { enqueueNotificationSchedule } from '@/lib/notification-schedule-queue';
+import { SUPABASE_INTERACTIVE_TIMEOUT_MS } from '@/lib/supabase-timeouts';
 
 // ─── Achievement Milestone Notification ───────────────────────────────────────
 // Called by JapaClient after saving a session when streak or total session count
@@ -72,7 +73,7 @@ export async function POST(request: NextRequest) {
   const notificationKey = `milestone:${type}:${threshold}`;
   const actionUrl       = '/my-progress';
 
-  const serviceSupabase = createServiceRoleSupabaseClient();
+  const serviceSupabase = createServiceRoleSupabaseClient({ timeoutMs: SUPABASE_INTERACTIVE_TIMEOUT_MS });
   const bodyText = `${copy.body} Fellow Shoonyas celebrate with you!`;
   const { data: profile, error: profileError } = await serviceSupabase
     .from('profiles')

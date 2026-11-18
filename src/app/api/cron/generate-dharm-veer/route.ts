@@ -13,6 +13,7 @@ import { dharamVeerRetriever } from '@/lib/ai/retrieval';
 import { HERO_SEEDS } from '@/lib/dharm-veer-seeds';
 import { DHARM_VEER_RUNWAY, evaluateDharmVeerRunway } from '@/lib/content-job-policy';
 import { withCronTelemetry } from '@/lib/monitoring/with-cron-telemetry';
+import { SUPABASE_CRON_TIMEOUT_MS, supabaseGlobalOptions } from '@/lib/supabase-timeouts';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
@@ -33,7 +34,7 @@ async function handleGET(request: Request) {
     return NextResponse.json({ error: 'Missing Supabase configuration' }, { status: 500 });
   }
 
-  const supabase = createClient(supabaseUrl, serviceRoleKey);
+  const supabase = createClient(supabaseUrl, serviceRoleKey, supabaseGlobalOptions(SUPABASE_CRON_TIMEOUT_MS));
 
   try {
     const { count: approvedCount, error: countError } = await supabase

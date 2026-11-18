@@ -2,6 +2,7 @@ import { createServiceRoleSupabaseClient } from '@/lib/admin';
 import { revokeAppleAuthorizationForUser } from '@/lib/apple-auth-service';
 import { enqueueDeletionCompletedNotice } from '@/lib/account-deletion-notices';
 import { ACCOUNT_DELETION_COOL_OFF_DAYS, purgeAfterFromRequestedAt } from '@/lib/account-deletion-policy';
+import { SUPABASE_CRON_TIMEOUT_MS } from '@/lib/supabase-timeouts';
 
 export { DELETION_REASONS } from '@/lib/account-deletion-reasons';
 export { ACCOUNT_DELETION_COOL_OFF_DAYS, purgeAfterFromRequestedAt } from '@/lib/account-deletion-policy';
@@ -13,7 +14,7 @@ export { ACCOUNT_DELETION_COOL_OFF_DAYS, purgeAfterFromRequestedAt } from '@/lib
 type PendingDeletionRow = { id: string; deletion_requested_at: string };
 
 export async function purgeDeletedAccountById(userId: string, expectedDeletionRequestedAt?: string) {
-  const admin = createServiceRoleSupabaseClient();
+  const admin = createServiceRoleSupabaseClient({ timeoutMs: SUPABASE_CRON_TIMEOUT_MS });
 
   let query = admin
     .from('profiles')
@@ -36,7 +37,7 @@ export async function purgeDeletedAccountById(userId: string, expectedDeletionRe
 }
 
 export async function purgeDueDeletedAccounts({ dryRun = false } = {}) {
-  const admin = createServiceRoleSupabaseClient();
+  const admin = createServiceRoleSupabaseClient({ timeoutMs: SUPABASE_CRON_TIMEOUT_MS });
   const cutoff = new Date(Date.now() - ACCOUNT_DELETION_COOL_OFF_DAYS * 24 * 60 * 60 * 1000).toISOString();
 
   const { data: pending, error: queryError } = await admin
@@ -149,7 +150,7 @@ async function deleteUserStorageObjects(admin: StorageAdmin, userId: string) {
 }
 
 async function hardDeleteAccount(userId: string): Promise<{ id: string; success: boolean; error?: string }> {
-  const admin = createServiceRoleSupabaseClient();
+  const admin = createServiceRoleSupabaseClient({ timeoutMs: SUPABASE_CRON_TIMEOUT_MS });
   let accountEmail: string | null = null;
   try {
     const { data: authUser } = await admin.auth.admin.getUserById(userId);

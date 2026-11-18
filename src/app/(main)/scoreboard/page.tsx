@@ -1,6 +1,7 @@
 import ScoreboardClient from './ScoreboardClient';
 import { createServerSupabaseClient } from '@/lib/supabase-server';
 import { createAdminClient } from '@/lib/supabase-admin';
+import { SUPABASE_INTERACTIVE_TIMEOUT_MS } from '@/lib/supabase-timeouts';
 
 const RANK_META = {
   Seeker:  { emoji: '🌱', text: '#7aab7a', desc: 'Beginning the journey' },
@@ -98,7 +99,7 @@ function toLeaderboardUsers(rows: unknown): LeaderboardUser[] {
 
 export default async function ScoreboardPage() {
   const supabase = await createServerSupabaseClient();
-  const admin = createAdminClient();
+  const admin = createAdminClient({ timeoutMs: SUPABASE_INTERACTIVE_TIMEOUT_MS });
 
   const baseSelect = 'id, username, avatar_url, seva_score, weekly_seva, monthly_seva, active_symbol_id';
   const [

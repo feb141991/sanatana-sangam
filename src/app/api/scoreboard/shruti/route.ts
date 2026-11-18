@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createAdminClient } from '@/lib/supabase-admin';
 import { getApiAuthFailureResponse, getApiUser } from '@/lib/api-auth';
+import { SUPABASE_INTERACTIVE_TIMEOUT_MS } from '@/lib/supabase-timeouts';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
@@ -23,7 +24,7 @@ export async function GET(request: NextRequest) {
   try {
     const { user, error: authError } = await getApiUser(request);
     if (!user) return getApiAuthFailureResponse(authError);
-    const admin = createAdminClient();
+    const admin = createAdminClient({ timeoutMs: SUPABASE_INTERACTIVE_TIMEOUT_MS });
     const { data, error } = await admin
       .from('pathshala_recitation_stats')
       .select(`

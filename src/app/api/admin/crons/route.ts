@@ -4,6 +4,7 @@ import { requireAdminAccess } from "@/lib/admin";
 import { fetchCronStatusMatrix, recordCronTelemetry, CRON_CATALOGUE } from "@/lib/monitoring/cron-telemetry";
 import { createAdminClient } from "@/lib/supabase-admin";
 import { CRON_TRIGGER_HEADER } from "@/lib/monitoring/with-cron-telemetry";
+import { SUPABASE_CRON_TIMEOUT_MS } from '@/lib/supabase-timeouts';
 
 export async function GET(request: NextRequest) {
   const authError = await verifyAdminCookieAuth(request);
@@ -13,7 +14,7 @@ export async function GET(request: NextRequest) {
   if ("response" in admin) return admin.response;
 
   try {
-    const supabase = createAdminClient() as any;
+    const supabase = createAdminClient({ timeoutMs: SUPABASE_CRON_TIMEOUT_MS }) as any;
     const [summary, pendingRes, claimedRes, sentRes, failedRes, recentRes] = await Promise.all([
       fetchCronStatusMatrix(),
       supabase.from("notification_schedule").select("id", { count: "exact", head: true }).eq("status", "pending"),

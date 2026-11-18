@@ -10,6 +10,7 @@ import { LanguageProvider } from '@/lib/i18n/LanguageContext';
 import type { AppLang } from '@/lib/i18n/translations';
 import type { User } from '@supabase/supabase-js';
 import { profileAvatarUrl } from '@/lib/auth-profile';
+import { SUPABASE_INTERACTIVE_TIMEOUT_MS } from '@/lib/supabase-timeouts';
 
 function profileName(user: User) {
   const meta = user.user_metadata ?? {};
@@ -62,7 +63,7 @@ async function repairMissingProfile(user: User) {
     return null;
   }
 
-  const admin = createAdminClient() as any;
+  const admin = createAdminClient({ timeoutMs: SUPABASE_INTERACTIVE_TIMEOUT_MS }) as any;
   const insertProfile = {
     id: user.id,
     full_name: profileName(user),

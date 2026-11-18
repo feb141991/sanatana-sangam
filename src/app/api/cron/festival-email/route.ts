@@ -6,6 +6,7 @@ import { filterEligibleMarketingObservances } from '@/lib/marketing/sources/publ
 import { whereReferenceCalendar } from '@/lib/calendar/reference-calendar';
 import { resolveRecipientEmails } from '@/lib/server/recipient-emails';
 import { withCronTelemetry } from '@/lib/monitoring/with-cron-telemetry';
+import { SUPABASE_CRON_TIMEOUT_MS, supabaseGlobalOptions } from '@/lib/supabase-timeouts';
 
 // filterEligibleMarketingObservances applies the same three-stage safety gate the
 // admin marketing pipeline uses (publication_status='published', then
@@ -47,7 +48,7 @@ async function handleGET(request: Request) {
   if (!supabaseUrl || !serviceRoleKey) {
     return NextResponse.json({ error: 'Missing Supabase config' }, { status: 500 });
   }
-  const supabase = createClient(supabaseUrl, serviceRoleKey);
+  const supabase = createClient(supabaseUrl, serviceRoleKey, supabaseGlobalOptions(SUPABASE_CRON_TIMEOUT_MS));
 
   // ----- Target date (3 days from now) -----
   const threeDaysFromNow = new Date();

@@ -103,3 +103,56 @@ describe('no bounded route reaches an unbounded Supabase client through its impo
     }
   });
 });
+
+/**
+ * The whole tree, not a list. A new `createAdminClient()` or `createServiceRoleSupabaseClient()` with no `timeoutMs`
+ * anywhere in `src` fails here, and so does a cron route that builds its own service-role client without a bound.
+ * Written 2026-11-18 after the remaining ~120 unbounded call sites were bounded (see docs/INFRA_LOAD_SHEDDING_2026-11-12.md).
+ */
+describe('no Supabase client in src is left without a request bound', () => {
+  const sourceFiles: string[] = [];
+  const walk = (dir: string) => {
+    for (const entry of fs.readdirSync(path.join(ROOT, dir), { withFileTypes: true })) {
+      const relative = `${dir}/${entry.name}`;
+      if (entry.isDirectory()) { if (entry.name !== 'node_modules') walk(relative); continue; }
+      if (/\.tsx?$/.test(entry.name) && !/\.test\./.test(entry.name) && !relative.includes('__tests__')) sourceFiles.push(relative);
+    }
+  };
+  walk('src');
+  // Comments are not call sites.
+  const code = (file: string) => fs.readFileSync(path.join(ROOT, file), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
+
+  it('finds the source tree', () => {
+    expect(sourceFiles.length).toBeGreaterThan(500);
+  });
+
+  it('every createAdminClient() / createServiceRoleSupabaseClient() passes timeoutMs, except the listed send log', () => {
+    const offenders: string[] = [];
+    for (const file of sourceFiles) {
+      if (file in DELIBERATELY_UNBOUNDED) continue;
+      const hits = [...code(file).matchAll(UNBOUNDED_CALL)].length;
+      if (hits) offenders.push(`${file} (${hits})`);
+    }
+    expect(offenders, 'pass { timeoutMs } (see src/lib/supabase-timeouts.ts), or list the file with a reason').toEqual([]);
+  });
+
+  it('the listed unbounded files hold exactly the calls listed', () => {
+    for (const [file, entry] of Object.entries(DELIBERATELY_UNBOUNDED)) {
+      if (entry.calls === 99) continue;
+      expect([...code(file).matchAll(UNBOUNDED_CALL)].length, file).toBe(entry.calls);
+    }
+  });
+
+  it('a cron route that builds its own service-role client bounds it', () => {
+    const offenders = sourceFiles
+      .filter((file) => file.startsWith('src/app/api/cron/') && /\bcreateClient\(/.test(code(file)) && !/supabaseGlobalOptions\(/.test(code(file)))
+      .map((file) => file);
+    expect(offenders).toEqual([]);
+  });
+
+  it('every cron route uses the cron or batch limit, never the interactive one', () => {
+    const wrong = sourceFiles
+      .filter((file) => file.startsWith('src/app/api/cron/') && /SUPABASE_INTERACTIVE_TIMEOUT_MS/.test(code(file)));
+    expect(wrong).toEqual([]);
+  });
+});
