@@ -1,4 +1,5 @@
 import { createAdminClient } from '@/lib/supabase-admin';
+import { SUPABASE_INTERACTIVE_TIMEOUT_MS } from '@/lib/supabase-timeouts';
 import type { Database } from '@/types/database';
 import {
   APPROVED_FIXTURE_WRITER,
@@ -182,7 +183,7 @@ export async function attachApprovedFixtureDecisions<T extends FixtureGovernedOc
     return rows.map(row => ({ ...row, fixture_approval_complete: false }));
   }
 
-  const fixtureClient = admin ?? createAdminClient() as unknown as FixtureApprovalLookupClient;
+  const fixtureClient = admin ?? createAdminClient({ timeoutMs: SUPABASE_INTERACTIVE_TIMEOUT_MS }) as unknown as FixtureApprovalLookupClient;
   const { data: fixtureData, error: fixtureError } = await fixtureClient
     .from('golden_fixtures')
     .select('case_id, festival_id, year, location, profile, expected, source, approved, reviewed_by, reviewed_at, review_notes, effective_from')
@@ -314,7 +315,7 @@ export async function attachMaterialisationBatches<T extends OccurrenceWithBatch
     })), admin as unknown as FixtureApprovalLookupClient);
   }
 
-  const batchClient = admin ?? createAdminClient() as unknown as BatchLookupClient;
+  const batchClient = admin ?? createAdminClient({ timeoutMs: SUPABASE_INTERACTIVE_TIMEOUT_MS }) as unknown as BatchLookupClient;
   // Every page: there is one batch per definition, year, profile and place, which passes one
   // request's 1000 rows, and a batch that was not read marks its date as incomplete.
   let data: MaterialisationBatchLookupRow[];

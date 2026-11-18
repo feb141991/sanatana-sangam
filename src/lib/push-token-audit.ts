@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
 import { createServiceRoleSupabaseClient } from '@/lib/admin';
+import { SUPABASE_INTERACTIVE_TIMEOUT_MS } from '@/lib/supabase-timeouts';
 
 export type PushTokenEventType =
   | 'registered'
@@ -39,7 +40,7 @@ export async function recordPushTokenEvent(payload: PushTokenEventPayload): Prom
   if (!payload.token) return;
 
   try {
-    const supabase = createServiceRoleSupabaseClient();
+    const supabase = createServiceRoleSupabaseClient({ timeoutMs: SUPABASE_INTERACTIVE_TIMEOUT_MS });
     const row = buildPushTokenEventRow(payload);
 
     const { error } = await supabase.from('push_token_events').insert(row);
@@ -60,7 +61,7 @@ export async function recordPushTokenEventBatch(payloads: PushTokenEventPayload[
   if (!validPayloads.length) return;
 
   try {
-    const supabase = createServiceRoleSupabaseClient();
+    const supabase = createServiceRoleSupabaseClient({ timeoutMs: SUPABASE_INTERACTIVE_TIMEOUT_MS });
     const rows = validPayloads.map(buildPushTokenEventRow);
 
     const { error } = await supabase.from('push_token_events').insert(rows);

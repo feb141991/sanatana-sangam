@@ -28,7 +28,15 @@ export type CronTelemetryOptions = {
   record?: CronRecordMode;
   /** Who calls the route. Vercel cron by default; pg_cron for jobs started from the database. */
   triggeredBy?: CronTrigger;
+  /**
+   * A run still going after this long writes one "still running" row at once. A run the platform ends mid-way never
+   * reaches the normal record, and those are the runs a timeout decision most needs to see. Default 55 s.
+   */
+  watchdogMs?: number;
 };
+
+/** Default for `watchdogMs`: under the 60 s `maxDuration` that several routes declare. */
+export const DEFAULT_CRON_WATCHDOG_MS = 55_000;
 
 /** A run at least this long is recorded even in `slow_or_failed` mode. */
 export const SLOW_CRON_RUN_MS = 5_000;
@@ -91,16 +99,44 @@ export function withCronTelemetry<Args extends unknown[]>(
     });
   };
 
+  const watchdogMs = options.watchdogMs ?? DEFAULT_CRON_WATCHDOG_MS;
+
   return async (...args: Args): Promise<Response> => {
     const startedAt = Date.now();
     const callerRecords = isRecordedByCaller(args[0]);
+
+    // The watchdog writes immediately and does NOT use after(): after() waits until the response has ended, which for
+    // a run the platform kills is never. The write is bounded (see recordCronTelemetry). Nothing is written if the run
+    // finishes first, or if the admin dashboard is recording this run itself.
+    let finished = false;
+    const watchdog = callerRecords
+      ? null
+      : setTimeout(() => {
+          if (finished) return;
+          const durationMs = Date.now() - startedAt;
+          console.warn('[cron-run]', JSON.stringify({ route, status: 'still_running', durationMs }));
+          void recordCronTelemetry({
+            route,
+            statusCode: 504,
+            durationMs,
+            error: `still running after ${Math.round(durationMs / 1000)} s; the platform may end it`,
+            triggeredBy,
+            emit: false,
+          }).catch(() => undefined);
+        }, watchdogMs);
+    watchdog?.unref?.();
+
     let response: Response;
     try {
       response = await handler(...args);
     } catch (error) {
+      finished = true;
+      if (watchdog) clearTimeout(watchdog);
       if (!callerRecords) finish(500, startedAt, error);
       throw error;
     }
+    finished = true;
+    if (watchdog) clearTimeout(watchdog);
     if (!callerRecords) finish(response.status, startedAt);
     return response;
   };

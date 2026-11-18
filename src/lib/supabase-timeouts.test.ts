@@ -178,16 +178,20 @@ describe('call sites that must carry a limit', () => {
   // User-facing: a person is waiting, so these use the interactive limit.
   const INTERACTIVE_FILES = [
     'src/app/api/native/notification-taps/route.ts',
-    'src/app/api/native/mandali/notify-push/route.ts',
     'src/app/api/native/security/new-device/route.ts',
     'src/app/api/native/festival-quiz-seasons/route.ts',
     'src/app/api/native/product-analytics/route.ts',
     'src/app/api/native/festival-quiz-mandali-stats/route.ts',
-    'src/app/api/native/festival-quiz/answer/route.ts',
     'src/app/api/native/home-summary/route.ts',
     'src/app/api/native/profile/route.ts',
     'src/app/api/native/sanskara/[action]/route.ts',
     'src/app/api/notifications/register-token/route.ts',
+  ];
+  // Multi-step writes that are not safe to cut off: the first step commits and a later step cannot be repeated (see the
+  // comments in each route). They keep the longer limit.
+  const MULTI_STEP_WRITE_FILES = [
+    'src/app/api/native/mandali/notify-push/route.ts',
+    'src/app/api/native/festival-quiz/answer/route.ts',
   ];
   // Scheduled jobs: a longer limit. 60 s routes get CRON; routes that may run one long RPC get BATCH.
   const CRON_FILES = ['src/app/api/cron/email-outbox/route.ts', 'src/app/api/cron/personalise/route.ts'];
@@ -203,6 +207,13 @@ describe('call sites that must carry a limit', () => {
     const calls = callsIn(file);
     expect(calls.length).toBeGreaterThan(0);
     for (const args of calls) expect(args).toContain('timeoutMs: SUPABASE_INTERACTIVE_TIMEOUT_MS');
+  });
+
+  it.each(MULTI_STEP_WRITE_FILES)('%s keeps the longer limit, with its reason beside it', (file) => {
+    const calls = callsIn(file);
+    expect(calls.length).toBeGreaterThan(0);
+    for (const args of calls) expect(args).toContain('timeoutMs: SUPABASE_CRON_TIMEOUT_MS');
+    expect(read(file)).toMatch(/Longer bound than other user-facing routes, on purpose/);
   });
 
   it.each(CRON_FILES)('%s bounds every admin client with the cron limit', (file) => {

@@ -4,7 +4,7 @@ import { getApiAuthFailureResponse, getApiUser } from '@/lib/api-auth';
 import { assertNotBanned } from '@/lib/api-guards';
 import { rejectLargeRequest, rateLimitByIp } from '@/lib/api-security';
 import { createAdminClient } from '@/lib/supabase-admin';
-import { SUPABASE_INTERACTIVE_TIMEOUT_MS } from '@/lib/supabase-timeouts';
+import { SUPABASE_CRON_TIMEOUT_MS } from '@/lib/supabase-timeouts';
 import { resolveFestivalQuizSeriesForUser } from '@/lib/calendar/resolve-festival-quiz-series';
 
 export const runtime = 'nodejs';
@@ -17,7 +17,13 @@ export async function POST(request: NextRequest) {
   const { user, error } = await getApiUser(request);
   if (error || !user) return getApiAuthFailureResponse(error);
 
-  const admin = createAdminClient({ timeoutMs: SUPABASE_INTERACTIVE_TIMEOUT_MS });
+  // Longer bound than other user-facing routes, on purpose: this is a multi-step write. The answer row is inserted, THEN karma and the badge
+
+  // are awarded in separate calls. award_karma is not idempotent (it adds 10 each call, capped at 500 a day per reason), so a retry cannot
+
+  // re-award: it returns 'already answered' with no karma. Cutting the award off at 10 s would lose the points; 55 s lets it finish.
+
+  const admin = createAdminClient({ timeoutMs: SUPABASE_CRON_TIMEOUT_MS });
   const banned = await assertNotBanned(admin, user.id);
   if (banned) return banned;
 

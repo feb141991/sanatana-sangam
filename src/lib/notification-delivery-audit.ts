@@ -48,6 +48,9 @@ function buildAuditRow(payload: AuditRecordPayload) {
 
 export async function recordNotificationDelivery(payload: AuditRecordPayload): Promise<void> {
   try {
+    // Deliberately NOT bounded (src/lib/supabase-timeouts.test.ts lists it): this is the send log. It is written AFTER the push left,
+    // and cadence counting, duplicate suppression and tap matching all read it. Failing it fast would lose a row for a push that
+    // was already sent; waiting for a slow database is the safer failure.
     const supabase = createServiceRoleSupabaseClient();
     const row = buildAuditRow(payload);
 
@@ -65,6 +68,9 @@ export async function recordNotificationDeliveryBatch(payloads: AuditRecordPaylo
   if (!payloads.length) return;
   
   try {
+    // Deliberately NOT bounded (src/lib/supabase-timeouts.test.ts lists it): this is the send log. It is written AFTER the push left,
+    // and cadence counting, duplicate suppression and tap matching all read it. Failing it fast would lose a row for a push that
+    // was already sent; waiting for a slow database is the safer failure.
     const supabase = createServiceRoleSupabaseClient();
     const rows = payloads.map(buildAuditRow);
 

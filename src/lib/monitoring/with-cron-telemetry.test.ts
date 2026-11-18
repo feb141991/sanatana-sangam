@@ -7,6 +7,7 @@ vi.mock('next/server', () => ({ after: (task: () => Promise<void> | void) => aft
 
 import {
   CRON_TRIGGER_HEADER,
+  DEFAULT_CRON_WATCHDOG_MS,
   SLOW_CRON_RUN_MS,
   shouldRecordCronRun,
   withCronTelemetry,
@@ -178,5 +179,79 @@ describe('withCronTelemetry', () => {
     (console.info as ReturnType<typeof vi.fn>).mockClear();
     await withCronTelemetry(ROUTE, respond(401))();
     expect(console.info).not.toHaveBeenCalled();
+  });
+});
+
+describe('the watchdog for runs the platform may end', () => {
+  const slowHandler = (settle: { resolve?: () => void }) =>
+    async (..._args: unknown[]) => { await new Promise<void>((resolve) => { settle.resolve = resolve; }); return new Response('{}'); };
+
+  it('a run still going at the limit writes one "still running" row at once, without waiting for the response', async () => {
+    vi.useFakeTimers();
+    const settle: { resolve?: () => void } = {};
+    const pending = withCronTelemetry(ROUTE, slowHandler(settle), { watchdogMs: 1000 })();
+    await vi.advanceTimersByTimeAsync(999);
+    expect(recordCronTelemetry).not.toHaveBeenCalled();
+    await vi.advanceTimersByTimeAsync(2);
+    expect(recordCronTelemetry).toHaveBeenCalledTimes(1);
+    expect(recordCronTelemetry).toHaveBeenCalledWith(expect.objectContaining({
+      route: ROUTE, statusCode: 504, emit: false, triggeredBy: 'vercel_cron',
+      error: expect.stringContaining('still running after'),
+    }));
+    expect(after).not.toHaveBeenCalled(); // after() would wait for the end of a run that may never end
+    settle.resolve?.();
+    await pending;
+  });
+
+  it('a run that finishes in time writes nothing from the watchdog, and the timer is cleared', async () => {
+    vi.useFakeTimers();
+    await withCronTelemetry(ROUTE, respond(200), { watchdogMs: 1000 })();
+    expect(vi.getTimerCount()).toBe(0);
+    await vi.advanceTimersByTimeAsync(5000);
+    expect(recordCronTelemetry).toHaveBeenCalledTimes(1); // the normal record only
+    expect(recordCronTelemetry).toHaveBeenCalledWith(expect.objectContaining({ statusCode: 200 }));
+  });
+
+  it('a run that throws before the limit clears the timer too', async () => {
+    vi.useFakeTimers();
+    await expect(withCronTelemetry(ROUTE, async (..._args: unknown[]) => { throw new Error('boom'); }, { watchdogMs: 1000 })()).rejects.toThrow('boom');
+    expect(vi.getTimerCount()).toBe(0);
+  });
+
+  it('a run that does end later still gets its normal record, so the "still running" row can be matched with it', async () => {
+    vi.useFakeTimers();
+    const settle: { resolve?: () => void } = {};
+    const pending = withCronTelemetry(ROUTE, slowHandler(settle), { watchdogMs: 1000 })();
+    await vi.advanceTimersByTimeAsync(1500);
+    settle.resolve?.();
+    await pending;
+    await vi.runAllTimersAsync();
+    expect(recordCronTelemetry.mock.calls.map(([call]) => call.statusCode)).toEqual([504, 200]);
+  });
+
+  it('the admin dashboard run records itself, so no watchdog is started for it', async () => {
+    vi.useFakeTimers();
+    const manual = new Request('https://x.test/', { headers: { [CRON_TRIGGER_HEADER]: 'admin_manual' } });
+    const settle: { resolve?: () => void } = {};
+    const pending = withCronTelemetry(ROUTE, slowHandler(settle), { watchdogMs: 1000 })(manual);
+    expect(vi.getTimerCount()).toBe(0);
+    settle.resolve?.();
+    await pending;
+  });
+
+  it('a failing watchdog write never breaks the run', async () => {
+    vi.useFakeTimers();
+    recordCronTelemetry.mockRejectedValue(new Error('database unavailable'));
+    const settle: { resolve?: () => void } = {};
+    const pending = withCronTelemetry(ROUTE, slowHandler(settle), { watchdogMs: 1000 })();
+    await vi.advanceTimersByTimeAsync(1500);
+    settle.resolve?.();
+    const response = await pending;
+    expect(response.status).toBe(200);
+  });
+
+  it('defaults to a limit under the 60 s that several routes declare', () => {
+    expect(DEFAULT_CRON_WATCHDOG_MS).toBeLessThan(60_000);
+    expect(DEFAULT_CRON_WATCHDOG_MS).toBeGreaterThan(SLOW_CRON_RUN_MS);
   });
 });

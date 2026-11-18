@@ -822,3 +822,21 @@ Rules:
   every public page sampled except the homepage, also when fetched under OpenAI, Anthropic, Perplexity and Google crawler
   names. Guard: `src/lib/seo/public-pages-unstreamed.test.ts` (fails with the ten removed files restored). Not verified: how
   any AI tool treats hidden text.
+
+## A Bound Must Not Add Load, a Failed Read Is Not a Missing Row, and Recording Must Not Page (2026-11-15)
+- Supabase clients that a person waits on are bounded (`src/lib/supabase-timeouts.ts`): 10 s for the signed-in clients and routes that serve the app, 55 s for crons that
+  declare a 60 s `maxDuration` and for multi-step writes, 125 s for batch jobs. A bound frees the function; it does NOT cancel work already running in Postgres, so a write can
+  commit after the caller was told it failed. Before bounding a write, check that a repeat is safe: `award_karma` is not idempotent (+10 per call, capped at 500 a day per reason)
+  and the Mandali push claims a row before it sends, so both keep the longer limit. The send log (`notification-delivery-audit.ts`) is unbounded on purpose.
+- The bound aborts with an `AbortError`, never a `TimeoutError`: postgrest-js retries a failed GET or HEAD three more times (1+2+4 s) unless the error is named `AbortError`, so a stuck
+  read was sent four times and took about 47 s at a 10 s limit. Test the helper through the real client (`supabase-timeouts-client.test.ts`), not alone.
+- A route is not bounded if its libraries are not: `supabase-timeouts-reach.test.ts` walks each bounded route's imports and fails on any reachable client without `timeoutMs`
+  that is not listed with a reason. Never list a file to make it pass without writing why.
+- A failed read is not a missing row. The `(main)` layout treated a failed profile read as "no profile" and ran an upsert that overwrote tradition, language and onboarding,
+  or signed the person out. A repair inserts only if the row is missing (`ignoreDuplicates`), and a failed read or failed repair throws to the "Try again" page. A suspended
+  account must never pass because the suspension could not be read. In `src` the layout was the only `upsert` on `profiles`.
+- Recording a cron run writes exactly one row and pages no one (`withCronTelemetry`, `recordCronTelemetry({ emit: false })`). The default `emit` also queues a second insert of the
+  same row and posts a Slack alert for every 5xx, which during a database stall is one page per failing run. A refused call (401/403) is never recorded. A run still going after
+  55 s writes a 504 "still running" row at once, because a run the platform ends never reaches the normal record; that row is written immediately, never through `after()`.
+- Origin: the 2026-11-15 end-to-end review of the 2026-11-13 request-bound and duration-recording work found the retry amplification, the double rows and alerts, and the layout overwrite.
+  Not verified: any of this against production, a live deploy, or the layout in a running Next server (the cron path was run in `next dev` against a fake Supabase on 2026-11-18).
