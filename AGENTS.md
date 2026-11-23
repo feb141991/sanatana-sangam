@@ -827,7 +827,7 @@ Rules:
 - Supabase clients that a person waits on are bounded (`src/lib/supabase-timeouts.ts`): 10 s for the signed-in clients and routes that serve the app, 55 s for crons that
   declare a 60 s `maxDuration` and for multi-step writes, 125 s for batch jobs. A bound frees the function; it does NOT cancel work already running in Postgres, so a write can
   commit after the caller was told it failed. Before bounding a write, check that a repeat is safe: `award_karma` is not idempotent (+10 per call, capped at 500 a day per reason)
-  and the Mandali push claims a row before it sends, so both keep the longer limit. The send log (`notification-delivery-audit.ts`) is unbounded on purpose.
+  and the Mandali push claims a row before it sends, so both keep the longer limit; so do the support-ticket create and reply writes (a ticket is inserted, then its messages, in separate calls). The send log (`notification-delivery-audit.ts`) is unbounded on purpose.
 - The bound aborts with an `AbortError`, never a `TimeoutError`: postgrest-js retries a failed GET or HEAD three more times (1+2+4 s) unless the error is named `AbortError`, so a stuck
   read was sent four times and took about 47 s at a 10 s limit. Test the helper through the real client (`supabase-timeouts-client.test.ts`), not alone.
 - A route is not bounded if its libraries are not: `supabase-timeouts-reach.test.ts` walks each bounded route's imports and fails on any reachable client without `timeoutMs`

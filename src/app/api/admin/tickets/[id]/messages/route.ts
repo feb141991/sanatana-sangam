@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { verifyAdminCookieAuth, ADMIN_COOKIE, verifyAdminToken } from '@/lib/admin-auth';
 import { createAdminClient } from '@/lib/supabase-admin';
 import { asBoundedString } from '@/lib/api-security';
+import { SUPABASE_CRON_TIMEOUT_MS } from '@/lib/supabase-timeouts';
 
 export const dynamic = 'force-dynamic';
 
@@ -34,7 +35,7 @@ export async function POST(
     const isInternalNote = Boolean(body.isInternalNote);
     const updateStatus = body.updateStatus as string | undefined;
 
-    const admin = createAdminClient() as any;
+    const admin = createAdminClient({ timeoutMs: SUPABASE_CRON_TIMEOUT_MS }) as any;
 
     // Verify ticket exists
     const { data: ticket, error: ticketCheck } = await admin

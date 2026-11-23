@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { verifyAdminCookieAuth } from '@/lib/admin-auth';
 import { createAdminClient } from '@/lib/supabase-admin';
 import { sanitizeSearchTerm } from '@/lib/support/ticket-access';
+import { SUPABASE_CRON_TIMEOUT_MS } from '@/lib/supabase-timeouts';
 
 export const dynamic = 'force-dynamic';
 
@@ -19,7 +20,7 @@ export async function GET(req: NextRequest) {
   const offset = (page - 1) * limit;
 
   try {
-    const admin = createAdminClient() as any;
+    const admin = createAdminClient({ timeoutMs: SUPABASE_CRON_TIMEOUT_MS }) as any;
 
     // Build query for tickets list
     let query = admin

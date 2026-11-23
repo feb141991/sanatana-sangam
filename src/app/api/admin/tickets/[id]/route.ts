@@ -3,6 +3,7 @@ import { verifyAdminCookieAuth } from '@/lib/admin-auth';
 import { createAdminClient } from '@/lib/supabase-admin';
 import { asBoundedString } from '@/lib/api-security';
 import type { TicketStatus, TicketPriority, TicketCategory } from '@/lib/support/support-rag';
+import { SUPABASE_CRON_TIMEOUT_MS } from '@/lib/supabase-timeouts';
 
 export const dynamic = 'force-dynamic';
 
@@ -29,7 +30,7 @@ export async function GET(
   if (!id) return NextResponse.json({ error: 'Missing ticket ID' }, { status: 400 });
 
   try {
-    const admin = createAdminClient() as any;
+    const admin = createAdminClient({ timeoutMs: SUPABASE_CRON_TIMEOUT_MS }) as any;
 
     // 1. Fetch ticket
     const { data: ticket, error: ticketError } = await admin
@@ -126,7 +127,7 @@ export async function PATCH(
       updates.assigned_admin = asBoundedString(body.assignedAdmin, 100)?.trim() || null;
     }
 
-    const admin = createAdminClient() as any;
+    const admin = createAdminClient({ timeoutMs: SUPABASE_CRON_TIMEOUT_MS }) as any;
     const { data: updatedTicket, error: updateError } = await admin
       .from('support_tickets')
       .update(updates)

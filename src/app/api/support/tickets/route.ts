@@ -9,6 +9,7 @@ import {
   type TicketCategory,
   type ClientMetadata,
 } from '@/lib/support/support-rag';
+import { SUPABASE_CRON_TIMEOUT_MS, SUPABASE_INTERACTIVE_TIMEOUT_MS } from '@/lib/supabase-timeouts';
 
 export const dynamic = 'force-dynamic';
 
@@ -77,7 +78,9 @@ export async function POST(req: NextRequest) {
       ragFeedback: ragFeedback || 'unresolved',
     });
 
-    const admin = createAdminClient() as any;
+    // Longer bound than the reads on purpose: this is a multi-step write (the ticket or message is inserted, then more rows are inserted or updated
+    // in separate calls). Cutting it off at 10 s after the first insert committed would leave a half-made ticket, and the person's retry would make a second one.
+    const admin = createAdminClient({ timeoutMs: SUPABASE_CRON_TIMEOUT_MS }) as any;
 
     // The access code is shown once, here. Only its hash is stored.
     const accessCode = generateAccessCode();
@@ -180,7 +183,7 @@ export async function GET(req: NextRequest) {
   }
 
   try {
-    const admin = createAdminClient() as any;
+    const admin = createAdminClient({ timeoutMs: SUPABASE_INTERACTIVE_TIMEOUT_MS }) as any;
     const { data: tickets, error } = await admin
       .from('support_tickets')
       .select('id, ticket_number, subject, category, priority, status, created_at, updated_at, resolved_at')
