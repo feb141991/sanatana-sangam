@@ -6,7 +6,7 @@
 import type { JournalEssay } from "./journal";
 
 export const suryaArghyaEssay: JournalEssay = {
-  publicationStatus: "published",
+  publicationStatus: "pending_review",
   publishedAt: "2026-11-15T12:00:00.000Z",
   editorialReview: {
     reviewerName: "Shoonaya Editorial",
