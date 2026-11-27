@@ -442,6 +442,25 @@ export function isMasaMatching(
 }
 
 /**
+ * Which of the two days around a skipped (kshaya) tithi proves that tithi's MONTH.
+ *
+ * A skipped tithi T never sits at a sunrise: one sunrise shows T-1 (`prev`) and the next shows T+1
+ * (`curr`). `masaName` (amanta) changes after Amavasya, so the first tithi of a month, Shukla
+ * Pratipada (1), is skipped between the OLD month's Amavasya and the new month's Dwitiya. Judging the
+ * month on the day before (`previous_day` policy) therefore asks whether the OLD month matches and
+ * never finds the rule's month: Govardhan Puja 2028 and Navratri 2027 returned no date. The month of
+ * Pratipada is the month of the day after, Dwitiya, so for tithi 1 that day decides.
+ *
+ * Every other tithi keeps judging the day the policy selected, exactly as before. Known and unchanged:
+ * a skipped Amavasya (30) under `following_day` is judged on the next month's Pratipada, the mirror of
+ * this problem; no rule that sets a policy is affected today (`previous_day` is used by Devutthana, 11,
+ * and Yogini, 26). Guard: __tests__/skipped-first-tithi.test.ts.
+ */
+export function skippedTithiMonthDay<D>(target: number, currDay: D, policyDay: D): D {
+  return target === 1 ? currDay : policyDay;
+}
+
+/**
  * Handler for Lunar Tithi rules
  */
 /** Arunodaya: 4 ghatikas (96 minutes) before sunrise, as the evaluator's arunodaya window (founder ruling 2026-11-26). */
@@ -520,7 +539,8 @@ export const LunarTithiHandler = {
 
         if (skipped) {
           const targetDay = (policy === 'previous_day' || policy === 'day_before') ? days[i - 1] : days[i];
-          if (isMasaMatching(targetDay.panchang.masaName, rule.lunar_masa_name, rule.adhika_policy)) {
+          const monthDay = isCorrected ? skippedTithiMonthDay(target, days[i], targetDay) : targetDay;
+          if (isMasaMatching(monthDay.panchang.masaName, rule.lunar_masa_name, rule.adhika_policy)) {
             if (!matchedSet.has(targetDay.dateStr)) {
               matchedDates.push(targetDay.dateStr);
               matchedSet.add(targetDay.dateStr);
@@ -810,8 +830,12 @@ export const LunarTithiSpanHandler = {
         }
 
         if (skipped) {
-          const targetDay = (policy === 'previous_day' || policy === 'day_before') ? days[i - 1] : days[i];
-          if (isMasaMatching(targetDay.panchang.masaName, masa, rule.adhika_policy)) {
+          // The rule's skipped-tithi policy decides where the festival STARTS (its first tithi). A skipped
+          // later tithi keeps the following-day default, which is unchanged and has no source behind it.
+          const tithiPolicy = target === spanTithis[0] ? policy : 'following_day';
+          const targetDay = (tithiPolicy === 'previous_day' || tithiPolicy === 'day_before') ? days[i - 1] : days[i];
+          const monthDay = isCorrected ? skippedTithiMonthDay(target, days[i], targetDay) : targetDay;
+          if (isMasaMatching(monthDay.panchang.masaName, masa, rule.adhika_policy)) {
             skippedTithiMap.set(target, targetDay.dateStr);
             result.diagnostics.push({ tithi: target, type: 'kshaya', dateStr: targetDay.dateStr });
           }
