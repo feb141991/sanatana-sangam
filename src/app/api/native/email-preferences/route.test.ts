@@ -60,7 +60,7 @@ describe('GET /api/native/email-preferences', () => {
   it('returns the choices, the last change and the policy, and is never cached', async () => {
     const res = await GET(request('GET', { headers: { 'x-vercel-ip-country': 'IN' } }));
     expect(res.status).toBe(200);
-    expect(res.headers.get('Cache-Control')).toBe('no-store');
+    expect(res.headers.get('Cache-Control')).toBe('private, no-store');
     expect(await res.json()).toEqual({
       newsletter: true, festivals: false, lastChangedAt: '2026-11-06T01:00:00.000Z',
       policy: { region: 'IN', regionSource: 'ip_header', wordingVersion: 'global-v1' },
@@ -104,6 +104,23 @@ describe('GET /api/native/email-preferences', () => {
     const res = await GET(request('GET'));
     expect(res.status).toBe(503);
     expect(JSON.stringify(await res.json())).not.toMatch(/relation|profiles|statement/);
+  });
+
+  it('correlates a dependency failure without logging database messages or account details', async () => {
+    const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+    try {
+      const requestId = '12345678-1234-4234-8234-123456789abc';
+      profileRead = { data: null, error: { code: '57014', message: 'secret provider detail for user-1' } };
+      const res = await GET(request('GET', { headers: { 'x-request-id': requestId } }));
+      expect(res.status).toBe(503);
+      expect(res.headers.get('X-Request-ID')).toBe(requestId);
+      expect(res.headers.get('Cache-Control')).toBe('private, no-store');
+      expect(await res.json()).toMatchObject({ code: 'EMAIL_PREFERENCES_UNAVAILABLE', requestId });
+      expect(log).toHaveBeenCalledWith('[native-email-preferences] dependency failed', {
+        stage: 'read_summary', providerCode: '57014', durationMs: expect.any(Number), requestId,
+      });
+      expect(JSON.stringify(log.mock.calls)).not.toMatch(/secret|user-1/);
+    } finally { log.mockRestore(); }
   });
 
   it('returns the rate limiter answer unchanged', async () => {

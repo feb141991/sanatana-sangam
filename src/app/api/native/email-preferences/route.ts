@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto';
 import { NextRequest, NextResponse } from 'next/server';
 
 import { createServiceRoleSupabaseClient } from '@/lib/admin';
@@ -25,17 +26,27 @@ const READ_LIMIT = 60;
 const WRITE_LIMIT = 20;
 
 function respond(body: Record<string, unknown>, status = 200, headers?: Record<string, string>) {
-  return NextResponse.json(body, { status, headers: { 'Cache-Control': 'no-store', ...headers } });
+  return NextResponse.json(body, { status, headers: { 'Cache-Control': 'private, no-store', ...headers } });
 }
 
-function failure(error: unknown) {
+type FailureStage = 'admin_client' | 'read_summary' | 'write_consent';
+
+function failure(error: unknown, request: NextRequest, stage: FailureStage, startedAt: number) {
   if (error instanceof EmailConsentError) {
     if (error.code === 'not_found') return respond({ error: 'Profile not found', code: 'PROFILE_NOT_FOUND' }, 404);
     if (error.code === 'account_deleting') return respond({ error: 'This account is being deleted', code: 'ACCOUNT_DELETING' }, 409);
     if (error.code === 'invalid') return respond({ error: 'Invalid request', code: 'INVALID_REQUEST' }, 400);
   }
-  // Anything else is retryable and deliberately says nothing about the cause.
-  return respond({ error: 'Email preferences are temporarily unavailable', code: 'EMAIL_PREFERENCES_UNAVAILABLE' }, 503);
+  const candidate = request.headers.get('x-request-id');
+  const requestId = candidate && /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(candidate)
+    ? candidate : randomUUID();
+  console.error('[native-email-preferences] dependency failed', {
+    stage,
+    providerCode: error instanceof EmailConsentError ? error.providerCode : 'unknown',
+    durationMs: Math.round(performance.now() - startedAt),
+    requestId,
+  });
+  return respond({ error: 'Email preferences are temporarily unavailable', code: 'EMAIL_PREFERENCES_UNAVAILABLE', requestId }, 503, { 'X-Request-ID': requestId });
 }
 
 function policyFor(request: NextRequest, deviceRegion: unknown) {
@@ -48,6 +59,7 @@ function policyFor(request: NextRequest, deviceRegion: unknown) {
  * would let a screen offer the wrong action.
  */
 export async function GET(request: NextRequest) {
+  const startedAt = performance.now();
   const auth = await getApiUser(request);
   if (!auth.user || !auth.supabase) return getApiAuthFailureResponse(auth.error);
 
@@ -55,7 +67,7 @@ export async function GET(request: NextRequest) {
   try {
     admin = createServiceRoleSupabaseClient();
   } catch {
-    return failure(null);
+    return failure(null, request, 'admin_client', startedAt);
   }
   const limited = await checkDurableRateLimit(`email-preferences:read:user:${auth.user.id}`, READ_LIMIT, 60_000, admin);
   if (limited) return limited;
@@ -69,7 +81,7 @@ export async function GET(request: NextRequest) {
     const summary = await getEmailConsentSummary(auth.user.id, admin as never);
     return respond({ ...summary, policy });
   } catch (error) {
-    return failure(error);
+    return failure(error, request, 'read_summary', startedAt);
   }
 }
 
@@ -78,6 +90,7 @@ export async function GET(request: NextRequest) {
  * person is already in changes nothing and records nothing.
  */
 export async function POST(request: NextRequest) {
+  const startedAt = performance.now();
   const tooLarge = rejectLargeRequest(request, MAX_BODY_BYTES);
   if (tooLarge) return tooLarge;
 
@@ -105,7 +118,7 @@ export async function POST(request: NextRequest) {
   try {
     admin = createServiceRoleSupabaseClient();
   } catch {
-    return failure(null);
+    return failure(null, request, 'admin_client', startedAt);
   }
   const limited = await checkDurableRateLimit(`email-preferences:write:user:${auth.user.id}`, WRITE_LIMIT, 60_000, admin);
   if (limited) return limited;
@@ -131,6 +144,6 @@ export async function POST(request: NextRequest) {
     }
     return respond({ ok: true, changed: change.changed, newsletter: change.newsletter && change.marketing, festivals: change.festivals, lastChangedAt });
   } catch (error) {
-    return failure(error);
+    return failure(error, request, 'write_consent', startedAt);
   }
 }

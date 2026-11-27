@@ -512,17 +512,18 @@ describe("Marketing dispatcher: the bounce and complaint suppression list", () =
     expect(claimCalls).toHaveLength(0);
   });
 
-  it("never applies the e-mail suppression list to a WhatsApp send", async () => {
+  it("keeps retired WhatsApp sends blocked before checking e-mail suppression", async () => {
     whatsappSendText.mockResolvedValue({ messageId: "wa_1" });
     const { supabase } = createMockSupabase({
       claimedRows: [{ ...claimed("d-1", "u-1"), channel: "whatsapp" }],
       profiles: { "u-1": { ...optedIn("u-1"), whatsapp_opt_in: true, whatsapp_number: "+919876543210" } }
     });
-    await dispatchMarketingBatch(supabase, {
+    await expect(dispatchMarketingBatch(supabase, {
       campaign: baseCampaign(),
       variant: approvedVariant({ channel: "whatsapp" as const }),
       dryRun: false
-    });
+    })).rejects.toThrow("WhatsApp sending is retired");
     expect(checkEmailSuppression).not.toHaveBeenCalled();
+    expect(whatsappSendText).not.toHaveBeenCalled();
   });
 });

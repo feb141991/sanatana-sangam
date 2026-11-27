@@ -59,7 +59,7 @@ interface DispatchResolution {
  * permanent suppression.
  */
 async function applyEmailSuppression(
-  supabase: any,
+  supabase: unknown,
   decision: ConsentDecision,
   channel: MarketingChannel,
   profile: RecipientProfile | null

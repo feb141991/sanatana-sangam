@@ -72,10 +72,12 @@ export type EmailConsentErrorCode = 'not_found' | 'account_deleting' | 'invalid'
 /** Carries a code only: never a database message, a column or a query detail. */
 export class EmailConsentError extends Error {
   readonly code: EmailConsentErrorCode;
-  constructor(code: EmailConsentErrorCode) {
+  readonly providerCode: string;
+  constructor(code: EmailConsentErrorCode, providerCode?: string) {
     super(`email_consent_${code}`);
     this.name = 'EmailConsentError';
     this.code = code;
+    this.providerCode = providerCode && /^[A-Za-z0-9_-]{1,32}$/.test(providerCode) ? providerCode : 'unknown';
   }
 }
 
@@ -98,6 +100,11 @@ function codeFor(error: { code?: string }): EmailConsentErrorCode {
   if (error.code === '55000') return 'account_deleting';
   if (error.code === '22023') return 'invalid';
   return 'unavailable';
+}
+
+function providerCodeFor(error: unknown): string | undefined {
+  return typeof error === 'object' && error !== null && 'code' in error && typeof error.code === 'string'
+    ? error.code : undefined;
 }
 
 function isChange(value: unknown): value is EmailConsentChange {
@@ -125,7 +132,7 @@ export async function setEmailConsent(input: SetEmailConsentInput, client: RpcCl
   } catch {
     throw new EmailConsentError('unavailable');
   }
-  if (result.error) throw new EmailConsentError(codeFor(result.error));
+  if (result.error) throw new EmailConsentError(codeFor(result.error), result.error.code);
   if (!isChange(result.data)) throw new EmailConsentError('unavailable');
   return result.data;
 }
@@ -149,11 +156,11 @@ type ReadClient = {
  */
 export async function getEmailConsentSummary(userId: string, client: ReadClient = createServiceRoleSupabaseClient() as unknown as ReadClient): Promise<EmailConsentSummary> {
   const profile = await client.from('profiles').select('marketing_consent, email_newsletter, email_festivals').eq('id', userId).maybeSingle!();
-  if (profile.error || !profile.data || typeof profile.data !== 'object') throw new EmailConsentError(profile.error ? 'unavailable' : 'not_found');
+  if (profile.error || !profile.data || typeof profile.data !== 'object') throw new EmailConsentError(profile.error ? 'unavailable' : 'not_found', providerCodeFor(profile.error));
   const row = profile.data as { marketing_consent: boolean | null; email_newsletter: boolean | null; email_festivals: boolean | null };
 
   const history = await client.from('email_consent_events').select('created_at').eq('user_id', userId).order!('created_at', { ascending: false }).limit(1);
-  if (history.error || !Array.isArray(history.data)) throw new EmailConsentError('unavailable');
+  if (history.error || !Array.isArray(history.data)) throw new EmailConsentError('unavailable', providerCodeFor(history.error));
   const latest = history.data[0] as { created_at?: unknown } | undefined;
 
   return {
