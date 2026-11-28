@@ -19,8 +19,8 @@ import { filterFinalCalendarOccurrences } from './regional-calendar-provenance';
  * classified as though its members were competing readings of one date.
  */
 const RECURRING_SLUGS = new Set<string>(
-  (rulesData as Array<{ slug: string; rule_family?: string }>)
-    .filter(r => r.rule_family === 'lunar_tithi_recurring' || r.rule_family === 'weekday_recurring')
+  (rulesData as Array<{ slug: string; rule_family?: string; occurrence_policy?: string }>)
+    .filter(r => r.rule_family === 'lunar_tithi_recurring' || r.rule_family === 'weekday_recurring' || r.occurrence_policy === 'per_lunar_cycle')
     .map(r => r.slug)
 );
 

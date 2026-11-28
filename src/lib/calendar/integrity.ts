@@ -110,6 +110,9 @@ export function buildCalendarIntegrityReport(
     const def = getDefinition(row);
     if (!def?.slug) continue;
     const diagnostic = diagnostics.get(`${def.slug}:${row.year}`);
+    const selectedInstanceDates = diagnostic?.selectionPolicy === 'per_lunar_cycle'
+      ? diagnostic.selectedDates ?? []
+      : diagnostic?.selectedDate ? [diagnostic.selectedDate] : [];
     const curated = isCurated(row);
     const protectedManual = isProtectedManual(row);
     const isReviewed = row.review_status === 'reviewed';
@@ -126,7 +129,7 @@ export function buildCalendarIntegrityReport(
     if (
       curated
       && diagnostic?.selectedDate
-      && row.date !== diagnostic.selectedDate
+      && !selectedInstanceDates.includes(row.date)
       && !protectedManual
     ) {
       engineCuratedMismatch.push(issueFor(
@@ -141,6 +144,7 @@ export function buildCalendarIntegrityReport(
       isLaunchCritical(row)
       && diagnostic
       && !diagnostic.recurring
+      && diagnostic.selectionPolicy !== 'per_lunar_cycle'
       && diagnostic.candidateCount > 1
       && !protectedManual
     ) {
@@ -160,7 +164,7 @@ export function buildCalendarIntegrityReport(
       curated
       && isReviewed
       && isVerified
-      && (!diagnostic?.selectedDate || row.date === diagnostic.selectedDate || protectedManual)
+      && (!diagnostic?.selectedDate || selectedInstanceDates.includes(row.date) || protectedManual)
     ) {
       verifiedMatch += 1;
     }

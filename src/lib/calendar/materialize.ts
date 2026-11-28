@@ -19,6 +19,11 @@ type MaterializeOccurrenceRow = {
   manual_date_override?: string | null;
   locked_for_regeneration?: boolean | null;
   final_date_source?: string | null;
+  computed_latitude?: number | null;
+  computed_longitude?: number | null;
+  computed_timezone?: string | null;
+  calendar_profile?: string | null;
+  variant_key?: string | null;
 };
 
 type MaterializeMode = 'dry_run' | 'commit';
@@ -121,6 +126,17 @@ export type EvaluatorRuleDefinition = {
   isRecurring?: boolean;
   variants: EvaluatorVariantDefinition[];
 };
+
+/** An evaluator replaces only the canonical reading it actually evaluates. */
+export function baselineUsesEvaluator(occurrence: { slug: string; ruleKey?: string }): boolean {
+  return EVALUATOR_RULES.some(evaluator => evaluator.slug === occurrence.slug && evaluator.variants.some(variant => {
+    const canonical = resolveCanonicalEvaluatorVariant(evaluator, variant);
+    if (!canonical) return true; // Existing evaluator-only variants retain their slug-level dispatch.
+    const qualifier = canonical.variant_key ?? canonical.sampradaya;
+    const key = qualifier ? `${canonical.slug}::${qualifier}` : canonical.slug;
+    return occurrence.ruleKey === key;
+  }));
+}
 
 function resolveCanonicalEvaluatorVariant(
   eRule: EvaluatorRuleDefinition,
@@ -478,7 +494,7 @@ export const EVALUATOR_RULES: EvaluatorRuleDefinition[] = [
   },
   {
     slug: 'yogini-ekadashi',
-    windowDays: 15,
+    windowDays: 3,
     variants: [{
       variantId: 'vaishnava_vidhava',
       spiritualTradition: null,
@@ -650,6 +666,7 @@ export function calculateOccurrencesWithEvaluator(
      */
     instance_anchor: string;
     recurring?: boolean;
+    occurrencePolicy?: 'per_lunar_cycle';
     variant_key?: string;
     spiritual_tradition?: string | null;
     is_primary_variant?: boolean;
@@ -672,12 +689,11 @@ export function calculateOccurrencesWithEvaluator(
   // gets when the evaluator is off, instead of silently falling back to
   // raw corrected-engine output the moment USE_CONDITION_EVALUATOR flips on.
   const baseline = calculateObservancesForYearMasaGated(year, location);
-  const evaluatorSlugs = new Set(EVALUATOR_RULES.map(r => r.slug));
   const finalOccurrences: EvaluatorResolvedOccurrence[] = [];
   const unresolved: ReviewQueueItem[] = [];
 
   for (const occ of baseline) {
-    if (!evaluatorSlugs.has(occ.slug)) {
+    if (!baselineUsesEvaluator(occ)) {
       const rule = CANONICAL_RULES.find(candidate => {
         const qualifier = candidate.variant_key ?? candidate.sampradaya;
         const key = qualifier ? `${candidate.slug}::${qualifier}` : candidate.slug;
@@ -690,6 +706,7 @@ export function calculateOccurrencesWithEvaluator(
         // No variants for this rule, so the occurrence is its own instance.
         instance_anchor: occ.date,
         recurring: occ.recurring,
+        occurrencePolicy: occ.occurrencePolicy,
         variant_key: rule?.variant_key ?? rule?.sampradaya ?? 'legacy-default',
         spiritual_tradition: rule?.spiritual_tradition ?? null,
         is_primary_variant: true,
@@ -769,8 +786,13 @@ export function calculateOccurrencesWithEvaluator(
             slug: eRule.slug,
             date: match.date,
             year: year,
-            instance_anchor: candidate.date,
+            instance_anchor: eRule.slug === 'yogini-ekadashi'
+              ? baseline.find(item => item.ruleKey === 'yogini-ekadashi::smarta' &&
+                  item.date >= offsetDateStr(candidate.date, -2) &&
+                  item.date <= offsetDateStr(candidate.date, 2))?.date ?? candidate.date
+              : candidate.date,
             recurring: eRule.isRecurring,
+            occurrencePolicy: candidate.occurrencePolicy,
             variant_key: variant.variantId,
             spiritual_tradition: variant.spiritualTradition,
             is_primary_variant: variant.isPrimary,
@@ -914,6 +936,7 @@ type EvaluatorResolvedOccurrence = {
   year: number;
   instance_anchor: string;
   recurring?: boolean;
+  occurrencePolicy?: 'per_lunar_cycle';
   variant_key: string;
   spiritual_tradition: string | null;
   is_primary_variant: boolean;
@@ -1581,7 +1604,7 @@ export async function materializeOccurrencesForYears({
 
   const { data: existingRows, error: existingError } = await supabase
     .from('observance_occurrences')
-    .select('id, definition_id, year, date, calendar_profile, variant_key, occurrence_date, manual_date_override, locked_for_regeneration, final_date_source')
+    .select('id, definition_id, year, date, calendar_profile, variant_key, occurrence_date, manual_date_override, locked_for_regeneration, final_date_source, computed_latitude, computed_longitude, computed_timezone')
     .in('year', targetYears);
 
   if (existingError) throw existingError;
@@ -1616,12 +1639,15 @@ export async function materializeOccurrencesForYears({
     variant: string | null | undefined,
   ) => `${definitionId}:${year}:${profile ?? DEFAULT_PROFILE}:${variant ?? DEFAULT_VARIANT}`;
 
+  const existingByIdentityRows = new Map<string, MaterializeOccurrenceRow[]>();
   const existingByDefinitionYear = new Map<string, MaterializeOccurrenceRow>();
   const existingByDefinitionDate = new Set<string>();
   // Same keys, but holding the ROW -- needed to stamp a row whose date did not
   // change. The Sets alone can only answer "does it exist".
   const existingByDate = new Map<string, any>();
   for (const row of existingRows ?? []) {
+    const key = rowIdentity(row.definition_id, row.year, row.calendar_profile, row.variant_key);
+    existingByIdentityRows.set(key, [...(existingByIdentityRows.get(key) ?? []), row]);
     existingByDefinitionYear.set(
       rowIdentity(row.definition_id, row.year, row.calendar_profile, row.variant_key),
       row,
@@ -1629,6 +1655,29 @@ export async function materializeOccurrencesForYears({
     existingByDefinitionDate.add(`${row.definition_id}:${row.date}`);
     existingByDate.set(`${row.definition_id}:${row.date}`, row);
   }
+
+  // The scheduled writer evaluates Ujjain. A different location can share
+  // the legacy profile and civil date, so it must never stand in for this row.
+  const referenceCycleRows = (definitionId: string, year: number, profile: string, variant: string) =>
+    (existingByIdentityRows.get(rowIdentity(definitionId, year, profile, variant)) ?? []).filter(row =>
+      row.computed_latitude === 23.1765 &&
+      row.computed_longitude === 75.7885 &&
+      row.computed_timezone === 'Asia/Kolkata',
+    );
+
+  // A protected legacy row on an unselected date cannot be assigned to one of
+  // several lunar cycles safely. Do not guess its instance or insert a rival
+  // date; retain it and keep the batch incomplete for an explicit review.
+  const unmatchedProtectedCycleRow = (
+    definitionId: string, year: number, profile: string, variant: string, selected: ReadonlySet<string>,
+  ) => referenceCycleRows(definitionId, year, profile, variant).find(row =>
+    !selected.has(row.date) && (row.locked_for_regeneration || row.manual_date_override || !canUpdateGeneratedRow(row)),
+  );
+  const recordProtectedCycleSkip = (row: MaterializeOccurrenceRow, target: MaterializeYearSummary) => {
+    if (row.locked_for_regeneration) target.skippedLocked += 1;
+    else if (row.manual_date_override) target.skippedManual += 1;
+    else target.skippedProtected += 1;
+  };
 
   const summary: Record<number, MaterializeYearSummary> = {};
   let totalInserted = 0;
@@ -1784,7 +1833,19 @@ export async function materializeOccurrencesForYears({
 
         processedThisYear.add(dedupKey);
 
-        const existing = existingCompositeMap.get(`${definitionId}:${profile}:${variant}`);
+        const existing = occ.occurrencePolicy === 'per_lunar_cycle'
+          ? referenceCycleRows(definitionId, year, profile, variant).find(row => row.date === occ.date)
+          : existingCompositeMap.get(`${definitionId}:${profile}:${variant}`);
+        if (!existing && occ.occurrencePolicy === 'per_lunar_cycle') {
+          const selected = new Set(calculated.filter(candidate =>
+            candidate.slug === occ.slug && (candidate.variant_key || DEFAULT_VARIANT) === variant,
+          ).map(candidate => candidate.date));
+          const protectedRow = unmatchedProtectedCycleRow(definitionId, year, profile, variant, selected);
+          if (protectedRow) {
+            recordProtectedCycleSkip(protectedRow, summary[year]);
+            continue;
+          }
+        }
         if (!existing) {
           summary[year].insertable += 1;
           const reviewPatch = buildGeneratedOccurrenceReviewPatch(occ.slug);
@@ -2051,7 +2112,8 @@ export async function materializeOccurrencesForYears({
         // The legacy path writes only the default profile/variant, so those are
         // the values its rows carry. Using rowIdentity keeps it consistent with
         // the evaluator path, which already keys on full variant identity.
-        const dedupKey = rowIdentity(definitionId, occ.year, DEFAULT_PROFILE, DEFAULT_VARIANT);
+        const identityKey = rowIdentity(definitionId, occ.year, DEFAULT_PROFILE, DEFAULT_VARIANT);
+        const dedupKey = occ.occurrencePolicy === 'per_lunar_cycle' ? `${identityKey}:${occ.date}` : identityKey;
         if (processedThisYear.has(dedupKey)) continue;
         processedThisYear.add(dedupKey);
 
@@ -2068,7 +2130,19 @@ export async function materializeOccurrencesForYears({
             computed_timezone: 'Asia/Kolkata', __slug: occ.slug,
           });
 
-        const existing = existingByDefinitionYear.get(dedupKey);
+        const existing = occ.occurrencePolicy === 'per_lunar_cycle'
+          ? referenceCycleRows(definitionId, year, DEFAULT_PROFILE, DEFAULT_VARIANT).find(row => row.date === occ.date)
+          : existingByDefinitionYear.get(identityKey);
+        if (!existing && occ.occurrencePolicy === 'per_lunar_cycle') {
+          const selected = new Set(calculated.filter(candidate =>
+            candidate.slug === occ.slug && candidate.ruleKey === occ.ruleKey,
+          ).map(candidate => candidate.date));
+          const protectedRow = unmatchedProtectedCycleRow(definitionId, year, DEFAULT_PROFILE, DEFAULT_VARIANT, selected);
+          if (protectedRow) {
+            recordProtectedCycleSkip(protectedRow, summary[year]);
+            continue;
+          }
+        }
         if (!existing) {
           summary[year].insertable += 1;
           toInsert.push({

@@ -142,7 +142,10 @@ export function evaluateApprovedFixture(
   }
 
   const ruleMonthSystem = rule.corrected_month_system ?? null;
-  let effectiveSelectedDate = diagnostic.selectedDate;
+  let effectiveSelectedDate = rule.occurrence_policy === 'per_lunar_cycle'
+    && diagnostic.selectedDates?.includes(input.expected.civilDate)
+      ? input.expected.civilDate
+      : diagnostic.selectedDate;
 
   if (ruleMonthSystem && ruleMonthSystem !== profileMonthSystem) {
     // Not necessarily a real mismatch: amanta and purnimanta agree exactly
@@ -160,7 +163,7 @@ export function evaluateApprovedFixture(
       // 'solar'-system profiles have no amanta/purnimanta axis to recompute
       // under, so they fall through to the original rejection.
       const profileDate = (profileMonthSystem === 'amanta' || profileMonthSystem === 'purnimanta')
-        ? calculateObservanceSelectedDateForMonthSystem(rule, input.year, profileMonthSystem)
+        ? calculateObservanceSelectedDateForMonthSystem(rule, input.year, profileMonthSystem, undefined, input.expected.civilDate)
         : null;
       if (!profileDate) {
         throw new Error(
