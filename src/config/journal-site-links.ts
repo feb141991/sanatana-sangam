@@ -75,7 +75,6 @@ const ESSAY_SITE_TARGETS: Record<string, EssaySiteTargets> = {
     festivals: ["ganesh-chaturthi"],
     vrats: ["chaturthi"],
   },
-  "chhath-puja-austere-tapasya-and-solar-biophysics": { festivals: ["chhath-puja"] },
   "hanuman-chalisa-meaning-meter-and-astrological-protection": { festivals: ["hanuman-jayanti"] },
   "amavasya-vs-purnima-navigating-lunar-polarities-and-consciousness": {
     vrats: ["amavasya", "purnima"],
@@ -86,7 +85,6 @@ const ESSAY_SITE_TARGETS: Record<string, EssaySiteTargets> = {
   "rahu-kaal-and-choghadiya-astronomy-and-muhurta-science": { pages: [PANCHANG] },
   "the-sacred-science-of-brahma-muhurta-astronomy-and-awakening": { pages: [PANCHANG] },
   "sandhyavandanam-cosmic-science-of-trisandhya-and-solar-meditation": { pages: [PANCHANG] },
-  "surya-arghya-the-sacred-science-of-offering-water-to-the-sun": { pages: [PANCHANG] },
   "kumbh-2027-haridwar-nashik-official-dates": {
     pages: [{ label: "Kumbh 2027 countdown and bathing days", href: "/kumbh-2027" }],
   },

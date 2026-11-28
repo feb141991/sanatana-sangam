@@ -8,11 +8,6 @@ import type { JournalEssay } from "./journal";
 export const chhathPujaEssay: JournalEssay = {
   publicationStatus: "pending_review",
   publishedAt: "2026-11-15T12:00:00.000Z",
-  editorialReview: {
-    reviewerName: "Shoonaya Editorial",
-    reviewedAt: "2026-11-15T12:00:00.000Z",
-    sourcesVerified: true,
-  },
   slug: "chhath-puja-austere-tapasya-and-solar-biophysics",
   title: "Chhath Puja: The Austere Tapasya of Solar Receptivity & River Immersion",
   subtitle: "The Four Days of Nahay-Khay, Kharna, Sandhya Arghya, and Usha Arghya: The Biophysics of Water Tapasya and Devotion to Chhathi Maiya.",

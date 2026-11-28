@@ -14,6 +14,8 @@ Updated by the `shoonaya-knowledge-curator` agent.
 
 ## Key Documents
 
+- [Reviewed branch publication boundaries](decisions/reviewed-branch-publication-boundaries.md) — Samagri/source withholding, isolated calendar proposals and current-shell Kanu integration
+
 ### Architecture
 
 - [Native App Marketing Gateway](architecture/native-app-marketing-gateway.md) — Shoonaya.com is the premium multi-page public doorway; the native app is the canonical product experience

@@ -116,7 +116,7 @@ export const sandhyavandanamEssay: JournalEssay = {
     }
   ],
   relatedSlugs: [
-    "surya-arghya-the-sacred-science-of-offering-water-to-the-sun",
+    "mantra-japa-tulsi-vs-rudraksha-mala-and-meru-bead-rule",
     "the-sacred-science-of-brahma-muhurta-astronomy-and-awakening",
     "architecture-of-silence-ancient-mandirs"
   ]

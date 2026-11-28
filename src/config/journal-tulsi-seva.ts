@@ -115,7 +115,7 @@ export const tulsiSevaEssay: JournalEssay = {
   ],
   relatedSlugs: [
     "the-complete-ekadashi-parana-guide-shastric-rules-and-timing",
-    "surya-arghya-the-sacred-science-of-offering-water-to-the-sun",
+    "sandhyavandanam-cosmic-science-of-trisandhya-and-solar-meditation",
     "rhythm-of-sacred-time-panchang"
   ]
 };

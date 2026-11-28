@@ -8,11 +8,6 @@ import type { JournalEssay } from "./journal";
 export const suryaArghyaEssay: JournalEssay = {
   publicationStatus: "pending_review",
   publishedAt: "2026-11-15T12:00:00.000Z",
-  editorialReview: {
-    reviewerName: "Shoonaya Editorial",
-    reviewedAt: "2026-11-15T12:00:00.000Z",
-    sourcesVerified: true,
-  },
   slug: "surya-arghya-the-sacred-science-of-offering-water-to-the-sun",
   title: "Surya Arghya: The Sacred Science of Offering Water to the Morning Sun",
   subtitle: "Why Copper Vessels, Eye-Level Water Dispersion, and the Gayatri Mantra Stimulate Circadian Biology and Ojas.",

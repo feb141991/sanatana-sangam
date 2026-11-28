@@ -46,6 +46,7 @@ describe("journal links to the rest of the site", () => {
       "diwali-lakshmi-puja-sthira-lagna-and-dhanteras-astronomy",
     ]);
     expect(getEssaySlugsForFestival("holi")).toEqual([]);
+    expect(getEssaySlugsForFestival("chhath-puja")).toEqual([]);
   });
 });
 

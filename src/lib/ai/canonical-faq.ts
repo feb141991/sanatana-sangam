@@ -1,10 +1,10 @@
 /**
  * Canonical Dharma FAQ Resolver
- * 
+ *
  * High-frequency spiritual, ritual, and philosophical queries with authoritative,
  * scripture-backed answers. When a user asks one of these questions in Dharma Mitra,
  * we return the canonical verified answer immediately with 0ms latency and 0 LLM token cost.
- * 
+ *
  * Adheres strictly to Rule 14 (Dharma Mitra Must Give the Same Answer Twice & zero hallucination).
  */
 
