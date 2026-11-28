@@ -235,9 +235,16 @@ export function AdminOverviewView({
           <p className={`${MONO_META} mt-1`}>{formatUpdatedLabel(updatedAt) ?? (isLoading ? "Loading…" : "Not loaded yet")}</p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <Link href="/admin/monitoring" className={`glass-btn ${FOCUS_RING}`} aria-label={`${SYSTEM_LABEL[systemStatus.status]}. ${describeSystem(systemStatus)}. Open monitoring`}>
-            <span className={`h-2 w-2 shrink-0 rounded-full ${SYSTEM_DOT[systemStatus.status]}`} aria-hidden="true" />
-            {SYSTEM_LABEL[systemStatus.status]}
+          <Link
+            href="/admin/monitoring"
+            className={`glass-btn ${FOCUS_RING} ${stats?.dbHealth === "down" ? "border-rose-500/60 bg-rose-500/20 text-rose-200 font-bold" : ""}`}
+            aria-label={`${stats?.dbHealth === "down" ? "Database Outage" : SYSTEM_LABEL[systemStatus.status]}. ${describeSystem(systemStatus)}. Open monitoring`}
+          >
+            <span
+              className={`h-2 w-2 shrink-0 rounded-full ${stats?.dbHealth === "down" ? "bg-rose-500 animate-ping" : SYSTEM_DOT[systemStatus.status]}`}
+              aria-hidden="true"
+            />
+            {stats?.dbHealth === "down" ? "🚨 DB Outage" : SYSTEM_LABEL[systemStatus.status]}
           </Link>
           <button
             type="button"
@@ -267,6 +274,24 @@ export function AdminOverviewView({
           <p className="leading-relaxed">
             <b>A data source did not respond.</b> Figures below may be incomplete; open Monitoring for details.
           </p>
+        </div>
+      ) : null}
+
+      {stats?.dbHealth === "down" ? (
+        <div role="alert" className="glass mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-rose-500/80 bg-rose-950/40 p-4 text-xs shadow-lg animate-pulse">
+          <div className="flex items-start sm:items-center gap-3">
+            <span className="flex h-3 w-3 relative mt-1 sm:mt-0">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-75"></span>
+              <span className="relative inline-flex rounded-full h-3 w-3 bg-rose-500"></span>
+            </span>
+            <div>
+              <p className="font-bold text-rose-200 text-sm">DATABASE CONNECTIVITY FAILURE (DB DOWN)</p>
+              <p className="text-rose-300/90 mt-0.5">{stats.dbError || "PostgreSQL / Supabase connection timed out or rejected queries."}</p>
+            </div>
+          </div>
+          <Link href="/admin/monitoring" className="glass-tool bg-rose-500/30 text-rose-100 hover:bg-rose-500/50 px-3 py-1.5 rounded-lg font-bold self-start sm:self-auto">
+            Inspect Outage
+          </Link>
         </div>
       ) : null}
 
@@ -314,11 +339,11 @@ export function AdminOverviewView({
         />
         <Tile
           href="#action-items"
-          label="To review"
-          icon={ClipboardCheck}
-          value={reviewValue}
-          detail={reviewDetail}
-          detailTone={queuesComplete && openReviews !== null && openReviews > 0 ? "warn" : "plain"}
+          label={stats?.dbHealth === "down" ? "Database Status" : "To review"}
+          icon={stats?.dbHealth === "down" ? AlertTriangle : ClipboardCheck}
+          value={stats?.dbHealth === "down" ? "OUTAGE" : reviewValue}
+          detail={stats?.dbHealth === "down" ? "Postgres DB Down" : reviewDetail}
+          detailTone={stats?.dbHealth === "down" ? "danger" : queuesComplete && openReviews !== null && openReviews > 0 ? "warn" : "plain"}
         />
       </section>
 
@@ -695,9 +720,16 @@ function Tile({
   icon: LucideIcon;
   value: string;
   detail: string;
-  detailTone: "plain" | "good" | "warn";
+  detailTone: "plain" | "good" | "warn" | "danger";
 }) {
-  const tone = detailTone === "good" ? "text-[var(--g-good)]" : detailTone === "warn" ? "text-[var(--g-warn)]" : "text-[var(--text-secondary)]";
+  const tone =
+    detailTone === "danger"
+      ? "text-rose-400 font-bold"
+      : detailTone === "good"
+      ? "text-[var(--g-good)]"
+      : detailTone === "warn"
+      ? "text-[var(--g-warn)]"
+      : "text-[var(--text-secondary)]";
   return (
     <Link href={href} className={`glass glass-interactive flex min-h-[6.5rem] flex-col justify-between rounded-2xl p-3 sm:p-4 ${FOCUS_RING}`}>
       <span className="flex items-center justify-between gap-1">

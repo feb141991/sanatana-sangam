@@ -5,6 +5,7 @@ import {
   adminCookieHeader,
   adminClearCookieHeader,
 } from '@/lib/admin-auth';
+import { postSlackOperationalAlert, scheduleSlack } from '@/lib/slack-alerts';
 
 // POST /api/admin/auth — verify credentials and set session cookie
 export async function POST(req: NextRequest) {
@@ -18,6 +19,22 @@ export async function POST(req: NextRequest) {
   const { username = '', password = '' } = body;
 
   if (!checkAdminCredentials(username, password)) {
+    const clientIp =
+      req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ||
+      req.headers.get('x-real-ip') ||
+      'unknown';
+
+    scheduleSlack(() =>
+      postSlackOperationalAlert({
+        severity: 'P1',
+        domain: 'auth',
+        title: '🛡️ Unauthorized Admin Login Attempt',
+        desc: `Failed login attempt for username '${username.slice(0, 50)}' from IP ${clientIp}.`,
+        route: '/api/admin/auth',
+        href: '/admin/monitoring',
+      })
+    );
+
     // Constant-time-ish delay to slow brute force
     await new Promise(r => setTimeout(r, 300 + Math.random() * 200));
     return NextResponse.json({ error: 'Invalid credentials' }, { status: 401 });

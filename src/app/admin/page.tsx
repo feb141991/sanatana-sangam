@@ -80,7 +80,20 @@ export default function AdminOverviewPage() {
           traditionBreakdown: Array.isArray(data.intelligence?.traditionBreakdown)
             ? data.intelligence.traditionBreakdown
             : undefined,
+          dbHealth: data.health?.database === "down" ? "down" : "up",
+          dbError: data.health?.error || null,
         });
+        loadedSomething = true;
+      } else if (statsRes && !statsRes.ok) {
+        const errData = await statsRes.json().catch(() => null);
+        setStats((prev) => ({
+          totalSeekers: prev?.totalSeekers ?? 0,
+          onboardedSeekers: prev?.onboardedSeekers ?? 0,
+          pendingReports: prev?.pendingReports ?? 0,
+          pendingDharmVeerReview: prev?.pendingDharmVeerReview ?? 0,
+          dbHealth: "down",
+          dbError: errData?.health?.error || errData?.error || "Database service unreachable (503/500)",
+        }));
         loadedSomething = true;
       }
 

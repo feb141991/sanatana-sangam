@@ -20,6 +20,8 @@ export interface OverviewStats {
   activeStreakSeekers?: number;
   mandalisCount?: number;
   traditionBreakdown?: Array<{ label: string; val: string }>;
+  dbHealth?: "up" | "down" | "degraded";
+  dbError?: string | null;
 }
 
 export interface SupportTicketSummary {

@@ -1,10 +1,12 @@
 'use client';
 
-import { useState, FormEvent } from 'react';
-import { useRouter } from 'next/navigation';
+import { useState, FormEvent, Suspense } from 'react';
+import { useRouter, useSearchParams } from 'next/navigation';
 
-export default function AdminLoginPage() {
+function AdminLoginForm() {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const nextUrl = searchParams.get('next');
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError]       = useState('');
@@ -28,7 +30,12 @@ export default function AdminLoginPage() {
         return;
       }
 
-      router.push('/admin');
+      // Safe navigation: only allow relative admin paths
+      const destination = (nextUrl && nextUrl.startsWith('/admin') && !nextUrl.startsWith('/admin/login'))
+        ? nextUrl
+        : '/admin';
+
+      router.push(destination);
     } catch {
       setError('Network error — please try again');
     } finally {
@@ -123,5 +130,13 @@ export default function AdminLoginPage() {
         </p>
       </div>
     </div>
+  );
+}
+
+export default function AdminLoginPage() {
+  return (
+    <Suspense fallback={null}>
+      <AdminLoginForm />
+    </Suspense>
   );
 }

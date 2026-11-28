@@ -3,6 +3,7 @@ import type { PramanaInferenceProvider, InferenceRequest, InferenceResponse } fr
 import type { AIPromptSpec, AITextResult } from '@/lib/ai/contracts';
 import { isCircuitOpen, recordSuccess, recordFailure } from '@/lib/monitoring/circuit-breaker';
 import { emitError } from '@/lib/monitoring/events';
+import { postSlackOperationalAlert, scheduleSlack } from '@/lib/slack-alerts';
 
 // ---------------------------------------------------------------------------
 // App-facing inference adapter
@@ -155,5 +156,16 @@ export async function generateWithProvider(
     }
   }
 
-  throw lastError || new Error('All inference providers failed or were circuit-broken.');
+  const finalError = lastError || new Error('All inference providers failed or were circuit-broken.');
+  scheduleSlack(() =>
+    postSlackOperationalAlert({
+      severity: 'P1',
+      domain: 'ai',
+      title: '🤖 Sarvam AI Inference Outage / Failure',
+      desc: `Pramana inference failed across all providers: ${finalError.message}`,
+      route: '/api/ai/chat',
+      href: '/admin/monitoring',
+    })
+  );
+  throw finalError;
 }

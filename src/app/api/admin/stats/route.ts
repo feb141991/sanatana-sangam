@@ -1,6 +1,7 @@
 import { verifyAdminCookieAuth } from "@/lib/admin-auth";
 import { NextRequest, NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase-admin";
+import { postSlackOperationalAlert, scheduleSlack } from "@/lib/slack-alerts";
 
 export async function GET(request: NextRequest) {
   const authError = await verifyAdminCookieAuth(request);
@@ -26,6 +27,32 @@ export async function GET(request: NextRequest) {
       supabase.from("profiles").select("tradition").limit(2000),
       supabase.from("dharm_veers").select("slug", { count: "exact", head: true }).eq("review_status", "pending_review"),
     ]);
+
+    // Check if Postgres returned an error or connection failure
+    const dbError = usersCount.error || onboardedCount.error || activeCount.error;
+    if (dbError) {
+      const errMsg = dbError.message || "Database query failed";
+      scheduleSlack(() =>
+        postSlackOperationalAlert({
+          severity: "P0",
+          domain: "database",
+          title: "🚨 SUPABASE POSTGRES FAILURE (DB DOWN)",
+          desc: `PostgreSQL query error in /api/admin/stats: ${errMsg}`,
+          route: "/api/admin/stats",
+          href: "/admin/monitoring",
+        })
+      );
+      return NextResponse.json(
+        {
+          error: "Database unavailable",
+          health: {
+            database: "down",
+            error: errMsg,
+          },
+        },
+        { status: 503 }
+      );
+    }
 
     const traditionStats: Record<string, number> = {};
     (traditionsData.data as { tradition: string | null }[] | null)?.forEach(p => {
@@ -60,10 +87,30 @@ export async function GET(request: NextRequest) {
         auth: "up",
         functions: "not_monitored",
         storage: "not_monitored",
-        _placeholder: true
+        _placeholder: false
       }
     });
-  } catch (error) {
-    return NextResponse.json({ error: "Failed to fetch stats" }, { status: 500 });
+  } catch (error: any) {
+    const errMsg = error instanceof Error ? error.message : "Database connection exception";
+    scheduleSlack(() =>
+      postSlackOperationalAlert({
+        severity: "P0",
+        domain: "database",
+        title: "🚨 SUPABASE POSTGRES EXCEPTION (DB DOWN)",
+        desc: `Exception querying database in /api/admin/stats: ${errMsg}`,
+        route: "/api/admin/stats",
+        href: "/admin/monitoring",
+      })
+    );
+    return NextResponse.json(
+      {
+        error: "Failed to fetch stats",
+        health: {
+          database: "down",
+          error: errMsg,
+        },
+      },
+      { status: 500 }
+    );
   }
 }

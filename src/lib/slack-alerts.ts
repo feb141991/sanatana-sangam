@@ -62,10 +62,29 @@ function siteUrl(): string {
   return process.env.NEXT_PUBLIC_APP_URL || SITE_FALLBACK;
 }
 
+function adminGateKey(): string {
+  return (process.env.ADMIN_GATE_KEY || "prisha").toLowerCase();
+}
+
+/** Attaches the admin stealth gate key to any /admin path so alerts bypass the 404 stealth gate */
+export function withAdminGateKey(urlOrPath: string): string {
+  const gateKey = adminGateKey();
+  if (!gateKey) return urlOrPath;
+
+  const [base, hash] = urlOrPath.split("#");
+  const separator = base.includes("?") ? "&" : "?";
+  const withKey = `${base}${separator}key=${encodeURIComponent(gateKey)}`;
+  return hash ? `${withKey}#${hash}` : withKey;
+}
+
 /** A link target on our own site: a path starting with a single slash, never a protocol-relative or absolute URL. */
 function sitePath(href: string | undefined, fallback: string): string {
-  if (!href || !href.startsWith("/") || href.startsWith("//")) return `${siteUrl()}${fallback}`;
-  return `${siteUrl()}${href}`;
+  const path = (!href || !href.startsWith("/") || href.startsWith("//")) ? fallback : href;
+  const fullUrl = `${siteUrl()}${path}`;
+  if (path.startsWith("/admin")) {
+    return withAdminGateKey(fullUrl);
+  }
+  return fullUrl;
 }
 
 export function isSlackConfigured(): boolean {
@@ -201,7 +220,7 @@ export async function postSlackOperationalAlert(alert: SlackAlertPayload): Promi
 }
 
 export async function postSlackModerationReport(report: SlackModerationPayload): Promise<boolean> {
-  const targetUrl = `${siteUrl()}/admin/moderation?reportId=${encodeURIComponent(report.reportId)}`;
+  const targetUrl = withAdminGateKey(`${siteUrl()}/admin/moderation?reportId=${encodeURIComponent(report.reportId)}`);
 
   const blocks = [
     {
