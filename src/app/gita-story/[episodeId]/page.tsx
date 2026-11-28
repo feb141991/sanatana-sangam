@@ -44,6 +44,7 @@ export default async function StandaloneGitaStoryEpisodePage({
 
   return (
     <StoryEpisodeClient
+      key={episode.id}
       episode={episode}
       characterStates={characterStates}
       previousEpisode={previous}

@@ -36,7 +36,7 @@ export function StorySceneStage({ scene, language, characterStates }: StoryScene
             key={`particle-${index}`}
             className={`story-particle particle-${(index % 4) + 1}`}
             animate={!motionReady || prefersReducedMotion ? undefined : { y: [0, -10, 0], opacity: [0.4, 1, 0.45] }}
-            transition={{ duration: 4.8 + index * 0.3, repeat: Infinity, ease: 'easeInOut', delay: index * 0.15 }}
+            transition={{ duration: 4.8 + index * 0.3, repeat: 0, ease: 'easeInOut', delay: index * 0.15 }}
           />
         ))}
       </div>
@@ -53,8 +53,8 @@ export function StorySceneStage({ scene, language, characterStates }: StoryScene
             <span className="story-chip">{scene.eyebrow[language]}</span>
             <span className="story-chip story-chip-secondary">{scene.ambientAudio}</span>
           </div>
-          <h2 className="font-display text-2xl font-bold text-white mt-4">{scene.title[language]}</h2>
-          <p className="text-sm text-white/80 leading-relaxed mt-3 max-w-xl">{scene.caption[language]}</p>
+          <h2 className="font-display text-2xl font-bold text-[var(--text-cream)] mt-4">{scene.title[language]}</h2>
+          <p className="text-sm text-[var(--text-cream)] leading-relaxed mt-3 max-w-xl">{scene.caption[language]}</p>
         </motion.div>
 
         {leadState && (
@@ -70,8 +70,8 @@ export function StorySceneStage({ scene, language, characterStates }: StoryScene
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[color:var(--brand-accent-soft)]">
                 {leadState.displayName}
               </p>
-              <p className="text-sm text-white/85 mt-1">{leadState.ageStage}</p>
-              <p className="text-xs text-white/70 leading-relaxed mt-2 max-w-[16rem]">
+              <p className="text-sm text-[var(--text-cream)] mt-1">{leadState.ageStage}</p>
+              <p className="text-xs text-[var(--text-cream)] leading-relaxed mt-2 max-w-[16rem]">
                 {leadState.descriptor[language]}
               </p>
             </div>
@@ -91,8 +91,8 @@ export function StorySceneStage({ scene, language, characterStates }: StoryScene
             >
               <KanuGuideAvatar state={state} size="sm" />
               <div>
-                <p className="text-sm font-semibold text-white">{state.displayName}</p>
-                <p className="text-xs text-white/75">{state.ageStage}</p>
+                <p className="text-sm font-semibold text-[var(--text-cream)]">{state.displayName}</p>
+                <p className="text-xs text-[var(--text-cream)]">{state.ageStage}</p>
               </div>
             </motion.div>
           ))}

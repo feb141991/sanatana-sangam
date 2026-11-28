@@ -25,15 +25,6 @@ interface StoryEpisodeClientProps {
   standalone?: boolean;
 }
 
-interface StoredStoryState {
-  episodeId: string;
-  sceneIndex: number;
-  language: StoryLanguage;
-  viewMode: StoryViewMode;
-}
-
-const STORY_STORAGE_KEY = 'kanu-story-progress-v1';
-
 export function StoryEpisodeClient({
   episode,
   characterStates,
@@ -57,36 +48,7 @@ export function StoryEpisodeClient({
     ? getPathshalaChapterHref('hindu', 'gita', `chapter-${episode.chapterNumber}`)
     : getPathshalaSectionHref('hindu', 'gita');
 
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-
-    const rawState = window.localStorage.getItem(STORY_STORAGE_KEY);
-    if (!rawState) return;
-
-    try {
-      const parsed = JSON.parse(rawState) as StoredStoryState;
-      if (parsed.episodeId !== episode.id) return;
-      setLanguage(parsed.language === 'hi' ? 'hi' : 'en');
-      setViewMode(parsed.viewMode === 'meaning' ? 'meaning' : 'story');
-      setSceneIndex(Math.min(Math.max(parsed.sceneIndex, 0), episode.scenes.length - 1));
-    } catch {
-      window.localStorage.removeItem(STORY_STORAGE_KEY);
-    }
-  }, [episode.id, episode.scenes.length]);
-
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-
-    const state: StoredStoryState = {
-      episodeId: episode.id,
-      sceneIndex,
-      language,
-      viewMode,
-    };
-
-    window.localStorage.setItem(STORY_STORAGE_KEY, JSON.stringify(state));
-  }, [episode.id, language, sceneIndex, viewMode]);
-
+  // Reading state is session-only: the public companion must not persist one account's progress for another.
   useEffect(() => {
     setHasSpeech(typeof window !== 'undefined' && 'speechSynthesis' in window);
   }, []);
@@ -181,7 +143,7 @@ export function StoryEpisodeClient({
   return (
     <div className={`space-y-4 pb-8 fade-in ${standalone ? 'story-standalone-shell' : ''}`}>
       <section className="glass-panel-strong rounded-[1.9rem] px-5 py-5 space-y-4">
-        <div className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-gray-500">
+        <div className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-[var(--text-muted-warm)]">
           <Link href={standalone ? '/gita-story' : '/library/hindu/gita/story'} className="text-[color:var(--brand-primary)]">
             {standalone ? 'Kanu story app' : 'Story mode'}
           </Link>
@@ -198,14 +160,14 @@ export function StoryEpisodeClient({
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[color:var(--brand-primary)]">
               {episode.ageBand}
             </p>
-            <h1 className="font-display text-2xl md:text-3xl font-bold text-gray-900 mt-2">{episode.title[language]}</h1>
-            <p className="text-sm text-gray-600 leading-relaxed mt-3">{episode.summary[language]}</p>
-            <p className="text-xs text-gray-500 leading-relaxed mt-4">{episode.sourceLabel[language]}</p>
+            <h1 className="font-display text-2xl md:text-3xl font-bold text-[var(--text-cream)] mt-2">{episode.title[language]}</h1>
+            <p className="text-sm text-[var(--text-muted-warm)] leading-relaxed mt-3">{episode.summary[language]}</p>
+            <p className="text-xs text-[var(--text-muted-warm)] leading-relaxed mt-4">{episode.sourceLabel[language]}</p>
           </div>
 
           <div className="story-toolbar-card">
             <div className="space-y-2">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-gray-500">Language</p>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--text-muted-warm)]">Language</p>
               <div className="flex gap-2">
                 <button
                   type="button"
@@ -225,7 +187,7 @@ export function StoryEpisodeClient({
             </div>
 
             <div className="space-y-2 mt-4">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-gray-500">Reading layer</p>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--text-muted-warm)]">Reading layer</p>
               <div className="flex gap-2">
                 <button
                   type="button"
@@ -261,7 +223,7 @@ export function StoryEpisodeClient({
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[color:var(--brand-primary)]">
             Scene {sceneIndex + 1} of {episode.scenes.length}
           </p>
-          <p className="text-xs text-gray-500">{episode.durationMinutes} min story pass</p>
+          <p className="text-xs text-[var(--text-muted-warm)]">{episode.durationMinutes} min story pass</p>
         </div>
         <div className="story-progress-track mt-3">
           <div className="story-progress-fill" style={{ width: `${sceneProgress}%` }} />
@@ -277,21 +239,21 @@ export function StoryEpisodeClient({
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[color:var(--brand-primary)]">
                 {viewMode === 'story' ? 'Narration' : 'Deeper meaning'}
               </p>
-              <p className="text-sm text-gray-500 mt-1">{scene.title[language]}</p>
+              <p className="text-sm text-[var(--text-muted-warm)] mt-1">{scene.title[language]}</p>
             </div>
             <span className="clay-pill text-[11px] text-[color:var(--brand-primary)]">{scene.ambientAudio}</span>
           </div>
 
-          <p className="text-base leading-8 text-gray-800 whitespace-pre-wrap">{currentReading()}</p>
+          <p className="text-base leading-8 text-[var(--text-cream)] whitespace-pre-wrap">{currentReading()}</p>
 
           <div className="glass-panel rounded-[1.45rem] px-4 py-4 border border-white/60">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gray-500">Reflect together</p>
-            <p className="text-sm text-gray-700 leading-relaxed mt-2">{scene.reflectionPrompt[language]}</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--text-muted-warm)]">Reflect together</p>
+            <p className="text-sm text-[var(--text-muted-warm)] leading-relaxed mt-2">{scene.reflectionPrompt[language]}</p>
           </div>
 
           {scene.glossary.length > 0 && (
             <div className="space-y-3">
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gray-500">Glossary</p>
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--text-muted-warm)]">Glossary</p>
               <div className="flex flex-wrap gap-2">
                 {scene.glossary.map((item) => {
                   const isOpen = activeGlossary === item.term;
@@ -309,7 +271,7 @@ export function StoryEpisodeClient({
               </div>
               {activeGlossary && (
                 <div className="glass-panel rounded-[1.3rem] px-4 py-3 border border-white/60">
-                  <p className="text-sm text-gray-700 leading-relaxed">
+                  <p className="text-sm text-[var(--text-muted-warm)] leading-relaxed">
                     {scene.glossary.find((item) => item.term === activeGlossary)?.definition[language]}
                   </p>
                 </div>
@@ -330,7 +292,7 @@ export function StoryEpisodeClient({
               type="button"
               onClick={() => goToScene(sceneIndex + 1)}
               disabled={sceneIndex === episode.scenes.length - 1}
-              className="glass-button-primary px-4 py-2 rounded-full text-sm font-semibold text-white disabled:opacity-50"
+              className="glass-button-primary px-4 py-2 rounded-full text-sm font-semibold text-[var(--text-cream)] disabled:opacity-50"
             >
               Next scene
             </button>
@@ -340,17 +302,17 @@ export function StoryEpisodeClient({
         <div className="space-y-4">
           <div className="glass-panel rounded-[1.7rem] px-4 py-4 border border-white/60">
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[color:var(--brand-primary)]">Verse anchors</p>
-            <p className="text-sm text-gray-600 leading-relaxed mt-2">
+            <p className="text-sm text-[var(--text-muted-warm)] leading-relaxed mt-2">
               Open the linked Bhagavad Gita verses whenever you want the source-backed layer behind this scene.
             </p>
             <div className="grid gap-2 mt-4">
               {scene.verseAnchors.map((anchor) => (
                 <div key={`${anchor.chapterNumber}-${anchor.verseNumber}`} className="story-verse-card">
                   <div>
-                    <p className="text-sm font-semibold text-gray-900">
+                    <p className="text-sm font-semibold text-[var(--text-cream)]">
                       {anchor.label[language]} · Gita {anchor.chapterNumber}.{anchor.verseNumber}
                     </p>
-                    <p className="text-xs text-gray-500 mt-1">Source-backed verse link</p>
+                    <p className="text-xs text-[var(--text-muted-warm)] mt-1">Source-backed verse link</p>
                   </div>
                   <div className="flex flex-wrap gap-2 mt-3">
                     <Link href={anchor.href} className="story-inline-link">
@@ -370,10 +332,10 @@ export function StoryEpisodeClient({
             {sceneCharacterStates.map((state) => (
               <div key={state.id} className="story-growth-card">
                 <div>
-                  <p className="font-semibold text-gray-900">{state.displayName}</p>
-                  <p className="text-xs text-gray-500 mt-1">{state.ageStage}</p>
+                  <p className="font-semibold text-[var(--text-cream)]">{state.displayName}</p>
+                  <p className="text-xs text-[var(--text-muted-warm)] mt-1">{state.ageStage}</p>
                 </div>
-                <p className="text-sm text-gray-700 leading-relaxed mt-2">{state.descriptor[language]}</p>
+                <p className="text-sm text-[var(--text-muted-warm)] leading-relaxed mt-2">{state.descriptor[language]}</p>
               </div>
             ))}
           </div>
@@ -383,8 +345,8 @@ export function StoryEpisodeClient({
             <div className="grid gap-2 mt-4">
               {aiPrompts.map((prompt) => (
                 <Link key={prompt.label} href={prompt.href} className="story-ai-card">
-                  <p className="text-sm font-semibold text-gray-900">{prompt.label}</p>
-                  <p className="text-xs text-gray-600 mt-1">{prompt.description}</p>
+                  <p className="text-sm font-semibold text-[var(--text-cream)]">{prompt.label}</p>
+                  <p className="text-xs text-[var(--text-muted-warm)] mt-1">{prompt.description}</p>
                 </Link>
               ))}
             </div>
@@ -396,7 +358,7 @@ export function StoryEpisodeClient({
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[color:var(--brand-primary)]">Back to verse loop</p>
-            <p className="text-sm text-gray-600 leading-relaxed mt-2">
+            <p className="text-sm text-[var(--text-muted-warm)] leading-relaxed mt-2">
               Move between story mode and canonical study whenever you want. The story warms the heart; the chapter and verses hold the formal source layer.
             </p>
           </div>
@@ -414,25 +376,25 @@ export function StoryEpisodeClient({
       <section className="grid gap-3 md:grid-cols-2">
         {previousEpisode ? (
           <Link href={getGitaStoryEpisodeHref(previousEpisode.id, standalone)} className="story-nav-card">
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-gray-500">Previous episode</p>
-            <p className="font-semibold text-gray-900 mt-2">{previousEpisode.title.en}</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--text-muted-warm)]">Previous episode</p>
+            <p className="font-semibold text-[var(--text-cream)] mt-2">{previousEpisode.title.en}</p>
           </Link>
         ) : (
           <div className="story-nav-card opacity-70">
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-gray-500">Start of journey</p>
-            <p className="font-semibold text-gray-900 mt-2">You are at the first episode in this sequence.</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--text-muted-warm)]">Start of journey</p>
+            <p className="font-semibold text-[var(--text-cream)] mt-2">You are at the first episode in this sequence.</p>
           </div>
         )}
 
         {nextEpisode ? (
           <Link href={getGitaStoryEpisodeHref(nextEpisode.id, standalone)} className="story-nav-card">
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-gray-500">Next episode</p>
-            <p className="font-semibold text-gray-900 mt-2">{nextEpisode.title.en}</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--text-muted-warm)]">Next episode</p>
+            <p className="font-semibold text-[var(--text-cream)] mt-2">{nextEpisode.title.en}</p>
           </Link>
         ) : (
           <div className="story-nav-card opacity-70">
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-gray-500">Journey complete</p>
-            <p className="font-semibold text-gray-900 mt-2">You have reached the final episode in the current story path.</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--text-muted-warm)]">Journey complete</p>
+            <p className="font-semibold text-[var(--text-cream)] mt-2">You have reached the final episode in the current story path.</p>
           </div>
         )}
       </section>

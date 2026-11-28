@@ -24,8 +24,8 @@ export function KanuCharacterGallery({ states }: KanuCharacterGalleryProps) {
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[color:var(--brand-primary)]">
             Character focus
           </p>
-          <h2 className="font-display text-2xl font-bold text-gray-900 mt-2">Kanu through the ages</h2>
-          <p className="text-sm text-gray-600 leading-relaxed mt-2">
+          <h2 className="font-display text-2xl font-bold text-[var(--text-cream)] mt-2">Kanu through the ages</h2>
+          <p className="text-sm text-[var(--text-muted-warm)] leading-relaxed mt-2">
             The lively guide keeps the same emotional core while posture, jawline, gaze, palette, and aura mature from wonder into radiant steadiness.
           </p>
         </div>
@@ -48,11 +48,11 @@ export function KanuCharacterGallery({ states }: KanuCharacterGalleryProps) {
             <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[color:var(--brand-primary)] mt-4">
               {state.ageStage}
             </p>
-            <p className="font-semibold text-gray-900 mt-2">{state.arc}</p>
-            <p className="text-sm text-gray-600 leading-relaxed mt-2">{state.descriptor.en}</p>
+            <p className="font-semibold text-[var(--text-cream)] mt-2">{state.arc}</p>
+            <p className="text-sm text-[var(--text-muted-warm)] leading-relaxed mt-2">{state.descriptor.en}</p>
             <div className="flex flex-wrap gap-2 mt-4">
               {state.expressionSet.slice(0, 3).map((expression) => (
-                <span key={expression} className="glass-chip px-3 py-1.5 rounded-full text-[11px] font-medium text-gray-600">
+                <span key={expression} className="glass-chip px-3 py-1.5 rounded-full text-[11px] font-medium text-[var(--text-muted-warm)]">
                   {expression}
                 </span>
               ))}

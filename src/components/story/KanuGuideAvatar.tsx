@@ -256,7 +256,7 @@ export function KanuGuideAvatar({
           ? undefined
           : { y: [0, -floatY, 0], rotate: [0, state.characterId === 'arjuna' ? -0.3 : 0.5, 0] }
       }
-      transition={{ duration: emphasis === 'lead' ? 4.8 : 5.8, repeat: Infinity, ease: 'easeInOut' }}
+      transition={{ duration: emphasis === 'lead' ? 4.8 : 5.8, repeat: 0, ease: 'easeInOut' }}
     >
       <motion.svg
         viewBox="0 0 220 280"
@@ -283,13 +283,13 @@ export function KanuGuideAvatar({
           ry={104 * profile.glowScale}
           fill={`url(#halo-${state.id})`}
           animate={!motionReady || prefersReducedMotion ? undefined : { scale: [1, 1.05, 1] }}
-          transition={{ duration: 5.2, repeat: Infinity, ease: 'easeInOut' }}
+          transition={{ duration: 5.2, repeat: 0, ease: 'easeInOut' }}
         />
         <ellipse cx="110" cy="260" rx="52" ry="10" fill="rgba(28, 33, 68, 0.16)" />
 
         <motion.g
           animate={!motionReady || prefersReducedMotion ? undefined : { rotate: [0, 2.5, 0] }}
-          transition={{ duration: 4.2, repeat: Infinity, ease: 'easeInOut' }}
+          transition={{ duration: 4.2, repeat: 0, ease: 'easeInOut' }}
           style={{ transformOrigin: '150px 40px' }}
         >
           {renderSymbol(profile, state)}
@@ -332,7 +332,7 @@ export function KanuGuideAvatar({
                   y: [0, 0, 2, 0, 0],
                 }
           }
-          transition={{ duration: 6.2, repeat: Infinity, ease: 'easeInOut', delay: blinkDelay }}
+          transition={{ duration: 6.2, repeat: 0, ease: 'easeInOut', delay: blinkDelay }}
           style={{ transformOrigin: `110px ${profile.eyeY}px` }}
         >
           <ellipse cx={110 - profile.eyeSpacing} cy={profile.eyeY} rx={6.5 * profile.eyeScale} ry={5.2 * profile.eyeScale} fill="#192046" />
@@ -366,7 +366,7 @@ export function KanuGuideAvatar({
                   ],
                 }
           }
-          transition={{ duration: 4.4, repeat: Infinity, ease: 'easeInOut' }}
+          transition={{ duration: 4.4, repeat: 0, ease: 'easeInOut' }}
         />
 
         <circle cx={110 - profile.faceRx + 2} cy={profile.faceCy + 4} r="8" fill={profile.skinTone} />

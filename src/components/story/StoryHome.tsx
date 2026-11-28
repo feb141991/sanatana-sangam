@@ -8,7 +8,7 @@ import {
   getKanuStoryFeaturedEpisodes,
   getKanuStoryEpisodeRuntimeHref,
 } from '@/lib/story/kanu-story';
-import { getGitaStoryHref, getPathshalaChapterHref, getPathshalaSectionHref } from '@/lib/pathshala-links';
+import { getPathshalaChapterHref, getPathshalaSectionHref } from '@/lib/pathshala-links';
 
 interface StoryHomeProps {
   standalone?: boolean;
@@ -27,10 +27,10 @@ export function StoryHome({ standalone = false }: StoryHomeProps) {
             <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[color:var(--brand-accent-soft)]">
               Krishna-inspired story companion
             </p>
-            <h1 className="font-display text-3xl md:text-4xl font-bold text-white mt-3">
+            <h1 className="font-display text-3xl md:text-4xl font-bold text-[var(--text-cream)] mt-3">
               Kanu: A lively Bhagavad Gita story journey
             </h1>
-            <p className="text-sm md:text-base text-white/82 leading-relaxed mt-4">
+            <p className="text-sm md:text-base text-[var(--text-cream)] leading-relaxed mt-4">
               {KANU_STORY_PLEDGE.description.en}
             </p>
             <div className="flex flex-wrap gap-3 mt-5">
@@ -47,8 +47,8 @@ export function StoryHome({ standalone = false }: StoryHomeProps) {
                 Open canonical Gita
               </Link>
               {standalone && (
-                <Link href={getGitaStoryHref(false)} className="story-secondary-cta">
-                  View inside Pathshala
+                <Link href={getPathshalaSectionHref('hindu', 'gita')} className="story-secondary-cta">
+                  Study in Pathshala
                 </Link>
               )}
             </div>
@@ -58,7 +58,7 @@ export function StoryHome({ standalone = false }: StoryHomeProps) {
             <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[color:var(--brand-accent-soft)]">
               Trust boundary
             </p>
-            <div className="grid gap-2 mt-3 text-sm text-white/85">
+            <div className="grid gap-2 mt-3 text-sm text-[var(--text-cream)]">
               <p>Story retelling: editorial scene-building for orientation.</p>
               <p>Canonical verse: direct Gita source layer with chapter/verse links.</p>
               <p>Meaning: study-friendly explanation tied to the text.</p>
@@ -84,8 +84,8 @@ export function StoryHome({ standalone = false }: StoryHomeProps) {
               <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[color:var(--brand-primary)]">
                 {arc.ageBand.en}
               </p>
-              <h2 className="font-display text-lg font-bold text-gray-900 mt-3">{arc.title.en}</h2>
-              <p className="text-sm text-gray-600 leading-relaxed mt-2">{arc.summary.en}</p>
+              <h2 className="font-display text-lg font-bold text-[var(--text-cream)] mt-3">{arc.title.en}</h2>
+              <p className="text-sm text-[var(--text-muted-warm)] leading-relaxed mt-2">{arc.summary.en}</p>
               <div className="flex items-center justify-between gap-3 mt-4">
                 <span className="clay-pill text-[11px] text-[color:var(--brand-primary)]">{arc.atmosphere}</span>
                 <span className="text-xs font-semibold text-[color:var(--brand-primary)]">Open arc →</span>
@@ -101,10 +101,10 @@ export function StoryHome({ standalone = false }: StoryHomeProps) {
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[color:var(--brand-primary)]">
               Full chapter story continuum
             </p>
-            <h2 className="font-display text-2xl font-bold text-gray-900 mt-2">
+            <h2 className="font-display text-2xl font-bold text-[var(--text-cream)] mt-2">
               All 18 chapters, with story bridges and verse links
             </h2>
-            <p className="text-sm text-gray-600 leading-relaxed mt-2 max-w-2xl">
+            <p className="text-sm text-[var(--text-muted-warm)] leading-relaxed mt-2 max-w-2xl">
               Each chapter episode gives a cinematic orientation layer, a deeper-meaning layer, and direct paths back to the canonical Bhagavad Gita reading flow.
             </p>
           </div>
@@ -128,13 +128,13 @@ export function StoryHome({ standalone = false }: StoryHomeProps) {
                   <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[color:var(--brand-primary)]">
                     Chapter {episode.chapterNumber}
                   </p>
-                  <p className="font-semibold text-gray-900 mt-2">{episode.title.en}</p>
+                  <p className="font-semibold text-[var(--text-cream)] mt-2">{episode.title.en}</p>
                 </div>
                 <span className="clay-pill text-[11px] text-[color:var(--brand-primary)]">
                   {episode.durationMinutes} min
                 </span>
               </div>
-              <p className="text-sm text-gray-600 leading-relaxed mt-3">{episode.summary.en}</p>
+              <p className="text-sm text-[var(--text-muted-warm)] leading-relaxed mt-3">{episode.summary.en}</p>
             </Link>
           ))}
         </div>

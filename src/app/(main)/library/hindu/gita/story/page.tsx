@@ -1,5 +1,3 @@
-import { StoryHome } from '@/components/story/StoryHome';
+import { redirect } from 'next/navigation';
 
-export default function GitaStoryHomePage() {
-  return <StoryHome />;
-}
+export default function LegacyStoryPage() { redirect('/gita-story'); }
