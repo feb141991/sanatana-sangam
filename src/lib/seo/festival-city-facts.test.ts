@@ -64,25 +64,11 @@ describe('lunar month on festival city pages', () => {
     }
   });
 
-  // The Masa line describes the same instant as "Tithi at local noon" beside it. When a month's first tithi is
-  // skipped at sunrise, the festival is on the day whose sunrise is still Amavasya (skipped-first-tithi rule,
-  // 2026-11-17), and in a city far enough east Pratipada begins after local noon: at that noon the tithi is
-  // Amavasya and the amanta month is still the old one. These are the only such pages in 2026-2030; the noon
-  // tithi is asserted, so any other miss still fails. Sydney noon on 2026-03-19 is 06:30 IST, Pratipada begins
-  // 06:53 IST at Ujjain; on 2027-09-30 it is 07:30 IST, Pratipada begins 08:06 IST.
-  const NOON_BEFORE_FIRST_TITHI = new Set([
-    '2026 chaitra-navratri-begins sydney',
-    '2026 chaitra-navratri-begins melbourne',
-    '2027 navratri-begins sydney',
-    '2027 navratri-begins melbourne',
-  ]);
-
   it('contains each festival rule\'s own month, in its own month system, in every published city', async () => {
     const pairs = await publishedPairs();
     expect(pairs).toHaveLength(300);
     const bySlug = new Map((rules as unknown as MonthRule[]).map((rule) => [rule.slug, rule]));
     let checked = 0;
-    const noonBeforeFirstTithi: string[] = [];
     for (const year of years) {
       const occurrences = calculateObservancesForYearCorrected(year, FESTIVAL_DATE_LOCATION);
       for (const { slug, city } of pairs) {
@@ -94,18 +80,10 @@ describe('lunar month on festival city pages', () => {
         const expected = text.includes(' / ')
           ? `${rule.corrected_lunar_masa_name} (${system})`
           : rule.corrected_lunar_masa_name;
-        checked += 1;
-        if (NOON_BEFORE_FIRST_TITHI.has(`${year} ${slug} ${city}`)) {
-          const facts = computeFestivalCityFacts(city, year, date);
-          expect(`${facts?.panchang.paksha} ${facts?.panchang.tithi}`, `${slug} ${city} ${date}`).toBe('Krishna Amavasya');
-          expect(text.split(' / '), `${slug} ${city} ${date}`).not.toContain(expected);
-          noonBeforeFirstTithi.push(`${year} ${slug} ${city}`);
-          continue;
-        }
         expect(text.split(' / '), `${slug} ${city} ${date}`).toContain(expected);
+        checked += 1;
       }
     }
-    expect(noonBeforeFirstTithi.sort()).toEqual([...NOON_BEFORE_FIRST_TITHI].sort());
     // 18 festivals have both a rule month and an engine date (Dhanteras joined 2026-11-26 when it became its
     // own tithi rule instead of a Diwali offset): a skip must not pass quietly.
     expect(checked).toBe(18 * 15 * years.length);
