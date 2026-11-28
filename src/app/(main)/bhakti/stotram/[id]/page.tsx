@@ -19,6 +19,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const description = `${stotram.description} Read the original ${stotram.language}, transliteration and verse-by-verse meaning.`.slice(0, 160);
   
+  const ogImageUrl = `https://www.shoonaya.com/api/og/wisdom?type=stotram&id=${encodeURIComponent(decodedId)}`;
+
   return {
     title: `${stotram.title}: Lyrics, Transliteration & Meaning | Shoonaya`,
     description,
@@ -27,6 +29,20 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description,
       type: 'article',
       url: `https://www.shoonaya.com/bhakti/stotram/${decodedId}`,
+      images: [
+        {
+          url: ogImageUrl,
+          width: 1200,
+          height: 630,
+          alt: `${stotram.title} - Shoonaya`,
+        },
+      ],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `${stotram.title}: Lyrics & Meaning`,
+      description,
+      images: [ogImageUrl],
     },
     alternates: {
       canonical: `https://www.shoonaya.com/bhakti/stotram/${decodedId}`
