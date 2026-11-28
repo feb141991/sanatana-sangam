@@ -3,6 +3,7 @@ import { rateLimitByIp, rejectLargeRequest, asBoundedString } from '@/lib/api-se
 import { getApiAuthFailureResponse, getApiUser } from '@/lib/api-auth';
 import { createAdminClient } from '@/lib/supabase-admin';
 import { boundClientMetadata, generateAccessCode, hashAccessCode } from '@/lib/support/ticket-access';
+import { postSlackOperationalAlert, scheduleSlack } from '@/lib/slack-alerts';
 import {
   synthesizeSupportTicket,
   type TicketCategory,
@@ -133,6 +134,20 @@ export async function POST(req: NextRequest) {
         message: draft.ragSolutionOffered,
         is_internal_note: false,
       });
+    }
+
+    // 4. Alert team via Slack for urgent tickets or bug escalations
+    if (draft.priority === 'urgent' || draft.priority === 'high' || draft.category === 'app_bug') {
+      scheduleSlack(() =>
+        postSlackOperationalAlert({
+          severity: draft.priority === 'urgent' ? 'P0' : 'P1',
+          domain: 'support',
+          title: `🎟️ Urgent Support Ticket: ${draft.ticketNumber}`,
+          desc: `*Category:* ${draft.category}\n*Seeker:* ${seekerName} (${seekerEmail})\n*Subject:* ${draft.subject}\n*Issue:* ${draft.description.slice(0, 300)}`,
+          route: '/api/support/tickets',
+          href: '/admin/tickets',
+        })
+      );
     }
 
     return NextResponse.json({

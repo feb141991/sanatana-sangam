@@ -16,6 +16,16 @@
       "verification_type"
     ],
     "properties": {
+      "sunrise_solar_rashi": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 11
+      },
+      "occurrence_policy": {
+        "type": "string",
+        "enum": ["per_lunar_cycle"],
+        "description": "Select one day for each distinct lunar cycle in the civil year."
+      },
       "sampradaya": {
         "type": "string",
         "enum": [

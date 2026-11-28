@@ -87,6 +87,9 @@ export interface ObservanceRule {
   relative_base_slug?: string;
   relative_offset_days?: number;
   nakshatra_name?: string;
+  /** Preserve distinct lunar-cycle instances in the same civil year. This does
+   * not make a named observance a generic recurring/auto-reviewed vrat. */
+  occurrence_policy?: 'per_lunar_cycle';
   prefer_last_match?: boolean;
   allow_skipped_tithi?: boolean;
   skipped_tithi_policy?: SkippedTithiPolicy;
@@ -148,6 +151,8 @@ export interface ObservanceRule {
   corrected_lunar_masa_name?: string;
   corrected_lunar_tithi_index?: number;
   corrected_month_system?: 'amanta' | 'purnimanta';
+  /** Sidereal solar sign at local sunrise for a solar-month-qualified recurring tithi. */
+  sunrise_solar_rashi?: number;
   adhika_policy?: 'nija' | 'adhika' | 'both';
   corrected_prefer_last_match?: boolean;
   /** Corrected engine: keep the second of two consecutive sunrises holding the tithi (Ekadashi, founder ruling 2026-11-26). */

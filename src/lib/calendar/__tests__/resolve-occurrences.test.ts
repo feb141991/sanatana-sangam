@@ -206,6 +206,26 @@ describe('ensureYearMaterialized — festival-mirror name collisions', () => {
     expect(supabase.upserted.some((r) => r.definition_id === 'def-shivaratri')).toBe(true);
   });
 
+  it('persists distinct named cycles and gives alternate readings the same instance key', async () => {
+    const yogini = { id: 'def-yogini', slug: 'yogini-ekadashi', display_name: 'Yogini Ekadashi', kind: 'vrat' };
+    const saphala = { id: 'def-saphala', slug: 'saphala-ekadashi', display_name: 'Saphala Ekadashi', kind: 'vrat' };
+    calculateObservancesForYear.mockReturnValue([
+      { slug: yogini.slug, date: '2027-06-30', ruleKey: 'yogini-ekadashi::smarta', instanceAnchor: '2027-06-30' },
+      { slug: yogini.slug, date: '2027-07-01', ruleKey: 'yogini-ekadashi::vaishnava_vidhava', instanceAnchor: '2027-06-30' },
+      { slug: saphala.slug, date: '2027-01-03', ruleKey: saphala.slug },
+      { slug: saphala.slug, date: '2027-12-23', ruleKey: saphala.slug },
+    ]);
+    const supabase = makeSupabase({ definitions: [yogini, saphala], traditionSlugs });
+    await ensureYearMaterialized({ supabase, year: 2027, calendarProfile: 'legacy-ujjain', location });
+    const yoginiRows = supabase.upserted.filter(row => row.definition_id === yogini.id);
+    const saphalaRows = supabase.upserted.filter(row => row.definition_id === saphala.id);
+    expect(yoginiRows).toHaveLength(2);
+    expect(yoginiRows[0].series_instance_key).toMatch(/^[a-f0-9]{32}$/);
+    expect(yoginiRows[0].series_instance_key).toBe(yoginiRows[1].series_instance_key);
+    expect(saphalaRows).toHaveLength(2);
+    expect(saphalaRows[0].series_instance_key).not.toBe(saphalaRows[1].series_instance_key);
+  });
+
   it('does not collapse same-name variants for a calendar_profile the festival mirror never touches', async () => {
     calculateObservancesForYear.mockReturnValue([
       { slug: 'krishna-janmashtami', date: '2026-09-04', ruleKey: 'krishna-janmashtami::smarta_nishita' },

@@ -261,7 +261,8 @@ async function main() {
     const genericRaw=RecurringLunarTithiHandler.evaluate(toCorrectedRule(generic),days);
     const genericOutput=production.filter(o=>o.slug==='ekadashi').map(o=>o.date);
     const ruleResults=named.map(r=>{
-      const candidates=LunarTithiHandler.evaluate(toCorrectedRule(r),r.corrected_month_system==='purnimanta'?purnimanta:days).sort();
+      const handler = r.rule_family === 'lunar_tithi_recurring' ? RecurringLunarTithiHandler : LunarTithiHandler;
+      const candidates = handler.evaluate(toCorrectedRule(r), r.corrected_month_system === 'purnimanta' ? purnimanta : days).sort();
       const groups=consecutiveGroups(candidates);
       const output=production.filter(o=>matchesRuleOutput(r,o)).map(o=>o.date);
       return {slug:r.slug,key:ruleIdentityKey(r),publishable:isPublishableForYear(r,year),candidates,instances:groups,output,
@@ -270,7 +271,7 @@ async function main() {
     });
     const adhikaDays=days.filter(d=>d.panchang.masaName.startsWith('Adhika '));
     const adhikaGeneric=genericRaw.filter(date=>adhikaDays.some(d=>d.dateStr===date));
-    const noNamedDate=genericRaw.filter(date=>!ruleResults.some(r=>r.instances.some(g=>g.includes(date))));
+    const noNamedDate=genericRaw.filter(date=>!ruleResults.some(r=>r.publishable && r.instances.some(g=>g.includes(date))));
     const mismatches=ruleResults.filter(r=>r.publishable&&r.output.some(date=>!genericOutput.includes(date)));
     const caseResult={year,locationName,location,seconds:(Date.now()-started)/1000,dayCount:days.length,
       production,genericRaw,genericOutput,unresolved,missingGeneric:genericRaw.filter(d=>!genericOutput.includes(d)),

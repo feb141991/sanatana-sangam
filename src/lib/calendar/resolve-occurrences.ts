@@ -42,6 +42,7 @@ import { CALENDAR_OCCURRENCE_SELECT } from './occurrence-reader';
 import { ruleQualifierToEvaluatorVariant } from './variant-qualifier';
 import {
   openBatch,
+  buildSeriesInstanceKey,
   closeBatch,
   canonicalMaterializationIdentityKey,
   canonicalMaterializationIdentitySetHash,
@@ -103,6 +104,7 @@ interface MaterializedOccurrenceRow {
   computed_timezone: string;
   calculated_by: string;
   final_date_source: string;
+  series_instance_key?: string;
 }
 
 function occurrenceTrustScore(row: ResolvedOccurrenceRow, exactProfile: string): number {
@@ -449,6 +451,15 @@ export async function ensureYearMaterialized({
       // this file's separate kind:'vrat' skip in
       // collapseFestivalMirrorNameCollisions as the sole protection.
       final_date_source: 'calculation_engine',
+      series_instance_key: buildSeriesInstanceKey({
+        slug: occ.slug,
+        year,
+        calendarProfile,
+        lat: location.lat,
+        lon: location.lon,
+        tz: location.tz,
+        instanceAnchor: occ.instanceAnchor ?? occ.date,
+      }),
     };
   }
   for (const occ of calculated) {

@@ -41,10 +41,13 @@ interface Row { [k: string]: any }
 /** Columns the D15 migration declares NOT NULL on observance_occurrences. */
 const NOT_NULL = ['definition_id', 'year', 'date', 'occurrence_date'];
 
-/** The D15 composite uniqueness key, verbatim from migration line 159:
- *  UNIQUE (definition_id, year, calendar_profile, occurrence_date, variant_key) */
-const uniqueKey = (r: Row) =>
-  `${r.definition_id}|${r.year}|${r.calendar_profile ?? 'legacy-ujjain'}|${r.occurrence_date}|${r.variant_key ?? 'legacy-default'}`;
+/** Current occurrence identity, including the location boundary added after D15. */
+const uniqueKey = (row: Row) => [
+  row.definition_id, row.year, row.calendar_profile ?? 'legacy-ujjain',
+  row.occurrence_date, row.variant_key ?? 'legacy-default',
+  row.computed_latitude ?? 23.1765, row.computed_longitude ?? 75.7885,
+  row.computed_timezone ?? 'Asia/Kolkata',
+].join('|');
 
 function makeClient(opts: {
   definitions: Array<{ id: string; slug: string }>;
@@ -263,6 +266,10 @@ const DEFS = [
   { id: 'def-ekadashi', slug: 'ekadashi' },
   { id: 'def-pradosh', slug: 'pradosh-vrat' },
   { id: 'def-purnima', slug: 'purnima-vrat' },
+  { id: 'def-akshaya-tritiya', slug: 'akshaya-tritiya' },
+  { id: 'def-hartalika-teej', slug: 'hartalika-teej' },
+  { id: 'def-sankashti-chaturthi', slug: 'sankashti-chaturthi' },
+  { id: 'def-vinayaka-chaturthi', slug: 'vinayaka-chaturthi' },
 ];
 
 /**
@@ -563,4 +570,50 @@ describe('materializeOccurrencesForYears — commit mode', () => {
       'a batch stayed partial -- expected still counts rows policy suppresses'
     ).toEqual([]);
   });
+});
+
+
+describe('named lunar-cycle materialization', () => {
+  const definition = { id: 'def-saphala-cycle', slug: 'saphala-ekadashi', display_name: 'Saphala Ekadashi', kind: 'vrat' };
+  const definitions = [...DEFS, definition];
+  const first = {
+    id: 'saphala-first-cycle', definition_id: definition.id, year: 2027,
+    date: '2027-01-03', occurrence_date: '2027-01-03', calendar_profile: 'legacy-ujjain',
+    variant_key: 'legacy-default', manual_date_override: null, locked_for_regeneration: false,
+    final_date_source: 'calculation_engine', computed_latitude: 23.1765,
+    computed_longitude: 75.7885, computed_timezone: 'Asia/Kolkata',
+  };
+  it('inserts the second named instance without moving the first and records both expected rows', async () => {
+    const diaspora = {
+      ...first, id: 'saphala-london-cycle', date: '2027-12-23', occurrence_date: '2027-12-23',
+      computed_latitude: 51.5074, computed_longitude: -0.1278, computed_timezone: 'Europe/London',
+    };
+    const c = makeClient({ definitions, existing: [first, diaspora] });
+    await materializeOccurrencesForYears({ supabase: c.client, targetYears: [2027], calculatedBy: 'named-cycle-regression', commit: true });
+    const named = c.inserted.filter(row => row.definition_id === definition.id);
+    expect(named.map(row => row.date)).toEqual(['2027-12-23']);
+    expect(c.updated.filter(row => row.id === first.id).some(row => row.patch.date !== undefined)).toBe(false);
+    expect(c.updated.some(row => row.id === diaspora.id)).toBe(false);
+    expect(named[0].verification_status).toBe('not_checked');
+    expect(named[0].final_date_source).toBe('calculation_engine');
+    const batches = [...c.batches.values()].filter(row => row.definition_id === definition.id);
+    expect(batches).toHaveLength(1);
+    expect(batches[0].expected_row_count).toBe(2);
+    expect(batches[0].produced_row_count).toBe(2);
+    expect(batches[0].status).toBe('complete');
+  }, 300_000);
+  it('an exact locked first instance stays protected without erasing the second cycle', async () => {
+    const c = makeClient({ definitions, existing: [{ ...first, locked_for_regeneration: true, final_date_source: 'manual_override' }] });
+    await materializeOccurrencesForYears({ supabase: c.client, targetYears: [2027], calculatedBy: 'named-cycle-lock', commit: true });
+    expect(c.updated.some(row => row.id === first.id)).toBe(false);
+    expect(c.inserted.filter(row => row.definition_id === definition.id).map(row => row.date)).toEqual(['2027-12-23']);
+  }, 300_000);
+  it('does not guess which cycle an unmatched protected legacy override belongs to', async () => {
+    const c = makeClient({ definitions, existing: [{ ...first, date: '2027-01-04', occurrence_date: '2027-01-04', manual_date_override: '2027-01-04', final_date_source: 'manual_override' }] });
+    const result = await materializeOccurrencesForYears({ supabase: c.client, targetYears: [2027], calculatedBy: 'named-cycle-unmatched-manual', commit: true });
+    expect(c.updated.some(row => row.id === first.id)).toBe(false);
+    expect(c.inserted.filter(row => row.definition_id === definition.id)).toHaveLength(0);
+    expect(result.summary[2027].skippedManual).toBe(2);
+    expect([...c.batches.values()].filter(row => row.definition_id === definition.id).every(row => row.status !== 'complete')).toBe(true);
+  }, 300_000);
 });

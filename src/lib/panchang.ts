@@ -8,6 +8,7 @@ import {
   type PanchangTrustMeta,
   PANCHANG_TRUST_META,
 } from '@sangam/panchang-engine';
+import { getCachedPanchang, setCachedPanchang } from '@/lib/panchang/precomputed-grid';
 
 // Re-exported, not redeclared -- was previously duplicated verbatim in both
 // this file and packages/panchang-engine/src/index.ts, with no single
@@ -412,6 +413,9 @@ export function calculatePanchang(
    *  "Asia/Kolkata". Festival dates remain IST-canonical regardless. */
   timezone?: string,
 ): PanchangData {
+  const cached = getCachedPanchang(date, lat, lon, timezone);
+  if (cached) return cached;
+
   // ── Timezone-aware formatters ────────────────────────────────────────────────
   // When a timezone is provided we create scoped formatters so the output is
   // correct both in Node.js (server-side, UTC runtime) and in the browser.
@@ -492,7 +496,7 @@ export function calculatePanchang(
   const samvatYear = date >= samvatCutover ? gregYear + 57 : gregYear + 56;
   const samvatName = SAMVAT_NAMES[(samvatYear - 1) % 60] ?? '';
 
-  return {
+  const result: PanchangData = {
     tithi,
     tithiIndex,
     paksha,
@@ -520,6 +524,8 @@ export function calculatePanchang(
     samvatYear,
     samvatName,
   };
+  setCachedPanchang(date, lat, lon, timezone, result);
+  return result;
 }
 
 // ─── getPanchangTimes ──────────────────────────────────────────────────────────

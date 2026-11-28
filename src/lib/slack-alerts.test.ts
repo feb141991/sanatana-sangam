@@ -62,9 +62,12 @@ describe("Slack Alerting System", () => {
     const sentBody = JSON.parse(callArgs[1]?.body as string);
     expect(sentBody.blocks[0].text.text).toContain("Shoonaya Incident: OpenAI 500 Outage");
     expect(sentBody.text).toContain("[P0 CRITICAL]");
+    const button = sentBody.blocks.find((b: any) => b.type === "actions")?.elements[0];
+    expect(button?.url).toContain("key=prisha");
+    expect(button?.url).toContain("/admin/monitoring");
   });
 
-  it("dispatches moderation reports with direct review buttons", async () => {
+  it("dispatches moderation reports with direct review buttons and gate key", async () => {
     process.env.SLACK_WEBHOOK_URL = "https://hooks.slack.com/services/T123/B456/789";
 
     const fetchSpy = vi.spyOn(globalThis, "fetch").mockResolvedValue({
@@ -86,7 +89,9 @@ describe("Slack Alerting System", () => {
     const callArgs = fetchSpy.mock.calls[0];
     const sentBody = JSON.parse(callArgs[1]?.body as string);
     expect(sentBody.blocks[0].text.text).toContain("New Moderation Report: Mandali Post");
-    expect(sentBody.blocks.some((b: any) => b.type === "actions")).toBe(true);
+    const button = sentBody.blocks.find((b: any) => b.type === "actions")?.elements[0];
+    expect(button?.url).toContain("key=prisha");
+    expect(button?.url).toContain("/admin/moderation?reportId=rep-12345");
   });
 });
 

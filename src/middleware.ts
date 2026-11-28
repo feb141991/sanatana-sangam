@@ -497,20 +497,13 @@ async function middlewareHandler(req: NextRequest, requestId: string) {
     }
   }
 
-  // ── Step 3: Admin guard (unchanged) ───────────────────────────────────────
+  // ── Step 3: Admin stealth guard ───────────────────────────────────────────
   const isAdminPage = pathname.startsWith("/admin");
   const isAdminApi = pathname.startsWith("/api/admin");
 
   if (!isAdminPage && !isAdminApi) return res;
 
-  if (
-    PUBLIC_ADMIN_PATHS.some(
-      (p) => pathname === p || pathname.startsWith(p + "/"),
-    )
-  ) {
-    return res;
-  }
-
+  // 1. Verify admin session token
   const token = req.cookies.get(ADMIN_COOKIE)?.value ?? "";
   let session: { username: string } | null = null;
   try {
@@ -519,18 +512,82 @@ async function middlewareHandler(req: NextRequest, requestId: string) {
     session = null;
   }
 
-  if (!session) {
-    if (isAdminApi) {
-      return NextResponse.json(
-        { error: "Admin authentication required" },
-        { status: 401 },
-      );
-    }
+  // 2. If authenticated admin, grant full access
+  if (session) {
+    return res;
+  }
+
+  // 3. Unauthenticated requests: check stealth gate key ("prisha")
+  const ADMIN_GATE_COOKIE = "shoonaya_admin_gate";
+  const ADMIN_GATE_KEY = (process.env.ADMIN_GATE_KEY || "prisha").toLowerCase();
+  const queryKey = req.nextUrl.searchParams.get("key")?.trim().toLowerCase();
+  const hasGateKey = queryKey === ADMIN_GATE_KEY;
+  const hasGateCookie = req.cookies.get(ADMIN_GATE_COOKIE)?.value === "1";
+
+  // If user provided ?key=prisha (e.g. /admin?key=prisha or /admin/monitoring?key=prisha):
+  if (hasGateKey) {
     const loginUrl = req.nextUrl.clone();
     loginUrl.pathname = "/admin/login";
-    loginUrl.search = "";
-    return NextResponse.redirect(loginUrl);
+
+    // Clean search params for target forwarding
+    const targetParams = new URLSearchParams(req.nextUrl.searchParams);
+    targetParams.delete("key");
+
+    // Preserve target path as `next` parameter for deep links (e.g. from Slack alert buttons)
+    if (pathname.startsWith("/admin") && pathname !== "/admin" && pathname !== "/admin/login") {
+      const remainingSearch = targetParams.toString();
+      const targetPath = remainingSearch ? `${pathname}?${remainingSearch}` : pathname;
+      loginUrl.search = `?next=${encodeURIComponent(targetPath)}`;
+    } else {
+      loginUrl.search = "";
+    }
+
+    const gateRes = NextResponse.redirect(loginUrl);
+    gateRes.cookies.set(ADMIN_GATE_COOKIE, "1", {
+      path: "/",
+      httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "lax",
+      maxAge: 60 * 60 * 4, // 4 hours
+    });
+    return gateRes;
   }
+
+  // If user already has the gate cookie:
+  if (hasGateCookie) {
+    if (pathname === "/admin/login" || pathname === "/api/admin/auth") {
+      return res;
+    }
+    if (isAdminPage) {
+      const loginUrl = req.nextUrl.clone();
+      loginUrl.pathname = "/admin/login";
+      if (pathname !== "/admin") {
+        const currentSearch = req.nextUrl.searchParams.toString();
+        const targetPath = currentSearch ? `${pathname}?${currentSearch}` : pathname;
+        loginUrl.search = `?next=${encodeURIComponent(targetPath)}`;
+      } else {
+        loginUrl.search = "";
+      }
+      return NextResponse.redirect(loginUrl);
+    }
+    return NextResponse.json(
+      { error: "Admin authentication required" },
+      { status: 401 },
+    );
+  }
+
+  // 4. No session, no key, no gate cookie:
+  // Stealth mode — completely hide /admin and /admin/login from public view with a 404
+  if (isAdminApi) {
+    return NextResponse.json(
+      { error: "Not Found" },
+      { status: 404 },
+    );
+  }
+
+  return NextResponse.rewrite(new URL("/not-found", req.url), {
+    status: 404,
+  });
 
   return res;
 }

@@ -1,6 +1,6 @@
 import { CANONICAL_RULES, evaluatorVariantToRuleQualifier, ObservanceRule } from './rules';
 import { calculatePanchang, REFERENCE_LOCATION_UJJAIN } from '../panchang';
-import { getLunarMonth, getSunriseForDateStr, resolveVedicDayForInstant, offsetCivilDateStr, findSankrantisBetween, assignSankrantiToCivilDay, PROFILE_RULE, MONTH_NAMES, nextMonthIndex, type LocationInput } from '@sangam/panchang-engine';
+import { computeAstronomy, getLunarMonth, getSunriseForDateStr, resolveVedicDayForInstant, offsetCivilDateStr, findSankrantisBetween, assignSankrantiToCivilDay, PROFILE_RULE, MONTH_NAMES, nextMonthIndex, type LocationInput } from '@sangam/panchang-engine';
 import { calculateOccurrencesWithEvaluator } from './materialize';
 import { evaluateCondition } from '@sangam/dharma-rules';
 import { editionForDate, findMappedSidebarRow, mappedDateForEdition, regionalCalendarProvenanceFor, SGPC_EDITIONS, type RegionalCalendarDateResult } from './regional-calendar-provenance';
@@ -17,7 +17,7 @@ export const UJJAIN_LON = REFERENCE_LOCATION_UJJAIN.lon;
  * Re-materialisation is required when USE_CORRECTED_MASA is flipped to true.
  * Stage 3 (the live switch) flips this flag default and triggers re-materialisation.
  */
-export const RULE_ENGINE_VERSION = '2.0.0'; // D1+D2 Stage 2: corrected masa path behind USE_CORRECTED_MASA
+export const RULE_ENGINE_VERSION = '2.1.0'; // Preserve distinct named lunar cycles and evaluator variants.
 
 /**
  * D1+D2 (Tracker 3.7) — Corrected lunar month path.
@@ -93,6 +93,9 @@ export interface CalculatedOccurrence {
   /** True for recurring tithi vrats (many per definition per year). Lets the
    *  materialize layer key these by (definition, date) instead of (definition, year). */
   recurring?: boolean;
+  /** Named lunar observances may have more than one distinct cycle per civil year. */
+  occurrencePolicy?: 'per_lunar_cycle';
+  instanceAnchor?: string;
 }
 
 export interface ObservanceCandidateDiagnostic {
@@ -107,7 +110,9 @@ export interface ObservanceCandidateDiagnostic {
   candidateDates: string[];
   candidateCount: number;
   selectedDate: string | null;
-  selectionPolicy: 'all_recurring' | 'first_match' | 'last_match' | 'none';
+  /** Complete selected instance dates; selectedDate remains a representative for older callers. */
+  selectedDates?: string[];
+  selectionPolicy: 'all_recurring' | 'per_lunar_cycle' | 'first_match' | 'last_match' | 'none';
   recurring: boolean;
   /** True when the engine computed dates but publication is withheld. */
   publicationWithheld: boolean;
@@ -562,7 +567,7 @@ export const LunarTithiHandler = {
  * does NOT filter by masa, so it yields ~12-26 occurrences per year.
  */
 export const RecurringLunarTithiHandler = {
-  evaluate(rule: ObservanceRule, days: Array<{ dateStr: string; panchang: any }>): string[] {
+  evaluate(rule: ObservanceRule, days: Array<{ dateStr: string; panchang: any; sunriseUtc?: string }>): string[] {
     const targets = rule.recurring_tithi_indices;
     if (!targets || targets.length === 0) return [];
     const targetSet = new Set(targets);
@@ -608,7 +613,13 @@ export const RecurringLunarTithiHandler = {
         }
       }
     }
-    return matchedDates;
+    if (rule.sunrise_solar_rashi === undefined) return matchedDates;
+    const sunriseByDate = new Map(days.map(day => [day.dateStr, day.sunriseUtc]));
+    return matchedDates.filter(date => {
+      const sunrise = sunriseByDate.get(date);
+      return sunrise !== undefined &&
+        Math.floor(computeAstronomy(new Date(sunrise)).sunSidereal / 30) === rule.sunrise_solar_rashi;
+    });
   }
 };
 
@@ -1053,10 +1064,12 @@ export function calculateObservancesForYearLegacy(
       }
       continue;
     }
-    const selectedDate = rule.prefer_last_match
-      ? allDates[allDates.length - 1]
-      : allDates[0];
-    results.push({ slug: rule.slug, ruleKey: rk, date: selectedDate, year });
+    for (const date of selectOccurrenceDates(rule, allDates)) {
+      results.push({ slug: rule.slug, ruleKey: rk, date, year,
+        ...(rule.rule_family === 'lunar_tithi' && rule.occurrence_policy === 'per_lunar_cycle'
+          ? { occurrencePolicy: rule.occurrence_policy } : {}),
+      });
+    }
 
     if (rule.rule_family === 'lunar_tithi_span' && rule.sub_observances) {
       for (const sub of rule.sub_observances) {
@@ -1149,6 +1162,8 @@ export function calculateObservancesForYear(
         date: o.date,
         year: o.year,
         recurring: o.recurring,
+        occurrencePolicy: o.occurrencePolicy,
+        instanceAnchor: o.instance_anchor,
       };
     });
   }
@@ -1223,6 +1238,8 @@ export function calculateObservanceCandidateDiagnosticsForYear(
     const preferLast = rule.corrected_prefer_last_match ?? rule.prefer_last_match;
     const selectionPolicy: ObservanceCandidateDiagnostic['selectionPolicy'] = candidateDates.length === 0
       ? 'none'
+      : rule.rule_family === 'lunar_tithi' && rule.occurrence_policy === 'per_lunar_cycle'
+        ? 'per_lunar_cycle'
       : recurring
         ? 'all_recurring'
         : preferLast
@@ -1250,6 +1267,7 @@ export function calculateObservanceCandidateDiagnosticsForYear(
       candidateDates,
       candidateCount: candidateDates.length,
       selectedDate,
+      selectedDates: selectOccurrenceDates({ ...rule, prefer_last_match: preferLast }, candidateDates),
       selectionPolicy,
       recurring,
     });
@@ -1336,10 +1354,16 @@ export function calculateObservanceSelectedDateForMonthSystem(
   year: number,
   monthSystem: 'amanta' | 'purnimanta',
   location: LocationInput = DEFAULT_LOCATION,
+  instanceDate?: string,
 ): string | null {
   if (USE_CONDITION_EVALUATOR) {
     const { resolved } = calculateOccurrencesWithEvaluator(year, location);
-    const match = resolved.find(o => o.slug === rule.slug);
+    const matching = resolved.filter(o => o.slug === rule.slug && (rule.occurrence_policy !== 'per_lunar_cycle' ||
+      !(rule.variant_key ?? rule.sampradaya) ||
+      evaluatorVariantToRuleQualifier(o.slug, o.variant_key) === (rule.variant_key ?? rule.sampradaya)));
+    const match = rule.occurrence_policy === 'per_lunar_cycle' && instanceDate
+      ? matching.find(o => o.date === instanceDate)
+      : matching[0];
     if (match) {
       return match.date;
     }
@@ -1384,8 +1408,12 @@ export function calculateObservanceSelectedDateForMonthSystem(
     : RecurringLunarTithiHandler.evaluate(rWithTarget, days);
   const candidateDates = dates.filter(d => Number(d.slice(0, 4)) === year);
   if (candidateDates.length === 0) return null;
+  const selectedDates = selectOccurrenceDates(r, candidateDates);
+  if (r.occurrence_policy === 'per_lunar_cycle' && instanceDate && selectedDates.includes(instanceDate)) {
+    return instanceDate;
+  }
   const preferLast = r.corrected_prefer_last_match ?? r.prefer_last_match;
-  return preferLast ? candidateDates[candidateDates.length - 1] : candidateDates[0];
+  return preferLast ? selectedDates[selectedDates.length - 1] : selectedDates[0];
 }
 
 /**
@@ -1524,6 +1552,40 @@ function buildOccurrencesMapCorrected(
 }
 
 /**
+ * Select one qualified day per declared lunar-cycle instance. A Gregorian year
+ * can contain two instances with the same lunar-month name near its ends; a
+ * first/last preference breaks a repeated-tithi tie within EACH instance, not
+ * a tie between distinct lunar cycles. Other rules retain their existing annual
+ * selection semantics. Civil-date adjacency uses the canonical date helper,
+ * not elapsed local-day milliseconds (which vary on DST transition days).
+ */
+export function selectOccurrenceDates(
+  rule: Pick<ObservanceRule, 'rule_family' | 'occurrence_policy' | 'prefer_last_match'>,
+  candidateDates: string[],
+): string[] {
+  if (candidateDates.length === 0) return [];
+  if (rule.rule_family === 'lunar_tithi_recurring' || rule.rule_family === 'weekday_recurring') {
+    return [...candidateDates];
+  }
+  if (rule.rule_family !== 'lunar_tithi' || rule.occurrence_policy !== 'per_lunar_cycle') {
+    return [rule.prefer_last_match ? candidateDates[candidateDates.length - 1] : candidateDates[0]];
+  }
+
+  const sorted = [...new Set(candidateDates)].sort();
+  const selected: string[] = [];
+  let previous: string | undefined;
+  for (const date of sorted) {
+    if (!previous || offsetCivilDateStr(previous, 1) !== date) {
+      selected.push(date);
+    } else if (rule.prefer_last_match) {
+      selected[selected.length - 1] = date;
+    }
+    previous = date;
+  }
+  return selected;
+}
+
+/**
  * Calculates all occurrences of observances for a target year using the CORRECTED engine.
  *
  * D1+D2 Stage 1 — Shadow evaluation path. Used by the diff script only.
@@ -1551,10 +1613,12 @@ export function calculateObservancesForYearCorrected(
       }
       continue;
     }
-    const selectedDate = r.prefer_last_match
-      ? allDates[allDates.length - 1]
-      : allDates[0];
-    results.push({ slug: r.slug, ruleKey: rk, date: selectedDate, year });
+    for (const date of selectOccurrenceDates(r, allDates)) {
+      results.push({ slug: r.slug, ruleKey: rk, date, year,
+        ...(r.rule_family === 'lunar_tithi' && r.occurrence_policy === 'per_lunar_cycle'
+          ? { occurrencePolicy: r.occurrence_policy } : {}),
+      });
+    }
 
     if (r.rule_family === 'lunar_tithi_span' && r.sub_observances) {
       for (const sub of r.sub_observances) {

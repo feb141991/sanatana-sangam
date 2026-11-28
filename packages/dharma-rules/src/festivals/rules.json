@@ -2287,7 +2287,8 @@
       "nepali_bikram",
       "global_sanatan"
     ],
-    "profile_scope": "descriptive"
+    "profile_scope": "descriptive",
+    "occurrence_policy": "per_lunar_cycle"
   },
   {
     "slug": "kamada-ekadashi",
@@ -2327,7 +2328,8 @@
       "location_in_source": "not yet identified",
       "read_by_human": false,
       "status": "unsourced"
-    }
+    },
+    "occurrence_policy": "per_lunar_cycle"
   },
   {
     "slug": "nirjala-ekadashi",
@@ -2367,7 +2369,8 @@
       "location_in_source": "not yet identified",
       "read_by_human": false,
       "status": "unsourced"
-    }
+    },
+    "occurrence_policy": "per_lunar_cycle"
   },
   {
     "slug": "devshayani-ekadashi",
@@ -2407,7 +2410,8 @@
       "location_in_source": "not yet identified",
       "read_by_human": false,
       "status": "unsourced"
-    }
+    },
+    "occurrence_policy": "per_lunar_cycle"
   },
   {
     "slug": "shravana-putrada-ekadashi",
@@ -2447,7 +2451,8 @@
       "location_in_source": "not yet identified",
       "read_by_human": false,
       "status": "unsourced"
-    }
+    },
+    "occurrence_policy": "per_lunar_cycle"
   },
   {
     "slug": "parivartini-ekadashi",
@@ -2487,7 +2492,8 @@
       "location_in_source": "not yet identified",
       "read_by_human": false,
       "status": "unsourced"
-    }
+    },
+    "occurrence_policy": "per_lunar_cycle"
   },
   {
     "slug": "devutthana-ekadashi",
@@ -2528,7 +2534,8 @@
       "location_in_source": "not yet identified",
       "read_by_human": false,
       "status": "unsourced"
-    }
+    },
+    "occurrence_policy": "per_lunar_cycle"
   },
   {
     "slug": "amalaki-ekadashi",
@@ -2568,7 +2575,8 @@
       "location_in_source": "not yet identified",
       "read_by_human": false,
       "status": "unsourced"
-    }
+    },
+    "occurrence_policy": "per_lunar_cycle"
   },
   {
     "slug": "papmochani-ekadashi",
@@ -2608,7 +2616,8 @@
       "location_in_source": "not yet identified",
       "read_by_human": false,
       "status": "unsourced"
-    }
+    },
+    "occurrence_policy": "per_lunar_cycle"
   },
   {
     "slug": "apara-ekadashi",
@@ -2649,7 +2658,8 @@
       "location_in_source": "not yet identified",
       "read_by_human": false,
       "status": "unsourced"
-    }
+    },
+    "occurrence_policy": "per_lunar_cycle"
   },
   {
     "slug": "kamika-ekadashi",
@@ -2690,7 +2700,8 @@
       "location_in_source": "not yet identified",
       "read_by_human": false,
       "status": "unsourced"
-    }
+    },
+    "occurrence_policy": "per_lunar_cycle"
   },
   {
     "slug": "aja-ekadashi",
@@ -2731,7 +2742,8 @@
       "location_in_source": "not yet identified",
       "read_by_human": false,
       "status": "unsourced"
-    }
+    },
+    "occurrence_policy": "per_lunar_cycle"
   },
   {
     "slug": "rama-ekadashi",
@@ -2772,7 +2784,8 @@
       "location_in_source": "not yet identified",
       "read_by_human": false,
       "status": "unsourced"
-    }
+    },
+    "occurrence_policy": "per_lunar_cycle"
   },
   {
     "slug": "utpanna-ekadashi",
@@ -2813,7 +2826,8 @@
       "location_in_source": "not yet identified",
       "read_by_human": false,
       "status": "unsourced"
-    }
+    },
+    "occurrence_policy": "per_lunar_cycle"
   },
   {
     "slug": "saphala-ekadashi",
@@ -2854,7 +2868,8 @@
       "location_in_source": "not yet identified",
       "read_by_human": false,
       "status": "unsourced"
-    }
+    },
+    "occurrence_policy": "per_lunar_cycle"
   },
   {
     "slug": "vijaya-ekadashi",
@@ -2896,7 +2911,8 @@
       "location_in_source": "not yet identified",
       "read_by_human": false,
       "status": "unsourced"
-    }
+    },
+    "occurrence_policy": "per_lunar_cycle"
   },
   {
     "slug": "gupt-navratri-magha-begins",
@@ -4366,7 +4382,8 @@
       "location_in_source": "not yet identified",
       "read_by_human": false,
       "status": "unsourced"
-    }
+    },
+    "occurrence_policy": "per_lunar_cycle"
   },
   {
     "slug": "yogini-ekadashi",
@@ -4441,7 +4458,8 @@
       "location_in_source": "not yet identified",
       "read_by_human": false,
       "status": "unsourced"
-    }
+    },
+    "occurrence_policy": "per_lunar_cycle"
   },
   {
     "slug": "pausha-putrada-ekadashi",
@@ -4481,7 +4499,8 @@
       "location_in_source": "not yet identified",
       "read_by_human": false,
       "status": "unsourced"
-    }
+    },
+    "occurrence_policy": "per_lunar_cycle"
   },
   {
     "slug": "shattila-ekadashi",
@@ -4521,7 +4540,8 @@
       "location_in_source": "not yet identified",
       "read_by_human": false,
       "status": "unsourced"
-    }
+    },
+    "occurrence_policy": "per_lunar_cycle"
   },
   {
     "slug": "jaya-ekadashi",
@@ -4561,7 +4581,8 @@
       "location_in_source": "not yet identified",
       "read_by_human": false,
       "status": "unsourced"
-    }
+    },
+    "occurrence_policy": "per_lunar_cycle"
   },
   {
     "slug": "varuthini-ekadashi",
@@ -4601,7 +4622,8 @@
       "location_in_source": "not yet identified",
       "read_by_human": false,
       "status": "unsourced"
-    }
+    },
+    "occurrence_policy": "per_lunar_cycle"
   },
   {
     "slug": "mohini-ekadashi",
@@ -4641,7 +4663,8 @@
       "location_in_source": "not yet identified",
       "read_by_human": false,
       "status": "unsourced"
-    }
+    },
+    "occurrence_policy": "per_lunar_cycle"
   },
   {
     "slug": "indira-ekadashi",
@@ -4681,7 +4704,8 @@
       "location_in_source": "not yet identified",
       "read_by_human": false,
       "status": "unsourced"
-    }
+    },
+    "occurrence_policy": "per_lunar_cycle"
   },
   {
     "slug": "papankusha-ekadashi",
@@ -4721,7 +4745,8 @@
       "location_in_source": "not yet identified",
       "read_by_human": false,
       "status": "unsourced"
-    }
+    },
+    "occurrence_policy": "per_lunar_cycle"
   },
   {
     "slug": "rangwali-holi",
@@ -4765,5 +4790,72 @@
       "read_by_human": false,
       "status": "unsourced"
     }
+  },
+  {
+    "slug": "padmini-ekadashi",
+    "display_name": "Padmini Ekadashi",
+    "emoji": "🌿",
+    "description": "Bright fortnight Ekadashi of Adhika Masa.",
+    "kind": "vrat",
+    "tradition": "hindu",
+    "verification_type": "lunar_tithi",
+    "rule_family": "lunar_tithi_recurring",
+    "recurring_tithi_indices": [
+      11
+    ],
+    "adhika_policy": "adhika",
+    "launch_status": "deferred",
+    "citation": "https://iskconnewtown.com/padmini-ekadasi/"
+  },
+  {
+    "slug": "parama-ekadashi",
+    "display_name": "Parama Ekadashi",
+    "emoji": "🌿",
+    "description": "Dark fortnight Ekadashi of Adhika Masa.",
+    "kind": "vrat",
+    "tradition": "hindu",
+    "verification_type": "lunar_tithi",
+    "rule_family": "lunar_tithi_recurring",
+    "recurring_tithi_indices": [
+      26
+    ],
+    "adhika_policy": "adhika",
+    "launch_status": "deferred",
+    "citation": "https://iskconnewtown.com/parama-ekadasi/"
+  },
+  {
+    "slug": "mokshada-ekadashi",
+    "display_name": "Mokshada Ekadashi",
+    "emoji": "🌿",
+    "description": "Margashirsha bright fortnight Ekadashi.",
+    "kind": "vrat",
+    "tradition": "hindu",
+    "verification_type": "lunar_tithi",
+    "rule_family": "lunar_tithi",
+    "corrected_lunar_masa_name": "Margashirsha",
+    "corrected_month_system": "amanta",
+    "lunar_tithi_index": 11,
+    "adhika_policy": "nija",
+    "occurrence_policy": "per_lunar_cycle",
+    "launch_status": "deferred",
+    "citation": "https://www.iskconbangalore.org/blog/the-glories-of-mokshada-ekadashi/"
+  },
+  {
+    "slug": "vaikunta-ekadashi-dhanurmasa",
+    "display_name": "Vaikunta Ekadashi (Dhanurmasa)",
+    "emoji": "🏵️",
+    "description": "Regional Dhanurmasa bright fortnight Ekadashi candidate.",
+    "kind": "major",
+    "tradition": "hindu",
+    "rule_family": "lunar_tithi_recurring",
+    "verification_type": "lunar_tithi",
+    "recurring_tithi_indices": [11],
+    "adhika_policy": "both",
+    "sunrise_solar_rashi": 8,
+    "calendar_profiles": ["tamil_solar", "telugu_amanta"],
+    "profile_scope": "descriptive",
+    "launch_status": "deferred",
+    "citation": "https://ebooks.tirumala.org/downloads/utsavas_of_lord_sri_venkateswara.pdf (printed p. 68, section 16)",
+    "ratification_note": "Candidate only. Validate temple-specific Shuddha and solar-month boundary policies before activation."
   }
 ]

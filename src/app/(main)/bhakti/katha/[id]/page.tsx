@@ -20,6 +20,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const description = `${katha.preview} Read the complete story, meaning and spiritual significance.`.slice(0, 160);
   
+  const ogImageUrl = `https://www.shoonaya.com/api/og/wisdom?type=katha&id=${canonicalId}`;
+
   return {
     title: `${katha.title}: Story, Meaning & Significance | Shoonaya`,
     description,
@@ -28,6 +30,20 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description,
       type: 'article',
       url: `https://www.shoonaya.com/bhakti/katha/${canonicalId}`,
+      images: [
+        {
+          url: ogImageUrl,
+          width: 1200,
+          height: 630,
+          alt: `${katha.title} - Shoonaya`,
+        },
+      ],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `${katha.title}: Story & Meaning`,
+      description,
+      images: [ogImageUrl],
     },
     alternates: {
       canonical: `https://www.shoonaya.com/bhakti/katha/${canonicalId}`
