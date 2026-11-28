@@ -65,6 +65,7 @@ export function GeoArticleJsonLd({ geo, url }: { geo: GeoModel; url: string }) {
       "url": "https://www.shoonaya.com/icons/icon-512x512.png"
     },
     "sameAs": [
+      OFFICIAL_SOCIAL_LINKS.youtube,
       OFFICIAL_SOCIAL_LINKS.linkedin,
       OFFICIAL_SOCIAL_LINKS.instagram,
       OFFICIAL_SOCIAL_LINKS.facebook,
@@ -158,6 +159,7 @@ export function OrganizationJsonLd() {
         "description": "Shoonaya: Find your infinite. A daily spiritual sanctuary for sacred time, practice, and connection.",
         "email": OFFICIAL_EMAILS.info,
         "sameAs": [
+          OFFICIAL_SOCIAL_LINKS.youtube,
           OFFICIAL_SOCIAL_LINKS.linkedin,
           OFFICIAL_SOCIAL_LINKS.instagram,
           OFFICIAL_SOCIAL_LINKS.facebook,
@@ -309,6 +311,7 @@ export function ScriptureCreativeWorkJsonLd({
         "url": "https://www.shoonaya.com/icons/icon-512x512.png"
       },
       "sameAs": [
+        OFFICIAL_SOCIAL_LINKS.youtube,
         OFFICIAL_SOCIAL_LINKS.linkedin,
         OFFICIAL_SOCIAL_LINKS.instagram,
         OFFICIAL_SOCIAL_LINKS.facebook,

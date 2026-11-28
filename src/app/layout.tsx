@@ -97,6 +97,9 @@ export const metadata: Metadata = {
   },
   verification: {
     google: "IHVjfHkB6vTUw1x8DwkvzMjI9duZwupDNX_8iStS1mc",
+    other: {
+      "p:domain_verify": "fe6f845cf08e13dff6e3fa21424bb746",
+    },
   },
 };
 

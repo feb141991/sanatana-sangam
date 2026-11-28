@@ -4,6 +4,7 @@ import {
   Instagram,
   Linkedin,
   Mail,
+  Youtube,
   ArrowRight,
   ShieldCheck,
   Sparkles,
@@ -210,6 +211,15 @@ export function MarketingFooter() {
               Official Channels
             </p>
             <div className="flex flex-wrap items-center gap-2" aria-label="Shoonaya social media">
+              <a
+                href={OFFICIAL_SOCIAL_LINKS.youtube}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Shoonaya on YouTube"
+                className="flex size-10 items-center justify-center rounded-xl border border-[var(--card-border)] text-[var(--text-muted-warm)] transition-all hover:border-[var(--brand-primary)] hover:text-[var(--text-cream)] hover:scale-105"
+              >
+                <Youtube className="size-4" aria-hidden="true" />
+              </a>
               <a
                 href={OFFICIAL_SOCIAL_LINKS.instagram}
                 target="_blank"
