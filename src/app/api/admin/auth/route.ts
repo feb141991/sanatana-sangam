@@ -9,14 +9,22 @@ import { postSlackOperationalAlert, scheduleSlack } from '@/lib/slack-alerts';
 
 // POST /api/admin/auth — verify credentials and set session cookie
 export async function POST(req: NextRequest) {
-  let body: { username?: string; password?: string };
+  let body: unknown;
   try {
     body = await req.json();
   } catch {
     return NextResponse.json({ error: 'Invalid request body' }, { status: 400 });
   }
 
-  const { username = '', password = '' } = body;
+  if (typeof body !== 'object' || body === null || Array.isArray(body)) {
+    return NextResponse.json({ error: 'Invalid request body' }, { status: 400 });
+  }
+  const credentials = body as Record<string, unknown>;
+  const username = credentials.username === undefined ? '' : credentials.username;
+  const password = credentials.password === undefined ? '' : credentials.password;
+  if (typeof username !== 'string' || typeof password !== 'string') {
+    return NextResponse.json({ error: 'Invalid request body' }, { status: 400 });
+  }
 
   if (!checkAdminCredentials(username, password)) {
     const clientIp =
