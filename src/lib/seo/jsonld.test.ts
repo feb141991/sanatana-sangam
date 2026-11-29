@@ -28,6 +28,7 @@ describe("AEO & SEO JSON-LD Configuration", () => {
 
   it("contains valid HTTPS social links for sameAs knowledge graph", () => {
     expect(OFFICIAL_SOCIAL_LINKS.youtube).toBe("https://www.youtube.com/@shoonayaapp");
+    expect(OFFICIAL_SOCIAL_LINKS.pinterest).toBe("https://www.pinterest.com/shoonayaapp");
     expect(OFFICIAL_SOCIAL_LINKS.instagram).toMatch(/^https:\/\/www\.instagram\.com\//);
     expect(OFFICIAL_SOCIAL_LINKS.facebook).toMatch(/^https:\/\/www\.facebook\.com\//);
   });

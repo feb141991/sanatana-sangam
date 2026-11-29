@@ -66,6 +66,7 @@ export function GeoArticleJsonLd({ geo, url }: { geo: GeoModel; url: string }) {
     },
     "sameAs": [
       OFFICIAL_SOCIAL_LINKS.youtube,
+      OFFICIAL_SOCIAL_LINKS.pinterest,
       OFFICIAL_SOCIAL_LINKS.linkedin,
       OFFICIAL_SOCIAL_LINKS.instagram,
       OFFICIAL_SOCIAL_LINKS.facebook,
@@ -160,6 +161,7 @@ export function OrganizationJsonLd() {
         "email": OFFICIAL_EMAILS.info,
         "sameAs": [
           OFFICIAL_SOCIAL_LINKS.youtube,
+          OFFICIAL_SOCIAL_LINKS.pinterest,
           OFFICIAL_SOCIAL_LINKS.linkedin,
           OFFICIAL_SOCIAL_LINKS.instagram,
           OFFICIAL_SOCIAL_LINKS.facebook,
@@ -312,6 +314,7 @@ export function ScriptureCreativeWorkJsonLd({
       },
       "sameAs": [
         OFFICIAL_SOCIAL_LINKS.youtube,
+        OFFICIAL_SOCIAL_LINKS.pinterest,
         OFFICIAL_SOCIAL_LINKS.linkedin,
         OFFICIAL_SOCIAL_LINKS.instagram,
         OFFICIAL_SOCIAL_LINKS.facebook,

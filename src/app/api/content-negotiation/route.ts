@@ -74,6 +74,7 @@ Canonical URL: https://www.shoonaya.com/contact
 - **Official Website**: https://www.shoonaya.com
 - **LinkedIn**: https://www.linkedin.com/company/shoonaya
 - **Official YouTube**: https://www.youtube.com/@shoonayaapp
+- **Pinterest**: https://www.pinterest.com/shoonayaapp
 - **Instagram**: https://www.instagram.com/shoonayaapp
 `;
 

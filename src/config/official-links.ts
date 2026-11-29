@@ -20,6 +20,7 @@ export const OFFICIAL_STORE_LINKS = {
 
 export const OFFICIAL_SOCIAL_LINKS = {
   youtube: "https://www.youtube.com/@shoonayaapp",
+  pinterest: "https://www.pinterest.com/shoonayaapp",
   instagram: "https://www.instagram.com/shoonayaapp",
   facebook: "https://www.facebook.com/profile.php?id=61590436598797",
   linkedin: "https://www.linkedin.com/company/shoonaya",
