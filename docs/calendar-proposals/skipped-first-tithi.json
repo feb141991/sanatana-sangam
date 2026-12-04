@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "status": "withheld",
+  "sourceReview": "pending",
+  "ratifiedBy": null,
+  "sourceReferences": [],
+  "policy": "previous_day",
+  "affectedSlugs": [
+    "govardhan-puja",
+    "bhai-dooj",
+    "navratri-begins",
+    "chaitra-navratri-begins",
+    "gupt-navratri-ashadha-begins",
+    "gupt-navratri-magha-begins"
+  ],
+  "relatedSlugs": [
+    "gudi-padwa",
+    "ugadi"
+  ],
+  "pendingQuestions": [
+    "Separate Ghatasthapana-time convention from skipped sunrise-tithi day assignment.",
+    "Identify the source edition, page, tradition, profile and location applicable to each affected case.",
+    "Reconcile related observances without assuming all recognised traditions choose the same day.",
+    "Obtain named human ratification and independently sourced golden fixtures before activating any new policy."
+  ]
+}

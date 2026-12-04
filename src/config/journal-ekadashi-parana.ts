@@ -9,7 +9,7 @@ export const ekadashiParanaEssay: JournalEssay = {
   publicationStatus: "published",
   publishedAt: "2026-11-15T12:00:00.000Z",
   editorialReview: {
-    reviewerName: "Shoonaya Astrometry & Dharmic Research Council",
+    reviewerName: "Shoonaya Editorial",
     reviewedAt: "2026-11-15T12:00:00.000Z",
     sourcesVerified: true,
   },
@@ -19,9 +19,9 @@ export const ekadashiParanaEssay: JournalEssay = {
   tradition: "Sanatan Dharma",
   traditionColor: "text-[var(--brand-primary-strong)] border-[var(--brand-primary)]/30 bg-[var(--brand-primary-soft)]",
   readTime: "12 min read",
-  author: "Acharya V. Ramanathan & The Shoonaya Shastra Council",
-  authorRole: "Vaishnava Ritual Jurisprudence & Panchang Calculators",
-  authorBio: "Acharya Ramanathan specializes in Vaishnava Agama Shastra, Smriti commentaries, and computational panchang alignment for global Hindu communities.",
+  author: "Shoonaya Editorial",
+  authorRole: "Shoonaya editorial team",
+  authorBio: "Written and edited by the Shoonaya team from the sources listed with this essay. It is not the work of a single named scholar.",
   publishedDate: "November 2026",
   emblem: "/relics/tulsi-leaf.png",
   excerpt: "Did you know that breaking your Ekadashi fast 10 minutes too early or during Harivasara negates the spiritual fruit of the vrat? We detail the exact astronomical rules of Parana and why diaspora calendars diverge.",
@@ -116,7 +116,7 @@ export const ekadashiParanaEssay: JournalEssay = {
   relatedSlugs: [
     "the-global-tithi-discrepancy-astronomy-and-timezones",
     "rhythm-of-sacred-time-panchang",
-    "alchemy-of-the-name-japa"
+    "dietary-purity-and-the-science-of-fasting-ayurvedic-autophagy"
   ]
 };
 

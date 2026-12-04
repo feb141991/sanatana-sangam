@@ -447,8 +447,30 @@ export function isMasaMatching(
 }
 
 /**
+ * Which of the two days around a skipped (kshaya) tithi proves that tithi's MONTH.
+ *
+ * A skipped tithi T never sits at a sunrise: one sunrise shows T-1 (`prev`) and the next shows T+1
+ * (`curr`). `masaName` (amanta) changes after Amavasya, so the first tithi of a month, Shukla
+ * Pratipada (1), is skipped between the OLD month's Amavasya and the new month's Dwitiya. Judging the
+ * month on the day before (`previous_day` policy) therefore asks whether the OLD month matches and
+ * never finds the rule's month: Govardhan Puja 2028 and Navratri 2027 returned no date. The month of
+ * Pratipada is the month of the day after, Dwitiya, so for tithi 1 that day decides.
+ *
+ * Every other tithi keeps judging the day the policy selected, exactly as before. Known and unchanged:
+ * a skipped Amavasya (30) under `following_day` is judged on the next month's Pratipada, the mirror of
+ * this problem; no rule that sets a policy is affected today (`previous_day` is used by Devutthana, 11,
+ * and Yogini, 26). Guard: __tests__/skipped-first-tithi.test.ts.
+ */
+export function skippedTithiMonthDay<D>(target: number, currDay: D, policyDay: D): D {
+  return target === 1 ? currDay : policyDay;
+}
+
+/**
  * Handler for Lunar Tithi rules
  */
+/** Arunodaya: 4 ghatikas (96 minutes) before sunrise, as the evaluator's arunodaya window (founder ruling 2026-11-26). */
+const ARUNODAYA_MINUTES = 96;
+
 export const LunarTithiHandler = {
   evaluate(rule: ObservanceRule, days: Array<{ dateStr: string; panchang: any }>): string[] {
     if (!rule.lunar_masa_name || rule.lunar_tithi_index === undefined) {
@@ -467,6 +489,31 @@ export const LunarTithiHandler = {
         if (!matchedSet.has(d.dateStr)) {
           matchedDates.push(d.dateStr);
           matchedSet.add(d.dateStr);
+        }
+      }
+    }
+    // Founder ruling 2026-11-26 (Ekadashi): a tithi present at two consecutive sunrises is kept on the second.
+    if (rule.corrected_vrddhi_day === 'second_sunrise') {
+      for (let i = matchedDates.length - 2; i >= 0; i--) {
+        if (offsetCivilDateStr(matchedDates[i], 1) === matchedDates[i + 1]) {
+          matchedSet.delete(matchedDates[i]);
+          matchedDates.splice(i, 1);
+        }
+      }
+    }
+    // Founder ruling 2026-11-26 (Ekadashi, single calendar): Dashami at Arunodaya (the 96 minutes before sunrise)
+    // disqualifies the day; the fast moves to the next civil day. Tithi is location-independent, so the instant is enough.
+    if (rule.corrected_arunodaya_viddha === 'next_day') {
+      const sunriseByDate = new Map(days.map(d => [d.dateStr, (d as { sunriseUtc?: string }).sunriseUtc]));
+      const previousTithi = target === 1 ? 30 : target - 1;
+      for (let i = 0; i < matchedDates.length; i++) {
+        const sunriseUtc = sunriseByDate.get(matchedDates[i]);
+        if (!sunriseUtc) continue;
+        const dawn = new Date(new Date(sunriseUtc).getTime() - ARUNODAYA_MINUTES * 60_000);
+        if (calculatePanchang(dawn, REFERENCE_LOCATION_UJJAIN.lat, REFERENCE_LOCATION_UJJAIN.lon).tithiIndex === previousTithi) {
+          matchedSet.delete(matchedDates[i]);
+          matchedDates[i] = offsetCivilDateStr(matchedDates[i], 1);
+          matchedSet.add(matchedDates[i]);
         }
       }
     }
@@ -497,7 +544,8 @@ export const LunarTithiHandler = {
 
         if (skipped) {
           const targetDay = (policy === 'previous_day' || policy === 'day_before') ? days[i - 1] : days[i];
-          if (isMasaMatching(targetDay.panchang.masaName, rule.lunar_masa_name, rule.adhika_policy)) {
+          const monthDay = isCorrected ? skippedTithiMonthDay(target, days[i], targetDay) : targetDay;
+          if (isMasaMatching(monthDay.panchang.masaName, rule.lunar_masa_name, rule.adhika_policy)) {
             if (!matchedSet.has(targetDay.dateStr)) {
               matchedDates.push(targetDay.dateStr);
               matchedSet.add(targetDay.dateStr);
@@ -630,7 +678,7 @@ export interface RegionalCalendarRule {
 
 const CULTURAL_SIKH_SLUGS = new Set(['lohri', 'sahibzade-shaheedi-diwas']);
 
-function isSgpcOnlySikhRule(rule: ObservanceRule): boolean {
+export function isSgpcOnlySikhRule(rule: ObservanceRule): boolean {
   return rule.tradition === 'sikh' && !CULTURAL_SIKH_SLUGS.has(rule.slug);
 }
 
@@ -793,8 +841,12 @@ export const LunarTithiSpanHandler = {
         }
 
         if (skipped) {
-          const targetDay = (policy === 'previous_day' || policy === 'day_before') ? days[i - 1] : days[i];
-          if (isMasaMatching(targetDay.panchang.masaName, masa, rule.adhika_policy)) {
+          // The rule's skipped-tithi policy decides where the festival STARTS (its first tithi). A skipped
+          // later tithi keeps the following-day default, which is unchanged and has no source behind it.
+          const tithiPolicy = target === spanTithis[0] ? policy : 'following_day';
+          const targetDay = (tithiPolicy === 'previous_day' || tithiPolicy === 'day_before') ? days[i - 1] : days[i];
+          const monthDay = isCorrected ? skippedTithiMonthDay(target, days[i], targetDay) : targetDay;
+          if (isMasaMatching(monthDay.panchang.masaName, masa, rule.adhika_policy)) {
             skippedTithiMap.set(target, targetDay.dateStr);
             result.diagnostics.push({ tithi: target, type: 'kshaya', dateStr: targetDay.dateStr });
           }
@@ -890,14 +942,16 @@ function buildOccurrencesMap(
   for (const rule of CANONICAL_RULES) {
     const rk = ruleIdentityKey(rule);
     slugIndex.set(rule.slug, [...(slugIndex.get(rule.slug) ?? []), rk]);
-    if (gate && !isPublishableForYear(rule, year)) { occurrencesMap[rk] = []; continue; }
     if (isSgpcOnlySikhRule(rule)) {
-      const sgpcDates = NanakshahiHandler.evaluate(rule, year).map(result => result.date);
-      if (sgpcDates.length > 0) {
-        occurrencesMap[rk] = sgpcDates;
-        continue;
-      }
+      // For Sikh rules the printed SGPC edition is the only authority (founder decisions 2026-11-25). Two consequences:
+      //  1. A rule with no printed row in a loaded edition emits nothing. It never falls through to a calculated date, which would carry
+      //     no SGPC provenance (commit 7ebdf70 let it fall through; sikh-sgpc-only-engine.test.ts exists to prevent that).
+      //  2. A printed date is emitted even for a rule-year the rule lists in disputed_years: the dispute concerns the lunar calculation,
+      //     which Sikh rules do not use. This runs BEFORE the publication gate below, as it did before 7ebdf70 moved the gate ahead of it.
+      occurrencesMap[rk] = NanakshahiHandler.evaluate(rule, year).map(result => result.date);
+      continue;
     }
+    if (gate && !isPublishableForYear(rule, year)) { occurrencesMap[rk] = []; continue; }
     if (rule.rule_family === 'solar_fixed') {
       occurrencesMap[rk] = SolarFixedHandler.evaluate(rule, year);
     } else if (rule.rule_family === 'lunar_tithi') {
@@ -1414,14 +1468,16 @@ function buildOccurrencesMapCorrected(
   for (const rule of CANONICAL_RULES) {
     const rk = ruleIdentityKey(rule);
     slugIndex.set(rule.slug, [...(slugIndex.get(rule.slug) ?? []), rk]);
-    if (gate && !isPublishableForYear(rule, year)) { occurrencesMap[rk] = []; continue; }
     if (isSgpcOnlySikhRule(rule)) {
-      const sgpcDates = NanakshahiHandler.evaluate(rule, year).map(result => result.date);
-      if (sgpcDates.length > 0) {
-        occurrencesMap[rk] = sgpcDates;
-        continue;
-      }
+      // For Sikh rules the printed SGPC edition is the only authority (founder decisions 2026-11-25). Two consequences:
+      //  1. A rule with no printed row in a loaded edition emits nothing. It never falls through to a calculated date, which would carry
+      //     no SGPC provenance (commit 7ebdf70 let it fall through; sikh-sgpc-only-engine.test.ts exists to prevent that).
+      //  2. A printed date is emitted even for a rule-year the rule lists in disputed_years: the dispute concerns the lunar calculation,
+      //     which Sikh rules do not use. This runs BEFORE the publication gate below, as it did before 7ebdf70 moved the gate ahead of it.
+      occurrencesMap[rk] = NanakshahiHandler.evaluate(rule, year).map(result => result.date);
+      continue;
     }
+    if (gate && !isPublishableForYear(rule, year)) { occurrencesMap[rk] = []; continue; }
     const r = toCorrectedRule(rule);
     const d = daysFor(r);
     if (r.rule_family === 'solar_fixed') {

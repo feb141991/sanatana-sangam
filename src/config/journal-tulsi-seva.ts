@@ -9,7 +9,7 @@ export const tulsiSevaEssay: JournalEssay = {
   publicationStatus: "published",
   publishedAt: "2026-11-15T12:00:00.000Z",
   editorialReview: {
-    reviewerName: "Shoonaya Astrometry & Dharmic Research Council",
+    reviewerName: "Shoonaya Editorial",
     reviewedAt: "2026-11-15T12:00:00.000Z",
     sourcesVerified: true,
   },
@@ -19,9 +19,9 @@ export const tulsiSevaEssay: JournalEssay = {
   tradition: "Sanatan Dharma",
   traditionColor: "text-[var(--brand-primary-strong)] border-[var(--brand-primary)]/30 bg-[var(--brand-primary-soft)]",
   readTime: "11 min read",
-  author: "Acharya V. Ramanathan & The Shoonaya Shastra Council",
-  authorRole: "Vaishnava Agama & Ethnobotany Researchers",
-  authorBio: "Specializing in Hari Bhakti Vilasa liturgical protocols, medicinal plant preservation, and household altar sanctification.",
+  author: "Shoonaya Editorial",
+  authorRole: "Shoonaya editorial team",
+  authorBio: "Written and edited by the Shoonaya team from the sources listed with this essay. It is not the work of a single named scholar.",
   publishedDate: "November 2026",
   emblem: "/relics/tulsi-leaf.png",
   excerpt: "Did you know that plucking Tulsi leaves on a Sunday or after dusk is considered a spiritual transgression? We explore the strict Shastric rules and biochemical sanctity of Holy Basil.",
@@ -115,7 +115,7 @@ export const tulsiSevaEssay: JournalEssay = {
   ],
   relatedSlugs: [
     "the-complete-ekadashi-parana-guide-shastric-rules-and-timing",
-    "surya-arghya-the-sacred-science-of-offering-water-to-the-sun",
+    "sandhyavandanam-cosmic-science-of-trisandhya-and-solar-meditation",
     "rhythm-of-sacred-time-panchang"
   ]
 };

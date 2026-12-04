@@ -1,76 +1,45 @@
 import { SACRED_SAMAGRI_CATALOG } from '@/config/samagri-catalog';
+import { parseIsoDate } from '@/lib/iso-date';
 import type { ObservanceSamagriPayload, SacredProduct } from '@/types/samagri';
 
-/**
- * Normalizes an observance slug to ensure accurate matching.
- */
+/** A preview must never become an observance recommendation or an orderable item. */
+export function isPublishedSacredProduct(product: SacredProduct): boolean {
+  return product.publicationStatus === 'published'
+    && product.provenance.reviewStatus === 'verified'
+    && product.provenance.evidence.length > 0
+    && product.provenance.evidence.every((entry) =>
+      /^https:\/\//.test(entry.url) && entry.reviewedBy.trim().length > 0 && entry.reviewedAt.trim().length > 0);
+}
+
 function normalizeSlug(slug: string): string {
   return slug.trim().toLowerCase().replace(/^katha-/, '').replace(/^vrat-/, '');
 }
 
-/**
- * Resolves curated pooja packs and companion essentials for a given observance or festival.
- */
-export function getSamagriForObservance(
-  observanceSlug: string,
-  targetDateStr?: string
-): ObservanceSamagriPayload | null {
+export function getSamagriForObservance(observanceSlug: string, targetDateStr?: string): ObservanceSamagriPayload | null {
+  const date = targetDateStr === undefined ? null : parseIsoDate(targetDateStr, { allowFuture: true });
+  if (date && !date.ok) return null;
   const normalized = normalizeSlug(observanceSlug);
-
-  // 1. Find dedicated pooja kit
-  const matchedKit = SACRED_SAMAGRI_CATALOG.find(
-    (product) =>
-      product.category === 'pooja-kit' &&
-      product.targetObservanceSlugs?.some((target) => {
-        const normTarget = normalizeSlug(target);
-        return normTarget === normalized || normalized.includes(normTarget);
-      })
-  );
-
-  if (!matchedKit) {
-    return null;
-  }
-
-  // 2. Select 2 companion essentials (e.g. Pure Ganga Jal & Charcoal-free Dhoop)
-  const companionEssentials = SACRED_SAMAGRI_CATALOG.filter(
-    (product) =>
-      product.id !== matchedKit.id &&
-      (product.category === 'ganga-jal' || product.category === 'dhoop-incense' || product.category === 'camphor')
-  ).slice(0, 2);
-
-  // 3. Compute recommended order deadline (typically 4 days prior to observance)
-  let recommendedOrderDeadline: string | undefined = undefined;
-  if (targetDateStr) {
-    const targetDate = new Date(targetDateStr);
-    if (!isNaN(targetDate.getTime())) {
-      const deadline = new Date(targetDate);
-      deadline.setDate(deadline.getDate() - 4);
-      recommendedOrderDeadline = deadline.toISOString().split('T')[0];
-    }
-  }
-
+  const products = getAllSacredProducts();
+  const kit = products.find((product) => product.category === 'pooja-kit'
+    && product.targetObservanceSlugs?.some((target) => normalizeSlug(target) === normalized));
+  if (!kit) return null;
   return {
-    kit: matchedKit,
-    ritualContext: {
-      observanceName: matchedKit.title.replace(' Complete Pooja Box', '').replace(' Kit', ''),
-      targetDate: targetDateStr,
-      deliveryEstimatedDays: 3,
-      recommendedOrderDeadline,
-    },
-    companionEssentials,
+    kit,
+    ritualContext: { observanceName: kit.title, ...(date?.ok ? { targetDate: date.iso } : {}) },
+    companionEssentials: products.filter((product) => product.id !== kit.id && product.category !== 'pooja-kit').slice(0, 2),
   };
 }
 
-/**
- * Lists all active sacred provisions by category.
- */
+/** Product surfaces and recommendations use only reviewed, published records. */
 export function getAllSacredProducts(): readonly SacredProduct[] {
-  return SACRED_SAMAGRI_CATALOG;
+  return SACRED_SAMAGRI_CATALOG.filter(isPublishedSacredProduct);
 }
 
-/**
- * Gets a single product by its slug.
- */
+/** Explicitly labelled, non-orderable concept surface only. */
+export function getSamagriPreviewProducts(): readonly SacredProduct[] {
+  return SACRED_SAMAGRI_CATALOG.filter((product) => product.publicationStatus === 'preview');
+}
+
 export function getSacredProductBySlug(slug: string): SacredProduct | null {
-  return SACRED_SAMAGRI_CATALOG.find((p) => p.slug === slug) ?? null;
+  return getAllSacredProducts().find((product) => product.slug === slug) ?? null;
 }

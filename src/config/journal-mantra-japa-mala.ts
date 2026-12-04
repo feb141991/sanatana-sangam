@@ -9,7 +9,7 @@ export const mantraJapaMalaEssay: JournalEssay = {
   publicationStatus: "published",
   publishedAt: "2026-11-15T12:00:00.000Z",
   editorialReview: {
-    reviewerName: "Shoonaya Astrometry & Dharmic Research Council",
+    reviewerName: "Shoonaya Editorial",
     reviewedAt: "2026-11-15T12:00:00.000Z",
     sourcesVerified: true,
   },
@@ -19,9 +19,9 @@ export const mantraJapaMalaEssay: JournalEssay = {
   tradition: "Sanatan Dharma",
   traditionColor: "text-[var(--brand-primary-strong)] border-[var(--brand-primary)]/30 bg-[var(--brand-primary-soft)]",
   readTime: "12 min read",
-  author: "Acharya V. Ramanathan & The Shoonaya Shastra Council",
-  authorRole: "Vedic Mantrashastra & Agamic Liturgy Researchers",
-  authorBio: "Specializing in Japa yoga protocols, acoustic phonetics (Shiksha Shastra), and sacred mala consecration across Vaishnava and Shaiva traditions.",
+  author: "Shoonaya Editorial",
+  authorRole: "Shoonaya editorial team",
+  authorBio: "Written and edited by the Shoonaya team from the sources listed with this essay. It is not the work of a single named scholar.",
   publishedDate: "November 2026",
   emblem: "/relics/mala.png",
   excerpt: "Why must the index finger never touch your prayer beads, and why is crossing the Meru bead strictly forbidden? We explore the sacred science of Japa malas and acoustic chanting tiers.",
@@ -116,7 +116,7 @@ export const mantraJapaMalaEssay: JournalEssay = {
   ],
   relatedSlugs: [
     "alchemy-of-the-name-japa",
-    "architecture-of-silence-ancient-mandirs",
+    "hanuman-chalisa-meaning-meter-and-astrological-protection",
     "the-sacred-science-of-brahma-muhurta-astronomy-and-awakening"
   ]
 };

@@ -10,7 +10,7 @@ export const tithiDiscrepancyEssay: JournalEssay = {
   publicationStatus: "published",
   publishedAt: "2026-11-15T12:00:00.000Z",
   editorialReview: {
-    reviewerName: "Shoonaya Astrometry & Dharmic Research Council",
+    reviewerName: "Shoonaya Editorial",
     reviewedAt: "2026-11-15T12:00:00.000Z",
     sourcesVerified: true,
   },
@@ -20,9 +20,9 @@ export const tithiDiscrepancyEssay: JournalEssay = {
   tradition: "Sanatan Dharma",
   traditionColor: "text-[var(--brand-primary-strong)] border-[var(--brand-primary)]/30 bg-[var(--brand-primary-soft)]",
   readTime: "11 min read",
-  author: "Dr. Arvind Shastri & The Shoonaya Astrometry Council",
-  authorRole: "Positional Astronomy & Dharmic Shastra Researchers",
-  authorBio: "The Shoonaya Astrometry Council specializes in ephemeris computation, local horizon solar transit verification, and canonical observance reconciliation across global diaspora longitudes.",
+  author: "Shoonaya Editorial",
+  authorRole: "Shoonaya editorial team",
+  authorBio: "Written and edited by the Shoonaya team from the sources listed with this essay. It is not the work of a single named scholar.",
   publishedDate: "November 2026",
   emblem: "/relics/shankha-conch.png",
   excerpt: "Why does Karwa Chauth moonrise or Ekadashi occur on different civil dates across continents? We examine the mathematical intersection of the 12° lunar-solar elongation with local horizon sunrise and moonrise.",
@@ -86,7 +86,7 @@ export const tithiDiscrepancyEssay: JournalEssay = {
     {
       heading: "A Canonical Protocol for Temple Committees and Diaspora Families",
       paragraphs: [
-        "To bring peace and clarity to diaspora congregations, the Shoonaya Council proposes four canonical guidelines established by the classical acharyas for community leaders:",
+        "To bring peace and clarity to diaspora congregations, Shoonaya suggests four canonical guidelines established by the classical acharyas for community leaders:",
         "1. Never import a civil date from an Indian newspaper or calendar. Use a verified algorithmic ephemeris (such as the Swiss Ephemeris or Sangam Panchang Engine) configured to your specific temple coordinates.",
         "2. Distinguish Udaya-Vyapini from Pradosha and Chandrodaya observances. A morning puja follows local dawn; an evening puja follows local sunset; a moon sighting follows local moonrise.",
         "3. Publish the underlying calculation alongside the announcement. Transparently stating 'Sunrise: 06:44 AM EST, Tithi at Sunrise: Shukla Dashami until 09:12 AM' builds trust and dispels rumors of priestly discord.",
@@ -131,7 +131,7 @@ export const tithiDiscrepancyEssay: JournalEssay = {
   relatedSlugs: [
     "architecture-of-silence-ancient-mandirs",
     "alchemy-of-the-name-japa",
-    "kumbh-mela-2027-sacred-astronomy"
+    "karwa-chauth-moonrise-astronomy-and-global-cities"
   ]
 };
 

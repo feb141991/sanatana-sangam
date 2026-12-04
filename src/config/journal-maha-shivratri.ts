@@ -9,7 +9,7 @@ export const mahaShivratriEssay: JournalEssay = {
   publicationStatus: "published",
   publishedAt: "2026-11-15T12:00:00.000Z",
   editorialReview: {
-    reviewerName: "Shoonaya Astrometry & Dharmic Research Council",
+    reviewerName: "Shoonaya Editorial",
     reviewedAt: "2026-11-15T12:00:00.000Z",
     sourcesVerified: true,
   },
@@ -19,9 +19,9 @@ export const mahaShivratriEssay: JournalEssay = {
   tradition: "Sanatan Dharma",
   traditionColor: "text-[var(--brand-primary-strong)] border-[var(--brand-primary)]/30 bg-[var(--brand-primary-soft)]",
   readTime: "12 min read",
-  author: "Acharya V. Ramanathan & The Shoonaya Shastra Council",
-  authorRole: "Shaiva Agama & Positional Astronomy Researchers",
-  authorBio: "Documenting temple liturgies, Agamic linga consecrations, and astronomical night-division calculations across ancient pilgrimage shrines.",
+  author: "Shoonaya Editorial",
+  authorRole: "Shoonaya editorial team",
+  authorBio: "Written and edited by the Shoonaya team from the sources listed with this essay. It is not the work of a single named scholar.",
   publishedDate: "November 2026",
   emblem: "/relics/trishula-gold.png",
   excerpt: "Why is the supreme worship of Shiva conducted in the pitch darkness of midnight rather than morning? We explore the exact mathematics of Nishita Kaal and the four-prahar abhishek sequence.",
@@ -114,7 +114,7 @@ export const mahaShivratriEssay: JournalEssay = {
     }
   ],
   relatedSlugs: [
-    "architecture-of-silence-ancient-mandirs",
+    "pradosh-vrat-twilight-window-and-shani-pradosham",
     "alchemy-of-the-name-japa",
     "the-sacred-science-of-brahma-muhurta-astronomy-and-awakening"
   ]

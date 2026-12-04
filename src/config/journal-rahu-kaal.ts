@@ -9,7 +9,7 @@ export const rahuKaalEssay: JournalEssay = {
   publicationStatus: "published",
   publishedAt: "2026-11-15T12:00:00.000Z",
   editorialReview: {
-    reviewerName: "Shoonaya Astrometry & Dharmic Research Council",
+    reviewerName: "Shoonaya Editorial",
     reviewedAt: "2026-11-15T12:00:00.000Z",
     sourcesVerified: true,
   },
@@ -19,9 +19,9 @@ export const rahuKaalEssay: JournalEssay = {
   tradition: "Sanatan Dharma",
   traditionColor: "text-[var(--brand-primary-strong)] border-[var(--brand-primary)]/30 bg-[var(--brand-primary-soft)]",
   readTime: "11 min read",
-  author: "Dr. Arvind Shastri & The Shoonaya Astrometry Council",
-  authorRole: "Vedic Muhurta & Computational Astrometry Researchers",
-  authorBio: "Developing high-precision solar arc engines, latitude-corrected diurnal octants, and canonical Muhurta algorithms for global travelers and householders.",
+  author: "Shoonaya Editorial",
+  authorRole: "Shoonaya editorial team",
+  authorBio: "Written and edited by the Shoonaya team from the sources listed with this essay. It is not the work of a single named scholar.",
   publishedDate: "November 2026",
   emblem: "/relics/chakra.png",
   excerpt: "Did you know that assuming Rahu Kaal is always 90 minutes long is mathematically flawed? We explore the dynamic solar octants, seasonal daylight shifts, and how to navigate Rahu Kaal wisely.",
@@ -116,6 +116,6 @@ export const rahuKaalEssay: JournalEssay = {
   relatedSlugs: [
     "the-global-tithi-discrepancy-astronomy-and-timezones",
     "rhythm-of-sacred-time-panchang",
-    "the-sacred-science-of-brahma-muhurta-astronomy-and-awakening"
+    "diwali-lakshmi-puja-sthira-lagna-and-dhanteras-astronomy"
   ]
 };

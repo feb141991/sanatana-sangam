@@ -9,7 +9,7 @@ export const fastingScienceEssay: JournalEssay = {
   publicationStatus: "published",
   publishedAt: "2026-11-15T12:00:00.000Z",
   editorialReview: {
-    reviewerName: "Shoonaya Astrometry & Dharmic Research Council",
+    reviewerName: "Shoonaya Editorial",
     reviewedAt: "2026-11-15T12:00:00.000Z",
     sourcesVerified: true,
   },
@@ -19,9 +19,9 @@ export const fastingScienceEssay: JournalEssay = {
   tradition: "Sanatan Dharma",
   traditionColor: "text-[var(--brand-primary-strong)] border-[var(--brand-primary)]/30 bg-[var(--brand-primary-soft)]",
   readTime: "12 min read",
-  author: "Dr. Arvind Shastri & Acharya V. Ramanathan",
-  authorRole: "Ayurvedic Medicine & Shastric Dietetics Researchers",
-  authorBio: "Specializing in Charaka Samhita Langhana protocols, classical Guna dietetics, metabolic autophagy, and seasonal fasting regimens across traditional Ashrams.",
+  author: "Shoonaya Editorial",
+  authorRole: "Shoonaya editorial team",
+  authorBio: "Written and edited by the Shoonaya team from the sources listed with this essay. It is not the work of a single named scholar.",
   publishedDate: "November 2026",
   emblem: "/relics/lotus-bloom.png",
   excerpt: "Did you know that in Vedic psychology, what you eat literally becomes your thoughts? We explore the three Gunas of nutrition, Ayurvedic autophagy (Langhana), and the tiers of sacred fasting.",
@@ -121,6 +121,6 @@ export const fastingScienceEssay: JournalEssay = {
   relatedSlugs: [
     "the-complete-ekadashi-parana-guide-shastric-rules-and-timing",
     "the-sacred-science-of-brahma-muhurta-astronomy-and-awakening",
-    "architecture-of-silence-ancient-mandirs"
+    "tulsi-seva-shastric-rules-for-watering-and-plucking"
   ]
 };

@@ -1,27 +1,18 @@
-/**
- * Shoonaya Kosh - Sacred Provisions & Samagri Data Types
- * Strict typing for authentic physical ritual items, dhoop, ganga jal, and pooja packs.
- */
-
-export type SamagriCategory =
-  | 'pooja-kit'
-  | 'ganga-jal'
-  | 'dhoop-incense'
-  | 'camphor'
-  | 'mala'
-  | 'altar-vessel';
+/** Product concepts remain unavailable until evidence and supplier review are complete. */
+export type SamagriCategory = 'pooja-kit' | 'ganga-jal' | 'dhoop-incense' | 'camphor' | 'mala' | 'altar-vessel';
 
 export interface ProvenanceDetails {
-  origin: string;              // e.g. "Gangotri, Uttarakhand", "Vrindavan, UP", "Varanasi"
+  reviewStatus: 'unverified' | 'verified';
+  origin: string | null;
   certifiedPure: boolean;
-  purityGuarantee: string;     // e.g. "100% Charcoal-Free", "Sealed at Source", "Edible/Bhimseni Grade"
-  craftTradition?: string;     // e.g. "Hand-rolled by temple artisans", "Brass sand-casting"
+  purityGuarantee: string | null;
+  evidence: readonly { url: string; reviewedBy: string; reviewedAt: string }[];
 }
 
 export interface KitItemDetail {
   name: string;
   quantity: string;
-  significance: string;        // Ritual purpose, e.g. "For Kalash sthapana", "For Panchamrit abhishek"
+  significance: string;
 }
 
 export interface SacredProduct {
@@ -30,24 +21,20 @@ export interface SacredProduct {
   title: string;
   subtitle: string;
   category: SamagriCategory;
-  priceInr: number;
-  priceUsd: number;
+  priceInr: number | null;
+  priceUsd: number | null;
   image: string;
   description: string;
+  publicationStatus: 'preview' | 'published';
   provenance: ProvenanceDetails;
-  itemsIncluded?: KitItemDetail[];  // Specific to pooja packs/kits
-  targetObservanceSlugs?: string[]; // Maps to festival or vrat slugs (e.g. 'satyanarayan', 'ekadashi', 'pradosh')
+  itemsIncluded?: KitItemDetail[];
+  targetObservanceSlugs?: string[];
   inStock: boolean;
   isPreOrder?: boolean;
 }
 
 export interface ObservanceSamagriPayload {
   kit: SacredProduct;
-  ritualContext: {
-    observanceName: string;
-    targetDate?: string;
-    deliveryEstimatedDays: number;
-    recommendedOrderDeadline?: string;
-  };
+  ritualContext: { observanceName: string; targetDate?: string };
   companionEssentials: SacredProduct[];
 }

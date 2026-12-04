@@ -460,13 +460,13 @@ const RELIC_BY_SLUG: Record<string, FestivalEmblemConfig> = {
   // ── Jain Dharma ────────────────────────────────────────────────────────────
   "mahavir-jayanti": {
     relicSrc: "/relics/ahimsa-hand.png",
-    name: "Sacred Ahimsa Wheel & Hand",
+    name: "Ahimsa Hand",
     tradition: "jain",
     sacredGlyph: "卐",
   },
   "paryushana-parva-begins": {
     relicSrc: "/relics/siddhachakra-wheel.png",
-    name: "Siddhachakra Navapad Wheel",
+    name: "Siddhachakra",
     tradition: "jain",
     sacredGlyph: "卐",
   },
@@ -580,7 +580,7 @@ export function getFestivalEmblem(slug: string, tradition?: string): FestivalEmb
     case "jain":
       return {
         relicSrc: "/relics/ahimsa-hand.png",
-        name: "Sacred Ahimsa Wheel",
+        name: "Ahimsa Hand",
         tradition: "jain",
         sacredGlyph: "卐",
       };

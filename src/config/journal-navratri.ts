@@ -9,7 +9,7 @@ export const navratriEssay: JournalEssay = {
   publicationStatus: "published",
   publishedAt: "2026-11-15T12:00:00.000Z",
   editorialReview: {
-    reviewerName: "Shoonaya Astrometry & Dharmic Research Council",
+    reviewerName: "Shoonaya Editorial",
     reviewedAt: "2026-11-15T12:00:00.000Z",
     sourcesVerified: true,
   },
@@ -19,9 +19,9 @@ export const navratriEssay: JournalEssay = {
   tradition: "Sanatan Dharma",
   traditionColor: "text-[var(--brand-primary-strong)] border-[var(--brand-primary)]/30 bg-[var(--brand-primary-soft)]",
   readTime: "12 min read",
-  author: "Acharya V. Ramanathan & The Shoonaya Shastra Council",
-  authorRole: "Shakta Liturgical & Positional Astronomy Researchers",
-  authorBio: "Specializing in Shakta Tantric liturgies, Devi Bhagavata hermeneutics, and computational solar-lunar horizon alignment across global Hindu communities.",
+  author: "Shoonaya Editorial",
+  authorRole: "Shoonaya editorial team",
+  authorBio: "Written and edited by the Shoonaya team from the sources listed with this essay. It is not the work of a single named scholar.",
   publishedDate: "November 2026",
   emblem: "/relics/durga-shield.png",
   excerpt: "Why is invoking the Divine Mother during Chitra Nakshatra or Vaidhriti Yoga strictly forbidden? We explore the exact rules of Ghatasthapana and the ninefold awakening of cosmic consciousness.",
@@ -119,7 +119,7 @@ export const navratriEssay: JournalEssay = {
   ],
   relatedSlugs: [
     "the-global-tithi-discrepancy-astronomy-and-timezones",
-    "architecture-of-silence-ancient-mandirs",
+    "ganesh-chaturthi-madhyahna-sthapana-and-chandra-darshan-dosha",
     "rhythm-of-sacred-time-panchang"
   ]
 };

@@ -145,7 +145,7 @@ const journalEssays: JournalEssay[] = [
     "publicationStatus": "published",
     "publishedAt": "2026-10-05T12:00:00.000Z",
     "editorialReview": {
-      "reviewerName": "Shoonaya Editorial Council",
+      "reviewerName": "Shoonaya Editorial",
       "reviewedAt": "2026-10-05T12:00:00.000Z",
       "sourcesVerified": true
     },
@@ -155,9 +155,9 @@ const journalEssays: JournalEssay[] = [
     "tradition": "Sanatan Dharma",
     "traditionColor": "text-[var(--brand-primary-strong)] border-[var(--brand-primary)]/30 bg-[var(--brand-primary-soft)]",
     "readTime": "8 min read",
-    "author": "Acharya V. Ramanathan",
-    "authorRole": "Vedic Architecture & Agamic Shilpa Shastra Researcher",
-    "authorBio": "Acharya Ramanathan has spent three decades documenting traditional temple acoustics and spatial geometry across South and Central India.",
+    "author": "Shoonaya Editorial",
+    "authorRole": "Shoonaya editorial team",
+    "authorBio": "Written and edited by the Shoonaya team from the sources listed with this essay. It is not the work of a single named scholar.",
     "publishedDate": "April 2026",
     "emblem": "/relics/shankha-conch.png",
     "excerpt": "Far beyond stone and symmetry, traditional temple sanctums were designed as acoustic containers of quietude, resetting our internal nervous system from modern sensory overload.",
@@ -231,14 +231,14 @@ const journalEssays: JournalEssay[] = [
     "relatedSlugs": [
       "alchemy-of-the-name-japa",
       "rhythm-of-sacred-time-panchang",
-      "gyan-chaupar-cosmic-game-soul"
+      "home-mandir-vastu-direction-geometry-and-altar-setup"
     ]
   },
   {
     "publicationStatus": "published",
     "publishedAt": "2026-10-05T12:00:00.000Z",
     "editorialReview": {
-      "reviewerName": "Shoonaya Editorial Council",
+      "reviewerName": "Shoonaya Editorial",
       "reviewedAt": "2026-10-05T12:00:00.000Z",
       "sourcesVerified": true
     },
@@ -248,9 +248,9 @@ const journalEssays: JournalEssay[] = [
     "tradition": "Sikh Panth",
     "traditionColor": "text-[#c0607a] border-[#c0607a]/30 bg-[#c0607a]/10",
     "readTime": "7 min read",
-    "author": "Harpreet Kaur",
-    "authorRole": "Gurmat Studies Scholar & Contemplative Practitioner",
-    "authorBio": "Harpreet Kaur teaches comparative mysticism and community seva workshops, exploring how historic Gurmat principles resolve contemporary psychological alienation.",
+    "author": "Shoonaya Editorial",
+    "authorRole": "Shoonaya editorial team",
+    "authorBio": "Written and edited by the Shoonaya team from the sources listed with this essay. It is not the work of a single named scholar.",
     "publishedDate": "March 2026",
     "emblem": "/relics/khanda-gold.png",
     "excerpt": "In the langar hall and daily life, seva is not merely charity. It is the swiftest antidote to ego and digital exhaustion. When the hands serve with devotion, the mind falls quiet.",
@@ -325,14 +325,14 @@ const journalEssays: JournalEssay[] = [
     "relatedSlugs": [
       "aparigraha-in-the-screen-age",
       "metta-in-age-of-reaction",
-      "alchemy-of-the-name-japa"
+      "understanding-karma-sanchita-prarabdha-and-kriyamana"
     ]
   },
   {
     "publicationStatus": "published",
     "publishedAt": "2026-10-05T12:00:00.000Z",
     "editorialReview": {
-      "reviewerName": "Shoonaya Editorial Council",
+      "reviewerName": "Shoonaya Editorial",
       "reviewedAt": "2026-10-05T12:00:00.000Z",
       "sourcesVerified": true
     },
@@ -342,9 +342,9 @@ const journalEssays: JournalEssay[] = [
     "tradition": "Jain Dharma",
     "traditionColor": "text-[#3d8a60] border-[#3d8a60]/30 bg-[#3d8a60]/10",
     "readTime": "8 min read",
-    "author": "Dr. Shrenik Shah",
-    "authorRole": "Professor of Jain Epistemology & Practical Ethics",
-    "authorBio": "Dr. Shah has lectured internationally on the intersection of Jain ascetic ethics, cognitive behavioral therapy, and digital minimalism.",
+    "author": "Shoonaya Editorial",
+    "authorRole": "Shoonaya editorial team",
+    "authorBio": "Written and edited by the Shoonaya team from the sources listed with this essay. It is not the work of a single named scholar.",
     "publishedDate": "February 2026",
     "emblem": "/relics/ahimsa-hand.png",
     "excerpt": "Ancient Jain masters recognized that possessiveness extends far beyond physical objects to digital tabs, endless feeds, and opinions. Discover the freedom of conscious spiritual minimalism.",
@@ -426,7 +426,7 @@ const journalEssays: JournalEssay[] = [
     "publicationStatus": "published",
     "publishedAt": "2026-10-05T12:00:00.000Z",
     "editorialReview": {
-      "reviewerName": "Shoonaya Editorial Council",
+      "reviewerName": "Shoonaya Editorial",
       "reviewedAt": "2026-10-05T12:00:00.000Z",
       "sourcesVerified": true
     },
@@ -436,9 +436,9 @@ const journalEssays: JournalEssay[] = [
     "tradition": "Sanatan Dharma",
     "traditionColor": "text-[var(--brand-primary-strong)] border-[var(--brand-primary)]/30 bg-[var(--brand-primary-soft)]",
     "readTime": "9 min read",
-    "author": "Pt. Rakesh Shastri",
-    "authorRole": "Siddhantic Astronomy & Vedic Chronometry Scholar",
-    "authorBio": "Pt. Shastri specializes in translating computational algorithms from classical treatises like the Surya Siddhanta into astronomical code for contemporary seekers.",
+    "author": "Shoonaya Editorial",
+    "authorRole": "Shoonaya editorial team",
+    "authorBio": "Written and edited by the Shoonaya team from the sources listed with this essay. It is not the work of a single named scholar.",
     "publishedDate": "January 2026",
     "emblem": "/relics/dharma-wheel.png",
     "excerpt": "Civil clock time treats time as an artificial, uniform commodity. The Vedic Panchang reveals time as a living, cyclical rhythm woven between solar vitality and lunar sensitivity.",
@@ -475,7 +475,7 @@ const journalEssays: JournalEssay[] = [
         "heading": "Brahma Muhurta: The Neurobiology of Dawn Silence",
         "paragraphs": [
           "Among the many daily divisions preserved in the Panchang, none is more revered than Brahma Muhurta, literally 'the hour of the Creator.' Occurring precisely two Muhurtas (approximately one hour and thirty-six minutes) before local sunrise, this sacred window is universally prescribed across Vedic, Buddhist, and Jain monastic codes as the supreme hour for dhyana and mantra.",
-          "Modern neurobiology confirms what the rishis intuitively knew. During Brahma Muhurta, the ambient atmospheric ionization shifts due to the pre-dawn solar wind. The human brain is naturally transitioning from deep delta sleep through theta dream states into alpha relaxed awareness. Pineal melatonin production begins its gradual taper while adrenal cortisol has not yet spiked into stress-driven vigilance.",
+          "Modern neurobiology confirms what the rishis intuitively knew. The human brain is naturally transitioning from deep delta sleep through theta dream states into alpha relaxed awareness. Pineal melatonin production begins its gradual taper while adrenal cortisol has not yet spiked into stress-driven vigilance.",
           "In this pristine liminal state, the mind is devoid of the day's accumulated social baggage. The internal monologue is thin, the breath is naturally smooth, and the sensory apparatus is calm. To wake during this window is to drink from an unpolluted reservoir of mental energy that colors every subsequent hour of the day with serenity."
         ]
       },
@@ -521,7 +521,7 @@ const journalEssays: JournalEssay[] = [
     "publicationStatus": "published",
     "publishedAt": "2026-10-05T12:00:00.000Z",
     "editorialReview": {
-      "reviewerName": "Shoonaya Editorial Council",
+      "reviewerName": "Shoonaya Editorial",
       "reviewedAt": "2026-10-05T12:00:00.000Z",
       "sourcesVerified": true
     },
@@ -531,9 +531,9 @@ const journalEssays: JournalEssay[] = [
     "tradition": "Buddhist Dharma",
     "traditionColor": "text-[#8B2D3E] border-[#8B2D3E]/30 bg-[#8B2D3E]/10",
     "readTime": "8 min read",
-    "author": "Bhikshu Ananda",
-    "authorRole": "Theravada Buddhist Scholar & Vipassana Preceptor",
-    "authorBio": "Bhikshu Ananda has practiced monastic meditation for over twenty years in Sri Lanka and Thailand, researching classical Pali psychology and cognitive resilience.",
+    "author": "Shoonaya Editorial",
+    "authorRole": "Shoonaya editorial team",
+    "authorBio": "Written and edited by the Shoonaya team from the sources listed with this essay. It is not the work of a single named scholar.",
     "publishedDate": "January 2026",
     "emblem": "/relics/bodhi-leaf.png",
     "excerpt": "Social media feeds are weaponized to provoke outrage and defensive anger. The practice of Metta Bhavana offers a rigorous cognitive method to reclaim emotional sovereignty.",
@@ -617,7 +617,7 @@ const journalEssays: JournalEssay[] = [
     "publicationStatus": "published",
     "publishedAt": "2026-10-05T12:00:00.000Z",
     "editorialReview": {
-      "reviewerName": "Shoonaya Editorial Council",
+      "reviewerName": "Shoonaya Editorial",
       "reviewedAt": "2026-10-05T12:00:00.000Z",
       "sourcesVerified": true
     },
@@ -627,9 +627,9 @@ const journalEssays: JournalEssay[] = [
     "tradition": "Sanatan & Sikh Traditions",
     "traditionColor": "text-[var(--brand-primary-strong)] border-[var(--brand-primary)]/30 bg-[var(--brand-primary-soft)]",
     "readTime": "9 min read",
-    "author": "Swami Vidyashankar",
-    "authorRole": "Vedanta Preceptor & Nada Yoga Researcher",
-    "authorBio": "Swami Vidyashankar has studied Sanskrit phonetics, classical Upanishadic hermeneutics, and cognitive neuroimaging of contemplative sound.",
+    "author": "Shoonaya Editorial",
+    "authorRole": "Shoonaya editorial team",
+    "authorBio": "Written and edited by the Shoonaya team from the sources listed with this essay. It is not the work of a single named scholar.",
     "publishedDate": "December 2025",
     "emblem": "/relics/mala.png",
     "excerpt": "Mantra repetition is not mechanical dogmatism; it is a sophisticated acoustic technology. Discover how transitioning from audible speech to mental repetition transforms consciousness.",
@@ -705,14 +705,14 @@ const journalEssays: JournalEssay[] = [
     "relatedSlugs": [
       "architecture-of-silence-ancient-mandirs",
       "rhythm-of-sacred-time-panchang",
-      "seva-as-stillness-unconditional-presence"
+      "mantra-japa-tulsi-vs-rudraksha-mala-and-meru-bead-rule"
     ]
   },
   {
     "publicationStatus": "published",
     "publishedAt": "2026-10-05T12:00:00.000Z",
     "editorialReview": {
-      "reviewerName": "Shoonaya Editorial Council",
+      "reviewerName": "Shoonaya Editorial",
       "reviewedAt": "2026-10-05T12:00:00.000Z",
       "sourcesVerified": true
     },
@@ -722,9 +722,9 @@ const journalEssays: JournalEssay[] = [
     "tradition": "Jain Philosophy",
     "traditionColor": "text-[#3d8a60] border-[#3d8a60]/30 bg-[#3d8a60]/10",
     "readTime": "8 min read",
-    "author": "Prof. Mahendra Suri",
-    "authorRole": "Comparative Philosophy & Dialectics Researcher",
-    "authorBio": "Prof. Suri is a scholar of classical Indian epistemology, exploring how Jain logic (Syadavada) provides practical frameworks for modern conflict resolution.",
+    "author": "Shoonaya Editorial",
+    "authorRole": "Shoonaya editorial team",
+    "authorBio": "Written and edited by the Shoonaya team from the sources listed with this essay. It is not the work of a single named scholar.",
     "publishedDate": "November 2025",
     "emblem": "/relics/chintamani-gem.png",
     "excerpt": "We live in an era of tribal dogmatism and intellectual absolutism. The ancient philosophy of Anekantavada teaches that truth is multidimensional and that no single viewpoint possesses monopoly over reality.",
@@ -807,7 +807,7 @@ const journalEssays: JournalEssay[] = [
     "publicationStatus": "published",
     "publishedAt": "2026-10-05T12:00:00.000Z",
     "editorialReview": {
-      "reviewerName": "Shoonaya Editorial Council",
+      "reviewerName": "Shoonaya Editorial",
       "reviewedAt": "2026-10-05T12:00:00.000Z",
       "sourcesVerified": true
     },
@@ -817,9 +817,9 @@ const journalEssays: JournalEssay[] = [
     "tradition": "Contemplative Heritage & Universal Dharma",
     "traditionColor": "text-[var(--brand-primary-strong)] border-[var(--brand-primary)]/30 bg-[var(--brand-primary-soft)]",
     "readTime": "8 min read",
-    "author": "Sadhaka Priya",
-    "authorRole": "Dharmic Game Heritage & Contemplative Arts Researcher",
-    "authorBio": "Sadhaka Priya has spent a decade reconstructing historical Gyan Chaupar cloth manuscripts, exploring how traditional games served as psychological diagnostic tools.",
+    "author": "Shoonaya Editorial",
+    "authorRole": "Shoonaya editorial team",
+    "authorBio": "Written and edited by the Shoonaya team from the sources listed with this essay. It is not the work of a single named scholar.",
     "publishedDate": "October 2025",
     "emblem": "/relics/lotus-bloom.png",
     "excerpt": "Long before Victorian commercialization transformed it into Snakes and Ladders, Gyan Chaupar was a profound pedagogical mirror of karma, revealing how virtues elevate and passions trap the soul.",

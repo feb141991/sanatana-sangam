@@ -9,7 +9,7 @@ export const pitruPakshaEssay: JournalEssay = {
   publicationStatus: "published",
   publishedAt: "2026-11-15T12:00:00.000Z",
   editorialReview: {
-    reviewerName: "Shoonaya Astrometry & Dharmic Research Council",
+    reviewerName: "Shoonaya Editorial",
     reviewedAt: "2026-11-15T12:00:00.000Z",
     sourcesVerified: true,
   },
@@ -19,9 +19,9 @@ export const pitruPakshaEssay: JournalEssay = {
   tradition: "Sanatan Dharma",
   traditionColor: "text-[var(--brand-primary-strong)] border-[var(--brand-primary)]/30 bg-[var(--brand-primary-soft)]",
   readTime: "12 min read",
-  author: "Acharya V. Ramanathan & Dr. Arvind Shastri",
-  authorRole: "Vedic Shradh Jurisprudence & Astrometry Researchers",
-  authorBio: "Specializing in Pitru-loka Agamic liturgies, diurnal solar Kutapa calculations, and ancestral debt (Pitru Rina) reconciliation across diaspora families.",
+  author: "Shoonaya Editorial",
+  authorRole: "Shoonaya editorial team",
+  authorBio: "Written and edited by the Shoonaya team from the sources listed with this essay. It is not the work of a single named scholar.",
   publishedDate: "November 2026",
   emblem: "/relics/asana-kusha.png",
   excerpt: "Why are ancestral oblations strictly forbidden in the morning and evening? We explore the astronomy of Kutapa Kaal, the solar ingress into Virgo, and the subtle mechanics of Tarpan.",
@@ -115,6 +115,6 @@ export const pitruPakshaEssay: JournalEssay = {
   relatedSlugs: [
     "the-global-tithi-discrepancy-astronomy-and-timezones",
     "rhythm-of-sacred-time-panchang",
-    "architecture-of-silence-ancient-mandirs"
+    "amavasya-vs-purnima-navigating-lunar-polarities-and-consciousness"
   ]
 };

@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 
 import BrandMark from "@/components/BrandMark";
+import PrivacyChoicesButton from '@/components/privacy/PrivacyChoicesButton';
 import { AppStoreBadges } from "@/components/marketing/AppStoreBadges";
 import {
   OFFICIAL_EMAILS,
@@ -66,8 +67,11 @@ const FOOTER_COLUMNS = [
       { href: "/panchang", label: "Local Panchang & Calendar" },
       { href: "/japa", label: "Digital Japa Mala" },
       { href: "/ai-chat", label: "Dharma Mitra AI Companion" },
+      { href: "/bhakti", label: "Sacred Kathas, Stotrams & Mantras" },
       { href: "/features/pathshala", label: "Pathshala & Scripture Study" },
+      { href: "/vrat", label: "Vrat & Fasting Guide" },
       { href: "/kundali", label: "Kundali & Rashiphal" },
+      { href: "/rashiphala", label: "Daily Rashiphala by Moon Sign" },
       { href: "/live-darshan", label: "Live Darshan Streams" },
       { href: "/kul", label: "Kul Private Family Spaces" },
       { href: "/community", label: "Mandali Community Circles" },
@@ -88,6 +92,7 @@ const FOOTER_COLUMNS = [
     title: "Ecosystem & Explore",
     links: [
       { href: "/journal", label: "The Sanctuary Journal & Blog" },
+      { href: "/discover", label: "Discover: Dharma Q&A" },
       { href: "/features", label: "All Living Features & Roadmap" },
       { href: "/features/sacred-calendar", label: "Astronomical Calendar" },
       { href: "/about", label: "About Sanctuary" },
@@ -101,7 +106,7 @@ const FOOTER_COLUMNS = [
   {
     title: "Trust & Governance",
     links: [
-      { href: "/privacy", label: "Privacy Policy (Zero Trackers)" },
+      { href: "/privacy", label: "Privacy Policy" },
       { href: "/terms", label: "Terms of Service" },
       { href: "/guidelines", label: "Community Guidelines" },
       { href: "/sources", label: "Editorial Verification Tiers" },
@@ -318,6 +323,8 @@ export function MarketingFooter() {
 
           <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
             <Link href="/privacy" className="hover:text-[var(--text-cream)] transition-colors">Privacy Policy</Link>
+            <span>•</span>
+            <PrivacyChoicesButton className="hover:text-[var(--text-cream)] transition-colors" />
             <span>•</span>
             <Link href="/terms" className="hover:text-[var(--text-cream)] transition-colors">Terms of Service</Link>
             <span>•</span>

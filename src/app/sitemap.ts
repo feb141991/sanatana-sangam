@@ -7,6 +7,7 @@ import {
 import type { MetadataRoute } from "next";
 import { createClient } from "@supabase/supabase-js";
 import { VRAT_DATABASE } from "@/lib/vrat-data";
+import { MAJOR_FESTIVAL_SLUGS_FOR_SEO, TOP_DIASPORA_CITIES } from "@/lib/seo/festival-seo-pages";
 import { STOTRAMS } from "@/lib/stotrams";
 import { ALL_KATHAS, getCanonicalKathaId } from "@/lib/katha-library";
 import { getPublishableFestivalSlugs } from "@/lib/festival-data";
@@ -23,47 +24,8 @@ import {
 const BASE_URL = "https://www.shoonaya.com";
 export const revalidate = 3600;
 
-// Top high-search festivals and diaspora cities for localized programmatic SEO
-const MAJOR_FESTIVAL_SLUGS_FOR_SEO: readonly string[] = [
-  "diwali",
-  "maha-shivaratri",
-  "holi",
-  "krishna-janmashtami",
-  "ganesh-chaturthi",
-  "raksha-bandhan",
-  "karva-chauth",
-  "dhanteras",
-  "chhath-puja",
-  "ram-navami",
-  "hanuman-jayanti",
-  "makar-sankranti",
-  "akshaya-tritiya",
-  "guru-purnima",
-  "kartik-purnima",
-  "gita-jayanti",
-  "navratri-begins",
-  "chaitra-navratri-begins",
-  "nirjala-ekadashi",
-  "vaikunta-ekadashi",
-];
-
-const TOP_DIASPORA_CITIES: readonly string[] = [
-  "london",
-  "leicester",
-  "birmingham",
-  "new-york",
-  "san-francisco",
-  "chicago",
-  "toronto",
-  "vancouver",
-  "sydney",
-  "melbourne",
-  "singapore",
-  "dubai",
-  "delhi",
-  "mumbai",
-  "bengaluru",
-];
+// lastModified is set only where a real date is known. A date invented at build
+// time is the same on every URL and teaches search engines to ignore the field.
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticRoutes: MetadataRoute.Sitemap = [
@@ -89,11 +51,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     {
       url: `${BASE_URL}/early-access`,
       changeFrequency: "weekly",
-      priority: 0.8,
-    },
-    {
-      url: `${BASE_URL}/features/daily-sadhana`,
-      changeFrequency: "monthly",
       priority: 0.8,
     },
     {
@@ -166,6 +123,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     { url: `${BASE_URL}/rashiphala`, changeFrequency: "daily", priority: 0.9 },
     { url: `${BASE_URL}/kundali`, changeFrequency: "weekly", priority: 0.8 },
+    { url: `${BASE_URL}/vrat`, changeFrequency: "weekly", priority: 0.85 },
     { url: `${BASE_URL}/tirtha-map`, changeFrequency: "weekly", priority: 0.8 },
 
     // Content / learning
@@ -265,7 +223,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     );
   }
 
-  const now = new Date();
   const rawEntries: MetadataRoute.Sitemap = [
     ...staticRoutes,
     ...pathshalaRoutes,
@@ -285,6 +242,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ),
     ...getAllJournalEssays().map((essay) => ({
       url: `${BASE_URL}/journal/${essay.slug}`,
+      ...(essay.publishedAt ? { lastModified: new Date(essay.publishedAt) } : {}),
       changeFrequency: "monthly" as const,
       priority: 0.8,
     })),
@@ -299,10 +257,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         { url: hi, changeFrequency: "monthly" as const, priority: 0.7, alternates },
       ];
     }),
-  ].map((entry: MetadataRoute.Sitemap[number]) => ({
-    ...entry,
-    lastModified: entry.lastModified ?? now,
-  }));
+  ];
 
   return filterSitemapIndexableRoutes(deduplicateSitemap(rawEntries));
 }

@@ -9,7 +9,7 @@ export const makarSankrantiEssay: JournalEssay = {
   publicationStatus: "published",
   publishedAt: "2026-11-15T12:00:00.000Z",
   editorialReview: {
-    reviewerName: "Shoonaya Astrometry & Dharmic Research Council",
+    reviewerName: "Shoonaya Editorial",
     reviewedAt: "2026-11-15T12:00:00.000Z",
     sourcesVerified: true,
   },
@@ -19,9 +19,9 @@ export const makarSankrantiEssay: JournalEssay = {
   tradition: "Sanatan Dharma",
   traditionColor: "text-[var(--brand-primary-strong)] border-[var(--brand-primary)]/30 bg-[var(--brand-primary-soft)]",
   readTime: "11 min read",
-  author: "Dr. Arvind Shastri & Acharya V. Ramanathan",
-  authorRole: "Vedic Positional Astronomy & Dharmashastra Researchers",
-  authorBio: "Specializing in solar ephemeris computation, Ayanamsha calibration, and canonical Punya Kaal delineation across global diaspora horizons.",
+  author: "Shoonaya Editorial",
+  authorRole: "Shoonaya editorial team",
+  authorBio: "Written and edited by the Shoonaya team from the sources listed with this essay. It is not the work of a single named scholar.",
   publishedDate: "November 2026",
   emblem: "/relics/copper-lota.png",
   excerpt: "Why is celebrating Makar Sankranti on an arbitrary civil date spiritually flawed? We explore the exact moment Surya crosses into Makara Rashi and the sacred physics of Punya Kaal.",
@@ -113,7 +113,7 @@ export const makarSankrantiEssay: JournalEssay = {
   ],
   relatedSlugs: [
     "the-global-tithi-discrepancy-astronomy-and-timezones",
-    "rhythm-of-sacred-time-panchang",
+    "kumbh-2027-haridwar-nashik-official-dates",
     "the-sacred-science-of-brahma-muhurta-astronomy-and-awakening"
   ]
 };

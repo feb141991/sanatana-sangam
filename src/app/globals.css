@@ -3804,3 +3804,29 @@ body:has([data-marketing-shell="true"])::after {
 [data-theme='dark'] [data-admin-shell="true"] .text-muted-foreground:not(pre *, code *) {
   color: #475569 !important; /* contrast 7.0:1 on white (WCAG AAA) */
 }
+
+/* Kanu story companion: scoped surfaces use the established Shoonaya tokens. */
+.story-standalone-shell { max-width:72rem; margin-inline:auto; padding:1.5rem; color:var(--text-cream); }
+.story-hero-shell, .story-stage { position:relative; overflow:hidden; border:1px solid var(--card-border); background:var(--surface-soft); }
+.story-hero-card, .story-toolbar-card, .story-nav-card, .story-growth-card, .story-verse-card, .story-ai-card,
+.story-character-card, .story-episode-card, .story-arc-card { border:1px solid var(--card-border); border-radius:1.5rem; padding:1.25rem; background:var(--card-bg); color:var(--text-cream); }
+.story-chip-row { display:flex; flex-wrap:wrap; gap:.5rem; }
+.story-chip, .story-glossary-chip { padding:.5rem .75rem; border:1px solid var(--card-border); border-radius:9999px; color:var(--text-cream); background:var(--surface-soft); }
+.story-primary-cta, .story-secondary-cta, .story-soft-cta, .story-toggle-button, .story-glossary-chip { display:inline-flex; align-items:center; justify-content:center; min-height:44px; min-width:44px; padding:.65rem 1rem; gap:.5rem; border-radius:1rem; border:1px solid var(--card-border); color:var(--text-cream); background:var(--surface-soft); font-size:.875rem; }
+.story-primary-cta, .story-toggle-button-active, .story-glossary-chip-active { background:var(--brand-primary-soft); }
+.story-stage { border-radius:1.5rem; padding:1.5rem; }
+.story-stage-content { position:relative; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1.5rem; }
+.story-stage-copy { flex:1; min-width:0; }
+.story-stage-portrait { max-width:18rem; margin-inline:auto; text-align:center; }
+.story-stage-label { color:var(--text-dim); font-size:.75rem; }
+.story-stage-grid, .story-particles { display:none; }
+.story-supporting-cast { display:flex; flex-wrap:wrap; gap:1rem; margin-top:1rem; }
+.story-supporting-card { flex:1; min-width:0; padding:1rem; border-radius:1rem; background:var(--card-bg); border:1px solid var(--card-border); }
+.story-character-stage { display:flex; justify-content:center; }
+.story-progress-track { height:.5rem; border-radius:1rem; background:var(--surface-soft); overflow:hidden; }
+.story-progress-fill { height:100%; background:var(--brand-primary); }
+.kanu-avatar-shell { display:inline-flex; align-items:center; justify-content:center; width:12rem; max-width:100%; border-radius:2rem; background:var(--surface-soft); }
+.kanu-avatar-sm { width:7rem; } .kanu-avatar-md { width:11rem; } .kanu-avatar-lg { width:16rem; }
+.kanu-avatar-svg { display:block; width:100%; height:auto; }
+.story-standalone-shell :is(button,a):focus-visible { outline:2px solid var(--brand-primary); outline-offset:3px; }
+@media(max-width:640px) { .story-stage-content { flex-direction:column-reverse; align-items:stretch; } }

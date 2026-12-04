@@ -1,4 +1,6 @@
 import { describe, expect, it } from "vitest";
+import { suryaArghyaEssay } from "./journal-surya-arghya";
+import { chhathPujaEssay } from "./journal-chhath-puja";
 import {
   findJournalEssay,
   getAllJournalEssays,
@@ -7,9 +9,20 @@ import {
 } from "./journal";
 
 describe("journal publication gate", () => {
+  it("keeps safety-held essays out of lists, lookups and related suggestions", () => {
+    const held = [suryaArghyaEssay, chhathPujaEssay];
+    for (const essay of held) {
+      expect(essay.publicationStatus).toBe("pending_review");
+      expect(essay.editorialReview).toBeUndefined();
+      expect(findJournalEssay(essay.slug)).toBeUndefined();
+      expect(getAllJournalEssays().some((item) => item.slug === essay.slug)).toBe(false);
+      expect(getRelatedEssays(essay.slug, 100).some((item) => held.some((pending) => pending.slug === item.slug))).toBe(false);
+    }
+  });
   it("exposes verified, published essays through public readers", () => {
     const essays = getAllJournalEssays();
-    expect(essays.length).toBe(32);
+    // The two eye-safety essays remain withheld until their source review is complete.
+    expect(essays.length).toBe(30);
 
     const mandirEssay = findJournalEssay("architecture-of-silence-ancient-mandirs");
     expect(mandirEssay).toBeDefined();
@@ -82,9 +95,7 @@ describe("journal publication gate", () => {
     expect(pitruE?.editorialReview?.sourcesVerified).toBe(true);
 
     const suryaE = findJournalEssay("surya-arghya-the-sacred-science-of-offering-water-to-the-sun");
-    expect(suryaE).toBeDefined();
-    expect(suryaE?.publicationStatus).toBe("published");
-    expect(suryaE?.editorialReview?.sourcesVerified).toBe(true);
+    expect(suryaE).toBeUndefined();
 
     const tulsiE = findJournalEssay("tulsi-seva-shastric-rules-for-watering-and-plucking");
     expect(tulsiE).toBeDefined();
@@ -117,9 +128,7 @@ describe("journal publication gate", () => {
     expect(karmaE?.editorialReview?.sourcesVerified).toBe(true);
 
     const chhathE = findJournalEssay("chhath-puja-austere-tapasya-and-solar-biophysics");
-    expect(chhathE).toBeDefined();
-    expect(chhathE?.publicationStatus).toBe("published");
-    expect(chhathE?.editorialReview?.sourcesVerified).toBe(true);
+    expect(chhathE).toBeUndefined();
 
     const amavasyaE = findJournalEssay("amavasya-vs-purnima-navigating-lunar-polarities-and-consciousness");
     expect(amavasyaE).toBeDefined();

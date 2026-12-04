@@ -9,7 +9,7 @@ export const ganeshChaturthiEssay: JournalEssay = {
   publicationStatus: "published",
   publishedAt: "2026-11-15T12:00:00.000Z",
   editorialReview: {
-    reviewerName: "Shoonaya Astrometry & Dharmic Research Council",
+    reviewerName: "Shoonaya Editorial",
     reviewedAt: "2026-11-15T12:00:00.000Z",
     sourcesVerified: true,
   },
@@ -19,9 +19,9 @@ export const ganeshChaturthiEssay: JournalEssay = {
   tradition: "Sanatan Dharma",
   traditionColor: "text-[var(--brand-primary-strong)] border-[var(--brand-primary)]/30 bg-[var(--brand-primary-soft)]",
   readTime: "11 min read",
-  author: "Acharya V. Ramanathan & Dr. Arvind Shastri",
-  authorRole: "Vedic Liturgy & Pauranic Hermeneutics Researchers",
-  authorBio: "Specializing in Ganesha Agamas, diurnal Muhurta calculations, and traditional Shakta-Ganapatya ritual intersections across global temples.",
+  author: "Shoonaya Editorial",
+  authorRole: "Shoonaya editorial team",
+  authorBio: "Written and edited by the Shoonaya team from the sources listed with this essay. It is not the work of a single named scholar.",
   publishedDate: "November 2026",
   emblem: "/relics/ganesha-modak.png",
   excerpt: "Why is Lord Ganesha consecrated strictly at midday rather than morning or evening? We explore the astronomy of Madhyahna Kaal, the taboo on viewing the moon, and the Syamantaka remedy.",
@@ -118,6 +118,6 @@ export const ganeshChaturthiEssay: JournalEssay = {
   relatedSlugs: [
     "the-global-tithi-discrepancy-astronomy-and-timezones",
     "rhythm-of-sacred-time-panchang",
-    "architecture-of-silence-ancient-mandirs"
+    "navratri-ghatasthapana-muhurta-and-nine-devi-forms"
   ]
 };
