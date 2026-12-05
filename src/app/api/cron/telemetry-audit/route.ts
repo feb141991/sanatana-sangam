@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
 import { postSlackOperationalAlert } from '@/lib/slack-alerts';
 import { isChunkLoadError } from '@/lib/chunk-load-recovery';
+import { auditResolverBacklog } from '@/lib/notification-resolver-health';
 
 export const dynamic = 'force-dynamic';
 
@@ -46,6 +47,14 @@ export async function GET(request: Request) {
   }
 
   const sinceIso = new Date(Date.now() - hours * 60 * 60 * 1000).toISOString();
+
+  // Independent of the resolver, so it still speaks when the resolver is not running at all.
+  let resolverBacklogProblems: string[] | null = null;
+  try {
+    resolverBacklogProblems = await auditResolverBacklog(supabase);
+  } catch (err) {
+    console.warn('[telemetry-audit] resolver backlog check failed:', err instanceof Error ? err.message : String(err));
+  }
 
   try {
     // 1. Audit Native API Diagnostic Events
@@ -232,6 +241,8 @@ export async function GET(request: Request) {
         clientCrashes: clientCrashes.length,
         staleChunkErrorsIgnored: staleChunkCount,
         criticalBackendEvents: criticalMonEvents.length,
+        // null: the check itself failed, which is not the same as nothing wrong.
+        resolverBacklogProblems: resolverBacklogProblems?.length ?? null,
       },
     });
   } catch (err: any) {

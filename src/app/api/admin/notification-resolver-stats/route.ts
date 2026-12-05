@@ -121,6 +121,7 @@ export async function GET(request: NextRequest) {
       deferredRes,
       expiredRes,
       cancelledRes,
+      parkedRes,
     ] = await Promise.all([
       supabase.from('notification_candidates').select('id', { count: 'exact', head: true }).eq('status', 'pending'),
       supabase.from('notification_candidates').select('id', { count: 'exact', head: true }).eq('status', 'resolving'),
@@ -130,9 +131,10 @@ export async function GET(request: NextRequest) {
       supabase.from('notification_candidates').select('id', { count: 'exact', head: true }).eq('status', 'deferred'),
       supabase.from('notification_candidates').select('id', { count: 'exact', head: true }).eq('status', 'expired'),
       supabase.from('notification_candidates').select('id', { count: 'exact', head: true }).eq('status', 'cancelled'),
+      supabase.from('notification_candidates').select('id', { count: 'exact', head: true }).eq('status', 'parked'),
     ]);
 
-    const countErrors = [pendingRes, resolvingRes, staleLeasesRes, acceptedRes, suppressedRes, deferredRes, expiredRes, cancelledRes]
+    const countErrors = [pendingRes, resolvingRes, staleLeasesRes, acceptedRes, suppressedRes, deferredRes, expiredRes, cancelledRes, parkedRes]
       .flatMap((result) => result.error ? [result.error.message] : []);
     if (countErrors.length > 0) throw new Error(`Failed to load resolver queue counts: ${countErrors.join('; ')}`);
 
@@ -187,6 +189,7 @@ export async function GET(request: NextRequest) {
         retainedDeferred: deferredRes.count ?? 0,
         retainedExpired: expiredRes.count ?? 0,
         retainedCancelled: cancelledRes.count ?? 0,
+        parked: parkedRes.count ?? 0,
       },
       last24h: {
         totalEvaluated: total24h,

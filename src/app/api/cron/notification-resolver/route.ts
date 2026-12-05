@@ -3,6 +3,10 @@ import { createClient } from '@supabase/supabase-js';
 import { NOTIFICATION_CADENCE_POLICY } from '@/lib/notification-cadence-policy';
 import { isCandidateResolverGloballyEnabled } from '@/lib/notification-candidate-pipeline-mode';
 import { executeCandidateResolverPipeline } from '@/lib/notification-resolver-pipeline';
+import { reportResolverCrash, reportResolverRun } from '@/lib/notification-resolver-health';
+
+// A run takes new users for 20 seconds and one save may run to the 8 second statement timeout.
+export const maxDuration = 60;
 
 export async function GET(request: Request) {
   const startTime = Date.now();
@@ -58,6 +62,8 @@ export async function GET(request: Request) {
       runRetentionCleanup,
     });
 
+    if (!dryRun) await reportResolverRun(supabase, result);
+
     const elapsedMs = Date.now() - startTime;
     return NextResponse.json({
       ...result,
@@ -65,6 +71,7 @@ export async function GET(request: Request) {
       elapsedMs,
     });
   } catch (err) {
+    if (!dryRun) await reportResolverCrash();
     return NextResponse.json(
       {
         ok: false,

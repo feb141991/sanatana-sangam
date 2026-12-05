@@ -756,8 +756,10 @@ export interface Database {
           notification_key: string | null;
           local_date: string | null;
           sent_timezone: string | null;
+          cadence_local_date: string | null;
         };
-        Insert: Omit<Database['public']['Tables']['notifications']['Row'], 'id' | 'created_at'>;
+        // cadence_local_date is written by a database trigger.
+        Insert: Omit<Database['public']['Tables']['notifications']['Row'], 'id' | 'created_at' | 'cadence_local_date'>;
         Update: Partial<Database['public']['Tables']['notifications']['Insert']>;
       };
       notification_candidates: {
@@ -782,10 +784,12 @@ export interface Database {
           source_status: string;
           source_refs: Json;
           metadata: Json;
-          status: 'pending' | 'resolving' | 'accepted' | 'suppressed' | 'expired' | 'cancelled' | 'deferred';
+          status: 'pending' | 'resolving' | 'accepted' | 'suppressed' | 'expired' | 'cancelled' | 'deferred' | 'parked';
           decision_reason: string | null;
           resolved_at: string | null;
           claimed_at: string | null;
+          save_attempts: number;
+          last_error_code: string | null;
           created_at: string;
           updated_at: string;
         };
@@ -816,6 +820,8 @@ export interface Database {
           claimed_at?: string | null;
           created_at?: string;
           updated_at?: string;
+          save_attempts?: number;
+          last_error_code?: string | null;
         };
         Update: Partial<Database['public']['Tables']['notification_candidates']['Row']>;
       };

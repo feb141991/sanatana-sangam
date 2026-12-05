@@ -120,6 +120,7 @@ function ensureMockNotifications(userId: string): Notification[] {
         notification_key: `festival:${userId}:1`,
         local_date: '2026-04-17',
         sent_timezone: 'Europe/London',
+        cadence_local_date: null,
       },
       {
         id: `notif-${userId}-2`,
@@ -134,6 +135,7 @@ function ensureMockNotifications(userId: string): Notification[] {
         notification_key: `kul:${userId}:1`,
         local_date: '2026-04-17',
         sent_timezone: 'Europe/London',
+        cadence_local_date: null,
       },
     ]);
   }

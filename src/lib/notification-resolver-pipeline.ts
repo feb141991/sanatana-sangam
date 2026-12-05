@@ -32,6 +32,28 @@ export interface ResolverPipelineOptions {
   forceIgnoreKillSwitch?: boolean;
   runRetentionCleanup?: boolean;
   retentionDays?: number;
+  /** A live run stops taking new users after this long. */
+  timeBudgetMs?: number;
+  /** Set by the per-user run: a refused save is reported as a failure instead of silently requeued. */
+  countConflictsAsFailures?: boolean;
+}
+
+/** A user is set aside after this many failed saves (see claim_next_user_notification_candidates). */
+export const RESOLVER_MAX_SAVE_ATTEMPTS = 3;
+/** Stop a run after this many failures in a row: it is probably not the users. */
+export const RESOLVER_MAX_CONSECUTIVE_FAILURES = 5;
+export const RESOLVER_TIME_BUDGET_MS = 20_000;
+
+export type ResolverStopReason = 'drained' | 'time_budget' | 'consecutive_failures';
+
+export interface ResolverUserRunStats {
+  usersProcessed: number;
+  usersFailed: number;
+  maxConsecutiveFailures: number;
+  parkedCount: number;
+  stopReason: ResolverStopReason;
+  /** SQLSTATE or a short internal code per failure. Never database message text. */
+  failureCodes: Record<string, number>;
 }
 
 export interface ResolverPipelineRunResult {
@@ -55,6 +77,8 @@ export interface ResolverPipelineRunResult {
   };
   summary: ResolutionResult['summary'];
   error?: string;
+  /** Present on live runs that claimed one user at a time. */
+  userRun?: ResolverUserRunStats;
 }
 
 function buildResolverSkippedResult(reason: string, retryCount = 0): ResolverPipelineRunResult {
@@ -99,7 +123,7 @@ export async function cleanupNotificationCandidatesRetention(
   const { data: candData, error: candError } = await supabase
     .from('notification_candidates')
     .delete()
-    .in('status', ['accepted', 'suppressed', 'expired', 'cancelled'])
+    .in('status', ['accepted', 'suppressed', 'expired', 'cancelled', 'parked'])
     .lte('created_at', cutoff)
     .select('id');
 
@@ -167,6 +191,12 @@ async function executeCandidateResolverPipelineBody(
   options: ResolverPipelineOptions,
   lockOwnerId?: string
 ): Promise<ResolverPipelineRunResult> {
+  if (!options.dryRun && lockOwnerId) {
+    const perUser = await executePerUserRun(options, lockOwnerId);
+    // null means the database does not have the per-user claim yet: use the batch claim below.
+    if (perUser) return perUser;
+  }
+
   const {
     supabase,
     now = new Date(),
@@ -323,6 +353,27 @@ async function executeCandidateResolverPipelineBody(
       },
     };
   }
+
+  const result = await resolveClaimedCandidates(claimedCandidates, options, now, lockOwnerId);
+
+  if (!dryRun && !result.skipped && runRetentionCleanup) {
+    await cleanupNotificationCandidatesRetention(supabase, retentionDays);
+  }
+  return result;
+}
+
+/**
+ * Resolves and saves one claimed set. In a live run this is one user, so one transaction holds one user and a
+ * failure costs nobody else their reminders.
+ */
+async function resolveClaimedCandidates(
+  claimedCandidates: NotificationCandidate[],
+  options: ResolverPipelineOptions,
+  now: Date,
+  lockOwnerId?: string
+): Promise<ResolverPipelineRunResult> {
+  const { supabase, dryRun = false, forceIgnoreKillSwitch = false } = options;
+  const nowIso = now.toISOString();
 
   // 3. Filter candidates by per-type kill switch (unless preview/forced)
   const activeCandidates: NotificationCandidate[] = [];
@@ -581,6 +632,15 @@ async function executeCandidateResolverPipelineBody(
       }
     );
     if (persistError) {
+      const countedConflict = persistError.message.includes('notification_cadence_conflict')
+        ? 'cadence_conflict'
+        : persistError.message.includes('notification_cadence_candidate_reservation_mismatch')
+          ? 'reservation_mismatch'
+          : null;
+      // One user at a time, a conflict is that user's failed save: count it, so one that never clears is parked.
+      if (options.countConflictsAsFailures && countedConflict) {
+        throw new ResolverSaveError(countedConflict, `Candidate resolution refused: ${countedConflict}`);
+      }
       if (
         persistError.message.includes('notification_cadence_conflict') ||
         persistError.message.includes('notification_cadence_candidate_reservation_mismatch') ||
@@ -608,7 +668,10 @@ async function executeCandidateResolverPipelineBody(
             : 'resolver_lease_expired_retry_next_run';
         return buildResolverSkippedResult(retryReason, claimedIds.length);
       }
-      throw new Error(`Failed to persist candidate resolution atomically: ${persistError.message}`);
+      throw new ResolverSaveError(
+        persistError.code || 'unknown',
+        `Failed to persist candidate resolution atomically: ${persistError.message}`
+      );
     }
     const persistence = Array.isArray(persistedResolution) ? persistedResolution[0] : persistedResolution;
     if (!persistence || typeof persistence !== 'object') {
@@ -616,11 +679,6 @@ async function executeCandidateResolverPipelineBody(
     }
     promotedToScheduleCount = Number(persistence.promoted_count ?? 0);
     auditEventsRecorded = Number(persistence.audit_count ?? 0);
-
-    // Retention cleanup if requested
-    if (runRetentionCleanup) {
-      await cleanupNotificationCandidatesRetention(supabase, retentionDays);
-    }
   }
 
   return {
@@ -637,4 +695,150 @@ async function executeCandidateResolverPipelineBody(
     auditEventsRecorded,
     summary: resolution.summary,
   };
+}
+
+class ResolverSaveError extends Error {
+  constructor(readonly code: string, message: string) {
+    super(message);
+    this.name = 'ResolverSaveError';
+  }
+}
+
+const isMissingFunction = (error: { code?: string } | null) =>
+  error?.code === 'PGRST202' || error?.code === '42883';
+
+/**
+ * Live run: claim one user, resolve, save, repeat until nothing is due or the time budget is spent.
+ * Returns null when the database has no per-user claim yet.
+ */
+async function executePerUserRun(
+  options: ResolverPipelineOptions,
+  lockOwnerId: string
+): Promise<ResolverPipelineRunResult | null> {
+  const {
+    supabase,
+    leaseMinutes = 10,
+    eventType,
+    runRetentionCleanup = false,
+    retentionDays = 90,
+    timeBudgetMs = RESOLVER_TIME_BUDGET_MS,
+  } = options;
+  const startedAt = Date.now();
+  const seenUserIds: string[] = [];
+  const total = emptyRunResult();
+  const failures: Array<{ ids: string[]; code: string }> = [];
+  const stats: ResolverUserRunStats = {
+    usersProcessed: 0,
+    usersFailed: 0,
+    maxConsecutiveFailures: 0,
+    parkedCount: 0,
+    stopReason: 'drained',
+    failureCodes: {},
+  };
+  let consecutiveFailures = 0;
+  let claimError: Error | null = null;
+
+  for (;;) {
+    if (Date.now() - startedAt >= timeBudgetMs) {
+      stats.stopReason = 'time_budget';
+      break;
+    }
+    const { data, error } = await supabase.rpc('claim_next_user_notification_candidates', {
+      p_lease_minutes: leaseMinutes,
+      p_event_type: eventType ?? null,
+      p_exclude_user_ids: seenUserIds,
+      p_max_attempts: RESOLVER_MAX_SAVE_ATTEMPTS,
+    });
+    if (error) {
+      if (seenUserIds.length === 0 && isMissingFunction(error)) return null;
+      // Report what this run already did and failed at before giving up.
+      claimError = new Error(`Failed to claim candidates: ${error.message}`);
+      break;
+    }
+    const claimed = (Array.isArray(data) ? data : []) as NotificationCandidate[];
+    if (claimed.length === 0) break;
+    seenUserIds.push(claimed[0].user_id);
+
+    try {
+      const result = await resolveClaimedCandidates(
+        claimed,
+        { ...options, countConflictsAsFailures: true },
+        options.now ?? new Date(),
+        lockOwnerId
+      );
+      if (result.skipped) {
+        // Only a lost lease reaches here; another run owns the queue now.
+        total.skipped = true;
+        total.skipReason = result.skipReason;
+        break;
+      }
+      addRunResult(total, result);
+      // Only a real save proves the system works; a user whose types are all switched off was not saved.
+      if (result.evaluations.length > 0) {
+        stats.usersProcessed += 1;
+        consecutiveFailures = 0;
+      }
+    } catch (err) {
+      const code = err instanceof ResolverSaveError ? err.code : 'resolver_error';
+      console.error(`[notification-resolver] one user's save failed (${code}):`, err instanceof Error ? err.message : String(err));
+      failures.push({ ids: claimed.map((candidate) => candidate.id as string), code });
+      total.candidatesClaimed += claimed.length;
+      stats.usersFailed += 1;
+      stats.failureCodes[code] = (stats.failureCodes[code] ?? 0) + 1;
+      consecutiveFailures += 1;
+      stats.maxConsecutiveFailures = Math.max(stats.maxConsecutiveFailures, consecutiveFailures);
+      if (consecutiveFailures >= RESOLVER_MAX_CONSECUTIVE_FAILURES) {
+        stats.stopReason = 'consecutive_failures';
+        break;
+      }
+    }
+  }
+
+  // Failures are recorded at the end, when it is known whether anything else could be saved.
+  for (const failure of failures) {
+    const { data, error } = await supabase.rpc('record_notification_candidate_save_failure', {
+      p_candidate_ids: failure.ids,
+      p_error_code: failure.code,
+      p_may_park: stats.usersProcessed > 0,
+      p_max_attempts: RESOLVER_MAX_SAVE_ATTEMPTS,
+    });
+    if (error) {
+      // The rows stay 'resolving'; the next claim after the lease counts the attempt.
+      console.error('[notification-resolver] could not record a failed save:', error.message);
+      continue;
+    }
+    const row = Array.isArray(data) ? data[0] : data;
+    stats.parkedCount += Number(row?.parked_count ?? 0);
+  }
+
+  if (claimError) throw claimError;
+  if (runRetentionCleanup) {
+    total.retention = await cleanupNotificationCandidatesRetention(supabase, retentionDays);
+  }
+  total.ok = stats.usersFailed === 0;
+  total.userRun = stats;
+  return total;
+}
+
+function emptyRunResult(): ResolverPipelineRunResult {
+  return { ...buildResolverSkippedResult(''), skipped: undefined, skipReason: undefined, retryCount: undefined };
+}
+
+function addRunResult(total: ResolverPipelineRunResult, next: ResolverPipelineRunResult) {
+  const counts = [
+    'candidatesClaimed', 'acceptedCount', 'suppressedCount', 'deferredCount',
+    'expiredCount', 'cancelledCount', 'promotedToScheduleCount', 'auditEventsRecorded',
+  ] as const;
+  for (const key of counts) total[key] += next[key];
+  total.evaluations.push(...next.evaluations);
+  const summary = total.summary;
+  summary.totalEvaluated += next.summary.totalEvaluated;
+  summary.acceptedCount += next.summary.acceptedCount;
+  summary.suppressedCount += next.summary.suppressedCount;
+  summary.deferredCount += next.summary.deferredCount;
+  summary.expiredCount += next.summary.expiredCount;
+  summary.cancelledCount += next.summary.cancelledCount;
+  for (const [reason, count] of Object.entries(next.summary.reasons)) {
+    summary.reasons[reason] = (summary.reasons[reason] ?? 0) + count;
+  }
 }
