@@ -10,7 +10,9 @@
  * All returned window timestamps are absolute UTC Date objects.
  */
 
-import { getSunriseSunset } from './astronomy.js';
+import { getSunriseSunsetForCivilDate } from './astronomy.js';
+import { civilDateFromUtcFields } from './astronomy-adapter.js';
+import { getTzOffsetHours } from './day-boundary.js';
 
 export interface MuhurtaWindow {
   name: string;
@@ -49,7 +51,10 @@ export function getMuhurtaWindows(
     };
   }
 
-  const todayRiseSet = getSunriseSunset(lat, lon, date);
+  // `date` is a calendar date stored in UTC fields (parseCivilDateUtc). The day comes from those
+  // fields and the offset from the place, never from the clock of the machine running this.
+  const utcOffsetHours = tz ? getTzOffsetHours(date, tz) : -(date.getTimezoneOffset() / 60);
+  const todayRiseSet = getSunriseSunsetForCivilDate(lat, lon, civilDateFromUtcFields(date), utcOffsetHours);
   if (!todayRiseSet.sunrise || !todayRiseSet.sunset) {
     return {
       ok: false,
@@ -58,7 +63,7 @@ export function getMuhurtaWindows(
   }
 
   const nextDay = new Date(date.getTime() + 86_400_000);
-  const nextRiseSet = getSunriseSunset(lat, lon, nextDay);
+  const nextRiseSet = getSunriseSunsetForCivilDate(lat, lon, civilDateFromUtcFields(nextDay), utcOffsetHours);
   if (!nextRiseSet.sunrise) {
     return {
       ok: false,

@@ -5,7 +5,16 @@ import {
   computeAstronomy,
   type AstroSnapshot as PanchangAstronomy,
 } from './core/astronomy.js';
-import { dateToJde, getSunriseSunsetTimes, getSolarApparentLongitude, binaryRoot } from './core/astronomy-adapter.js';
+import {
+  dateToJde,
+  getSunriseSunsetTimes,
+  getSunriseSunsetTimesForCivilDate,
+  civilDateAtOffset,
+  civilDateOnMachineClock,
+  getSolarApparentLongitude,
+  binaryRoot,
+  type CivilDate,
+} from './core/astronomy-adapter.js';
 import { findNewMoonBefore, findNewMoonAfter } from './lunar-month/index.js';
 import { TZ_REFERENCE_COORDINATES } from './data/tz-reference-coordinates.js';
 
@@ -201,21 +210,18 @@ const LOCAL_DAY_LABEL_FORMAT = new Intl.DateTimeFormat('en-US', {
  */
 function getUtcOffsetHours(timeZone: string, date: Date): number {
   try {
-    // Format both in UTC and in the target timezone, then compute the diff.
-    const utcStr  = new Intl.DateTimeFormat('en-US', { timeZone: 'UTC',      hour: 'numeric', minute: 'numeric', hour12: false }).format(date);
-    const localStr = new Intl.DateTimeFormat('en-US', { timeZone,             hour: 'numeric', minute: 'numeric', hour12: false }).format(date);
-
-    const parseHHMM = (s: string) => {
-      // Output is like "13:05" or "24:00" (midnight edge)
-      const [h, m] = s.split(':').map(Number);
-      return (isNaN(h) ? 0 : h) * 60 + (isNaN(m) ? 0 : m);
-    };
-
-    let diffMin = parseHHMM(localStr) - parseHHMM(utcStr);
-    // Handle day-boundary wrap (e.g. local midnight vs UTC 22:30 → diff −22.5h → should be +1.5h)
-    if (diffMin < -720) diffMin += 1440;
-    if (diffMin >  720) diffMin -= 1440;
-    return diffMin / 60;
+    // Compare the full local date and time with UTC. Comparing clock hours
+    // alone cannot tell +13 (New Zealand summer, Tonga) or +14 (Kiribati) from
+    // -11 or -10, which put those places a whole day off.
+    const parts = Object.fromEntries(
+      new Intl.DateTimeFormat('en-US', {
+        timeZone, hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric',
+        hour: 'numeric', minute: 'numeric', second: 'numeric',
+      }).formatToParts(date).map((p) => [p.type, p.value]),
+    );
+    const localAsIfUtc = Date.UTC(+parts.year, +parts.month - 1, +parts.day, +parts.hour, +parts.minute, +parts.second);
+    const wholeSecond = Math.floor(date.getTime() / 1000) * 1000;
+    return Math.round((localAsIfUtc - wholeSecond) / 60_000) / 60;
   } catch {
     // Unknown / invalid IANA zone → fall back to runtime offset
     return -(date.getTimezoneOffset() / 60);
@@ -237,13 +243,10 @@ function formatTransition(
 ): string {
   if (!targetDate) return 'Unavailable';
 
-  const baseDay = new Date(baseDate);
-  baseDay.setHours(0, 0, 0, 0);
-  const targetDay = new Date(targetDate);
-  targetDay.setHours(0, 0, 0, 0);
-
+  // Same day or not is decided in dayFmt's timezone (the place's, when one was
+  // given), not by the machine's clock.
   const timePart = formatClock(targetDate, clockFmt);
-  if (baseDay.getTime() === targetDay.getTime()) {
+  if (dayFmt.format(baseDate) === dayFmt.format(targetDate)) {
     return timePart;
   }
 
@@ -260,6 +263,15 @@ function addMinutes(date: Date | null, minutes: number): Date | null {
   return new Date(date.getTime() + minutes * 60_000);
 }
 
+/**
+ * The calendar date a sunrise belongs to. With the place's UTC offset it is the
+ * date at the place; without one it falls back to the machine's clock, which is
+ * only right when the machine is in the place's timezone.
+ */
+function civilDateForSunrise(date: Date, utcOffsetHours?: number): CivilDate {
+  return utcOffsetHours !== undefined ? civilDateAtOffset(date, utcOffsetHours) : civilDateOnMachineClock(date);
+}
+
 function getApproxSunriseSunset(
   lat: number,
   lon: number,
@@ -268,8 +280,9 @@ function getApproxSunriseSunset(
    *  Defaults to the runtime's local offset via `getTimezoneOffset`. */
   utcOffsetHours?: number,
 ): { sunrise: Date; sunset: Date } {
-  const localMidday = new Date(date.getFullYear(), date.getMonth(), date.getDate(), 12, 0, 0, 0);
-  const dayOfYear = Math.floor((localMidday.getTime() - new Date(localMidday.getFullYear(), 0, 0).getTime()) / 86_400_000);
+  const civil = civilDateForSunrise(date, utcOffsetHours);
+  const utcMidnight = Date.UTC(civil.year, civil.month - 1, civil.day);
+  const dayOfYear = Math.floor((utcMidnight - Date.UTC(civil.year, 0, 0)) / 86_400_000);
   const latRad = (lat * Math.PI) / 180;
   const declination = 23.45 * Math.sin((((360 / 365) * (284 + dayOfYear)) * Math.PI) / 180);
   const decRad = (declination * Math.PI) / 180;
@@ -288,11 +301,12 @@ function getApproxSunriseSunset(
   const solarNoon = 12 + timezone - lon / 15 - equationOfTime / 60;
   const sunriseHour = solarNoon - hourAngle / 15;
   const sunsetHour = solarNoon + hourAngle / 15;
-  const startOfDay = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+  // Midnight at the place: sunriseHour and sunsetHour are clock hours at the place.
+  const startOfDay = utcMidnight - timezone * 3_600_000;
 
   return {
-    sunrise: new Date(startOfDay.getTime() + Math.round(sunriseHour * 60) * 60_000),
-    sunset: new Date(startOfDay.getTime() + Math.round(sunsetHour * 60) * 60_000),
+    sunrise: new Date(startOfDay + Math.round(sunriseHour * 60) * 60_000),
+    sunset: new Date(startOfDay + Math.round(sunsetHour * 60) * 60_000),
   };
 }
 
@@ -303,7 +317,7 @@ function getSunriseSunset(
   utcOffsetHours?: number,
 ): { sunrise: Date; sunset: Date; noon: Date } {
   try {
-    const { sunrise, sunset, noon } = getSunriseSunsetTimes(lat, lon, date);
+    const { sunrise, sunset, noon } = getSunriseSunsetTimesForCivilDate(lat, lon, civilDateForSunrise(date, utcOffsetHours));
     if (sunrise && sunset && noon) {
       return {
         sunrise,
@@ -653,7 +667,7 @@ export function calculatePanchang(
   const masaIndex = (Math.floor(astro.sunSidereal / 30) + 11) % 12;
   const masaName = MASA_NAMES[masaIndex];
 
-  const gregYear = date.getFullYear();
+  const gregYear = utcOffsetHours !== undefined ? civilDateAtOffset(date, utcOffsetHours).year : date.getFullYear();
   let samvatYear = gregYear + 57;
   let samvatName = '';
 
@@ -1071,7 +1085,7 @@ export function getTodayPanchang(dateInput?: Date, timezone?: string): PanchangI
       // e.g. "2026-05-27" in the user's local date
       const localIso = new Intl.DateTimeFormat('sv', { timeZone: timezone }).format(date);
       // Append noon UTC so getDay() returns the right calendar day regardless of server tz
-      return new Date(`${localIso}T12:00:00Z`).getDay();
+      return new Date(`${localIso}T12:00:00Z`).getUTCDay();
     }
     return date.getDay();
   })();
