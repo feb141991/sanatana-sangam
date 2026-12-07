@@ -95,9 +95,16 @@ export {
   getMoonPosition,
   getNutation,
   getSunriseSunsetTimes,
+  getSunriseSunsetTimesForCivilDate,
+  civilDateAtOffset,
+  civilDateFromUtcFields,
+  civilDateOnMachineClock,
+  type CivilDate,
 } from './core/astronomy-adapter.js';
 
-export const PANCHANG_ENGINE_VERSION = '0.2.4';
+export { getUtcOffsetHours };
+
+export const PANCHANG_ENGINE_VERSION = '0.2.6';
 
 export interface PanchangData {
   tithi: string;
@@ -261,6 +268,11 @@ function subtractMinutes(date: Date | null, minutes: number): Date | null {
 function addMinutes(date: Date | null, minutes: number): Date | null {
   if (!date) return null;
   return new Date(date.getTime() + minutes * 60_000);
+}
+
+/** Weekday (0 = Sunday) of a calendar date, independent of any clock. */
+function weekdayOf(civil: CivilDate): number {
+  return new Date(Date.UTC(civil.year, civil.month - 1, civil.day)).getUTCDay();
 }
 
 /**
@@ -755,7 +767,10 @@ export function getPanchangTimes(
   date: Date = new Date(),
   lat?: number | null,
   lon?: number | null,
+  /** The place's IANA timezone. Without it the day comes from the machine's clock, which on a UTC server is the wrong day for most of India's night. */
+  timezone?: string,
 ): PanchangTimes {
+  const utcOffsetHours = timezone ? getUtcOffsetHours(timezone, date) : undefined;
   const safeLat = (lat != null && Number.isFinite(lat)) ? lat : UJJAIN_LAT;
   const safeLon = (lon != null && Number.isFinite(lon)) ? lon : UJJAIN_LON;
 
@@ -766,13 +781,13 @@ export function getPanchangTimes(
   const nakshatraIndex = Math.floor(astro.moonSidereal / (360 / 27)) % 27;
   const yogaIndex      = Math.floor(normalizeAngle(astro.sunSidereal + astro.moonSidereal) / (360 / 27)) % 27;
 
-  const { sunrise, sunset, noon } = getSunriseSunset(safeLat, safeLon, date);
+  const { sunrise, sunset, noon } = getSunriseSunset(safeLat, safeLon, date, utcOffsetHours);
   const brahmaMuhurtaStart = subtractMinutes(sunrise, 96);
   const brahmaMuhurtaEnd   = subtractMinutes(sunrise, 48);
 
   const dayLengthMs  = Math.max(0, sunset.getTime() - sunrise.getTime());
   const partLengthMs = dayLengthMs / 8;
-  const dow          = date.getDay();
+  const dow          = utcOffsetHours !== undefined ? weekdayOf(civilDateAtOffset(date, utcOffsetHours)) : date.getDay();
   const rahuPartIdx  = RAHU_KAAL_ORDER[dow] - 1;
   const rahuKaalStart = new Date(sunrise.getTime() + rahuPartIdx * partLengthMs);
   const rahuKaalEnd   = new Date(rahuKaalStart.getTime() + partLengthMs);
@@ -902,6 +917,8 @@ export function getTodaySpiritualPulses(
   tithiIndex: number,
   tradition: string | null | undefined,
   date: Date = new Date(),
+  /** The place's IANA timezone; Sangrand falls on the place's date, not the machine's. */
+  timezone?: string,
 ): SpiritualPulse[] {
   const t = tradition ?? 'hindu';
   const pulses: SpiritualPulse[] = [];
@@ -962,8 +979,9 @@ export function getTodaySpiritualPulses(
 
   // 2. Sikh Pulse (Sangrand Awareness)
   if (t === 'sikh' || t === 'all') {
-    const day = date.getDate();
-    const month = date.getMonth();
+    const civil = timezone ? civilDateAtOffset(date, getUtcOffsetHours(timezone, date)) : civilDateOnMachineClock(date);
+    const day = civil.day;
+    const month = civil.month - 1;
     const currentMonth = NANAKSHAHI_MONTHS.find(m => m.startMonth === month && m.startDay === day);
 
     if (currentMonth) {

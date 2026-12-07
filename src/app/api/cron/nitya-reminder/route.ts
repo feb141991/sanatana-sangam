@@ -98,7 +98,7 @@ export async function GET(request: Request) {
       const lat = (user as any).latitude  as number | null;
       const lon = (user as any).longitude as number | null;
       try {
-        const times = getPanchangTimes(now, lat, lon);
+        const times = getPanchangTimes(now, lat, lon, resolveTimeZone((user as any).timezone));
         // Skip if we're outside the expanded Brahma Muhurta window
         if (!isInWindow(now, times.brahmaMuhurtaStart, times.brahmaMuhurtaEnd, BRAHMA_TOLERANCE_MS)) {
           return false;
@@ -231,7 +231,7 @@ export async function GET(request: Request) {
       try {
         const lat   = (u as any).latitude  as number | null;
         const lon   = (u as any).longitude as number | null;
-        const times = getPanchangTimes(now, lat, lon);
+        const times = getPanchangTimes(now, lat, lon, tz);
         const tithiReminder = getTithiReminder(times.tithiIndex, tradition);
         if (tithiReminder) {
           tithiSuffix = ` Today is ${times.tithi} — ${tithiReminder.body}`;

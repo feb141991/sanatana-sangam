@@ -5,7 +5,11 @@ import {
   getSolarApparentLongitude,
   getMoonPosition,
   getNutation,
-  getSunriseSunsetTimes,
+  getSunriseSunsetTimesForCivilDate,
+  civilDateAtOffset,
+  civilDateOnMachineClock,
+  getUtcOffsetHours,
+  type CivilDate,
 } from '@sangam/panchang-engine';
 
 import type { Panchang, Vrata, Festival } from '../types';
@@ -62,17 +66,25 @@ function getKaranaName(karanaNum: number): string {
   return MOVABLE_KARANAS[(karanaNum - 2) % MOVABLE_KARANAS.length];
 }
 
-function formatShortTime(date: Date): string {
+function formatShortTime(date: Date, timeZone?: string): string {
+  // Without a timeZone this is the machine's clock, which on a server is UTC.
   return date.toLocaleTimeString('en-IN', {
     hour: '2-digit',
     minute: '2-digit',
     hour12: false,
+    ...(timeZone ? { timeZone } : {}),
   });
 }
 
-function getApproxSunTimes(date: Date, lat: number, lng: number): { sunrise: Date; sunset: Date } {
-  const localMidday = new Date(date.getFullYear(), date.getMonth(), date.getDate(), 12, 0, 0, 0);
-  const dayOfYear = Math.floor((localMidday.getTime() - new Date(localMidday.getFullYear(), 0, 0).getTime()) / 86_400_000);
+/** The calendar date at the place (given its offset) or on the machine's clock. */
+function civilDateFor(date: Date, utcOffsetHours?: number): CivilDate {
+  return utcOffsetHours !== undefined ? civilDateAtOffset(date, utcOffsetHours) : civilDateOnMachineClock(date);
+}
+
+function getApproxSunTimes(date: Date, lat: number, lng: number, utcOffsetHours?: number): { sunrise: Date; sunset: Date } {
+  const civil = civilDateFor(date, utcOffsetHours);
+  const utcMidnight = Date.UTC(civil.year, civil.month - 1, civil.day);
+  const dayOfYear = Math.floor((utcMidnight - Date.UTC(civil.year, 0, 0)) / 86_400_000);
   const latRad = (lat * Math.PI) / 180;
   const declination = 23.45 * Math.sin((((360 / 365) * (284 + dayOfYear)) * Math.PI) / 180);
   const decRad = (declination * Math.PI) / 180;
@@ -81,23 +93,24 @@ function getApproxSunTimes(date: Date, lat: number, lng: number): { sunrise: Dat
     Math.tan(latRad) * Math.tan(decRad)
   );
   const hourAngle = (Math.acos(Math.max(-1, Math.min(1, cosH))) * 180) / Math.PI;
-  const offset = -(date.getTimezoneOffset() / 60);
+  const offset = utcOffsetHours !== undefined ? utcOffsetHours : -(date.getTimezoneOffset() / 60);
   const b = (((360 / 365) * (dayOfYear - 81)) * Math.PI) / 180;
   const equationOfTime = 9.87 * Math.sin(2 * b) - 7.53 * Math.cos(b) - 1.5 * Math.sin(b);
   const solarNoon = 12 + offset - lng / 15 - equationOfTime / 60;
   const riseHour = solarNoon - hourAngle / 15;
   const setHour = solarNoon + hourAngle / 15;
-  const startOfDay = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+  // Midnight at the place: riseHour and setHour are clock hours at the place.
+  const startOfDay = utcMidnight - offset * 3_600_000;
 
   return {
-    sunrise: new Date(startOfDay.getTime() + Math.round(riseHour * 60) * 60_000),
-    sunset: new Date(startOfDay.getTime() + Math.round(setHour * 60) * 60_000),
+    sunrise: new Date(startOfDay + Math.round(riseHour * 60) * 60_000),
+    sunset: new Date(startOfDay + Math.round(setHour * 60) * 60_000),
   };
 }
 
-function getSunTimes(date: Date, lat: number, lng: number): { sunrise: Date; sunset: Date } {
+function getSunTimes(date: Date, lat: number, lng: number, utcOffsetHours?: number): { sunrise: Date; sunset: Date } {
   try {
-    const { sunrise, sunset } = getSunriseSunsetTimes(lat, lng, date);
+    const { sunrise, sunset } = getSunriseSunsetTimesForCivilDate(lat, lng, civilDateFor(date, utcOffsetHours));
     if (sunrise && sunset) {
       return { sunrise, sunset };
     }
@@ -105,11 +118,13 @@ function getSunTimes(date: Date, lat: number, lng: number): { sunrise: Date; sun
     // Fall through.
   }
 
-  return getApproxSunTimes(date, lat, lng);
+  return getApproxSunTimes(date, lat, lng, utcOffsetHours);
 }
 
 export class PanchangCalculator {
-  getPanchang(date: Date, latitude: number, longitude: number): Panchang {
+  /** `timeZone` is the place's IANA zone; without it the day and the displayed times follow the machine's clock. */
+  getPanchang(date: Date, latitude: number, longitude: number, timeZone?: string): Panchang {
+    const utcOffsetHours = timeZone ? getUtcOffsetHours(timeZone, date) : undefined;
     const jde = dateToJde(date);
     const t = (jde - 2451545.0) / 36525.0;
     const [deltaPsi] = getNutation(jde);
@@ -129,12 +144,15 @@ export class PanchangCalculator {
     const masaIndex = (Math.floor(siderealSun / 30) + 11) % 12;
     const rituIndex = Math.floor(masaIndex / 2);
 
-    const { sunrise, sunset } = getSunTimes(date, latitude, longitude);
+    const { sunrise, sunset } = getSunTimes(date, latitude, longitude, utcOffsetHours);
     const vratas = this.detectVratas(tithiNum, paksha);
     const festivals = this.detectFestivals(date, tithiNum, paksha, masaIndex);
+    const civil = civilDateFor(date, utcOffsetHours);
+    const civilIso = `${civil.year}-${String(civil.month).padStart(2, '0')}-${String(civil.day).padStart(2, '0')}`;
 
     return {
-      date: date.toISOString().slice(0, 10),
+      // The place's date with a timeZone; the UTC date without one (unchanged).
+      date: timeZone ? civilIso : date.toISOString().slice(0, 10),
       tithi: `${paksha === 'shukla' ? 'Shukla' : 'Krishna'} ${tithiName}`,
       tithi_number: tithiNum,
       paksha,
@@ -143,24 +161,26 @@ export class PanchangCalculator {
       karana: getKaranaName(karanaNum),
       masa: MASAS[masaIndex],
       ritu: RITUS[rituIndex],
-      samvatsara: this.samvatsara(date),
-      sunrise: formatShortTime(sunrise),
-      sunset: formatShortTime(sunset),
+      samvatsara: this.samvatsara(timeZone ? civil.year : date.getFullYear()),
+      sunrise: formatShortTime(sunrise, timeZone),
+      sunset: formatShortTime(sunset, timeZone),
       vratas,
       festivals,
     };
   }
 
-  getToday(latitude: number, longitude: number): Panchang {
-    return this.getPanchang(new Date(), latitude, longitude);
+  getToday(latitude: number, longitude: number, timeZone?: string): Panchang {
+    return this.getPanchang(new Date(), latitude, longitude, timeZone);
   }
 
-  getRange(start: Date, days: number, lat: number, lng: number): Panchang[] {
+  getRange(start: Date, days: number, lat: number, lng: number, timeZone?: string): Panchang[] {
     const results: Panchang[] = [];
     for (let i = 0; i < days; i += 1) {
-      const d = new Date(start);
-      d.setDate(d.getDate() + i);
-      results.push(this.getPanchang(d, lat, lng));
+      // Whole days of 24 h: with a timeZone the day is read at the place, so the machine's
+      // calendar (setDate) must not decide it.
+      const d = timeZone ? new Date(start.getTime() + i * 86_400_000) : new Date(start);
+      if (!timeZone) d.setDate(d.getDate() + i);
+      results.push(this.getPanchang(d, lat, lng, timeZone));
     }
     return results;
   }
@@ -255,9 +275,8 @@ export class PanchangCalculator {
     return festivals;
   }
 
-  private samvatsara(date: Date): string {
+  private samvatsara(year: number): string {
     const samvatsaras = ['Prabhava', 'Vibhava', 'Shukla', 'Pramoda', 'Prajapati', 'Angirasa'];
-    const year = date.getFullYear();
     return samvatsaras[((year - 2000) % samvatsaras.length + samvatsaras.length) % samvatsaras.length];
   }
 }

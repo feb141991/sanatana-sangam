@@ -4,7 +4,11 @@ import {
   getSolarApparentLongitude,
   getMoonPosition,
   getNutation,
-  getSunriseSunsetTimes,
+  getSunriseSunsetTimesForCivilDate,
+  civilDateAtOffset,
+  civilDateOnMachineClock,
+  getUtcOffsetHours as engineUtcOffsetHours,
+  type CivilDate,
   type PanchangTrustMeta,
   PANCHANG_TRUST_META,
 } from '@sangam/panchang-engine';
@@ -115,26 +119,19 @@ const LOCAL_DAY_LABEL_FORMAT = new Intl.DateTimeFormat('en-US', {
  * e.g. "Europe/London" → 1 (BST), "Asia/Kolkata" → 5.5
  */
 function getUtcOffsetHours(timeZone: string, date: Date): number {
-  try {
-    // Format both in UTC and in the target timezone, then compute the diff.
-    const utcStr  = new Intl.DateTimeFormat('en-US', { timeZone: 'UTC',      hour: 'numeric', minute: 'numeric', hour12: false }).format(date);
-    const localStr = new Intl.DateTimeFormat('en-US', { timeZone,             hour: 'numeric', minute: 'numeric', hour12: false }).format(date);
+  // The engine's version compares the full local date and time; comparing clock
+  // hours alone read +13 (New Zealand summer, Tonga) and +14 as -11 and -10.
+  return engineUtcOffsetHours(timeZone, date);
+}
 
-    const parseHHMM = (s: string) => {
-      // Output is like "13:05" or "24:00" (midnight edge)
-      const [h, m] = s.split(':').map(Number);
-      return (isNaN(h) ? 0 : h) * 60 + (isNaN(m) ? 0 : m);
-    };
+/** The calendar date at the place (with its offset) or on the machine's clock (without one). */
+function civilDateForSunrise(date: Date, utcOffsetHours?: number): CivilDate {
+  return utcOffsetHours !== undefined ? civilDateAtOffset(date, utcOffsetHours) : civilDateOnMachineClock(date);
+}
 
-    let diffMin = parseHHMM(localStr) - parseHHMM(utcStr);
-    // Handle day-boundary wrap (e.g. local midnight vs UTC 22:30 → diff −22.5h → should be +1.5h)
-    if (diffMin < -720) diffMin += 1440;
-    if (diffMin >  720) diffMin -= 1440;
-    return diffMin / 60;
-  } catch {
-    // Unknown / invalid IANA zone → fall back to runtime offset
-    return -(date.getTimezoneOffset() / 60);
-  }
+/** Weekday (0 = Sunday) of a calendar date, independent of any clock. */
+function weekdayOf(civil: CivilDate): number {
+  return new Date(Date.UTC(civil.year, civil.month - 1, civil.day)).getUTCDay();
 }
 
 type PanchangAstronomy = {
@@ -197,13 +194,9 @@ function formatTransition(
 ): string {
   if (!targetDate) return 'Unavailable';
 
-  const baseDay = new Date(baseDate);
-  baseDay.setHours(0, 0, 0, 0);
-  const targetDay = new Date(targetDate);
-  targetDay.setHours(0, 0, 0, 0);
-
+  // Same day or not is decided in dayFmt's timezone (the place's, when given).
   const timePart = formatClock(targetDate, clockFmt);
-  if (baseDay.getTime() === targetDay.getTime()) {
+  if (dayFmt.format(baseDate) === dayFmt.format(targetDate)) {
     return timePart;
   }
 
@@ -228,8 +221,9 @@ function getApproxSunriseSunset(
    *  Defaults to the runtime's local offset via `getTimezoneOffset`. */
   utcOffsetHours?: number,
 ): { sunrise: Date; sunset: Date } {
-  const localMidday = new Date(date.getFullYear(), date.getMonth(), date.getDate(), 12, 0, 0, 0);
-  const dayOfYear = Math.floor((localMidday.getTime() - new Date(localMidday.getFullYear(), 0, 0).getTime()) / 86_400_000);
+  const civil = civilDateForSunrise(date, utcOffsetHours);
+  const utcMidnight = Date.UTC(civil.year, civil.month - 1, civil.day);
+  const dayOfYear = Math.floor((utcMidnight - Date.UTC(civil.year, 0, 0)) / 86_400_000);
   const latRad = (lat * Math.PI) / 180;
   const declination = 23.45 * Math.sin((((360 / 365) * (284 + dayOfYear)) * Math.PI) / 180);
   const decRad = (declination * Math.PI) / 180;
@@ -248,11 +242,12 @@ function getApproxSunriseSunset(
   const solarNoon = 12 + timezone - lon / 15 - equationOfTime / 60;
   const sunriseHour = solarNoon - hourAngle / 15;
   const sunsetHour = solarNoon + hourAngle / 15;
-  const startOfDay = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+  // Midnight at the place: sunriseHour and sunsetHour are clock hours at the place.
+  const startOfDay = utcMidnight - timezone * 3_600_000;
 
   return {
-    sunrise: new Date(startOfDay.getTime() + Math.round(sunriseHour * 60) * 60_000),
-    sunset: new Date(startOfDay.getTime() + Math.round(sunsetHour * 60) * 60_000),
+    sunrise: new Date(startOfDay + Math.round(sunriseHour * 60) * 60_000),
+    sunset: new Date(startOfDay + Math.round(sunsetHour * 60) * 60_000),
   };
 }
 
@@ -263,7 +258,7 @@ function getSunriseSunset(
   utcOffsetHours?: number,
 ): { sunrise: Date; sunset: Date; noon: Date } {
   try {
-    const { sunrise, sunset, noon } = getSunriseSunsetTimes(lat, lon, date);
+    const { sunrise, sunset, noon } = getSunriseSunsetTimesForCivilDate(lat, lon, civilDateForSunrise(date, utcOffsetHours));
     if (sunrise && sunset && noon) {
       return {
         sunrise,
@@ -478,7 +473,8 @@ export function calculatePanchang(
 
   const dayLengthMs = Math.max(0, sunset.getTime() - sunrise.getTime());
   const partLengthMs = dayLengthMs / 8;
-  const dow = date.getDay();
+  // The weekday at the place: on a UTC server India's night is still the previous day.
+  const dow = utcOffsetHours !== undefined ? weekdayOf(civilDateAtOffset(date, utcOffsetHours)) : date.getDay();
   const rahuPartIndex = RAHU_KAAL_ORDER[dow] - 1;
   const rahuStart = new Date(sunrise.getTime() + rahuPartIndex * partLengthMs);
   const rahuEnd = new Date(rahuStart.getTime() + partLengthMs);
@@ -489,7 +485,7 @@ export function calculatePanchang(
   const masaIndex = (Math.floor(astro.sunSidereal / 30) + 11) % 12;
   const masaName = MASA_NAMES[masaIndex];
 
-  const gregYear = date.getFullYear();
+  const gregYear = utcOffsetHours !== undefined ? civilDateAtOffset(date, utcOffsetHours).year : date.getFullYear();
   // Vikrama Samvat increases by 1 at Chaitra Shukla Pratipada (~late March/early April).
   // We use April 1 as the approximate cutover — accurate to ±14 days for display purposes.
   const samvatCutover = new Date(gregYear, 3, 1); // April 1 (month is 0-indexed)
@@ -555,7 +551,10 @@ export function getPanchangTimes(
   date: Date = new Date(),
   lat?: number | null,
   lon?: number | null,
+  /** The place's IANA timezone. Without it the day comes from the machine's clock: on the UTC server that is the previous day for most of India's night. */
+  timezone?: string,
 ): PanchangTimes {
+  const utcOffsetHours = timezone ? getUtcOffsetHours(timezone, date) : undefined;
   const safeLat = (lat != null && Number.isFinite(lat)) ? lat : UJJAIN_LAT;
   const safeLon = (lon != null && Number.isFinite(lon)) ? lon : UJJAIN_LON;
 
@@ -566,13 +565,13 @@ export function getPanchangTimes(
   const nakshatraIndex = Math.floor(astro.moonSidereal / (360 / 27)) % 27;
   const yogaIndex      = Math.floor(normalizeAngle(astro.sunSidereal + astro.moonSidereal) / (360 / 27)) % 27;
 
-  const { sunrise, sunset, noon } = getSunriseSunset(safeLat, safeLon, date);
+  const { sunrise, sunset, noon } = getSunriseSunset(safeLat, safeLon, date, utcOffsetHours);
   const brahmaMuhurtaStart = subtractMinutes(sunrise, 96);
   const brahmaMuhurtaEnd   = subtractMinutes(sunrise, 48);
 
   const dayLengthMs  = Math.max(0, sunset.getTime() - sunrise.getTime());
   const partLengthMs = dayLengthMs / 8;
-  const dow          = date.getDay();
+  const dow          = utcOffsetHours !== undefined ? weekdayOf(civilDateAtOffset(date, utcOffsetHours)) : date.getDay();
   const rahuPartIdx  = RAHU_KAAL_ORDER[dow] - 1;
   const rahuKaalStart = new Date(sunrise.getTime() + rahuPartIdx * partLengthMs);
   const rahuKaalEnd   = new Date(rahuKaalStart.getTime() + partLengthMs);
@@ -613,18 +612,20 @@ export function getNextBrahmaMuhurtaInstant(
   now: Date,
   lat: number | null | undefined,
   lon: number | null | undefined,
+  /** The place's IANA timezone, so "today" is the place's day, not the server's. */
+  timezone?: string,
 ): Date | null {
   if (lat == null || lon == null || !Number.isFinite(lat) || !Number.isFinite(lon)) {
     return null;
   }
 
-  const todayStart = getPanchangTimes(now, lat, lon).brahmaMuhurtaStart;
+  const todayStart = getPanchangTimes(now, lat, lon, timezone).brahmaMuhurtaStart;
   if (todayStart.getTime() > now.getTime()) {
     return todayStart;
   }
 
   const tomorrowRef = new Date(now.getTime() + 24 * 60 * 60 * 1000);
-  return getPanchangTimes(tomorrowRef, lat, lon).brahmaMuhurtaStart;
+  return getPanchangTimes(tomorrowRef, lat, lon, timezone).brahmaMuhurtaStart;
 }
 
 // ─── isInWindow ───────────────────────────────────────────────────────────────
@@ -731,6 +732,8 @@ export function getTodaySpiritualPulses(
   tithiIndex: number,
   tradition: string | null | undefined,
   date: Date = new Date(),
+  /** The place's IANA timezone; Sangrand falls on the place's date, not the machine's. */
+  timezone?: string,
 ): SpiritualPulse[] {
   const t = tradition ?? 'hindu';
   const pulses: SpiritualPulse[] = [];
@@ -791,8 +794,9 @@ export function getTodaySpiritualPulses(
 
   // 2. Sikh Pulse (Sangrand Awareness)
   if (t === 'sikh' || t === 'all') {
-    const day = date.getDate();
-    const month = date.getMonth();
+    const civil = timezone ? civilDateAtOffset(date, getUtcOffsetHours(timezone, date)) : civilDateOnMachineClock(date);
+    const day = civil.day;
+    const month = civil.month - 1;
     const currentMonth = NANAKSHAHI_MONTHS.find(m => m.startMonth === month && m.startDay === day);
     
     if (currentMonth) {
@@ -929,7 +933,7 @@ export function getTodayPanchang(dateInput?: Date, timezone?: string): PanchangI
       // e.g. "2026-05-27" in the user's local date
       const localIso = new Intl.DateTimeFormat('sv', { timeZone: timezone }).format(now);
       // Append noon UTC so getDay() returns the right calendar day regardless of server tz
-      return new Date(`${localIso}T12:00:00Z`).getDay();
+      return new Date(`${localIso}T12:00:00Z`).getUTCDay();
     }
     return date.getDay();
   })();

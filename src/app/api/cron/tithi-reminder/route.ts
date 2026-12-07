@@ -123,7 +123,7 @@ export async function GET(request: Request) {
 
       let times;
       try {
-        times = getPanchangTimes(now, lat, lon);
+        times = getPanchangTimes(now, lat, lon, tz);
       } catch {
         continue; // skip user if panchang calculation fails
       }

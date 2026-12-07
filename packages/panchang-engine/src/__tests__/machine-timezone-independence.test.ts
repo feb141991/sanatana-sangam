@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from 'vitest';
-import { calculatePanchang, getTodayPanchang } from '../index.js';
+import { calculatePanchang, getPanchangTimes, getTodayPanchang, getTodaySpiritualPulses } from '../index.js';
 import { clearSunriseCacheForTests, getSunriseForDateStr } from '../core/day-boundary.js';
 
 /**
@@ -106,4 +106,28 @@ describe('the day at a place does not depend on the machine running the engine',
     const weekday = expectSameEverywhere(onEachMachineZone(() => getTodayPanchang(instant, AUCKLAND.tz).weekday));
     expect(weekday).toBe('Thursday');
   });
+
+  it('getPanchangTimes with the place\'s timezone: the same windows on every machine', () => {
+    // 22:30 UTC on Sunday 6 Dec is 04:00 IST on Monday 7 Dec: the hour a morning reminder runs.
+    const instant = new Date(Date.UTC(2026, 11, 6, 22, 30));
+    const times = expectSameEverywhere(onEachMachineZone(() => {
+      const t = getPanchangTimes(instant, UJJAIN.lat, UJJAIN.lon, UJJAIN.tz);
+      return { brahma: t.brahmaMuhurtaStart.toISOString(), rahu: t.rahuKaalStart.toISOString() };
+    }));
+    // Monday's Rahu Kaal (the 2nd eighth of daylight) starts after 08:00 IST, i.e. after 02:30 UTC on the 7th.
+    expect(times.rahu > '2026-12-07T02:30').toBe(true);
+    expect(times.rahu < '2026-12-07T04:30').toBe(true);
+    // Monday's Brahma Muhurta, before sunrise on the 7th in Ujjain (05:19 IST, 23:49 UTC on the 6th).
+    expect(new Intl.DateTimeFormat('en-CA', { timeZone: UJJAIN.tz }).format(new Date(times.brahma))).toBe('2026-12-07');
+  });
+
+  it('Sangrand falls on the place\'s date on every machine', () => {
+    // The engine's NANAKSHAHI_MONTHS puts Poh's Sangrand on 14 Dec. 20:00 UTC on 13 Dec is already the 14th in Auckland.
+    const instant = new Date(Date.UTC(2026, 11, 13, 20));
+    const labels = expectSameEverywhere(onEachMachineZone(() =>
+      getTodaySpiritualPulses(1, 'sikh', instant, AUCKLAND.tz).map((p) => p.label).filter((l) => l.startsWith('Sangrand')),
+    ));
+    expect(labels.length).toBe(1);
+  });
 });
+
