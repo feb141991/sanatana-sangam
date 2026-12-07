@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createServerSupabaseClient } from '@/lib/supabase-server';
 import { localSpiritualDate } from '@/lib/sacred-time';
+import { createAdminClient } from '@/lib/supabase-admin';
 
 function shiftIsoDate(isoDate: string, days: number) {
   const date = new Date(`${isoDate}T12:00:00Z`);
@@ -86,7 +87,8 @@ export async function POST(req: NextRequest) {
 
     const nextFreezeCount = Math.max(0, freezesAvailable - 1);
 
-    const { error: profileUpdateError } = await supabase
+    // Server-only columns. The id comes from the verified session.
+    const { error: profileUpdateError } = await (createAdminClient() as any)
       .from('profiles')
       .update({
         streak_freeze_count: nextFreezeCount,

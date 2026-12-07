@@ -3,6 +3,7 @@ import { getApiAuthFailureResponse, getApiUser } from '@/lib/api-auth';
 import { assertNotBanned } from '@/lib/api-guards';
 import { computeQuizStreak, getStreakMilestone } from '@/lib/quiz-streak';
 import { localSpiritualDate } from '@/lib/sacred-time';
+import { createAdminClient } from '@/lib/supabase-admin';
 
 // ─── POST /api/quiz/save ──────────────────────────────────────────────────────
 // Persists a daily quiz response. Increments karma_points on the profile.
@@ -109,17 +110,22 @@ export async function POST(req: NextRequest) {
     const totalKarma = karmaGain + bonusKarma;
 
     try {
-      await supabase.rpc('increment_karma', { p_user_id: user.id, p_amount: totalKarma });
+      // Rewards are server-only: the person's own client cannot write them. The id comes from the verified session.
+      const rewards = createAdminClient() as any;
+      const { error: karmaError } = await rewards.rpc('increment_karma', { p_user_id: user.id, p_amount: totalKarma });
+      if (karmaError) throw karmaError;
       // Record in karma ledger — fire and forget, non-blocking
-      supabase.from('karma_ledger').insert({
+      rewards.from('karma_ledger').insert({
         user_id: user.id,
         amount: totalKarma,
         reason: 'quiz_complete',
         source_route: '/api/quiz/save',
-      }).then(({ error }) => {
+      }).then(({ error }: { error: { message: string } | null }) => {
         if (error) console.warn('[quiz/save] ledger insert failed:', error.message);
       });
-    } catch { /* safe */ }
+    } catch (karmaErr) {
+      console.error('[quiz/save] karma award failed:', karmaErr);
+    }
 
     return NextResponse.json({
       success: true,

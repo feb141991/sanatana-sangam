@@ -246,14 +246,7 @@ export async function completeKulTask(taskId: string, userId: string) {
 
   if (error) throw error;
 
-  const { data: profile } = await supabase.from('profiles').select('seva_score').eq('id', userId).single();
-  if (profile) {
-    const { error: updateError } = await supabase
-      .from('profiles')
-      .update({ seva_score: (profile.seva_score ?? 0) + 10 })
-      .eq('id', userId);
-    if (updateError) throw updateError;
-  }
+  // No score write here: seva is server-only, and a refused write would report a completed task as failed.
 }
 
 export async function sendKulMessage(kulId: string, userId: string, content: string) {
