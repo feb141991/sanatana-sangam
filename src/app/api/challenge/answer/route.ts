@@ -1,5 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createServerSupabaseClient } from '@/lib/supabase-server';
+import { createAdminClient } from '@/lib/supabase-admin';
+import { assertNotBanned } from '@/lib/api-guards';
+import { awardKarmaOnce } from '@/lib/karma-once';
 
 export async function POST(req: NextRequest) {
   const supabase = await createServerSupabaseClient();
@@ -8,6 +11,9 @@ export async function POST(req: NextRequest) {
   if (!user) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
+
+  const banned = await assertNotBanned(supabase, user.id);
+  if (banned) return banned;
 
   try {
     const { question_id, selected_idx } = await req.json();
@@ -78,25 +84,18 @@ export async function POST(req: NextRequest) {
 
     const today = new Date().toISOString().slice(0, 10);
     let karmaEarned = 0;
+    // Each reward is paid once. A failed award is logged and never fails the recorded answer.
+    const award = async (reason: string, amount: number) => {
+      try {
+        karmaEarned += await awardKarmaOnce({ userId: user.id, reason, amount, date: today, sourceRoute: '/api/challenge/answer' });
+      } catch (awardError) {
+        console.error('[challenge/answer] Karma award failed:', reason, awardError);
+      }
+    };
 
     // Award +3 karma for correct answer
     if (isCorrect) {
-      const { data: awardData, error: awardError } = await supabase.rpc('award_karma', {
-        p_user_id: user.id,
-        p_reason: `challenge_correct_${question.id}`,
-        p_amount: 3,
-        p_date: today,
-        p_daily_cap: 500,
-        p_source_route: '/api/challenge/answer'
-      });
-
-      if (awardError) console.error('[challenge/answer] Karma award error:', awardError.message);
-      else {
-        const awarded = awardData as number;
-        if (awarded > 0) {
-          karmaEarned += awarded;
-        }
-      }
+      await award(`challenge_correct_${question.id}`, 3);
     }
 
     // 7. Check if pack is now complete
@@ -114,42 +113,12 @@ export async function POST(req: NextRequest) {
       completed = true;
 
       // Award +15 karma for pack completion
-      const { data: packAward, error: packAwardErr } = await supabase.rpc('award_karma', {
-        p_user_id: user.id,
-        p_reason: `challenge_pack_complete_${pack.id}`,
-        p_amount: 15,
-        p_date: today,
-        p_daily_cap: 500,
-        p_source_route: '/api/challenge/answer'
-      });
-
-      if (packAwardErr) console.error('[challenge/answer] Pack completion karma error:', packAwardErr.message);
-      else {
-        const awarded = packAward as number;
-        if (awarded > 0) {
-          karmaEarned += awarded;
-        }
-      }
+      await award(`challenge_pack_complete_${pack.id}`, 15);
 
       // Check for perfect score (all questions in the pack answered correctly)
       const isPerfectScore = newScore === totalQuestions;
       if (isPerfectScore) {
-        const { data: perfectAward, error: perfectAwardErr } = await supabase.rpc('award_karma', {
-          p_user_id: user.id,
-          p_reason: `challenge_perfect_${pack.id}`,
-          p_amount: 25,
-          p_date: today,
-          p_daily_cap: 500,
-          p_source_route: '/api/challenge/answer'
-        });
-
-        if (perfectAwardErr) console.error('[challenge/answer] Perfect score karma error:', perfectAwardErr.message);
-        else {
-          const awarded = perfectAward as number;
-          if (awarded > 0) {
-            karmaEarned += awarded;
-          }
-        }
+        await award(`challenge_perfect_${pack.id}`, 25);
       }
     }
 
@@ -197,28 +166,13 @@ export async function POST(req: NextRequest) {
         monthlyChallengeCompleted = true;
 
         // Award +50 karma for monthly challenge completion
-        const { data: monthAward, error: monthAwardErr } = await supabase.rpc('award_karma', {
-          p_user_id: user.id,
-          p_reason: `monthly_challenge_complete_${pack.challenge_id}`,
-          p_amount: 50,
-          p_date: today,
-          p_daily_cap: 500,
-          p_source_route: '/api/challenge/answer'
-        });
-
-        if (monthAwardErr) console.error('[challenge/answer] Month completion karma error:', monthAwardErr.message);
-        else {
-          const awarded = monthAward as number;
-          if (awarded > 0) {
-            karmaEarned += awarded;
-          }
-        }
+        await award(`monthly_challenge_complete_${pack.challenge_id}`, 50);
 
         // Award the "monthly_challenge_complete" badge
-        const { data: badgeAwarded, error: badgeError } = await supabase.rpc('award_badge_if_earned', {
+        const { error: badgeError } = await (createAdminClient() as any).rpc('award_badge_if_earned', {
           p_user_id: user.id,
           p_badge_slug: 'monthly_challenge_complete',
-          p_context: JSON.stringify({ challenge_id: pack.challenge_id })
+          p_context: { challenge_id: pack.challenge_id }
         });
 
         if (badgeError) console.error('[challenge/answer] Badge award error:', badgeError.message);

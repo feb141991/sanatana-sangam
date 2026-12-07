@@ -1,5 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createServerSupabaseClient } from '@/lib/supabase-server';
+import { createAdminClient } from '@/lib/supabase-admin';
+import { assertNotBanned } from '@/lib/api-guards';
 
 export async function POST(req: NextRequest) {
   const supabase = await createServerSupabaseClient();
@@ -8,6 +10,9 @@ export async function POST(req: NextRequest) {
   if (!user) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
+
+  const banned = await assertNotBanned(supabase, user.id);
+  if (banned) return banned;
 
   try {
     const { pack_id, method } = await req.json();
@@ -65,7 +70,8 @@ export async function POST(req: NextRequest) {
       // ─── SEVA CREDIT (KARMA POINTS) UNLOCK ────────────────────────────────────
       // Atomically deduct 50 credits and log to the karma ledger
       // ─────────────────────────────────────────────────────────────────────────
-      const { data: success, error: rpcError } = await supabase.rpc('deduct_karma', {
+      // deduct_karma is callable by the service role only. The id comes from the verified session, the price is fixed here.
+      const { data: success, error: rpcError } = await (createAdminClient() as any).rpc('deduct_karma', {
         p_user_id: user.id,
         p_amount: 50
       });

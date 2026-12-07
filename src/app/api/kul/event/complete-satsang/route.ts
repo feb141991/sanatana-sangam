@@ -1,5 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createServerSupabaseClient } from '@/lib/supabase-server';
+import { assertNotBanned } from '@/lib/api-guards';
+import { awardKarmaOnce } from '@/lib/karma-once';
 
 export async function POST(req: NextRequest) {
   try {
@@ -9,6 +11,9 @@ export async function POST(req: NextRequest) {
     if (!user) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
+
+    const banned = await assertNotBanned(supabase, user.id);
+    if (banned) return banned;
 
     let body: { event_id?: string };
     try {
@@ -60,26 +65,25 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Forbidden: You must be a guardian or the event creator' }, { status: 403 });
     }
 
-    // Call award_karma RPC to award 50 karma points to the host
-    const today = new Date().toISOString().slice(0, 10);
-    const { data: rpcData, error: rpcError } = await supabase.rpc('award_karma', {
-      p_user_id: user.id,
-      p_reason: 'satsang_hosted',
-      p_amount: 50,
-      p_date: today,
-      p_daily_cap: 500, // Standard daily cap
-      p_source_route: '/api/kul/event/complete-satsang',
-      p_metadata: null
-    });
-
-    if (rpcError) {
-      console.error('[kul/event/complete-satsang] award_karma failed:', rpcError);
+    // 50 karma to the host: once for each Satsang, and at most one Satsang a day.
+    let awarded: number;
+    try {
+      awarded = await awardKarmaOnce({
+        userId: user.id,
+        reason: 'satsang_hosted',
+        amount: 50,
+        date: new Date().toISOString().slice(0, 10),
+        sourceRoute: '/api/kul/event/complete-satsang',
+        metadata: { event_id },
+        eventId: event_id,
+      });
+    } catch (awardError) {
+      console.error('[kul/event/complete-satsang] award_karma failed:', awardError);
       return NextResponse.json({ error: 'Failed to award karma points for Satsang completion' }, { status: 500 });
     }
 
-    const awarded = rpcData as number;
     if (awarded <= 0) {
-      return NextResponse.json({ error: 'Satsang karma already awarded today or daily cap reached.', already_awarded: true }, { status: 429 });
+      return NextResponse.json({ error: 'Satsang karma already awarded for this Satsang or for today.', already_awarded: true }, { status: 429 });
     }
 
     return NextResponse.json({ success: true });
