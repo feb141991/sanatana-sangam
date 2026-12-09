@@ -3,6 +3,7 @@ import {
   OFFICIAL_ENTITY_NAME,
   OFFICIAL_SOCIAL_LINKS,
   OFFICIAL_STORE_LINKS,
+  OFFICIAL_WIKIDATA_URL,
 } from "@/config/official-links";
 import React from 'react';
 import type { GeoModel } from '@/lib/seo/geo-model';
@@ -70,6 +71,7 @@ export function GeoArticleJsonLd({ geo, url }: { geo: GeoModel; url: string }) {
       OFFICIAL_SOCIAL_LINKS.linkedin,
       OFFICIAL_SOCIAL_LINKS.instagram,
       OFFICIAL_SOCIAL_LINKS.facebook,
+      OFFICIAL_WIKIDATA_URL,
       OFFICIAL_STORE_LINKS.googlePlayCanonical,
     ],
   };
@@ -164,6 +166,7 @@ export function OrganizationJsonLd() {
           OFFICIAL_SOCIAL_LINKS.linkedin,
           OFFICIAL_SOCIAL_LINKS.instagram,
           OFFICIAL_SOCIAL_LINKS.facebook,
+      OFFICIAL_WIKIDATA_URL,
           OFFICIAL_STORE_LINKS.googlePlayCanonical,
         ],
         "contactPoint": [
@@ -199,11 +202,26 @@ export function OrganizationJsonLd() {
         "@type": "MobileApplication",
         "@id": "https://www.shoonaya.com/#mobile-app",
         "name": "Shoonaya",
-        "operatingSystem": "Android",
+        "operatingSystem": "Android, iOS",
         "applicationCategory": "LifestyleApplication",
+        "applicationSubCategory": "Spiritual App",
         "description": "Daily spiritual companion featuring astronomy-backed Panchang, festival calendars, Bhakti scripture library, Japa mala, and Pathshala learning.",
+        "keywords": "Sanatan Dharma app, Hindu Panchang app, Daily Ekadashi Vrat, Bhagavad Gita, Stotram library, 108 Japa Mala, Rahu Kaal, Brahma Muhurta, Sikh Gurpurab, Buddhist Uposatha, Jain calendar",
         "installUrl": "https://www.shoonaya.com/get",
         "downloadUrl": OFFICIAL_STORE_LINKS.googlePlayCanonical,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD",
+        },
+        "featureList": [
+          "Astronomy-backed Daily Panchang (Tithi, Nakshatra, Yoga, Karana, Rahu Kaal, Brahma Muhurta)",
+          "Ekadashi, Purnima, Amavasya, and festival Vrat fasting & Parana rules",
+          "Bhakti library with Sanskrit Stotrams, Aartis, and Kathas with IAST transliteration",
+          "Pathshala structured learning across Bhagavad Gita, Upanishads, Ramayana, Guru Granth Sahib, Dhammapada, and Jain Agamas",
+          "108-bead digital Japa Mala counter and daily Nitya Seva sadhana tracking",
+        ],
+        "inLanguage": ["en", "hi", "pa"],
         "sameAs": [
           OFFICIAL_STORE_LINKS.googlePlayCanonical,
         ],
@@ -272,6 +290,7 @@ export function ScriptureCreativeWorkJsonLd({
         OFFICIAL_SOCIAL_LINKS.linkedin,
         OFFICIAL_SOCIAL_LINKS.instagram,
         OFFICIAL_SOCIAL_LINKS.facebook,
+      OFFICIAL_WIKIDATA_URL,
         "https://apps.apple.com/app/id6793055966",
         OFFICIAL_STORE_LINKS.googlePlayCanonical,
       ],

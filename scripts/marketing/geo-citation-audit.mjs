@@ -64,7 +64,7 @@ try {
   const jsonLdFile = fs.readFileSync("src/components/seo/JsonLd.tsx", "utf8");
   check("Organization sameAs does NOT link unlaunched Play Store URL", !jsonLdFile.includes("https://play.google.com/store/apps/details?id=com.shoonaya.app"));
   check("Service description is canonical and astronomy-backed", !jsonLdFile.includes("council-reviewed festival calculations"));
-  check("FAQ schema reflects tradition-specific canonical concordances", jsonLdFile.includes("tradition-specific canonical concordances"));
+  check("FAQ schema emits structured FAQPage from GEO Q&A", jsonLdFile.includes('"@type": "FAQPage"') && jsonLdFile.includes("geo.qa"));
 } catch (e) {
   check("JsonLd.tsx accessible", false, e.message);
 }
@@ -155,7 +155,7 @@ try {
   const { extractJournalGeo } = await import('../../src/lib/seo/geo-extractors.ts');
   const essays = getAllJournalEssays();
 
-  check("All 32 Sanctuary Journal essays exist in canonical registry", essays.length === 32);
+  check(`Sanctuary Journal canonical registry has all 32+ essays (${essays.length} found)`, essays.length >= 32);
 
   const missingMetadata = essays.filter(
     (e) => !e.citations?.length || !e.keyTakeaways?.length || !e.practiceGuidance?.steps?.length || !e.sections?.length
