@@ -15,6 +15,7 @@ interface Props {
   allKathas: KathaSummary[];
   tradition: string;
   userName: string;
+  dayOfYear: number;
 }
 
 const TRADITION_LABELS: Record<string, { label: string; termKatha: string; color: string }> = {
@@ -88,7 +89,7 @@ const VIEW_CONFIGS: Record<string, ViewConfig> = {
 };
 
 export default function KathaClient({
-  todayKatha, weekKathas, traditionKathas, allKathas, tradition, userName
+  todayKatha, weekKathas, traditionKathas, allKathas, tradition, userName, dayOfYear
 }: Props) {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -128,10 +129,8 @@ export default function KathaClient({
     return !k.tags.includes('panchatantra') && !k.tags.includes('heroes');
   });
 
-  // 2. Select a stable today's pick from allowedKathas
-  const dayOfYear = Math.floor(
-    (Date.now() - new Date(new Date().getFullYear(), 0, 0).getTime()) / 86400000
-  );
+  // 2. Select a stable today's pick from allowedKathas using the server-provided dayOfYear
+  // so SSR and client hydration never diverge across timezones or midnight boundaries.
   const activeTodayKatha = allowedKathas.length > 0
     ? allowedKathas[dayOfYear % allowedKathas.length]
     : todayKatha;

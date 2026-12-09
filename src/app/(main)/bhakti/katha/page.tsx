@@ -56,6 +56,7 @@ export default async function KathaPage() {
       allKathas={ALL_KATHAS.map(toKathaSummary)}
       tradition={tradition}
       userName={userName}
+      dayOfYear={dayOfYear}
     />
   );
 }
