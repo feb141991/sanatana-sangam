@@ -28,6 +28,7 @@ import {
   type ObservanceEntry,
 } from '@/lib/calendar/observance-formatter';
 import { resolveCalendarContext, type TraditionProfileDefinition } from '@/lib/calendar/calendar-context';
+import { pickTraditionProfileRow, traditionProfileLookupSlugs } from '@/lib/calendar/tradition-profile-lookup';
 import { toEkadashiMethod, toJanmashtamiMethod } from '@/lib/calendar/request-profile';
 import { buildObservanceHref, getPulseRouteSlug } from '@/lib/observance-route';
 import { attachMaterialisationBatches } from '@/lib/calendar/occurrence-reader';
@@ -569,29 +570,35 @@ async function getCachedCalendarProfile(
   return cached ? { data: cached.data } : res;
 }
 
+type TraditionProfileRow = { slug: string; ekadashi_method: string | null; janmashtami_method: string | null };
+
+// `slugs` comes from traditionProfileLookupSlugs (preferred first, then the
+// `unspecified` fallback). One query for all of them, so a failed read stays a
+// failure instead of turning into the Smarta fallback.
 async function getCachedTraditionProfile(
   supabase: any,
-  slug: string,
+  slugs: string[],
   timeoutMs: number,
-): Promise<{ data: { slug: string; ekadashi_method: string | null; janmashtami_method: string | null } | null }> {
+): Promise<{ data: TraditionProfileRow | null }> {
   const now = Date.now();
-  const cached = traditionProfileCache.get(slug);
+  const key = slugs.join('|');
+  const cached = traditionProfileCache.get(key);
   if (cached && now - cached.timestamp < GLOBAL_CACHE_TTL_MS) {
     return { data: cached.data };
   }
-  const res = await withTimeout<{ slug: string; ekadashi_method: string | null; janmashtami_method: string | null }>(
+  const res = await withTimeout<TraditionProfileRow[]>(
     supabase
       .from('tradition_profiles')
       .select('slug, ekadashi_method, janmashtami_method')
-      .eq('slug', slug)
-      .maybeSingle(),
+      .in('slug', slugs),
     timeoutMs,
   );
-  if (res.data) {
-    traditionProfileCache.set(slug, { data: res.data, timestamp: now });
-    return res;
+  const row = pickTraditionProfileRow(res.data, slugs);
+  if (row) {
+    traditionProfileCache.set(key, { data: row, timestamp: now });
+    return { data: row };
   }
-  return cached ? { data: cached.data } : res;
+  return cached ? { data: cached.data } : { data: null };
 }
 
 export async function GET(request: NextRequest) {
@@ -692,12 +699,15 @@ export async function GET(request: NextRequest) {
   // 'unknown' -- every variant of a disputed festival (Janmashtami, named
   // Ekadashis) is marked under_review with civilDate: null instead of
   // showing the intended Smarta default.
-  const targetTraditionSlug = profile?.sampradaya || (user && tradition === 'hindu' ? 'unspecified' : null);
+  // A saved sampradaya with no row of its own (e.g. Arya Samaj) also falls
+  // back to 'unspecified'; 'iskcon' is looked up as 'gaudiya_iskcon'
+  // (tradition-profile-lookup.ts).
+  const traditionLookupSlugs = traditionProfileLookupSlugs(profile?.sampradaya, Boolean(user) && tradition === 'hindu');
   const traditionProfilePromise = skipCalendar
     ? Promise.resolve({ data: null })
-    : targetTraditionSlug
+    : traditionLookupSlugs.length > 0
       ? timings.measure('tradition_profile', 'Tradition Profile', async () =>
-          getCachedTraditionProfile(supabase, targetTraditionSlug, DB_TIMEOUT)
+          getCachedTraditionProfile(supabase, traditionLookupSlugs, DB_TIMEOUT)
         )
       : Promise.resolve({ data: null });
 

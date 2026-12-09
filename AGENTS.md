@@ -531,3 +531,19 @@ Rules:
 - Structured data on a page describes what a visitor can read on that page. No FAQ, SearchAction or app store listing in the site-wide block; a marked-up question and answer match the visible text exactly. Add the App Store back when the listing is live.
 - `lastModified` in `sitemap.ts` is a real date or absent, and every `/features/*` link names a `marketingFeatures` slug. A FAQ answer is in the server HTML, hidden with `hidden`, not left out until opened.
 - Origin: an SEO audit of 2026-11-26 found "Masa: Kartika" on the Gita Jayanti city pages. All 300 city pages, `/panchang/today` and the embed printed `masaName`; every page carried four FAQ entries and an App Store link that returns 404; 14 of 16 FAQ answers were missing from the HTML; 780 of 792 sitemap entries had one shared build-time date. Guards, each proven red with its fix reverted: `lunar-month-label.test.ts`, `festival-city-facts.test.ts`, `public-page-seo.test.ts`. Not closed: city pages still compute their own festival dates (founder decision), and Native's Panchang screen still shows `masaName`.
+
+## A Sampradaya Choice Always Resolves to a Date Method (2026-12-08)
+
+- A profile's `sampradaya` holds a `tradition_subcategories` key; the festival-date method lives in `tradition_profiles`, whose slugs
+  differ. Every read goes through `src/lib/calendar/tradition-profile-lookup.ts`: `iskcon` is looked up as `gaudiya_iskcon`, and a
+  Hindu choice with no row of its own falls back to `unspecified` (Smarta, labelled unspecified). Never `.eq('slug', sampradaya)`.
+- All candidate slugs are read in one query. A failed read stays a failure (method unknown, dates held for review); it must never become
+  the Smarta fallback, which would show Smarta dates to someone who chose a Vaishnava tradition.
+- `/api/traditions` sends each Hindu choice's method (`date_method`, `date_method_is_fallback`) from the same lookup, so Native says it
+  without a copy of the mapping. A new sampradaya key needs a `tradition_profiles` row or an entry in the lookup's translation table, or
+  it is shown as the Smarta fallback.
+- Origin: 2026-12-08 review. Six of the ten Hindu choices (ISKCON, Vaishnava, Arya Samaj, Veerashaiva, Advaita Vedanta, Other) matched no
+  row, so the method was unknown and Janmashtami and Yogini Ekadashi showed no date: worse than choosing nothing. No user was affected (the
+  only stated sampradaya was Shaiva). Founder decisions the same day: plain Vaishnava gets the Vaishnava method (migration 20261209100000
+  adds the row) and the unused `kannada_telugu_amanta` calendar profile is removed. Guards: `request-profile.test.ts` (5 tests proven red
+  against the old lookup) and `tradition-profile-lookup.test.ts`. Not verified against the deployed API or on a device.

@@ -43,16 +43,34 @@ const traditionDefinitions: Record<string, Record<string, unknown>> = {
     ekadashi_method: 'smarta',
     janmashtami_method: 'smarta_nishita',
   },
+  shaiva: {
+    slug: 'shaiva',
+    ekadashi_method: 'smarta',
+    janmashtami_method: 'smarta_nishita',
+  },
+  vaishnava: {
+    slug: 'vaishnava',
+    ekadashi_method: 'vaishnava_suddha',
+    janmashtami_method: 'vaishnava_rohini',
+  },
 };
 
 /** Minimal table-aware Supabase stand-in for the three reads in the resolver. */
 function makeClient(
   profile: Record<string, unknown> | null,
   profileError: { code: string; message: string } | null = null,
+  traditionError: { code: string; message: string } | null = null,
 ) {
   return {
     from: (table: string) => ({
       select: () => ({
+        // tradition_profiles is read for every candidate slug in one query.
+        in: async (_column: string, values: string[]) => ({
+          data: traditionError || table !== 'tradition_profiles'
+            ? null
+            : values.map(v => traditionDefinitions[v]).filter(Boolean),
+          error: traditionError,
+        }),
         eq: (_column: string, value: string) => ({
           single: async () => ({ data: table === 'profiles' ? profile : null, error: profileError }),
           maybeSingle: async () => ({
@@ -132,6 +150,68 @@ describe('resolveRequestProfile — authentication', () => {
     expect(r.ekadashiMethod).toBe('smarta');
     expect(r.context.janmashtamiMethod).toBe('smarta_nishita');
     expect(r.ekadashiMethod).not.toBe('unknown');
+  });
+});
+
+describe('resolveRequestProfile — saved sampradaya to calculation method (2026-12-08)', () => {
+  // The app saves tradition_subcategories keys; tradition_profiles has its own
+  // slugs. Before this fix six of the ten Hindu choices matched no row, so the
+  // method was 'unknown' and Janmashtami and Yogini Ekadashi showed no date.
+  const resolveFor = async (
+    sampradaya: string | null,
+    tradition = 'hindu',
+    traditionError: { code: string; message: string } | null = null,
+  ) => {
+    getApiUser.mockResolvedValue({
+      user: { id: 'u1' },
+      error: null,
+      supabase: makeClient({ calendar_profile: 'gujarati_amanta', tradition, sampradaya }, null, traditionError),
+    });
+    return resolveRequestProfile(req(), { tradition: 'all', calendarProfile: '' });
+  };
+
+  it("looks up the app's 'iskcon' as gaudiya_iskcon, the Vaishnava method", async () => {
+    const r = await resolveFor('iskcon');
+    expect(r.sampradaya).toBe('iskcon');
+    expect(r.context.displayedTraditionProfile).toBe('gaudiya_iskcon');
+    expect(r.ekadashiMethod).toBe('vaishnava_suddha');
+    expect(r.context.janmashtamiMethod).toBe('vaishnava_rohini');
+  });
+
+  it("uses the 'vaishnava' row for a plain Vaishnava choice", async () => {
+    const r = await resolveFor('vaishnava');
+    expect(r.context.displayedTraditionProfile).toBe('vaishnava');
+    expect(r.ekadashiMethod).toBe('vaishnava_suddha');
+  });
+
+  it('keeps a sampradaya that has its own row', async () => {
+    const r = await resolveFor('shaiva');
+    expect(r.context.displayedTraditionProfile).toBe('shaiva');
+    expect(r.ekadashiMethod).toBe('smarta');
+  });
+
+  it.each(['arya_samaj', 'veerashaiva', 'advaita_vedanta', 'other'])(
+    "a Hindu '%s' with no row of its own falls back to unspecified (Smarta), not unknown",
+    async (sampradaya) => {
+      const r = await resolveFor(sampradaya);
+      expect(r.sampradaya).toBe(sampradaya);
+      expect(r.context.displayedTraditionProfile).toBe('unspecified');
+      expect(r.ekadashiMethod).toBe('smarta');
+      expect(r.context.janmashtamiMethod).toBe('smarta_nishita');
+    },
+  );
+
+  it('does not give a non-Hindu sampradaya a Hindu method', async () => {
+    const r = await resolveFor('khalsa', 'sikh');
+    expect(r.ekadashiMethod).toBe('unknown');
+  });
+
+  it('a failed method read stays unknown, never the Smarta fallback', async () => {
+    // Showing Smarta dates to someone who chose ISKCON because a read failed
+    // would present the wrong date as theirs; unknown holds the date instead.
+    const r = await resolveFor('iskcon', 'hindu', { code: '57014', message: 'canceling statement due to statement timeout' });
+    expect(r.ekadashiMethod).not.toBe('smarta');
+    expect(r.ekadashiMethod).not.toBe('vaishnava_suddha');
   });
 });
 

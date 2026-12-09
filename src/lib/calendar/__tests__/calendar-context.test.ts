@@ -59,12 +59,6 @@ describe('Pure Calendar Context Resolver (resolveCalendarContext)', () => {
         expectedEra: 'shaka',
       },
       {
-        inputProfile: 'kannada_telugu_amanta',
-        expectedId: 'kannada_telugu_amanta',
-        expectedMonthSystem: 'amanta',
-        expectedEra: 'shaka',
-      },
-      {
         inputProfile: 'tamil_solar',
         expectedId: 'tamil_solar',
         expectedMonthSystem: 'solar',
