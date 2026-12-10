@@ -25,6 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: `${entry.title} — ${entry.source} | Shoonaya`,
     description,
+    robots: { index: true, follow: true },
     openGraph: {
       title: `${entry.title} — ${entry.source}`,
       description,
