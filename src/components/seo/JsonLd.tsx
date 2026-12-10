@@ -202,7 +202,7 @@ export function OrganizationJsonLd() {
         "@type": "MobileApplication",
         "@id": "https://www.shoonaya.com/#mobile-app",
         "name": "Shoonaya",
-        "operatingSystem": "Android, iOS",
+        "operatingSystem": "Android",
         "applicationCategory": "LifestyleApplication",
         "applicationSubCategory": "Spiritual App",
         "description": "Daily spiritual companion featuring astronomy-backed Panchang, festival calendars, Bhakti scripture library, Japa mala, and Pathshala learning.",
