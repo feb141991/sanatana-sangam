@@ -6762,56 +6762,135 @@
       "tradition": "jain",
       "name": {
         "value": {
-          "en": "Paryushana Parva begins",
-          "hi": "पर्युषण पर्व प्रारंभ (पर्वाधिराज)"
+          "en": "Paryushana Parva begins"
         },
-        "status": "pending_source",
-        "sourceRefs": [],
+        "status": "council_reviewed_editorial",
+        "sourceRefs": [
+          {
+            "sourceName": "Margaret Stevenson, The Heart of Jainism",
+            "textName": "The Heart of Jainism",
+            "publisher": "Oxford University Press",
+            "edition": "1915",
+            "pageOrSection": "pp. 259–260 (Pajjusana)",
+            "tier": 5,
+            "tradition": "jain",
+            "scholarNotes": "Eye-witness account of lay Jain practice by a missionary scholar. Cited only for what Jains did, never for doctrine. No tier in the scale fits a scholarly reference work; recorded as 5 (corroboration) pending the reviewer's decision.",
+            "copyrightStatus": "public_domain",
+            "usagePermitted": "public_domain",
+            "url": "https://archive.org/details/heartofjainism00stev_0"
+          }
+        ],
         "applicability": {
           "universal": true
+        },
+        "reviewRef": "docs/content-reviews/jain-festivals-2026-12-pilot.md",
+        "translationStatus": {
+          "en": "source",
+          "hi": "pending"
         }
       },
       "tagline": {
         "value": {
-          "en": "The commencement of the holiest eight-day period of spiritual introspection, fasting, and repentance",
-          "hi": "आत्म-शुद्धि, त्याग, तप और संयम के आठ दिवसीय महापर्व का शुभारंभ"
+          "en": "The start of Paryushana, the Jain season of fasting, confession and forgiveness that closes the religious year"
         },
-        "status": "pending_source",
-        "sourceRefs": [],
+        "status": "council_reviewed_editorial",
+        "sourceRefs": [
+          {
+            "sourceName": "Margaret Stevenson, The Heart of Jainism",
+            "textName": "The Heart of Jainism",
+            "publisher": "Oxford University Press",
+            "edition": "1915",
+            "pageOrSection": "pp. 259–260 ('Jaina Holy Days': Pajjusana, Samvatsari)",
+            "tier": 5,
+            "tradition": "jain",
+            "scholarNotes": "Eye-witness account of lay Jain practice by a missionary scholar. Cited only for what Jains did, never for doctrine. No tier in the scale fits a scholarly reference work; recorded as 5 (corroboration) pending the reviewer's decision.",
+            "copyrightStatus": "public_domain",
+            "usagePermitted": "public_domain",
+            "url": "https://archive.org/details/heartofjainism00stev_0"
+          }
+        ],
         "applicability": {
           "universal": true
+        },
+        "reviewRef": "docs/content-reviews/jain-festivals-2026-12-pilot.md",
+        "translationStatus": {
+          "en": "source",
+          "hi": "pending"
         }
       },
       "significance": {
         "value": {
-          "en": "Paryushana Parva is the supreme festival (Parvadhiraja) in Jainism, observed during Bhadrapada. For eight days (Svetambara) or ten days (Digambara: Dasa Lakshana), householders and ascetics withdraw from external preoccupations to focus exclusively on atma-shuddhi (soul purification), Pratikramana (confessional repentance), tapas (fasting), and scriptural contemplation from the Kalpa Sutra.",
-          "hi": "पर्युषण पर्व जैन धर्म का सर्वोच्च और पवित्रतम पर्व है, जिसे पर्वाधिराज कहा जाता है। भाद्रपद मास में मनाए जाने वाले इस पर्व के दौरान साधक लौकिक प्रपंचों से हटकर आत्म-निरीक्षण, तप, स्वाध्याय और प्रतिक्रमण करते हैं। यह काल आत्मा पर जमे कर्मों के मैल को धोने और मोक्षमार्ग पर अग्रसर होने का पावन अवसर है।"
+          "en": "Paryushana (Pajjusana in Prakrit) began as the monks' rainy-season retreat. The Kalpa Sutra says Mahavira began it \"when a month and twenty nights of the rainy season had elapsed\", and that his disciples, the elders and the monks of later times have done the same; during it monks and nuns stay within a fixed distance of their lodging. For lay Jains it became, in Margaret Stevenson's words, \"the solemn season which closes the Jaina year\": many fast for eight days or longer, attend special services, and take the vow of posadha, living as a monk for at least twenty-four hours. Svetambara Jains often carry the Kalpa Sutra in procession during the week. These sources describe Svetambara practice; Digambara observance is not covered here."
         },
-        "status": "pending_source",
-        "sourceRefs": [],
+        "status": "council_reviewed_editorial",
+        "sourceRefs": [
+          {
+            "sourceName": "Kalpa Sutra, Rules for Yatis (Samachari) (tr. Hermann Jacobi)",
+            "textName": "Kalpa Sutra, Rules for Yatis (Samachari)",
+            "publisher": "Clarendon Press, Oxford — Sacred Books of the East, vol. 22 (Jaina Sutras, part 1)",
+            "edition": "1884",
+            "pageOrSection": "§§ 1–9, pp. 296–297",
+            "tier": 2,
+            "tradition": "jain",
+            "copyrightStatus": "public_domain",
+            "usagePermitted": "public_domain",
+            "url": "https://archive.org/details/in.ernet.dli.2015.37732"
+          },
+          {
+            "sourceName": "Margaret Stevenson, The Heart of Jainism",
+            "textName": "The Heart of Jainism",
+            "publisher": "Oxford University Press",
+            "edition": "1915",
+            "pageOrSection": "pp. 259–260 ('Jaina Holy Days': Pajjusana, Samvatsari)",
+            "tier": 5,
+            "tradition": "jain",
+            "scholarNotes": "Eye-witness account of lay Jain practice by a missionary scholar. Cited only for what Jains did, never for doctrine. No tier in the scale fits a scholarly reference work; recorded as 5 (corroboration) pending the reviewer's decision.",
+            "copyrightStatus": "public_domain",
+            "usagePermitted": "public_domain",
+            "url": "https://archive.org/details/heartofjainism00stev_0"
+          }
+        ],
         "applicability": {
           "universal": true
+        },
+        "reviewRef": "docs/content-reviews/jain-festivals-2026-12-pilot.md",
+        "translationStatus": {
+          "en": "source",
+          "hi": "pending"
         }
       },
       "rituals": {
         "value": {
           "en": [
-            "Taking daily vows of fasting: Ayambil, Ekashana, Biyashana, or Upavas",
-            "Performing morning and evening Pratikramana repentance prayers",
-            "Attending daily discourses on the Kalpa Sutra and Jain philosophy",
-            "Observance of Samayika (48 minutes of equanimity meditation) daily"
-          ],
-          "hi": [
-            "प्रतिदिन तपस्या (एकासन, बियासन, आयंबिल अथवा उपवास) का नियम लेना",
-            "प्रातः और सायंकाल प्रतिक्रमण द्वारा भूलों की आलोचना और प्रायश्चित करना",
-            "उपाश्रय में कल्पसूत्र के वाचन और आध्यात्मिक प्रवचनों का श्रवण",
-            "प्रतिदिन सामायिक (४८ मिनट की समता साधना) करना"
+            "Fasting for the eight days, or longer",
+            "Posadha: living as a monk in the upashraya for at least twenty-four hours, in meditation and fasting",
+            "Special services at the upashraya",
+            "A Svetambara procession in honour of the Kalpa Sutra"
           ]
         },
-        "status": "pending_source",
-        "sourceRefs": [],
+        "status": "council_reviewed_editorial",
+        "sourceRefs": [
+          {
+            "sourceName": "Margaret Stevenson, The Heart of Jainism",
+            "textName": "The Heart of Jainism",
+            "publisher": "Oxford University Press",
+            "edition": "1915",
+            "pageOrSection": "pp. 259–260 ('Jaina Holy Days': Pajjusana, Samvatsari)",
+            "tier": 5,
+            "tradition": "jain",
+            "scholarNotes": "Eye-witness account of lay Jain practice by a missionary scholar. Cited only for what Jains did, never for doctrine. No tier in the scale fits a scholarly reference work; recorded as 5 (corroboration) pending the reviewer's decision.",
+            "copyrightStatus": "public_domain",
+            "usagePermitted": "public_domain",
+            "url": "https://archive.org/details/heartofjainism00stev_0"
+          }
+        ],
         "applicability": {
           "universal": true
+        },
+        "reviewRef": "docs/content-reviews/jain-festivals-2026-12-pilot.md",
+        "translationStatus": {
+          "en": "source",
+          "hi": "pending"
         }
       },
       "dos": {
@@ -6893,92 +6972,236 @@
       "tradition": "jain",
       "name": {
         "value": {
-          "en": "Samvatsari (Universal Forgiveness Day)",
-          "hi": "संवत्सरी महापर्व (क्षमावाणी)"
+          "en": "Samvatsari"
         },
-        "status": "pending_source",
-        "sourceRefs": [],
+        "status": "council_reviewed_editorial",
+        "sourceRefs": [
+          {
+            "sourceName": "Margaret Stevenson, The Heart of Jainism",
+            "textName": "The Heart of Jainism",
+            "publisher": "Oxford University Press",
+            "edition": "1915",
+            "pageOrSection": "pp. 259–260 (Samvatsari)",
+            "tier": 5,
+            "tradition": "jain",
+            "scholarNotes": "Eye-witness account of lay Jain practice by a missionary scholar. Cited only for what Jains did, never for doctrine. No tier in the scale fits a scholarly reference work; recorded as 5 (corroboration) pending the reviewer's decision.",
+            "copyrightStatus": "public_domain",
+            "usagePermitted": "public_domain",
+            "url": "https://archive.org/details/heartofjainism00stev_0"
+          }
+        ],
         "applicability": {
           "universal": true
+        },
+        "reviewRef": "docs/content-reviews/jain-festivals-2026-12-pilot.md",
+        "translationStatus": {
+          "en": "source",
+          "hi": "pending"
         }
       },
       "tagline": {
         "value": {
-          "en": "The crown day of Paryushana when every Jain offers and seeks heartfelt forgiveness with \"Micchami Dukkadam\"",
-          "hi": "समस्त चराचर जीवों से \"मिच्छामि दुक्कडम्\" कहकर अंतर्मन से क्षमा याचना का सर्वोच्च दिवस"
+          "en": "The last day of Paryushana, when Jains fast, confess and ask forgiveness of everyone they may have wronged"
         },
-        "status": "pending_source",
-        "sourceRefs": [],
+        "status": "council_reviewed_editorial",
+        "sourceRefs": [
+          {
+            "sourceName": "Margaret Stevenson, The Heart of Jainism",
+            "textName": "The Heart of Jainism",
+            "publisher": "Oxford University Press",
+            "edition": "1915",
+            "pageOrSection": "pp. 259–260 ('Jaina Holy Days': Pajjusana, Samvatsari)",
+            "tier": 5,
+            "tradition": "jain",
+            "scholarNotes": "Eye-witness account of lay Jain practice by a missionary scholar. Cited only for what Jains did, never for doctrine. No tier in the scale fits a scholarly reference work; recorded as 5 (corroboration) pending the reviewer's decision.",
+            "copyrightStatus": "public_domain",
+            "usagePermitted": "public_domain",
+            "url": "https://archive.org/details/heartofjainism00stev_0"
+          }
+        ],
         "applicability": {
           "universal": true
+        },
+        "reviewRef": "docs/content-reviews/jain-festivals-2026-12-pilot.md",
+        "translationStatus": {
+          "en": "source",
+          "hi": "pending"
         }
       },
       "significance": {
         "value": {
-          "en": "Samvatsari is the culminating and most sublime day of the Paryushana festival, falling on Bhadrapada Shukla Panchami. Jains perform the annual Samvatsari Pratikramana, reviewing the entirety of the past year to atone for transgressions. The day centers on universal forgiveness through the sacred phrase \"Micchami Dukkadam\" (May all the evil that has been done by me be fruitless). Jains ask forgiveness from family, friends, foes, and every living entity in creation without reservations.",
-          "hi": "संवत्सरी पर्युषण पर्व का अंतिम और शिखर दिवस है। इस दिन संवत्सरी प्रतिक्रमण करके वर्षभर की समस्त भूलों का प्रायश्चित किया जाता है। \"मिच्छामि दुक्कडम्\" का उच्चारण करते हुए प्रत्येक साधक ज्ञात-अज्ञात गलतियों के लिए प्राणीमात्र से करबद्ध क्षमा मांगता है और सबको अंतःकरण से क्षमा करता है। यह वैर-विरोध को मिटाकर आत्मा को निष्कलंक बनाने का पावन दिवस है।"
+          "en": "Samvatsari is the last day of Paryushana and the most solemn fast of the Jain year. Its theme comes from the Kalpa Sutra's rules for monks: if a quarrel arises during Paryushana, the young monk should ask forgiveness of the superior and the superior of the young monk, because \"they should forgive and ask forgiveness, appease and be appeased\", and \"peace is the essence of monachism\". Lay Jains keep the same aim for the whole community. Writing in 1915, Margaret Stevenson describes Jains fasting through the day from food and water, crowding the upashrayas to make their confessions, and resolving to carry no grudge and no quarrel into the next year."
         },
-        "status": "pending_source",
-        "sourceRefs": [],
+        "status": "council_reviewed_editorial",
+        "sourceRefs": [
+          {
+            "sourceName": "Kalpa Sutra, Rules for Yatis (Samachari) (tr. Hermann Jacobi)",
+            "textName": "Kalpa Sutra, Rules for Yatis (Samachari)",
+            "publisher": "Clarendon Press, Oxford — Sacred Books of the East, vol. 22 (Jaina Sutras, part 1)",
+            "edition": "1884",
+            "pageOrSection": "§§ 58–59, p. 309",
+            "tier": 2,
+            "tradition": "jain",
+            "copyrightStatus": "public_domain",
+            "usagePermitted": "public_domain",
+            "url": "https://archive.org/details/in.ernet.dli.2015.37732"
+          },
+          {
+            "sourceName": "Margaret Stevenson, The Heart of Jainism",
+            "textName": "The Heart of Jainism",
+            "publisher": "Oxford University Press",
+            "edition": "1915",
+            "pageOrSection": "pp. 259–260 ('Jaina Holy Days': Pajjusana, Samvatsari)",
+            "tier": 5,
+            "tradition": "jain",
+            "scholarNotes": "Eye-witness account of lay Jain practice by a missionary scholar. Cited only for what Jains did, never for doctrine. No tier in the scale fits a scholarly reference work; recorded as 5 (corroboration) pending the reviewer's decision.",
+            "copyrightStatus": "public_domain",
+            "usagePermitted": "public_domain",
+            "url": "https://archive.org/details/heartofjainism00stev_0"
+          }
+        ],
         "applicability": {
           "universal": true
+        },
+        "reviewRef": "docs/content-reviews/jain-festivals-2026-12-pilot.md",
+        "translationStatus": {
+          "en": "source",
+          "hi": "pending"
         }
       },
       "rituals": {
         "value": {
           "en": [
-            "Observance of complete water-only or waterless fast (Upavas or Tivihar/Chauvihar)",
-            "Participation in the profound three-hour annual Samvatsari Pratikramana",
-            "Exchanging heartfelt \"Micchami Dukkadam\" greetings in person, by voice, and in writing",
-            "Reciting the Kshamapani Sutra and doing 108 Logassa prayers"
-          ],
-          "hi": [
-            "चौविहार उपवास (अन्न व जल का पूर्ण त्याग) अथवा तिविहार उपवास रखना",
-            "लगभग ३ घंटे तक चलने वाले वार्षिक संवत्सरी प्रतिक्रमण में लीन होना",
-            "समस्त संबंधियों, परिचितों व शत्रुओं से हाथ जोड़कर \"मिच्छामि दुक्कडम्\" कहना",
-            "क्षमावाणी सूत्र और १०८ लोगस्स का पावन पाठ करना"
+            "A full-day fast from food and water",
+            "The yearly confession (Pratikramana) in the upashraya",
+            "Asking forgiveness of everyone present, and writing to distant friends to ask theirs",
+            "Confession uses the Magadhi formula \"Micchami dukkadam\" (Sanskrit: mithyā me duṣkṛtam)"
           ]
         },
-        "status": "pending_source",
-        "sourceRefs": [],
+        "status": "council_reviewed_editorial",
+        "sourceRefs": [
+          {
+            "sourceName": "Margaret Stevenson, The Heart of Jainism",
+            "textName": "The Heart of Jainism",
+            "publisher": "Oxford University Press",
+            "edition": "1915",
+            "pageOrSection": "pp. 259–260 ('Jaina Holy Days': Pajjusana, Samvatsari)",
+            "tier": 5,
+            "tradition": "jain",
+            "scholarNotes": "Eye-witness account of lay Jain practice by a missionary scholar. Cited only for what Jains did, never for doctrine. No tier in the scale fits a scholarly reference work; recorded as 5 (corroboration) pending the reviewer's decision.",
+            "copyrightStatus": "public_domain",
+            "usagePermitted": "public_domain",
+            "url": "https://archive.org/details/heartofjainism00stev_0"
+          },
+          {
+            "sourceName": "Margaret Stevenson, The Heart of Jainism",
+            "textName": "The Heart of Jainism",
+            "publisher": "Oxford University Press",
+            "edition": "1915",
+            "pageOrSection": "p. 165 (confession formula)",
+            "tier": 5,
+            "tradition": "jain",
+            "scholarNotes": "Eye-witness account of lay Jain practice by a missionary scholar. Cited only for what Jains did, never for doctrine. No tier in the scale fits a scholarly reference work; recorded as 5 (corroboration) pending the reviewer's decision.",
+            "copyrightStatus": "public_domain",
+            "usagePermitted": "public_domain",
+            "url": "https://archive.org/details/heartofjainism00stev_0"
+          }
+        ],
         "applicability": {
           "universal": true
+        },
+        "reviewRef": "docs/content-reviews/jain-festivals-2026-12-pilot.md",
+        "translationStatus": {
+          "en": "source",
+          "hi": "pending"
         }
       },
       "dos": {
         "value": {
           "en": [
-            "Erase all resentment, grudges, and grievances from the heart completely",
-            "Reach out proactively to anyone you may have hurt or alienated",
-            "Embrace every creature with universal compassion and equanimity"
-          ],
-          "hi": [
-            "हृदय से समस्त द्वेष, वैर और पुरानी कड़वाहट को सदा के लिए समाप्त करें",
-            "जिनसे संबंध बिगड़े हों, उनसे स्वयं आगे बढ़कर क्षमा मांगें",
-            "संसार के सभी जीवों के प्रति निश्छल प्रेम और मैत्री की भावना रखें"
+            "Ask forgiveness of anyone you may have offended, even unwittingly",
+            "Settle quarrels: forgive, and ask forgiveness"
           ]
         },
-        "status": "pending_source",
-        "sourceRefs": [],
+        "status": "council_reviewed_editorial",
+        "sourceRefs": [
+          {
+            "sourceName": "Margaret Stevenson, The Heart of Jainism",
+            "textName": "The Heart of Jainism",
+            "publisher": "Oxford University Press",
+            "edition": "1915",
+            "pageOrSection": "pp. 259–260 ('Jaina Holy Days': Pajjusana, Samvatsari)",
+            "tier": 5,
+            "tradition": "jain",
+            "scholarNotes": "Eye-witness account of lay Jain practice by a missionary scholar. Cited only for what Jains did, never for doctrine. No tier in the scale fits a scholarly reference work; recorded as 5 (corroboration) pending the reviewer's decision.",
+            "copyrightStatus": "public_domain",
+            "usagePermitted": "public_domain",
+            "url": "https://archive.org/details/heartofjainism00stev_0"
+          },
+          {
+            "sourceName": "Kalpa Sutra, Rules for Yatis (Samachari) (tr. Hermann Jacobi)",
+            "textName": "Kalpa Sutra, Rules for Yatis (Samachari)",
+            "publisher": "Clarendon Press, Oxford — Sacred Books of the East, vol. 22 (Jaina Sutras, part 1)",
+            "edition": "1884",
+            "pageOrSection": "§§ 58–59, p. 309",
+            "tier": 2,
+            "tradition": "jain",
+            "copyrightStatus": "public_domain",
+            "usagePermitted": "public_domain",
+            "url": "https://archive.org/details/in.ernet.dli.2015.37732"
+          }
+        ],
         "applicability": {
           "universal": true
+        },
+        "reviewRef": "docs/content-reviews/jain-festivals-2026-12-pilot.md",
+        "translationStatus": {
+          "en": "source",
+          "hi": "pending"
         }
       },
       "donts": {
         "value": {
           "en": [
-            "Do not retain superficial formality; forgiveness must be sincere and total",
-            "Avoid vanity, pride, or holding grudges after exchanging Micchami Dukkadam"
-          ],
-          "hi": [
-            "दिखावे की औपचारिकता न करें; मन की गहराइयों से सच्ची क्षमा मांगें",
-            "मिच्छामि दुक्कडम् कहने के बाद भी मन में कोई गांठ या द्वेष न रखें"
+            "Do not carry a grudge or a quarrel into the new year",
+            "Avoid harsh words: the Kalpa Sutra excludes from the community a monk or nun who keeps using them during Paryushana"
           ]
         },
-        "status": "pending_source",
-        "sourceRefs": [],
+        "status": "council_reviewed_editorial",
+        "sourceRefs": [
+          {
+            "sourceName": "Margaret Stevenson, The Heart of Jainism",
+            "textName": "The Heart of Jainism",
+            "publisher": "Oxford University Press",
+            "edition": "1915",
+            "pageOrSection": "pp. 259–260 ('Jaina Holy Days': Pajjusana, Samvatsari)",
+            "tier": 5,
+            "tradition": "jain",
+            "scholarNotes": "Eye-witness account of lay Jain practice by a missionary scholar. Cited only for what Jains did, never for doctrine. No tier in the scale fits a scholarly reference work; recorded as 5 (corroboration) pending the reviewer's decision.",
+            "copyrightStatus": "public_domain",
+            "usagePermitted": "public_domain",
+            "url": "https://archive.org/details/heartofjainism00stev_0"
+          },
+          {
+            "sourceName": "Kalpa Sutra, Rules for Yatis (Samachari) (tr. Hermann Jacobi)",
+            "textName": "Kalpa Sutra, Rules for Yatis (Samachari)",
+            "publisher": "Clarendon Press, Oxford — Sacred Books of the East, vol. 22 (Jaina Sutras, part 1)",
+            "edition": "1884",
+            "pageOrSection": "§§ 58–59, p. 309",
+            "tier": 2,
+            "tradition": "jain",
+            "copyrightStatus": "public_domain",
+            "usagePermitted": "public_domain",
+            "url": "https://archive.org/details/in.ernet.dli.2015.37732"
+          }
+        ],
         "applicability": {
           "universal": true
+        },
+        "reviewRef": "docs/content-reviews/jain-festivals-2026-12-pilot.md",
+        "translationStatus": {
+          "en": "source",
+          "hi": "pending"
         }
       },
       "pujaItems": {
@@ -7403,56 +7626,184 @@
       "tradition": "jain",
       "name": {
         "value": {
-          "en": "Kartik Purnima (Jain)",
-          "hi": "कार्तिक पूर्णिमा (शत्रुंजय तीर्थ यात्रा)"
+          "en": "Kartik Purnima (Jain)"
         },
-        "status": "pending_source",
-        "sourceRefs": [],
+        "status": "council_reviewed_editorial",
+        "sourceRefs": [
+          {
+            "sourceName": "Margaret Stevenson, The Heart of Jainism",
+            "textName": "The Heart of Jainism",
+            "publisher": "Oxford University Press",
+            "edition": "1915",
+            "pageOrSection": "p. 261 (Karttiki punema)",
+            "tier": 5,
+            "tradition": "jain",
+            "scholarNotes": "Eye-witness account of lay Jain practice by a missionary scholar. Cited only for what Jains did, never for doctrine. No tier in the scale fits a scholarly reference work; recorded as 5 (corroboration) pending the reviewer's decision.",
+            "copyrightStatus": "public_domain",
+            "usagePermitted": "public_domain",
+            "url": "https://archive.org/details/heartofjainism00stev_0"
+          }
+        ],
         "applicability": {
           "universal": true
+        },
+        "reviewRef": "docs/content-reviews/jain-festivals-2026-12-pilot.md",
+        "translationStatus": {
+          "en": "source",
+          "hi": "pending"
         }
       },
       "tagline": {
         "value": {
-          "en": "Conclusion of the four-month monsoon retreat and opening of pilgrimage to sacred Shatrunjaya",
-          "hi": "चातुर्मास की पूर्णता और पवित्र शत्रुंजय महातीर्थ की यात्रा का मंगल शुभारंभ"
+          "en": "The full moon that ends the monks' four-month rainy season, and a day of pilgrimage to Shatrunjaya"
         },
-        "status": "pending_source",
-        "sourceRefs": [],
+        "status": "council_reviewed_editorial",
+        "sourceRefs": [
+          {
+            "sourceName": "Akaranga Sutra (tr. Hermann Jacobi)",
+            "textName": "Akaranga Sutra",
+            "publisher": "Clarendon Press, Oxford — Sacred Books of the East, vol. 22 (Jaina Sutras, part 1)",
+            "edition": "1884",
+            "pageOrSection": "Book II, Lecture 3, Lesson 1, §§ 1–4, pp. 136–137",
+            "tier": 2,
+            "tradition": "jain",
+            "copyrightStatus": "public_domain",
+            "usagePermitted": "public_domain",
+            "url": "https://archive.org/details/in.ernet.dli.2015.37732"
+          },
+          {
+            "sourceName": "Margaret Stevenson, The Heart of Jainism",
+            "textName": "The Heart of Jainism",
+            "publisher": "Oxford University Press",
+            "edition": "1915",
+            "pageOrSection": "p. 261 (full-moon days; Karttiki punema)",
+            "tier": 5,
+            "tradition": "jain",
+            "scholarNotes": "Eye-witness account of lay Jain practice by a missionary scholar. Cited only for what Jains did, never for doctrine. No tier in the scale fits a scholarly reference work; recorded as 5 (corroboration) pending the reviewer's decision.",
+            "copyrightStatus": "public_domain",
+            "usagePermitted": "public_domain",
+            "url": "https://archive.org/details/heartofjainism00stev_0"
+          }
+        ],
         "applicability": {
           "universal": true
+        },
+        "reviewRef": "docs/content-reviews/jain-festivals-2026-12-pilot.md",
+        "translationStatus": {
+          "en": "source",
+          "hi": "pending"
         }
       },
       "significance": {
         "value": {
-          "en": "Kartik Purnima marks the formal completion of the four-month monastic monsoon retreat (Chaturmasa). On this day, the pilgrimage paths to sacred Mount Shatrunjaya (Palitana, Gujarat) re-open to pilgrims after four months of closure to protect monsoon vegetation and insect life. Thousands of devout Jains undertake the arduous barefoot ascent of Shatrunjaya hill, where countless Tirthankaras and ascetics attained liberation.",
-          "hi": "कार्तिक पूर्णिमा को चार महीने का चातुर्मास समाप्त होता है। इस दिन वर्षाकाल में बंद रहे शत्रुंजय तीर्थ (पालीताना) के द्वार भाविकों के लिए पुनः खुल जाते हैं। लाखों श्रद्धालु नंगे पांव शत्रुंजय पर्वत की पवित्र चढ़ाई करते हैं। इसे छःरी पालिता संघ और तीर्थ वंदना का सबसे शुभ दिन माना जाता है, जहाँ अनंतानंत आत्माओं ने मोक्ष पद प्राप्त किया है।"
+          "en": "Kartik Purnima falls at the end of the rainy season. The Akaranga Sutra tells monks and nuns not to wander from village to village during the rains but to remain in one place, and to set out again only after \"the four months of the rainy season are over\", and then only if the roads are free of living beings. Margaret Stevenson, writing in 1915, records that an ascetic must stay wherever he spends the Ashadha full moon until the rainy season is over, and that on the Kartik full moon Jains try if possible to visit the temple hill of Shatrunjaya. Pilgrims there remember two royal brothers, Dravida and Varikhilla, who gave up their kingdoms to free themselves from envy, became Jain monks at Shatrunjaya and attained moksha."
         },
-        "status": "pending_source",
-        "sourceRefs": [],
+        "status": "council_reviewed_editorial",
+        "sourceRefs": [
+          {
+            "sourceName": "Akaranga Sutra (tr. Hermann Jacobi)",
+            "textName": "Akaranga Sutra",
+            "publisher": "Clarendon Press, Oxford — Sacred Books of the East, vol. 22 (Jaina Sutras, part 1)",
+            "edition": "1884",
+            "pageOrSection": "Book II, Lecture 3, Lesson 1, §§ 1–4, pp. 136–137",
+            "tier": 2,
+            "tradition": "jain",
+            "copyrightStatus": "public_domain",
+            "usagePermitted": "public_domain",
+            "url": "https://archive.org/details/in.ernet.dli.2015.37732"
+          },
+          {
+            "sourceName": "Margaret Stevenson, The Heart of Jainism",
+            "textName": "The Heart of Jainism",
+            "publisher": "Oxford University Press",
+            "edition": "1915",
+            "pageOrSection": "p. 261 (full-moon days; Karttiki punema)",
+            "tier": 5,
+            "tradition": "jain",
+            "scholarNotes": "Eye-witness account of lay Jain practice by a missionary scholar. Cited only for what Jains did, never for doctrine. No tier in the scale fits a scholarly reference work; recorded as 5 (corroboration) pending the reviewer's decision.",
+            "copyrightStatus": "public_domain",
+            "usagePermitted": "public_domain",
+            "url": "https://archive.org/details/heartofjainism00stev_0"
+          },
+          {
+            "sourceName": "Margaret Stevenson, The Heart of Jainism",
+            "textName": "The Heart of Jainism",
+            "publisher": "Oxford University Press",
+            "edition": "1915",
+            "pageOrSection": "pp. 128–129 (Dravida and Varikhilla)",
+            "tier": 5,
+            "tradition": "jain",
+            "scholarNotes": "Eye-witness account of lay Jain practice by a missionary scholar. Cited only for what Jains did, never for doctrine. No tier in the scale fits a scholarly reference work; recorded as 5 (corroboration) pending the reviewer's decision.",
+            "copyrightStatus": "public_domain",
+            "usagePermitted": "public_domain",
+            "url": "https://archive.org/details/heartofjainism00stev_0"
+          }
+        ],
         "applicability": {
           "universal": true
+        },
+        "reviewRef": "docs/content-reviews/jain-festivals-2026-12-pilot.md",
+        "translationStatus": {
+          "en": "source",
+          "hi": "pending"
         }
       },
       "rituals": {
         "value": {
           "en": [
-            "Pilgrimage ascent of Shatrunjaya and Sammeta Shikhar hills in meditative silence",
-            "Chaitya Vandan and Bhavana worship at Tirthankara shrines on mountain peaks",
-            "Offering prayers for universal peace and the spiritual welfare of all travelers",
-            "Conclusion of Chaturmasa vows and honoring Jain monks as they resume wanderings"
-          ],
-          "hi": [
-            "शत्रुंजय तीर्थ अथवा सम्मेद शिखर की भावपूर्ण पदयात्रा व दर्शन",
-            "पर्वत शिखर पर स्थित जिनालयों में चैत्यवंदन और स्तवन वंदना",
-            "चातुर्मास की तपस्याओं की पूर्णता पर तपस्वियों और साधु-साध्वियों का वंदन",
-            "विश्व शांति और सर्वजीव कल्याण हेतु विशेष प्रार्थना"
+            "Pilgrimage to Shatrunjaya, which Jains try to make on this full moon",
+            "Remembering Dravida and Varikhilla, who renounced envy and their kingdoms",
+            "Monks and nuns may set out again once the rains are over and the roads are free of small living beings"
           ]
         },
-        "status": "pending_source",
-        "sourceRefs": [],
+        "status": "council_reviewed_editorial",
+        "sourceRefs": [
+          {
+            "sourceName": "Akaranga Sutra (tr. Hermann Jacobi)",
+            "textName": "Akaranga Sutra",
+            "publisher": "Clarendon Press, Oxford — Sacred Books of the East, vol. 22 (Jaina Sutras, part 1)",
+            "edition": "1884",
+            "pageOrSection": "Book II, Lecture 3, Lesson 1, §§ 1–4, pp. 136–137",
+            "tier": 2,
+            "tradition": "jain",
+            "copyrightStatus": "public_domain",
+            "usagePermitted": "public_domain",
+            "url": "https://archive.org/details/in.ernet.dli.2015.37732"
+          },
+          {
+            "sourceName": "Margaret Stevenson, The Heart of Jainism",
+            "textName": "The Heart of Jainism",
+            "publisher": "Oxford University Press",
+            "edition": "1915",
+            "pageOrSection": "p. 261 (full-moon days; Karttiki punema)",
+            "tier": 5,
+            "tradition": "jain",
+            "scholarNotes": "Eye-witness account of lay Jain practice by a missionary scholar. Cited only for what Jains did, never for doctrine. No tier in the scale fits a scholarly reference work; recorded as 5 (corroboration) pending the reviewer's decision.",
+            "copyrightStatus": "public_domain",
+            "usagePermitted": "public_domain",
+            "url": "https://archive.org/details/heartofjainism00stev_0"
+          },
+          {
+            "sourceName": "Margaret Stevenson, The Heart of Jainism",
+            "textName": "The Heart of Jainism",
+            "publisher": "Oxford University Press",
+            "edition": "1915",
+            "pageOrSection": "pp. 128–129 (Dravida and Varikhilla)",
+            "tier": 5,
+            "tradition": "jain",
+            "scholarNotes": "Eye-witness account of lay Jain practice by a missionary scholar. Cited only for what Jains did, never for doctrine. No tier in the scale fits a scholarly reference work; recorded as 5 (corroboration) pending the reviewer's decision.",
+            "copyrightStatus": "public_domain",
+            "usagePermitted": "public_domain",
+            "url": "https://archive.org/details/heartofjainism00stev_0"
+          }
+        ],
         "applicability": {
           "universal": true
+        },
+        "reviewRef": "docs/content-reviews/jain-festivals-2026-12-pilot.md",
+        "translationStatus": {
+          "en": "source",
+          "hi": "pending"
         }
       },
       "dos": {
