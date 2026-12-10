@@ -1,10 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
 import { verifyAdminCookieAuth } from "@/lib/admin-auth";
 
-// Pure fetch-proxy to Resend, no DB/Node dependency. Middleware checks the
-// admin session first; the handler checks it again so a middleware change
-// cannot turn this into an open mail relay.
-export const runtime = "edge";
+// Fetch-proxy to Resend. Middleware checks the admin session first; the
+// handler checks it again so a middleware change cannot turn this into an
+// open mail relay. Node runtime: the session check imports admin-auth, which
+// uses Node's crypto (an edge bundle cannot resolve it and fails the build).
+export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 export async function POST(req: NextRequest) {

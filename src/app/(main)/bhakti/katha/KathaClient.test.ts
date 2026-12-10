@@ -14,10 +14,14 @@ vi.mock('next/link', () => ({
 }));
 
 vi.mock('framer-motion', () => {
-  const createMotion = (tag: string) =>
-    React.forwardRef(({ children, whileTap: _w, whileInView: _wi, layout: _l, viewport: _v, initial: _i, animate: _a, exit: _e, transition: _t, ...props }: any, ref: any) =>
+  const createMotion = (tag: string) => {
+    const MotionMock = React.forwardRef(({ children, whileTap: _w, whileInView: _wi, layout: _l, viewport: _v, initial: _i, animate: _a, exit: _e, transition: _t, ...props }: any, ref: any) =>
       React.createElement(tag, { ref, ...props }, children)
     );
+    // next build lints test files under src/app; an anonymous forwardRef fails react/display-name.
+    MotionMock.displayName = `motion.${tag}`;
+    return MotionMock;
+  };
   return {
     motion: new Proxy({}, { get: (_target, prop: string) => createMotion(prop) }),
     AnimatePresence: ({ children }: any) => React.createElement(React.Fragment, null, children),
