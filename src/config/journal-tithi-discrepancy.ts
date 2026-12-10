@@ -16,7 +16,7 @@ export const tithiDiscrepancyEssay: JournalEssay = {
   },
   slug: "the-global-tithi-discrepancy-astronomy-and-timezones",
   title: "The Global Tithi Discrepancy: Why Hindu Festivals Fall on Different Days in New York, London, and New Delhi",
-  subtitle: "An Astronomical & Shastric Breakdown of Lunar Elongation, Udaya Tithi, and Local Solar Horizon Across 40 Global Cities.",
+  subtitle: "An Astronomical & Shastric Breakdown of Lunar Elongation, Udaya Tithi, and the Local Solar Horizon.",
   tradition: "Sanatan Dharma",
   traditionColor: "text-[var(--brand-primary-strong)] border-[var(--brand-primary)]/30 bg-[var(--brand-primary-soft)]",
   readTime: "11 min read",
@@ -76,9 +76,11 @@ export const tithiDiscrepancyEssay: JournalEssay = {
       }
     },
     {
-      heading: "Astronomical Case Study: Comparing 40 Global Diaspora Hubs",
+      heading: "One Instant, Two Calendar Days: A 2027 Example",
       paragraphs: [
-        "To illustrate the scale of geographic variation, the Shoonaya Astrometry Council analyzed fifty major Hindu observances across forty global metropolitan areas. The data revealed that in over thirty-two percent of annual observances, the canonical date differs between North America and the Indian subcontinent.",
+        // Computed with @sangam/panchang-engine findSankrantisBetween (rashi 11, 2027-03-15T01:19:48Z),
+        // founder-approved wording 2026-12-10; it replaced an unsupported "Astrometry Council" statistic.
+        "Here is one real case from 2027. The Sun enters Meena (Pisces) at a single instant: 01:19 UTC on 15 March 2027. In India that is 06:49 on the morning of Monday 15 March; in New York it is 21:19 on the evening of Sunday 14 March. The astronomical moment is identical everywhere, yet it lands on a different calendar day depending on where you stand. Which civil day a family then observes follows its own tradition's rule, which is why a date printed in an Indian calendar cannot simply be copied abroad.",
         "In cities of high northern latitude such as London (51.5°N), Leicester (52.6°N), and Vancouver (49.3°N), the solar day undergoes extreme seasonal expansion and contraction. During the summer solstice, twilight lingers for hours, shifting the Brahma Muhurta and solar dawn significantly earlier than in tropical India.",
         "Conversely, in southern hemisphere hubs like Sydney, Melbourne, and Auckland, the seasons are inverted. When India observes Makar Sankranti during the northern winter solstice transition (Uttarayana), Australian observers experience peak summer heat. Yet because the planetary longitudes of the Sun entering Makara Rashi (Capricorn) remain absolute, the ingress moment can be calculated to the exact minute for any Australian timezone."
       ]
@@ -96,8 +98,8 @@ export const tithiDiscrepancyEssay: JournalEssay = {
     {
       heading: "Media & Press Citation Guide",
       paragraphs: [
-        "Journalists, editors, and cultural educators covering festival dates for diaspora communities in the United States, Canada, the United Kingdom, Australia, and the Gulf are encouraged to cite the data and calculations published by Shoonaya.",
-        "All calculations published on the Shoonaya Sacred Calendar are computed using the Lahiri Ayanamsha (Chitra Paksha) adhering to the Positional Astronomy Centre standards of the Government of India. Media outlets may freely reference or embed our city-specific astronomical data with standard attribution to 'Shoonaya Sacred Calendar (shoonaya.com/panchang)'."
+        "Journalists, editors, and cultural educators covering festival dates for diaspora communities in the United States, Canada, the United Kingdom, Australia, and the Gulf may cite the festival dates published on the Shoonaya Sacred Calendar, noting the location they are calculated for (currently Ujjain).",
+        "All calculations published on the Shoonaya Sacred Calendar are computed using the Lahiri (Chitrapaksha) ayanamsha, the one adopted for India's national calendar. Media outlets may freely reference or embed our city-specific astronomical data with standard attribution to 'Shoonaya Sacred Calendar (shoonaya.com/panchang)'."
       ]
     }
   ],
