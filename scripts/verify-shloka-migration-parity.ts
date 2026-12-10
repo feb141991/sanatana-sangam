@@ -227,6 +227,8 @@ async function run() {
       decision_reason: null,
       resolved_at: null,
       claimed_at: null,
+      save_attempts: 0,
+      last_error_code: null,
       created_at: new Date().toISOString(),
       updated_at: new Date().toISOString(),
     }));

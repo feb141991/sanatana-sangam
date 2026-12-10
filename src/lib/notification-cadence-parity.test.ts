@@ -126,3 +126,24 @@ describe('engagement-cadence-v3: resolver and database agree', () => {
     expect(rest).not.toContain('engagement-cadence-v2');
   });
 });
+
+describe('cadence readers stay limited to one day', () => {
+  // Reading a user's whole history to count one day is what made the batch save exceed the statement timeout.
+  for (const name of [
+    'enforce_notification_schedule_cadence',
+    'validate_notification_schedule_cadence_statement',
+    'persist_notification_candidate_resolution_internal',
+  ]) {
+    it(`${name} filters every history read by the stored day`, () => {
+      const body = functionBody(latestDefinition(name).sql, name);
+      for (const [alias, table] of [['ns', 'notification_schedule'], ['n', 'notifications']]) {
+        const reads = body.split(new RegExp(`FROM public\\.${table} AS ${alias}\\b`)).slice(1);
+        expect(reads.length).toBeGreaterThan(0);
+        for (const read of reads) {
+          // The WHERE clause follows the FROM within a few lines.
+          expect(read.slice(0, 400)).toContain(`${alias}.cadence_local_date = `);
+        }
+      }
+    });
+  }
+});

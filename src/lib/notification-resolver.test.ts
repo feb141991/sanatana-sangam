@@ -35,6 +35,8 @@ function makeCandidate(overrides: Partial<NotificationCandidate> = {}): Notifica
     decision_reason: overrides.decision_reason ?? null,
     resolved_at: overrides.resolved_at ?? null,
     claimed_at: overrides.claimed_at ?? null,
+    save_attempts: overrides.save_attempts ?? 0,
+    last_error_code: overrides.last_error_code ?? null,
     created_at: overrides.created_at ?? '2026-11-01T00:00:00.000Z',
     updated_at: overrides.updated_at ?? '2026-11-01T00:00:00.000Z',
   };

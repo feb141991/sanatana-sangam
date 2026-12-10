@@ -165,6 +165,25 @@ Before changing files, follow `SHOONAYA_WORKFLOW.md` and `SHOONAYA_RULES.md`.
   verifies the database policy before claiming. Guards: the notification
   scratch migration harness and the resolver route compatibility tests.
 
+- **A save must cost the same for an old user as for a new one, and one user per
+  transaction.** The cadence readers filter `notification_schedule` and
+  `notifications` by the stored `cadence_local_date`; never work a row's day out
+  while reading history to count one day. That column is written by the
+  `*_zz_cadence_date` triggers, which must run after the cadence guard (BEFORE
+  row triggers run in name order). The resolver claims and saves one user at a
+  time; a failure is recorded, a user that keeps failing while others succeed is
+  parked, and nobody is parked when nothing at all could be saved. A resolver
+  that saves nothing must tell a person: a pg_cron success only means the HTTP
+  request was queued. Guards: `scripts/db-tests/verify-notification-resolver-redesign.sh`
+  (old and new functions must decide identically), the "cadence readers stay
+  limited to one day" tests, and the "one user per save" pipeline tests.
+- Why this rule exists: found 2026-12-04. Every reminder in a batch was saved in
+  one transaction that read each user's whole history, and from about 02:21 UTC
+  on 28 November and 1-4 December the morning batches exceeded the 8 second
+  statement timeout. The same rows were reclaimed and failed until they expired:
+  28-30 quiz candidates a day since at least 23 November. Nothing recorded or
+  reported it. This applies equally to human and AI-agent contributors.
+
 ### 7. Platform and Build Precision
 - Keep these states distinct: committed, pushed, deployed, built, installed,
   launched and smoke-tested.

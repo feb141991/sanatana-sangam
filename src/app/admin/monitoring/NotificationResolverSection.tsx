@@ -28,6 +28,7 @@ interface StatsData {
     retainedDeferred: number;
     retainedExpired: number;
     retainedCancelled: number;
+    parked?: number;
   };
   last24h: {
     totalEvaluated: number;
@@ -307,7 +308,7 @@ export default function NotificationResolverSection() {
             {stats?.queue.retainedAccepted ?? 0}
           </div>
           <div className="text-[11px] text-gray-400">
-            {stats?.queue.retainedSuppressed ?? 0} retained suppressed
+            {stats?.queue.retainedSuppressed ?? 0} retained suppressed · {stats?.queue.parked ?? 0} set aside after failed saves
           </div>
         </div>
       </div>
