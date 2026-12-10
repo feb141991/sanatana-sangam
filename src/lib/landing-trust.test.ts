@@ -209,7 +209,8 @@ describe('public claims stay supportable', () => {
   });
   it('a council is never published as a person who reviewed an essay', () => {
     const reviewers = getAllJournalEssays().map((essay) => extractJournalGeo(essay).reviewedBy).filter(Boolean);
-    expect(reviewers).toEqual(['Pt. Prince Sharma']);
+    // One recorded reviewer may review multiple essays; a council is still not a person.
+    expect([...new Set(reviewers)]).toEqual(['Pt. Prince Sharma']);
   });
   it('essays never say it is safe to look at the sun', () => {
     for (const file of ['src/config/journal-surya-arghya.ts', 'src/config/journal-chhath-puja.ts']) {

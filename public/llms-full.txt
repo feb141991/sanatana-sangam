@@ -27,6 +27,7 @@ The festival dates are calculated using an astronomy-backed rule engine. Dates a
 ## Official Channels & Identity (Operated by The RDS Ventures)
 
 - [Official Website](https://www.shoonaya.com/)
+- [Wikidata identity](https://www.wikidata.org/wiki/Q142314093)
 - [Android App on Google Play](https://play.google.com/store/apps/details?id=com.shoonaya.app) (iOS coming soon)
 - [LinkedIn](https://www.linkedin.com/company/shoonaya)
 - [YouTube](https://www.youtube.com/@shoonayaapp)
@@ -2493,6 +2494,102 @@ Papankusha Ekadashi falls on the Shukla Paksha of Ashwin month, dedicated to Lor
 
 # Published Sanctuary Journal & Contemplative Wisdom Essays
 
+## Abhijit Muhurta: The Midday Window of Clarity
+
+Canonical URL: https://www.shoonaya.com/journal/abhijit-muhurta-the-midday-window-of-clarity
+
+Tradition: Sanatan Dharma | Author: Shoonaya Editorial (Panchang & Muhurta Desk)
+
+> How the 8th diurnal Muhurta centers on local apparent solar noon—its calculation, the classical Wednesday exception, and mindful midday practice.
+
+### Key Takeaways
+- Abhijit is the 8th of 15 equal diurnal Muhurtas between local sunrise and sunset (approximately 24 minutes before and after local solar noon).
+- Local solar noon shifts by longitude, timezone offset, and season, so Abhijit Muhurta rarely equals a fixed 11:36 AM–12:24 PM wall-clock window.
+- Per Muhurta Chintamani, Abhijit Muhurta is celebrated for neutralizing minor timing flaws—except on Wednesdays (Budhavara / Saumya-vara), when traditional authorities omit it for new auspicious starts.
+
+### Practice Guidance: Observing Abhijit Muhurta Mindfully
+- Check your city's local Abhijit Muhurta window in Shoonaya's Panchang rather than relying on a fixed 12:00 PM clock estimate.
+- If planning an optional auspicious milestone (such as beginning a study, signing a contract, or starting a journey), follow traditional Panchang counsel by noting the Wednesday exception.
+- Use five quiet midday minutes for a brief mental Sankalpa, gratitude, or slow breathing—remembering that routine work, meals, and medical care are never restricted by Muhurta rules.
+- If stepping outdoors during midday sun, protect your eyes and skin appropriately, stay hydrated, and never look directly at the solar disc.
+
+### Primary Scriptural & Archival Citations
+- Daivajna Rama (Rama Daivajna), Muhurta Chintamani, Shubhashubha Prakarana.: "Muhurta Chintamani: Definition of Abhijit Yoga and the Wednesday (Saumya-vara) Exemption"
+- Surya Siddhanta & Siddhanta Shiromani (Bhaskaracharya II), Kala-mana sections.: "Division of Dinamaana (Daytime) into Fifteen Muhurtas"
+- Kashinatha Upadhyaya, Dharmasindhu; Kamalakara Bhatta, Nirnaya Sindhu.: "Dharmasindhu & Nirnaya Sindhu: Daily Muhurta and Sandhya Observance Rules"
+
+## Aditya Hridayam: Valmiki Ramayana's Hymn of Inner Fortitude
+
+Canonical URL: https://www.shoonaya.com/journal/aditya-hridayam-inner-fortitude-before-difficult-work
+
+Tradition: Sanatan Dharma | Author: Shoonaya Editorial (Itihasa & Solar Liturgy Desk)
+
+> Imparted by Sage Agastya to a weary Shri Rama in the Yuddha Kanda, this thirty-verse solar hymn restores steadiness before daunting duty.
+
+### Key Takeaways
+- Preserved in the Yuddha Kanda of the Valmiki Ramayana, delivered by Sage Agastya when Rama paused in weariness.
+- Celebrates Surya not only as the visible sun, but as the indwelling awareness awake within all beings even during sleep.
+- Safety rule: Morning practice faces east in gentle dawn light with eyes lowered or closed—never look directly at the solar disc.
+
+### Practice Guidance: Reciting Aditya Hridayam Safely & Mindfully
+- Recite in the morning—traditionally on Sundays or before demanding responsibilities—seated comfortably indoors or facing east in gentle early light.
+- Eye-safety rule: Keep your eyes closed in meditation or lowered toward your book, floor, or altar; never stare toward the solar disc directly or through water or filters.
+- Sip water calmly (achamana) or wash your hands beforehand, then recite once attentively—or three times unhurriedly when time permits.
+- Use this hymn for inner steadiness before hard duties, never as a substitute for rest, sleep, or medical care when experiencing exhaustion or illness.
+
+### Primary Scriptural & Archival Citations
+- Valmiki Ramayana, Yuddha Kanda (Sarga 105 in Gita Press / traditional recensions; Appendix I, No. 65 in BORI Critical Edition).: "The Aditya Hridayam dialogue between Sage Agastya and Shri Rama in the Lanka war."
+- Govindaraja, Bhushana commentary on Valmiki Ramayana, Yuddha Kanda.: "Classical commentary on trigunita (threefold) recitation and Rama's inner steadiness."
+- Shoonaya Stotram Archive (`src/lib/stotrams.ts`, aditya-hrudaya).: "Full 30-verse Sanskrit text, transliteration, and English meaning in Shoonaya's Stotra archive."
+
+## Ahimsa: Non-Harm in Thought, Speech, and Everyday Choices
+
+Canonical URL: https://www.shoonaya.com/journal/ahimsa-in-thought-speech-and-everyday-choices
+
+Tradition: Jain Dharma | Author: Shoonaya Editorial (Jain & Contemplative Traditions Desk)
+
+> How Jain scriptures define non-violence across mind, speech, and body—not as passive withdrawal, but as watchful care for all living beings.
+
+### Key Takeaways
+- The Acharanga Sutra establishes non-harm toward all breathing, living, sentient beings as the shared teaching of all awakened masters.
+- Umasvati's Tattvartha Sutra defines violence (himsa) as harming life-vitalities through heedless or passionate activity (pramatta-yoga).
+- Jain ethics evaluates harm across nine channels: three doors (thought, speech, body) multiplied by three modes (doing, commissioning, approving).
+- Ahimsa pairs restraint with active interdependence—expressed in the Jain motto Parasparopagraho Jivanam ('souls render service to one another').
+
+### Practice Guidance: Practicing Ahimsa in Ordinary Hours
+- Pause before speaking when agitated: ask whether your words are true, necessary, and free of avoidable sting.
+- Audit one everyday habit—water use, food waste, or digital commentary—and replace careless consumption with deliberate restraint.
+- If adopting stricter Jain dietary vows or periodic fasting, do so gradually and responsibly; anyone who is pregnant, growing, elderly, or managing medical or nutritional conditions should adapt practices with a qualified clinician.
+- End the day with a quiet two-minute review of thought, speech, and action, resolving to mend any carelessness tomorrow.
+
+### Primary Scriptural & Archival Citations
+- Book I, Lecture 4, Lesson 1 (I.4.1.1); translated by Hermann Jacobi, Sacred Books of the East, Vol. 22, Oxford University Press, 1884.: "Ācārāṅga Sūtra (Gaina Sūtras, Part I)"
+- Chapters 5 (Sūtra 5.21) and 7 (Sūtra 7.8 / Digambara 7.13); translated by Nathmal Tatia, HarperCollins, 1994.: "Tattvārtha Sūtra (That Which Is) by Ācārya Umāsvāti"
+- Padmanabh S. Jaini, University of California Press, 1979.: "The Jaina Path of Purification"
+
+## Amanta vs Purnimanta: Why Hindu Month Names Differ Across India
+
+Canonical URL: https://www.shoonaya.com/journal/amanta-vs-purnimanta-why-lunar-month-names-differ
+
+Tradition: Sanatan Dharma | Author: Shoonaya Editorial (Panchang & Regional Tradition Desk)
+
+> Why a single Krishna Paksha day carries two different month names between North and South India—and why festival dates still stay aligned.
+
+### Key Takeaways
+- Both systems track the exact same lunar Tithis and solar seasons; only the boundary point where a month name increments differs.
+- In Shukla Paksha (Pratipada to Purnima), Amanta and Purnimanta month names match 100% of the time.
+- In Krishna Paksha (the waning fortnight), Purnimanta calendars (North India) already carry the upcoming month's name, whereas Amanta calendars (South and West India) retain the current month's name until Amavasya.
+
+### Practice Guidance: Navigating Regional Month Names Without Confusion
+- Choose the calendar profile that matches your family or temple lineage (Amanta or Purnimanta) in Shoonaya's calendar settings.
+- When coordinating fasts or Sankalpas with relatives in another state, confirm the Paksha and Tithi alongside the month name so Krishna Paksha labels are not misread as a different date; observe any associated fasts only as your health permits, consulting a physician if you manage chronic conditions, are pregnant, or take regular medication.
+- Remember that local sunrise (Udaya Tithi) or moonrise—not the month-naming convention—determines the actual calendar date of an observance in your city.
+
+### Primary Scriptural & Archival Citations
+- Positional Astronomy Centre, India Meteorological Department; Council of Scientific and Industrial Research, Government of India (Amanta and Purnimanta conventions).: "Rashtriya Panchang & Report of the Calendar Reform Committee (1955)"
+- Kamalakara Bhatta, Nirnaya Sindhu; Kashinatha Upadhyaya, Dharmasindhu.: "Nirnaya Sindhu & Dharmasindhu: Masa-Nirnaya (Amanta vs Purnimanta Usage)"
+- Translated by Rev. Ebenezer Burgess, Motilal Banarsidass Publishers.: "Surya Siddhanta: Lunar Months and Synodic Fortnights"
+
 ## Amavasya vs. Purnima: Navigating Ancestral Silence vs. Luminous Expansion
 
 Canonical URL: https://www.shoonaya.com/journal/amavasya-vs-purnima-navigating-lunar-polarities-and-consciousness
@@ -2503,7 +2600,7 @@ Tradition: Sanatan Dharma | Author: Shoonaya Editorial (Shoonaya editorial team)
 
 ### Key Takeaways
 - Chandrama Manaso Jatah: In the Rigveda's Purusha Sukta, the Moon is declared to be born from the cosmic mind. In Vedic psychology and astrology, Chandra rules Manas (the emotional, instinctual mind), sensory perception, and bodily water/lymphatic fluid balance.
-- Spring Tides and Neural Fluid Dynamics: On both Amavasya (Sun-Moon conjunction at 0°) and Purnima (Sun-Moon opposition at 180°), gravitational forces align to produce maximum ocean tides (Spring Tides). In the human organism (which is over 65% water), this gravitational pull produces micro-fluctuations in neurotransmitter concentrations and blood volume.
+- Spring Tides: On both Amavasya (Sun-Moon conjunction at 0°) and Purnima (Sun-Moon opposition at 180°), gravitational forces align to produce maximum ocean tides (Spring Tides) -- a real, well-understood astronomical fact. What is not established: that this tiny gravitational difference has any measurable effect on human neurotransmitters or blood volume. The oldest and largest body of research on a 'lunar effect' on human behavior and mood found essentially no reliable correlation (see citations).
 - Amavasya (The Inward Void): The complete absence of reflected sunlight draws the vital breath downward (Apana Vayu). It is the sacred domain of the ancestors (Pitruloka); celebratory social events are paused, while ancestral Tarpan and deep internal meditation flourish.
 - Purnima (The Luminous Expansion): The full reflection of solar light draws the vital prana upward (Prana Vayu), expanding latent emotional states. It is the premier day for Sri Satyanarayan Puja, sacred river bathing, devotional chanting, and cognitive clarity.
 - The Fasting Protective Shield: In classical Ayurveda (Charaka Samhita), fasting or maintaining a light fruit diet on both Amavasya and Purnima prevents digestive toxification (Ama) and stabilizes emotional volatility during peak lunar gravity.
@@ -2519,7 +2616,33 @@ Tradition: Sanatan Dharma | Author: Shoonaya Editorial (Shoonaya editorial team)
 - Rigveda, Mandala 10, Sukta 90 (Purusha Sukta), Verse 13.: "The metaphysical origin of the Moon from the cosmic mind and its relationship to human consciousness."
 - Prashna Upanishad, Prashna 1; Chandogya Upanishad, Prapathaka 5.: "The two celestial paths of the Sun (Devayana) and Moon (Pitriyana) across the fortnight."
 - Skanda Purana, Reva Khanda; Bhavishya Purana.: "The Satyanarayan Vrata liturgy, cosmic merits, and full moon observance."
-- Molecular Psychiatry; Current Biology (Human Circalunar Rhythms Research).: "Gravitational tides, lunar phase chronobiology, and psychiatric hospitalization correlation studies."
+- Rotton J, Kelly IW. Much Ado About the Full Moon: A Meta-Analysis of Lunar-Lunacy Research. Psychological Bulletin. 1985;97(2):286-306.: "The largest meta-analysis of the 'lunar effect' on behavior (crime, suicide, psychiatric crisis, ER calls, pooling 37 studies) found no reliable correlation with lunar phase."
+- Cajochen C, et al. Evidence that the lunar cycle influences human sleep. Current Biology. 2013;23(15):1485-1488.: "A smaller, contested finding of a lunar-phase effect specifically on sleep EEG and melatonin in a controlled lab setting; a later replication attempt (also in Current Biology) did not reproduce it."
+
+## Anapanasati: Mindfulness of Breath in the Pali Canon
+
+Canonical URL: https://www.shoonaya.com/journal/anapanasati-mindfulness-of-breath-in-the-pali-canon
+
+Tradition: Buddhist | Author: Shoonaya Editorial (Buddhist & Contemplative Traditions Desk)
+
+> How Majjhima Nikaya 118 turns ordinary breathing into a sixteen-step training across body, feeling, mind, and liberating insight.
+
+### Key Takeaways
+- In Majjhima Nikaya 118, the Buddha teaches sixteen steps of breath mindfulness organized into four tetrads (groups of four).
+- Each tetrad fulfills one of the Four Foundations of Mindfulness (Satipatthana): body, feelings, mind, and mental phenomena.
+- The instruction begins with simple discernment—knowing when an in-breath or out-breath is long or short—without forcing the breath.
+- Practiced steadily, the four foundations cultivate the Seven Factors of Awakening (Bojjhangas), leading to clarity and letting go.
+
+### Practice Guidance: Beginning Anapanasati Safely and Steadily
+- Sit in a balanced, comfortable posture with an upright spine; let the body breathe on its own without forcing deep inhales or holding the breath.
+- Start with Steps 1 and 2 only: simply notice whether the current breath feels long or short at the nostrils or abdomen.
+- When the mind wanders, recognize the distraction without irritation and return gently to the next natural inhalation.
+- If breath focus causes dizziness, tightness, panic, or distress—especially with respiratory conditions or past trauma—open your eyes, rest attention on external sounds or your feet on the floor, and consult a healthcare or mental-health professional when needed.
+
+### Primary Scriptural & Archival Citations
+- In The Middle Length Discourses of the Buddha, translated by Bhikkhu Ñāṇamoli & Bhikkhu Bodhi, Wisdom Publications, 1995.: "Ānāpānasati Sutta (Majjhima Nikāya 118)"
+- Translated by Thanissaro Bhikkhu, Access to Insight (accesstoinsight.org).: "Ānāpānasati Sutta (MN 118) — Practice-Oriented Translation"
+- Bhikkhu Anālayo, Windhorse Publications, 2003.: "Satipaṭṭhāna: The Direct Path to Realization"
 
 ## Anekantavada: The Ancient Antidote to Polarization and Intellectual Arrogance
 
@@ -2571,6 +2694,125 @@ Tradition: Jain Dharma | Author: Shoonaya Editorial (Shoonaya editorial team)
 - Sacred Books of the East, Vol. 22, Oxford University Press: "Acaranga Sutra: The Scripture of Conduct and Non-Possession"
 - Behavior & Information Technology Journal, 2023: "Cognitive Load and Digital Hoarding: Psychological Implications of Information Glut"
 
+## Ardas: Standing in Humility for Sarbat Da Bhala
+
+Canonical URL: https://www.shoonaya.com/journal/ardas-humility-gratitude-and-sarbat-da-bhala
+
+Tradition: Sikh Dharma | Author: Shoonaya Editorial (Gurmat & Contemplative Practice Desk)
+
+> Why Sikhs stand with folded hands to remember the Gurus, honor collective resilience, and pray for the welfare of all humanity.
+
+### Key Takeaways
+- Derived from the Persian 'Arz-dasht' (humble petition), Ardas is offered standing with folded hands facing Sri Guru Granth Sahib Ji.
+- The Sikh Rehat Maryada standardizes its opening invocation from Guru Gobind Singh Ji's Var Sri Bhagauti Ji Ki and remembrance of the Panth's heritage.
+- Ardas concludes with 'Nanak Naam Chardi Kala, Tere Bhane Sarbat Da Bhala'—placing universal welfare above private gain.
+
+### Practice Guidance: Offering Ardas with Presence
+- Stand with head covered, shoes removed, and hands folded in calm respect; anyone unable to stand comfortably due to age, illness, or mobility needs may participate seated with equal reverence.
+- Begin by pausing for two quiet breaths so the transition from daily busyness to prayer feels unhurried.
+- When voicing a personal concern in the middle section, pair it with gratitude and readiness to accept Hukam (Divine Will) with steadiness.
+- Close with 'Sarbat Da Bhala', silently extending goodwill even toward people with whom life feels strained.
+
+### Primary Scriptural & Archival Citations
+- Standardized Panthic structure, standing posture, and closing supplication for personal and congregational Ardas.: "SGPC — Sikh Rehat Maryada (Ardas Text & Protocol)"
+- Source of the opening invocation ('Pritham Bhagauti simar ke...') recited at the start of Ardas.: "Sri Dasam Granth — Chandi Di Var (Opening Pauri)"
+
+## Atithi Devo Bhava: Hospitality as Sacred Practice
+
+Canonical URL: https://www.shoonaya.com/journal/atithi-devo-bhava-hospitality-as-sacred-practice
+
+Tradition: Sanatan Dharma | Author: Shoonaya Editorial (Upanishadic Ethics & Seva Desk)
+
+> In Taittiriya Upanishad 1.11.2, the arriving guest stands beside mother, father, and teacher as a living invitation to reverence.
+
+### Key Takeaways
+- Literally 'one without a fixed date' (a-tithi), an atithi is an unannounced traveler or visitor rather than an invited social acquaintance.
+- Taittiriya Upanishad 1.11.2 pairs Atithi Devo Bhava with honoring one's mother, father, and teacher.
+- True hospitality balances warmth and generosity with discernment, clean preparation, and household safety.
+
+### Practice Guidance: Practicing Sacred Hospitality Mindfully
+- Offer the essentials first: greet visitors promptly with a welcoming smile, a seat, and clean drinking water before turning to busyness.
+- Prepare and share food attentively, checking for dietary restrictions or allergies rather than assuming everyone eats the same items.
+- Extend hospitality beyond formal guests—treat delivery workers, neighbors, and service staff with unhurried dignity.
+- Honor spiritual generosity alongside common-sense safety: welcome known guests into the home while exercising normal personal and household discernment with unverified strangers.
+
+### Primary Scriptural & Archival Citations
+- Contains the classical convocation injunctions Matru Devo Bhava, Pitru Devo Bhava, Acharya Devo Bhava, and Atithi Devo Bhava.: "Taittiriya Upanishad, Shiksha Valli, Anuvaka 11, Section 2 (1.11.2)"
+- Identifies guest-honoring (atithi-pujana) as Manushya Yajna and describes courteous reception with water, seat, and food.: "Manusmriti, Adhyaya 3, Verses 70 & 99–106"
+
+## Chardi Kala: Rising Spirit in Every Season of Life
+
+Canonical URL: https://www.shoonaya.com/journal/chardi-kala-cultivating-unshakeable-optimism-in-adversity
+
+Tradition: Sikh Dharma | Author: Shoonaya Editorial (Gurmat & Contemplative Practice Desk)
+
+> Why Chardi Kala is not forced cheerfulness, but an ethical resilience rooted in Hukam, courage, and compassion.
+
+### Key Takeaways
+- Literally 'the ascending phase' (like a waxing moon), Chardi Kala names steadfast spiritual courage that refuses cynicism or despair.
+- Rooted in Gurbani's teaching on Bhaana and Ang 469 ('Dukh daru sukh rog bhaya'), it treats difficulty as an invitation to wakefulness rather than bitterness.
+- Forged in Khalsa history under Guru Gobind Singh Ji, Chardi Kala always pairs inner endurance with service to others—and never asks anyone to hide pain or skip real medical care.
+
+### Practice Guidance: Practicing Chardi Kala Groundedly
+- When difficulty strikes, take a quiet breath and offer a short Ardas—naming what hurts honestly rather than forcing a smile.
+- Stay connected to Sangat or trusted loved ones; Sikh resilience is communal, never an expectation to suffer in isolation.
+- Channel helplessness into one small act of Seva—checking on a neighbor, preparing a meal, or offering calm kindness.
+- Seek qualified medical or mental-health care whenever facing clinical depression, trauma, panic, or physical illness; spiritual courage works alongside—never instead of—professional care.
+
+### Primary Scriptural & Archival Citations
+- Verses on sweet acceptance of Divine Will ('Tera keeaa meetha laagai', Ang 394) and hardship awakening remembrance ('Dukh daru sukh rog bhaya', Ang 469).: "Sri Guru Granth Sahib Ji — Ang 394 (Guru Arjan Dev Ji) & Ang 469 (Guru Nanak Dev Ji)"
+- 'Nanak Naam Chardi Kala, tere bhane sarbat da bhala.': "SGPC — Sikh Rehat Maryada (Closing Couplet of Ardas)"
+
+## Chaturmasya 2027: Devshayani (14 Jul) to Devutthana (10 Nov)
+
+Canonical URL: https://www.shoonaya.com/journal/chaturmasya-2027-devshayani-to-devutthana-guide
+
+Tradition: Sanatan Dharma | Author: Shoonaya Editorial (Panchang & Vrata Desk)
+
+> The four sacred months of inner discipline, study, and devotion—from Devshayani Ekadashi and Guru Purnima to Devutthana Ekadashi.
+
+### Key Takeaways
+- Devshayani Ekadashi falls on Wednesday, 14 July 2027, marking the opening of Chaturmasya.
+- Guru Purnima (Vyasa Purnima) falls four days later on Sunday, 18 July 2027.
+- Devutthana (Prabodhini) Ekadashi falls on Wednesday, 10 November 2027, concluding the four-month vrata period.
+
+### Practice Guidance: Observing Chaturmasya 2027 Safely
+- Verify your city's exact sunrise Ekadashi and Dwadashi Parana windows on 14 July and 10 November in Shoonaya's Calendar.
+- Choose one realistic spiritual commitment—such as ten minutes of daily Gita or Vishnu Sahasranama reading—rather than taking severe vows that create fatigue.
+- Observe Ekadashi fasts or traditional dietary exclusions only if you are in good health; anyone who is pregnant, elderly, or managing medical conditions should eat balanced meals and consult a physician.
+- On Guru Purnima (18 July) and Devutthana Ekadashi (10 November), keep any oil or ghee diyas in a well-ventilated space away from curtains and children.
+
+### Primary Scriptural & Archival Citations
+- Published dates for Devshayani Ekadashi (14 Jul), Guru Purnima (18 Jul), and Devutthana Ekadashi (10 Nov 2027) (read 28 November 2026).: "Shoonaya 2027 Verified Observance Register (observance_occurrences)"
+- Padma Purana, Uttara Khanda (Devashayani Ekadashi narrative); Skanda Purana, Chaturmasya Mahatmya.: "Padma Purana & Skanda Purana (Chaturmasya Mahatmya)"
+- Kasinatha Upadhyaya, Dharma Sindhu, Chaturmasya Prakarana.: "Dharma Sindhu (Chaturmasya Vrata Rules)"
+- Classical teaching on moderation in diet, action, and rest.: "Bhagavad Gita, Chapter 6, Verse 17"
+
+## Deepa Prakash: The Meaning of Lighting a Lamp at Dusk
+
+Canonical URL: https://www.shoonaya.com/journal/deepa-prakash-the-meaning-of-lighting-a-lamp-at-dusk
+
+Tradition: Sanatan Dharma | Author: Shoonaya Editorial (Home Ritual & Samagri Desk)
+
+> Why Sanatan households light a brass or earthen diya at sunset—bridging inner clarity, Agni as sacred witness, and safe home practice.
+
+### Key Takeaways
+- Lighting a lamp at dusk (Sandhya Deepam) creates a deliberate pause between work and evening family life.
+- In Sanatan tradition, the flame serves as Agni—the sacred witness (Sakshi) of prayer and hospitality—rather than mere ornament.
+- The traditional Deepa Jyoti verse ('Shubham Karoti Kalyanam') prays for auspiciousness, health, and the removal of ill-will.
+- Real flames produce heat and particulate smoke, so good indoor ventilation and fire-safe placement are essential.
+
+### Practice Guidance: Four Steps for Safe & Mindful Evening Deepam
+- Prepare the altar around local sunset: wipe the brass or clay lamp clean, fill it with ghee or sesame oil, and trim the cotton wick so the flame stays steady and low-smoke.
+- Place the diya on a stable, heat-resistant metal plate away from curtains, loose dupattas, paper calendars, synthetic garlands, and curious children or pets.
+- Ensure gentle cross-ventilation (an open window or airy room), and avoid burning scented or synthetic oils if anyone in the household has asthma or smoke sensitivity.
+- Recite the 'Shubham Karoti Kalyanam' verse with folded hands, and never leave an open flame unattended overnight or when leaving the room.
+
+### Primary Scriptural & Archival Citations
+- Deepa Jyoti Stotram ('Shubham Karoti Kalyanam'), oral Smriti & household Sandhya liturgy.: "Traditional evening lamp prayer honoring light as auspiciousness and Supreme Brahman."
+- Rigveda Samhita 1.1; Apastamba Grihya Sutra (domestic hearth & twilight rites).: "Agni as the primal domestic witness and guardian of the hearth (Garhapatya)."
+- Manu Smriti, Adhyaya 2, Verse 101.: "Sayam Sandhya timing as the threshold between day and night."
+
 ## Dietary Purity & The Science of Fasting: Sattva, Rajas, Tamas, and Langhana
 
 Canonical URL: https://www.shoonaya.com/journal/dietary-purity-and-the-science-of-fasting-ayurvedic-autophagy
@@ -2597,7 +2839,8 @@ Tradition: Sanatan Dharma | Author: Shoonaya Editorial (Shoonaya editorial team)
 - Bhagavad Gita, Chapter 17, Verses 7–10 (Shraddhatraya Vibhaga Yoga).: "The three Gunas of food and their direct psychological and physical consequences."
 - Chandogya Upanishad, Prapathaka 6, Khandas 5 and 6 (Uddalaka and Shvetaketu Dialogue).: "The Upanishadic food-mind nexus and the subtle transformation of food into human consciousness."
 - Charaka Samhita, Sutra Sthana, Chapter 22 (Langhanabrimhaniya Adhyaya).: "The clinical doctrine of Langhana (therapeutic fasting) and digestion of Ama (metabolic toxins)."
-- Nature Reviews Molecular Cell Biology; Cell Metabolism (Yoshinori Ohsumi Autophagy Studies).: "Autophagy mechanisms, caloric restriction, and intermittent fasting cellular repair."
+- Westerterp KR. Diet induced thermogenesis. Nutrition & Metabolism. 2004;1:5.: "The thermic effect of food (energy spent on digestion) is roughly 5-15% of daily energy expenditure for a mixed diet at energy balance, not 30-40%."
+- Mizushima N, Komatsu M. Autophagy: Renovation of Cells and Tissues. Cell. 2011;147(4):728-741.: "Autophagy mechanisms, for which Yoshinori Ohsumi won the 2016 Nobel Prize in Physiology or Medicine."
 
 ## Diwali & Dhanteras: The Sacred Science of Lakshmi Puja in Sthira Lagna
 
@@ -2612,7 +2855,7 @@ Tradition: Sanatan Dharma | Author: Shoonaya Editorial (Shoonaya editorial team)
 - The Pradosha-Amavasya Intersection: The supreme moment for Diwali worship occurs when Kartika Krishna Amavasya tithi intersects with Pradosh Kaal (the 96-minute sunset twilight). If Amavasya ends before sunset, the festival shifts according to precise Shastric vyapti rules.
 - Dhanteras & Dhanvantari Trayodashi: Two days prior to Diwali, the festival opens with Dhanatrayodashi, celebrating the emergence of Lord Dhanvantari (the father of Ayurveda) bearing the Amrit Kalash, coupled with Yamadeepdaan to avert premature demise (Apamrityu).
 - The Geocentric East-West Divergence: While North and West India worship Mahalakshmi and Ganesha during Pradosh Kaal, Eastern traditions (Bengal, Assam, Mithila) worship Goddess Kali during the deep midnight hour (Nishita Kaal) on the exact same Amavasya night.
-- The Photonic Geometry of Clay Diyas: The traditional terracotta lamp filled with unadulterated mustard or sesame oil emits a steady, soot-binding flame that clears seasonal autumnal insects and ionizes the indoor atmosphere following the monsoon retreat.
+- The Clay Diya's Flame: The traditional terracotta lamp filled with mustard or sesame oil burns with a steady flame whose smoke is traditionally held to discourage seasonal autumnal insects; any flame does ionize the air immediately around it, but this doesn't establish a health benefit to the room, and burning oil indoors also adds particulate smoke -- a reason to keep diya rooms ventilated, not a claim of air purification.
 
 ### Practice Guidance: The Classical Diwali Lakshmi-Ganesha Protocol
 - Verify Your Local Sthira Lagna: Look up your exact city-specific Vrishabha Lagna and Pradosh Kaal windows in the Shoonaya App.
@@ -2626,6 +2869,50 @@ Tradition: Sanatan Dharma | Author: Shoonaya Editorial (Shoonaya editorial team)
 - Sage Parashara, Brihat Parashara Hora Shastra, Chapter 4 (Rashi Svarupa).: "Astrological characteristics of Movable, Fixed, and Dual signs in horary and electional astrology."
 - Srimad Bhagavatam, Canto 8, Chapter 8; Vishnu Purana, Book 1, Chapter 9.: "Appearance of Lord Dhanvantari with the vessel of divine nectar during Dhanatrayodashi."
 - Skanda Purana, Vaishnava Khanda, Kartika Mahatmya; Vratraj.: "The Yamadeepdaan ritual facing south to avert untimely death (Apamrityu)."
+
+## Diwali 2027 Week: Dhanteras, Bandhi Chhor Divas, Lakshmi Puja & Bhai Dooj
+
+Canonical URL: https://www.shoonaya.com/journal/diwali-2027-dates-dhanteras-lakshmi-puja-bhai-dooj
+
+Tradition: Sanatan, Sikh & Jain | Author: Shoonaya Editorial (Festival & Muhurta Desk)
+
+> All five days of the 2027 Festival of Lights—from 27 October to 31 October—across Sanatan, Sikh, and Jain traditions.
+
+### Key Takeaways
+- Diwali (Lakshmi Puja) falls on Friday, 29 October 2027 (Kartik Amavasya Pradosha).
+- Bandhi Chhor Divas is observed on Thursday, 28 October 2027, honoring Guru Hargobind Sahib.
+- In the Jain tradition, 29 October 2027 also marks Mahavir Nirvana Divas.
+
+### Practice Guidance: Observing Diwali 2027 Mindfully
+- Clean and prepare your home altar before dusk on 29 October, and check local Pradosha twilight timing in Shoonaya.
+- Light earthen diyas with sesame oil or ghee in a well-ventilated space, keeping open flames away from curtains and children.
+- Keep Lakshmi–Ganesha puja unhurried and heartfelt, followed by prasad sharing with family and neighbors.
+
+### Primary Scriptural & Archival Citations
+- Published dates for Dhanteras, Bandhi Chhor Divas, Diwali, Govardhan Puja, and Bhai Dooj in October 2027 (read 28 November 2026).: "Shoonaya 2027 Verified Observance Register (observance_occurrences)"
+
+## Ekadashi Calendar 2027: All 25 Verified Dates & Parana Guide
+
+Canonical URL: https://www.shoonaya.com/journal/ekadashi-dates-2027-complete-calendar-and-parana
+
+Tradition: Sanatan Dharma | Author: Shoonaya Editorial (Panchang & Vrata Desk)
+
+> Every confirmed Ekadashi of 2027 in one filterable table, with Chaturmasya milestones and safe Parana principles.
+
+### Key Takeaways
+- 25 Ekadashi dates are confirmed in Shoonaya's 2027 register from 3 January through 23 December 2027.
+- Devshayani Ekadashi (14 July 2027) opens Chaturmasya, and Devutthana Ekadashi (10 November 2027) concludes it.
+- Smarta and Vaishnava traditions can differ by one day when Dashami overlaps sunrise (dashami-viddha); always verify your local Parana window.
+
+### Practice Guidance: Observing Ekadashi Safely
+- Verify your city's exact Ekadashi date and Dwadashi Parana window in Shoonaya's Calendar before starting the fast.
+- Observe a full or fruit-and-water (phalahara) fast only if you are in good health; anyone who is pregnant, elderly, or managing diabetes or other medical conditions should eat normally or consult a physician.
+- Pair the day with extra japa, Vishnu Sahasranama or Gita reading, and quiet restraint rather than treating fasting as an endurance test.
+- Break the fast (Parana) within the Dwadashi window after morning prayers and offering.
+
+### Primary Scriptural & Archival Citations
+- 25 published Ekadashi dates in 2027 (legacy-ujjain and north_indian_purnimanta profiles, read 28 November 2026).: "Shoonaya 2027 Verified Observance Register (observance_occurrences)"
+- Traditional Smarta and Vaishnava vrata guidelines on Ekadashi and Dwadashi Parana.: "Garuda Purana & Padma Purana (Ekadashi Mahatmya)"
 
 ## Ganesh Chaturthi: The Sacred Science of Madhyahna Sthapana & the Chandra Darshan Dosha
 
@@ -2690,7 +2977,7 @@ Tradition: Sanatan Dharma | Author: Shoonaya Editorial (Shoonaya editorial team)
 > The North-East (Ishanya) Alignment, Height of Murtis, Lighting the Akhanda Diya, and Avoiding Common Layout Errors.
 
 ### Key Takeaways
-- The Ishanya (North-East) Quadrant: In the Vastu Purusha Mandala, the cosmic being's head rests in the North-East corner. This quadrant represents pure Sattva, clear mental prana, and the unhindered flow of solar and geomagnetic energies, making it the supreme location for a home Mandir.
+- The Ishanya (North-East) Quadrant: In the Vastu Purusha Mandala, the cosmic being's head rests in the North-East corner. This quadrant is held to represent pure Sattva and clear mental prana, and is the traditionally prescribed location for a home Mandir.
 - Direction of Worship: The practitioner should face either East (Purva—the direction of the rising sun, invoking spiritual enlightenment and focus) or North (Uttara—the direction of Kubera and the pole star, invoking stability and prosperity) while praying.
 - The Height of the Altar: Deities must never be placed directly upon the floor, nor positioned so high that they tower out of sight. The feet or base of the primary murti should align exactly with the worshiper's chest or heart center when seated in prayer.
 - Domestic Murti Proportions: According to the Shilpa Shastras, uninitiated householders should avoid installing stone or metal idols exceeding 9 to 10 inches in height. Large temple murtis require continuous, strict Agamic rituals that domestic households cannot realistically maintain.
@@ -2709,6 +2996,78 @@ Tradition: Sanatan Dharma | Author: Shoonaya Editorial (Shoonaya editorial team)
 - Brihat Samhita of Varahamihira, Chapter 56 (Prasada Lakshana Adhyaya).: "Guidelines on temple height, eye-level alignment, and domestic idol proportions."
 - Matsya Purana, Chapters 252–257 (Vastu Vidya Prakarana).: "Injunctions against positioning shrines under stairs, near latrines, or in bedchambers."
 - Shiva Purana, Vidyeshvara Samhita; Agni Purana.: "The science of sacred lamps (Deepa Tattva) and directional orientation of wicks."
+
+## Ishavasya Upanishad: Joyful Stewardship Without Possessiveness
+
+Canonical URL: https://www.shoonaya.com/journal/ishavasya-upanishad-renunciation-and-joyful-stewardship
+
+Tradition: Sanatan Dharma | Author: Shoonaya Editorial (Upanishad & Vedanta Desk)
+
+> How the opening mantra of the Shukla Yajurveda's final chapter reconciles active householder life with inner non-attachment.
+
+### Key Takeaways
+- Placed as Adhyaya 40 of the Shukla Yajurveda Samhita, the Ishavasya Upanishad bridges Vedic ritual action and Upanishadic Self-knowledge.
+- Verse 1 ('Tena tyaktena bhunjitha') pairs two seeming opposites: inner relinquishment (tyaga) and full, joyful participation (bhoga).
+- Verse 2 rejects escapism, affirming that living a full century in dharmic action need not bind the mind when non-covetousness is present.
+- Verses 6 and 7 show that seeing the same Self in all beings dissolves both hatred and sorrow.
+
+### Practice Guidance: Practicing Ishavasya Stewardship Daily
+- Morning offering (Arpana): Before starting work or study, pause for one quiet minute and dedicate your effort, tools, and home as a trust placed in your care rather than private property.
+- Gratitude before meals: Look at your plate and acknowledge the farmers, rain, soil, and hands behind it—receiving nourishment in the spirit of 'tena tyaktena bhunjitha' rather than rushed consumption.
+- Notice comparison early: Whenever envy of another person's status or possessions arises, recall 'ma gridhah' (do not covet) and redirect attention to what is genuinely yours to tend today.
+- Evening release: If you light a brass diya or incense during evening prayer, place it on a heat-safe tray in a well-ventilated room away from curtains and children, and mentally return the day's worries.
+
+### Primary Scriptural & Archival Citations
+- Kanva Recension; Swami Gambhirananda (trans.), Eight Upanishads, Vol. 1, Advaita Ashrama, Kolkata.: "Ishavasya Upanishad (Shukla Yajurveda Samhita, Adhyaya 40, Mantras 1–18)."
+- Swami Gambhirananda (trans.), Eight Upanishads with the Commentary of Sankaracarya, Vol. 1, Advaita Ashrama.: "Adi Shankaracharya's commentary (Ishavasyopanishad Bhashya) on tyaga as inner non-attachment."
+- S. Radhakrishnan, The Principal Upanishads, HarperCollins / George Allen & Unwin (1953).: "Synthesis of Vidya and Avidya, and the householder ideal in Mantra 2."
+
+## Jain Calendar 2027: Mahavir Jayanti, Samvatsari & Nirvana Divas
+
+Canonical URL: https://www.shoonaya.com/journal/jain-sacred-calendar-2027-mahavir-jayanti-paryushana
+
+Tradition: Jain Dharma | Author: Shoonaya Editorial (Multi-Tradition Calendar Desk)
+
+> Confirmed 2027 Jain observances—honoring Bhagavan Mahavira's birth (19 April), Samvatsari forgiveness (5 September), and Nirvana Divas (29 October).
+
+### Key Takeaways
+- Mahavir Jayanti (Janma Kalyanak) is verified for Monday, 19 April 2027.
+- Samvatsari—the sacred day of universal forgiveness concluding Paryushana—falls on Sunday, 5 September 2027.
+- Mahavir Nirvana Divas falls on Friday, 29 October 2027 (Kartik Amavasya).
+
+### Practice Guidance: Observing the 2027 Jain Calendar Mindfully
+- Confirm local sangha schedules for Paryushana opening days, Das Lakshan Parva, and Samvatsari Pratikramana before 5 September 2027.
+- Practice Jain dietary restraint or fasting (Ekasana, Ayambil, or Upvas) only if you are in good health; anyone who is pregnant, elderly, or managing medical conditions should follow safe nutrition and consult a physician.
+- Use Samvatsari (5 September) to reach out personally to family, friends, and colleagues to offer and ask for heartfelt forgiveness.
+- On Mahavir Nirvana Divas (29 October), light lamps in a well-ventilated space—keeping flames away from curtains and children—and begin the morning with Navkar Mantra meditation.
+
+### Primary Scriptural & Archival Citations
+- Published dates for Mahavir Jayanti (19 Apr), Samvatsari (5 Sep), and Mahavir Nirvana Divas (29 Oct 2027) (read 28 November 2026).: "Shoonaya 2027 Verified Observance Register (observance_occurrences)"
+- Canonical Prakrit forgiveness liturgy ('Khamemi savva-jive').: "Avashyaka Sutra (Samvatsari Pratikramana)"
+- Traditional account of the life and nirvana of Bhagavan Mahavira.: "Kalpa Sutra (Jinacharitra)"
+
+## Japji Sahib & the Mool Mantar: Living in Ik Onkar
+
+Canonical URL: https://www.shoonaya.com/journal/japji-sahib-and-the-mool-mantar-living-oneness
+
+Tradition: Sikh Dharma | Author: Shoonaya Editorial (Gurmat & Contemplative Practice Desk)
+
+> How Guru Nanak Dev Ji opens the Sri Guru Granth Sahib Ji on Ang 1 with a vision of One Creator, Hukam, and inner awakening.
+
+### Key Takeaways
+- The Mool Mantar opens Sri Guru Granth Sahib Ji on Ang 1, defining Ik Onkar—the One Universal Creator without fear or enmity.
+- Japji Sahib spans Angs 1 to 8 in thirty-eight Pauris, framed by an opening Salok and the closing ecological Salok (Pavan Guru Pani Pita).
+- Rather than solitary austerity, Guru Nanak Dev Ji teaches living truthfully within Hukam (Divine Order) through listening, reflection, and grace.
+
+### Practice Guidance: Beginning a Steady Japji Sahib Practice
+- Sit in a clean, quiet corner after washing up—traditionally during the calm pre-dawn hours (Amrit Vela), or at whatever morning hour you can keep consistently without sacrificing needed sleep.
+- Begin slowly with the Mool Mantar, letting each attribute (without fear, without enmity) settle into awareness before moving into the Pauris.
+- Read or listen along with Gurmukhi and meaning for five to ten minutes if the full thirty-eight Pauris feel unfamiliar at first, building steadily at your own pace.
+- Keep posture upright yet comfortable—on a cushion or a supportive chair if knees or back require it—and keep any morning oil lamp in a ventilated spot clear of drapery.
+
+### Primary Scriptural & Archival Citations
+- Composed by Guru Nanak Dev Ji; opening composition of the Guru Granth Sahib (closing Salok on Ang 8).: "Sri Guru Granth Sahib Ji — Mool Mantar & Japji Sahib (Angs 1–8)"
+- Prescribes Japji Sahib as the opening composition of morning Nitnem during Amrit Vela.: "SGPC — Sikh Rehat Maryada, Chapter III (Article IV)"
 
 ## Karwa Chauth Moonrise Across 40 Global Cities: The Astronomical & Shastric Breakdown
 
@@ -2737,6 +3096,31 @@ Tradition: Sanatan Dharma | Author: Shoonaya Editorial (Shoonaya editorial team)
 - Vishvanatha Daivajna, Vratraj, Karwa Chauth Vrata Vidhi.: "Protocol for performing Arghya during overcast, obscured, or cloudy weather conditions."
 - Surya Siddhanta, Spashtadhikara and Chandragrahana Adhikara.: "Topocentric lunar horizon transit algorithms, parallax correction, and atmospheric refraction geometry."
 - Skanda Purana, Nagarakhanda.: "Pauranic origins of Karwa Chauth, Queen Veeravati's tapasya, and the protection of marital dharma."
+
+## Kashi: The City of Light in Puranic Tradition
+
+Canonical URL: https://www.shoonaya.com/journal/kashi-the-city-of-light-in-puranic-tradition
+
+Tradition: Sanatan Dharma | Author: Shoonaya Editorial (Puranic Literature & Sacred Cities Desk)
+
+> Why the Skanda Purana's Kashi Khanda calls Varanasi Avimukta—the sacred field never forsaken—and maps its ghats and Panchakroshi circuit as a mandala of liberation.
+
+### Key Takeaways
+- The name Kashi derives from the Sanskrit root 'kash' (to shine), celebrating Varanasi as the luminous city of spiritual illumination.
+- In the Skanda Purana (Kashi Khanda, Chapter 26), Shiva declares Kashi to be Avimukta—never abandoned even during cosmic dissolution (pralaya).
+- Traditional pilgrimage follows concentric circles: from the outer Panchakroshi Yatra down to the inner Antargriha sanctum around Vishwanath.
+- Kashi's riverfront ghats hold daily morning prayer and final rites side by side, inviting contemplative acceptance of impermanence.
+
+### Practice Guidance: Carrying Kashi's Stillness Into Practice
+- When visiting Kashi's ghats, maintain quiet dignity around Manikarnika and Harishchandra Ghats, avoiding intrusive photography out of respect for grieving families.
+- If lighting sandalwood incense or a ghee lamp in your home altar, keep the room well ventilated and never leave burning embers or open flames unattended.
+- For multi-day walking pilgrimages like the Panchakroshi circuit, wear supportive footwear, carry safe bottled drinking water, and pace rest breaks carefully.
+- Pair any outer yatra with inner reflection—remembering that the Kashi Khanda links liberation not just to geography, but to truth, compassion, and steady devotion.
+
+### Primary Scriptural & Archival Citations
+- Puranic narration of Avimukta Kshetra, Manikarnika Mahatmya, and the sacred yatras of Varanasi.: "Skanda Purana, Kashi Khanda (Adhyayas 26 & 100)"
+- Classical pilgrimage manual detailing the five halts of the Panchakroshi circuit.: "Kashi Rahasya (Brahmavaivarta Purana Tradition)"
+- Alfred A. Knopf (New York) — Historical and textual study of Kashi's sacred geography.: "Eck, Diana L. (1982). Banaras: City of Light"
 
 ## Kumbh 2027: The Official Bathing Days at Haridwar and Nashik–Trimbakeshwar
 
@@ -2767,6 +3151,54 @@ Tradition: Sanatan Dharma | Author: Shoonaya Editorial (Compiled from the offici
 - Nashik Trimbakeshwar Kumbh Mela Authority, Government of Maharashtra. https://simhasthamahakumbh.maharashtra.gov.in/snan-calendar (read Saturday, 14 November 2026): "Simhastha Kumbh Mela 2027, official website, Snan Calendar; Amrut Snan Calendar 2027"
 - Nashik Trimbakeshwar Kumbh Mela Authority, Government of Maharashtra. https://simhasthamahakumbh.maharashtra.gov.in/why-nashik-and-trimbakeshwar (read Saturday, 14 November 2026): "Simhastha Kumbh Mela 2027, official website, Why Nashik and Trimbakeshwar"
 - Nashik Trimbakeshwar Kumbh Mela Authority, Government of Maharashtra. https://simhasthamahakumbh.maharashtra.gov.in/amrut-snan-calendar-2027 (read Saturday, 14 November 2026): "Simhastha Kumbh Mela 2027, official website, Amrut Snan Calendar 2027, Plan Your Visit"
+
+## Lalita Sahasranama: Shakti Devotion & the Brahmanda Purana
+
+Canonical URL: https://www.shoonaya.com/journal/lalita-sahasranama-shakti-tradition-and-sacred-geometry
+
+Tradition: Sanatan Dharma | Author: Shoonaya Editorial (Pramana & Shakta Liturgy Desk)
+
+> Revealed in the Brahmanda Purana, the thousand names of Lalita Tripurasundari unite maternal devotion with Sri Chakra contemplation.
+
+### Key Takeaways
+- Occurs in the Lalitopakhyana (Uttara Khanda) of the Brahmanda Purana, narrated by Lord Hayagriva to Sage Agastya.
+- Tradition honors the eight Vagdevis (Vashinyadi Vagdevatas) as the composers of these 1,000 non-repeating names.
+- Contemplation bridges maternal bhakti with Sri Chakra (Sri Yantra) symbolism and inner meditative awareness.
+
+### Practice Guidance: Approaching Lalita Sahasranama Gently
+- Begin on a Friday, Purnima, or during Navaratri (confirming tithi dates by your local Panchang) in a clean, quiet room with an unhurried, respectful mindset.
+- If lighting a ghee lamp or small camphor flame before a Sri Chakra or Devi image, keep windows ventilated and flames away from drapes and flowers.
+- Read slowly with transliteration or listen along before attempting full speed; formal Sri Vidya mantra initiations are traditionally received from a qualified teacher.
+- Honor physical limits—sit comfortably with support if needed, and never substitute devotional chanting for medical evaluation or treatment.
+
+### Primary Scriptural & Archival Citations
+- Brahmanda Purana, Uttara Khanda (Lalitopakhyana), Adhyayas 41–44.: "Narrative frame of Hayagriva and Sage Agastya and the thousand names of Goddess Lalita."
+- Bhaskararaya Makhin, Saubhagya Bhaskara (Commentary on Lalita Sahasranama).: "Classical Sri Vidya commentary explaining the non-repeating names and Sri Chakra symbolism."
+- Shoonaya Stotram Archive (`src/lib/stotrams.ts`, lalitha-sahasranama).: "Opening Sanskrit verse and meaning preserved in Shoonaya's Stotra library."
+
+## Maha Shivaratri 2027 (6 March): Nishita Kaal & Haridwar Kumbh Snan
+
+Canonical URL: https://www.shoonaya.com/journal/maha-shivaratri-2027-date-nishita-kaal-kumbh-snan
+
+Tradition: Sanatan Dharma | Author: Shoonaya Editorial (Festival & Muhurta Desk)
+
+> Saturday, 6 March 2027 unites the midnight Nishita Kaal vigil of Maha Shivaratri with a confirmed Amrit Snan day at Haridwar Kumbh 2027.
+
+### Key Takeaways
+- Maha Shivaratri is verified for Saturday, 6 March 2027 (Phalguna/Magha Krishna Chaturdashi at Nishita Kaal).
+- Saturday, 6 March 2027 is also a confirmed Amrit Snan day at Har Ki Pauri for Haridwar Kumbh 2027.
+- Nishita Kaal—the eighth muhurta of the night centered on local astronomical midnight—anchors the supreme nocturnal worship.
+
+### Practice Guidance: Observing Maha Shivaratri & Kumbh Snan Safely
+- Check your local city's sunset, four Prahar boundaries, and exact Nishita Kaal window for 6 March 2027 in Shoonaya's Calendar.
+- Observe fasting and overnight wakefulness only if you are in good health; anyone who is pregnant, elderly, or managing medical conditions should eat light nourishing food, rest as needed, and consult a physician.
+- If maintaining an Akhanda Diya or lighting camphor during nocturnal puja, place lamps on a non-flammable surface in a well-ventilated room away from curtains and children.
+- If attending Haridwar Kumbh 2027 for the 6 March Amrit Snan, review official Uttarakhand Mela Authority advisories at https://haridwarkumbh.uk.gov.in; elderly pilgrims, pregnant visitors, and families with small children should avoid peak Amrit Snan crowds.
+
+### Primary Scriptural & Archival Citations
+- Maha Shivaratri 2027 published date (Saturday, 6 March 2027, read 28 November 2026).: "Shoonaya 2027 Verified Observance Register (observance_occurrences)"
+- Government of Uttarakhand, https://haridwarkumbh.uk.gov.in/snan-and-events (recorded in packages/dharma-rules/src/melas/mela-schedule.json, read 14 November 2026).: "Haridwar Kumbh 2027 Official Bathing Schedule"
+- Shiva Purana, Vidyeshvara Samhita, Chapter 9; Linga Purana, Purva Bhaga, Chapter 85; Kamalakara Bhatta, Nirnaya Sindhu, Pariccheda 2.: "Shiva Purana, Linga Purana & Nirnaya Sindhu"
 
 ## Maha Shivratri: The Sacred Science of Nishita Kaal & the Four-Pahar Nocturnal Geometry
 
@@ -2835,7 +3267,7 @@ Tradition: Sanatan Dharma | Author: Shoonaya Editorial (Shoonaya editorial team)
 ### Key Takeaways
 - The 108 + 1 Sacred Geometry: A classical Japa mala consists of exactly 108 beads plus one supreme bead called the Meru (or Guru bead). 108 corresponds to the cosmic nexus of 12 zodiac signs multiplied by 9 astrological planetary houses, and the 108 Upanishadic nadis converging upon the spiritual heart.
 - The Meru Inversion Rule: The practitioner must never cross over the Meru bead upon completing a cycle. Crossing the Meru disperses the accumulated prana; one must reverse the direction of the mala and count backward, honoring the Guru.
-- Tulsi vs. Rudraksha Archetypes: Tulsi wood beads are mandatory for Vaishnava mantras (Vishnu, Krishna, Rama, Narayana), cooling bodily heat and cultivating pure devotional surrender (Bhakti). Rudraksha seeds are sovereign for Shaiva and Shakta mantras (Shiva, Durga, Bhairava), generating electromagnetic grounding, focus, and detachment (Vairagya).
+- Tulsi vs. Rudraksha Archetypes: Tulsi wood beads are mandatory for Vaishnava mantras (Vishnu, Krishna, Rama, Narayana), cooling bodily heat and cultivating pure devotional surrender (Bhakti). Rudraksha seeds are sovereign for Shaiva and Shakta mantras (Shiva, Durga, Bhairava), cultivating grounding, focus, and detachment (Vairagya).
 - The Index Finger Taboo: The beads must be rolled using the thumb (Angustha, representing the Supreme Consciousness) and the middle finger (Madhyama, representing Sattva). The index finger (Tarjani) represents the personal ego (Ahamkara) and must never touch the beads.
 - The Three Acoustic Tiers: Japa ascends through three energetic octaves: Vachika (spoken aloud—clearing surface mental chaos), Upamshu (whispered—100 times more potent), and Manasika (pure silent mental resonance—1,000 to 100,000 times more potent).
 
@@ -2850,7 +3282,29 @@ Tradition: Sanatan Dharma | Author: Shoonaya Editorial (Shoonaya editorial team)
 - Shiva Purana, Vidyeshvara Samhita, Chapter 25 (Rudraksha Mahatmya).: "The liturgical virtues and rules of Rudraksha beads in Shaiva sadhana."
 - Sanatana Goswami, Hari Bhakti Vilasa, Vilasa 17 (Japa Prakarana); Kularnava Tantra, Ullasa 15.: "The rules governing Tulsi malas, non-crossing of the Meru bead, and finger postures."
 - Yogatattva Upanishad; Manu Smriti, Adhyaya 2, Verses 85–87.: "The three acoustic tiers of Japa: Vachika, Upamshu, and Manasika."
-- British Medical Journal (BMJ Rhythm Studies); International Journal of Yoga Therapy.: "Cardiovascular synchronization, vagal stimulation, and neuroplasticity through repetitive mantra chanting."
+- Bernardi L, Sleight P, Bandinelli G, et al. Effect of rosary prayer and yoga mantras on autonomic cardiovascular rhythms: comparative study. BMJ. 2001;323(7327):1446-1449.: "Reciting a rhythmic mantra or prayer slows breathing to about six breaths per minute and measurably increases heart-rate variability and baroreflex sensitivity (a real, specific finding -- not a claim about Rudraksha itself)."
+
+## Mauna Vrat: The Discipline of Intentional Silence
+
+Canonical URL: https://www.shoonaya.com/journal/mauna-vrat-the-discipline-of-intentional-silence
+
+Tradition: Sanatan Dharma | Author: Shoonaya Editorial (Contemplative Sadhana Desk)
+
+> In Bhagavad Gita 17.16, mauna is not mere muteness—it belongs to a fivefold austerity of mind rooted in serenity, gentleness, and inner clarity.
+
+### Key Takeaways
+- Bhagavad Gita 17.16 defines mental tapas through five qualities: serenity (manah-prasada), gentleness (saumyatva), silence (mauna), self-restraint (atma-vinigraha), and purity of intent (bhava-samshuddhi).
+- Traditional commentaries view mauna as quietude of thought and restraint from unnecessary or reactive speech.
+- Short, structured periods of Mauna Vrat help restore attentiveness before daily responsibilities resume.
+
+### Practice Guidance: Observing a Short Daily Mauna Vrat
+- Start small: choose a 20- to 30-minute morning or evening window, inform family members beforehand so your silence does not feel abrupt or punitive, and put phones in another room.
+- Pair physical silence with digital quiet: avoid reading news or messages during Mauna Vrat, letting attention rest on breath, japa, or quiet walking.
+- Close your window with gentle, truthful speech (Gita 17.15) rather than rushing straight back into heated argument.
+- Keep safety first: always break silence immediately for emergencies, caregiving needs, or safety warnings, and remember that contemplative silence is a spiritual discipline—never a substitute for medical or mental-health care during distress.
+
+### Primary Scriptural & Archival Citations
+- Verse 15 defines austerity of speech; Verse 16 enumerates manah-prasada, saumyatvam, maunam, atma-vinigrahah, and bhava-samshuddhih as austerity of the mind.: "Bhagavad Gita, Chapter 17 (Shraddhatraya-Vibhaga Yoga), Verses 15–16"
 
 ## Metta in an Age of Reaction: The Radical Psychology of Loving-Kindness
 
@@ -2876,6 +3330,107 @@ Tradition: Buddhist Dharma | Author: Shoonaya Editorial (Shoonaya editorial team
 - Sutta Nipata 1.8, Pali Canon: "Karaniya Metta Sutta: The Hymn of Universal Love"
 - Bhadantacariya Buddhaghosa, Translated by Bhikkhu Nanamoli, Buddhist Publication Society: "The Path of Purification (Visuddhimagga)"
 - Proceedings of the National Academy of Sciences (PNAS), 2021: "Neural Plasticity and Compassion Training: Alterations in Brain and Immune Function"
+
+## Micchami Dukkadam: The Discipline of Asking Forgiveness
+
+Canonical URL: https://www.shoonaya.com/journal/micchami-dukkadam-the-jain-practice-of-seeking-forgiveness
+
+Tradition: Jain Dharma | Author: Shoonaya Editorial (Jain & Contemplative Traditions Desk)
+
+> Inside Samvatsari and Pratikramana—how the Jain tradition turns annual apology into a structured rhythm of self-reflection and release.
+
+### Key Takeaways
+- Pratikramana literally means 'turning back'—stepping out of habitual reactivity to examine faults in thought, speech, and conduct.
+- Micchami Dukkadam (Prakrit for Sanskrit mithya me duskrtam) asks that any harm caused knowingly or unknowingly bear no lingering bitterness.
+- Shvetambara Jains observe universal forgiveness on Samvatsari (culminating Paryushana), while Digambara Jains observe Kshamavani after Das Lakshan Parva.
+- Forgiveness is paired with offering pardon to others first ('Khamemi savve jiva'), dissolving mutual enmity rather than keeping score.
+
+### Practice Guidance: Bringing Pratikramana into Personal Life
+- Set aside five quiet minutes before sleep to review the day honestly without self-condemnation, noticing where impatience or harsh speech crept in.
+- When asking someone's pardon, name the specific hurt clearly rather than offering a vague formula, and avoid demanding an immediate emotional response.
+- Practice letting go of silent scorekeeping toward others—recognizing that forgiveness frees your own mind from replaying old injuries.
+- Keep healthy boundaries: spiritual forgiveness releases inner hatred, but it never requires staying in unsafe or abusive situations; consult a counselor or trusted elder when navigating deep relational harm.
+- For annual Samvatsari, Kshamavani, or fortnightly Pakkhi Pratikramana dates, confirm the exact lunar day with your local Jain Panchang, sunrise/tithi timings, and community tradition (Śvetāmbara or Digambara).
+
+### Primary Scriptural & Archival Citations
+- Kṣamāpanā Gāthā and five-fold Pratikramana framework in traditional Śvetāmbara liturgy.: "Āvaśyaka Sūtra & Śrāvaka Pratikramaṇa Sūtra"
+- Chapter 9 (Uttama Kṣamā / supreme forbearance among the ten virtues); translated by Nathmal Tatia, HarperCollins, 1994.: "Tattvārtha Sūtra by Ācārya Umāsvāti"
+- Padmanabh S. Jaini, University of California Press, 1979.: "The Jaina Path of Purification"
+
+## Nachiketa & Yama: Shreyas vs Preyas in the Katha Upanishad
+
+Canonical URL: https://www.shoonaya.com/journal/nachiketa-and-yama-lessons-from-the-katha-upanishad
+
+Tradition: Sanatan Dharma | Author: Shoonaya Editorial (Upanishad & Vedanta Desk)
+
+> At the threshold of death, a young seeker turns down wealth and longevity to ask what endures—and learns how discernment separates the truly good from the merely pleasant.
+
+### Key Takeaways
+- Sent to Yama's abode by his father's rash words, young Nachiketa waits three nights without food and receives three boons.
+- For his third boon, Nachiketa refuses kingdoms, music, and long life, insisting on Self-knowledge beyond death.
+- In Valli 1.2, Yama praises Nachiketa for choosing Shreyas (the enduring good) over Preyas (the merely pleasant).
+- Valli 1.3 illustrates self-mastery through the chariot metaphor: Atman as the rider, Buddhi as the charioteer, and Manas as the reins.
+
+### Practice Guidance: Applying Shreyas vs Preyas Today
+- Pause at daily crossroads: When torn between a habit that merely numbs you (Preyas) and one that respects your long-term integrity (Shreyas), name both silently before acting.
+- Hold the Chariot check-in: Once a day, sit upright for five minutes and ask whether your intellect (Buddhi) is guiding your attention or whether restless impulses are pulling the reins.
+- Begin with reconciliation: Follow Nachiketa's first boon—before seeking lofty spiritual experiences, repair avoidable friction with family and elders through a kind word.
+- Keep ritual reflection grounded: If you meditate beside a camphor or ghee flame, use a non-flammable holder with good ventilation and never leave an open flame unattended; note that quiet reflection complements—never replaces—medical care when dealing with grief or distress.
+
+### Primary Scriptural & Archival Citations
+- Krishna Yajurveda (Katha shakha); Swami Gambhirananda (trans.), Eight Upanishads, Vol. 1, Advaita Ashrama.: "Katha Upanishad (Adhyaya 1, Vallis 1–3; Adhyaya 2, Vallis 1–3)."
+- S. Radhakrishnan, The Principal Upanishads, Katha Upanishad 1.2.1–4 & 1.3.3–9, HarperCollins.: "Yama's exposition of Shreyas (the good) and Preyas (the pleasant) and the chariot allegory."
+- Swami Gambhirananda (trans.), Eight Upanishads with the Commentary of Sankaracarya, Vol. 1, Advaita Ashrama.: "Adi Shankaracharya's Kathopanishad Bhashya on viveka (discrimination) between the enduring and the transient."
+
+## Naivedya & Prasad: Turning Daily Meals into Sacred Offering
+
+Canonical URL: https://www.shoonaya.com/journal/naivedya-and-prasad-turning-daily-meals-into-offering
+
+Tradition: Sanatan Dharma | Author: Shoonaya Editorial (Gita & Household Dharma Desk)
+
+> How Bhagavad Gita 3.13 and 9.26 transform ordinary cooking and eating into an act of gratitude, humility, and shared grace.
+
+### Key Takeaways
+- Naivedya is clean, freshly prepared food offered with devotion; Prasad ('gracious gift') is that same food shared afterward.
+- Bhagavad Gita 9.26 affirms that even a leaf, flower, fruit, or water is accepted when offered with sincere bhakti.
+- Bhagavad Gita 3.13 teaches that eating after sacred offering (yajna-shishta) frees the household from selfish consumption.
+- Prasad etiquette keeps offerings fresh, clean, and considerate of family members' allergies, medical diets, and fasting needs.
+
+### Practice Guidance: Four Steps for Offering Naivedya Mindfully
+- Set aside a small, clean portion in a dedicated brass or steel katori before anyone tastes the food from the pot; if no cooked food is ready, fresh fruit and clean water are fully honoring.
+- Place the offering before your home altar with a Tulsi leaf (for Vaishnava altars) or flower, sprinkle a drop of water around the plate, and pause for a quiet prayer of gratitude.
+- Leave the offering undisturbed for a few calm moments—never letting perishable dairy or cooked dishes sit out in warm weather longer than food-safe limits.
+- Receive and share the Prasad with family or guests, taking care to offer sugar-free fruit or allergen-safe options to relatives managing diabetes, dairy intolerance, or nut allergies.
+
+### Primary Scriptural & Archival Citations
+- Bhagavad Gita, Adhyaya 3, Shloka 13 (Karma Yoga).: "The principle of eating yajna-shishta (remnants of sacred offering) rather than cooking solely for oneself."
+- Bhagavad Gita, Adhyaya 9, Shloka 26 (Rajavidya Rajaguhya Yoga).: "Acceptance of simple offerings—a leaf, flower, fruit, or water—given with devotion and purity of heart."
+- Bhagavad Gita, Adhyaya 15, Shloka 14 (Purushottama Yoga).: "Contemplation of the indwelling digestive fire (Vaishvanara) before partaking of food."
+
+## Namokar Mantra: Bowing to Awakened Virtues
+
+Canonical URL: https://www.shoonaya.com/journal/namokar-mantra-bowing-to-virtues-not-personalities
+
+Tradition: Jain Dharma | Author: Shoonaya Editorial (Jain & Contemplative Traditions Desk)
+
+> Why Jainism's foremost prayer names no deity, asks for no favor, and bows instead to five grades of spiritual realization.
+
+### Key Takeaways
+- The Namokar (Navkar) Mantra names no individual Tirthankara or deity; it salutes universal spiritual qualities open to any soul.
+- Its opening five lines honor the Pancha Parameshthi: Arihantas, Siddhas, Acharyas, Upadhyayas, and all Sadhus and Sadhvis.
+- Preserved as the opening Mangalacharana of the Shatkhandagama (c. 2nd century CE) and central to the Avashyaka daily liturgy.
+- Rather than petitioning for worldly favors, recitation turns the practitioner's attention toward humility, ethical discipline, and liberation.
+
+### Practice Guidance: Reciting the Namokar Mantra Mindfully
+- Sit upright in a quiet space and recite the five Prakrit lines slowly enough to contemplate the distinct virtue of each rank.
+- Pause briefly after the five lines rather than rushing for speed; quality of attention matters more than repetition count.
+- If lighting a ghee lamp or incense at a home shrine, place flames safely away from fabric in a well-ventilated room.
+- Treat recitation as ethical alignment rather than a substitute for real-world care—paired with truthful speech, non-harm, and appropriate medical attention whenever health issues arise.
+
+### Primary Scriptural & Archival Citations
+- Opening Maṅgalācaraṇa (Pañca Namaskāra Mantra), c. 2nd century CE.: "Ṣaṭkhaṇḍāgama by Ācārya Puṣpadanta & Ācārya Bhūtabali"
+- Traditional Śvetāmbara and Digambara recitation sequence and Phalaśruti ('Eso pañca namokkāro...').: "Āvaśyaka Sūtra & Daily Sāmāyika Liturgy"
+- Padmanabh S. Jaini, University of California Press, 1979.: "The Jaina Path of Purification"
 
 ## Navratri & Ghatasthapana: The Sacred Mathematics of the Nine Nights of Devi
 
@@ -2905,6 +3460,124 @@ Tradition: Sanatan Dharma | Author: Shoonaya Editorial (Shoonaya editorial team)
 - Devi Kavacham, Markandeya Purana (Durga Saptashati Anga).: "The theological and spiritual attributes of the nine Navadurga forms."
 - Rudra Yamala Tantra; Matsya Sukta Tantra.: "The methodology, mantras, and karmic merits of Kanya / Kumari Puja."
 
+## Navratri 2027: Chaitra (7 April) & Sharad (30 September) Dates
+
+Canonical URL: https://www.shoonaya.com/journal/navratri-2027-dates-chaitra-and-sharad-sadhana
+
+Tradition: Sanatan Dharma | Author: Shoonaya Editorial (Festival & Muhurta Desk)
+
+> Verified opening dates for both seasonal nine-night Devi observances in 2027, Ghatasthapana timing principles, and the nine Navadurga stages.
+
+### Key Takeaways
+- Chaitra (Vasanta) Navratri begins on Wednesday, 7 April 2027.
+- Sharad Navratri begins on Thursday, 30 September 2027 (Ashwin Shukla Pratipada).
+- Ghatasthapana is performed during Pratipada morning (Pratahkaala) or Abhijit Muhurta while avoiding Chitra Nakshatra and Vaidhriti Yoga; check local Ashtami and Navami timings in Shoonaya.
+
+### Practice Guidance: Observing Chaitra & Sharad Navratri Safely
+- Verify your city's exact Ghatasthapana, Abhijit Muhurta, and Ashtami/Navami windows for 7 April and 30 September 2027 in Shoonaya's Calendar.
+- Observe full or Sattvic fruit-and-grain fasts only if you are in good health; anyone who is pregnant, elderly, or managing medical conditions should eat regularly and consult a physician.
+- If keeping an Akhanda Diya or burning incense through the nine nights, place the lamp on a heat-safe tray in a well-ventilated space away from curtains and children.
+- Pair the nine days with Devi Kavacham or Durga Saptashati reading, quiet charity, and Kanya Puja according to your family tradition.
+
+### Primary Scriptural & Archival Citations
+- Published opening dates for Chaitra Navratri (7 Apr 2027) and Sharad Navratri (30 Sep 2027) (read 28 November 2026).: "Shoonaya 2027 Verified Observance Register (observance_occurrences)"
+- Devi Bhagavata Purana, Skandha 3, Chapter 26; Kasinatha Upadhyaya, Dharma Sindhu, Navaratra Prakarana.: "Devi Bhagavata Purana & Dharma Sindhu (Ghatasthapana Rules)"
+- Markandeya Purana (Chapter 91, Verse 10), Narayani Stuti; Devi Kavacham.: "Devi Mahatmya (Durga Saptashati), Chapter 11, Verse 10"
+
+## Nishkama Karma: Acting Wholeheartedly Without Anxiety
+
+Canonical URL: https://www.shoonaya.com/journal/nishkama-karma-acting-without-anxiety-over-results
+
+Tradition: Sanatan Dharma | Author: Shoonaya Editorial (Bhagavad Gita & Dharma Desk)
+
+> What Bhagavad Gita 2.47 actually teaches—separating wholehearted effort from obsessive clinging to outcomes or passive withdrawal.
+
+### Key Takeaways
+- Bhagavad Gita 2.47 consists of four clear bounds: claim to action, no claim to fruit, no fruit-driven motive, and no attachment to inaction.
+- Nishkama Karma is not careless work or low ambition—Gita 2.50 explicitly defines yoga as skill in action ('yogah karmasu kaushalam').
+- In Gita 2.48, Krishna defines yoga as samatva—evenness of mind amid success and failure.
+- Releasing outcome-obsession frees attention for craftsmanship, honesty, and steadiness.
+
+### Practice Guidance: Bringing Nishkama Karma into Daily Work
+- Separate planning from worrying: Use clear goals and checklists to prepare well (kaushalam), then consciously release anxious rehearsals of outcomes you cannot force.
+- Offer the task beforehand (Ishvara-arpana): Before beginning a challenging meeting, study session, or household duty, inwardly dedicate the effort as an offering rather than a personal trophy.
+- Review effort, not just applause: At day's end, ask whether you acted honestly and diligently—not solely whether circumstances went your way.
+- Know when to seek support: Contemplative Gita reflection steadies everyday stress, but persistent, debilitating anxiety or panic warrants care from a qualified physician or mental-health professional.
+
+### Primary Scriptural & Archival Citations
+- Critical Edition / Gita Press Gorakhpur; Swami Gambhirananda (trans.), Bhagavad Gita with the Commentary of Sankaracarya, Advaita Ashrama.: "Bhagavad Gita, Chapter 2 (Sankhya Yoga), Verses 47–51."
+- Swami Chidbhavananda, The Bhagavad Gita, Sri Ramakrishna Tapovanam; S. Radhakrishnan, The Bhagavadgita.: "Samatva (equanimity) and Kaushalam (skill in action) as hallmarks of Karma Yoga."
+
+## Nitnem: The Daily Rhythm of the Five Banis
+
+Canonical URL: https://www.shoonaya.com/journal/nitnem-the-daily-rhythm-of-five-banis
+
+Tradition: Sikh Dharma | Author: Shoonaya Editorial (Gurmat & Contemplative Practice Desk)
+
+> How morning, evening, and bedtime Gurbani anchors every transition of the Sikh day in remembrance and courage.
+
+### Key Takeaways
+- Morning Nitnem balances Guru Nanak Dev Ji's contemplative Japji Sahib and Guru Amar Das Ji's Anand Sahib with Guru Gobind Singh Ji's fearless Jaap Sahib, Tav-Prasad Savaiye, and Chaupai Sahib.
+- Rehras Sahib marks dusk with gratitude after daily work, followed by Ardas.
+- Kirtan Sohila closes the night before sleep with serenity and surrender.
+
+### Practice Guidance: Building a Sustainable Daily Nitnem
+- Start with one anchor window—such as Japji Sahib in the morning or Kirtan Sohila before bed—rather than rushing through all seven Banis without attention.
+- Follow the Sikh Rehat Maryada's gentle guidance: if illness, travel, or urgent caregiving interrupts your morning routine, recite when you recover or find a quiet moment later in the day.
+- Keep your gutka or digital device at comfortable eye level with adequate lighting to avoid neck and eye strain during longer recitations.
+- Pause briefly after Rehras Sahib for a short Ardas of gratitude before shifting into evening family responsibilities.
+
+### Primary Scriptural & Archival Citations
+- Specifies morning Nitnem, evening Sodar Rehras with Ardas, and bedtime Kirtan Sohila.: "SGPC — Sikh Rehat Maryada, Chapter III (Article IV)"
+- Sources for Japji Sahib, Rehras selections, Kirtan Sohila, Anand Sahib, Jaap Sahib, Tav-Prasad Savaiye, and Chaupai Sahib.: "Sri Guru Granth Sahib Ji (Angs 1–13, 917–922) & Sri Dasam Granth"
+
+## Pancha Mahayajna: Five Daily Gratitudes of a Householder
+
+Canonical URL: https://www.shoonaya.com/journal/pancha-mahayajna-five-daily-gratitudes-of-a-householder
+
+Tradition: Sanatan Dharma | Author: Shoonaya Editorial (Smriti & Grihastha Dharma Desk)
+
+> How the Vedic householder transforms ordinary daily acts—study, prayer, remembrance, kindness to creatures, and hospitality—into five sacred offerings.
+
+### Key Takeaways
+- Taittiriya Aranyaka 2.10 and Manusmriti 3.70 define five daily offerings (Mahayajnas) that sustain a balanced householder life.
+- Each Mahayajna translates gratitude into a concrete daily habit: study, reverence, ancestral remembrance, feeding animals, and welcoming guests.
+- Together, they weave ecology, family lineage, and community care directly into ordinary domestic routines.
+
+### Practice Guidance: Weaving the Five Gratitudes into One Day
+- Begin the morning with Brahma and Deva Yajna: spend five quiet minutes reading a verse of scripture and offering gratitude before a lit diya (keep flames in a well-ventilated space, away from curtains, paper, and children).
+- Honor Pitri Yajna by calling an elder or pausing in silent gratitude for the parents and ancestors whose efforts shaped your life.
+- Observe Bhuta Yajna respectfully by leaving clean water for birds or offering pet-safe, unseasoned food to stray animals without littering or harming local wildlife.
+- Practice Manushya Yajna through genuine warmth: offer a visitor, delivery worker, or neighbor a glass of water and unhurried courtesy.
+
+### Primary Scriptural & Archival Citations
+- Enumerates the five continuous daily offerings: Devayajna, Pitriyajna, Bhutayajna, Manushyayajna, and Brahmayajna.: "Taittiriya Aranyaka (Krishna Yajurveda), Prapathaka 2, Anuvaka 10"
+- Defines the concrete householder acts corresponding to each of the five Mahayajnas (adhyapana, tarpana, homa, bali, and atithi-pujana).: "Manusmriti, Adhyaya 3, Verse 70"
+
+## Pitri Rin: Honoring Ancestors Beyond Annual Rituals
+
+Canonical URL: https://www.shoonaya.com/journal/pitri-rin-honoring-ancestors-beyond-annual-rituals
+
+Tradition: Sanatan Dharma | Author: Shoonaya Editorial (Vedic Lineage & Shraddha Desk)
+
+> How the Taittiriya tradition and Garuda Purana frame ancestral debt not as a once-a-year formality, but as daily gratitude, filial care, and ethical continuity.
+
+### Key Takeaways
+- Vedic tradition speaks of three innate debts (Trini Rnani): to the Rishis, to the Devas, and to the Pitris.
+- Taittiriya Upanishad 1.11 joins ancestral duty directly with honoring living parents (Matru Devo Bhava, Pitru Devo Bhava) and preserving family continuity.
+- The Garuda Purana pairs formal Shraddha rites with daily remembrance, water tarpana, and charitable acts offered in ancestors' names.
+
+### Practice Guidance: Simple Ways to Honor Pitri Rin Year-Round
+- Keep a small family archive: record the names, birthplaces, and stories of grandparents and great-grandparents so their memory stays alive for younger relatives.
+- Offer practical seva to living elders—unhurried time, attentive listening, and help with daily or medical needs.
+- On an ancestor's Punya Tithi or during Pitru Paksha, check the sunrise-based lunar tithi for your location in Shoonaya or a local Panchang (following your family's custom) and offer quiet tarpana or donate wholesome food in their memory.
+- If lighting a lamp or incense during remembrance, place it on a heat-safe tray in a well-ventilated room and extinguish it before leaving the area.
+
+### Primary Scriptural & Archival Citations
+- Sets forth the three debts (Rishi, Deva, Pitri) with which a human being is born.: "Krishna Yajurveda, Taittiriya Samhita 6.3.10.5"
+- Exhorts the student not to neglect duties to gods and ancestors, to preserve lineage continuity, and to revere mother and father.: "Taittiriya Upanishad, Shiksha Valli, Anuvaka 11 (1.11.1–2)"
+- Details both daily household obligations (tarpana) and formal Shraddha/Pitri rituals.: "Garuda Purana, Achara Khanda & Preta Khanda"
+
 ## Pitru Paksha & Mahalaya: The Sacred Science of Ancestral Tarpan & Kutapa Kaal
 
 Canonical URL: https://www.shoonaya.com/journal/pitru-paksha-and-mahalaya-ancestral-tarpan-science
@@ -2933,6 +3606,55 @@ Tradition: Sanatan Dharma | Author: Shoonaya Editorial (Shoonaya editorial team)
 - Matsya Purana, Chapters 16–22; Vishnu Purana, Book 3, Chapter 15.: "The subtle functions of black sesame seeds (Kala Til), Kusha grass, and water oblations."
 - Kasinatha Upadhyaya, Dharma Sindhu, Mahalaya Shradha Prakarana.: "The Pancha Bali protocol and universal satiation on Sarvapitri / Mahalaya Amavasya."
 
+## Pradakshina: Walking Clockwise Around the Sacred Center
+
+Canonical URL: https://www.shoonaya.com/journal/pradakshina-why-devotees-walk-clockwise-around-the-sacred
+
+Tradition: Sanatan Dharma | Author: Shoonaya Editorial (Temple Tradition & Pilgrimage Desk)
+
+> Why devotees circumambulate shrines with the right shoulder inward—from deity-specific counts to the half-circle Soma Sutra rule.
+
+### Key Takeaways
+- Pradakshina means keeping the sacred shrine to one's right (clockwise), a traditional gesture of reverence and alignment.
+- Classical worship manuals prescribe distinct counts by deity—such as one around Devi, four around Vishnu, and seven around Surya.
+- At a Shivalingam shrine, devotees perform a half-circle (Ardha-Pradakshina) and turn back before crossing the Soma Sutra outflow channel.
+- At a small home altar, turning clockwise three times in place (Atma-Pradakshina) honors the same spirit when walking room is limited.
+
+### Practice Guidance: Four Steps for Mindful Pradakshina
+- Complete your silent darshan first, then step into the circumambulation path with folded hands or relaxed arms, keeping the sanctum on your right.
+- Walk slowly enough that your breath stays calm; avoid brushing past others, checking your phone, or turning your back awkwardly toward the sanctum.
+- At a Shivalingam, stop respectfully before the Soma Sutra water channel and retrace your arc rather than stepping across the outflow.
+- If you have knee, balance, or mobility limitations—or are practicing at a wall-mounted home mandir—simply stand or sit comfortably and offer three unhurried clockwise turns or a quiet mental Pradakshina.
+
+### Primary Scriptural & Archival Citations
+- Traditional Puja Paddhati & Smriti Compendiums (Pradakshina Vidhi).: "Classical Smriti summary of deity-wise Pradakshina counts ('Ekam chandyam raveh sapta...') and Ardha-Pradakshina for Shiva."
+- Traditional Kshamapana & Pradakshina Stotra ('Yani kani cha papani...'), Nitya Puja Paddhati.: "Recitation chanted during temple, Tulsi, and Atma-Pradakshina."
+- Shaiva Agama & Temple Architecture Paddhati traditions (Ardha-Pradakshina Vidhi).: "Agamic rules regarding the Soma Sutra (Pranala) outflow channel in Shiva temples."
+
+## Pradosh Vrat Calendar 2027: All 21 Verified Dates
+
+Canonical URL: https://www.shoonaya.com/journal/pradosh-vrat-dates-2027-shani-and-som-pradosham
+
+Tradition: Sanatan Dharma | Author: Shoonaya Editorial (Panchang & Vrata Desk)
+
+> Every verified Trayodashi twilight fast of 2027—filterable by weekday archetype, including Shani Pradosham and Soma Pradosham.
+
+### Key Takeaways
+- 21 Pradosh Vrat dates are verified for 2027 from 20 January through 25 December 2027.
+- Four dates fall on Saturday (Shani Pradosham: 31 July, 14 August, 11 December, 25 December) and three on Monday (Soma Pradosham: 19 April, 30 August, 13 September).
+- Pradosha Kaal is anchored to local sunset on Trayodashi—check your city's twilight window in Shoonaya's Panchang.
+
+### Practice Guidance: Observing Pradosh Vrat Mindfully
+- Check your city's exact sunset and Pradosha Kaal window in Shoonaya's Calendar, as twilight times shift across longitudes and timezones.
+- Observe a daytime or partial fruit-and-water fast only if you are in good health; anyone who is pregnant, elderly, or managing diabetes or other medical conditions should eat normally or consult a physician.
+- Bathe before sunset, offer clean water or bilva leaves to a Shiva Linga or altar, and recite the Shiva Pradosha Stotram or 'Om Namah Shivaya' during the twilight window.
+- Light a ghee or sesame oil diya in a well-ventilated space—keeping open flames away from curtains, loose clothing, and children—before taking light Sattvic prasada.
+
+### Primary Scriptural & Archival Citations
+- 21 verified Pradosh Vrat dates published for 2027 (read 28 November 2026).: "Shoonaya 2027 Verified Observance Register (observance_occurrences)"
+- Skanda Purana, Brahma Khanda, Chapter 14; Kamalakara Bhatta, Nirnaya Sindhu, Pariccheda 2.: "Skanda Purana & Nirnaya Sindhu (Pradosha Kaal Definition)"
+- Vishvanatha Daivajna, Vratraj, Pradosha Vrata Vidhi Prakarana.: "Vratraj (Weekday Pradosha Classifications)"
+
 ## Pradosh Vrat: The Sacred Twilight Window for Dissolving Accumulated Karma
 
 Canonical URL: https://www.shoonaya.com/journal/pradosh-vrat-twilight-window-and-shani-pradosham
@@ -2960,6 +3682,28 @@ Tradition: Sanatan Dharma | Author: Shoonaya Editorial (Shoonaya editorial team)
 - Shiva Purana, Rudra Samhita; Suta Samhita, Pradosha Mahatmya.: "The celestial Ananda Tandava dance on Mount Kailash during Trayodashi dusk."
 - Vishvanatha Daivajna, Vratraj, Pradosha Vrata Vidhi Prakarana.: "Planetary remedial classifications of weekday Pradosh vrats (Shani, Bhauma, Soma)."
 - Kamika Agama, Purva Bhaga, Pradosha Vidhi Patala.: "The symbolism and liturgy of Nandi worship during Pradosh Kaal."
+
+## Purnima & Amavasya Calendar 2027: All 23 Verified Lunar Dates
+
+Canonical URL: https://www.shoonaya.com/journal/purnima-and-amavasya-dates-2027-lunar-calendar
+
+Tradition: Sanatan Dharma | Author: Shoonaya Editorial (Panchang & Lunar Calendar Desk)
+
+> Every full moon (Purnima) and new moon (Amavasya) observance in 2027, filterable by lunar phase.
+
+### Key Takeaways
+- 12 Amavasya dates and 11 Purnima Vrat dates are confirmed in Shoonaya's 2027 register.
+- Amavasya anchors ancestral tarpan and quiet reflection; Purnima anchors Satyanarayan Puja, daan, and Guru Purnima.
+- 6 February 2027 (Mauni Amavasya) and 20 February 2027 (Magh Purnima) are also confirmed bathing days at Haridwar Kumbh 2027.
+
+### Practice Guidance: Simple Purnima & Amavasya Observance
+- Confirm the exact sunrise tithi in your city using Shoonaya's Calendar before observing a full-day vrata.
+- On Amavasya mornings, offer simple water tarpan with gratitude for ancestors and keep the morning quiet.
+- On Purnima evenings, recite Satyanarayan katha, Vishnu Sahasranama, or offer food and charity within your means.
+- Any fasting should be adapted to your health; consult a physician if pregnant, elderly, or managing medical conditions.
+
+### Primary Scriptural & Archival Citations
+- 12 Amavasya and 11 Purnima dates published for 2027 (legacy-ujjain profile, read 28 November 2026).: "Shoonaya 2027 Verified Observance Register (observance_occurrences)"
 
 ## Rahu Kaal & Choghadiya: The Mathematical Astronomy of Auspicious & Inauspicious Muhurtas
 
@@ -3017,6 +3761,77 @@ Tradition: Sanatan Dharma | Author: Shoonaya Editorial (Shoonaya editorial team)
 - Chandogya Upanishad, Prapathaka 3 (Madhu Brahmana).: "The metaphysical doctrine of Madhu Vidya and the sun as the external emblem of the indwelling Atman."
 - International Journal of Yoga; Frontiers in Human Neuroscience (Mantra Neurophysiology).: "Autonomic nervous system stabilization and prefrontal cortical alpha synchrony during silent Gayatri Japa."
 
+## Sangat & Pangat: Equality in Sacred Company and Langar
+
+Canonical URL: https://www.shoonaya.com/journal/sangat-and-pangat-equality-in-company-and-langar
+
+Tradition: Sikh Dharma | Author: Shoonaya Editorial (Gurmat & Contemplative Practice Desk)
+
+> How Guru Amar Das Ji's rule of 'Pehlay Pangat, Pachhay Sangat' turned shared meals into a living practice of human dignity.
+
+### Key Takeaways
+- Sangat means gathering around Ik Onkar in shared remembrance, where all voices sit at the same level beneath Sri Guru Granth Sahib Ji.
+- Guru Amar Das Ji institutionalized 'Pehlay Pangat, Pachhay Sangat' at Goindwal Sahib, requiring every visitor—even Emperor Akbar—to dine in the common row before meeting him.
+- Sikh Rehat Maryada (Chapter XII) defines Guru Ka Langar as training in selfless Seva and the active erasure of social hierarchy.
+
+### Practice Guidance: Entering Sangat and Pangat Mindfully
+- Enter a Gurdwara with head covered and shoes left in the shoe room, offering a quiet greeting to the congregation without rushing.
+- In Langar, sit in the Pangat row and take only as much food as you will finish—avoiding waste is an essential mark of respect for the sevaks' labor.
+- If floor seating is painful due to knee, hip, or back conditions, use the chairs or tables provided in most Gurdwaras; dignity and inclusion belong to every body.
+- Volunteer for a simple task afterward—rolling rotis, clearing plates, or washing dishes—while keeping kitchens clean and following basic food-hygiene care.
+
+### Primary Scriptural & Archival Citations
+- Verses on human equality (Guru Nanak Dev Ji, Ang 62), Satsangat (Ang 72), Mata Khivi's Langar (Balwand & Satta, Ang 967), and One Light (Bhagat Kabir Ji, Ang 1349).: "Sri Guru Granth Sahib Ji — Angs 62, 72, 967, and 1349"
+- Articles governing Guru Ka Langar, selfless Seva, and eradication of caste and status distinctions.: "SGPC — Sikh Rehat Maryada, Section Five, Chapter XII"
+
+## Sankalpa: The Art of Sacred Intention in Vedic Ritual
+
+Canonical URL: https://www.shoonaya.com/journal/sankalpa-the-art-of-sacred-intention-in-vedic-ritual
+
+Tradition: Sanatan Dharma | Author: Shoonaya Editorial (Vedic Liturgy & Tradition Desk)
+
+> How the traditional Desha–Kala–Gotra–Karma invocation unites cosmic chronology, sacred geography, and steady inner resolve.
+
+### Key Takeaways
+- A traditional Sankalpa moves from macrocosm to microcosm: cosmic aeon (Kalpa), geographic region (Desha), daily Panchang (Kala), ancestral Gotra, and the specific act (Karma).
+- In the Shukla Yajurveda (Shiva Sankalpa Sukta, Chapter 34), Sankalpa names the training of the wandering mind toward benevolent, dharmic steadiness.
+- Householders who do not know every Sanskrit Samvatsara or Gotra formula can pair Shoonaya's daily Panchang coordinates with a sincere, plain-language intention.
+
+### Practice Guidance: Making a Grounded Daily Sankalpa
+- Prepare a clean seat with a small copper lota or achamani of fresh water; if lighting a ghee diya or dhoop, keep the room well ventilated and place open flames away from drapes and children.
+- Open Shoonaya's daily Panchang to note today's Masa, Paksha, Tithi, Vara, and Nakshatra for your local city.
+- Hold a spoonful of water in your right palm, state your city, name (and Gotra if known), and speak a specific, realistic commitment—such as one mala of japa or mindful restraint in speech.
+- Release the water respectfully onto a small plate or tulsi pot basin, treating your Sankalpa as gentle devotional discipline rather than a harsh or medically unsafe vow—if your Sankalpa includes a fast or vrata, consult a physician if you have medical conditions, are pregnant, or take regular medication.
+
+### Primary Scriptural & Archival Citations
+- Shukla Yajurveda (Vajasaneyi Madhyandina Samhita), Adhyaya 34, Verses 1–6.: "Shiva Sankalpa Sukta (Mantras 1–6)"
+- Kashinatha Upadhyaya, Dharmasindhu, Pariccheda 1–2, Kashi Sanskrit Series.: "Dharmasindhu: Sankalpa Vidhi & Desha-Kala Kirtanam"
+- Mahamahopadhyaya Kamalakara Bhatta, Nirnaya Sindhu, Chowkhamba Sanskrit Series.: "Nirnaya Sindhu: Vrata and Puja Sankalpa Guidelines"
+
+## Sapta Nadi: Why India's Seven Sacred Rivers Are Invoked Daily
+
+Canonical URL: https://www.shoonaya.com/journal/sapta-nadi-why-rivers-are-revered-as-living-mothers
+
+Tradition: Sanatan Dharma | Author: Shoonaya Editorial (Nitya Karma & Sacred Geography Desk)
+
+> How a two-line Sanskrit bathing prayer gathers Ganga, Yamuna, Godavari, Saraswati, Narmada, Sindhu, and Kaveri into every morning vessel of water.
+
+### Key Takeaways
+- The Sapta Nadi invocation (Gange cha Yamune...) is a daily Tirtha-Avahana prayer recited before bathing or preparing puja water.
+- In Sanatan tradition, water is honored symbolically and devotionally as a carrier of sankalpa (sacred intention), transforming routine washing into remembrance.
+- The seven rivers bridge Himalayan basins, Vedic memory (Saraswati), central plateaus, and southern plains into one living landscape.
+- Revering rivers as mothers carries an ethical responsibility to keep local streams and ghats clean and free of waste.
+
+### Practice Guidance: Bringing the Sapta Nadi Prayer Into Daily Life
+- Recite the 'Gange cha Yamune' verse silently before your morning bath or when filling your altar kalash to begin the day with gratitude for water.
+- For any water you sip during achamana or charanamrita, use only clean, safe drinking water; avoid drinking untreated open river water directly due to waterborne health risks.
+- Honor rivers in practice by never discarding plastics, synthetic flowers, or household detergents into lakes, streams, or temple ghats.
+- Use water mindfully at home, treating conservation as daily seva toward the seven sacred mothers.
+
+### Primary Scriptural & Archival Citations
+- Vedic hymn praising the Sindhu, Ganga, Yamuna, Saraswati, and Himalayan tributaries.: "Rigveda, Mandala 10, Hymn 75 (Nadistuti Sukta)"
+- Traditional Puranic and daily-liturgy sources preserving the Tirtha-Avahana / Snana Mantra.: "Narada Purana (Purvabhaga, Snana-vidhi) & Classical Smriti Paddhatis"
+
 ## Seva as Stillness: The Art of Unconditional Presence in Daily Action
 
 Canonical URL: https://www.shoonaya.com/journal/seva-as-stillness-unconditional-presence
@@ -3041,6 +3856,100 @@ Tradition: Sikh Panth | Author: Shoonaya Editorial (Shoonaya editorial team)
 - Canonical Translation & Exegesis, Shiromani Gurdwara Parbandhak Committee: "Sri Guru Granth Sahib: The Living Guru and Eternal Scripture of Sikhism"
 - Journal of Sikh Studies & Inter-Religious Understanding, Vol. 28, 2022: "The Concept of Seva and Haumai in Guru Nanak's Philosophy"
 - Frontiers in Human Neuroscience, 2023: "Altruism, Prosocial Behavior, and Default Mode Network Down-Regulation"
+
+## Shankha & Ghanta: Sacred Sound at the Home Altar
+
+Canonical URL: https://www.shoonaya.com/journal/shankha-and-ghanta-sacred-sound-at-the-home-altar
+
+Tradition: Sanatan Dharma | Author: Shoonaya Editorial (Agama & Temple Liturgy Desk)
+
+> How the conch and ritual bell function in Agamic and Puranic worship to mark sacred thresholds, invoke attention, and honor Nada.
+
+### Key Takeaways
+- In Puranic tradition, the divine conch Panchajanya emerged during Samudra Manthan and symbolizes Dharma and the primordial Pranava (Om).
+- In Agamic puja paddhati, the Ghanta (bell) is sounded at the start of worship to invite divine presence and gather the mind's scattered attention.
+- Traditional bell iconography maps the cosmos onto the instrument: Ananta in the body, Saraswati in the clapper, and Prana in the handle.
+- Sacred sound is respected for its liturgical and contemplative meaning—without making unverified claims about ultrasound, microbes, or brainwaves.
+
+### Practice Guidance: Four Steps for Respectful Sound at Home
+- Keep the Shankha on a clean cloth or brass stand rather than directly on bare floor, and rinse it with fresh water before and after worship.
+- Ring the Ghanta softly and steadily—never harshly or right next to anyone's ears, particularly infants, elders, or sound-sensitive family members.
+- If you blow a Vamavarti Shankha, take an easy, relaxed breath and stop immediately if you feel lightheaded; anyone with asthma, glaucoma, recent surgery, or cardiovascular conditions should avoid forceful blowing and use the gentle Ghanta instead.
+- Recite the Ghanta invocation sloka once at the start of puja, then let the final chime fade completely into silence before beginning mantra recitation.
+
+### Primary Scriptural & Archival Citations
+- Agamic & Smarta Puja Paddhati manuals (Ghanta Puja Sloka: 'Agamartham tu devanam...').: "Traditional invocation verse chanted when ringing the ritual bell at the start of worship."
+- Bhagavata Purana, Skandha 8, Adhyaya 8; Mahabharata, Bhishma Parva (Bhagavad Gita 1.15).: "Emergence of the divine conch Panchajanya during Samudra Manthan and its association with Vishnu."
+- Classical Shaiva and Vaishnava Agama Paddhati literature (Nitya Puja Vidhi).: "Symbolic correspondence of cosmic principles (Ananta, Saraswati, Prana) with temple bell ritual."
+
+## Shri Rudrashtakam: Goswami Tulsidas's Hymn of Surrender
+
+Canonical URL: https://www.shoonaya.com/journal/rudrashtakam-tulsidas-hymn-of-surrender-to-shiva
+
+Tradition: Sanatan Dharma | Author: Shoonaya Editorial (Bhakti & Shaiva Literature Desk)
+
+> Set within the Uttara Kanda of the Ramcharitmanas, these eight Sanskrit verses move from cosmic awe to humble sharanagati before Shiva.
+
+### Key Takeaways
+- Composed in Sanskrit within the Awadhi Shri Ramcharitmanas (Uttara Kanda), recounted by Kakabhushundi.
+- Written in the rhythmic Bhujangaprayata meter (eight stanzas), gliding like a flowing mountain stream.
+- Moves deliberately from formless Absolute (Nirguna) to the compassionate form of Shiva, ending in pure surrender.
+
+### Practice Guidance: Chanting Shri Rudrashtakam Mindfully
+- Recite in the calm of Monday morning, Maha Shivaratri, or Pradosha twilight (confirming tithi and local dusk timing via your local Panchang), sitting comfortably with steady breath.
+- If offering a ghee diya, incense, or camphor during Shiva worship, ensure proper room ventilation and keep open flames away from fabrics.
+- Focus on the closing confession in Verse 8 ('Na janami yogam...'): sincerity matters more than elaborate ritual or perfect speed.
+- Seek Rudrashtakam for spiritual solace and steadiness during hardship, alongside—never in place of—medical or mental-health care when needed.
+
+### Primary Scriptural & Archival Citations
+- Goswami Tulsidas, Shri Ramcharitmanas, Uttara Kanda (Chhanda following Doha 107), Gita Press Gorakhpur.: "Shri Rudrashtakam within Kakabhushundi's narrative in the Uttara Kanda."
+- Pingala Chhanda Shastra & Sanskrit Stotra prosody tradition.: "Classical prosody of the Bhujangaprayata meter (four yagana feet per pada)."
+- Shoonaya Shaiva Archive (`src/lib/data/shiva-purana.ts`, shiva-rudrashtakam-1 to 8).: "Full Sanskrit verses, transliteration, and translations in Shoonaya's Shaiva library."
+
+## Sikh Calendar 2027: Gurpurabs, Baisakhi & Shaheedi Diwas Dates
+
+Canonical URL: https://www.shoonaya.com/journal/sikh-gurpurab-and-khalsa-calendar-2027
+
+Tradition: Sikh Dharma | Author: Shoonaya Editorial (Multi-Tradition Calendar Desk)
+
+> All 9 confirmed Sikh observances of 2027—from Guru Gobind Singh Gurpurab and Baisakhi to Bandhi Chhor Divas and Guru Nanak Gurpurab.
+
+### Key Takeaways
+- 9 major Sikh observances are confirmed in Shoonaya's 2027 register.
+- Baisakhi (Khalsa Sajna Diwas) falls on Wednesday, 14 April 2027.
+- Guru Nanak Dev Ji's Gurpurab falls on Saturday, 13 November 2027, following Bandhi Chhor Divas on 28 October 2027.
+
+### Practice Guidance: Observing Gurpurabs & Shaheedi Days
+- Begin Gurpurab mornings with Japji Sahib and quiet Naam Simran before joining Sangat at your local Gurdwara.
+- Participate in Nishkam Seva—such as Langar preparation or Chhabeel seva on Guru Arjan Dev Ji's Shaheedi Diwas—with humility.
+- Check your local Gurdwara calendar if they follow a specific Nanakshahi edition for regional variations.
+
+### Primary Scriptural & Archival Citations
+- 9 Sikh observances published for 2027 (read 28 November 2026).: "Shoonaya 2027 Verified Observance Register (observance_occurrences)"
+
+## Sri Harmandir Sahib: Four Doors Open to Every Direction
+
+Canonical URL: https://www.shoonaya.com/journal/harmandir-sahib-four-doors-open-to-every-direction
+
+Tradition: Sikh Dharma | Author: Shoonaya Editorial (Sikh Heritage & Gurbani Traditions Desk)
+
+> How Amritsar's central Sikh sanctuary expresses humility and universal welcome through four cardinal entrances, a sunken sarovar, and continuous Gurbani kirtan.
+
+### Key Takeaways
+- Guru Ram Das Ji excavated the Amrit Sarovar in 1577, establishing Ramdaspur (modern Amritsar) as a center of spiritual gathering and seva.
+- Guru Arjan Dev Ji initiated the construction of Sri Harmandir Sahib (foundation laid January 1589) with four doors welcoming people of all castes, faiths, and backgrounds.
+- Unlike raised monuments, visitors descend steps toward the shrine—an architectural teaching that spiritual insight begins with humility.
+- On 1 September 1604, the Adi Granth was installed inside Sri Harmandir Sahib with Baba Buddha Ji appointed as its first Granthi.
+
+### Practice Guidance: Entering a Gurdwara with Humility and Care
+- Cover your head respectfully, remove shoes at the joda ghar, and wash your hands and feet before stepping onto the marble parikrama.
+- Walk mindfully on wet marble steps around the Amrit Sarovar, which can become slippery, especially early in the morning or during rain.
+- Sit quietly in the Darbar Hall to listen to Gurbani kirtan, observing local rules against photography inside the sanctum.
+- Join Guru Ka Langar seated together in Pangat (equal rows), checking with volunteers if you have food allergies such as dairy, wheat, or nuts.
+
+### Primary Scriptural & Archival Citations
+- Guru Arjan Dev Ji's hymn celebrating Ramdaspur and the Amrit Sarovar ('Dithey sabhe thav nahi tudh jehiya').: "Sri Guru Granth Sahib Ji, Ang 1362 (Phunhay, Mahalla 5)"
+- Official archival chronology of Sri Harmandir Sahib, Guru Ram Das Ji (1577), Guru Arjan Dev Ji (1589, 1604), and Maharaja Ranjit Singh (c. 1830).: "Shiromani Gurdwara Parbandhak Committee (SGPC) Historical Records"
 
 ## Sri Krishna Janmashtami: Ashtami Tithi vs. Rohini Nakshatra & The Smarta-Vaishnava Split
 
@@ -3069,6 +3978,104 @@ Tradition: Sanatan Dharma | Author: Shoonaya Editorial (Shoonaya editorial team)
 - Sanatana Goswami, Hari Bhakti Vilasa, Vilasa 15 (Janmashtami Prakarana).: "The Vaishnava injunction against Saptami-Viddha Ashtami and the prioritization of Rohini Nakshatra."
 - Srimad Bhagavatam, Canto 10, Chapter 3 (Birth of Lord Krishna).: "The scriptural narrative of Sri Krishna's divine advent in the prison house of Mathura."
 - Bhavishya Purana, Uttara Parva; Agni Purana, Chapter 183.: "The definition and supreme spiritual merits of Jayanti Yoga."
+
+## Sthitaprajna: The Bhagavad Gita Portrait of a Steady Mind
+
+Canonical URL: https://www.shoonaya.com/journal/sthitaprajna-the-gita-portrait-of-a-steady-mind
+
+Tradition: Sanatan Dharma | Author: Shoonaya Editorial (Bhagavad Gita & Dharma Desk)
+
+> In verses 2.54–72, Arjuna asks how an inwardly steady person actually speaks, sits, and walks—and Krishna answers with practical psychology.
+
+### Key Takeaways
+- In Gita 2.54, Arjuna asks four concrete questions: how a Sthitaprajna speaks, sits, moves in the world, and rests in contemplation.
+- Krishna defines steadiness not as emotional numbness, but as contentment within the Self and freedom from being swept away by highs and lows (2.55–57).
+- Verses 2.62–63 trace the exact eight-step chain by which obsessive brooding escalates into anger, delusion, and loss of judgment.
+- Verses 2.58 and 2.70 offer two vivid images: the tortoise withdrawing its senses at will, and the ocean remaining full and still as rivers flow in.
+
+### Practice Guidance: Cultivating Sthitaprajna Steadiness
+- Interrupt the 2.62 chain early: Notice the first moment your mind repeatedly replays a slight or craving (sanga), and pause for three slow, unhurried breaths before speaking or typing.
+- Practice deliberate sensory rest: Like the tortoise in 2.58, step away from screens for 15 minutes daily—keeping eyes soft and posture comfortable—without forcing rigid stillness.
+- Watch speech during friction: Honor Arjuna's question ('kim prabhasheta'—how do they speak?) by choosing measured, truthful words when irritated rather than sharp retorts.
+- Honor clinical care when needed: Gita contemplation nurtures emotional resilience, yet persistent insomnia, severe mood shifts, or panic are health matters that deserve a doctor or licensed counselor.
+
+### Primary Scriptural & Archival Citations
+- Gita Press Gorakhpur; Swami Gambhirananda (trans.), Bhagavad Gita with the Commentary of Sankaracarya, Advaita Ashrama.: "Bhagavad Gita, Chapter 2 (Sankhya Yoga), Verses 54–72 (Sthitaprajna-lakshanam)."
+- Swami Chinmayananda, The Holy Geeta, Central Chinmaya Mission Trust; S. Radhakrishnan, The Bhagavadgita.: "Traditional exposition of the eight-stage escalation of attachment and anger (verses 2.62–63)."
+
+## Svadharma: Discerning Your Own Duty Without Comparison
+
+Canonical URL: https://www.shoonaya.com/journal/svadharma-discerning-your-duty-without-comparison
+
+Tradition: Sanatan Dharma | Author: Shoonaya Editorial (Bhagavad Gita & Dharma Desk)
+
+> Why Bhagavad Gita 3.35 and 18.47 urge us to walk our own imperfect, authentic path rather than imitating someone else's applauded role.
+
+### Key Takeaways
+- Krishna repeats the exact opening half-verse in Gita 3.35 and 18.47—framing the entire Gita's teaching on action with a call to honor Svadharma.
+- Svadharma is shaped by one's innate temperament (svabhava) and real-life responsibilities, not social prestige or imitation.
+- Imitating another's glittering path (paradharma) looks polished from outside yet creates chronic anxiety and inner alienation ('bhayavahah').
+- In 18.45–46, ordinary work done faithfully in alignment with one's nature becomes an act of worship.
+
+### Practice Guidance: Discerning Your Svadharma Without Comparison
+- Audit inherited expectations: Write down three responsibilities you currently carry and distinguish which ones belong genuinely to your life stage and temperament versus pure status-chasing.
+- Accept the 'smoke around the fire' (18.48): Identify one imperfection in your current work or family duty and commit to steady, honest craft rather than waiting for an idealized role.
+- Practice Gita 18.46 silently: Begin your main daily task by mentally offering your skill in service of others rather than comparing your progress against peers.
+- Seek grounded counsel for major transitions: While Gita reflection clarifies inner values, major health, financial, or career decisions—and persistent distress—benefit from trusted elders or qualified professionals.
+
+### Primary Scriptural & Archival Citations
+- Gita Press Gorakhpur; Swami Gambhirananda (trans.), Bhagavad Gita with the Commentary of Sankaracarya, Advaita Ashrama.: "Bhagavad Gita, Chapter 3 (Karma Yoga), Verse 35, and Chapter 18 (Moksha Sanyasa Yoga), Verses 45–48."
+- S. Radhakrishnan, The Bhagavadgita, HarperCollins; Swami Chidbhavananda, The Bhagavad Gita, Sri Ramakrishna Tapovanam.: "Svabhava-niyata karma (action consonant with one's own nature) and worship through svakarma."
+
+## The 2027 Sacred Calendar: Verified Hindu, Sikh, and Jain Observance Dates
+
+Canonical URL: https://www.shoonaya.com/journal/2027-hindu-sikh-jain-festival-calendar-verified-dates
+
+Tradition: Sanatan, Sikh & Jain | Author: Shoonaya Editorial (Calendar Governance & Traditions Desk)
+
+> A scannable guide to the confirmed major observances of 2027—filterable by tradition and anchored to Shoonaya's verified calendar register.
+
+### Key Takeaways
+- Only verified, published 2027 dates from Shoonaya's observance register are listed; disputed dates (such as Janmashtami 2027) remain withheld until council resolution.
+- Lunar observances follow Udaya Tithi (sunrise) or specific muhurta windows (Nishita Kaal, Pradosha), which can shift by one day outside India.
+- Solar and Nanakshahi/Punjabi milestones—Makar Sankranti (14 January 2027) and Baisakhi (14 April 2027)—anchor the solar year.
+- Two Kumbh gatherings also fall in 2027 at Haridwar and Nashik–Trimbakeshwar.
+
+### Practice Guidance: Preparing Your 2027 Sadhana Calendar
+- Check your local city and calendar profile (Amanta or Purnimanta) in Shoonaya's Calendar tab, as tithi boundaries can shift by one day outside India.
+- For fasting observances such as Ekadashi, Maha Shivaratri, and Karva Chauth, observe full or partial fasts only if you are in good health; anyone who is pregnant, elderly, or managing medical conditions should adapt the vrata with food and water or consult a physician.
+- Mark key Sankalpa mornings—such as Makar Sankranti (14 January), Baisakhi (14 April), and Guru Purnima (18 July)—for daan, scripture reading, and family remembrance.
+- Watch for council updates on disputed 2027 observances (such as Janmashtami) inside the Shoonaya Calendar before finalizing travel or community bookings.
+
+### Primary Scriptural & Archival Citations
+- Published 2027 occurrences (legacy-ujjain and north_indian_purnimanta profiles), verified in Supabase observance_occurrences on 28 November 2026.: "Shoonaya 2027 Verified Observance Register (observance_occurrences)"
+- packages/dharma-rules/src/melas/mela-schedule.json (Haridwar Kumbh 2027 and Nashik–Trimbakeshwar Simhastha 2027).: "Kumbh 2027 Official Bathing Schedules"
+- Veda Vyasa, Mahabharata, Adi Parva (Anukramanika Parva).: "Mahabharata, Adi Parva (Reflection on Time)"
+
+## The 27 Nakshatras: How Lunar Mansions Shape Daily Panchang
+
+Canonical URL: https://www.shoonaya.com/journal/nakshatras-the-27-lunar-mansions-in-daily-life
+
+Tradition: Sanatan Dharma | Author: Shoonaya Editorial (Panchang & Astrometry Desk)
+
+> From Ashwini to Revati: how the Moon's 13°20′ sidereal star-segments anchor Vedic astronomy, presiding deities, and daily observance.
+
+### Key Takeaways
+- Each Nakshatra spans exactly 13°20′ (1/27th) of the 360° sidereal ecliptic along the Moon's orbital path.
+- The Moon completes one sidereal circuit against the fixed stars in roughly 27.3 days, spending about one day in each Nakshatra.
+- Early Vedic texts such as the Taittiriya Brahmana and Atharva Veda list 28 asterisms (including Abhijit) beginning with Krittika, while classical Panchangs standardize 27 equal divisions from Ashwini to Revati.
+
+### Practice Guidance: Using Nakshatra Awareness in Daily Practice
+- Check the active Nakshatra and its ending timestamp (Upto) for your local city in Shoonaya's daily Panchang, as Nakshatra boundaries do not align with midnight.
+- Read the Nakshatra's traditional deity as a contemplative theme—such as remembering the Pitris during Magha or dedicating scriptural listening on Shravana.
+- Use Muhurta classifications gently for optional milestones and ceremonies; never delay urgent medical care, daily duties (Nitya Karma), or compassionate action because of a star-class label.
+- Observe traditional vows or fasting associated with a Nakshatra only if your health permits, consulting a qualified physician if you manage chronic conditions or take regular medication.
+
+### Primary Scriptural & Archival Citations
+- Krishna Yajurveda, Taittiriya Brahmana, Kanda 3, Prapathaka 1 (3.1.1–3.1.5).: "Nakshatra Suktam: The 28 Lunar Mansions and Presiding Devatas"
+- Traditional Vedic hymn enumerating the twenty-eight lunar asterisms beginning with Krittika.: "Atharva Veda Samhita (Shaunaka), Book 19, Hymn 7 (28 Nakshatras)"
+- Translated by Rev. Ebenezer Burgess & William Dwight Whitney, Motilal Banarsidass, Chapter 1 & Chapter 8.: "Surya Siddhanta: Sidereal Time and Nakshatra Divisions"
+- Daivajna Rama (Rama Daivajna), Nakshatra Prakarana; Positional Astronomy Centre, Rashtriya Panchang (Lahiri Ayanamsha).: "Muhurta Chintamani: Sapta Nakshatra Vargikaran (Sevenfold Classification)"
 
 ## The Alchemy of the Name: Neurological and Spiritual Dimensions of Japa
 
@@ -3148,6 +4155,127 @@ Tradition: Sanatan Dharma | Author: Shoonaya Editorial (Shoonaya editorial team)
 - Kamalakara Bhatta, Nirnaya Sindhu, Pariccheda 2 (Kala Prakarana); Kasinatha Upadhyaya, Dharma Sindhu.: "Resolution of irregular tithi boundaries (Kshaya, Vriddhi, and Arunodaya Viddha) across regional horizons."
 - Surya Siddhanta, Spashtadhikara (Calculation of True Planetary Longitudes).: "Positional astronomical determination of lunar-solar elongation and local civil sunrise."
 
+## The Ethics of Daan: Sattvic Giving Without Pride
+
+Canonical URL: https://www.shoonaya.com/journal/daan-sattvic-giving-without-expectation-or-pride
+
+Tradition: Sanatan Dharma | Author: Shoonaya Editorial (Gita & Dharmic Ethics Desk)
+
+> In Bhagavad Gita 17.20–22, generosity is weighed not by the size of the gift, but by the giver's motive, timing, and humility.
+
+### Key Takeaways
+- Bhagavad Gita 17.20–22 classifies daan by the three gunas: Sattva, Rajas, and Tamas.
+- Sattvic giving rests on four pillars: no expectation of return (anupakarine), right place (desha), right time (kala), and worthy recipient (patra).
+- Rajasic giving seeks reward or fame, while Tamasic giving insults the recipient or disregards context.
+
+### Practice Guidance: Practicing Sattvic Daan Today
+- Give anonymously where possible so the act stays free of social display and expectation of praise.
+- Match the gift to real need (desha, kala, patra): vet community kitchens, shelters, or educational funds rather than giving leftovers or unusable items.
+- When donating food (anna-daan), offer only fresh, hygienically prepared items and label common allergens clearly—never donate expired or spoiled food.
+- Preserve the recipient's dignity: offer with courtesy and gratitude for the opportunity to serve, not condescension.
+
+### Primary Scriptural & Archival Citations
+- Defines Sattvic, Rajasic, and Tamasic daan according to motive, respect, time, place, and recipient.: "Bhagavad Gita, Chapter 17 (Shraddhatraya-Vibhaga Yoga), Verses 20–22"
+
+## The Five Limbs of Panchang: Tithi, Vara, Nakshatra, Yoga & Karana
+
+Canonical URL: https://www.shoonaya.com/journal/panchanga-tithi-vara-nakshatra-yoga-karana-explained
+
+Tradition: Sanatan Dharma | Author: Shoonaya Editorial (Panchang & Astrometry Desk)
+
+> A clear, practical primer on how the five astronomical coordinates of a daily Hindu almanac work together—and how to read them in seconds.
+
+### Key Takeaways
+- Tithi (12° Moon–Sun arc) and Karana (6° half-tithi) track the changing angular separation between Moon and Sun.
+- Vara is the solar weekday running from local sunrise to the next sunrise, while Nakshatra tracks the Moon's 13°20′ sidereal star-sector.
+- Yoga adds the sidereal longitudes of the Sun and Moon into 27 divisions, completing the five coordinates (Pancha-Anga) of traditional timekeeping.
+
+### Practice Guidance: How to Read a Daily Panchang in Under a Minute
+- Confirm your local city in Shoonaya so sunrise, sunset, and all five limb transition times match your geographic horizon.
+- Read Vara and Tithi first to identify today's sunrise-anchored observance (Udaya Tithi) and whether it falls in Shukla (waxing) or Krishna (waning) Paksha.
+- Note the active Nakshatra, Yoga, and Karana when reciting a daily Sankalpa or scheduling an optional milestone, while keeping daily duties unhurried.
+- Treat Panchang fasting or vrata cues as voluntary spiritual discipline—never skip prescribed medication or undertake strict fasts without medical guidance if you are pregnant, elderly, or managing an illness.
+
+### Primary Scriptural & Archival Citations
+- Translated by Rev. Ebenezer Burgess & William Dwight Whitney, Motilal Banarsidass, Chapters 1 & 14.: "Surya Siddhanta: A Text-Book of Hindu Astronomy"
+- Positional Astronomy Centre, India Meteorological Department, Ministry of Earth Sciences, Kolkata.: "The Indian Ephemeris & Rashtriya Panchang (Chitra Paksha / Lahiri Ayanamsha)"
+- Traditional Jyotisha and Dharmashastra definitions of Tithi, Vara, Nakshatra, Yoga, and Karana.: "Muhurta Chintamani & Dharmasindhu"
+
+## The Four Brahmaviharas: Metta, Karuna, Mudita & Upekkha
+
+Canonical URL: https://www.shoonaya.com/journal/brahmaviharas-cultivating-compassion-and-sympathetic-joy
+
+Tradition: Buddhist | Author: Shoonaya Editorial (Buddhist & Contemplative Traditions Desk)
+
+> How the Pali Canon and Buddhaghosa's Visuddhimagga train the four sublime abodes—and warn against their subtle counterfeits.
+
+### Key Takeaways
+- The Pali Canon presents the Brahmaviharas ('sublime abodes' or 'immeasurables') as intentional heart-trainings radiated in all directions.
+- Metta (goodwill), Karuna (compassion), and Mudita (sympathetic joy) are stabilized by Upekkha (equanimity), preventing emotional burnout.
+- In Visuddhimagga Chapter IX, Buddhaghosa distinguishes each virtue's 'far enemy' (obvious opposite) from its 'near enemy' (a convincing counterfeit).
+- Spotting near enemies—such as possessive attachment posing as love, or cold indifference posing as equanimity—keeps practice honest.
+
+### Practice Guidance: Cultivating the Sublime Abodes Gradually
+- Begin with someone easy to appreciate—a benefactor, friend, or yourself—using simple phrases ('May you be safe, peaceful, and well') before extending outward to neutral or difficult people.
+- Watch gently for 'near enemies': if compassion feels like drowning in helplessness, or equanimity feels like numbness, pause and return to warmth or grounding.
+- Pair Karuna with clear personal boundaries; caring for suffering beings does not require abandoning rest or sustainable limits.
+- Treat contemplation as inner cultivation alongside—never instead of—medical or psychological care if navigating acute grief, depression, or trauma.
+
+### Primary Scriptural & Archival Citations
+- Translated by Thanissaro Bhikkhu, Access to Insight (accesstoinsight.org).: "Karaṇīya Mettā Sutta (Sutta Nipāta 1.8 / Khuddakapāṭha 9)"
+- In The Long Discourses of the Buddha, translated by Maurice Walshe, Wisdom Publications, 1995.: "Tevijja Sutta (Dīgha Nikāya 13)"
+- Chapter IX (Brahmavihāra-niddesa); translated by Bhikkhu Ñāṇamoli, Buddhist Publication Society.: "Visuddhimagga (The Path of Purification) by Ācariya Buddhaghosa"
+
+## The Four Dhams: Badrinath, Dwarka, Puri & Rameswaram
+
+Canonical URL: https://www.shoonaya.com/journal/char-dham-badrinath-dwarka-puri-rameswaram-explained
+
+Tradition: Sanatan Dharma | Author: Shoonaya Editorial (Advaita & Pilgrimage Traditions Desk)
+
+> How Adi Shankaracharya's four cardinal spiritual centers unite Himalayan, coastal, Vaishnava, Shaiva, and Advaita traditions into a single sacred circuit.
+
+### Key Takeaways
+- The classical Bada Char Dham pairs four cardinal pilgrimage centers—Badrinath, Puri, Rameswaram, and Dwarka—across the four compass points of India.
+- Advaita tradition links this circuit with Adi Shankaracharya's four cardinal Mathas (Jyotirmath, Govardhana, Sringeri, and Dwarka Sharada Peetham).
+- Each Peetham is traditionally entrusted with one of the four Vedas and one Upanishadic Mahavakya (Great Saying).
+- The national Char Dham circuit is distinct from Uttarakhand's regional Chota Char Dham (Yamunotri, Gangotri, Kedarnath, and Badrinath).
+
+### Practice Guidance: Approaching the Char Dham Ethos
+- Learn the distinct temple protocols of each Dham—Vaishnava, Shaiva, and coastal or Himalayan customs—before your visit so your darshan is respectful and unhurried.
+- For high-altitude Badrinath (over 3,100 m), build in gradual acclimatization days, stay well hydrated, and consult a physician beforehand if you have cardiovascular, blood-pressure, or respiratory conditions.
+- Observe dress codes, mobile-free sanctum rules, and queue discipline gently, recognizing pilgrimage as tapasya (patient discipline) rather than tourism.
+- Reflect on one Upanishadic Mahavakya in your daily meditation even when travel is not possible; the Char Dham invites inner unity as much as outer travel.
+
+### Primary Scriptural & Archival Citations
+- Classical Advaita monastic charter detailing the four cardinal Amnaya Mathas, their Vedas, and Mahavakyas.: "Mathamnaya Mahanushasanam"
+- Principal Upanishadic sources of the Mahavakyas Tat Tvam Asi and Aham Brahmasmi.: "Chandogya Upanishad (6.8.7) & Brihadaranyaka Upanishad (1.4.10)"
+- Principal Upanishadic sources of Ayam Atma Brahma and Prajnanam Brahma.: "Mandukya Upanishad (1.2) & Aitareya Upanishad (3.1.3)"
+
+## The Gayatri Mantra: Meaning, Meter & Contemplative Practice
+
+Canonical URL: https://www.shoonaya.com/journal/gayatri-mantra-meaning-meter-and-contemplative-practice
+
+Tradition: Sanatan Dharma | Author: Shoonaya Editorial (Vedic Liturgy & Contemplative Desk)
+
+> How Rigveda 3.62.10—set in the 24-syllable Gayatri meter and revealed to Rishi Vishwamitra—anchors daily Sandhya contemplation.
+
+### Key Takeaways
+- Rigveda 3.62.10 is envisioned by Rishi Vishwamitra and addressed to Savitr, the radiant creative impulse behind solar light.
+- Its poetic meter (Gayatri chandas) contains 24 syllables arranged as three lines (padas) of eight syllables each.
+- In Sandhyavandanam, the mantra is traditionally accompanied by the Vyahritis (Bhuh, Bhuvah, Svah) and Pranava (Om).
+- Unlike petitions for material gain, the mantra asks solely that our discernment and intellect (dhi) be illumined.
+
+### Practice Guidance: Four Steps for Contemplative Gayatri Practice
+- Choose a quiet twilight window—ideally near dawn (facing East) or dusk (facing West or North) after washing hands and face.
+- Sit with an upright, relaxed spine and take three slow, natural breaths without forcing or straining breath retention—skip prolonged kumbhaka if you experience dizziness, hypertension, or respiratory discomfort.
+- Recite the mantra slowly in three measured phrases—either softly aloud or silently in the mind—keeping attention on the prayer for clear discernment rather than speed.
+- Close with half a minute of unhurried silence before returning to daily duties.
+
+### Primary Scriptural & Archival Citations
+- Rigveda Samhita, Mandala 3, Sukta 62, Mantra 10 (Rishi Vishwamitra).: "Original hymn to Savitr in Gayatri meter (24 syllables, three eight-syllable padas)."
+- Chandogya Upanishad 3.12; Brihadaranyaka Upanishad 5.14.: "Metaphysical contemplation on Gayatri and its link to the inner light of consciousness."
+- Manu Smriti, Adhyaya 2, Verses 85–87 and 101–108.: "Traditional Sandhya twilight timing and the three acoustic tiers of Japa."
+
 ## The Global Tithi Discrepancy: Why Hindu Festivals Fall on Different Days in New York, London, and New Delhi
 
 Canonical URL: https://www.shoonaya.com/journal/the-global-tithi-discrepancy-astronomy-and-timezones
@@ -3186,7 +4314,7 @@ Tradition: Sanatan Dharma | Author: Shoonaya Editorial (Shoonaya editorial team)
 ### Key Takeaways
 - The 40-Verse Structure: Authored in the 16th century by Goswami Tulsidas in sacred Awadhi, the hymn comprises two opening Dohas (cleansing the mirror of the mind), forty Chaupais (four-line rhymed quatrains in strict 16-matra meter), and one closing Doha.
 - The Planetary Covenant of Shani (Saturn): In Pauranic tradition, when Hanuman freed Shani Deva from Ravana's subterranean prison in Lanka, Shani granted an eternal blessing: no devotee who takes refuge in Sri Hanuman shall ever be tormented by Saturn's malefic gaze (Sade Sati or Dhaiya).
-- Rahu & Ketu Phobia Dissolution: Verse 24 ('Bhoot pishach nikat nahi aavai...') specifically neutralizes the shadowy, paranoid psychological afflictions ruled by Rahu and Ketu, including panic disorders, sleep paralysis, and existential dread.
+- Rahu & Ketu Phobia Dissolution: Verse 24 ('Bhoot pishach nikat nahi aavai...') is traditionally recited for courage against the fear, dread, and disquiet astrologically associated with Rahu and Ketu. This is a devotional practice for fear and dread, not a treatment for panic disorder or sleep paralysis -- those are real conditions that warrant a doctor or mental-health professional.
 - Neuro-Acoustic Entrainment: The unbroken, rhythmic 16-matra Chaupai meter operates as an acoustic metronome. Chanting it at a moderate pace naturally decelerates breathing to 5 to 6 breaths per minute, elevating Heart Rate Variability (HRV) and stabilizing vagal nerve tone.
 - The 100-Recitation Protocol (Sat Baar): Verse 38 ('Jo sat bar path kare koi, chhootahi bandi maha sukh hoi') establishes the traditional remedial discipline of 100 recitations for resolving insurmountable legal, physical, or karmic bondage.
 
@@ -3201,7 +4329,7 @@ Tradition: Sanatan Dharma | Author: Shoonaya Editorial (Shoonaya editorial team)
 - Goswami Tulsidas, Vinaya Patrika & Hanuman Bahuk; Gita Press Commentary.: "The composition and spiritual covenant of the Sri Hanuman Chalisa by Goswami Tulsidas."
 - Skanda Purana, Avantya Khanda; Parashara Smriti.: "Shani Deva's liberation by Hanuman and the eternal astrological covenant for Saturn-afflicted devotees."
 - Valmiki Ramayana, Sundara Kanda, Sargas 1–15.: "The Sundara Kanda pastimes of Hanuman crossing the ocean and overcoming the Rakshasa entities."
-- International Journal of Psychophysiology; Frontiers in Psychology (Vocal Prosody Studies).: "Heart Rate Variability (HRV), resonant frequency breathing (0.1 Hz), and acoustic entrainment in Vedic metric chanting."
+- Lehrer PM, Gevirtz R. Heart rate variability biofeedback: how and why does it work? Frontiers in Psychology. 2014;5:756. See also Bernardi L, et al. BMJ. 2001;323(7327):1446-1449.: "Resonance-frequency breathing (around six breaths per minute, ~0.1 Hz) strengthens baroreflex gain and is a well-studied mechanism for heart-rate-variability biofeedback; rhythmic prayer/mantra recitation has been shown to produce a similar breathing rate and autonomic effect."
 
 ## The Rhythm of Sacred Time: Understanding the Panchang Beyond Astrology
 
@@ -3255,6 +4383,30 @@ Tradition: Sanatan Dharma | Author: Shoonaya Editorial (Shoonaya editorial team)
 - Surya Siddhanta, Madhyamadhikara, Shlokas 11–14; Skanda Purana, Brahma Khanda, Chapter 7.: "Division of day and night into thirty Muhurtas and the 14th Muhurta attributes."
 - Journal of Pineal Research.: "Chronobiological studies on pre-dawn melatonin taper and cortisol awakening response (CAR)."
 
+## The Twelve Jyotirlingas: Sacred Geography of Shiva Devotion
+
+Canonical URL: https://www.shoonaya.com/journal/twelve-jyotirlingas-sacred-geography-of-shiva-devotion
+
+Tradition: Sanatan Dharma | Author: Shoonaya Editorial (Puranic Traditions & Pilgrimage Desk)
+
+> How the Shiva Purana's Kotirudra Samhita and the Dwadasha Jyotirlinga Stotra weave twelve temples across India into one contemplative map of light.
+
+### Key Takeaways
+- In the Shiva Purana (Kotirudra Samhita, Chapters 14–33), Jyotirlingas are revered as self-manifest pillars of infinite light (Jyoti).
+- Reciting the Dwadasha Jyotirlinga Smaranam morning and evening turns distant shrines into an inward daily pilgrimage.
+- The twelve shrines span coastal, riverine, forest, and high-Himalayan landscapes across western, central, northern, eastern, and southern India.
+- Some traditional site identifications—such as Vaidyanath and Bhimashankar—carry regional lineages honored across multiple states.
+
+### Practice Guidance: Honoring the Jyotirlinga Tradition
+- Recite the four verses of the Dwadasha Jyotirlinga Smaranam quietly after your morning or evening bath as a contemplative remembrance.
+- If applying sacred vibhuti (bhasma) on the forehead, use a small pinch externally from clean, pure sources; avoid inhaling loose ash dust or ingesting unverified ash preparations.
+- When planning high-altitude or physically demanding yatras such as Kedarnath, obtain medical clearance if you have heart or respiratory conditions, acclimatize gradually, and carry warm layers.
+- Approach temple queues and abhishekam darshan with patience, treating fellow pilgrims with quiet courtesy.
+
+### Primary Scriptural & Archival Citations
+- Classical Puranic narration of the twelve Jyotirlingas and their origins (Dwadasha Jyotirlinga Mahatmya).: "Shiva Purana, Kotirudra Samhita (Chapters 1 & 14–33)"
+- Traditional four-verse Sanskrit hymn enumerating the twelve Jyotirlingas for morning and evening recitation.: "Dwadasha Jyotirlinga Smaranam (Stotra)"
+
 ## Tulsi Seva: Classical Shastric Rules for Watering, Touching, and Plucking
 
 Canonical URL: https://www.shoonaya.com/journal/tulsi-seva-shastric-rules-for-watering-and-plucking
@@ -3268,7 +4420,7 @@ Tradition: Sanatan Dharma | Author: Shoonaya Editorial (Shoonaya editorial team)
 - The Non-Plucking Days: The Padma Purana and Hari Bhakti Vilasa strictly forbid plucking Tulsi leaves on Sundays (Ravivara), Tuesdays (Bhaumavara), Ekadashi, Dwadashi, Sankranti days, and during solar or lunar eclipses.
 - The Nocturnal Sanctuary: Tulsi must never be touched or harvested after sunset (Sandhya) or in the dark. At dusk, the sacred plant enters a state of deep meditative communion with Lord Narayana.
 - The Permission Prayer: Before harvesting leaves for deity worship, the practitioner must gently wash their hands and recite the sacred Shastric shloka requesting permission, plucking only mature leaves with the soft pads of the fingers without using fingernails or breaking branches.
-- Bio-Atmospheric Defense: Modern phytochemistry reveals that Holy Basil emits high concentrations of volatile eugenol, caryophyllene, and rosmarinic acid, creating a natural antimicrobial barrier that purifies ambient air of bacterial pathogens and airborne mold spores.
+- Documented Phytochemistry: Laboratory studies on Holy Basil's essential oil have measured antimicrobial and insect-repellent compounds, including eugenol, caryophyllene, and rosmarinic acid -- real, published findings about the extracted oil, distinct from any claim about a living plant purifying room air.
 
 ### Practice Guidance: The Classical Daily Tulsi Seva Protocol
 - Morning Offering of Water: After your morning bath, offer a small lota of clean, fresh water to the soil around Tulsi's base while chanting 'Om Tulasyai Namaha', taking care not to waterlog the roots.
@@ -3310,3 +4462,51 @@ Tradition: Sanatan Dharma | Author: Shoonaya Editorial (Shoonaya editorial team)
 - Patanjali, Yoga Sutras, Sadhana Pada, Sutras 12–14.: "The causal reservoir of karmic impressions (Karmashaya) and its manifestation across births."
 - Swami Vidyaranya, Panchadasi, Chapter 7 (Tripti Dipa Prakarana); Adi Shankara, Vivekachudamani.: "The threefold division of karma (Sanchita, Prarabdha, Agami) and the arrow metaphor."
 - Manu Smriti, Adhyaya 4, Verses 170–178; Mahabharata, Vana Parva (Yaksha Prashna).: "The philosophy of ethical cause and effect and ancestral consequence across lifetimes."
+
+## Upanishadic Shanti Mantras: Invoking Threefold Peace
+
+Canonical URL: https://www.shoonaya.com/journal/upanishadic-shanti-mantras-invoking-threefold-peace
+
+Tradition: Sanatan Dharma | Author: Shoonaya Editorial (Vedic & Upanishadic Studies Desk)
+
+> Why Vedic study opens and closes with 'Om Shantih Shantih Shantih'—harmonizing Adhyatmika, Adhibhautika, and Adhidaivika realms.
+
+### Key Takeaways
+- Each Vedic shakha pairs its Upanishads with a dedicated Shanti Patha recited before and after study (Svadhyaya).
+- Repeating 'Shantih' three times addresses Adhyatmika (inner), Adhibhautika (relational/worldly), and Adhidaivika (unseen cosmic) disturbances.
+- Transforms learning from competitive intellect into shared nourishment between teacher, student, and the natural world.
+
+### Practice Guidance: Integrating Shanti Patha Into Daily Study
+- Begin morning meditation, scripture reading, or difficult creative work by sitting quietly and chanting one Shanti Mantra slowly with natural breathing.
+- If lighting an earthen diya or sandalwood incense at your study space, maintain good ventilation and keep open flames clear of books and fabrics.
+- Pause briefly between each of the three 'Shantih' repetitions—remembering inner calm, goodwill toward others, and acceptance of what lies beyond control.
+- Treat Shanti Mantras as contemplative preparation and moral grounding, never as a substitute for medical or mental-health care during acute distress.
+
+### Primary Scriptural & Archival Citations
+- Krishna Yajurveda Upanishadic canon; Adi Shankaracharya, Taittiriya Upanishad Bhashya.: "Taittiriya Upanishad (Shiksha Valli 1.1 & Brahmananda Valli opening) and Katha Upanishad Shanti Patha."
+- Shukla Yajurveda Upanishadic canon; Adi Shankaracharya, Brihadaranyaka & Isha Bhashyas.: "Isha Upanishad opening ('Om Purnamadah') and Brihadaranyaka Upanishad (1.3.28 & 5.1.1)."
+- F. Max Müller, The Upanishads (Sacred Books of the East, 1879–1884); `src/lib/data/vedic-suktas.ts` (shanti-mantra-1 to 10).: "Public-domain English translations and full Devanagari text preserved in Shoonaya's Vedic Sukta archive."
+
+## Vishnu Sahasranama: The Thousand Names in Mahabharata Tradition
+
+Canonical URL: https://www.shoonaya.com/journal/vishnu-sahasranama-the-thousand-names-and-contemplative-chanting
+
+Tradition: Sanatan Dharma | Author: Shoonaya Editorial (Pramana & Stotra Desk)
+
+> How Bhishma Pitamaha's deathbed teaching to Yudhishthira turns a thousand divine names into an anchor for Dharma and quiet steadiness.
+
+### Key Takeaways
+- Spoken by Bhishma Pitamaha to Yudhishthira in the Mahabharata's Anushasana Parva while Lord Krishna listened beside them.
+- Structured around six foundational questions on the highest refuge, the noblest Dharma, and what truly purifies the heart.
+- Commented upon across lineages—from Adi Shankaracharya's Advaita Bhashya to Parasara Bhattar's Sri Vaishnava exposition.
+
+### Practice Guidance: Observing Vishnu Sahasranama Parayana
+- Sit comfortably on a clean mat with an upright, relaxed spine at dawn or dusk, without straining your voice or breath.
+- If lighting a brass diya with ghee or sesame oil, place it in a well-ventilated space away from curtains, books, and children.
+- Begin with the opening Dhyana verse, then chant at an unhurried pace—or recite one section mindfully if short on time.
+- Treat parayana as a devotional discipline for steadiness and ethical clarity alongside—never instead of—appropriate medical care for any health concern.
+
+### Primary Scriptural & Archival Citations
+- Gita Press Gorakhpur edition (Adhyaya 149); BORI Critical Edition (Adhyaya 135).: "Mahabharata, Anushasana Parva (Danadharma Parva) — Dialogue of Yudhishthira and Bhishma Pitamaha on the Vishnu Sahasranama."
+- Adi Shankaracharya, Vishnu Sahasranama Bhashya; Parasara Bhattar, Bhagavad Guna Darpanam.: "Classical Sanskrit commentaries on the thousand names of Vishnu."
+- Shoonaya Stotram Archive (`src/lib/stotrams.ts`, vishnu-sahasranama).: "Opening Dhyana Shloka and liturgical framing preserved in Shoonaya's Stotra library."

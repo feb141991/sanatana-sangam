@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
-import { OFFICIAL_SOCIAL_LINKS } from "@/config/official-links";
+import { OFFICIAL_SOCIAL_LINKS, OFFICIAL_WIKIDATA_URL } from "@/config/official-links";
 
 const landingHtml = readFileSync("public/landing.html", "utf8");
 const jsonLdMatch = landingHtml.match(
@@ -45,6 +45,7 @@ describe("AEO & SEO JSON-LD Configuration", () => {
     expect(softwareApplication?.alternateName).toBeUndefined();
     expect(softwareApplication?.sameAs).toEqual([
       "https://play.google.com/store/apps/details?id=com.shoonaya.app",
+      OFFICIAL_WIKIDATA_URL,
     ]);
   });
 

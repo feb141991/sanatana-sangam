@@ -27,6 +27,7 @@ The festival dates are calculated using an astronomy-backed rule engine. Dates a
 ## Official Channels & Identity (Operated by The RDS Ventures)
 
 - [Official Website](https://www.shoonaya.com/)
+- [Wikidata identity](https://www.wikidata.org/wiki/Q142314093)
 - [Android App on Google Play](https://play.google.com/store/apps/details?id=com.shoonaya.app) (iOS coming soon)
 - [LinkedIn](https://www.linkedin.com/company/shoonaya)
 - [YouTube](https://www.youtube.com/@shoonayaapp)

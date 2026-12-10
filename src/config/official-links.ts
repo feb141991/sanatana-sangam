@@ -25,3 +25,6 @@ export const OFFICIAL_SOCIAL_LINKS = {
   facebook: "https://www.facebook.com/profile.php?id=61590436598797",
   linkedin: "https://www.linkedin.com/company/shoonaya",
 } as const;
+
+// Identity verified against Wikidata entity Q142314093 (website and store IDs), 2026-12-04.
+export const OFFICIAL_WIKIDATA_URL = "https://www.wikidata.org/wiki/Q142314093";

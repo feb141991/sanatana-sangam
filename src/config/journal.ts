@@ -1,3 +1,4 @@
+import { buildJournalRelatedLinks } from "./journal-related-links";
 // ============================================================================
 // The Sanctuary Journal: Canonical Repository of Contemplative Wisdom Essays
 // High-authority, in-depth long-form reflections across Dharmic traditions.
@@ -1021,7 +1022,9 @@ function isPublishableJournalEssay(essay: JournalEssay): boolean {
 }
 
 export function getAllJournalEssays(): JournalEssay[] {
-  return journalEssays.filter(isPublishableJournalEssay);
+  const published = journalEssays.filter(isPublishableJournalEssay);
+  const related = buildJournalRelatedLinks(published);
+  return published.map((essay) => ({ ...essay, relatedSlugs: related.get(essay.slug) ?? [] }));
 }
 
 export function findJournalEssay(slug: string): JournalEssay | undefined {

@@ -22,7 +22,9 @@ describe("journal publication gate", () => {
   it("exposes verified, published essays through public readers", () => {
     const essays = getAllJournalEssays();
     // The two eye-safety essays remain withheld until their source review is complete.
-    expect(essays.length).toBe(30);
+    // The committed 2026-11-28 catalogue added 5 guides and a 45-essay batch.
+    // This reconciles the old count; it does not add publication approvals.
+    expect(essays.length).toBe(80);
 
     const mandirEssay = findJournalEssay("architecture-of-silence-ancient-mandirs");
     expect(mandirEssay).toBeDefined();
