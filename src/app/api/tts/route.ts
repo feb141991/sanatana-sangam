@@ -1,3 +1,4 @@
+import { resolveTtsRequestProfile } from '@/lib/tts/request-profile';
 import { NextRequest, NextResponse } from 'next/server';
 
 import { generateTTSCacheKey, getCachedAudio, setCachedAudio, fetchFromStorage, uploadToStorage } from '@/lib/tts/cache';
@@ -13,19 +14,6 @@ export const runtime = 'nodejs';
 const MAX_TTS_BODY_BYTES = 12 * 1024;
 const MAX_TTS_TEXT_CHARS = 3_000;
 const TTS_RATE_LIMIT = { keyPrefix: 'tts', limit: 20, windowMs: 60_000 };
-
-function hasDevanagari(text: string): boolean { return /[ऀ-ॿ]/.test(text); }
-function hasGurmukhi(text: string): boolean { return /[਀-੿]/.test(text); }
-
-function getSarvamVoiceConfig(text: string, quality: 'standard' | 'pandit' | 'akash'): { languageCode: string; speaker: string } {
-  if (hasDevanagari(text)) {
-    return { languageCode: 'hi-IN', speaker: quality === 'pandit' || quality === 'akash' ? 'shubh' : 'priya' };
-  }
-  if (hasGurmukhi(text)) {
-    return { languageCode: 'pa-IN', speaker: quality === 'pandit' || quality === 'akash' ? 'mani' : 'roopa' };
-  }
-  return { languageCode: 'en-IN', speaker: quality === 'pandit' || quality === 'akash' ? 'ratan' : 'ishita' };
-}
 
 export async function POST(req: NextRequest) {
   const sizeRejection = rejectLargeRequest(req, MAX_TTS_BODY_BYTES);
@@ -82,22 +70,12 @@ export async function POST(req: NextRequest) {
   if (!text) return NextResponse.json({ error: 'text is required' }, { status: 400 });
 
   const sarvamKey = process.env.SARVAM_API_KEY?.trim();
-  const isDevanagari = hasDevanagari(text);
-
-  // Only route to Bhashini (Sanskrit sa-m1 voice) when caller explicitly marks
-  // language as 'sa' (Sanskrit). Hindi, Awadhi and other Devanagari scripts go
-  // to Sarvam hi-IN — sending non-Sanskrit to sa-m1 produces wrong output.
-  const isSanskrit = isDevanagari && textLanguage === 'sa';
-
-  const effectiveRate = isSanskrit
-    ? 1.0
-    : requestedRate ?? 0.75;
-
-  const sarvamProfile = getSarvamVoiceConfig(text, quality);
-  const providerLabel = isSanskrit ? 'bhashini'
-    : sarvamKey ? 'sarvam'
-      : 'sarvam';
-  const voiceLabel = isSanskrit ? 'sa-m1' : sarvamProfile.speaker;
+  const profile = resolveTtsRequestProfile(text, quality, textLanguage, requestedRate);
+  const isSanskrit = profile.isSanskrit;
+  const effectiveRate = profile.rate;
+  const sarvamProfile = profile;
+  const providerLabel = profile.provider;
+  const voiceLabel = profile.voice;
 
   const cacheKey = generateTTSCacheKey(text, providerLabel, voiceLabel, effectiveRate, quality);
 
