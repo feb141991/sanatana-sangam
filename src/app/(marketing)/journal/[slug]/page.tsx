@@ -20,7 +20,11 @@ import { AppStoreBadges } from "@/components/marketing/AppStoreBadges";
 import { JournalSectionTable } from "@/components/journal/JournalSectionTable";
 import { GeoArticleJsonLd } from "@/components/seo/JsonLd";
 import { GeoMicroSummary } from "@/components/seo/GeoMicroSummary";
-import { extractJournalGeo } from "@/lib/seo/geo-extractors";
+import {
+  extractJournalGeo,
+  journalDocumentTitle,
+  journalShareImageUrl,
+} from "@/lib/seo/geo-extractors";
 import {
   findJournalEssay,
   getAllJournalEssays,
@@ -45,10 +49,10 @@ export async function generateMetadata({
 
   if (!essay) return {};
 
-  const ogImageUrl = `https://www.shoonaya.com/api/og/wisdom?type=journal&slug=${essay.slug}`;
+  const ogImageUrl = journalShareImageUrl(essay.slug);
 
   return {
-    title: `${essay.title} | The Sanctuary Journal`,
+    title: journalDocumentTitle(essay.title),
     description: essay.excerpt,
     alternates: {
       canonical: `https://www.shoonaya.com/journal/${essay.slug}`,

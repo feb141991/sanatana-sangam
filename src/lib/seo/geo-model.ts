@@ -22,6 +22,10 @@ export interface GeoModel {
   relatedLinks: GeoLink[];
   canonicalUrl?: string;
   reviewedBy?: string;
+  /** Who wrote it. A desk or team is an Organization, never a Person (schema.org author). */
+  author?: { type: 'Person' | 'Organization'; name: string };
+  /** Absolute URL of the page's share image, emitted as Article.image. */
+  image?: string;
   datePublished?: string;
   dateModified?: string;
 }

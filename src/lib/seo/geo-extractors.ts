@@ -462,6 +462,27 @@ export function extractJournalGeo(essay: JournalEssay): GeoModel {
     // schema.org reviewedBy is emitted as a Person, so only a named person qualifies. A council or
     // editorial desk is not a person, and nothing on record identifies who sits on it.
     reviewedBy: namedPersonReviewer(essay.editorialReview?.reviewerName),
+    author: essay.author.trim()
+      ? {
+          type: namedPersonReviewer(essay.author) ? 'Person' : 'Organization',
+          name: essay.author.trim(),
+        }
+      : undefined,
+    image: journalShareImageUrl(essay.slug),
     datePublished: essay.publishedAt,
   };
+}
+
+/** The essay's generated 1200x630 share card, also used for Open Graph. */
+export function journalShareImageUrl(slug: string): string {
+  return `https://www.shoonaya.com/api/og/wisdom?type=journal&slug=${encodeURIComponent(slug)}`;
+}
+
+/** Google cuts result titles at about 60 characters, so the brand suffix is kept only when it still fits. */
+export const JOURNAL_TITLE_BRAND_SUFFIX = ' | Shoonaya';
+export const JOURNAL_TITLE_MAX_LENGTH = 60;
+
+export function journalDocumentTitle(title: string): string {
+  const withBrand = `${title}${JOURNAL_TITLE_BRAND_SUFFIX}`;
+  return withBrand.length <= JOURNAL_TITLE_MAX_LENGTH ? withBrand : title;
 }

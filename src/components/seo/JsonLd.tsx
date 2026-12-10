@@ -48,7 +48,23 @@ export function GeoArticleJsonLd({ geo, url }: { geo: GeoModel; url: string }) {
     "headline": geo.title,
     "description": geo.summary,
     "url": url,
+    "mainEntityOfPage": url,
   };
+
+  if (geo.author) {
+    articleSchema.author =
+      geo.author.type === "Organization"
+        ? {
+            "@type": "Organization",
+            "name": geo.author.name,
+            "parentOrganization": { "@id": "https://www.shoonaya.com/#organization" },
+          }
+        : { "@type": "Person", "name": geo.author.name };
+  }
+
+  if (geo.image) {
+    articleSchema.image = geo.image;
+  }
 
   if (geo.provenance) {
     articleSchema.isBasedOn = {
