@@ -17,6 +17,47 @@ const TITLE = "Panchatantra Stories in English and Hindi | Shoonaya";
 const DESCRIPTION =
   "Classic Panchatantra fables retold in English and Hindi, each with its moral. पंचतंत्र की कहानियाँ हिंदी और अंग्रेज़ी में।";
 
+const FIVE_TANTRAS = [
+  {
+    name: "1. Mitrabheda (The Separation of Friends)",
+    focus: "Discernment, court intrigue, and how trust breaks when counsel is misused.",
+  },
+  {
+    name: "2. Mitralabha (The Gaining of Friends)",
+    focus: "Cooperation, alliance-building, and loyalty across unlikely companions.",
+  },
+  {
+    name: "3. Kakolukiyam (Of Crows and Owls)",
+    focus: "Strategy, counsel, war and peace, and judging an opponent cleanly.",
+  },
+  {
+    name: "4. Labdhapranasa (Loss of Gains)",
+    focus: "Presence of mind versus foolishness, pride, or carelessness after success.",
+  },
+  {
+    name: "5. Aparikshitakarakam (Ill-Considered Action)",
+    focus: "Why acting in haste or anger without checking facts brings deep regret.",
+  },
+] as const;
+
+const PANCHATANTRA_FAQS = [
+  {
+    question: "What are the five books (Tantras) of the Panchatantra?",
+    answer:
+      "The Panchatantra is organized into five books: Mitrabheda (The Separation of Friends), Mitralabha (The Gaining of Friends), Kakolukiyam (Of Crows and Owls), Labdhapranasa (Loss of Gains), and Aparikshitakarakam (Ill-Considered Action).",
+  },
+  {
+    question: "Who composed the Panchatantra stories?",
+    answer:
+      "Traditional Sanskrit accounts attribute the Panchatantra to Pandit Vishnu Sharma, who arranged the animal fables to teach practical wisdom (niti), ethics, and statecraft through memorable stories.",
+  },
+  {
+    question: "Are Shoonaya's Panchatantra stories available in English and Hindi?",
+    answer:
+      "Yes. Each illustrated story on Shoonaya is retold in both English and Hindi with a clear moral, alongside a broader collection of classic Panchatantra fables in the Bhakti Katha library and Android app.",
+  },
+] as const;
+
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
@@ -27,24 +68,41 @@ export const metadata: Metadata = {
 export default function PanchatantraHubPage() {
   const stories = listPublicPanchatantraStories();
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "CollectionPage",
-    name: "Panchatantra Stories",
-    description: DESCRIPTION,
-    url: HUB_URL,
-    inLanguage: ["en", "hi"],
-    publisher: { "@type": "Organization", name: "Shoonaya", url: SITE_ORIGIN },
-    hasPart: stories.map((story) => ({
-      "@type": "Article",
-      headline: story.title,
-      url: `${SITE_ORIGIN}${panchatantraStoryPath(story.slug, "en")}`,
-    })),
-  };
+  const jsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      name: "Panchatantra Stories",
+      description: DESCRIPTION,
+      url: HUB_URL,
+      inLanguage: ["en", "hi"],
+      publisher: { "@type": "Organization", name: "Shoonaya", url: SITE_ORIGIN },
+      hasPart: stories.map((story) => ({
+        "@type": "Article",
+        headline: story.title,
+        url: `${SITE_ORIGIN}${panchatantraStoryPath(story.slug, "en")}`,
+      })),
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: PANCHATANTRA_FAQS.map((item) => ({
+        "@type": "Question",
+        name: item.question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: item.answer,
+        },
+      })),
+    },
+  ];
 
   return (
     <main className="w-full overflow-hidden">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+      />
 
       <MarketingPageHero
         eyebrow="Panchatantra stories"
@@ -130,6 +188,64 @@ export default function PanchatantraHubPage() {
               </li>
             ))}
           </ul>
+
+          <div className="mt-14 rounded-3xl border border-[var(--card-border)] bg-[var(--card-bg)] p-6 sm:p-8">
+            <h2 className="font-display text-2xl font-semibold text-[var(--text-cream)]">
+              The Five Tantras (Books) of the Panchatantra
+            </h2>
+            <p className="mt-2 max-w-3xl text-base leading-7 text-[var(--text-muted-warm)]">
+              Traditional Sanskrit editions arrange the Panchatantra into five books of practical wisdom (niti), friendship, counsel, and discernment:
+            </p>
+            <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {FIVE_TANTRAS.map((tantra) => (
+                <div
+                  key={tantra.name}
+                  className="rounded-2xl border border-[var(--card-border)] bg-[var(--surface-soft)] p-5"
+                >
+                  <h3 className="font-display text-base font-semibold text-[var(--text-cream)]">
+                    {tantra.name}
+                  </h3>
+                  <p className="mt-1.5 text-sm leading-6 text-[var(--text-muted-warm)]">
+                    {tantra.focus}
+                  </p>
+                </div>
+              ))}
+              <div className="flex flex-col justify-between rounded-2xl border border-[var(--brand-primary)]/30 bg-[var(--brand-primary-soft)] p-5">
+                <div>
+                  <h3 className="font-display text-base font-semibold text-[var(--text-cream)]">
+                    Classic Fables in Bhakti Katha
+                  </h3>
+                  <p className="mt-1.5 text-sm leading-6 text-[var(--text-muted-warm)]">
+                    Browse more Panchatantra classics such as The Monkey and the Crocodile, The Lion and the Rabbit, and The Blue Jackal in the Katha library.
+                  </p>
+                </div>
+                <Link
+                  href="/bhakti/katha?view=panchatantra"
+                  className="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-[var(--brand-primary-strong)] hover:underline"
+                >
+                  Browse Full Panchatantra Library →
+                </Link>
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-10 rounded-3xl border border-[var(--card-border)] bg-[var(--card-bg)] p-6 sm:p-8">
+            <h2 className="font-display text-2xl font-semibold text-[var(--text-cream)]">
+              Frequently Asked Questions
+            </h2>
+            <dl className="mt-6 space-y-6">
+              {PANCHATANTRA_FAQS.map((item) => (
+                <div key={item.question} className="border-b border-[var(--card-border)]/60 pb-5 last:border-b-0 last:pb-0">
+                  <dt className="font-display text-lg font-semibold text-[var(--text-cream)]">
+                    {item.question}
+                  </dt>
+                  <dd className="mt-2 text-base leading-7 text-[var(--text-muted-warm)]">
+                    {item.answer}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
 
           <div className="mt-10 flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-[var(--card-border)] bg-[var(--surface-soft)] p-6 sm:p-8">
             <p className="flex-1 text-base leading-7 text-[var(--text-muted-warm)]">

@@ -144,10 +144,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.8,
     },
     { url: `${BASE_URL}/discover`, changeFrequency: "daily", priority: 0.7 },
+    {
+      url: `${BASE_URL}/play/gyan-chaupar`,
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
 
     // Public / legal
     { url: `${BASE_URL}/privacy`, changeFrequency: "yearly", priority: 0.3 },
     { url: `${BASE_URL}/terms`, changeFrequency: "yearly", priority: 0.3 },
+    { url: `${BASE_URL}/guidelines`, changeFrequency: "monthly", priority: 0.4 },
     { url: `${BASE_URL}/contact`, changeFrequency: "yearly", priority: 0.3 },
     { url: `${BASE_URL}/sources`, changeFrequency: "monthly", priority: 0.4 },
   ];

@@ -42,6 +42,21 @@ const nextConfig = {
         destination: '/live-darshan',
         permanent: true,
       },
+      {
+        source: '/panchatantra',
+        destination: '/stories/panchatantra',
+        permanent: true,
+      },
+      {
+        source: '/play/panchatantra',
+        destination: '/stories/panchatantra',
+        permanent: true,
+      },
+      {
+        source: '/bhakti/panchatantra',
+        destination: '/stories/panchatantra',
+        permanent: true,
+      },
       // Canonical apex redirect: shoonaya.com -> www.shoonaya.com for all routes
       // except /.well-known/* so Digital Asset Links & AASA verify with HTTP 200 (no redirects).
       {

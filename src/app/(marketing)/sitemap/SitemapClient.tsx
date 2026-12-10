@@ -72,6 +72,7 @@ const SITEMAP_DIRECTORY: SitemapCategory[] = [
       { label: "Sacred Calendar Overview", href: "/features/sacred-calendar", description: "How Shoonaya distinguishes astronomical instants and local civil dates." },
       { label: "Vedic Panchang", href: "/panchang", description: "Daily Tithi, Nakshatra, Yoga, Karana, and sunrise." },
       { label: "Today's Tithi & Muhurat", href: "/panchang/today", description: "Live auspicious timings for your current location." },
+      { label: "Kumbh Mela 2027 Guide", href: "/kumbh-2027", badge: "2027", description: "Haridwar and Nashik–Trimbakeshwar Simhastha bathing dates and countdown." },
       { label: "Vrat & Fasting Guide", href: "/vrat", description: "Fast timings, rules, and observances across traditions." },
       { label: "Daily Rashiphala", href: "/rashiphala", description: "Vedic moon-sign guidance and daily planetary insight." },
       { label: "Vedic Kundali", href: "/kundali", description: "Birth chart calculations and planetary placements." },
@@ -79,10 +80,12 @@ const SITEMAP_DIRECTORY: SitemapCategory[] = [
   },
   {
     id: "pathshala",
-    title: "Learning & Gyan Chaupar",
-    summary: "Interactive wisdom games, scripture study, and authentic learning paths.",
+    title: "Learning, Stories & Gyan Chaupar",
+    summary: "Panchatantra fables, wisdom games, scripture study, and authentic learning paths.",
     icon: BookOpen,
     links: [
+      { label: "Panchatantra Stories (EN & HI)", href: "/stories/panchatantra", badge: "Bilingual", description: "Illustrated Panchatantra fables with morals in English and Hindi." },
+      { label: "The Sanctuary Journal", href: "/journal", description: "Long-form devotional, astronomical, and 2027 calendar guides." },
       { label: "Pathshala Learning Paths", href: "/features/pathshala", description: "Structured foundational courses on philosophy and ethics." },
       { label: "Gyan Chaupar Board Game", href: "/play/gyan-chaupar", badge: "Interactive", description: "The traditional 72-square game of cosmic ascent and virtue." },
       { label: "Dharmic Kosh (Vocabulary)", href: "/kosh", description: "Deep etymology of sacred Sanskrit, Gurmukhi, and Prakrit terms." },
@@ -97,7 +100,8 @@ const SITEMAP_DIRECTORY: SitemapCategory[] = [
     links: [
       { label: "Shoonaya Community", href: "/community", description: "Local Mandali, shared practice, and family connection with respect for distinct paths." },
       { label: "Local Mandali Circles", href: "/features/mandali", description: "Find and participate in nearby practice groups." },
-      { label: "Tirtha Pilgrimage Map", href: "/features/tirtha", description: "Explore sacred temples, gurdwaras, and pilgrimage sites." },
+      { label: "Tirtha Map (Temples & Gurdwaras)", href: "/tirtha-map", description: "Interactive directory of temples, gurdwaras, and sacred sites." },
+      { label: "Tirtha Pilgrimage Guide", href: "/features/tirtha", description: "Explore sacred temples, gurdwaras, and pilgrimage sites." },
       { label: "Kul & Family Lineage", href: "/features/family-lineage", description: "Preserve sacred family traditions and memories privately." },
       { label: "Sthapaka WhatsApp Kit", href: "/founding/whatsapp-kit", description: "Share contemplative practice cards with your circle." },
     ],
