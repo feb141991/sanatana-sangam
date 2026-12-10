@@ -45,6 +45,14 @@ import { calculateObservancesForYear } from '../engine';
  * mahalaya-amavasya remains deferred per pitru-paksha-publication guard);
  * missing-citation 66->96 (+30).
  *
+ * Updated 2026-12-04: total_rules 127->131 and implicitDefault 116->120.
+ * Commit 7d3bf8c added four deferred Ekadashi definitions: padmini-ekadashi,
+ * parama-ekadashi, mokshada-ekadashi and vaikunta-ekadashi-dhanurmasa. They
+ * have no explicit derivability field, so they enter the implicit-default
+ * count. This reconciles the test with origin/main, not a publication decision:
+ * all four remain deferred, the blocked set is unchanged, and included/missing-
+ * citation counts remain 116/96. No rule, date, source or approval is altered.
+ *
  * These numbers are expected to CHANGE as scholar/product work classifies
  * more rules and sources more citations -- a change here is real progress
  * or a real regression, not drift to silently absorb. When this test goes
@@ -63,7 +71,7 @@ describe('rule approval / source-evidence baseline (tripwire, not a content gate
     }
     expect(counts).toEqual({
       explicit: 0,
-      implicitDefault: 116,
+      implicitDefault: 120,
       requiresTraditionProfile: 1,
       externallyCurated: 10,
     });

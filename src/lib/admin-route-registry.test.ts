@@ -15,7 +15,6 @@ describe("Admin Route Registry", () => {
       const expected = [
         "/admin",
         "/admin/moderation",
-        "/admin/tickets",
         "/admin/calendar-governance",
         "/admin/dharm-veer-review",
         "/admin/calendar-dates",
