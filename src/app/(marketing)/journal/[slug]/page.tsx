@@ -19,6 +19,7 @@ import {
 import { AppStoreBadges } from "@/components/marketing/AppStoreBadges";
 import { JournalSectionTable } from "@/components/journal/JournalSectionTable";
 import { GeoArticleJsonLd } from "@/components/seo/JsonLd";
+import { journalParagraphClass } from "@/components/journal/paragraph-style";
 import { GeoMicroSummary } from "@/components/seo/GeoMicroSummary";
 import {
   extractJournalGeo,
@@ -226,7 +227,7 @@ export default async function JournalArticlePage({ params }: JournalArticleProps
                   {section.paragraphs.length > 0 && (
                     <div className="max-w-[74ch] space-y-5 text-base leading-8 text-[var(--text-muted-warm)] font-normal [text-wrap:pretty]">
                       {section.paragraphs.map((p, pIdx) => (
-                        <p key={pIdx} className={p.trimStart().startsWith("•") ? "" : "first-letter:text-xl"}>
+                        <p key={pIdx} className={journalParagraphClass(idx, pIdx, p)}>
                           {p}
                         </p>
                       ))}
