@@ -16,7 +16,20 @@ type Outcome = {
   ticket_id: string; status: 'ok' | 'error' | 'expired'; error: string | null;
   token_hash: string; prune_status: string | null;
 };
-type ExpoReceipt = { status: 'ok' | 'error'; details?: { error?: string } };
+type ExpoReceipt = { status: 'ok' | 'error'; details?: { error?: string; apns?: { reason?: unknown } } };
+
+/**
+ * Expo wraps several Apple rejections in one generic code ("DeveloperError"). The reason that tells them apart
+ * (BadDeviceToken, DeviceTokenNotForTopic, ...) is in details.apns.reason, so keep it next to the code
+ * ("DeveloperError:BadDeviceToken"). Letters and digits only, so provider text cannot reach the table.
+ * Stored in the existing receipt_error column (no schema change); branching below still uses the bare code.
+ */
+export function describeReceiptError(receipt: ExpoReceipt): string {
+  const code = typeof receipt.details?.error === 'string' ? receipt.details.error.slice(0, 100) : 'unknown_provider_error';
+  const reason = receipt.details?.apns?.reason;
+  const safe = typeof reason === 'string' ? reason.replace(/[^A-Za-z0-9]/g, '').slice(0, 40) : '';
+  return safe ? `${code}:${safe}`.slice(0, 100) : code;
+}
 
 function chunk<T>(items: T[], size: number) {
   const batches: T[][] = [];
@@ -69,7 +82,8 @@ export async function checkPendingExpoPushReceipts() {
         checked++;
         const code = receipt.status === 'error'
           ? (typeof receipt.details?.error === 'string' ? receipt.details.error.slice(0, 100) : 'unknown_provider_error') : null;
-        const outcome: Outcome = { ticket_id: row.ticket_id, status: receipt.status, error: code,
+        const outcome: Outcome = { ticket_id: row.ticket_id, status: receipt.status,
+          error: receipt.status === 'error' ? describeReceiptError(receipt) : null,
           token_hash: hashPushToken(row.token), prune_status: null };
         if (code === 'DeviceNotRegistered') {
           if (row.binding_version && row.user_id) invalid.set(row.ticket_id, {
