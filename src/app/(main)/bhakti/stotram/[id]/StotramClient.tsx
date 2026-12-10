@@ -659,6 +659,7 @@ function StotramReader({ id, stotram: stotramProp, deityMeta: deityMetaProp }: {
   return (
     <ReaderShell
       title={stotram.title}
+      titleAs="p"
       subtitle={stotram.deity !== 'universal' ? deityMeta?.label : 'Universal'}
       fallbackBackUrl="/bhakti"
       themeColor={accentColor}

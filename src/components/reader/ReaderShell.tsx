@@ -10,6 +10,7 @@ import { useLanguage } from '@/lib/i18n/LanguageContext';
 export interface ReaderShellProps {
   // Navigation & Meta
   title: string;
+  titleAs?: 'h1' | 'p';
   subtitle?: string;
   fallbackBackUrl: string;
   onBack?: () => void;
@@ -63,6 +64,7 @@ export interface ReaderShellProps {
 
 export default function ReaderShell({
   title,
+  titleAs = 'h1',
   subtitle,
   fallbackBackUrl,
   onBack,
@@ -157,9 +159,15 @@ export default function ReaderShell({
                     {subtitle}
                   </p>
                 )}
-                <h1 className="text-sm font-semibold truncate" style={{ color: textMain }}>
-                  {title}
-                </h1>
+                {titleAs === 'p' ? (
+                  <p className="text-sm font-semibold truncate" style={{ color: textMain }}>
+                    {title}
+                  </p>
+                ) : (
+                  <h1 className="text-sm font-semibold truncate" style={{ color: textMain }}>
+                    {title}
+                  </h1>
+                )}
               </>
             )}
           </div>
