@@ -9,7 +9,8 @@ import {
   computeAstronomy,
   getKaranaName,
 } from '../../../panchang-engine/src/index.js';
-import { getSunriseSunset } from '../../../panchang-engine/src/core/astronomy.js';
+import { getSunriseSunsetForCivilDate } from '../../../panchang-engine/src/core/astronomy.js';
+import { civilDateFromUtcFields } from '../../../panchang-engine/src/core/astronomy-adapter.js';
 import { getMoonRiseSet } from '../../../panchang-engine/src/core/moon-rise-set.js';
 
 /**
@@ -143,7 +144,7 @@ function computePeriodWindow(
     diagnostics.push('latitude_proxy');
   }
 
-  const todayRiseSet = getSunriseSunset(effLat, location.lon, sampleDate, tzOffset);
+  const todayRiseSet = getSunriseSunsetForCivilDate(effLat, location.lon, civilDateFromUtcFields(sampleDate), tzOffset);
 
   if (!todayRiseSet.sunrise || !todayRiseSet.sunset) {
     diagnostics.push('no_sunrise');
@@ -156,7 +157,7 @@ function computePeriodWindow(
   // Next day sunrise for night muhurtas & ahoratra
   const nextCivilDate = offsetCivilDateStr(civilDateStr, 1);
   const nextSampleDate = parseCivilDateUtc(nextCivilDate);
-  const nextRiseSet = getSunriseSunset(effLat, location.lon, nextSampleDate, tzOffset);
+  const nextRiseSet = getSunriseSunsetForCivilDate(effLat, location.lon, civilDateFromUtcFields(nextSampleDate), tzOffset);
   const nextSunrise = nextRiseSet.sunrise || new Date(sunrise.getTime() + 86_400_000);
 
   const dayLengthMs = Math.max(0, sunset.getTime() - sunrise.getTime());
@@ -192,7 +193,7 @@ function computePeriodWindow(
         const nextSampleDate = parseCivilDateUtc(nextDate);
         const nextMoon = getMoonRiseSet(nextSampleDate, location.lat, location.lon, location.tz);
         
-        const nextRiseSet = getSunriseSunset(effLat, location.lon, nextSampleDate, tzOffset);
+        const nextRiseSet = getSunriseSunsetForCivilDate(effLat, location.lon, civilDateFromUtcFields(nextSampleDate), tzOffset);
         const nextSunrise = nextRiseSet.sunrise || new Date(sunrise.getTime() + 86_400_000);
 
         if (nextMoon.ok && nextMoon.moonrise && nextMoon.moonrise.getTime() < nextSunrise.getTime()) {

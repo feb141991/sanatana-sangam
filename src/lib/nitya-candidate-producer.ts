@@ -143,7 +143,7 @@ export function produceMorningNityaCandidate(
   // Optional real-time Brahma Muhurta / Rahu Kalam filter
   if (!options?.skipPanchangCheck && options?.now && devotee.latitude != null && devotee.longitude != null) {
     try {
-      const times = getPanchangTimes(options.now, devotee.latitude, devotee.longitude);
+      const times = getPanchangTimes(options.now, devotee.latitude, devotee.longitude, timezone);
       if (!isInWindow(options.now, times.brahmaMuhurtaStart, times.brahmaMuhurtaEnd, BRAHMA_TOLERANCE_MS)) {
         return null;
       }
@@ -160,7 +160,7 @@ export function produceMorningNityaCandidate(
   try {
     const lat = devotee.latitude ?? null;
     const lon = devotee.longitude ?? null;
-    const times = getPanchangTimes(options?.now ?? scheduledForDate, lat, lon);
+    const times = getPanchangTimes(options?.now ?? scheduledForDate, lat, lon, timezone);
     const tithiReminder = getTithiReminder(times.tithiIndex, tradition);
     if (tithiReminder) {
       tithiSuffix = ` Today is ${times.tithi} — ${tithiReminder.body}`;

@@ -119,7 +119,7 @@ export async function GET(request: Request) {
       const lon = (u as any).longitude as number | null;
       const tz  = resolveTimeZone((u as any).timezone);
 
-      const sendAt = getNextBrahmaMuhurtaInstant(now, lat, lon);
+      const sendAt = getNextBrahmaMuhurtaInstant(now, lat, lon, tz);
       if (!sendAt) {
         // No real location on file -- skip rather than silently substitute
         // a default location's sunrise (see getNextBrahmaMuhurtaInstant).

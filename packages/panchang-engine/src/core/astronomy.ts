@@ -14,7 +14,9 @@ import {
   getMoonPosition,
   getNutation,
   getSunriseSunsetTimes,
+  getSunriseSunsetTimesForCivilDate,
   pmod,
+  type CivilDate,
 } from './astronomy-adapter.js';
 
 
@@ -206,5 +208,69 @@ export function getSunriseSunset(
     (fallback.sunrise.getTime() + fallback.sunset.getTime()) / 2
   );
   return { sunrise: fallback.sunrise, sunset: fallback.sunset, noon };
+}
+
+/**
+ * The approximation for one explicit calendar date at a place. Unlike
+ * getApproxSunriseSunset, the day and its midnight are the place's, not the
+ * machine's: midnight is UTC midnight of the date minus the place's offset.
+ */
+function getApproxSunriseSunsetForCivilDate(
+  lat: number,
+  lon: number,
+  civil: CivilDate,
+  utcOffsetHours: number
+): { sunrise: Date | null; sunset: Date | null } {
+  const utcMidnight = Date.UTC(civil.year, civil.month - 1, civil.day);
+  const dayOfYear = Math.floor((utcMidnight - Date.UTC(civil.year, 0, 0)) / 86_400_000);
+
+  const latRad = (lat * Math.PI) / 180;
+  const declination = -23.44 * Math.cos((((360 / 365) * (dayOfYear + 10)) * Math.PI) / 180);
+  const decRad = (declination * Math.PI) / 180;
+  const cosH =
+    Math.cos((90.833 * Math.PI) / 180) / (Math.cos(latRad) * Math.cos(decRad)) -
+    Math.tan(latRad) * Math.tan(decRad);
+  if (cosH > 1 || cosH < -1) return { sunrise: null, sunset: null };
+
+  const hourAngle = (Math.acos(cosH) * 180) / Math.PI;
+  const b = (((360 / 365) * (dayOfYear - 81)) * Math.PI) / 180;
+  const equationOfTime = 9.87 * Math.sin(2 * b) - 7.53 * Math.cos(b) - 1.5 * Math.sin(b);
+  const solarNoon = 12 + utcOffsetHours - lon / 15 - equationOfTime / 60;
+  const localMidnight = utcMidnight - utcOffsetHours * 3_600_000;
+  return {
+    sunrise: new Date(localMidnight + Math.round((solarNoon - hourAngle / 15) * 60) * 60_000),
+    sunset: new Date(localMidnight + Math.round((solarNoon + hourAngle / 15) * 60) * 60_000),
+  };
+}
+
+/**
+ * Sunrise, sunset and solar noon for an explicit calendar date at a place whose
+ * UTC offset on that date is utcOffsetHours. The result does not depend on the
+ * timezone of the machine running the code.
+ */
+export function getSunriseSunsetForCivilDate(
+  lat: number,
+  lon: number,
+  civil: CivilDate,
+  utcOffsetHours: number
+): { sunrise: Date | null; sunset: Date | null; noon: Date | null } {
+  try {
+    const { sunrise, sunset, noon } = getSunriseSunsetTimesForCivilDate(lat, lon, civil);
+    if (sunrise && sunset && noon) {
+      return { sunrise, sunset, noon };
+    }
+  } catch {
+    // Fall back to approximation for edge locations or library failures.
+  }
+
+  const fallback = getApproxSunriseSunsetForCivilDate(lat, lon, civil, utcOffsetHours);
+  if (!fallback.sunrise || !fallback.sunset) {
+    return { sunrise: null, sunset: null, noon: null };
+  }
+  return {
+    sunrise: fallback.sunrise,
+    sunset: fallback.sunset,
+    noon: new Date((fallback.sunrise.getTime() + fallback.sunset.getTime()) / 2),
+  };
 }
 

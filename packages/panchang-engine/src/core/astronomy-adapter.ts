@@ -147,25 +147,60 @@ export function getTopocentricCoordinates(
 // Sunrise & Sunset Solver
 // ---------------------------------------------------------------------------
 
+/** A calendar date with no time of day and no timezone: the day a sunrise belongs to. */
+export interface CivilDate {
+  year: number;
+  /** 1-12 */
+  month: number;
+  day: number;
+}
+
+/**
+ * Sunrise, sunset and solar noon for one calendar date at a place. The date is
+ * given explicitly, so the result never depends on the timezone of the machine
+ * running the code (see civilDateAtOffset and civilDateFromUtcFields).
+ */
+export function getSunriseSunsetTimesForCivilDate(
+  lat: number,
+  lon: number,
+  civil: CivilDate
+): { sunrise: Date | null; sunset: Date | null; noon: Date | null } {
+  const calendar = new julian.CalendarGregorian(civil.year, civil.month, civil.day);
+  const sun = new Sunrise(calendar, lat, -lon, 0);
+  return {
+    sunrise: sun.rise()?.toDate() ?? null,
+    sunset: sun.set()?.toDate() ?? null,
+    noon: sun.noon()?.toDate() ?? null,
+  };
+}
+
+/** The calendar date at a place, for an instant, given the place's UTC offset in hours. */
+export function civilDateAtOffset(instant: Date, utcOffsetHours: number): CivilDate {
+  const shifted = new Date(instant.getTime() + utcOffsetHours * 3_600_000);
+  return { year: shifted.getUTCFullYear(), month: shifted.getUTCMonth() + 1, day: shifted.getUTCDate() };
+}
+
+/** The calendar date held in a Date's UTC fields (parseCivilDateUtc stores dates this way, at 12:00 UTC). */
+export function civilDateFromUtcFields(date: Date): CivilDate {
+  return { year: date.getUTCFullYear(), month: date.getUTCMonth() + 1, day: date.getUTCDate() };
+}
+
+/** The calendar date on the clock of the machine running the code. */
+export function civilDateOnMachineClock(date: Date): CivilDate {
+  return { year: date.getFullYear(), month: date.getMonth() + 1, day: date.getDate() };
+}
+
+/**
+ * Takes the calendar day from the clock of the machine running the code. Kept,
+ * unchanged, for callers that have no place timezone; code that knows the place
+ * should call getSunriseSunsetTimesForCivilDate with an explicit date.
+ */
 export function getSunriseSunsetTimes(
   lat: number,
   lon: number,
   date: Date
 ): { sunrise: Date | null; sunset: Date | null; noon: Date | null } {
-  const calendar = new julian.CalendarGregorian(
-    date.getFullYear(),
-    date.getMonth() + 1,
-    date.getDate()
-  );
-  const sun = new Sunrise(calendar, lat, -lon, 0);
-  const sunriseDate = sun.rise()?.toDate() ?? null;
-  const sunsetDate = sun.set()?.toDate() ?? null;
-  const noonDate = sun.noon()?.toDate() ?? null;
-  return {
-    sunrise: sunriseDate,
-    sunset: sunsetDate,
-    noon: noonDate,
-  };
+  return getSunriseSunsetTimesForCivilDate(lat, lon, civilDateOnMachineClock(date));
 }
 
 export function pmod(x: number, y: number): number {

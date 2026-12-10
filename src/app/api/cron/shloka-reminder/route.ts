@@ -170,7 +170,7 @@ export async function GET(request: Request) {
       try {
         const lat   = (u as any).latitude  as number | null;
         const lon   = (u as any).longitude as number | null;
-        const times = getPanchangTimes(sendAt, lat, lon);
+        const times = getPanchangTimes(sendAt, lat, lon, timeZone);
         const tithiReminder = getTithiReminder(times.tithiIndex, tradition);
         if (tithiReminder) {
           tithiSuffix = ` Today is ${times.tithi} — ${tithiReminder.emoji} an especially powerful evening for your reading.`;

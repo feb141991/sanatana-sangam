@@ -1,4 +1,5 @@
-import { getSunriseSunset } from './astronomy.js';
+import { getSunriseSunsetForCivilDate } from './astronomy.js';
+import { civilDateFromUtcFields } from './astronomy-adapter.js';
 
 /** Version of the day boundary convention implementation (§4 is [C]) */
 export const DAY_BOUNDARY_VERSION = '1.0.0';
@@ -107,6 +108,11 @@ function getEffectiveLocation(lat: number, lon: number): { lat: number; lon: num
 
 const sunriseCache = new Map<string, { sunrise: Date; sunset: Date | null; diagnostics: string[]; effectiveLat: number }>();
 
+/** Tests only: forget cached sunrises, so a later call recomputes under different conditions. */
+export function clearSunriseCacheForTests(): void {
+  sunriseCache.clear();
+}
+
 /** Obtains sunrise for a given civil date and location with high-latitude §8 fallback */
 export function getSunriseForDateStr(
   dateStr: string,
@@ -125,14 +131,14 @@ export function getSunriseForDateStr(
   const sampleDate = parseCivilDateUtc(dateStr);
   const tzOffset = getTzOffsetHours(sampleDate, location.tz);
 
-  let riseSet = getSunriseSunset(effLat, location.lon, sampleDate, tzOffset);
+  let riseSet = getSunriseSunsetForCivilDate(effLat, location.lon, civilDateFromUtcFields(sampleDate), tzOffset);
   let effectiveLat = effLat;
 
   if (!riseSet.sunrise) {
     if (!isProxy) {
       diagnostics.push('latitude_proxy');
       effectiveLat = location.lat >= 0 ? 60.0 : -60.0;
-      riseSet = getSunriseSunset(effectiveLat, location.lon, sampleDate, tzOffset);
+      riseSet = getSunriseSunsetForCivilDate(effectiveLat, location.lon, civilDateFromUtcFields(sampleDate), tzOffset);
     }
   }
 

@@ -38,6 +38,7 @@ import { getHomeObservanceWindowEnd } from '@/lib/home-observance-window';
 import { settleOptionalSection } from '@/lib/optional-section';
 import { HOME_PROFILE_COLUMNS, readHomeProfile } from '@/lib/home-profile-read';
 import { filterFinalCalendarOccurrences } from '@/lib/calendar/regional-calendar-provenance';
+import { localTimeToUtc } from '@/lib/observance-timing';
 
 export const runtime = 'nodejs';
 
@@ -964,8 +965,11 @@ export async function GET(request: NextRequest) {
 
   const tithiPulse = (() => {
     try {
-      const panchang = calculatePanchang(new Date(`${today}T12:00:00`), latitude, longitude, timezone);
-      return getTodaySpiritualPulses(panchang.tithiIndex, tradition, new Date(`${today}T12:00:00`))[0] ?? null;
+      // Noon at the person's place. `${today}T12:00:00` was noon on the server's clock (UTC), which is
+      // already tomorrow at UTC+12 and later once the day is read in the person's timezone.
+      const noonAtPlace = localTimeToUtc(today, '12:00', timezone) ?? new Date(`${today}T12:00:00Z`);
+      const panchang = calculatePanchang(noonAtPlace, latitude, longitude, timezone);
+      return getTodaySpiritualPulses(panchang.tithiIndex, tradition, noonAtPlace, timezone)[0] ?? null;
     } catch {
       return null;
     }

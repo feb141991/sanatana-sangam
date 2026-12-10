@@ -15,7 +15,7 @@
  */
 import { describe, it, expect } from 'vitest';
 import { computeAstronomy, normalizeAngle } from '../astronomy.js';
-import { getSunriseSunsetTimes } from '../astronomy-adapter.js';
+import { getSunriseSunsetTimesForCivilDate } from '../astronomy-adapter.js';
 import {
   TIER1_SITES,
   SUNSET_FIXTURES,
@@ -43,7 +43,9 @@ describe('4.3 — sunset vs Tier-1 authority', () => {
     run(`${label} sunset within ${TOLERANCES.sunsetSeconds}s`, () => {
       const s = siteOf(f.city);
       const [y, m, d] = f.dateStr.split('-').map(Number);
-      const { sunset } = getSunriseSunsetTimes(s.lat, s.lon, new Date(Date.UTC(y, m - 1, d)));
+      // The date is given explicitly, so this checks the same day on every machine (it used to read
+      // the day from the machine's clock: a UTC-midnight date was the previous day in the Americas).
+      const { sunset } = getSunriseSunsetTimesForCivilDate(s.lat, s.lon, { year: y, month: m, day: d });
 
       expect(sunset, `engine returned no sunset for ${label}`).not.toBeNull();
 

@@ -21,7 +21,9 @@ export async function GET(request: NextRequest) {
   const now = new Date();
 
   try {
-    const times  = getPanchangTimes(now, lat ?? undefined, lon ?? undefined);
+    // Without a location the engine uses Ujjain, so its day is India's.
+    const tz = url.searchParams.get('tz') ?? (lat == null && lon == null ? 'Asia/Kolkata' : undefined);
+    const times  = getPanchangTimes(now, lat ?? undefined, lon ?? undefined, tz);
     const tithi  = getTithiReminder(times.tithiIndex, 'hindu');
     const inBrahma = now >= times.brahmaMuhurtaStart && now <= times.brahmaMuhurtaEnd;
     const inRahu   = now >= times.rahuKaalStart   && now <= times.rahuKaalEnd;
