@@ -12,6 +12,7 @@ import { retrieveDharmaChatGrounding } from '@/lib/ai/chat-grounding';
 import { asBoundedString, rateLimitByIp, rejectLargeRequest } from '@/lib/api-security';
 import { classifyChatIntent, getConversationalResponse } from '@/lib/ai/chat-intent';
 import { classifyDecisionIntent, getDecisionResponse } from '@/lib/ai/decision-intent';
+import { findCanonicalFaqMatch } from '@/lib/ai/canonical-faq';
 import { detectQueryLanguage, toRetrievalQuery } from '@/lib/ai/query-language';
 import {
   CHAT_TEMPERATURE,
@@ -190,7 +191,7 @@ function answerCacheDb(): AnswerCacheDb | null {
   }
 }
 
-function plainTextResponse(text: string, source: 'generated' | 'cached' | 'policy'): Response {
+function plainTextResponse(text: string, source: 'generated' | 'cached' | 'policy' | 'curated_faq'): Response {
   return new Response(textAsStream(text), {
     headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store', 'X-Dharma-Answer': source },
   });
@@ -397,7 +398,7 @@ export async function POST(req: NextRequest) {
     return getApiAuthFailureResponse(authError);
   }
 
-  const { data: profile } = await supabase
+  const { data: profile, error: profileError } = await supabase
     .from('profiles')
     .select('is_banned, tradition, sampradaya, city, country, seeking, app_language, meaning_language, transliteration_language, spiritual_level, timezone, consent_religious_data')
     .eq('id', user.id)
@@ -469,6 +470,14 @@ export async function POST(req: NextRequest) {
   if (!mode && classifyDecisionIntent(message)) {
     const written = detectQueryLanguage(message);
     return plainTextResponse(getDecisionResponse(written === 'hi' || written === 'pa' ? written : responseLanguage), 'policy');
+  }
+
+  // An exact, first-turn question may use a source-checked curated explanation.
+  // Never replace conversational context, specialist modes, or unsupported languages.
+  const isFirstTurn = body.history === undefined || (Array.isArray(body.history) && body.history.length === 0);
+  if (!mode && isFirstTurn && !sampradaya && profile && !profileError) {
+    const faq = findCanonicalFaqMatch(message, responseLanguage, tradition);
+    if (faq.found && faq.answerText) return plainTextResponse(faq.answerText, 'curated_faq');
   }
 
   const rank = religiousDataConsented ? (profile?.spiritual_level ?? null) : null;
