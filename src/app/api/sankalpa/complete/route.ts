@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getApiAuthFailureResponse, getApiUser } from '@/lib/api-auth';
+import { createAdminClient } from '@/lib/supabase-admin';
 import { assertNotBanned } from '@/lib/api-guards';
 
 type ProfileKarmaRow = {
@@ -71,7 +72,8 @@ export async function POST(req: NextRequest) {
       if (profileError) throw profileError;
 
       const profile = profileRow as ProfileKarmaRow | null;
-      const { error: karmaError } = await supabase
+      // karma_points is server-only. The id comes from the verified session.
+      const { error: karmaError } = await (createAdminClient() as any)
         .from('profiles')
         .update({ karma_points: (profile?.karma_points ?? 0) + 50 })
         .eq('id', user.id);

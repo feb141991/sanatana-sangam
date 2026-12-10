@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getApiAuthFailureResponse, getApiUser } from '@/lib/api-auth';
+import { createAdminClient } from '@/lib/supabase-admin';
 import { localSpiritualDate } from '@/lib/sacred-time';
 import { NATIVE_NITYA_STEP_ORDER, countCompletedNativeNityaSteps } from '@/lib/native-nitya-karma';
 
@@ -179,14 +180,15 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ awarded: false, reason: 'already_given' });
     }
 
-    // Call RPCs to award karma and seva
-    const { error: karmaError } = await supabase.rpc('increment_karma', { p_user_id: userId, p_amount: 30 });
+    // Call RPCs to award karma and seva. Server-only: the person's own client cannot call them.
+    const rewards = createAdminClient() as any;
+    const { error: karmaError } = await rewards.rpc('increment_karma', { p_user_id: userId, p_amount: 30 });
     if (karmaError) {
       console.error('Failed to award karma for perfect day:', karmaError);
       // We don't fail the request completely, but log it
     }
 
-    const { error: sevaError } = await supabase.rpc('increment_period_seva', { p_user_id: userId, p_points: 15 });
+    const { error: sevaError } = await rewards.rpc('increment_period_seva', { p_user_id: userId, p_points: 15 });
     if (sevaError) {
       console.error('Failed to award seva for perfect day:', sevaError);
     } else {
@@ -202,7 +204,7 @@ export async function POST(req: NextRequest) {
     let freezeAwarded = false;
     let freezesRemaining = profile?.streak_freeze_count ?? 0;
     if ((profile?.streak_freeze_count ?? 0) < 3) {
-      const { data: freezeCount, error: freezeError } = await supabase.rpc('increment_streak_freeze', {
+      const { data: freezeCount, error: freezeError } = await rewards.rpc('increment_streak_freeze', {
         p_user_id: userId,
         p_amount: 1,
       });

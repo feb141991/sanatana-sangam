@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { awardKarmaOnce } from '@/lib/karma-once';
 
 import { getApiAuthFailureResponse, getApiUser } from '@/lib/api-auth';
 import { assertNotBanned } from '@/lib/api-guards';
@@ -236,20 +237,18 @@ export async function POST(req: NextRequest) {
         console.error('[pathshala/progress] Failed to log shloka_read:', eventErr);
       }
 
-      const { data: karmaAward, error: karmaErr } = await supabase.rpc('award_karma', {
-        p_user_id: user.id,
-        p_reason: `pathshala_lesson:${pathId}:${lessonIndex}`,
-        p_amount: 8,
-        p_date: today,
-        p_daily_cap: 8,
-        p_source_route: '/api/pathshala/progress',
-        p_metadata: { category: 'pathshala_lesson', pathId, lessonIndex },
-      });
-
-      if (karmaErr) {
+      // Paid once per lesson. A failed award never fails the saved progress.
+      try {
+        karmaEarned = await awardKarmaOnce({
+          userId: user.id,
+          reason: `pathshala_lesson:${pathId}:${lessonIndex}`,
+          amount: 8,
+          date: today,
+          sourceRoute: '/api/pathshala/progress',
+          metadata: { category: 'pathshala_lesson', pathId, lessonIndex },
+        });
+      } catch (karmaErr) {
         console.error('[pathshala/progress] Failed to award karma:', karmaErr);
-      } else if (typeof karmaAward === 'number' && karmaAward > 0) {
-        karmaEarned = karmaAward;
       }
     }
 

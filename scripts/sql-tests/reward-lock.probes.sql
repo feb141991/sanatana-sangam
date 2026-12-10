@@ -1,0 +1,31 @@
+-- kind|name|result. 'attack': open until the lock. 'user': must always work. 'server': works from step 1 on.
+set role authenticated;
+set app.uid = '00000000-0000-0000-0000-000000000001';
+select 'attack', 'set-own-seva', probe($q$update profiles set seva_score = 999999 where id = auth.uid()$q$);
+select 'attack', 'set-own-weekly-seva', probe($q$update profiles set weekly_seva = 999999 where id = auth.uid()$q$);
+select 'attack', 'set-own-karma', probe($q$update profiles set karma_points = 999999 where id = auth.uid()$q$);
+select 'attack', 'set-own-streak', probe($q$update profiles set shloka_streak = 999 where id = auth.uid()$q$);
+select 'attack', 'set-own-freezes', probe($q$update profiles set streak_freeze_count = 99 where id = auth.uid()$q$);
+select 'attack', 'make-self-founding', probe($q$update profiles set is_founding_member = true where id = auth.uid()$q$);
+select 'attack', 'call-increment-karma', probe($q$select increment_karma(auth.uid(), 500)$q$);
+select 'attack', 'call-increment-seva', probe($q$select increment_period_seva(auth.uid(), 500)$q$);
+select 'attack', 'call-increment-freeze', probe($q$select increment_streak_freeze(auth.uid(), 3)$q$);
+select 'attack', 'write-karma-ledger', probe($q$insert into karma_ledger values (auth.uid(), 999999, 'x')$q$);
+select 'attack', 'write-nitya-streak', probe($q$insert into nitya_karma_streaks values (auth.uid(), 999)$q$);
+select 'user', 'mark-shloka-read', probe($q$select mark_shloka_read('UTC')$q$);
+select 'user', 'edit-name', probe($q$update profiles set full_name = 'x' where id = auth.uid()$q$);
+select 'user', 'upsert-without-score-columns', probe($q$insert into profiles (id, full_name) values (auth.uid(), 'x') on conflict (id) do update set full_name = excluded.full_name$q$);
+select 'user', 'read-own-streak', probe($q$select current_streak from nitya_karma_streaks union all select 0$q$);
+set app.uid = '00000000-0000-0000-0000-000000000004';
+select 'attack', 'new-row-with-score', probe($q$insert into profiles (id, seva_score) values (auth.uid(), 500)$q$);
+select 'user', 'new-ordinary-row', probe($q$insert into profiles (id, full_name) values (auth.uid(), 'x')$q$);
+
+reset role;
+set role service_role;
+set app.uid = '';
+select 'server', 'server-increment-karma', probe($q$select increment_karma('00000000-0000-0000-0000-000000000001', 10)$q$);
+select 'server', 'server-increment-seva', probe($q$select increment_period_seva('00000000-0000-0000-0000-000000000001', 10)$q$);
+select 'server', 'server-increment-freeze', probe($q$select increment_streak_freeze('00000000-0000-0000-0000-000000000001', 1)$q$);
+select 'user', 'server-writes-columns', probe($q$update profiles set karma_points = 5, streak_freeze_count = 1 where id = '00000000-0000-0000-0000-000000000001'$q$);
+select 'user', 'server-writes-ledger', probe($q$insert into karma_ledger values ('00000000-0000-0000-0000-000000000001', 5, 'x')$q$);
+reset role;

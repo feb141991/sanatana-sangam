@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createServerSupabaseClient } from '@/lib/supabase-server';
+import { createAdminClient } from '@/lib/supabase-admin';
 import { generateWithProvider } from '@/lib/ai/providers/inference';
 import { emitEvent, emitError } from '@/lib/monitoring/events';
 import { validatePipelineTags, getDefaultTags, mergeTags, logValidationResult, buildPipelinePromptHint } from '@/lib/ai/validate-pipeline-tags';
@@ -307,6 +308,10 @@ export async function POST(req: NextRequest) {
 
   try {
     const { tradition, topic, difficulty, questions_correct, questions_total } = await req.json();
+    // A practice set has five questions; anything else would let the caller choose the award.
+    if (!Number.isInteger(questions_correct) || questions_correct < 0 || questions_correct > 5) {
+      return NextResponse.json({ error: 'questions_correct must be a whole number from 0 to 5' }, { status: 400 });
+    }
     const karmaEarned = questions_correct * 8; // 8 karma per correct practice answer
 
     // Insert session record
@@ -327,17 +332,22 @@ export async function POST(req: NextRequest) {
     // Award karma
     if (karmaEarned > 0) {
       try {
-        await supabase.rpc('increment_karma', { p_user_id: user.id, p_amount: karmaEarned });
+        // Rewards are server-only: the person's own client cannot write them. The id comes from the verified session.
+        const rewards = createAdminClient() as any;
+        const { error: karmaError } = await rewards.rpc('increment_karma', { p_user_id: user.id, p_amount: karmaEarned });
+        if (karmaError) throw karmaError;
         // Record in karma ledger — fire and forget, non-blocking
-        supabase.from('karma_ledger').insert({
+        rewards.from('karma_ledger').insert({
           user_id: user.id,
           amount: karmaEarned,
           reason: 'quiz_practice',
           source_route: '/api/quiz/practice',
-        }).then(({ error }) => {
+        }).then(({ error }: { error: { message: string } | null }) => {
           if (error) console.warn('[quiz/practice] ledger insert failed:', error.message);
         });
-      } catch { /* safe — rpc not yet deployed until migration runs */ }
+      } catch (karmaErr) {
+        console.error('[quiz/practice] karma award failed:', karmaErr);
+      }
     }
 
     return NextResponse.json({ success: true, karma_earned: karmaEarned });
