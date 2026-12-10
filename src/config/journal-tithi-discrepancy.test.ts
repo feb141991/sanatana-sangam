@@ -14,6 +14,13 @@ describe("tithi discrepancy essay: claims that must stay supported", () => {
     }
   });
 
+  it("no published essay title promises a city count it does not cover", () => {
+    // 2026-12-10: the Karwa Chauth essay was titled "Across 40 Global Cities" and names a handful.
+    for (const essay of getAllJournalEssays()) {
+      expect(`${essay.title} ${essay.subtitle}`).not.toMatch(/\b\d+\s+Global Cities\b/i);
+    }
+  });
+
   it("states the 2027 Meena Sankranti instant exactly as the engine computes it", () => {
     const meena = findSankrantisBetween(
       new Date("2027-03-01T00:00:00Z"),

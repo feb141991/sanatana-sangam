@@ -14,7 +14,7 @@ export const karwaChauthEssay: JournalEssay = {
     sourcesVerified: true,
   },
   slug: "karwa-chauth-moonrise-astronomy-and-global-cities",
-  title: "Karwa Chauth Moonrise Across 40 Global Cities: The Astronomical & Shastric Breakdown",
+  title: "Karwa Chauth Moonrise Across Global Cities: The Astronomical & Shastric Breakdown",
   subtitle: "Why Lunar Horizon Transit, Chandrodaya Vyapini Tithi, and Longitude Create Multi-Hour Fasting Differences Across Continents.",
   tradition: "Sanatan Dharma",
   traditionColor: "text-[var(--brand-primary-strong)] border-[var(--brand-primary)]/30 bg-[var(--brand-primary-soft)]",

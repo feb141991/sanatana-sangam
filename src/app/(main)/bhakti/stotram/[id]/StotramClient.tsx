@@ -881,12 +881,10 @@ function StotramReader({ id, stotram: stotramProp, deityMeta: deityMetaProp }: {
                     )}
                   </button>
 
-                  <AnimatePresence>
-                    {(isActive || showAll) && (
-                      <motion.div
-                        initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.3 }}
-                        className="overflow-hidden">
+                  {/* The verse body is always in the HTML so search engines and AI crawlers can read the
+                      full text; a closed verse is `hidden` (not shown, not focusable) until it is opened. */}
+                  {(() => {
+                    const verseBody = (
                         <div className="px-4 pb-4 space-y-4" style={{ borderTop: `1px solid ${accentColor}12` }}>
                           {/* Sanskrit */}
                           <div className="pt-4">
@@ -950,9 +948,25 @@ function StotramReader({ id, stotram: stotramProp, deityMeta: deityMetaProp }: {
                             </button>
                           </div>
                         </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
+                    );
+                    return (
+                      <AnimatePresence initial={false}>
+                        {isActive || showAll ? (
+                          <motion.div
+                            key="open"
+                            initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }}
+                            exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.3 }}
+                            className="overflow-hidden">
+                            {verseBody}
+                          </motion.div>
+                        ) : (
+                          <div key="closed" hidden data-verse-collapsed="">
+                            {verseBody}
+                          </div>
+                        )}
+                      </AnimatePresence>
+                    );
+                  })()}
                 </div>
               </motion.div>
             );
