@@ -63,7 +63,8 @@ function siteUrl(): string {
 }
 
 function adminGateKey(): string {
-  return (process.env.ADMIN_GATE_KEY || "prisha").toLowerCase();
+  // No default: without ADMIN_GATE_KEY the admin login is not hidden, so links need no key.
+  return (process.env.ADMIN_GATE_KEY ?? "").trim().toLowerCase();
 }
 
 /** Attaches the admin stealth gate key to any /admin path so alerts bypass the 404 stealth gate */

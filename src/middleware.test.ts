@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { NextRequest } from "next/server";
 import { middleware, shouldVerifyUserInMiddleware } from "./middleware";
 
@@ -163,55 +163,93 @@ describe("middleware request correlation id", () => {
   });
 });
 
+async function gateDigest(key: string): Promise<string> {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`shoonaya-admin-gate:${key}`));
+  return Array.from(new Uint8Array(digest)).map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
 describe("middleware: stealth admin gate", () => {
+  const originalGateKey = process.env.ADMIN_GATE_KEY;
+  const KEY = "a-long-random-gate-key";
+
+  beforeEach(() => {
+    process.env.ADMIN_GATE_KEY = KEY;
+  });
+
+  afterEach(() => {
+    if (originalGateKey === undefined) delete process.env.ADMIN_GATE_KEY;
+    else process.env.ADMIN_GATE_KEY = originalGateKey;
+  });
+
   it("hides /admin with a 404 rewrite when accessed without session or key", async () => {
-    const request = new NextRequest("https://www.shoonaya.com/admin");
-    const response = await middleware(request);
+    const response = await middleware(new NextRequest("https://www.shoonaya.com/admin"));
     expect(response.status).toBe(404);
     expect(response.headers.get("x-middleware-rewrite")).toContain("/not-found");
   });
 
   it("hides /admin/login with a 404 rewrite when accessed without gate cookie", async () => {
-    const request = new NextRequest("https://www.shoonaya.com/admin/login");
-    const response = await middleware(request);
+    const response = await middleware(new NextRequest("https://www.shoonaya.com/admin/login"));
     expect(response.status).toBe(404);
     expect(response.headers.get("x-middleware-rewrite")).toContain("/not-found");
   });
 
   it("hides /api/admin/* endpoints with a 404 JSON response for unauthenticated visitors", async () => {
-    const request = new NextRequest("https://www.shoonaya.com/api/admin/users");
-    const response = await middleware(request);
+    const response = await middleware(new NextRequest("https://www.shoonaya.com/api/admin/users"));
     expect(response.status).toBe(404);
-    const body = await response.json();
-    expect(body.error).toBe("Not Found");
+    expect((await response.json()).error).toBe("Not Found");
   });
 
-  it("unlocks /admin when accessed with ?key=prisha and sets gate cookie", async () => {
-    const request = new NextRequest("https://www.shoonaya.com/admin?key=prisha");
-    const response = await middleware(request);
+  it("unlocks /admin with the configured key and sets a gate cookie holding a digest, not the key", async () => {
+    const response = await middleware(new NextRequest(`https://www.shoonaya.com/admin?key=${KEY}`));
     expect(response.status).toBe(307);
     expect(response.headers.get("location")).toBe("https://www.shoonaya.com/admin/login");
-    const setCookie = response.headers.get("set-cookie");
-    expect(setCookie).toContain("shoonaya_admin_gate=1");
+    const setCookie = response.headers.get("set-cookie") ?? "";
+    expect(setCookie).toContain(`shoonaya_admin_gate=${await gateDigest(KEY)}`);
+    expect(setCookie).not.toContain(KEY);
   });
 
-  it("preserves deep target path in next parameter when accessed with ?key=prisha", async () => {
-    const request = new NextRequest("https://www.shoonaya.com/admin/monitoring?incident=123&key=prisha");
-    const response = await middleware(request);
+  it("preserves deep target path in next parameter when accessed with the key", async () => {
+    const response = await middleware(
+      new NextRequest(`https://www.shoonaya.com/admin/monitoring?incident=123&key=${KEY}`),
+    );
     expect(response.status).toBe(307);
     expect(response.headers.get("location")).toBe("https://www.shoonaya.com/admin/login?next=%2Fadmin%2Fmonitoring%3Fincident%3D123");
-    const setCookie = response.headers.get("set-cookie");
-    expect(setCookie).toContain("shoonaya_admin_gate=1");
   });
 
-  it("allows access to /admin/login when valid gate cookie is present", async () => {
-    const request = new NextRequest("https://www.shoonaya.com/admin/login", {
-      headers: {
-        cookie: "shoonaya_admin_gate=1",
-      },
-    });
-    const response = await middleware(request);
+  it("no longer accepts the old hard-coded key", async () => {
+    const response = await middleware(new NextRequest("https://www.shoonaya.com/admin?key=prisha"));
+    expect(response.status).toBe(404);
+  });
+
+  it("refuses a hand-made gate cookie of \"1\"", async () => {
+    const response = await middleware(
+      new NextRequest("https://www.shoonaya.com/admin/login", { headers: { cookie: "shoonaya_admin_gate=1" } }),
+    );
+    expect(response.status).toBe(404);
+  });
+
+  it("allows /admin/login with the gate cookie the key sets", async () => {
+    const response = await middleware(
+      new NextRequest("https://www.shoonaya.com/admin/login", {
+        headers: { cookie: `shoonaya_admin_gate=${await gateDigest(KEY)}` },
+      }),
+    );
     expect(response.status).not.toBe(404);
     expect(response.headers.get("x-middleware-next")).toBe("1");
   });
+
+  it("without ADMIN_GATE_KEY: no stealth, the login page is reachable and admin data still needs a session", async () => {
+    delete process.env.ADMIN_GATE_KEY;
+    const login = await middleware(new NextRequest("https://www.shoonaya.com/admin/login"));
+    expect(login.headers.get("x-middleware-next")).toBe("1");
+    const page = await middleware(new NextRequest("https://www.shoonaya.com/admin/users"));
+    expect(page.status).toBe(307);
+    expect(page.headers.get("location")).toBe("https://www.shoonaya.com/admin/login?next=%2Fadmin%2Fusers");
+    const api = await middleware(new NextRequest("https://www.shoonaya.com/api/admin/users"));
+    expect(api.status).toBe(401);
+    const oldKey = await middleware(new NextRequest("https://www.shoonaya.com/admin?key=prisha"));
+    expect(oldKey.status).toBe(307);
+    expect(oldKey.headers.get("set-cookie")).toBeNull();
+  });
 });
+

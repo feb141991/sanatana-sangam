@@ -11,13 +11,17 @@ import {
 
 describe("Slack Alerting System", () => {
   const originalEnv = process.env.SLACK_WEBHOOK_URL;
+  const originalGateKey = process.env.ADMIN_GATE_KEY;
 
   beforeEach(() => {
     vi.restoreAllMocks();
+    process.env.ADMIN_GATE_KEY = "test-gate-key";
   });
 
   afterEach(() => {
     process.env.SLACK_WEBHOOK_URL = originalEnv;
+    if (originalGateKey === undefined) delete process.env.ADMIN_GATE_KEY;
+    else process.env.ADMIN_GATE_KEY = originalGateKey;
   });
 
   it("identifies when Slack webhook is configured or missing", () => {
@@ -63,7 +67,7 @@ describe("Slack Alerting System", () => {
     expect(sentBody.blocks[0].text.text).toContain("Shoonaya Incident: OpenAI 500 Outage");
     expect(sentBody.text).toContain("[P0 CRITICAL]");
     const button = sentBody.blocks.find((b: any) => b.type === "actions")?.elements[0];
-    expect(button?.url).toContain("key=prisha");
+    expect(button?.url).toContain("key=test-gate-key");
     expect(button?.url).toContain("/admin/monitoring");
   });
 
@@ -90,8 +94,26 @@ describe("Slack Alerting System", () => {
     const sentBody = JSON.parse(callArgs[1]?.body as string);
     expect(sentBody.blocks[0].text.text).toContain("New Moderation Report: Mandali Post");
     const button = sentBody.blocks.find((b: any) => b.type === "actions")?.elements[0];
-    expect(button?.url).toContain("key=prisha");
+    expect(button?.url).toContain("key=test-gate-key");
     expect(button?.url).toContain("/admin/moderation?reportId=rep-12345");
+  });
+
+  it("puts no gate key in admin links when ADMIN_GATE_KEY is not set (there is no default key)", async () => {
+    delete process.env.ADMIN_GATE_KEY;
+    process.env.SLACK_WEBHOOK_URL = "https://hooks.slack.com/services/T123/B456/789";
+    const fetchSpy = vi.spyOn(globalThis, "fetch").mockResolvedValue({ ok: true, status: 200 } as Response);
+
+    await postSlackModerationReport({
+      reportId: "rep-no-key",
+      contentType: "Mandali Post",
+      reason: "spam",
+      reporterId: "usr-1",
+    });
+
+    const sentBody = JSON.parse(fetchSpy.mock.calls[0][1]?.body as string);
+    const button = sentBody.blocks.find((b: any) => b.type === "actions")?.elements[0];
+    expect(button?.url).toContain("/admin/moderation?reportId=rep-no-key");
+    expect(button?.url).not.toContain("key=");
   });
 });
 

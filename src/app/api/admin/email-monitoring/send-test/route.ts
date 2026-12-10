@@ -1,13 +1,16 @@
-import { NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
+import { verifyAdminCookieAuth } from "@/lib/admin-auth";
 
-// Pure fetch-proxy to Resend, no DB/Node dependency. Auth is enforced
-// centrally by middleware (ADMIN_COOKIE check) before this handler ever
-// runs, and middleware always runs on Edge Runtime already, so this is
-// unaffected either way.
+// Pure fetch-proxy to Resend, no DB/Node dependency. Middleware checks the
+// admin session first; the handler checks it again so a middleware change
+// cannot turn this into an open mail relay.
 export const runtime = "edge";
 export const dynamic = "force-dynamic";
 
-export async function POST(req: Request) {
+export async function POST(req: NextRequest) {
+  const authError = await verifyAdminCookieAuth(req);
+  if (authError) return authError;
+
   try {
     const { toEmail, subject } = await req.json();
 

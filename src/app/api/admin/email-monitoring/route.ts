@@ -1,9 +1,14 @@
-import { NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import { createServiceRoleSupabaseClient } from "@/lib/admin";
+import { verifyAdminCookieAuth } from "@/lib/admin-auth";
 
 export const dynamic = "force-dynamic";
 
-export async function GET() {
+export async function GET(req: NextRequest) {
+  // Checked here as well as in middleware: this lists every account's e-mail address.
+  const authError = await verifyAdminCookieAuth(req);
+  if (authError) return authError;
+
   try {
     const supabase = createServiceRoleSupabaseClient();
     const now = new Date();

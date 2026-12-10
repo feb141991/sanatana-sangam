@@ -103,6 +103,17 @@ function generateRequestId(): string {
   return crypto.randomUUID();
 }
 
+/** SHA-256 of the gate key, hex. Web Crypto, so it runs on the Edge runtime. */
+async function adminGateCookieValue(key: string): Promise<string> {
+  const digest = await crypto.subtle.digest(
+    "SHA-256",
+    new TextEncoder().encode(`shoonaya-admin-gate:${key}`),
+  );
+  return Array.from(new Uint8Array(digest))
+    .map((b) => b.toString(16).padStart(2, "0"))
+    .join("");
+}
+
 export async function middleware(req: NextRequest) {
   const requestId = generateRequestId();
   let response: NextResponse;
@@ -517,14 +528,22 @@ async function middlewareHandler(req: NextRequest, requestId: string) {
     return res;
   }
 
-  // 3. Unauthenticated requests: check stealth gate key ("prisha")
+  // 3. Unauthenticated requests: the stealth gate. It only hides the login
+  // page; the admin password and the signed session are the protection.
+  // The key comes from ADMIN_GATE_KEY alone (no default: a default in a public
+  // repository is public). Without it there is no stealth: the login page is
+  // reachable and everything else still needs a session.
   const ADMIN_GATE_COOKIE = "shoonaya_admin_gate";
-  const ADMIN_GATE_KEY = (process.env.ADMIN_GATE_KEY || "prisha").toLowerCase();
+  const ADMIN_GATE_KEY = (process.env.ADMIN_GATE_KEY ?? "").trim().toLowerCase();
+  const gateEnabled = ADMIN_GATE_KEY.length > 0;
   const queryKey = req.nextUrl.searchParams.get("key")?.trim().toLowerCase();
-  const hasGateKey = queryKey === ADMIN_GATE_KEY;
-  const hasGateCookie = req.cookies.get(ADMIN_GATE_COOKIE)?.value === "1";
+  const hasGateKey = gateEnabled && queryKey === ADMIN_GATE_KEY;
+  // The cookie holds a digest of the key, so it cannot be set by hand without knowing the key.
+  const gateCookieValue = gateEnabled ? await adminGateCookieValue(ADMIN_GATE_KEY) : "";
+  const hasGateCookie =
+    !gateEnabled || req.cookies.get(ADMIN_GATE_COOKIE)?.value === gateCookieValue;
 
-  // If user provided ?key=prisha (e.g. /admin?key=prisha or /admin/monitoring?key=prisha):
+  // If the visitor provided the gate key (e.g. /admin?key=… or /admin/monitoring?key=…):
   if (hasGateKey) {
     const loginUrl = req.nextUrl.clone();
     loginUrl.pathname = "/admin/login";
@@ -543,7 +562,7 @@ async function middlewareHandler(req: NextRequest, requestId: string) {
     }
 
     const gateRes = NextResponse.redirect(loginUrl);
-    gateRes.cookies.set(ADMIN_GATE_COOKIE, "1", {
+    gateRes.cookies.set(ADMIN_GATE_COOKIE, gateCookieValue, {
       path: "/",
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
