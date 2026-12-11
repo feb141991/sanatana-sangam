@@ -65,13 +65,9 @@ export const karwaChauthEssay: JournalEssay = {
       heading: "The Overcast Sky Protocol: How to Break Fast When Clouds Block the Moon",
       paragraphs: [
         "One of the greatest points of distress for diaspora devotees living in rainy or foggy climates (such as Seattle, Vancouver, or London) is what to do when heavy overcast skies make physical optical sighting impossible.",
-        "The classical texts anticipated this scenario centuries ago. In the Vratraj and Dharma Sindhu, it is explicitly ordained that physical ocular sighting is secondary to mathematical astronomical presence.",
-        "If the computed astronomical moonrise time has passed, the devotee does not need to starve late into the night waiting for a cloud parting that may never arrive. The canonical protocol is simple: face the direction of the moon's celestial azimuth (the East-Southeast sky), visualize the radiant soma-mandala of Chandra Deva, recite the sacred Somamantra, offer water through the sieve (Chhalni) with the clay Karwa, and respectfully conclude the fast."
+        "Many families follow a practical custom for this. Once the computed moonrise time has passed, the Arghya is offered toward the moon's direction even if clouds hide it. Shoonaya has not yet found this custom stated in a classical text we could check, so treat it as family practice and follow your elders or family priest.",
+        "If the computed astronomical moonrise time has passed, the devotee does not need to starve late into the night waiting for a cloud parting that may never arrive. In that custom, face the direction of the moon's celestial azimuth (the East-Southeast sky), visualize the radiant soma-mandala of Chandra Deva, recite the sacred Somamantra, offer water through the sieve (Chhalni) with the clay Karwa, and respectfully conclude the fast."
       ],
-      quote: {
-        text: "When clouds, fog, or torrential rains conceal the moon from direct vision, let the wise practitioner calculate the rising time via astronomical tables, offer the sacred Arghya facing the celestial quarter, and take food without hesitation.",
-        source: "Vratraj, Karwa Chauth Vidhi Prakarana"
-      }
     },
     {
       heading: "Automating Your Karwa Chauth Sighting with Shoonaya",
@@ -96,10 +92,6 @@ export const karwaChauthEssay: JournalEssay = {
     {
       text: "Chandrodaya Vyapini requirement for Karwa Chauth and resolution of conflicting tithi overlap.",
       reference: "Kamalakara Bhatta, Nirnaya Sindhu, Pariccheda 2 (Kartika Krishna Chaturthi Nirnaya)."
-    },
-    {
-      text: "Protocol for performing Arghya during overcast, obscured, or cloudy weather conditions.",
-      reference: "Vishvanatha Daivajna, Vratraj, Karwa Chauth Vrata Vidhi."
     },
     {
       text: "Topocentric lunar horizon transit algorithms, parallax correction, and atmospheric refraction geometry.",

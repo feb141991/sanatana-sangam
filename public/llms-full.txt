@@ -3145,7 +3145,6 @@ Tradition: Sanatan Dharma | Author: Shoonaya Editorial (Shoonaya editorial team)
 
 ### Primary Scriptural & Archival Citations
 - Kamalakara Bhatta, Nirnaya Sindhu, Pariccheda 2 (Kartika Krishna Chaturthi Nirnaya).: "Chandrodaya Vyapini requirement for Karwa Chauth and resolution of conflicting tithi overlap."
-- Vishvanatha Daivajna, Vratraj, Karwa Chauth Vrata Vidhi.: "Protocol for performing Arghya during overcast, obscured, or cloudy weather conditions."
 - Surya Siddhanta, Spashtadhikara and Chandragrahana Adhikara.: "Topocentric lunar horizon transit algorithms, parallax correction, and atmospheric refraction geometry."
 - Skanda Purana, Nagarakhanda.: "Pauranic origins of Karwa Chauth, Queen Veeravati's tapasya, and the protection of marital dharma."
 

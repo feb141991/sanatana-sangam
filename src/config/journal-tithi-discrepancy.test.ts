@@ -21,6 +21,18 @@ describe("tithi discrepancy essay: claims that must stay supported", () => {
     }
   });
 
+  it("no published essay prints a block quote from the Vratraj, which no edition we hold can check", () => {
+    // 2026-12-11: the Karwa Chauth essay printed an English "Vratraj" quote about clouded moonrise that no available
+    // edition could confirm and that gave no Sanskrit; it was removed. The Pradosh essay's quote is the same kind and
+    // waits for a founder decision. This list may only shrink.
+    const awaitingDecision = new Set(["pradosh-vrat-twilight-window-and-shani-pradosham"]);
+    const quoting = getAllJournalEssays()
+      .filter((essay) => essay.sections.some((section) => /Vratraj|Vrataraj/i.test(section.quote?.source ?? "")))
+      .map((essay) => essay.slug);
+    expect(quoting.filter((slug) => !awaitingDecision.has(slug))).toEqual([]);
+    expect([...awaitingDecision].filter((slug) => !quoting.includes(slug))).toEqual([]);
+  });
+
   it("states the 2027 Meena Sankranti instant exactly as the engine computes it", () => {
     const meena = findSankrantisBetween(
       new Date("2027-03-01T00:00:00Z"),
