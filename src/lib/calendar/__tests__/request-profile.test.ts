@@ -159,7 +159,7 @@ describe('resolveRequestProfile — saved sampradaya to calculation method (2026
   // method was 'unknown' and Janmashtami and Yogini Ekadashi showed no date.
   const resolveFor = async (
     sampradaya: string | null,
-    tradition = 'hindu',
+    tradition: string,
     traditionError: { code: string; message: string } | null = null,
   ) => {
     getApiUser.mockResolvedValue({
@@ -171,7 +171,7 @@ describe('resolveRequestProfile — saved sampradaya to calculation method (2026
   };
 
   it("looks up the app's 'iskcon' as gaudiya_iskcon, the Vaishnava method", async () => {
-    const r = await resolveFor('iskcon');
+    const r = await resolveFor('iskcon', 'hindu');
     expect(r.sampradaya).toBe('iskcon');
     expect(r.context.displayedTraditionProfile).toBe('gaudiya_iskcon');
     expect(r.ekadashiMethod).toBe('vaishnava_suddha');
@@ -179,13 +179,13 @@ describe('resolveRequestProfile — saved sampradaya to calculation method (2026
   });
 
   it("uses the 'vaishnava' row for a plain Vaishnava choice", async () => {
-    const r = await resolveFor('vaishnava');
+    const r = await resolveFor('vaishnava', 'hindu');
     expect(r.context.displayedTraditionProfile).toBe('vaishnava');
     expect(r.ekadashiMethod).toBe('vaishnava_suddha');
   });
 
   it('keeps a sampradaya that has its own row', async () => {
-    const r = await resolveFor('shaiva');
+    const r = await resolveFor('shaiva', 'hindu');
     expect(r.context.displayedTraditionProfile).toBe('shaiva');
     expect(r.ekadashiMethod).toBe('smarta');
   });
@@ -193,7 +193,7 @@ describe('resolveRequestProfile — saved sampradaya to calculation method (2026
   it.each(['arya_samaj', 'veerashaiva', 'advaita_vedanta', 'other'])(
     "a Hindu '%s' with no row of its own falls back to unspecified (Smarta), not unknown",
     async (sampradaya) => {
-      const r = await resolveFor(sampradaya);
+      const r = await resolveFor(sampradaya, 'hindu');
       expect(r.sampradaya).toBe(sampradaya);
       expect(r.context.displayedTraditionProfile).toBe('unspecified');
       expect(r.ekadashiMethod).toBe('smarta');
