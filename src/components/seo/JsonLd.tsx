@@ -132,6 +132,43 @@ export function GeoArticleJsonLd({ geo, url }: { geo: GeoModel; url: string }) {
   return <JsonLd data={schema} />;
 }
 
+export interface CityGeoCoverage {
+  name: string;
+  lat: number;
+  lon: number;
+  country: string;
+  nearbyAreas?: string[];
+}
+
+function buildCitySpatialCoverage(city: CityGeoCoverage) {
+  return {
+    "@type": "Place",
+    "name": city.name,
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": city.name,
+      "addressCountry": city.country,
+    },
+    "geo": {
+      "@type": "GeoCircle",
+      "geoMidpoint": {
+        "@type": "GeoCoordinates",
+        "latitude": city.lat,
+        "longitude": city.lon,
+      },
+      "geoRadius": 60000,
+    },
+    ...(city.nearbyAreas?.length
+      ? {
+          "containsPlace": city.nearbyAreas.map((area) => ({
+            "@type": "Place",
+            "name": area,
+          })),
+        }
+      : {}),
+  };
+}
+
 export function PanchangPageJsonLd({
   url,
   name,
@@ -141,13 +178,7 @@ export function PanchangPageJsonLd({
   url: string;
   name: string;
   description: string;
-  city?: {
-    name: string;
-    lat: number;
-    lon: number;
-    country: string;
-    nearbyAreas?: string[];
-  };
+  city?: CityGeoCoverage;
 }) {
   const panchangSchema: Record<string, unknown> = {
     "@context": "https://schema.org",
@@ -165,35 +196,42 @@ export function PanchangPageJsonLd({
   };
 
   if (city) {
-    panchangSchema.spatialCoverage = {
-      "@type": "Place",
-      "name": city.name,
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": city.name,
-        "addressCountry": city.country,
-      },
-      "geo": {
-        "@type": "GeoCircle",
-        "geoMidpoint": {
-          "@type": "GeoCoordinates",
-          "latitude": city.lat,
-          "longitude": city.lon,
-        },
-        "geoRadius": 60000,
-      },
-      ...(city.nearbyAreas?.length
-        ? {
-            "containsPlace": city.nearbyAreas.map((area) => ({
-              "@type": "Place",
-              "name": area,
-            })),
-          }
-        : {}),
-    };
+    panchangSchema.spatialCoverage = buildCitySpatialCoverage(city);
   }
 
   return <JsonLd data={panchangSchema} />;
+}
+
+export function FestivalCityPageJsonLd({
+  url,
+  name,
+  description,
+  festivalName,
+  city,
+}: {
+  url: string;
+  name: string;
+  description: string;
+  festivalName: string;
+  city: CityGeoCoverage;
+}) {
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": name,
+    "description": description,
+    "url": url,
+    "publisher": {
+      "@type": "Organization",
+      "@id": "https://www.shoonaya.com/#organization",
+      "name": "Shoonaya",
+      "url": "https://www.shoonaya.com",
+    },
+    "about": { "@type": "Thing", "name": festivalName },
+    "spatialCoverage": buildCitySpatialCoverage(city),
+  };
+
+  return <JsonLd data={schema} />;
 }
 
 export function OrganizationJsonLd() {

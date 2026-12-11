@@ -4,6 +4,10 @@ import { resolve } from "node:path";
 import { getCanonicalVratData } from "@/lib/vrat-data";
 import { getPublishableFestivalContent, resolveFestivalList, resolveFestivalText } from "@/lib/festival-data";
 import { findJournalEssay, getAllJournalEssays } from "@/config/journal";
+import { FESTIVAL_NAMES, getEssaySlugsForFestival } from "@/config/journal-site-links";
+import { calculatePanchang } from "@/lib/panchang";
+import { formatCityCoordinates, resolveFestivalSeoCity } from "@/lib/seo/festival-city-facts";
+import { MAJOR_FESTIVAL_SLUGS_FOR_SEO, TOP_DIASPORA_CITIES } from "@/lib/seo/festival-seo-pages";
 
 export const runtime = "nodejs";
 
@@ -166,8 +170,130 @@ export async function GET(req: NextRequest) {
     return new NextResponse(TRADITIONS_MD, { headers });
   }
 
-  if (targetPath === "/panchang" || targetPath.startsWith("/panchang/")) {
+  if (targetPath === "/panchang" || targetPath === "/panchang/today" || targetPath === "/panchang/embed") {
     return new NextResponse(PANCHANG_MD, { headers });
+  }
+
+  if (targetPath.startsWith("/panchang/")) {
+    const citySlug = targetPath.slice("/panchang/".length);
+    const resolvedCity = resolveFestivalSeoCity(citySlug);
+
+    if (resolvedCity) {
+      const panchang = calculatePanchang(new Date(), resolvedCity.lat, resolvedCity.lon, resolvedCity.tz);
+      const md = [
+        `# Today's Panchang in ${resolvedCity.name}, ${resolvedCity.country}`,
+        "",
+        `> Astronomy-backed Vedic Panchang for ${resolvedCity.name} (${resolvedCity.tz}) using Lahiri ayanamsha.`,
+        "",
+        `Canonical URL: ${BASE_URL}/panchang/${resolvedCity.id}`,
+        `Coordinates: ${formatCityCoordinates(resolvedCity)} | Timezone: ${resolvedCity.tz}`,
+        "",
+        "## Daily Panchang",
+        `- **Date**: ${panchang.date}`,
+        `- **Tithi**: ${panchang.paksha} ${panchang.tithi} (until ${panchang.tithiUpto})`,
+        `- **Nakshatra**: ${panchang.nakshatra} (until ${panchang.nakshatraUpto})`,
+        `- **Yoga**: ${panchang.yoga} (until ${panchang.yogaUpto})`,
+        `- **Karana**: ${panchang.karana} (until ${panchang.karanaUpto})`,
+        `- **Vara**: ${panchang.vara}`,
+        `- **Lunar Month / Samvat**: ${panchang.masaName} · ${panchang.samvatName} ${panchang.samvatYear}`,
+        `- **Sunrise / Sunset**: ${panchang.sunrise} / ${panchang.sunset}`,
+        `- **Brahma Muhurta**: ${panchang.brahmaMuhurta}`,
+        `- **Abhijit Muhurat**: ${panchang.abhijitMuhurat}`,
+        `- **Rahu Kaal**: ${panchang.rahuKaal}`,
+        ...(resolvedCity.nearbyAreas?.length
+          ? [
+              "",
+              "## Nearby Areas Covered (~60 km radius)",
+              resolvedCity.nearbyAreas.join(", "),
+            ]
+          : []),
+      ].join("\n");
+
+      return new NextResponse(md, { headers });
+    }
+
+    return new NextResponse(PANCHANG_MD, { headers });
+  }
+
+  if (targetPath === "/festivals") {
+    const md = [
+      "# Global Hindu Festival Timings by City | Shoonaya",
+      "",
+      `> Astronomical horizon context across ${TOP_DIASPORA_CITIES.length} cities in 61 countries alongside Shoonaya's published reference festival calendar.`,
+      "",
+      `Canonical URL: ${BASE_URL}/festivals`,
+      "",
+      "## Covered Festivals",
+      ...MAJOR_FESTIVAL_SLUGS_FOR_SEO.map((slug) => {
+        const label = FESTIVAL_NAMES[slug] ?? slug.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+        return `- [${label}](${BASE_URL}/festivals/${slug})`;
+      }),
+    ].join("\n");
+
+    return new NextResponse(md, { headers });
+  }
+
+  if (targetPath.startsWith("/festivals/")) {
+    const parts = targetPath.slice("/festivals/".length).split("/").filter(Boolean);
+    const festivalSlug = parts[0];
+    const citySlug = parts[1];
+
+    if (festivalSlug && MAJOR_FESTIVAL_SLUGS_FOR_SEO.includes(festivalSlug)) {
+      const festivalName =
+        FESTIVAL_NAMES[festivalSlug] ??
+        festivalSlug.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+
+      if (!citySlug) {
+        const md = [
+          `# ${festivalName} Timings by City | Shoonaya`,
+          "",
+          `> Select a city across ${TOP_DIASPORA_CITIES.length} global locations to view local sunrise, sunset, and astronomical horizon context for ${festivalName}.`,
+          "",
+          `Canonical URL: ${BASE_URL}/festivals/${festivalSlug}`,
+          "",
+          "## Flagship City Pages",
+          ...TOP_DIASPORA_CITIES.slice(0, 15).map(
+            (slug) => `- [${festivalName} in ${slug}](${BASE_URL}/festivals/${festivalSlug}/${slug})`
+          ),
+        ].join("\n");
+
+        return new NextResponse(md, { headers });
+      }
+
+      const resolvedCity = resolveFestivalSeoCity(citySlug);
+      if (resolvedCity) {
+        const panchang = calculatePanchang(new Date(), resolvedCity.lat, resolvedCity.lon, resolvedCity.tz);
+        const relatedEssays = getEssaySlugsForFestival(festivalSlug)
+          .map((slug) => findJournalEssay(slug))
+          .filter((essay): essay is NonNullable<typeof essay> => Boolean(essay));
+
+        const md = [
+          `# ${festivalName} in ${resolvedCity.name}, ${resolvedCity.country}`,
+          "",
+          `> Local astronomical horizon context for ${festivalName} in ${resolvedCity.name} (${resolvedCity.tz}). Festival civil dates follow Shoonaya's published Ujjain reference calendar when published; local civil-date derivation is never fabricated.`,
+          "",
+          `Canonical URL: ${BASE_URL}/festivals/${festivalSlug}/${citySlug.toLowerCase()}`,
+          `Coordinates: ${formatCityCoordinates(resolvedCity)} | Timezone: ${resolvedCity.tz}`,
+          "",
+          "## Local Astronomical Horizon",
+          `- **Sunrise / Sunset**: ${panchang.sunrise} / ${panchang.sunset}`,
+          `- **Brahma Muhurta**: ${panchang.brahmaMuhurta}`,
+          `- **Daily Panchang**: ${BASE_URL}/panchang/${resolvedCity.id}`,
+          ...(resolvedCity.nearbyAreas?.length
+            ? [`- **Nearby Areas (~60 km radius)**: ${resolvedCity.nearbyAreas.join(", ")}`]
+            : []),
+          ...(relatedEssays.length > 0
+            ? [
+                "",
+                "## Related Sanctuary Journal Guides",
+                ...relatedEssays.map((essay) => `- [${essay.title}](${BASE_URL}/journal/${essay.slug}) — ${essay.excerpt}`),
+              ]
+            : []),
+        ].join("\n");
+
+        return new NextResponse(md, { headers });
+      }
+    }
   }
 
   // 2. Vrat Detail Pages (/vrat/:slug)

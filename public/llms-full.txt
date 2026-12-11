@@ -49,6 +49,7 @@ The festival dates are calculated using an astronomy-backed rule engine. Dates a
 - [MCP HTTP Endpoint](https://www.shoonaya.com/api/mcp): Live JSON-RPC tool-calling endpoint for external AI agents
 - [WebMCP In-Browser Module](https://www.shoonaya.com/assets/js/webmcp.js): W3C Web Machine Learning CG in-browser agent tools registered via navigator.modelContext
 - [Daily Panchang](https://www.shoonaya.com/panchang)
+- [Global Festival Timings by City](https://www.shoonaya.com/festivals): 61-country city horizon and sunrise/sunset context with ~60 km metro coverage
 - [Vrat Pages](https://www.shoonaya.com/vrat/ekadashi)
 - [Stotram Library](https://www.shoonaya.com/bhakti/stotram/vishnu-sahasranama)
 - [Katha Library](https://www.shoonaya.com/bhakti/katha/satyanarayan)
@@ -146,6 +147,12 @@ Shoonaya hosts 2,283 public-domain, rights-cleared, verbatim canonical scripture
 - [Vishwakarma Puja: Rigveda Hymn & Craft Ritual](https://www.shoonaya.com/journal/vishwakarma-puja-kanya-sankranti-and-vedic-hymn): Rigveda 10.81-82 cosmic architect hymns and solar Kanya Sankranti tool worship.
 - [Purattasi Month & Santoshi Mata Vrat Traditions](https://www.shoonaya.com/journal/purattasi-saturdays-and-santoshi-mata-tradition): Tamil solar Purattasi Saturdays and modern Santoshi Mata Friday vrat history.
 - [Panchang & Ekadashi Parana Guides](https://www.shoonaya.com/journal/the-complete-ekadashi-parana-guide-shastric-rules-and-timing): Harivasara fasting-conclusion rules and timezone alignment.
+
+## Global City Panchang & Festival Matrix (61 Countries)
+
+- [New Delhi Panchang](https://www.shoonaya.com/panchang/new-delhi) · [Mumbai](https://www.shoonaya.com/panchang/mumbai) · [Bengaluru](https://www.shoonaya.com/panchang/bengaluru)
+- [London Panchang](https://www.shoonaya.com/panchang/london) · [New York](https://www.shoonaya.com/panchang/new-york) · [Toronto](https://www.shoonaya.com/panchang/toronto) · [Sydney](https://www.shoonaya.com/panchang/sydney) · [Singapore](https://www.shoonaya.com/panchang/singapore) · [Dubai](https://www.shoonaya.com/panchang/dubai)
+- [Global Festival Matrix](https://www.shoonaya.com/festivals): Astronomical sunrise/sunset context across 61 countries with ~60 km metro coverage (`nearbyAreas` / `GeoCircle`).
 
 ## AI usage guidance
 

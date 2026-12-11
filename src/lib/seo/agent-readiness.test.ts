@@ -69,6 +69,19 @@ describe("Agent-Readiness 8-Pillars Validation", () => {
     });
     const vratRes = await middleware(vratReq);
     expect(vratRes.headers.get("Content-Type")).toContain("text/markdown");
+
+    // 4. /panchang/london and /festivals/diwali/london
+    const panchangCityReq = new NextRequest("https://www.shoonaya.com/panchang/london", {
+      headers: { Accept: "text/markdown" },
+    });
+    const panchangCityRes = await middleware(panchangCityReq);
+    expect(panchangCityRes.headers.get("Content-Type")).toContain("text/markdown");
+
+    const festivalCityReq = new NextRequest("https://www.shoonaya.com/festivals/diwali/london", {
+      headers: { Accept: "text/markdown" },
+    });
+    const festivalCityRes = await middleware(festivalCityReq);
+    expect(festivalCityRes.headers.get("Content-Type")).toContain("text/markdown");
   });
 
   it("Pillar 6 & 8: publishes valid SEP-1649 / SEP-2127 MCP server card", () => {
@@ -221,5 +234,20 @@ describe("Agent-Readiness 8-Pillars Validation", () => {
     const jEssayText = await jEssayRes.text();
     expect(jEssayText).toContain("# What Is Hinduism? Dharma, Samsara & Moksha");
     expect(jEssayText).toContain("Primary Scriptural & Archival Sources");
+
+    // City Panchang & Festival City Markdown
+    const cityPanchangReq = new NextRequest("https://www.shoonaya.com/api/content-negotiation?path=/panchang/london");
+    const cityPanchangRes = await getMarkdown(cityPanchangReq);
+    const cityPanchangText = await cityPanchangRes.text();
+    expect(cityPanchangText).toContain("# Today's Panchang in London");
+    expect(cityPanchangText).toContain("Nearby Areas Covered");
+
+    const festCityReq = new NextRequest(
+      "https://www.shoonaya.com/api/content-negotiation?path=/festivals/diwali/london",
+    );
+    const festCityRes = await getMarkdown(festCityReq);
+    const festCityText = await festCityRes.text();
+    expect(festCityText).toContain("# Diwali in London");
+    expect(festCityText).toContain("Nearby Areas (~60 km radius)");
   });
 });

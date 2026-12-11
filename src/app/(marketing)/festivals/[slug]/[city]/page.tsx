@@ -6,6 +6,7 @@ import { findJournalEssay } from '@/config/journal';
 import { getEssaySlugsForFestival } from '@/config/journal-site-links';
 import { generateFestivalSeoCampaign } from '@/lib/ai/marketing-rag';
 import { AppStoreBadges } from '@/components/marketing/AppStoreBadges';
+import { BreadcrumbJsonLd, FestivalCityPageJsonLd } from '@/components/seo/JsonLd';
 import festivalRulesJson from '../../../../../../packages/dharma-rules/src/festivals/rules.json';
 import {
   formatCityCoordinates,
@@ -50,6 +51,7 @@ export async function generateMetadata({
   return {
     title,
     description,
+    robots: { index: true, follow: true },
     alternates: {
       canonical: `https://www.shoonaya.com/festivals/${slug}/${city.toLowerCase()}`,
     },
@@ -95,8 +97,31 @@ export default async function FestivalCityPage({ params }: FestivalCityPageProps
     },
   });
 
+  const canonicalUrl = `https://www.shoonaya.com/festivals/${slug}/${city.toLowerCase()}`;
+
   return (
     <main className="min-h-screen bg-[var(--page-bg)] text-[var(--text-cream)]">
+      <BreadcrumbJsonLd
+        items={[
+          { name: 'Home', url: 'https://www.shoonaya.com' },
+          { name: 'Festivals', url: 'https://www.shoonaya.com/festivals' },
+          { name: campaign.festivalName, url: `https://www.shoonaya.com/festivals/${slug}` },
+          { name: capitalizedCity, url: canonicalUrl },
+        ]}
+      />
+      <FestivalCityPageJsonLd
+        url={canonicalUrl}
+        name={`${campaign.festivalName} ${year} in ${capitalizedCity}`}
+        description={`Astronomical horizon, local sunrise/sunset context, and shastric guidance for ${campaign.festivalName} in ${capitalizedCity}.`}
+        festivalName={campaign.festivalName}
+        city={{
+          name: facts.city.name,
+          lat: facts.city.lat,
+          lon: facts.city.lon,
+          country: facts.city.country,
+          nearbyAreas: facts.city.nearbyAreas,
+        }}
+      />
       {/* Schema.org FAQ JSON-LD */}
       <script
         type="application/ld+json"

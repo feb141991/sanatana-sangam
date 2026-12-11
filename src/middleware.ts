@@ -288,6 +288,10 @@ async function middlewareHandler(req: NextRequest, requestId: string) {
     const isPublicPage =
       ALWAYS_PUBLIC_EXACT.has(pathname) ||
       ALWAYS_PUBLIC_PREFIX.some((prefix) => pathname.startsWith(prefix)) ||
+      pathname === "/panchang" ||
+      pathname.startsWith("/panchang/") ||
+      pathname === "/festivals" ||
+      pathname.startsWith("/festivals/") ||
       pathname.startsWith("/vrat/") ||
       pathname.startsWith("/festival/");
 

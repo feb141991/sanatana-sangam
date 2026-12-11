@@ -20,8 +20,14 @@ type EssaySiteTargets = {
 export const FESTIVAL_LINK_CITIES = [
   { slug: "london", name: "London" },
   { slug: "new-york", name: "New York" },
+  { slug: "san-francisco", name: "San Francisco" },
   { slug: "toronto", name: "Toronto" },
+  { slug: "sydney", name: "Sydney" },
+  { slug: "singapore", name: "Singapore" },
+  { slug: "dubai", name: "Dubai" },
   { slug: "delhi", name: "Delhi" },
+  { slug: "mumbai", name: "Mumbai" },
+  { slug: "bengaluru", name: "Bengaluru" },
 ] as const;
 
 export const FESTIVAL_NAMES: Record<string, string> = {
