@@ -5,6 +5,7 @@ import { attachMaterialisationBatches } from '@/lib/calendar/occurrence-reader';
 import { filterWithheldJoinedRows } from '@/lib/calendar/withheld';
 import { formatOccurrencesToResults, type ObservanceRow } from '@/lib/calendar/observance-formatter';
 import { resolveCalendarContext, type TraditionProfileDefinition } from '@/lib/calendar/calendar-context';
+import { pickTraditionProfileRow, traditionProfileLookupSlugs } from '@/lib/calendar/tradition-profile-lookup';
 import { buildObservanceSeries } from '@/lib/calendar/observance-series';
 import { resolveObservanceLocationBucket } from '@sangam/panchang-engine';
 import type { ObservanceSeries } from '../../../contracts/observance-series-contract';
@@ -83,14 +84,16 @@ export async function resolveFestivalQuizSeriesForUser(
     { latitude: observanceLocation.lat, longitude: observanceLocation.lon, timezone: observanceLocation.tz },
   );
 
-  const targetTraditionSlug = profile?.sampradaya || (tradition === 'hindu' ? 'unspecified' : null);
+  // 'iskcon' is looked up as 'gaudiya_iskcon', and a Hindu sampradaya with no
+  // row of its own falls back to 'unspecified' (tradition-profile-lookup.ts).
+  const traditionLookupSlugs = traditionProfileLookupSlugs(profile?.sampradaya, tradition === 'hindu');
   let traditionProfileDefinition: TraditionProfileDefinition | null = null;
-  if (targetTraditionSlug) {
-    const { data: tp } = await admin
+  if (traditionLookupSlugs.length > 0) {
+    const { data: tpRows } = await admin
       .from('tradition_profiles')
       .select('slug, ekadashi_method, janmashtami_method')
-      .eq('slug', targetTraditionSlug)
-      .maybeSingle();
+      .in('slug', traditionLookupSlugs);
+    const tp = pickTraditionProfileRow(tpRows as Array<{ slug: string }> | null, traditionLookupSlugs);
     if (tp) {
       traditionProfileDefinition = {
         slug: (tp as any).slug,

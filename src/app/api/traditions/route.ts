@@ -5,6 +5,7 @@ import {
   SAMPRADAYAS_BY_TRADITION,
   getSampradayaLabel
 } from "@/lib/traditions";
+import { sampradayaDateMethod, type TraditionProfileMethodRow } from "@/lib/calendar/tradition-profile-lookup";
 
 export const dynamic = "force-dynamic";
 
@@ -20,6 +21,10 @@ export async function GET() {
       .order("display_order", { ascending: true });
 
     if (!tradError && dbTraditions && dbTraditions.length > 0) {
+      const { data: methodRowsData, error: methodError } = await supabase
+        .from("tradition_profiles")
+        .select("slug, ekadashi_method");
+      const methodRows = methodError ? null : ((methodRowsData ?? []) as TraditionProfileMethodRow[]);
       const formatted = dbTraditions.map((t: any) => ({
         key: t.key,
         label_en: t.label_en,
@@ -39,6 +44,7 @@ export async function GET() {
             label_hi: s.label_hi,
             description_en: s.description_en,
             description_hi: s.description_hi,
+            ...sampradayaDateMethod(t.key, s.key, methodRows),
           })),
       }));
 

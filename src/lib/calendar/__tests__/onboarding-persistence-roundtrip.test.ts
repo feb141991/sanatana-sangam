@@ -53,6 +53,11 @@ function makeClient(profile: Record<string, unknown> | null) {
   return {
     from: (table: string) => ({
       select: () => ({
+        // tradition_profiles is read for every candidate slug in one query.
+        in: async (_column: string, values: string[]) => ({
+          data: table === 'tradition_profiles' ? values.map(v => traditionDefinitions[v]).filter(Boolean) : null,
+          error: null,
+        }),
         eq: (_column: string, value: string) => ({
           single: async () => ({
             data: table === 'profiles' ? profile : null,

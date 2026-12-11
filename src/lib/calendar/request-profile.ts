@@ -39,6 +39,7 @@ import {
   type ResolvedCalendarContext,
   type TraditionProfileDefinition,
 } from '@/lib/calendar/calendar-context';
+import { pickTraditionProfileRow, traditionProfileLookupSlugs } from '@/lib/calendar/tradition-profile-lookup';
 
 export const DEFAULT_CALENDAR_PROFILE = 'legacy-ujjain';
 
@@ -166,19 +167,20 @@ export async function resolveRequestProfile(
   if (!calendarProfile) calendarProfile = DEFAULT_CALENDAR_PROFILE;
 
   if (!profileError) {
-    const targetTraditionSlug = sampradaya || (auth.user && tradition === 'hindu' ? 'unspecified' : null);
+    // 'iskcon' is looked up as 'gaudiya_iskcon', and a Hindu sampradaya with no
+    // row of its own falls back to 'unspecified' (tradition-profile-lookup.ts).
+    const traditionLookupSlugs = traditionProfileLookupSlugs(sampradaya, Boolean(auth.user) && tradition === 'hindu');
     const calendarQuery = supabase
       .from('calendar_profiles')
       .select('slug, month_system, era')
       .eq('slug', calendarProfile)
       .maybeSingle();
-    const traditionQuery = targetTraditionSlug
+    const traditionQuery = traditionLookupSlugs.length > 0
       ? supabase
           .from('tradition_profiles')
           .select('slug, ekadashi_method, janmashtami_method')
-          .eq('slug', targetTraditionSlug)
-          .maybeSingle()
-      : Promise.resolve({ data: null, error: null });
+          .in('slug', traditionLookupSlugs)
+      : Promise.resolve({ data: [], error: null });
 
     const [calendarResult, traditionResult] = await Promise.all([calendarQuery, traditionQuery]);
 
@@ -196,7 +198,7 @@ export async function resolveRequestProfile(
         };
       }
 
-      const traditionRow = traditionResult.data;
+      const traditionRow = pickTraditionProfileRow(traditionResult.data, traditionLookupSlugs);
       if (traditionRow?.slug) {
         traditionProfileDefinition = {
           slug: traditionRow.slug,

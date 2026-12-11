@@ -5,7 +5,7 @@ import rules from '../packages/dharma-rules/src/festivals/rules.json';
 const expectedProfiles = [
   'legacy-ujjain', 'tamil_solar', 'malayalam_solar', 'bengali_solar',
   'north_indian_purnimanta', 'gujarati_amanta', 'marathi_amanta',
-  'kannada_telugu_amanta', 'kannada_amanta', 'telugu_amanta', 'odia',
+  'kannada_amanta', 'telugu_amanta', 'odia',
   'nepali_bikram', 'global_sanatan',
 ];
 
