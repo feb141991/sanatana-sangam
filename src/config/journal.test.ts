@@ -1,6 +1,21 @@
 import { describe, expect, it } from "vitest";
 import { suryaArghyaEssay } from "./journal-surya-arghya";
 import { chhathPujaEssay } from "./journal-chhath-puja";
+import { hinduGodsTrimurtiEssay } from "./journal-hindu-gods-trimurti";
+import { whatIsHinduismEssay } from "./journal-what-is-hinduism";
+import { durgaSaptashati32NamesEssay } from "./journal-durga-saptashati-32-names";
+import { hanuman12NamesEssay } from "./journal-hanuman-12-names";
+import { whatIsRashiEssay } from "./journal-what-is-rashi";
+import { vishnuAndLakshmiEssay } from "./journal-vishnu-and-lakshmi";
+import { shiva108NamesEssay } from "./journal-shiva-108-names";
+import { shriKrishnaEssay } from "./journal-shri-krishna";
+import { sriSuktamRigvedaEssay } from "./journal-sri-suktam-rigveda";
+import { lordGaneshaEssay } from "./journal-lord-ganesha";
+import { navadurgaNineFormsEssay } from "./journal-navadurga-nine-forms";
+import { lordJagannathEssay } from "./journal-lord-jagannath";
+import { vishwakarmaPujaEssay } from "./journal-vishwakarma-puja";
+import { purattasiAndSantoshiMataEssay } from "./journal-purattasi-and-santoshi-mata";
+import { journalDocumentTitle } from "@/lib/seo/geo-extractors";
 import {
   findJournalEssay,
   getAllJournalEssays,
@@ -17,6 +32,30 @@ describe("journal publication gate", () => {
       expect(findJournalEssay(essay.slug)).toBeUndefined();
       expect(getAllJournalEssays().some((item) => item.slug === essay.slug)).toBe(false);
       expect(getRelatedEssays(essay.slug, 100).some((item) => held.some((pending) => pending.slug === item.slug))).toBe(false);
+    }
+  });
+  it("keeps newly drafted SEO pillar essays gated as pending_review with <=60 char titles", () => {
+    const drafts = [
+      hinduGodsTrimurtiEssay,
+      whatIsHinduismEssay,
+      durgaSaptashati32NamesEssay,
+      hanuman12NamesEssay,
+      whatIsRashiEssay,
+      vishnuAndLakshmiEssay,
+      shiva108NamesEssay,
+      shriKrishnaEssay,
+      sriSuktamRigvedaEssay,
+      lordGaneshaEssay,
+      navadurgaNineFormsEssay,
+      lordJagannathEssay,
+      vishwakarmaPujaEssay,
+      purattasiAndSantoshiMataEssay,
+    ];
+    for (const essay of drafts) {
+      expect(essay.publicationStatus).toBe("pending_review");
+      expect(essay.editorialReview).toBeUndefined();
+      expect(findJournalEssay(essay.slug)).toBeUndefined();
+      expect(journalDocumentTitle(essay.title, essay.slug).length).toBeLessThanOrEqual(60);
     }
   });
   it("exposes verified, published essays through public readers", () => {

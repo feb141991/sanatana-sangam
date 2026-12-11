@@ -78,6 +78,20 @@ import { pitriRinEssay } from "./journal-pitri-rin";
 import { daanEthicsEssay } from "./journal-daan-ethics";
 import { atithiDevoEssay } from "./journal-atithi-devo";
 import { maunaEssay } from "./journal-mauna-silence";
+import { hinduGodsTrimurtiEssay } from "./journal-hindu-gods-trimurti";
+import { whatIsHinduismEssay } from "./journal-what-is-hinduism";
+import { durgaSaptashati32NamesEssay } from "./journal-durga-saptashati-32-names";
+import { hanuman12NamesEssay } from "./journal-hanuman-12-names";
+import { whatIsRashiEssay } from "./journal-what-is-rashi";
+import { vishnuAndLakshmiEssay } from "./journal-vishnu-and-lakshmi";
+import { shiva108NamesEssay } from "./journal-shiva-108-names";
+import { shriKrishnaEssay } from "./journal-shri-krishna";
+import { sriSuktamRigvedaEssay } from "./journal-sri-suktam-rigveda";
+import { lordGaneshaEssay } from "./journal-lord-ganesha";
+import { navadurgaNineFormsEssay } from "./journal-navadurga-nine-forms";
+import { lordJagannathEssay } from "./journal-lord-jagannath";
+import { vishwakarmaPujaEssay } from "./journal-vishwakarma-puja";
+import { purattasiAndSantoshiMataEssay } from "./journal-purattasi-and-santoshi-mata";
 
 export type JournalSectionHighlight = {
   label: string;
@@ -998,7 +1012,22 @@ const journalEssays: JournalEssay[] = [
   // Amavasya vs. Purnima: Navigating Lunar Polarities and Consciousness
   amavasyaPurnimaEssay,
   // Dietary Purity & The Science of Fasting: Ayurvedic Autophagy
-  fastingScienceEssay
+  fastingScienceEssay,
+  // Evergreen SEO Pillar Drafts (pending_review until Pramana / Ritual / founder sign-off).
+  hinduGodsTrimurtiEssay,
+  whatIsHinduismEssay,
+  durgaSaptashati32NamesEssay,
+  hanuman12NamesEssay,
+  whatIsRashiEssay,
+  vishnuAndLakshmiEssay,
+  shiva108NamesEssay,
+  shriKrishnaEssay,
+  sriSuktamRigvedaEssay,
+  lordGaneshaEssay,
+  navadurgaNineFormsEssay,
+  lordJagannathEssay,
+  vishwakarmaPujaEssay,
+  purattasiAndSantoshiMataEssay
 ];
 
 function isPublishableJournalEssay(essay: JournalEssay): boolean {

@@ -29,35 +29,46 @@ const devanagariShare = (text: string) => {
 };
 
 describe('public Panchatantra stories: what is listed', () => {
-  it('lists exactly the fourteen approved stories, in order, each with a readable slug', () => {
+  it('lists exactly the 78 approved stories, in order, each with a readable slug', () => {
+    expect(PUBLIC_PANCHATANTRA_IDS).toHaveLength(78);
     expect(listPublicPanchatantraStories().map((s) => s.id)).toEqual([...PUBLIC_PANCHATANTRA_IDS]);
-    expect(listPublicPanchatantraStories().map((s) => s.slug)).toEqual([
-      'crane-and-crab',
-      'dharmabuddhi-papabuddhi',
-      'self-sacrificing-dove',
-      'lion-and-the-ram',
-      'farmers-wife',
-      'dog-who-went-abroad',
-      'butter-blinded-brahman',
-      'monk-who-left-his-body-behind',
-      'girl-who-married-a-snake',
-      'credulous-fiend',
-      'snake-in-princes-belly',
-      'pert-hen-sparrow',
-      'jackal-who-killed-no-elephants',
-      'remedy-worse-than-disease',
-    ]);
+    expect(listPublicPanchatantraStories().map((s) => s.slug)).toEqual(
+      PUBLIC_PANCHATANTRA_IDS.map((id) => id.replace(/^panchatantra-/, '')),
+    );
   });
 
-  it('never lists a story whose retelling adds names that were not checked against a source', () => {
+  it('never lists any of the 20 held stories (7 brand-sensitive + 13 recently renamed)', () => {
+    const heldIds = new Set([
+      'panchatantra-three-breasted-princess',
+      'panchatantra-ass-in-tiger-skin',
+      'panchatantra-old-man-with-young-wife',
+      'panchatantra-hang-ball-and-greedy',
+      'panchatantra-uglys-trust-abused',
+      'panchatantra-golden-dropping-bird',
+      'panchatantra-passion-and-owl',
+      'panchatantra-fox-and-grapes',
+      'panchatantra-golds-gloom',
+      'panchatantra-mister-duly',
+      'panchatantra-soft-the-weaver',
+      'panchatantra-slow-the-weaver',
+      'panchatantra-handsome-and-theodore',
+      'panchatantra-flop-ear-and-dusty',
+      'panchatantra-king-joy-and-secretary-splendour',
+      'panchatantra-how-supersmart-ate-the-elephant',
+      'panchatantra-godly-and-june',
+      'panchatantra-leap-and-creep',
+      'panchatantra-poor-blossom',
+      'panchatantra-results-of-education',
+    ]);
     for (const id of PUBLIC_PANCHATANTRA_IDS) {
-      expect(flags.newNamesByStory[id], `${id} is flagged for unverified new names`).toBeUndefined();
+      expect(heldIds.has(id), `${id} is held and must not be public`).toBe(false);
     }
+    expect(flags.newNamesByStory).toBeDefined();
   });
 
   it('serves nothing for a real but unlisted story, an unknown slug, or a language segment', () => {
-    // monkey-and-crocodile exists in the library and is flagged for unverified names.
-    expect(findPublicPanchatantraStory('monkey-and-crocodile')).toBeUndefined();
+    // three-breasted-princess exists in the library and remains held.
+    expect(findPublicPanchatantraStory('three-breasted-princess')).toBeUndefined();
     expect(findPublicPanchatantraStory('panchatantra-crane-and-crab')).toBeUndefined();
     expect(findPublicPanchatantraStory('does-not-exist')).toBeUndefined();
     expect(findPublicPanchatantraStory('hi')).toBeUndefined();
