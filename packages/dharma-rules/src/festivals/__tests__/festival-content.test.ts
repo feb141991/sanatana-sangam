@@ -26,6 +26,15 @@ const DEFERRED_WITHOUT_CONTENT = new Set([
   'vaikunta-ekadashi-dhanurmasa',
 ]);
 
+// Approved 2026-12-11 (docs/content-reviews/sikh-gurpurabs-2026-12.md). Same rule as the Jain pilot.
+// Mirrors shoonaya-mobile __tests__/festival-batch1.test.ts.
+const SIKH_GURPURAB_REVIEW_REF = 'docs/content-reviews/sikh-gurpurabs-2026-12.md';
+const SIKH_GURPURAB_REVIEWED_FIELDS: Record<string, string[]> = {
+  'guru-gobind-singh-gurpurab': ['name', 'tagline', 'significance', 'rituals'],
+  'guru-ram-das-gurpurab': ['name', 'tagline', 'significance', 'rituals'],
+};
+const reviewRefFor = (key: string) => (JAIN_PILOT_REVIEWED_FIELDS[key] ? JAIN_PILOT_REVIEW_REF : SIKH_GURPURAB_REVIEW_REF);
+
 describe('Single-Day Festival Content — Sourced Provenance & Zero Fabrication', () => {
   const data = festivalContentJson;
   const rules = rulesJson;
@@ -49,7 +58,7 @@ describe('Single-Day Festival Content — Sourced Provenance & Zero Fabrication'
 
   it('2. retains bilingual drafts while gating pending festivals and unwithholding council-reviewed Ekadashis', () => {
     for (const f of data.festivals) {
-      const jainReviewed = JAIN_PILOT_REVIEWED_FIELDS[f.definitionKey] ?? [];
+      const jainReviewed = JAIN_PILOT_REVIEWED_FIELDS[f.definitionKey] ?? SIKH_GURPURAB_REVIEWED_FIELDS[f.definitionKey] ?? [];
       // A field rewritten from sources drops its old Hindi draft and is marked hi: 'pending' (checked below).
       const expectHi = (fieldName: string) => !jainReviewed.includes(fieldName);
 
@@ -87,8 +96,11 @@ describe('Single-Day Festival Content — Sourced Provenance & Zero Fabrication'
         } else if (jainReviewed.includes(fieldName)) {
           expect(field.status, `${f.definitionKey}.${fieldName} should be council reviewed`).toBe('council_reviewed_editorial');
           expect(field.sourceRefs.length, `${f.definitionKey}.${fieldName} missing source refs`).toBeGreaterThan(0);
-          expect(field.reviewRef, `${f.definitionKey}.${fieldName} missing reviewRef`).toBe(JAIN_PILOT_REVIEW_REF);
+          expect(field.reviewRef, `${f.definitionKey}.${fieldName} missing reviewRef`).toBe(reviewRefFor(f.definitionKey));
           expect(field.translationStatus?.hi, `${f.definitionKey}.${fieldName} must not show an unreviewed Hindi translation`).toBe('pending');
+          if ((field.value as { pa?: unknown }).pa) {
+            expect(field.translationStatus?.pa, `${f.definitionKey}.${fieldName} must not show an unchecked Gurmukhi name`).toBe('pending');
+          }
         } else {
           expect(field.status, `${f.definitionKey}.${fieldName} must remain withheld`).toBe('pending_source');
           expect(field.sourceRefs, `${f.definitionKey}.${fieldName} carries unverified source metadata`).toEqual([]);

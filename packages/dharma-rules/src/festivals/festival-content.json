@@ -3772,57 +3772,162 @@
       "name": {
         "value": {
           "en": "Guru Gobind Singh Gurpurab",
-          "hi": "गुरु गोबिंद सिंह जी का प्रकाश पर्व",
           "pa": "ਗੁਰੂ ਗੋਬਿੰਦ ਸਿੰਘ ਜੀ ਦਾ ਪ੍ਰਕਾਸ਼ ਗੁਰਪੁਰਬ"
         },
-        "status": "pending_source",
-        "sourceRefs": [],
+        "status": "council_reviewed_editorial",
+        "sourceRefs": [
+          {
+            "sourceName": "M. A. Macauliffe, The Sikh Religion: Its Gurus, Sacred Writings and Authors",
+            "textName": "The Sikh Religion",
+            "publisher": "Clarendon Press, Oxford",
+            "edition": "1909",
+            "pageOrSection": "vol. IV, pp. 357–358",
+            "tier": 4,
+            "tradition": "sikh",
+            "scholarNotes": "Macauliffe, a colonial civil servant who worked with Sikh scholars, wrote this history. Cited for dates and events he reports, labelled as history; where later Sikh tradition differs, the Sikh source governs.",
+            "copyrightStatus": "public_domain",
+            "usagePermitted": "public_domain",
+            "url": "https://archive.org/details/thesikhreligioni03macauoft"
+          }
+        ],
         "applicability": {
           "universal": true
+        },
+        "reviewRef": "docs/content-reviews/sikh-gurpurabs-2026-12.md",
+        "translationStatus": {
+          "en": "source",
+          "hi": "pending",
+          "pa": "pending"
         }
       },
       "tagline": {
         "value": {
-          "en": "The Prakash Divas of the tenth Master, poet, saint-soldier, and creator of the Khalsa",
-          "hi": "दशमेश पिता, संत-सिपाही, खालसा सृजक श्री गुरु गोबिंद सिंह जी का प्रकाश पर्व",
-          "pa": "ਦਸਮੇਸ਼ ਪਿਤਾ, ਸੰਤ-ਸਿਪਾਹੀ ਸ੍ਰੀ ਗੁਰੂ ਗੋਬਿੰਦ ਸਿੰਘ ਜੀ ਦਾ ਪ੍ਰਕਾਸ਼ ਦਿਹਾੜਾ"
+          "en": "The birth of the tenth Guru, who created the Khalsa and named the Granth Sahib as Guru"
         },
-        "status": "pending_source",
-        "sourceRefs": [],
+        "status": "council_reviewed_editorial",
+        "sourceRefs": [
+          {
+            "sourceName": "M. A. Macauliffe, The Sikh Religion: Its Gurus, Sacred Writings and Authors",
+            "textName": "The Sikh Religion",
+            "publisher": "Clarendon Press, Oxford",
+            "edition": "1909",
+            "pageOrSection": "vol. IV, pp. 357–358",
+            "tier": 4,
+            "tradition": "sikh",
+            "scholarNotes": "Macauliffe, a colonial civil servant who worked with Sikh scholars, wrote this history. Cited for dates and events he reports, labelled as history; where later Sikh tradition differs, the Sikh source governs.",
+            "copyrightStatus": "public_domain",
+            "usagePermitted": "public_domain",
+            "url": "https://archive.org/details/thesikhreligioni03macauoft"
+          },
+          {
+            "sourceName": "M. A. Macauliffe, The Sikh Religion: Its Gurus, Sacred Writings and Authors",
+            "textName": "The Sikh Religion",
+            "publisher": "Clarendon Press, Oxford",
+            "edition": "1909",
+            "pageOrSection": "vol. V, pp. 93–96, 243–244",
+            "tier": 4,
+            "tradition": "sikh",
+            "scholarNotes": "Macauliffe, a colonial civil servant who worked with Sikh scholars, wrote this history. Cited for dates and events he reports, labelled as history; where later Sikh tradition differs, the Sikh source governs.",
+            "copyrightStatus": "public_domain",
+            "usagePermitted": "public_domain",
+            "url": "https://archive.org/details/thesikhreligioni05macauoft"
+          }
+        ],
         "applicability": {
           "universal": true
+        },
+        "reviewRef": "docs/content-reviews/sikh-gurpurabs-2026-12.md",
+        "translationStatus": {
+          "en": "source",
+          "hi": "pending"
         }
       },
       "significance": {
         "value": {
-          "en": "The Prakash Gurpurab of Sri Guru Gobind Singh Ji (born in Patna Sahib in 1666) celebrates the tenth Sikh Guru. A supreme spiritual master, poet, philosopher, and warrior, He sacrificed His father (Guru Tegh Bahadur Ji), His four sons (Chaar Sahibzade), and His mother (Mata Gujri Ji) to protect religious freedom and human dignity. He formalized the Khalsa and passed the eternal Guruship to Sri Guru Granth Sahib Ji.",
-          "hi": "1666 में पटना साहिब में अवतरित दशमेश पिता श्री गुरु गोबिंद सिंह जी का प्रकाश पर्व वीरता, त्याग और भक्ति का अनुपम संगम है। उन्होंने धर्म और मानवीय मूल्यों की रक्षा हेतु अपने पिता, चारों साहिबजादों और माता का बलिदान सहर्ष स्वीकार किया। उन्होंने खालसा पंथ का सृजन किया और \"सब सिखनि को हुकम है गुरु मान्यो ग्रंथ\" कहकर श्री गुरु ग्रंथ साहिब जी को शाश्वत गुरु घोषित किया।"
+          "en": "Guru Gobind Singh, the tenth Sikh Guru, was born at Patna three hours before sunrise on the seventh day of the light half of Poh, Sambat 1723 (A.D. 1666). He was the son of Guru Teg Bahadur, who had asked his wife Mata Gujari to name the child Gobind Rai. At Anandpur he began a new form of initiation with amrit and named those who received it the Khalsa; he then asked the first five initiated Sikhs to initiate him in the same way, saying, “The Khalsa is the Guru and the Guru is the Khalsa.” A newswriter’s report of his address that season is dated the first of Baisakh, Sambat 1756 (A.D. 1699). Before his death he bowed to the Granth Sahib as his successor and told the Sikhs, “let him who desireth to behold me, behold the Guru Granth.”"
         },
-        "status": "pending_source",
-        "sourceRefs": [],
+        "status": "council_reviewed_editorial",
+        "sourceRefs": [
+          {
+            "sourceName": "M. A. Macauliffe, The Sikh Religion: Its Gurus, Sacred Writings and Authors",
+            "textName": "The Sikh Religion",
+            "publisher": "Clarendon Press, Oxford",
+            "edition": "1909",
+            "pageOrSection": "vol. IV, pp. 357–358 (birth)",
+            "tier": 4,
+            "tradition": "sikh",
+            "scholarNotes": "Macauliffe, a colonial civil servant who worked with Sikh scholars, wrote this history. Cited for dates and events he reports, labelled as history; where later Sikh tradition differs, the Sikh source governs.",
+            "copyrightStatus": "public_domain",
+            "usagePermitted": "public_domain",
+            "url": "https://archive.org/details/thesikhreligioni03macauoft"
+          },
+          {
+            "sourceName": "M. A. Macauliffe, The Sikh Religion: Its Gurus, Sacred Writings and Authors",
+            "textName": "The Sikh Religion",
+            "publisher": "Clarendon Press, Oxford",
+            "edition": "1909",
+            "pageOrSection": "vol. V, pp. 93–96 (the Khalsa; the newswriter’s date)",
+            "tier": 4,
+            "tradition": "sikh",
+            "scholarNotes": "Macauliffe, a colonial civil servant who worked with Sikh scholars, wrote this history. Cited for dates and events he reports, labelled as history; where later Sikh tradition differs, the Sikh source governs.",
+            "copyrightStatus": "public_domain",
+            "usagePermitted": "public_domain",
+            "url": "https://archive.org/details/thesikhreligioni05macauoft"
+          },
+          {
+            "sourceName": "M. A. Macauliffe, The Sikh Religion: Its Gurus, Sacred Writings and Authors",
+            "textName": "The Sikh Religion",
+            "publisher": "Clarendon Press, Oxford",
+            "edition": "1909",
+            "pageOrSection": "vol. V, pp. 243–244 (the Granth Sahib)",
+            "tier": 4,
+            "tradition": "sikh",
+            "scholarNotes": "Macauliffe, a colonial civil servant who worked with Sikh scholars, wrote this history. Cited for dates and events he reports, labelled as history; where later Sikh tradition differs, the Sikh source governs.",
+            "copyrightStatus": "public_domain",
+            "usagePermitted": "public_domain",
+            "url": "https://archive.org/details/thesikhreligioni05macauoft"
+          }
+        ],
         "applicability": {
           "universal": true
+        },
+        "reviewRef": "docs/content-reviews/sikh-gurpurabs-2026-12.md",
+        "translationStatus": {
+          "en": "source",
+          "hi": "pending"
         }
       },
       "rituals": {
         "value": {
           "en": [
-            "Continuous recital of Akhand Path and Dasam Granth / Chaupai Sahib bani",
-            "Gatka martial arts demonstrations showcasing the self-defense discipline of the Khalsa",
-            "Kirtan Darbar reciting Jaap Sahib, Tav-Prasad Savaiye, and Zafarnama",
-            "Serving Langar and distribution of Karah Parshad"
-          ],
-          "hi": [
-            "अखंड पाठ साहिब, चौपई साहिब और जापु साहिब का भावपूर्ण पाठ",
-            "गतका (सिख युद्ध कला) का शौर्यपूर्ण प्रदर्शन",
-            "कीर्तन दरबार में दशम वाणी और ज़फ़रनामा का गायन व व्याख्या",
-            "अटूट लंगर सेवा और कड़ाह प्रसाद का वितरण"
+            "Rising at the ambrosial hour, bathing, and repeating the Guru’s Japji",
+            "Going into the company of saints to sing and hear the Guru’s hymns",
+            "Singing the Sodar together in the evening",
+            "Reading the Sohila and making supplication at night, then distributing sacred food"
           ]
         },
-        "status": "pending_source",
-        "sourceRefs": [],
+        "status": "council_reviewed_editorial",
+        "sourceRefs": [
+          {
+            "sourceName": "Bhai Gurdas, Var (tr. M. A. Macauliffe)",
+            "textName": "Varan Bhai Gurdas",
+            "publisher": "Clarendon Press, Oxford — The Sikh Religion",
+            "edition": "1909",
+            "pageOrSection": "vol. IV, pp. 252–253 (Bhai Gur Das’s analysis of the Sikh day)",
+            "tier": 2,
+            "tradition": "sikh",
+            "copyrightStatus": "public_domain",
+            "usagePermitted": "public_domain",
+            "url": "https://archive.org/details/thesikhreligioni03macauoft"
+          }
+        ],
         "applicability": {
           "universal": true
+        },
+        "reviewRef": "docs/content-reviews/sikh-gurpurabs-2026-12.md",
+        "translationStatus": {
+          "en": "source",
+          "hi": "pending"
         }
       },
       "dos": {
@@ -4722,7 +4827,9 @@
         },
         "status": "pending_source",
         "sourceRefs": [],
-        "applicability": { "universal": true }
+        "applicability": {
+          "universal": true
+        }
       },
       "tagline": {
         "value": {
@@ -4731,7 +4838,9 @@
         },
         "status": "pending_source",
         "sourceRefs": [],
-        "applicability": { "universal": true }
+        "applicability": {
+          "universal": true
+        }
       },
       "significance": {
         "value": {
@@ -4740,7 +4849,9 @@
         },
         "status": "pending_source",
         "sourceRefs": [],
-        "applicability": { "universal": true }
+        "applicability": {
+          "universal": true
+        }
       },
       "rituals": {
         "value": {
@@ -4757,34 +4868,58 @@
         },
         "status": "pending_source",
         "sourceRefs": [],
-        "applicability": { "universal": true }
+        "applicability": {
+          "universal": true
+        }
       },
       "dos": {
         "value": {
-          "en": ["Keep the remembrance centered on humility, courage, and seva"],
-          "hi": ["स्मरण को विनम्रता, साहस और सेवा की भावना से करें"]
+          "en": [
+            "Keep the remembrance centered on humility, courage, and seva"
+          ],
+          "hi": [
+            "स्मरण को विनम्रता, साहस और सेवा की भावना से करें"
+          ]
         },
         "status": "pending_source",
         "sourceRefs": [],
-        "applicability": { "universal": true }
+        "applicability": {
+          "universal": true
+        }
       },
       "donts": {
         "value": {
-          "en": ["Do not turn a remembrance observance into spectacle or hostility"],
-          "hi": ["स्मरण के अवसर को दिखावे या वैर-भाव का रूप न दें"]
+          "en": [
+            "Do not turn a remembrance observance into spectacle or hostility"
+          ],
+          "hi": [
+            "स्मरण के अवसर को दिखावे या वैर-भाव का रूप न दें"
+          ]
         },
         "status": "pending_source",
         "sourceRefs": [],
-        "applicability": { "universal": true }
+        "applicability": {
+          "universal": true
+        }
       },
       "pujaItems": {
         "value": {
-          "en": ["A clean space for prayer", "Rumalla Sahib", "Karah Parshad or langar seva"],
-          "hi": ["प्रार्थना के लिए स्वच्छ स्थान", "रुमाला साहिब", "कड़ाह प्रसाद या लंगर सेवा"]
+          "en": [
+            "A clean space for prayer",
+            "Rumalla Sahib",
+            "Karah Parshad or langar seva"
+          ],
+          "hi": [
+            "प्रार्थना के लिए स्वच्छ स्थान",
+            "रुमाला साहिब",
+            "कड़ाह प्रसाद या लंगर सेवा"
+          ]
         },
         "status": "pending_source",
         "sourceRefs": [],
-        "applicability": { "universal": true }
+        "applicability": {
+          "universal": true
+        }
       },
       "mantra": {
         "sanskrit": "ੴ ਸਤਿ ਨਾਮੁ ਕਰਤਾ ਪੁਰਖੁ ਨਿਰਭਉ ਨਿਰਵੈਰੁ ਅਕਾਲ ਮੂਰਤਿ ਅਜੂਨੀ ਸੈਭੰ ਗੁਰ ਪ੍ਰਸਾਦਿ॥",
@@ -4796,7 +4931,9 @@
           },
           "status": "pending_source",
           "sourceRefs": [],
-          "applicability": { "universal": true }
+          "applicability": {
+            "universal": true
+          }
         }
       }
     },
@@ -4812,7 +4949,9 @@
         },
         "status": "pending_source",
         "sourceRefs": [],
-        "applicability": { "universal": true }
+        "applicability": {
+          "universal": true
+        }
       },
       "tagline": {
         "value": {
@@ -4821,7 +4960,9 @@
         },
         "status": "pending_source",
         "sourceRefs": [],
-        "applicability": { "universal": true }
+        "applicability": {
+          "universal": true
+        }
       },
       "significance": {
         "value": {
@@ -4830,7 +4971,9 @@
         },
         "status": "pending_source",
         "sourceRefs": [],
-        "applicability": { "universal": true }
+        "applicability": {
+          "universal": true
+        }
       },
       "rituals": {
         "value": {
@@ -4847,34 +4990,58 @@
         },
         "status": "pending_source",
         "sourceRefs": [],
-        "applicability": { "universal": true }
+        "applicability": {
+          "universal": true
+        }
       },
       "dos": {
         "value": {
-          "en": ["Keep the remembrance centered on humility, courage, and seva"],
-          "hi": ["स्मरण को विनम्रता, साहस और सेवा की भावना से करें"]
+          "en": [
+            "Keep the remembrance centered on humility, courage, and seva"
+          ],
+          "hi": [
+            "स्मरण को विनम्रता, साहस और सेवा की भावना से करें"
+          ]
         },
         "status": "pending_source",
         "sourceRefs": [],
-        "applicability": { "universal": true }
+        "applicability": {
+          "universal": true
+        }
       },
       "donts": {
         "value": {
-          "en": ["Do not turn a remembrance observance into spectacle or hostility"],
-          "hi": ["स्मरण के अवसर को दिखावे या वैर-भाव का रूप न दें"]
+          "en": [
+            "Do not turn a remembrance observance into spectacle or hostility"
+          ],
+          "hi": [
+            "स्मरण के अवसर को दिखावे या वैर-भाव का रूप न दें"
+          ]
         },
         "status": "pending_source",
         "sourceRefs": [],
-        "applicability": { "universal": true }
+        "applicability": {
+          "universal": true
+        }
       },
       "pujaItems": {
         "value": {
-          "en": ["A clean space for prayer", "Rumalla Sahib", "Karah Parshad or langar seva"],
-          "hi": ["प्रार्थना के लिए स्वच्छ स्थान", "रुमाला साहिब", "कड़ाह प्रसाद या लंगर सेवा"]
+          "en": [
+            "A clean space for prayer",
+            "Rumalla Sahib",
+            "Karah Parshad or langar seva"
+          ],
+          "hi": [
+            "प्रार्थना के लिए स्वच्छ स्थान",
+            "रुमाला साहिब",
+            "कड़ाह प्रसाद या लंगर सेवा"
+          ]
         },
         "status": "pending_source",
         "sourceRefs": [],
-        "applicability": { "universal": true }
+        "applicability": {
+          "universal": true
+        }
       },
       "mantra": {
         "sanskrit": "ੴ ਸਤਿ ਨਾਮੁ ਕਰਤਾ ਪੁਰਖੁ ਨਿਰਭਉ ਨਿਰਵੈਰੁ ਅਕਾਲ ਮੂਰਤਿ ਅਜੂਨੀ ਸੈਭੰ ਗੁਰ ਪ੍ਰਸਾਦਿ॥",
@@ -4886,7 +5053,9 @@
           },
           "status": "pending_source",
           "sourceRefs": [],
-          "applicability": { "universal": true }
+          "applicability": {
+            "universal": true
+          }
         }
       }
     },
@@ -8919,65 +9088,137 @@
       "tradition": "sikh",
       "name": {
         "value": {
-          "en": "Guru Ram Das Ji Gurpurab",
-          "hi": "गुरु रामदास जी गुरपुरब (प्रकाश पर्व)",
+          "en": "Guru Ram Das Gurpurab",
           "pa": "ਗੁਰੂ ਰਾਮਦਾਸ ਜੀ ਪ੍ਰਕਾਸ਼ ਗੁਰਪੁਰਬ"
         },
-        "status": "pending_source",
-        "sourceRefs": [],
+        "status": "council_reviewed_editorial",
+        "sourceRefs": [
+          {
+            "sourceName": "M. A. Macauliffe, The Sikh Religion: Its Gurus, Sacred Writings and Authors",
+            "textName": "The Sikh Religion",
+            "publisher": "Clarendon Press, Oxford",
+            "edition": "1909",
+            "pageOrSection": "vol. II, pp. 87–88",
+            "tier": 4,
+            "tradition": "sikh",
+            "scholarNotes": "Macauliffe, a colonial civil servant who worked with Sikh scholars, wrote this history. Cited for dates and events he reports, labelled as history; where later Sikh tradition differs, the Sikh source governs.",
+            "copyrightStatus": "public_domain",
+            "usagePermitted": "public_domain",
+            "url": "https://archive.org/details/thesikhreligioni02macauoft"
+          }
+        ],
         "applicability": {
           "universal": true
+        },
+        "reviewRef": "docs/content-reviews/sikh-gurpurabs-2026-12.md",
+        "translationStatus": {
+          "en": "source",
+          "hi": "pending",
+          "pa": "pending"
         }
       },
       "tagline": {
         "value": {
-          "en": "Celebrating the birth anniversary of Sri Guru Ram Das Ji, the Sodhi Sultan and founder of Amritsar",
-          "hi": "अमृतसर के संस्थापक व सोढ़ी सुल्तान श्री गुरु रामदास जी का पावन प्रकाश पर्व",
-          "pa": "ਸ੍ਰੀ ਅੰਮ੍ਰਿਤਸਰ ਜੀ ਦੇ ਬਾਨੀ ਚੌਥੇ ਪਾਤਸ਼ਾਹ ਸ੍ਰੀ ਗੁਰੂ ਰਾਮਦਾਸ ਜੀ ਦਾ ਪ੍ਰਕਾਸ਼ ਦਿਹਾੜਾ"
+          "en": "The birth of the fourth Guru, who completed the tank of nectar at Amritsar"
         },
-        "status": "pending_source",
-        "sourceRefs": [],
+        "status": "council_reviewed_editorial",
+        "sourceRefs": [
+          {
+            "sourceName": "M. A. Macauliffe, The Sikh Religion: Its Gurus, Sacred Writings and Authors",
+            "textName": "The Sikh Religion",
+            "publisher": "Clarendon Press, Oxford",
+            "edition": "1909",
+            "pageOrSection": "vol. II, pp. 87–88, 270–276",
+            "tier": 4,
+            "tradition": "sikh",
+            "scholarNotes": "Macauliffe, a colonial civil servant who worked with Sikh scholars, wrote this history. Cited for dates and events he reports, labelled as history; where later Sikh tradition differs, the Sikh source governs.",
+            "copyrightStatus": "public_domain",
+            "usagePermitted": "public_domain",
+            "url": "https://archive.org/details/thesikhreligioni02macauoft"
+          }
+        ],
         "applicability": {
           "universal": true
+        },
+        "reviewRef": "docs/content-reviews/sikh-gurpurabs-2026-12.md",
+        "translationStatus": {
+          "en": "source",
+          "hi": "pending"
         }
       },
       "significance": {
         "value": {
-          "en": "Sri Guru Ram Das Ji (1534–1581) was the fourth Sikh Guru, celebrated as \"Raj Jog Takhat Dian Guru Ram Das\" and \"Dhan Dhan Ram Das Gur Jin Siria Tinne Savaria\". He founded the holy city of Sri Amritsar Sahib (originally Ramdaspur) and dug the sacred Amrit Sarovar (Pool of Nectar). Guru Ji composed the four sacred Lavan hymns in Raag Suhi, which solemnize the Anand Karaj (Sikh spiritual wedding ceremony), and contributed 679 sublime hymns to Sri Guru Granth Sahib across 30 ragas, expressing profound mystical longing and devotion.",
-          "hi": "श्री गुरु रामदास जी सिखों के चौथे गुरु थे। उन्होंने पवित्र तीर्थ नगरी श्री अमृतसर साहिब की स्थापना की और अमृत सरोवर की खुदाई कराई। गुरु जी ने राग सूही में चार \"लावां\" की पवित्र रचना की, जो आज सिख विवाह संस्कार (आनंद कारज) का आध्यात्मिक आधार हैं। श्री गुरु ग्रंथ साहिब में गुरु जी के ६७९ पावन शबद ३० रागों में संकलित हैं, जो परमात्मा के प्रति अनन्य प्रेम, विरह और समर्पण से परिपूर्ण हैं।",
-          "pa": "ਸ੍ਰੀ ਗੁਰੂ ਰਾਮਦਾਸ ਜੀ ਸਿੱਖਾਂ ਦੇ ਚੌਥੇ ਗੁਰੂ ਸਨ। ਆਪ ਜੀ ਨੇ ਰਾਮਦਾਸਪੁਰ (ਸ੍ਰੀ ਅੰਮ੍ਰਿਤਸਰ ਸਾਹਿਬ) ਨਗਰ ਵਸਾਇਆ ਅਤੇ ਪਵਿੱਤਰ ਅੰਮ੍ਰਿਤ ਸਰੋਵਰ ਦੀ ਖੁਦਾਈ ਕਰਵਾਈ। ਆਪ ਜੀ ਨੇ ਆਨੰਦ ਕਾਰਜ ਦੀਆਂ ਚਾਰ ਲਾਵਾਂ ਦੀ ਰਚਨਾ ਕੀਤੀ ਅਤੇ ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਵਿੱਚ ੬੭੯ ਸ਼ਬਦਾਂ ਦੀ ਰਚਨਾ ਕੀਤੀ। ਗੁਰੂ ਸਾਹਿਬ ਜੀ ਦੀ ਸਿਫ਼ਤ ਸਾਰੇ ਜਗਤ ਵਿੱਚ ਗੂੰਜਦੀ ਹੈ।"
+          "en": "Guru Ram Das, the fourth Sikh Guru, was born into a Sodhi family of the Chuni Mandi quarter of Lahore, in the early morning of Thursday, the second day of the dark half of Kartik, Sambat 1591 (A.D. 1534). He was named Ram Das but was generally known as Jetha, “a name which means first-born”. He completed the Amritsar, the tank of nectar, as a place of pilgrimage for his followers, and said that whoever bathed in it “should obtain all spiritual and temporal advantages”. Dwellings rose around the tank for the Guru’s Sikhs, visitors and workmen, and the city that grew there was “at first called Ramdaspur, or the city of Ram Das, and finally Amritsar”."
         },
-        "status": "pending_source",
-        "sourceRefs": [],
+        "status": "council_reviewed_editorial",
+        "sourceRefs": [
+          {
+            "sourceName": "M. A. Macauliffe, The Sikh Religion: Its Gurus, Sacred Writings and Authors",
+            "textName": "The Sikh Religion",
+            "publisher": "Clarendon Press, Oxford",
+            "edition": "1909",
+            "pageOrSection": "vol. II, pp. 87–88 (birth, Lahore)",
+            "tier": 4,
+            "tradition": "sikh",
+            "scholarNotes": "Macauliffe, a colonial civil servant who worked with Sikh scholars, wrote this history. Cited for dates and events he reports, labelled as history; where later Sikh tradition differs, the Sikh source governs.",
+            "copyrightStatus": "public_domain",
+            "usagePermitted": "public_domain",
+            "url": "https://archive.org/details/thesikhreligioni02macauoft"
+          },
+          {
+            "sourceName": "M. A. Macauliffe, The Sikh Religion: Its Gurus, Sacred Writings and Authors",
+            "textName": "The Sikh Religion",
+            "publisher": "Clarendon Press, Oxford",
+            "edition": "1909",
+            "pageOrSection": "vol. II, pp. 270–276 (the tank and Ramdaspur)",
+            "tier": 4,
+            "tradition": "sikh",
+            "scholarNotes": "Macauliffe, a colonial civil servant who worked with Sikh scholars, wrote this history. Cited for dates and events he reports, labelled as history; where later Sikh tradition differs, the Sikh source governs.",
+            "copyrightStatus": "public_domain",
+            "usagePermitted": "public_domain",
+            "url": "https://archive.org/details/thesikhreligioni02macauoft"
+          }
+        ],
         "applicability": {
           "universal": true
+        },
+        "reviewRef": "docs/content-reviews/sikh-gurpurabs-2026-12.md",
+        "translationStatus": {
+          "en": "source",
+          "hi": "pending"
         }
       },
       "rituals": {
         "value": {
           "en": [
-            "Spectacular Deepmala (illumination of lamps and lights) at Sri Harmandir Sahib and Gurdwaras worldwide",
-            "Amrit Vela snan in the sacred Amrit Sarovar with devout chanting",
-            "Recitation of the Bhatts’ Savaiye in praise of Guru Ram Das Ji and Asa Di Var",
-            "Grand Nagar Kirtan and community Langar serving sweet rice and delicacies"
-          ],
-          "hi": [
-            "श्री हरिमंदिर साहिब और विश्वभर के गुरुद्वारों में अलौकिक दीपमाला व आतिशबाजी",
-            "अमृत वेले पावन सरोवर में स्नान और नाम सिमरन",
-            "गुरु रामदास जी की स्तुति में भट्टों के सवैये और आसा दी वार का कीर्तन",
-            "विशाल नगर कीर्तन और लंगर में मीठे चावल व व्यंजनों की सेवा"
-          ],
-          "pa": [
-            "ਸੱਚਖੰਡ ਸ੍ਰੀ ਹਰਿਮੰਦਰ ਸਾਹਿਬ ਵਿਖੇ ਅਲੌਕਿਕ ਦੀਪਮਾਲਾ ਤੇ ਆਤਿਸ਼ਬਾਜ਼ੀ",
-            "ਅੰਮ੍ਰਿਤ ਵੇਲੇ ਅੰਮ੍ਰਿਤ ਸਰੋਵਰ ਵਿੱਚ ਇਸ਼ਨਾਨ ਤੇ ਨਾਮ ਜਪ",
-            "ਸਵਈਏ ਮਹਲੇ ਚਉਥੇ ਕੇ ਅਤੇ ਆਸਾ ਦੀ ਵਾਰ ਦਾ ਅੰਮ੍ਰਿਤਮਈ ਕੀਰਤਨ",
-            "ਵਿਸ਼ਾਲ ਨਗਰ ਕੀਰਤਨ ਤੇ ਗੁਰੂ ਕੇ ਲੰਗਰਾਂ ਦੀ ਸੇਵਾ"
+            "Rising at the ambrosial hour, bathing, and repeating the Guru’s Japji",
+            "Going into the company of saints to sing and hear the Guru’s hymns",
+            "Singing the Sodar together in the evening",
+            "Reading the Sohila and making supplication at night, then distributing sacred food"
           ]
         },
-        "status": "pending_source",
-        "sourceRefs": [],
+        "status": "council_reviewed_editorial",
+        "sourceRefs": [
+          {
+            "sourceName": "Bhai Gurdas, Var (tr. M. A. Macauliffe)",
+            "textName": "Varan Bhai Gurdas",
+            "publisher": "Clarendon Press, Oxford — The Sikh Religion",
+            "edition": "1909",
+            "pageOrSection": "vol. IV, pp. 252–253 (Bhai Gur Das’s analysis of the Sikh day)",
+            "tier": 2,
+            "tradition": "sikh",
+            "copyrightStatus": "public_domain",
+            "usagePermitted": "public_domain",
+            "url": "https://archive.org/details/thesikhreligioni03macauoft"
+          }
+        ],
         "applicability": {
           "universal": true
+        },
+        "reviewRef": "docs/content-reviews/sikh-gurpurabs-2026-12.md",
+        "translationStatus": {
+          "en": "source",
+          "hi": "pending"
         }
       },
       "dos": {
