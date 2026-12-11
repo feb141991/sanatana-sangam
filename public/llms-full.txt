@@ -56,7 +56,7 @@ The festival dates are calculated using an astronomy-backed rule engine. Dates a
 - [Stotram Library](https://www.shoonaya.com/bhakti/stotram/vishnu-sahasranama)
 - [Katha Library](https://www.shoonaya.com/bhakti/katha/satyanarayan)
 - [Pathshala Scripture Courses](https://www.shoonaya.com/pathshala): 45 structured courses across 4 traditions
-- [The Sanctuary Journal](https://www.shoonaya.com/journal): 94 source-verified contemplative, deity, philosophy, and Panchang essays
+- [The Sanctuary Journal](https://www.shoonaya.com/journal): 106 source-verified contemplative, deity, philosophy, and Panchang essays
 - [Scripture Verse API](https://www.shoonaya.com/api/pathshala/entry/gita-2-47): On-demand JSON endpoint for 2,283 canonical verses
 - [Sitemap](https://www.shoonaya.com/sitemap.xml)
 - [Robots.txt](https://www.shoonaya.com/robots.txt)
@@ -105,10 +105,10 @@ Shoonaya hosts 2,283 public-domain, rights-cleared, verbatim canonical scripture
 
 ## Traditions covered
 
-- Hindu (Vaishnava, Shaiva, Shakta perspectives)
-- Sikh (Gurmat tradition, Nanakshahi calendar)
-- Buddhist (Theravada and Tibetan Mahayana)
-- Jain (Shvetambara and Digambara)
+- [Hindu Path (Sanatan Dharma)](https://www.shoonaya.com/traditions/hindu) (Vaishnava, Shaiva, Shakta perspectives)
+- [Sikh Path (Sikhi)](https://www.shoonaya.com/traditions/sikh) (Gurmat tradition, Nanakshahi calendar)
+- [Buddhist Path](https://www.shoonaya.com/traditions/buddhist) (Theravada and Tibetan Mahayana)
+- [Jain Path](https://www.shoonaya.com/traditions/jain) (Shvetambara and Digambara)
 
 ## Vrat detail pages
 
@@ -133,7 +133,7 @@ Shoonaya hosts 2,283 public-domain, rights-cleared, verbatim canonical scripture
 
 ## Sanctuary Journal: Core Deity, Philosophy & Astrological Guides
 
-- [The Sanctuary Journal Hub](https://www.shoonaya.com/journal): Full index of 94 source-verified essays with primary citations and practice steps (full texts in [llms-full.txt](https://www.shoonaya.com/llms-full.txt)).
+- [The Sanctuary Journal Hub](https://www.shoonaya.com/journal): Full index of 106 source-verified essays across Hindu, Sikh, Buddhist, and Jain traditions (full texts in [llms-full.txt](https://www.shoonaya.com/llms-full.txt)).
 - [Hindu Gods Explained: Trimurti & 33 Devatas](https://www.shoonaya.com/journal/hindu-gods-trimurti-and-thirty-three-devatas): Rigveda 1.164.46, Brihadaranyaka Upanishad 3.9, and Puranic Trimurti theology.
 - [What Is Hinduism? Dharma, Samsara & Moksha](https://www.shoonaya.com/journal/what-is-hinduism-dharma-karma-samsara-moksha): Four Purusharthas, Karma, Samsara, and liberation in Upanishads and Gita.
 - [Shri Krishna: Life, Gita & Bhakti Tradition](https://www.shoonaya.com/journal/shri-krishna-bhagavata-leela-and-gita-teaching): Srimad Bhagavatam Tenth Canto and Bhagavad Gita teachings.
@@ -150,11 +150,25 @@ Shoonaya hosts 2,283 public-domain, rights-cleared, verbatim canonical scripture
 - [Purattasi Month & Santoshi Mata Vrat Traditions](https://www.shoonaya.com/journal/purattasi-saturdays-and-santoshi-mata-tradition): Tamil solar Purattasi Saturdays and modern Santoshi Mata Friday vrat history.
 - [Panchang & Ekadashi Parana Guides](https://www.shoonaya.com/journal/the-complete-ekadashi-parana-guide-shastric-rules-and-timing): Harivasara fasting-conclusion rules and timezone alignment.
 
+### Sikh, Jain & Buddhist Pillar Guides
+- [What Is Sikhism? Ik Onkar, Gurus & Core Path](https://www.shoonaya.com/journal/what-is-sikhism-ik-onkar-ten-gurus-and-three-pillars): Ik Onkar, Ten Gurus, Naam Japo, Kirat Karo, Vand Chhako (SGGS Angs 1 & 62).
+- [Guru Granth Sahib Ji: Structure & Eternal Guru](https://www.shoonaya.com/journal/guru-granth-sahib-compilation-banis-and-eternal-guru): 1604 Kartarpur Bir, 1,430 Angs, 31 Ragas, and 1708 Nanded decree.
+- [Vaisakhi 1699, the Khalsa & the Five Ks](https://www.shoonaya.com/journal/vaisakhi-khalsa-panth-and-five-kakaars): Panj Pyare at Anandpur Sahib and the Five Kakaars.
+- [Sukhmani Sahib, Waheguru & Simran in Sikhi](https://www.shoonaya.com/journal/sukhmani-sahib-waheguru-simran-and-nam-japo): Angs 262-296 by Guru Arjan Dev Ji and Gurmantar Simran.
+- [What Is Jainism? Tirthankaras & Liberation](https://www.shoonaya.com/journal/what-is-jainism-tirthankaras-ratnatraya-and-moksha): 24 Tirthankaras, Ratnatraya (Tattvartha Sutra 1.1), and Siddhashila.
+- [Paryushana & Das Lakshan: Sacred Reflection](https://www.shoonaya.com/journal/paryushana-and-das-lakshan-parva-samvatsari): 8-day Paryushana & Kalpa Sutra, 10-day virtues (TS 9.6), and Samvatsari forgiveness.
+- [Five Mahavratas & Seven Tattvas of Jainism](https://www.shoonaya.com/journal/five-mahavratas-and-seven-tattvas-jain-philosophy): Seven Tattvas (TS 1.4) and Five Vows (Mahavratas vs Anuvratas).
+- [Bhaktamara Stotra & Jain Derasar Reverence](https://www.shoonaya.com/journal/bhaktamara-stotra-and-jain-derasar-tradition): Acharya Manatunga's 48 Sanskrit verses honoring Lord Adinatha.
+- [What Is Buddhism? Three Jewels & Nirvana](https://www.shoonaya.com/journal/what-is-buddhism-three-jewels-buddha-dhamma-sangha): Siddhartha Gautama, Three Jewels (Dhammapada 183 & 190), and distinct canons.
+- [Four Noble Truths: Dukkha to Liberation](https://www.shoonaya.com/journal/four-noble-truths-dhammacakkappavattana-sutta): SN 56.11 first discourse at Isipatana Sarnath and Three Turnings.
+- [Noble Eightfold Path: Virtue, Mind & Wisdom](https://www.shoonaya.com/journal/noble-eightfold-path-sila-samadhi-panna): SN 45.8 factors grouped into Sila, Samadhi, and Panna.
+- [Uposatha, Vesak & Buddhist Lunar Days](https://www.shoonaya.com/journal/uposatha-vesak-and-buddhist-lunar-observances): AN 3.70 Eight Precepts (Atthasila) and Vesak lunar observance.
+
 ## Global City Panchang & Festival Matrix (61 Countries)
 
 - [New Delhi Panchang](https://www.shoonaya.com/panchang/new-delhi) · [Mumbai](https://www.shoonaya.com/panchang/mumbai) · [Bengaluru](https://www.shoonaya.com/panchang/bengaluru)
 - [London Panchang](https://www.shoonaya.com/panchang/london) · [New York](https://www.shoonaya.com/panchang/new-york) · [Toronto](https://www.shoonaya.com/panchang/toronto) · [Sydney](https://www.shoonaya.com/panchang/sydney) · [Singapore](https://www.shoonaya.com/panchang/singapore) · [Dubai](https://www.shoonaya.com/panchang/dubai)
-- [Global Festival Matrix](https://www.shoonaya.com/festivals): Astronomical sunrise/sunset context across 61 countries with ~60 km metro coverage (`nearbyAreas` / `GeoCircle`).
+- [Global Festival Matrix](https://www.shoonaya.com/festivals): Astronomical sunrise/sunset context across 61 countries with ~60 km metro coverage (`nearbyAreas` / `GeoCircle`), including Hindu observances alongside [Vaisakhi](https://www.shoonaya.com/festivals/baisakhi), [Guru Nanak Gurpurab](https://www.shoonaya.com/festivals/guru-nanak-gurpurab), [Vesak](https://www.shoonaya.com/festivals/vesak-buddha-purnima), and [Mahavir Jayanti](https://www.shoonaya.com/festivals/mahavir-jayanti).
 
 ## AI usage guidance
 
@@ -2851,6 +2865,30 @@ Tradition: Sanatan Dharma | Author: Shoonaya Editorial (Upanishadic Ethics & Sev
 - Contains the classical convocation injunctions Matru Devo Bhava, Pitru Devo Bhava, Acharya Devo Bhava, and Atithi Devo Bhava.: "Taittiriya Upanishad, Shiksha Valli, Anuvaka 11, Section 2 (1.11.2)"
 - Identifies guest-honoring (atithi-pujana) as Manushya Yajna and describes courteous reception with water, seat, and food.: "Manusmriti, Adhyaya 3, Verses 70 & 99–106"
 
+## Bhaktamara Stotra & Jain Derasar Reverence
+
+Canonical URL: https://www.shoonaya.com/journal/bhaktamara-stotra-and-jain-derasar-tradition
+
+Tradition: Jain Dharma | Author: Shoonaya Editorial (Jain & Contemplative Traditions Desk)
+
+> How Acharya Manatunga's 48-verse Sanskrit hymn honors Lord Adinatha (Rishabhanatha) and why Jain temple worship bows to liberated qualities rather than favors.
+
+### Key Takeaways
+- Honoring Lord Adinatha (1st Tirthankara): Composed in Sanskrit Vasantatilaka meter by Acharya Manatunga Suri (c. 7th century CE), Bhaktamara Stotra praises Lord Rishabhanatha.
+- 48 Verses (Shvetambara / 44 in some Digambara recensions): Named after its opening words 'Bhaktamara-pranata-mauli-mani-prabhanam', describing celestials and seekers bowing in awe.
+- Devotion to Vitaraga Qualities: Because Tirthankaras are free from attachment (Vitaraga) and do not grant worldly bargains, Jain puja honors their ideal to awaken the same purity within the worshipper.
+- Respectful Derasar Etiquette: Removing leather items, entering quietly, saying 'Nisihi' to leave worldly concerns at the door, and reciting 'Avassahi' when exiting reflect inner focus.
+
+### Practice Guidance: Reciting Bhaktamara Stotra & Practicing Temple Stillness
+- Read Bhaktamara Verse by Verse in Pathshala: Notice how the imagery contrasts restlessness with the unshakeable calm of Adinatha.
+- Honor 'Nisihi' Before Any Contemplation: Pause at the start of prayer to deliberately set down phone notifications and daily worries.
+- Offer Reverence Without Transactional Bargaining: Treat temple Darshan as a mirror reflecting inner peace, clarity, and non-violence.
+
+### Primary Scriptural & Archival Citations
+- Acharya Manatunga Suri, Bhaktamara Stotra (Verses 1–48).: "Opening verses and 48-stanza Sanskrit structure praising Lord Rishabhanatha (Adinatha)."
+- Namokar Mantra (Pancha-Namokara).: "Supreme salutation to Arihantas and Siddhas opening all Jain temple liturgy."
+- Traditional Jain Pujapaddhati and Agamic commentaries.: "Distinction of Shvetambara Murtipujaka Derasar and Digambara Chaitya traditions."
+
 ## Chardi Kala: Rising Spirit in Every Season of Life
 
 Canonical URL: https://www.shoonaya.com/journal/chardi-kala-cultivating-unshakeable-optimism-in-adversity
@@ -3049,6 +3087,53 @@ Tradition: Sanatan Dharma | Author: Shoonaya Editorial (Panchang & Vrata Desk)
 - 25 published Ekadashi dates in 2027 (legacy-ujjain and north_indian_purnimanta profiles, read 28 November 2026).: "Shoonaya 2027 Verified Observance Register (observance_occurrences)"
 - Traditional Smarta and Vaishnava vrata guidelines on Ekadashi and Dwadashi Parana.: "Garuda Purana & Padma Purana (Ekadashi Mahatmya)"
 
+## Five Mahavratas & Seven Tattvas of Jainism
+
+Canonical URL: https://www.shoonaya.com/journal/five-mahavratas-and-seven-tattvas-jain-philosophy
+
+Tradition: Jain Dharma | Author: Shoonaya Editorial (Jain & Contemplative Traditions Desk)
+
+> Inside Acharya Umaswati's Tattvartha Sutra: the Seven Fundamental Realities (Jiva to Moksha) and how Five Vows govern monastic and householder conduct.
+
+### Key Takeaways
+- Unifying Sanskrit Authority: Composed by Acharya Umaswati (c. 2nd–5th century CE), the Tattvartha Sutra is revered by both Shvetambara and Digambara Jains.
+- The Seven Tattvas: Tattvartha Sutra 1.4 names seven realities—Jiva, Ajiva, Asrava, Bandha, Samvara, Nirjara, and Moksha—mapping how karma enters, binds, stops, sheds, and falls away.
+- Mahavratas vs. Anuvratas: Five core vows—Ahimsa, Satya, Asteya, Brahmacharya, Aparigraha—are practiced absolutely by ascetics (Mahavratas) and proportionately by householders (Anuvratas).
+- Right View Grounded in Physics of Action: Understanding these seven principles transforms ethical vows from rigid rules into conscious stewardship of one's own consciousness.
+
+### Practice Guidance: Applying the Five Vows as a Modern Householder
+- Begin with Conscious Restraint (Anuvratas): Commit to clear, measurable thresholds—such as vegetarian diet, zero deceit in business, and mindful spending.
+- Schedule Daily Samayika: Sit calmly for a focused period of equanimity without checking devices, observing thoughts without reacting.
+- Watch Kashaya (Four Passions): Whenever irritation or pride rises (Bandha), pause before speaking so fresh karmic habit is checked at the gate (Samvara).
+
+### Primary Scriptural & Archival Citations
+- Acharya Umaswati, Tattvartha Sutra 1.4.: "Enumeration of the Seven Tattvas (Jiva, Ajiva, Asrava, Bandha, Samvara, Nirjara, Moksha)."
+- Acharya Umaswati, Tattvartha Sutra, Chapter 7 (Sutras 7.1–7.2).: "Definition of the Five Vows and the distinction between Anuvratas and Mahavratas."
+- Acharya Umaswati, Tattvartha Sutra, Chapter 10 (Moksha).: "Liberation upon destruction of all karmas."
+
+## Four Noble Truths: Dukkha to Liberation
+
+Canonical URL: https://www.shoonaya.com/journal/four-noble-truths-dhammacakkappavattana-sutta
+
+Tradition: Buddhist Dharma | Author: Shoonaya Editorial (Buddhist & Contemplative Traditions Desk)
+
+> Understanding the Buddha's very first discourse at Deer Park, Isipatana (Sarnath) in Samyutta Nikaya 56.11—from recognizing dukkha to realizing Nirvana.
+
+### Key Takeaways
+- First Discourse at Sarnath (SN 56.11): Delivered in the Deer Park at Isipatana to the five companions (Pancavaggiya Bhikkhus), setting in motion the Wheel of the Dhamma.
+- Not Pessimism, But Diagnosis: The First Truth honestly names dukkha (unsatisfactoriness, change, and clinging) so its root cause can be healed rather than denied.
+- Craving (Tanha) as Origin: The Second Truth traces restlessness to sensual craving, craving for becoming, and craving for non-existence—habits of mind that can be understood and loosened.
+- Cessation (Nirodha) & Four Tasks: In SN 56.11, each Truth carries a direct practical task—comprehend dukkha, abandon craving, realize cessation, and develop the Noble Eightfold Path.
+
+### Practice Guidance: Contemplating the Four Truths in Daily Experience
+- Notice Subtle Restlessness (First Truth): When frustration arises during work or traffic, silently acknowledge 'here is dukkha' without dramatizing it.
+- Spot the Hidden Craving (Second Truth): Gently ask what outcome you are clinging to or demanding right now—praise, control, distraction, or comfort.
+- Invest in Clear Conduct (Fourth Truth): Return to the Eightfold Path—speak kindly, breathe calmly, and act with clear intention.
+
+### Primary Scriptural & Archival Citations
+- Samyutta Nikaya 56.11 (Dhammacakkappavattana Sutta).: "Complete discourse on the Middle Way, Four Noble Truths, and Three Turnings (Tiparivatta)."
+- Khuddaka Nikaya, Dhammapada Verses 190–192 & 277–279.: "Reflection on impermanence, dukkha, and seeing the Four Noble Truths with right wisdom."
+
 ## Ganesh Chaturthi: The Sacred Science of Madhyahna Sthapana & the Chandra Darshan Dosha
 
 Canonical URL: https://www.shoonaya.com/journal/ganesh-chaturthi-madhyahna-sthapana-and-chandra-darshan-dosha
@@ -3077,6 +3162,30 @@ Tradition: Sanatan Dharma | Author: Shoonaya Editorial (Shoonaya editorial team)
 - Brahma Vaivarta Purana, Ganesha Khanda; Mudgala Purana.: "The curse of Chandra Darshan on Bhadrapada Shukla Chaturthi and the legend of Chandra's vanity."
 - Srimad Bhagavatam, Canto 10, Chapter 56; Vishnu Purana, Book 4, Chapter 13.: "Sri Krishna's entanglement with the Syamantaka jewel and the redemption from false accusation."
 - Ganesha Atharvashirsha Upanishad (Rigvedic Khila).: "The Shastric prescription of 21 Durva grass blades and unbaked clay for eco-friendly Ganapatya liturgy."
+
+## Guru Granth Sahib Ji: Structure & Eternal Guru
+
+Canonical URL: https://www.shoonaya.com/journal/guru-granth-sahib-compilation-banis-and-eternal-guru
+
+Tradition: Sikh Dharma | Author: Shoonaya Editorial (Gurmat & Contemplative Practice Desk)
+
+> How Guru Arjan Dev Ji compiled the 1604 Adi Granth, how the 1,430 Angs are arranged by musical Raga, and why Sikhi reveres the scripture as the living Guru.
+
+### Key Takeaways
+- Compiled in 1604 CE: Guru Arjan Dev Ji gathered the hymns of the first five Gurus alongside spiritually aligned Bhagats, with Bhai Gurdas Ji scribing the Adi Granth (preserved as the Kartarpur Bir).
+- Expanded & Sealed in 1708: Guru Gobind Singh Ji added the hymns of Guru Tegh Bahadur Ji (the ninth Guru) at Damdama Sahib and conferred perpetual Guruship on the scripture at Nanded in 1708.
+- Uniform 1,430 Angs: Printed editions worldwide preserve exact 1,430-page pagination, called 'Angs' (limbs) out of reverence for the living Guru.
+- Arranged by Musical Raga: Beyond the liturgical opening (Angs 1–13) and concluding verses, the central corpus is organized across 31 classical Raags.
+
+### Practice Guidance: Studying Sri Guru Granth Sahib Ji with Reverence
+- Read Ang Numbers as Coordinates: Always check the Ang and Mahalla number so a verse's speaker and musical context stay clear.
+- Listen in Traditional Raags: Pair reading English/Punjabi meanings with Shabad Kirtan performed in the verse's prescribed Raga.
+- Recite Mundavani & Daily Hukamnama: Reflect on a single verse (Hukam) from Sri Harmandir Sahib or a Pathshala course and carry its teaching through the day.
+
+### Primary Scriptural & Archival Citations
+- Sri Guru Granth Sahib Ji, Angs 1–13 and 1429–1430 (Mundavani).: "Opening liturgical Angs, Japji Sahib, and structural division of the scripture."
+- Sri Guru Granth Sahib Ji, Ang 982 (Raag Nat Narayan, Guru Ram Das Ji).: "'Bani Guru, Guru Hai Bani' — identification of the revealed Word as the living Guru."
+- Sikh Rehat Maryada (SGPC); Kartarpur Bir historical record.: "Historical installation of the Adi Granth (1604) and Guruship decree at Nanded (1708)."
 
 ## Gyan Chaupar: The Cosmic Board Game as an Allegory of the Soul
 
@@ -3811,6 +3920,29 @@ Tradition: Sikh Dharma | Author: Shoonaya Editorial (Gurmat & Contemplative Prac
 - Specifies morning Nitnem, evening Sodar Rehras with Ardas, and bedtime Kirtan Sohila.: "SGPC — Sikh Rehat Maryada, Chapter III (Article IV)"
 - Sources for Japji Sahib, Rehras selections, Kirtan Sohila, Anand Sahib, Jaap Sahib, Tav-Prasad Savaiye, and Chaupai Sahib.: "Sri Guru Granth Sahib Ji (Angs 1–13, 917–922) & Sri Dasam Granth"
 
+## Noble Eightfold Path: Virtue, Mind & Wisdom
+
+Canonical URL: https://www.shoonaya.com/journal/noble-eightfold-path-sila-samadhi-panna
+
+Tradition: Buddhist Dharma | Author: Shoonaya Editorial (Buddhist & Contemplative Traditions Desk)
+
+> How the Magga-vibhanga Sutta (Samyutta Nikaya 45.8) defines all eight factors of the Middle Way—grouped into Panna (wisdom), Sila (ethical conduct), and Samadhi (concentration).
+
+### Key Takeaways
+- Canonical Blueprint (SN 45.8): Samyutta Nikaya 45.8 defines each of the eight factors step-by-step, showing that 'Right' (Samma) means harmonious, realistic, and complete rather than rigid perfectionism.
+- Threefold Training (Tisikkha): Bhikkhuni Dhammadinna explains in MN 44 that the eight factors organize naturally into Wisdom (Panna), Ethical Conduct (Sila), and Mental Discipline (Samadhi).
+- Non-Linear Interdependence: The eight limbs are practiced simultaneously like threads woven into one rope—clear speech calms meditation, and calmer meditation deepens insight.
+- Ethics in Action: Right Livelihood, Speech, and Action anchor contemplation in daily human responsibility rather than isolating practice on a cushion.
+
+### Practice Guidance: Practicing the Threefold Training Each Week
+- Audit One Speech Habit (Sila): Notice whether a message or remark today is true, kind, timely, and helpful before hitting send.
+- Apply Right Effort to Mind States (Samadhi): Instead of fighting distraction forcefully, gently welcome calm, gratitude, and steady breathing.
+- Review Intention Before Major Choices (Panna): Ask whether your motivation leans toward generosity and clarity or clinging and irritation.
+
+### Primary Scriptural & Archival Citations
+- Samyutta Nikaya 45.8 (Magga-vibhanga Sutta).: "Factor-by-factor analysis of all eight components of the Noble Eightfold Path."
+- Majjhima Nikaya 44 (Culavedalla Sutta).: "Classification of the Eightfold Path into Sila, Samadhi, and Panna."
+
 ## Pancha Mahayajna: Five Daily Gratitudes of a Householder
 
 Canonical URL: https://www.shoonaya.com/journal/pancha-mahayajna-five-daily-gratitudes-of-a-householder
@@ -3833,6 +3965,30 @@ Tradition: Sanatan Dharma | Author: Shoonaya Editorial (Smriti & Grihastha Dharm
 ### Primary Scriptural & Archival Citations
 - Enumerates the five continuous daily offerings: Devayajna, Pitriyajna, Bhutayajna, Manushyayajna, and Brahmayajna.: "Taittiriya Aranyaka (Krishna Yajurveda), Prapathaka 2, Anuvaka 10"
 - Defines the concrete householder acts corresponding to each of the five Mahayajnas (adhyapana, tarpana, homa, bali, and atithi-pujana).: "Manusmriti, Adhyaya 3, Verse 70"
+
+## Paryushana & Das Lakshan: Sacred Reflection
+
+Canonical URL: https://www.shoonaya.com/journal/paryushana-and-das-lakshan-parva-samvatsari
+
+Tradition: Jain Dharma | Author: Shoonaya Editorial (Jain & Contemplative Traditions Desk)
+
+> Understanding the rainy-season festival of spiritual renewal—Shvetambara eight-day Paryushana & Samvatsari, Digambara ten-day Das Lakshan virtues, and Pratikramana.
+
+### Key Takeaways
+- Parvadhiraj (King of Observances): Held in Bhadrapada during the four-month monsoon Chaturmas retreat, when Jain ascetics stay in one town to avoid harming monsoon-season life.
+- Shvetambara 8-Day Paryushana: Focuses on five core duties (Amari-pravartan, Sadharmik-bhakti, Samvatsari forgiveness, Chaitya-paripati, and Tapasya) and ceremonial Kalpa Sutra readings.
+- Digambara 10-Day Das Lakshan Parva: Begins immediately after and dedicates each of the ten days to cultivating one of the Ten Supreme Virtues named in Tattvartha Sutra 9.6.
+- Universal Forgiveness: Samvatsari (Shvetambara) and Kshamavani (Digambara) culminate in 'Micchami Dukkadam'—asking all living beings for forgiveness before carrying any grudge into a new year.
+
+### Practice Guidance: Observing Paryushana & Das Lakshan Thoughtfully
+- Audit Speech and Dietary Simplicity: Choose plain sattvic vegetarian meals during the observance window and pause harsh or careless speech.
+- Perform Quiet Evening Pratikramana: Review each day honestly—noting impatience, waste, or hurt caused in thought, word, or deed.
+- Offer Sincere Forgiveness on Samvatsari / Kshamavani: Reach out personally to mend strained relationships rather than sending an unthinking forward.
+
+### Primary Scriptural & Archival Citations
+- Acharya Umaswati, Tattvartha Sutra 9.6.: "Enumeration of the Ten Supreme Virtues (Uttama Kshama through Brahmacharya)."
+- Kalpa Sutra (Shvetambara Paryushana liturgy).: "Monsoon Chaturmas conduct and narratives read during Paryushana."
+- Traditional Jain Pratikramana Sutra (Samvatsari liturgy).: "Khamemi Savve Jiva universal forgiveness formula (Pratikramana Sutra)."
 
 ## Pitri Rin: Honoring Ancestors Beyond Annual Rituals
 
@@ -4353,6 +4509,30 @@ Tradition: Sanatan Dharma | Author: Shoonaya Editorial (Bhagavad Gita & Dharma D
 - Gita Press Gorakhpur; Swami Gambhirananda (trans.), Bhagavad Gita with the Commentary of Sankaracarya, Advaita Ashrama.: "Bhagavad Gita, Chapter 2 (Sankhya Yoga), Verses 54–72 (Sthitaprajna-lakshanam)."
 - Swami Chinmayananda, The Holy Geeta, Central Chinmaya Mission Trust; S. Radhakrishnan, The Bhagavadgita.: "Traditional exposition of the eight-stage escalation of attachment and anger (verses 2.62–63)."
 
+## Sukhmani Sahib, Waheguru & Simran in Sikhi
+
+Canonical URL: https://www.shoonaya.com/journal/sukhmani-sahib-waheguru-simran-and-nam-japo
+
+Tradition: Sikh Dharma | Author: Shoonaya Editorial (Gurmat & Contemplative Practice Desk)
+
+> Understanding Guru Arjan Dev Ji's 24-Ashtpadi 'Treasure of Peace' on Ang 262 of Sri Guru Granth Sahib Ji and the discipline of Waheguru Simran.
+
+### Key Takeaways
+- Angs 262–296 of Sri Guru Granth Sahib Ji: Composed by the fifth Guru, Guru Arjan Dev Ji, Sri Sukhmani Sahib consists of 24 Ashtpadis (sections), each opening with a Salok and eight stanzas.
+- 'Sukhmani' Means Treasure of Peace: The composition explores how steady remembrance of Naam dissolves anxiety, pride, and restlessness even amidst active household life.
+- Waheguru as Gurmantar: In Sikh tradition, Waheguru ('Wondrous Sovereign Dispeller of Darkness') serves as the shared Gurmantar for inward Simran alongside Gurbani recitation.
+- Bhai Gurdas Ji's Commentary: Traditional Sikh exegesis draws on Bhai Gurdas Ji Vaaran (40 Vaars, called Gurbani di Chabi—'Key to Gurbani') to interpret Gurmat Simran.
+
+### Practice Guidance: Establishing a Calm Sukhmani & Simran Routine
+- Read One Ashtpadi with Understanding: Rather than rushing all 24 Ashtpadis without comprehension, read 1 to 3 Ashtpadis slowly with meaning.
+- Listen While You Chant Waheguru: During quiet sitting or walking, let the mind gently listen to each syllable of the Gurmantar rather than forcing breath.
+- Pair Simran with Selfless Seva: Remember Ang 286 of Sukhmani Sahib—true peace deepens when inner remembrance flows into ungrudging kindness.
+
+### Primary Scriptural & Archival Citations
+- Sri Guru Granth Sahib Ji, Angs 262–296 (Guru Arjan Dev Ji).: "Opening Salok and 24 Ashtpadis of Sri Sukhmani Sahib in Raag Gauri."
+- Sri Guru Granth Sahib Ji, Ang 286 (Sukhmani Sahib).: "Ashtpadi 18 teaching on selfless service (Nishkam Seva) without expectation of reward."
+- Bhai Gurdas Ji Vaaran (Vaar 1 & Vaar 40).: "Traditional exposition of Gurmantar and Gurmat lifestyle."
+
 ## Svadharma: Discerning Your Own Duty Without Comparison
 
 Canonical URL: https://www.shoonaya.com/journal/svadharma-discerning-your-duty-without-comparison
@@ -4837,6 +5017,53 @@ Tradition: Sanatan Dharma | Author: Shoonaya Editorial (Vedic & Upanishadic Stud
 - Shukla Yajurveda Upanishadic canon; Adi Shankaracharya, Brihadaranyaka & Isha Bhashyas.: "Isha Upanishad opening ('Om Purnamadah') and Brihadaranyaka Upanishad (1.3.28 & 5.1.1)."
 - F. Max Müller, The Upanishads (Sacred Books of the East, 1879–1884); `src/lib/data/vedic-suktas.ts` (shanti-mantra-1 to 10).: "Public-domain English translations and full Devanagari text preserved in Shoonaya's Vedic Sukta archive."
 
+## Uposatha, Vesak & Buddhist Lunar Days
+
+Canonical URL: https://www.shoonaya.com/journal/uposatha-vesak-and-buddhist-lunar-observances
+
+Tradition: Buddhist Dharma | Author: Shoonaya Editorial (Buddhist & Contemplative Traditions Desk)
+
+> How Anguttara Nikaya 3.70 establishes lunar Uposatha observance under the Eight Precepts (Atthasila) and how Buddhist communities honor Vesak (Buddha Purnima).
+
+### Key Takeaways
+- Canonical Foundation (AN 3.70): In the Uposatha Sutta, the Buddha teaches the lay patroness Visakha how observing lunar Uposatha with the Eight Precepts and Triple Gem recollection purifies the mind.
+- Four Lunar Quarters Every Month: Monastic and devout lay communities observe New Moon, Full Moon, and Half-Moon quarter days with intensified Dhamma listening, generosity (Dana), and meditation.
+- Eight Precepts & Ekbhukta: Rather than total waterless fasting, Uposatha practitioners elevate the Five Precepts to eight—including refraining from solid food after solar noon (Vikala-bhojana / Ekbhukta discipline).
+- Vesak (Visakha / Buddha Purnima): Observed on the Vesakha full moon to commemorate Siddhartha Gautama's Birth, Enlightenment at Bodh Gaya, and Parinirvana at Kushinagar.
+
+### Practice Guidance: Observing a Quiet Monthly Uposatha Day
+- Choose Full Moon or New Moon Day: Set aside evening hours for calm study, temple visit, or quiet breath awareness.
+- Practice Precept Mindfulness Safely: Adopt the Five or Eight Precepts respectfully; if refraining from solid food after noon, adapt sensibly for health or medical conditions.
+- Offer Dana & Triple Gem Recollection: Donate kindly to monastic or community causes and reflect on Dhammapada or Pali sutta passages.
+
+### Primary Scriptural & Archival Citations
+- Anguttara Nikaya 3.70 (Uposatha Sutta).: "Discourse to Visakha defining the Noble Uposatha and the Eight Precepts (Atthasila)."
+- Khuddaka Nikaya, Dhammapada Verses 190–192; Vinaya Pitaka (Uposatha Khandhaka).: "Taking refuge in the Three Jewels and foundational precepts of lay discipline."
+
+## Vaisakhi 1699, the Khalsa & the Five Ks
+
+Canonical URL: https://www.shoonaya.com/journal/vaisakhi-khalsa-panth-and-five-kakaars
+
+Tradition: Sikh Dharma | Author: Shoonaya Editorial (Gurmat & Contemplative Practice Desk)
+
+> How Guru Gobind Singh Ji transformed devotion into fearless Saint-Soldier discipline (Sant-Sipahi) at Anandpur Sahib and instituted the Five Kakaars.
+
+### Key Takeaways
+- Birth of the Khalsa (Vaisakhi 1699): At Takht Sri Kesgarh Sahib in Anandpur Sahib, Guru Gobind Singh Ji called for fearless devotion and initiated the Panj Pyare (Five Beloved Ones) from diverse backgrounds.
+- Guru Kneels Before the Khalsa: After administering Khande-ki-Pahul (Amrit), Guru Gobind Singh Ji himself received initiation from the Panj Pyare, dissolving ego between leader and community.
+- The Five Kakaars (5 Ks): Initiated Amritdhari Sikhs uphold Kesh, Kangha, Kara, Kachhera, and Kirpan not as ornament, but as daily reminders of dignity, restraint, and readiness to defend the vulnerable.
+- Casteless Equality: Initiates adopted the surnames 'Singh' (lion) and 'Kaur' (princess/sovereign), erasing caste hierarchy in one collective brotherhood and sisterhood.
+
+### Practice Guidance: Honoring the Spirit of Vaisakhi & Khalsa Discipline
+- Remember the Khalsa Spirit of Fearlessness & Humility: Practice standing up calmly for fairness while letting go of anger or pride.
+- Participate in Nishan Sahib & Langar Seva: Offer hands-on community service at a Gurdwara during Vaisakhi and throughout the year.
+- Explore Dasam Bani & Rehat Sources: Read Chaupai Sahib and Jaap Sahib alongside Sikh Rehat Maryada explanations to understand Sant-Sipahi ethics.
+
+### Primary Scriptural & Archival Citations
+- Sri Guru Granth Sahib Ji, Ang 1102 (Guru Arjan Dev Ji).: "Guru Arjan Dev Ji's verse on total surrender before walking the Guru's path."
+- Zafarnama (Verse 22); Sri Guru Gobind Singh Ji.: "Guru Gobind Singh Ji's Zafarnama principle that recourse to the sword is only lawful when all other means fail."
+- Sikh Rehat Maryada (SGPC), Chapter XIII.: "Code of Amrit Sanchar, Panj Pyare, and the Five Kakaars."
+
 ## Vishnu Sahasranama: The Thousand Names in Mahabharata Tradition
 
 Canonical URL: https://www.shoonaya.com/journal/vishnu-sahasranama-the-thousand-names-and-contemplative-chanting
@@ -4885,6 +5112,30 @@ Tradition: Sanatan Dharma | Author: Shoonaya Editorial (Pramana & Craft Traditio
 - Puranic and epic narratives of Vishwakarma as divine builder and artisan.: "Skanda Purana (Purushottama Kshetra Mahatmya) & Mahabharata (Sabha Parva References)"
 - Traditional solar calendar transition marking Vishwakarma Puja in Bengal, Odisha, Bihar, and Assam.: "Siddhantic Solar Sankranti Rule (Kanya Sankranti)"
 
+## What Is Buddhism? Three Jewels & Nirvana
+
+Canonical URL: https://www.shoonaya.com/journal/what-is-buddhism-three-jewels-buddha-dhamma-sangha
+
+Tradition: Buddhist Dharma | Author: Shoonaya Editorial (Buddhist & Contemplative Traditions Desk)
+
+> How Siddhartha Gautama's awakening under the Bodhi tree grew into a clear empirical path rooted in the Three Jewels (Triratna), ethical virtue, and liberation from dukkha.
+
+### Key Takeaways
+- Historical Awakening of Shakyamuni Buddha: Prince Siddhartha Gautama renounced palace comfort to investigate aging, illness, and sorrow, attaining awakening (Bodhi) under the Bodhi tree at Bodh Gaya.
+- Distilled Summary in Dhammapada 183: Avoiding all unwholesome harm, cultivating what is skillful, and purifying one's own mind encapsulate the instruction of all Buddhas.
+- The Three Jewels (Tiratana / Triratna): Practice begins by taking refuge in the Buddha (awakened example), Dhamma (teaching and truth), and Sangha (the community of practitioners).
+- Distinct Traditions Without Flattening: Theravada preserves the Pali Canon and monastic Vinaya/insight path, while Mahayana emphasizes the Bodhisattva aspiration, Prajnaparamita, and compassionate liberation of all beings.
+
+### Practice Guidance: Beginning Buddhist Study & Mindful Ethics
+- Read Dhammapada Chapter by Chapter: Start with Yamakavagga (Verses 1–20) and Buddhavagga (Verses 183–190) in Pathshala.
+- Ground Sitting Practice in the Five Precepts (Panchasila): Pair even ten minutes of breath awareness (Anapanasati) with gentle care in speech and honesty.
+- Respect Lineage & Language Differences: Notice whether a sutra comes from the Pali Nikayas or Mahayana Prajnaparamita corpus rather than mixing traditions.
+
+### Primary Scriptural & Archival Citations
+- Khuddaka Nikaya, Dhammapada Verses 183 & 190–192 (Buddhavagga).: "The threefold summary of Buddhist teaching and refuge in the Three Jewels."
+- Samyutta Nikaya 56.11 (Dhammacakkappavattana Sutta).: "The Buddha's awakening narrative and first teaching on the Middle Way."
+- Pali Tipitaka (Digha, Majjhima, Samyutta, Anguttara Nikayas) & Prajnaparamita Hrdaya (Heart Sutra).: "Distinct Theravada Pali Canon and Mahayana Sutra canons."
+
 ## What Is Hinduism? Dharma, Samsara & Moksha
 
 Canonical URL: https://www.shoonaya.com/journal/what-is-hinduism-dharma-karma-samsara-moksha
@@ -4910,6 +5161,30 @@ Tradition: Sanatan Dharma | Author: Shoonaya Editorial (Pramana & Philosophy Des
 - Brihadaranyaka Upanishad 4.4.5 ('Yathakari yathachari tatha bhavati'); Taittiriya Upanishad 1.11 ('Satyam vada, dharmam chara'); Katha Upanishad.: "Upanishadic Teachings on Dharma, Action, and Conduct"
 - Patanjali Yoga Sutras, Samadhi Pada & Sadhana Pada (2.29).: "Yogasutra of Patanjali (Ashtanga Yoga Overview)"
 
+## What Is Jainism? Tirthankaras & Liberation
+
+Canonical URL: https://www.shoonaya.com/journal/what-is-jainism-tirthankaras-ratnatraya-and-moksha
+
+Tradition: Jain Dharma | Author: Shoonaya Editorial (Jain & Contemplative Traditions Desk)
+
+> How Jain Dharma understands eternal souls (Jiva), the 24 Tirthankaras from Rishabhanatha to Lord Mahavira, Karma as subtle matter, and the Three Jewels (Ratnatraya).
+
+### Key Takeaways
+- No Creator Deity; Self-Responsibility: Jain Dharma teaches that every living soul (Jiva) possesses inherent omniscience, bliss, and energy obscured only by karmic particles.
+- The 24 Tirthankaras: Human teachers who conquered inner passions and built a 'ford' (Tirtha) across samsara, led in this cosmic half-cycle from Lord Rishabhanatha (Adinatha) to Lord Mahavira.
+- Ratnatraya (Three Jewels): Acharya Umaswati opens Tattvartha Sutra 1.1 stating that Right Faith, Right Knowledge, and Right Conduct together form the path to Moksha.
+- Parasparopagraho Jivanam: Tattvartha Sutra 5.21 summarizes Jain ethics—all souls render mutual support to one another, anchoring non-violence (Ahimsa) across every life choice.
+
+### Practice Guidance: Daily Reflection in Jain Dharma
+- Recite the Namokar Mantra Mindfully: Bow to the virtues of Arihantas, Siddhas, Acharyas, Upadhyayas, and Sadhus without asking for worldly favors.
+- Practice Carefulness (Samiti) in Daily Habits: Reduce waste, honor dietary restraint, and minimize harm to small creatures in speech and consumption.
+- Study Tattvartha Sutra with Sect Context: Keep Shvetambara Agamic and Digambara textual perspectives distinct as you read.
+
+### Primary Scriptural & Archival Citations
+- Acharya Umaswati, Tattvartha Sutra 1.1 & 5.21.: "Opening definition of Ratnatraya (Three Jewels) and mutual interdependence of life."
+- Acaranga Sutra (Book 1).: "Lord Mahavira's foundational discourses on Ahimsa and monastic restraint."
+- Kalpa Sutra (attributed to Acharya Bhadrabahu).: "Biographical narratives of Rishabhanatha, Parshvanatha, and Mahavira."
+
 ## What Is Rashi? Moon Sign & Nakshatra Guide
 
 Canonical URL: https://www.shoonaya.com/journal/what-is-rashi-vedic-moon-sign-and-nakshatra
@@ -4934,6 +5209,30 @@ Tradition: Sanatan Dharma | Author: Shoonaya Editorial (Jyotisha & Astrometry De
 - Maharishi Parashara, foundational text of Parashari Jyotisha.: "Brihat Parashara Hora Shastra, Chapter 4 (Rashi Swaroopa — Descriptions of the Signs)"
 - Translated by Rev. Ebenezer Burgess & William Dwight Whitney, Chapter 1 & Chapter 8.: "Surya Siddhanta (Ecliptic Divisions & Sidereal Measure)"
 - Verified Lahiri (Chitra Paksha) model (`src/lib/jyotish/rashiphal-data.ts`).: "Shoonaya Sidereal Rashi Registry & Rashiphala Engine"
+
+## What Is Sikhism? Ik Onkar, Gurus & Core Path
+
+Canonical URL: https://www.shoonaya.com/journal/what-is-sikhism-ik-onkar-ten-gurus-and-three-pillars
+
+Tradition: Sikh Dharma | Author: Shoonaya Editorial (Gurmat & Contemplative Practice Desk)
+
+> How Sikhi centers on Ik Onkar (One Creator), the teachings of the Ten Sikh Gurus, Sri Guru Granth Sahib Ji, and daily householder ethics.
+
+### Key Takeaways
+- Strict Monotheistic Oneness (Ik Onkar): Opening Ang 1 of Sri Guru Granth Sahib Ji proclaims Ik Onkar—One formless, fearless, self-existent Creator pervading all creation.
+- Lineage of Ten Gurus (1469–1708 CE): Sikhi was founded by Guru Nanak Dev Ji and nurtured through nine successive human Gurus before Guruship was vested eternally in Sri Guru Granth Sahib Ji.
+- Three Householder Pillars: Sikh daily life integrates Naam Japo (meditation on the Divine Name), Kirat Karo (honest livelihood), and Vand Chhako (sharing generously with all).
+- Equal Dignity Without Hierarchy: Gurbani rejects discrimination by birth, caste, or gender and calls seekers to serve in humility through Sangat and Langar.
+
+### Practice Guidance: Entering Sikh Contemplative Practice Respectfully
+- Begin Amrit Vela with Japji Sahib: Read or listen to Ang 1–8 of Sri Guru Granth Sahib Ji with Gurmukhi and translation.
+- Integrate the Three Pillars: Pair quiet morning Simran with integrity in daily work (Kirat Karo) and practical generosity (Vand Chhako).
+- Visit a Gurdwara with Humility: Cover the head, remove shoes, bow respectfully before Sri Guru Granth Sahib Ji, and sit together in Sangat and Pangat.
+
+### Primary Scriptural & Archival Citations
+- Sri Guru Granth Sahib Ji, Ang 1 (Japji Sahib).: "Opening invocation (Mool Mantar) and Japji Sahib defining Ik Onkar and Hukam."
+- Sri Guru Granth Sahib Ji, Ang 62 (Sri Raag).: "Guru Nanak Dev Ji's teaching on truthful living above all and equal divine worth in all beings."
+- Sikh Rehat Maryada (Shiromani Gurdwara Parbandhak Committee).: "The five vices (Kam, Krodh, Lobh, Moh, Ahankar) and daily ethical discipline of a Sikh."
 
 ## Who Is Lord Shiva? Symbolism & 108 Names
 

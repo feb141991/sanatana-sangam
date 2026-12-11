@@ -8,6 +8,10 @@ import { FESTIVAL_NAMES, getEssaySlugsForFestival } from "@/config/journal-site-
 import { calculatePanchang } from "@/lib/panchang";
 import { formatCityCoordinates, resolveFestivalSeoCity } from "@/lib/seo/festival-city-facts";
 import { MAJOR_FESTIVAL_SLUGS_FOR_SEO, TOP_DIASPORA_CITIES } from "@/lib/seo/festival-seo-pages";
+import { getTraditionHubData } from "@/lib/seo/tradition-hub";
+import { SEED_PATHS } from "@/lib/pathshala-paths";
+import { STOTRAMS } from "@/lib/stotrams";
+import { getCanonicalKathaId, getKathaById, ALL_KATHAS } from "@/lib/katha-library";
 
 export const runtime = "nodejs";
 
@@ -166,7 +170,49 @@ export async function GET(req: NextRequest) {
     return new NextResponse(FEATURES_MD, { headers });
   }
 
-  if (targetPath === "/traditions" || targetPath.startsWith("/traditions/")) {
+  if (targetPath === "/traditions") {
+    return new NextResponse(TRADITIONS_MD, { headers });
+  }
+
+  if (targetPath.startsWith("/traditions/")) {
+    const slug = targetPath.slice("/traditions/".length);
+    const hub = getTraditionHubData(slug);
+    if (hub) {
+      const { tradition, paths, essays, observances } = hub;
+      const md = [
+        `# ${tradition.name} Path (${tradition.nativeName}) | Shoonaya`,
+        "",
+        `> ${tradition.description}`,
+        "",
+        `Canonical URL: ${BASE_URL}/traditions/${tradition.slug}`,
+        "",
+        "## Commitments",
+        ...tradition.commitments.map((c) => `- ${c}`),
+        ...(observances.length > 0
+          ? [
+              "",
+              "## Sacred Observances & Calendars",
+              ...observances.map((o) => `- [${o.label}](${BASE_URL}${o.href}): ${o.description}`),
+            ]
+          : []),
+        ...(paths.length > 0
+          ? [
+              "",
+              "## Pathshala Scripture Courses",
+              ...paths.map((p) => `- [${p.title}](${BASE_URL}/pathshala/${p.id}) — ${p.description}`),
+            ]
+          : []),
+        ...(essays.length > 0
+          ? [
+              "",
+              "## Sanctuary Journal Essays",
+              ...essays.map((e) => `- [${e.title}](${BASE_URL}/journal/${e.slug}) — ${e.excerpt}`),
+            ]
+          : []),
+      ].join("\n");
+
+      return new NextResponse(md, { headers });
+    }
     return new NextResponse(TRADITIONS_MD, { headers });
   }
 
@@ -293,6 +339,112 @@ export async function GET(req: NextRequest) {
 
         return new NextResponse(md, { headers });
       }
+    }
+  }
+
+  // 1b. Pathshala Scripture Courses (/pathshala and /pathshala/:id)
+  if (targetPath === "/pathshala") {
+    const md = [
+      "# Pathshala Guided Scripture Courses | Shoonaya",
+      "",
+      `> ${SEED_PATHS.length} structured study courses across Hindu, Sikh, Buddhist, and Jain sacred scriptures.`,
+      "",
+      `Canonical URL: ${BASE_URL}/pathshala`,
+      "",
+      "## Courses",
+      ...SEED_PATHS.map(
+        (p) => `- [${p.title}](${BASE_URL}/pathshala/${p.id}) (${p.tradition}, ${p.total_lessons} lessons) — ${p.description}`
+      ),
+    ].join("\n");
+
+    return new NextResponse(md, { headers });
+  }
+
+  if (targetPath.startsWith("/pathshala/")) {
+    const pathId = targetPath.slice("/pathshala/".length);
+    const course = SEED_PATHS.find((p) => p.id === pathId);
+    if (course) {
+      const md = [
+        `# ${course.title}`,
+        "",
+        `> ${course.description}`,
+        "",
+        `Canonical URL: ${BASE_URL}/pathshala/${course.id}`,
+        `Tradition: ${course.tradition} | Difficulty: ${course.difficulty} | Lessons: ${course.total_lessons}`,
+      ].join("\n");
+
+      return new NextResponse(md, { headers });
+    }
+  }
+
+  // 1c. Bhakti Library (/bhakti, /bhakti/stotram/:id, /bhakti/katha/:id)
+  if (targetPath === "/bhakti") {
+    const md = [
+      "# Shoonaya Bhakti Scripture & Katha Library",
+      "",
+      `> ${STOTRAMS.length} hymns/stotrams and ${ALL_KATHAS.length} sacred kathas across Hindu, Sikh, Buddhist, and Jain traditions.`,
+      "",
+      `Canonical URL: ${BASE_URL}/bhakti`,
+      "",
+      "## Featured Stotrams & Hymns",
+      ...STOTRAMS.slice(0, 15).map(
+        (s) => `- [${s.title}](${BASE_URL}/bhakti/stotram/${s.id}) (${s.tradition}) — ${s.source}`
+      ),
+      "",
+      "## Featured Sacred Kathas",
+      ...ALL_KATHAS.slice(0, 15).map(
+        (k) => `- [${k.title}](${BASE_URL}/bhakti/katha/${getCanonicalKathaId(k.id)}) (${k.tradition})`
+      ),
+    ].join("\n");
+
+    return new NextResponse(md, { headers });
+  }
+
+  if (targetPath.startsWith("/bhakti/stotram/")) {
+    const stotramId = targetPath.slice("/bhakti/stotram/".length);
+    const stotram = STOTRAMS.find((s) => s.id === stotramId);
+    if (stotram) {
+      const md = [
+        `# ${stotram.title} (${stotram.titleDevanagari})`,
+        "",
+        `> ${stotram.description}`,
+        "",
+        `Canonical URL: ${BASE_URL}/bhakti/stotram/${stotram.id}`,
+        `Tradition: ${stotram.tradition} | Language: ${stotram.language} | Source: ${stotram.source}`,
+        "",
+        `## Verses (${stotram.verses.length})`,
+        ...stotram.verses.slice(0, 10).flatMap((v) => [
+          `### Verse ${v.number}`,
+          v.transliteration,
+          v.meaning,
+          "",
+        ]),
+      ].join("\n");
+
+      return new NextResponse(md, { headers });
+    }
+  }
+
+  if (targetPath.startsWith("/bhakti/katha/")) {
+    const kathaId = targetPath.slice("/bhakti/katha/".length);
+    const katha = getKathaById(kathaId);
+    if (katha) {
+      const canonicalId = getCanonicalKathaId(katha.id);
+      const md = [
+        `# ${katha.title}`,
+        "",
+        `> ${katha.preview}`,
+        "",
+        `Canonical URL: ${BASE_URL}/bhakti/katha/${canonicalId}`,
+        `Tradition: ${katha.tradition} | Occasion: ${katha.occasion}`,
+        "",
+        "## Narrative",
+        ...katha.body.flatMap((p) => [p, ""]),
+        "## Essence & Moral",
+        katha.phal,
+      ].join("\n");
+
+      return new NextResponse(md, { headers });
     }
   }
 

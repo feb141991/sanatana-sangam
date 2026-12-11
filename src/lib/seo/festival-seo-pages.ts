@@ -23,6 +23,12 @@ export const MAJOR_FESTIVAL_SLUGS_FOR_SEO: readonly string[] = [
   "chaitra-navratri-begins",
   "nirjala-ekadashi",
   "vaikunta-ekadashi",
+  "baisakhi",
+  "guru-nanak-gurpurab",
+  "bandhi-chhor-divas",
+  "vesak-buddha-purnima",
+  "asalha-puja",
+  "mahavir-jayanti",
 ];
 
 export const TOP_DIASPORA_CITIES: readonly string[] = [

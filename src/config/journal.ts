@@ -92,6 +92,18 @@ import { navadurgaNineFormsEssay } from "./journal-navadurga-nine-forms";
 import { lordJagannathEssay } from "./journal-lord-jagannath";
 import { vishwakarmaPujaEssay } from "./journal-vishwakarma-puja";
 import { purattasiAndSantoshiMataEssay } from "./journal-purattasi-and-santoshi-mata";
+import { whatIsSikhismEssay } from "./journal-what-is-sikhism";
+import { guruGranthSahibEssay } from "./journal-guru-granth-sahib";
+import { vaisakhiKhalsaEssay } from "./journal-vaisakhi-khalsa";
+import { sukhmaniWaheguruEssay } from "./journal-sukhmani-waheguru-simran";
+import { whatIsJainismEssay } from "./journal-what-is-jainism";
+import { paryushanaDasLakshanEssay } from "./journal-paryushana-das-lakshan";
+import { mahavratasTattvasEssay } from "./journal-mahavratas-seven-tattvas";
+import { bhaktamaraDerasarEssay } from "./journal-bhaktamara-derasar";
+import { whatIsBuddhismEssay } from "./journal-what-is-buddhism";
+import { fourNobleTruthsEssay } from "./journal-four-noble-truths";
+import { nobleEightfoldPathEssay } from "./journal-noble-eightfold-path";
+import { uposathaVesakEssay } from "./journal-uposatha-vesak";
 
 export type JournalSectionHighlight = {
   label: string;
@@ -1027,7 +1039,20 @@ const journalEssays: JournalEssay[] = [
   navadurgaNineFormsEssay,
   lordJagannathEssay,
   vishwakarmaPujaEssay,
-  purattasiAndSantoshiMataEssay
+  purattasiAndSantoshiMataEssay,
+  // 4 Dharmas expansion (Sikh, Jain, Buddhist pillar guides — pending_review until founder sign-off)
+  whatIsSikhismEssay,
+  guruGranthSahibEssay,
+  vaisakhiKhalsaEssay,
+  sukhmaniWaheguruEssay,
+  whatIsJainismEssay,
+  paryushanaDasLakshanEssay,
+  mahavratasTattvasEssay,
+  bhaktamaraDerasarEssay,
+  whatIsBuddhismEssay,
+  fourNobleTruthsEssay,
+  nobleEightfoldPathEssay,
+  uposathaVesakEssay,
 ];
 
 function isPublishableJournalEssay(essay: JournalEssay): boolean {

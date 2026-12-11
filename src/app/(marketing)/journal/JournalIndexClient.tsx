@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, BookOpen, Clock, Search, Sparkles } from "lucide-react";
 import type { JournalEssay } from "@/config/journal";
+import { matchesTraditionFilter } from "@/lib/seo/tradition-hub";
 
 type JournalIndexClientProps = {
   essays: JournalEssay[];
@@ -20,9 +21,7 @@ export function JournalIndexClient({ essays }: JournalIndexClientProps) {
 
   const filteredEssays = useMemo(() => {
     return essays.filter((essay) => {
-      const matchesTradition =
-        selectedTradition === "All" ||
-        essay.tradition.toLowerCase().includes(selectedTradition.toLowerCase());
+      const matchesTradition = matchesTraditionFilter(essay.tradition, selectedTradition);
 
       const query = searchQuery.trim().toLowerCase();
       const matchesSearch =

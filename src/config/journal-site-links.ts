@@ -45,6 +45,12 @@ export const FESTIVAL_NAMES: Record<string, string> = {
   "gita-jayanti": "Gita Jayanti",
   "nirjala-ekadashi": "Nirjala Ekadashi",
   "vaikunta-ekadashi": "Vaikunta Ekadashi",
+  baisakhi: "Vaisakhi",
+  "guru-nanak-gurpurab": "Guru Nanak Gurpurab",
+  "bandhi-chhor-divas": "Bandhi Chhor Divas",
+  "vesak-buddha-purnima": "Vesak (Buddha Purnima)",
+  "asalha-puja": "Asalha Puja",
+  "mahavir-jayanti": "Mahavir Jayanti",
 };
 
 const VRAT_NAMES: Record<string, string> = {
@@ -55,10 +61,15 @@ const VRAT_NAMES: Record<string, string> = {
   "sankashti-chaturthi": "Sankashti Chaturthi vrat guide",
   amavasya: "Amavasya guide",
   purnima: "Purnima guide",
+  puranmashi: "Puranmashi Sikh observance guide",
+  uposatha: "Uposatha Buddhist observance guide",
 };
 
 const PANCHANG: JournalSiteLink = { label: "Today's Panchang", href: "/panchang/today" };
 const HINDU_TRADITION: JournalSiteLink = { label: "Hindu Tradition Overview", href: "/traditions/hindu" };
+const SIKH_TRADITION: JournalSiteLink = { label: "Sikh Path Overview", href: "/traditions/sikh" };
+const JAIN_TRADITION: JournalSiteLink = { label: "Jain Path Overview", href: "/traditions/jain" };
+const BUDDHIST_TRADITION: JournalSiteLink = { label: "Buddhist Path Overview", href: "/traditions/buddhist" };
 const BHAKTI_LIBRARY: JournalSiteLink = { label: "Bhakti Stotram & Katha Library", href: "/bhakti" };
 const PATHSHALA: JournalSiteLink = { label: "Pathshala Scripture Courses", href: "/pathshala" };
 
@@ -154,6 +165,61 @@ const ESSAY_SITE_TARGETS: Record<string, EssaySiteTargets> = {
   "purattasi-saturdays-and-santoshi-mata-tradition": {
     vrats: ["ekadashi", "purnima"],
     pages: [PANCHANG],
+  },
+  "what-is-sikhism-ik-onkar-ten-gurus-and-three-pillars": {
+    festivals: ["guru-nanak-gurpurab"],
+    vrats: ["puranmashi"],
+    pages: [SIKH_TRADITION, PATHSHALA],
+  },
+  "guru-granth-sahib-compilation-banis-and-eternal-guru": {
+    festivals: ["guru-nanak-gurpurab"],
+    pages: [SIKH_TRADITION, { label: "Sri Guru Granth Sahib Pathshala", href: "/pathshala/guru-granth-intro" }],
+  },
+  "vaisakhi-khalsa-panth-and-five-kakaars": {
+    festivals: ["baisakhi"],
+    pages: [
+      SIKH_TRADITION,
+      { label: "Sri Guru Gobind Singh Ji Gurpurab", href: "/festival/guru-gobind-singh-gurpurab" },
+    ],
+  },
+  "sukhmani-sahib-waheguru-simran-and-nam-japo": {
+    vrats: ["puranmashi"],
+    pages: [SIKH_TRADITION, { label: "Sukhmani Sahib in Pathshala", href: "/pathshala/sukhmani-sahib-peace" }],
+  },
+  "what-is-jainism-tirthankaras-ratnatraya-and-moksha": {
+    festivals: ["mahavir-jayanti"],
+    pages: [JAIN_TRADITION, PATHSHALA],
+  },
+  "paryushana-and-das-lakshan-parva-samvatsari": {
+    pages: [
+      JAIN_TRADITION,
+      { label: "Paryushana Parva observance guide", href: "/festival/paryushana-parva-begins" },
+      { label: "Samvatsari forgiveness guide", href: "/festival/samvatsari-paryushana-ends" },
+    ],
+  },
+  "five-mahavratas-and-seven-tattvas-jain-philosophy": {
+    festivals: ["mahavir-jayanti"],
+    pages: [JAIN_TRADITION, { label: "Tattvartha Sutra in Pathshala", href: "/pathshala/tattvartha-sutra-essence" }],
+  },
+  "bhaktamara-stotra-and-jain-derasar-tradition": {
+    pages: [JAIN_TRADITION, { label: "Bhaktamara Stotra in Pathshala", href: "/pathshala/bhaktamara-stotra-devotion" }],
+  },
+  "what-is-buddhism-three-jewels-buddha-dhamma-sangha": {
+    festivals: ["vesak-buddha-purnima"],
+    vrats: ["uposatha"],
+    pages: [BUDDHIST_TRADITION, PATHSHALA],
+  },
+  "four-noble-truths-dhammacakkappavattana-sutta": {
+    festivals: ["asalha-puja"],
+    pages: [BUDDHIST_TRADITION, { label: "Four Noble Truths in Pathshala", href: "/pathshala/four-noble-truths" }],
+  },
+  "noble-eightfold-path-sila-samadhi-panna": {
+    pages: [BUDDHIST_TRADITION, { label: "Noble Eightfold Path in Pathshala", href: "/pathshala/eightfold-path-practice" }],
+  },
+  "uposatha-vesak-and-buddhist-lunar-observances": {
+    festivals: ["vesak-buddha-purnima", "asalha-puja"],
+    vrats: ["uposatha"],
+    pages: [BUDDHIST_TRADITION],
   },
 };
 

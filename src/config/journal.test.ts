@@ -61,8 +61,8 @@ describe("journal publication gate", () => {
   it("exposes verified, published essays through public readers", () => {
     const essays = getAllJournalEssays();
     // The two eye-safety essays remain withheld until their source review is complete.
-    // Includes 80 prior published essays plus 14 approved on 2026-12-11.
-    expect(essays.length).toBe(94);
+    // Includes 80 prior + 14 Hindu + 12 Sikh/Jain/Buddhist approved on 2026-12-11.
+    expect(essays.length).toBe(106);
 
     const mandirEssay = findJournalEssay("architecture-of-silence-ancient-mandirs");
     expect(mandirEssay).toBeDefined();

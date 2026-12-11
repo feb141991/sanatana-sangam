@@ -249,5 +249,46 @@ describe("Agent-Readiness 8-Pillars Validation", () => {
     const festCityText = await festCityRes.text();
     expect(festCityText).toContain("# Diwali in London");
     expect(festCityText).toContain("Nearby Areas (~60 km radius)");
+
+    // Tradition Hub Markdown
+    for (const [slug, label, expectedPath] of [
+      ["sikh", "Sikh Path", "/pathshala/japji-sahib-deep"],
+      ["buddhist", "Buddhist Path", "/pathshala/dhammapada-path"],
+      ["jain", "Jain Path", "/pathshala/tattvartha-sutra-essence"],
+    ] as const) {
+      const tReq = new NextRequest(`https://www.shoonaya.com/api/content-negotiation?path=/traditions/${slug}`);
+      const tRes = await getMarkdown(tReq);
+      const tText = await tRes.text();
+      expect(tText).toContain(label);
+      expect(tText).toContain(expectedPath);
+    }
+
+    // Pathshala & Bhakti Markdown
+    const pathReq = new NextRequest("https://www.shoonaya.com/api/content-negotiation?path=/pathshala/japji-sahib-deep");
+    const pathRes = await getMarkdown(pathReq);
+    expect(await pathRes.text()).toContain("Japji Sahib");
+
+    const stotramReq = new NextRequest(
+      "https://www.shoonaya.com/api/content-negotiation?path=/bhakti/stotram/ganesha-pancharatnam",
+    );
+    const stotramRes = await getMarkdown(stotramReq);
+    expect(await stotramRes.text()).toContain("Ganesha Pancharatnam");
+
+    const kathaReq = new NextRequest(
+      "https://www.shoonaya.com/api/content-negotiation?path=/bhakti/katha/katha-ekadashi-margashirsha-shukla",
+    );
+    const kathaRes = await getMarkdown(kathaReq);
+    expect(await kathaRes.text()).toContain("Mokshada Ekadashi Katha");
+
+    // Non-Hindu City Festival Matrix Markdown
+    for (const [path, heading] of [
+      ["/festivals/baisakhi/toronto", "# Vaisakhi in Toronto"],
+      ["/festivals/vesak-buddha-purnima/singapore", "# Vesak (Buddha Purnima) in Singapore"],
+      ["/festivals/mahavir-jayanti/mumbai", "# Mahavir Jayanti in Mumbai"],
+    ] as const) {
+      const mReq = new NextRequest(`https://www.shoonaya.com/api/content-negotiation?path=${path}`);
+      const mRes = await getMarkdown(mReq);
+      expect(await mRes.text()).toContain(heading);
+    }
   });
 });

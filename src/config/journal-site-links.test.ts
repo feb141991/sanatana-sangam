@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { getPublishableFestivalSlugs } from "@/lib/festival-data";
 import { MAJOR_FESTIVAL_SLUGS_FOR_SEO, TOP_DIASPORA_CITIES } from "@/lib/seo/festival-seo-pages";
+import { SEED_PATHS } from "@/lib/pathshala-paths";
 import { VRAT_DATABASE } from "@/lib/vrat-data";
 import { findJournalEssay, getAllJournalEssays } from "./journal";
 import { getEssaySlugsForFestival, getJournalSiteLinks, linkedEssaySlugs } from "./journal-site-links";
@@ -15,6 +16,8 @@ function isPublicPage(href: string): boolean {
   if (vrat) return vrat[1] in VRAT_DATABASE;
   const festival = href.match(/^\/festival\/([^/]+)$/);
   if (festival) return getPublishableFestivalSlugs().includes(festival[1]);
+  const pathshala = href.match(/^\/pathshala\/([^/]+)$/);
+  if (pathshala) return SEED_PATHS.some((p) => p.id === pathshala[1]);
   return sitemapSource.includes("`${BASE_URL}" + href + "`");
 }
 

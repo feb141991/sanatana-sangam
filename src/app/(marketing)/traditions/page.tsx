@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { MarketingPageHero } from "@/components/marketing/MarketingPageHero";
+import { BreadcrumbJsonLd } from "@/components/seo/JsonLd";
 import { TraditionsSectionClient } from "./TraditionsSectionClient";
 
 export const metadata: Metadata = {
@@ -57,6 +58,12 @@ const TIMELINE_NODES = [
 export default function TraditionsPage() {
   return (
     <main className="bg-[#FAF6EF] text-[#3E2A1F]">
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Home", url: "https://www.shoonaya.com" },
+          { name: "Traditions", url: "https://www.shoonaya.com/traditions" },
+        ]}
+      />
       {/* Begin with the distinct traditions Shoonaya draws from. */}
       <MarketingPageHero
         eyebrow="Traditions and teachings"

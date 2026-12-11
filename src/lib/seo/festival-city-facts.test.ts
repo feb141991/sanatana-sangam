@@ -85,9 +85,9 @@ describe('lunar month on festival city pages', () => {
         checked += 1;
       }
     }
-    // 18 festivals have both a rule month and an engine date (Dhanteras joined 2026-11-26 when it became its
-    // own tithi rule instead of a Diwali offset): a skip must not pass quietly.
-    expect(checked).toBe(18 * TOP_DIASPORA_CITIES.length * years.length);
+    // 21 festivals have both a rule month and an engine date (18 prior Hindu rules plus 3 Sikh/Buddhist/Jain rules
+    // added 2026-12-11: vesak-buddha-purnima, asalha-puja, mahavir-jayanti): a skip must not pass quietly.
+    expect(checked).toBe(21 * TOP_DIASPORA_CITIES.length * years.length);
   });
 
   it('shows no lunar month when there is no festival date to take it from', () => {

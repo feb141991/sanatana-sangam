@@ -56,7 +56,7 @@ The festival dates are calculated using an astronomy-backed rule engine. Dates a
 - [Stotram Library](https://www.shoonaya.com/bhakti/stotram/vishnu-sahasranama)
 - [Katha Library](https://www.shoonaya.com/bhakti/katha/satyanarayan)
 - [Pathshala Scripture Courses](https://www.shoonaya.com/pathshala): 45 structured courses across 4 traditions
-- [The Sanctuary Journal](https://www.shoonaya.com/journal): 94 source-verified contemplative, deity, philosophy, and Panchang essays
+- [The Sanctuary Journal](https://www.shoonaya.com/journal): 106 source-verified contemplative, deity, philosophy, and Panchang essays
 - [Scripture Verse API](https://www.shoonaya.com/api/pathshala/entry/gita-2-47): On-demand JSON endpoint for 2,283 canonical verses
 - [Sitemap](https://www.shoonaya.com/sitemap.xml)
 - [Robots.txt](https://www.shoonaya.com/robots.txt)
@@ -105,10 +105,10 @@ Shoonaya hosts 2,283 public-domain, rights-cleared, verbatim canonical scripture
 
 ## Traditions covered
 
-- Hindu (Vaishnava, Shaiva, Shakta perspectives)
-- Sikh (Gurmat tradition, Nanakshahi calendar)
-- Buddhist (Theravada and Tibetan Mahayana)
-- Jain (Shvetambara and Digambara)
+- [Hindu Path (Sanatan Dharma)](https://www.shoonaya.com/traditions/hindu) (Vaishnava, Shaiva, Shakta perspectives)
+- [Sikh Path (Sikhi)](https://www.shoonaya.com/traditions/sikh) (Gurmat tradition, Nanakshahi calendar)
+- [Buddhist Path](https://www.shoonaya.com/traditions/buddhist) (Theravada and Tibetan Mahayana)
+- [Jain Path](https://www.shoonaya.com/traditions/jain) (Shvetambara and Digambara)
 
 ## Vrat detail pages
 
@@ -133,7 +133,7 @@ Shoonaya hosts 2,283 public-domain, rights-cleared, verbatim canonical scripture
 
 ## Sanctuary Journal: Core Deity, Philosophy & Astrological Guides
 
-- [The Sanctuary Journal Hub](https://www.shoonaya.com/journal): Full index of 94 source-verified essays with primary citations and practice steps (full texts in [llms-full.txt](https://www.shoonaya.com/llms-full.txt)).
+- [The Sanctuary Journal Hub](https://www.shoonaya.com/journal): Full index of 106 source-verified essays across Hindu, Sikh, Buddhist, and Jain traditions (full texts in [llms-full.txt](https://www.shoonaya.com/llms-full.txt)).
 - [Hindu Gods Explained: Trimurti & 33 Devatas](https://www.shoonaya.com/journal/hindu-gods-trimurti-and-thirty-three-devatas): Rigveda 1.164.46, Brihadaranyaka Upanishad 3.9, and Puranic Trimurti theology.
 - [What Is Hinduism? Dharma, Samsara & Moksha](https://www.shoonaya.com/journal/what-is-hinduism-dharma-karma-samsara-moksha): Four Purusharthas, Karma, Samsara, and liberation in Upanishads and Gita.
 - [Shri Krishna: Life, Gita & Bhakti Tradition](https://www.shoonaya.com/journal/shri-krishna-bhagavata-leela-and-gita-teaching): Srimad Bhagavatam Tenth Canto and Bhagavad Gita teachings.
@@ -150,11 +150,25 @@ Shoonaya hosts 2,283 public-domain, rights-cleared, verbatim canonical scripture
 - [Purattasi Month & Santoshi Mata Vrat Traditions](https://www.shoonaya.com/journal/purattasi-saturdays-and-santoshi-mata-tradition): Tamil solar Purattasi Saturdays and modern Santoshi Mata Friday vrat history.
 - [Panchang & Ekadashi Parana Guides](https://www.shoonaya.com/journal/the-complete-ekadashi-parana-guide-shastric-rules-and-timing): Harivasara fasting-conclusion rules and timezone alignment.
 
+### Sikh, Jain & Buddhist Pillar Guides
+- [What Is Sikhism? Ik Onkar, Gurus & Core Path](https://www.shoonaya.com/journal/what-is-sikhism-ik-onkar-ten-gurus-and-three-pillars): Ik Onkar, Ten Gurus, Naam Japo, Kirat Karo, Vand Chhako (SGGS Angs 1 & 62).
+- [Guru Granth Sahib Ji: Structure & Eternal Guru](https://www.shoonaya.com/journal/guru-granth-sahib-compilation-banis-and-eternal-guru): 1604 Kartarpur Bir, 1,430 Angs, 31 Ragas, and 1708 Nanded decree.
+- [Vaisakhi 1699, the Khalsa & the Five Ks](https://www.shoonaya.com/journal/vaisakhi-khalsa-panth-and-five-kakaars): Panj Pyare at Anandpur Sahib and the Five Kakaars.
+- [Sukhmani Sahib, Waheguru & Simran in Sikhi](https://www.shoonaya.com/journal/sukhmani-sahib-waheguru-simran-and-nam-japo): Angs 262-296 by Guru Arjan Dev Ji and Gurmantar Simran.
+- [What Is Jainism? Tirthankaras & Liberation](https://www.shoonaya.com/journal/what-is-jainism-tirthankaras-ratnatraya-and-moksha): 24 Tirthankaras, Ratnatraya (Tattvartha Sutra 1.1), and Siddhashila.
+- [Paryushana & Das Lakshan: Sacred Reflection](https://www.shoonaya.com/journal/paryushana-and-das-lakshan-parva-samvatsari): 8-day Paryushana & Kalpa Sutra, 10-day virtues (TS 9.6), and Samvatsari forgiveness.
+- [Five Mahavratas & Seven Tattvas of Jainism](https://www.shoonaya.com/journal/five-mahavratas-and-seven-tattvas-jain-philosophy): Seven Tattvas (TS 1.4) and Five Vows (Mahavratas vs Anuvratas).
+- [Bhaktamara Stotra & Jain Derasar Reverence](https://www.shoonaya.com/journal/bhaktamara-stotra-and-jain-derasar-tradition): Acharya Manatunga's 48 Sanskrit verses honoring Lord Adinatha.
+- [What Is Buddhism? Three Jewels & Nirvana](https://www.shoonaya.com/journal/what-is-buddhism-three-jewels-buddha-dhamma-sangha): Siddhartha Gautama, Three Jewels (Dhammapada 183 & 190), and distinct canons.
+- [Four Noble Truths: Dukkha to Liberation](https://www.shoonaya.com/journal/four-noble-truths-dhammacakkappavattana-sutta): SN 56.11 first discourse at Isipatana Sarnath and Three Turnings.
+- [Noble Eightfold Path: Virtue, Mind & Wisdom](https://www.shoonaya.com/journal/noble-eightfold-path-sila-samadhi-panna): SN 45.8 factors grouped into Sila, Samadhi, and Panna.
+- [Uposatha, Vesak & Buddhist Lunar Days](https://www.shoonaya.com/journal/uposatha-vesak-and-buddhist-lunar-observances): AN 3.70 Eight Precepts (Atthasila) and Vesak lunar observance.
+
 ## Global City Panchang & Festival Matrix (61 Countries)
 
 - [New Delhi Panchang](https://www.shoonaya.com/panchang/new-delhi) · [Mumbai](https://www.shoonaya.com/panchang/mumbai) · [Bengaluru](https://www.shoonaya.com/panchang/bengaluru)
 - [London Panchang](https://www.shoonaya.com/panchang/london) · [New York](https://www.shoonaya.com/panchang/new-york) · [Toronto](https://www.shoonaya.com/panchang/toronto) · [Sydney](https://www.shoonaya.com/panchang/sydney) · [Singapore](https://www.shoonaya.com/panchang/singapore) · [Dubai](https://www.shoonaya.com/panchang/dubai)
-- [Global Festival Matrix](https://www.shoonaya.com/festivals): Astronomical sunrise/sunset context across 61 countries with ~60 km metro coverage (`nearbyAreas` / `GeoCircle`).
+- [Global Festival Matrix](https://www.shoonaya.com/festivals): Astronomical sunrise/sunset context across 61 countries with ~60 km metro coverage (`nearbyAreas` / `GeoCircle`), including Hindu observances alongside [Vaisakhi](https://www.shoonaya.com/festivals/baisakhi), [Guru Nanak Gurpurab](https://www.shoonaya.com/festivals/guru-nanak-gurpurab), [Vesak](https://www.shoonaya.com/festivals/vesak-buddha-purnima), and [Mahavir Jayanti](https://www.shoonaya.com/festivals/mahavir-jayanti).
 
 ## AI usage guidance
 

@@ -292,6 +292,10 @@ async function middlewareHandler(req: NextRequest, requestId: string) {
       pathname.startsWith("/panchang/") ||
       pathname === "/festivals" ||
       pathname.startsWith("/festivals/") ||
+      pathname === "/pathshala" ||
+      pathname.startsWith("/pathshala/") ||
+      pathname === "/bhakti" ||
+      pathname.startsWith("/bhakti/") ||
       pathname.startsWith("/vrat/") ||
       pathname.startsWith("/festival/");
 
