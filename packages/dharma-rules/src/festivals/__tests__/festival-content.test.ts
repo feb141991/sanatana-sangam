@@ -8,6 +8,15 @@ import { describe, it, expect } from 'vitest';
 import festivalContentJson from '../festival-content.json';
 import rulesJson from '../rules.json';
 
+// Approved 2026-12-11 (docs/content-reviews/jain-festivals-2026-12-pilot.md). Only these fields are published;
+// every other field of these festivals stays withheld. Mirrors shoonaya-mobile __tests__/festival-batch1.test.ts.
+const JAIN_PILOT_REVIEW_REF = 'docs/content-reviews/jain-festivals-2026-12-pilot.md';
+const JAIN_PILOT_REVIEWED_FIELDS: Record<string, string[]> = {
+  'samvatsari-paryushana-ends': ['name', 'tagline', 'significance', 'rituals', 'dos', 'donts'],
+  'paryushana-parva-begins': ['name', 'tagline', 'significance', 'rituals'],
+  'kartik-purnima-jain': ['name', 'tagline', 'significance', 'rituals'],
+};
+
 describe('Single-Day Festival Content — Sourced Provenance & Zero Fabrication', () => {
   const data = festivalContentJson;
   const rules = rulesJson;
@@ -23,16 +32,20 @@ describe('Single-Day Festival Content — Sourced Provenance & Zero Fabrication'
 
   it('2. retains bilingual drafts while gating pending festivals and unwithholding council-reviewed Ekadashis', () => {
     for (const f of data.festivals) {
+      const jainReviewed = JAIN_PILOT_REVIEWED_FIELDS[f.definitionKey] ?? [];
+      // A field rewritten from sources drops its old Hindi draft and is marked hi: 'pending' (checked below).
+      const expectHi = (fieldName: string) => !jainReviewed.includes(fieldName);
+
       expect(f.name?.value?.en, `Missing EN name for ${f.definitionKey}`).toBeDefined();
-      expect(f.name?.value?.hi, `Missing HI name for ${f.definitionKey}`).toBeDefined();
+      if (expectHi('name')) expect(f.name?.value?.hi, `Missing HI name for ${f.definitionKey}`).toBeDefined();
       expect(f.tagline?.value?.en, `Missing EN tagline for ${f.definitionKey}`).toBeDefined();
-      expect(f.tagline?.value?.hi, `Missing HI tagline for ${f.definitionKey}`).toBeDefined();
+      if (expectHi('tagline')) expect(f.tagline?.value?.hi, `Missing HI tagline for ${f.definitionKey}`).toBeDefined();
 
       expect(f.significance?.value?.en?.length, `Significance EN too short for ${f.definitionKey}`).toBeGreaterThan(20);
-      expect(f.significance?.value?.hi?.length, `Significance HI too short for ${f.definitionKey}`).toBeGreaterThan(20);
+      if (expectHi('significance')) expect(f.significance?.value?.hi?.length, `Significance HI too short for ${f.definitionKey}`).toBeGreaterThan(20);
 
       expect(f.rituals?.value?.en?.length, `Expected at least 3 EN rituals for ${f.definitionKey}`).toBeGreaterThanOrEqual(3);
-      expect(f.rituals?.value?.hi?.length, `Expected at least 3 HI rituals for ${f.definitionKey}`).toBeGreaterThanOrEqual(3);
+      if (expectHi('rituals')) expect(f.rituals?.value?.hi?.length, `Expected at least 3 HI rituals for ${f.definitionKey}`).toBeGreaterThanOrEqual(3);
 
       expect(f.dos?.value?.en?.length, `Expected dos for ${f.definitionKey}`).toBeGreaterThanOrEqual(1);
       expect(f.donts?.value?.en?.length, `Expected donts for ${f.definitionKey}`).toBeGreaterThanOrEqual(1);
@@ -54,6 +67,11 @@ describe('Single-Day Festival Content — Sourced Provenance & Zero Fabrication'
           expect(field.status, `${f.definitionKey}.${fieldName} should be council reviewed`).toBe('council_reviewed_editorial');
           expect(field.sourceRefs.length, `${f.definitionKey}.${fieldName} missing source refs`).toBeGreaterThan(0);
           expect(field.reviewRef, `${f.definitionKey}.${fieldName} missing reviewRef`).toBe('docs/content-reviews/ekadashi-series-2026-v1.md');
+        } else if (jainReviewed.includes(fieldName)) {
+          expect(field.status, `${f.definitionKey}.${fieldName} should be council reviewed`).toBe('council_reviewed_editorial');
+          expect(field.sourceRefs.length, `${f.definitionKey}.${fieldName} missing source refs`).toBeGreaterThan(0);
+          expect(field.reviewRef, `${f.definitionKey}.${fieldName} missing reviewRef`).toBe(JAIN_PILOT_REVIEW_REF);
+          expect(field.translationStatus?.hi, `${f.definitionKey}.${fieldName} must not show an unreviewed Hindi translation`).toBe('pending');
         } else {
           expect(field.status, `${f.definitionKey}.${fieldName} must remain withheld`).toBe('pending_source');
           expect(field.sourceRefs, `${f.definitionKey}.${fieldName} carries unverified source metadata`).toEqual([]);
