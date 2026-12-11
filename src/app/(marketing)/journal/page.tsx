@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { MarketingPageHero } from "@/components/marketing/MarketingPageHero";
+import { BreadcrumbJsonLd } from "@/components/seo/JsonLd";
 import { getAllJournalEssays } from "@/config/journal";
 import { JournalIndexClient } from "./JournalIndexClient";
 
@@ -46,6 +47,12 @@ export default function JournalPage() {
 
   return (
     <main className="w-full overflow-hidden">
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Home", url: "https://www.shoonaya.com" },
+          { name: "The Sanctuary Journal", url: "https://www.shoonaya.com/journal" },
+        ]}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

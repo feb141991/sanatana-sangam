@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { getCanonicalVratData } from "@/lib/vrat-data";
 import { getPublishableFestivalContent, resolveFestivalList, resolveFestivalText } from "@/lib/festival-data";
+import { findJournalEssay, getAllJournalEssays } from "@/config/journal";
 
 export const runtime = "nodejs";
 
@@ -243,6 +244,86 @@ export async function GET(req: NextRequest) {
         "",
         "### Puja Items",
         ...(pujaItems.map((p) => `- ${p}`)),
+      ].join("\n");
+
+      return new NextResponse(md, { headers });
+    }
+  }
+
+  // 4. Sanctuary Journal Index & Essays (/journal and /journal/:slug)
+  if (targetPath === "/journal") {
+    const essays = getAllJournalEssays();
+    const md = [
+      "# The Sanctuary Journal | Shoonaya",
+      "",
+      `> ${essays.length} source-verified contemplative, deity, philosophy, and sacred calendar essays across Hindu, Sikh, Buddhist, and Jain traditions.`,
+      "",
+      `Canonical URL: ${BASE_URL}/journal`,
+      "",
+      "## Published Essays",
+      ...essays.map(
+        (essay) => `- [${essay.title}](${BASE_URL}/journal/${essay.slug}) (${essay.tradition}) — ${essay.excerpt}`
+      ),
+    ].join("\n");
+
+    return new NextResponse(md, { headers });
+  }
+
+  if (targetPath.startsWith("/journal/")) {
+    const slug = targetPath.slice("/journal/".length);
+    const essay = findJournalEssay(slug);
+
+    if (essay) {
+      const md = [
+        `# ${essay.title}`,
+        "",
+        `> ${essay.subtitle || essay.excerpt}`,
+        "",
+        `Canonical URL: ${BASE_URL}/journal/${essay.slug}`,
+        `Tradition: ${essay.tradition} | Author: ${essay.author} (${essay.authorRole}) | Published: ${essay.publishedDate}`,
+        ...(essay.editorialReview
+          ? [`Reviewed by: ${essay.editorialReview.reviewerName} (Sources verified: ${essay.editorialReview.sourcesVerified ? "yes" : "no"})`]
+          : []),
+        "",
+        "## Essential Contemplations",
+        ...essay.keyTakeaways.map((point) => `- ${point}`),
+        "",
+        ...essay.sections.flatMap((section) => [
+          `## ${section.heading}`,
+          "",
+          ...(section.highlights?.length
+            ? [...section.highlights.map((h) => `- **${h.label}**: ${h.value}${h.note ? ` (${h.note})` : ""}`), ""]
+            : []),
+          ...section.paragraphs.flatMap((p) => [p, ""]),
+          ...(section.table
+            ? [
+                ...(section.table.caption ? [`### ${section.table.caption}`] : []),
+                `| ${section.table.columns.join(" | ")} |`,
+                `| ${section.table.columns.map(() => "---").join(" | ")} |`,
+                ...section.table.rows.map((row) => `| ${row.join(" | ")} |`),
+                "",
+              ]
+            : []),
+          ...(section.quote
+            ? [
+                `> "${section.quote.text}" — ${section.quote.source}${section.quote.context ? ` (${section.quote.context})` : ""}`,
+                "",
+              ]
+            : []),
+        ]),
+        ...(essay.practiceGuidance?.steps?.length
+          ? [
+              `## Practice Guidance: ${essay.practiceGuidance.title}`,
+              ...essay.practiceGuidance.steps.map((step, i) => `${i + 1}. ${step}`),
+              "",
+            ]
+          : []),
+        ...(essay.citations?.length
+          ? [
+              "## Primary Scriptural & Archival Sources",
+              ...essay.citations.map((c) => `- **${c.reference}**: ${c.text}`),
+            ]
+          : []),
       ].join("\n");
 
       return new NextResponse(md, { headers });

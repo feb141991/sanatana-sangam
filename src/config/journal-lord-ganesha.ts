@@ -10,7 +10,7 @@ export const lordGaneshaEssay: JournalEssay = {
   publicationStatus: "published",
   publishedAt: "2026-12-11T13:35:00.000Z",
   editorialReview: {
-    reviewerName: "Prince Sharma",
+    reviewerName: "Pt. Prince Sharma",
     reviewedAt: "2026-12-11T13:35:00.000Z",
     sourcesVerified: true,
   },

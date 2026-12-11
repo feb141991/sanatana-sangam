@@ -206,5 +206,20 @@ describe("Agent-Readiness 8-Pillars Validation", () => {
     const aRes = await getMarkdown(aReq);
     const aText = await aRes.text();
     expect(aText).toContain("# About Shoonaya");
+
+    // Journal Index & Article Markdown
+    const jIndexReq = new NextRequest("https://www.shoonaya.com/api/content-negotiation?path=/journal");
+    const jIndexRes = await getMarkdown(jIndexReq);
+    const jIndexText = await jIndexRes.text();
+    expect(jIndexText).toContain("# The Sanctuary Journal | Shoonaya");
+    expect(jIndexText).toContain("/journal/what-is-hinduism-dharma-karma-samsara-moksha");
+
+    const jEssayReq = new NextRequest(
+      "https://www.shoonaya.com/api/content-negotiation?path=/journal/what-is-hinduism-dharma-karma-samsara-moksha",
+    );
+    const jEssayRes = await getMarkdown(jEssayReq);
+    const jEssayText = await jEssayRes.text();
+    expect(jEssayText).toContain("# What Is Hinduism? Dharma, Samsara & Moksha");
+    expect(jEssayText).toContain("Primary Scriptural & Archival Sources");
   });
 });

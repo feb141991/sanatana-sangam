@@ -18,7 +18,7 @@ import {
 
 import { AppStoreBadges } from "@/components/marketing/AppStoreBadges";
 import { JournalSectionTable } from "@/components/journal/JournalSectionTable";
-import { GeoArticleJsonLd } from "@/components/seo/JsonLd";
+import { BreadcrumbJsonLd, GeoArticleJsonLd } from "@/components/seo/JsonLd";
 import { journalParagraphClass } from "@/components/journal/paragraph-style";
 import { GeoMicroSummary } from "@/components/seo/GeoMicroSummary";
 import {
@@ -63,6 +63,8 @@ export async function generateMetadata({
       description: essay.excerpt,
       url: `https://www.shoonaya.com/journal/${essay.slug}`,
       type: "article",
+      ...(essay.publishedAt ? { publishedTime: essay.publishedAt } : {}),
+      section: essay.tradition,
       authors: [essay.author],
       images: [
         {
@@ -96,6 +98,13 @@ export default async function JournalArticlePage({ params }: JournalArticleProps
 
   return (
     <main className="w-full overflow-x-clip">
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Home", url: "https://www.shoonaya.com" },
+          { name: "The Sanctuary Journal", url: "https://www.shoonaya.com/journal" },
+          { name: essay.title, url: canonicalUrl },
+        ]}
+      />
       <GeoArticleJsonLd geo={geo} url={canonicalUrl} />
 
       {/* ── Article Header & Hero ───────────────────────────────────────── */}

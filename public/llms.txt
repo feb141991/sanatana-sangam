@@ -53,6 +53,7 @@ The festival dates are calculated using an astronomy-backed rule engine. Dates a
 - [Stotram Library](https://www.shoonaya.com/bhakti/stotram/vishnu-sahasranama)
 - [Katha Library](https://www.shoonaya.com/bhakti/katha/satyanarayan)
 - [Pathshala Scripture Courses](https://www.shoonaya.com/pathshala): 45 structured courses across 4 traditions
+- [The Sanctuary Journal](https://www.shoonaya.com/journal): 94 source-verified contemplative, deity, philosophy, and Panchang essays
 - [Scripture Verse API](https://www.shoonaya.com/api/pathshala/entry/gita-2-47): On-demand JSON endpoint for 2,283 canonical verses
 - [Sitemap](https://www.shoonaya.com/sitemap.xml)
 - [Robots.txt](https://www.shoonaya.com/robots.txt)
@@ -126,6 +127,25 @@ Shoonaya hosts 2,283 public-domain, rights-cleared, verbatim canonical scripture
 - [Janmashtami](https://www.shoonaya.com/vrat/janmashtami)
 - [Holi](https://www.shoonaya.com/vrat/holi)
 - [Gurpurab](https://www.shoonaya.com/vrat/gurpurab)
+
+## Sanctuary Journal: Core Deity, Philosophy & Astrological Guides
+
+- [The Sanctuary Journal Hub](https://www.shoonaya.com/journal): Full index of 94 source-verified essays with primary citations and practice steps (full texts in [llms-full.txt](https://www.shoonaya.com/llms-full.txt)).
+- [Hindu Gods Explained: Trimurti & 33 Devatas](https://www.shoonaya.com/journal/hindu-gods-trimurti-and-thirty-three-devatas): Rigveda 1.164.46, Brihadaranyaka Upanishad 3.9, and Puranic Trimurti theology.
+- [What Is Hinduism? Dharma, Samsara & Moksha](https://www.shoonaya.com/journal/what-is-hinduism-dharma-karma-samsara-moksha): Four Purusharthas, Karma, Samsara, and liberation in Upanishads and Gita.
+- [Shri Krishna: Life, Gita & Bhakti Tradition](https://www.shoonaya.com/journal/shri-krishna-bhagavata-leela-and-gita-teaching): Srimad Bhagavatam Tenth Canto and Bhagavad Gita teachings.
+- [Who Is Lord Shiva? Symbolism & 108 Names](https://www.shoonaya.com/journal/lord-shiva-meaning-iconography-and-108-names): Puranic iconography, Shiva-Vishnu-Ganesha harmony, and Ashtottara Shatanamavali.
+- [Lord Vishnu & Maa Lakshmi: Forms & Meaning](https://www.shoonaya.com/journal/lord-vishnu-and-maa-lakshmi-tradition-and-names): Vishnu Purana preservation theology, Dashavatara, and inseparable Sri Lakshmi.
+- [Durga Mata, Saptashati Path & 32 Sacred Names](https://www.shoonaya.com/journal/durga-mata-saptashati-path-and-32-names): Markandeya Purana Devi Mahatmya and Durga Dwatrinshat Namavali.
+- [Navadurga Explained: Nine Forms to Maha Navami](https://www.shoonaya.com/journal/navadurga-nine-forms-shailaputri-to-maha-navami): Devi Kavacham nine forms including Mata Brahmacharini and Maha Navami Siddhidatri.
+- [Sri Suktam in the Rigveda: Meaning & Context](https://www.shoonaya.com/journal/sri-suktam-in-rigveda-meaning-and-verses): Rigveda Khila hymn of 15 verses and closing Phalashruti invoking Agni and Sri.
+- [Hanuman Ji: 12 Names & Chiranjeevi Tradition](https://www.shoonaya.com/journal/hanuman-ji-twelve-names-and-chiranjeevi-tradition): Ananda Ramayana Dwadasa Nama Stotram and Valmiki Ramayana Chiranjeevi lineage.
+- [Lord Ganesha: Symbolism & Shiva-Ganesha Lore](https://www.shoonaya.com/journal/lord-ganesha-prathama-pujya-and-atharvashirsha): Ganapati Atharvashirsha, Shiva Purana narrative, and Prathama Pujya tradition.
+- [Lord Jagannath of Puri: Origin & Rath Yatra](https://www.shoonaya.com/journal/lord-jagannath-puri-daru-brahma-and-rath-yatra): Skanda Purana Daru Brahma tradition of Jagannath, Balabhadra, and Subhadra.
+- [What Is Rashi? Moon Sign & Nakshatra Guide](https://www.shoonaya.com/journal/what-is-rashi-vedic-moon-sign-and-nakshatra): 12 sidereal lunar Rashis in Brihat Parashara Hora Shastra and 27 Nakshatras.
+- [Vishwakarma Puja: Rigveda Hymn & Craft Ritual](https://www.shoonaya.com/journal/vishwakarma-puja-kanya-sankranti-and-vedic-hymn): Rigveda 10.81-82 cosmic architect hymns and solar Kanya Sankranti tool worship.
+- [Purattasi Month & Santoshi Mata Vrat Traditions](https://www.shoonaya.com/journal/purattasi-saturdays-and-santoshi-mata-tradition): Tamil solar Purattasi Saturdays and modern Santoshi Mata Friday vrat history.
+- [Panchang & Ekadashi Parana Guides](https://www.shoonaya.com/journal/the-complete-ekadashi-parana-guide-shastric-rules-and-timing): Harivasara fasting-conclusion rules and timezone alignment.
 
 ## AI usage guidance
 

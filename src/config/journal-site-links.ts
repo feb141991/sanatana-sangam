@@ -36,6 +36,7 @@ export const FESTIVAL_NAMES: Record<string, string> = {
   "makar-sankranti": "Makar Sankranti",
   "navratri-begins": "Sharad Navratri",
   "chaitra-navratri-begins": "Chaitra Navratri",
+  "gita-jayanti": "Gita Jayanti",
   "nirjala-ekadashi": "Nirjala Ekadashi",
   "vaikunta-ekadashi": "Vaikunta Ekadashi",
 };
@@ -45,11 +46,15 @@ const VRAT_NAMES: Record<string, string> = {
   pradosh: "Pradosh vrat guide",
   shivaratri: "Shivaratri vrat guide",
   chaturthi: "Chaturthi vrat guide",
+  "sankashti-chaturthi": "Sankashti Chaturthi vrat guide",
   amavasya: "Amavasya guide",
   purnima: "Purnima guide",
 };
 
 const PANCHANG: JournalSiteLink = { label: "Today's Panchang", href: "/panchang/today" };
+const HINDU_TRADITION: JournalSiteLink = { label: "Hindu Tradition Overview", href: "/traditions/hindu" };
+const BHAKTI_LIBRARY: JournalSiteLink = { label: "Bhakti Stotram & Katha Library", href: "/bhakti" };
+const PATHSHALA: JournalSiteLink = { label: "Pathshala Scripture Courses", href: "/pathshala" };
 
 const ESSAY_SITE_TARGETS: Record<string, EssaySiteTargets> = {
   "the-complete-ekadashi-parana-guide-shastric-rules-and-timing": {
@@ -87,6 +92,62 @@ const ESSAY_SITE_TARGETS: Record<string, EssaySiteTargets> = {
   "sandhyavandanam-cosmic-science-of-trisandhya-and-solar-meditation": { pages: [PANCHANG] },
   "kumbh-2027-haridwar-nashik-official-dates": {
     pages: [{ label: "Kumbh 2027 countdown and bathing days", href: "/kumbh-2027" }],
+  },
+  "hindu-gods-trimurti-and-thirty-three-devatas": {
+    pages: [HINDU_TRADITION, BHAKTI_LIBRARY],
+  },
+  "what-is-hinduism-dharma-karma-samsara-moksha": {
+    pages: [HINDU_TRADITION, PATHSHALA],
+  },
+  "durga-mata-saptashati-path-and-32-names": {
+    festivals: ["navratri-begins", "chaitra-navratri-begins"],
+    pages: [BHAKTI_LIBRARY],
+  },
+  "hanuman-ji-twelve-names-and-chiranjeevi-tradition": {
+    festivals: ["hanuman-jayanti"],
+    pages: [BHAKTI_LIBRARY],
+  },
+  "what-is-rashi-vedic-moon-sign-and-nakshatra": {
+    pages: [
+      { label: "Daily Rashiphala", href: "/rashiphala" },
+      { label: "Janma Kundali Birth Chart", href: "/kundali" },
+      PANCHANG,
+    ],
+  },
+  "lord-vishnu-and-maa-lakshmi-tradition-and-names": {
+    festivals: ["vaikunta-ekadashi"],
+    vrats: ["ekadashi", "purnima"],
+  },
+  "lord-shiva-meaning-iconography-and-108-names": {
+    festivals: ["maha-shivaratri"],
+    vrats: ["shivaratri", "pradosh"],
+  },
+  "shri-krishna-bhagavata-leela-and-gita-teaching": {
+    festivals: ["krishna-janmashtami", "gita-jayanti"],
+    pages: [PATHSHALA],
+  },
+  "sri-suktam-in-rigveda-meaning-and-verses": {
+    festivals: ["dhanteras"],
+    pages: [BHAKTI_LIBRARY],
+  },
+  "lord-ganesha-prathama-pujya-and-atharvashirsha": {
+    festivals: ["ganesh-chaturthi"],
+    vrats: ["chaturthi", "sankashti-chaturthi"],
+  },
+  "navadurga-nine-forms-shailaputri-to-maha-navami": {
+    festivals: ["navratri-begins", "chaitra-navratri-begins"],
+    pages: [HINDU_TRADITION],
+  },
+  "lord-jagannath-puri-daru-brahma-and-rath-yatra": {
+    vrats: ["ekadashi"],
+    pages: [{ label: "Tirtha Sacred Places Map", href: "/tirtha-map" }],
+  },
+  "vishwakarma-puja-kanya-sankranti-and-vedic-hymn": {
+    pages: [PANCHANG, HINDU_TRADITION],
+  },
+  "purattasi-saturdays-and-santoshi-mata-tradition": {
+    vrats: ["ekadashi", "purnima"],
+    pages: [PANCHANG],
   },
 };
 
