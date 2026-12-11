@@ -12,6 +12,7 @@ import { STOTRAMS } from "@/lib/stotrams";
 import { ALL_KATHAS, getCanonicalKathaId } from "@/lib/katha-library";
 import { getPublishableFestivalSlugs } from "@/lib/festival-data";
 import { SEED_PATHS } from "@/lib/pathshala-paths";
+import { getSitemapVerseIds } from "@/lib/seo/verse-seo";
 import {
   deduplicateSitemap,
   filterSitemapIndexableRoutes,
@@ -188,6 +189,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: `${BASE_URL}/pathshala/${path.id}`,
       changeFrequency: "weekly" as const,
       priority: 0.85,
+    })),
+    ...getSitemapVerseIds().map((id) => ({
+      url: `${BASE_URL}/pathshala/verse/${encodeURIComponent(id)}`,
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
     })),
   ];
 

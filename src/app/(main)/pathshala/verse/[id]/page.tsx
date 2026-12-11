@@ -4,6 +4,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { getLibraryEntryById } from '@/lib/library-content';
 import { ScriptureCreativeWorkJsonLd, BreadcrumbJsonLd } from '@/components/seo/JsonLd';
+import { verseHeading } from '@/lib/seo/verse-seo';
 
 export const revalidate = 86400;
 
@@ -21,13 +22,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const description = (entry.meaning || `${entry.title} from ${entry.source}.`).slice(0, 160);
   const canonicalUrl = `https://www.shoonaya.com/pathshala/verse/${encodeURIComponent(id)}`;
+  const heading = verseHeading(entry);
 
   return {
-    title: `${entry.title} — ${entry.source} | Shoonaya`,
+    title: `${heading} | Shoonaya`,
     description,
     robots: { index: true, follow: true },
     openGraph: {
-      title: `${entry.title} — ${entry.source}`,
+      title: heading,
       description,
       type: 'article',
       url: canonicalUrl,
