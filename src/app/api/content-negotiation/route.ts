@@ -150,7 +150,7 @@ export async function GET(req: NextRequest) {
     }
   }
 
-  if (targetPath === "/about") {
+  if (targetPath === "/about" || targetPath === "/what-is-shoonaya") {
     return new NextResponse(ABOUT_MD, { headers });
   }
 

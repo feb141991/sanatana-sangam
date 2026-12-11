@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import PublicPageShell from "@/components/public/PublicPageShell";
+import { BreadcrumbJsonLd, JsonLd } from "@/components/seo/JsonLd";
 
 export const metadata: Metadata = {
   title: "What Is Shoonaya? | Find your infinite.",
@@ -17,6 +19,40 @@ export const metadata: Metadata = {
 };
 
 export default function WhatIsShoonayaPage() {
+  const disambiguationAnswer =
+    "No. Shoonaya (shoonaya.com, operated by The RDS Ventures) is a free multi-tradition spiritual companion, Panchang, scripture, and meditation app. It is not affiliated with any stock brokerage, demat account, or financial trading platform.";
+
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: [
+      {
+        "@type": "Question",
+        name: "Is Shoonaya affiliated with stock trading or brokerage platforms?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: disambiguationAnswer,
+        },
+      },
+      {
+        "@type": "Question",
+        name: "Is Shoonaya free?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "All features currently available in Shoonaya are free to use. There are no paid plans or subscriptions at this time.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "Is Shoonaya live?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Shoonaya is live on Google Play for Android and on the web at shoonaya.com. The iOS app is coming soon.",
+        },
+      },
+    ],
+  };
+
   return (
     <PublicPageShell
       eyebrow="About the App"
@@ -25,6 +61,13 @@ export default function WhatIsShoonayaPage() {
       asideTitle="The Name"
       asideBody="Shoonaya draws inspiration from śūnya (शून्य), a Sanskrit word associated with zero and emptiness. ‘Find your infinite’ is an invitation to pause, return inward, and make space for what matters."
     >
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Home", url: "https://www.shoonaya.com" },
+          { name: "What Is Shoonaya?", url: "https://www.shoonaya.com/what-is-shoonaya" },
+        ]}
+      />
+      <JsonLd data={faqSchema} />
       <section>
         <h2 className="font-display text-2xl font-semibold text-[color:var(--text-cream)] mb-2">
           Who is it for?
@@ -43,19 +86,52 @@ export default function WhatIsShoonayaPage() {
             <strong>Daily practice:</strong> make room for Japa, sadhana, and reflection at a pace that fits your day.
           </li>
           <li>
-            <strong>Panchang and sacred time:</strong> see daily tithi, nakshatra, and selected timings with local context.
+            <strong>
+              <Link href="/panchang" className="text-[color:var(--brand-primary-strong)] hover:underline">
+                Shoonaya Panchang and sacred time
+              </Link>
+              :
+            </strong>{" "}
+            see daily tithi, nakshatra, and selected timings with local context.
           </li>
           <li>
-            <strong>Observances:</strong> notice sacred days such as Ekadashi and Amavasya, with guidance where available.
+            <strong>
+              <Link href="/vrat" className="text-[color:var(--brand-primary-strong)] hover:underline">
+                Vrat and festival observances
+              </Link>
+              :
+            </strong>{" "}
+            notice sacred days such as Ekadashi and Amavasya, with guidance where available.
           </li>
           <li>
-            <strong>Japa:</strong> use a mala counter to support a focused mantra practice.
+            <strong>Shoonaya Japa Mala:</strong> use a 108-bead mala counter to support a focused mantra practice.
           </li>
           <li>
-            <strong>Scripture and Pathshala:</strong> explore texts and guided learning, including the Bhagavad Gita, Upanishads, Gurbani, Dhammapada, and Jain texts.
+            <strong>
+              <Link href="/pathshala" className="text-[color:var(--brand-primary-strong)] hover:underline">
+                Shoonaya Pathshala and scripture
+              </Link>
+              :
+            </strong>{" "}
+            explore texts and guided learning, including the Bhagavad Gita, Upanishads, Gurbani, Dhammapada, and Jain texts.
           </li>
           <li>
-            <strong>Rashiphal and Kundali:</strong> explore chart views and reflective astrology features.
+            <strong>
+              <Link href="/rashiphala" className="text-[color:var(--brand-primary-strong)] hover:underline">
+                Rashiphal and Kundali
+              </Link>
+              :
+            </strong>{" "}
+            explore chart views and reflective astrology features.
+          </li>
+          <li>
+            <strong>
+              <Link href="/journal" className="text-[color:var(--brand-primary-strong)] hover:underline">
+                The Sanctuary Journal
+              </Link>
+              :
+            </strong>{" "}
+            read source-verified essays on deities, traditions, festivals, and daily practice.
           </li>
           <li>
             <strong>Live Darshan and sacred places:</strong> explore available streams and discover sacred places.
@@ -95,10 +171,17 @@ export default function WhatIsShoonayaPage() {
 
       <section>
         <h2 className="font-display text-2xl font-semibold text-[color:var(--text-cream)] mb-2">
+          Is Shoonaya affiliated with stock trading or brokerage platforms?
+        </h2>
+        <p>{disambiguationAnswer}</p>
+      </section>
+
+      <section>
+        <h2 className="font-display text-2xl font-semibold text-[color:var(--text-cream)] mb-2">
           Is it live?
         </h2>
         <p>
-          Shoonaya is available on the web at shoonaya.com. You can explore its current features and begin a daily practice there.
+          Shoonaya is live on Google Play for Android and on the web at shoonaya.com. The iOS app is coming soon.
         </p>
       </section>
     </PublicPageShell>

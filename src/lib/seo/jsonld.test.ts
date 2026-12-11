@@ -58,6 +58,8 @@ describe("AEO & SEO JSON-LD Configuration", () => {
     expect(organization?.description).toBe(brandDescription);
     expect(website?.description).toBe(brandDescription);
     expect(softwareApplication?.description).toBe(brandDescription);
+    expect(String(organization?.disambiguatingDescription)).toContain("spiritual companion");
+    expect(String(softwareApplication?.disambiguatingDescription)).toContain("The RDS Ventures");
     expect(landingHtml).toContain('<meta name="application-name" content="Shoonaya" />');
     expect(landingHtml).toContain('<meta property="og:site_name" content="Shoonaya" />');
     expect(landingHtml).toContain(`content="${brandDescription}"`);
