@@ -448,7 +448,7 @@ export const BUDDHIST_ENTRIES: LibraryEntry[] = [
     tags: ['mindfulness', 'heedfulness', 'deathless', 'nirvana'],
   },
   {
-    id: 'heart-sutra-1',
+    id: 'heart-sutra-mantra',
     title: 'Heart Sutra — The Essence',
     source: 'Prajnaparamita Hridaya Sutra',
     original: 'Gate gate pāragate pārasaṁgate bodhi svāhā',
@@ -458,7 +458,7 @@ export const BUDDHIST_ENTRIES: LibraryEntry[] = [
     tags: ['heart-sutra', 'prajnaparamita', 'mantra', 'enlightenment', 'bodhisattva'],
   },
   {
-    id: 'metta-1',
+    id: 'metta-essence',
     title: 'Metta Sutta — Loving Kindness',
     source: 'Sutta Nipata 1.8 (Pali Canon)',
     original: 'Sabbe sattā sukhitā hontu\nSabbe sattā averā hontu\nSabbe sattā abyāpajjhā hontu\nSabbe sattā anīghā hontu\nSukhī attānaṁ pariharantu',
@@ -1268,7 +1268,7 @@ export const ALL_LIBRARY_ENTRIES: LibraryEntry[] = [
   // Vaishnava
   ...GITA_ENTRIES,
   ...BHAGAVATAM_ENTRIES,
-  ...BHAGAVATAM_COMPLETE_ENTRIES,
+  ...BHAGAVATAM_COMPLETE_ENTRIES.filter(e => !BHAGAVATAM_ENTRIES.some(b => b.id === e.id)),
   ...VISHNU_SAHASRANAMA_ENTRIES,
   // Epic / Devotional
   ...RAMAYANA_ENTRIES,
@@ -1280,7 +1280,7 @@ export const ALL_LIBRARY_ENTRIES: LibraryEntry[] = [
   ...VEDIC_SUKTA_ENTRIES,
   // Shaiva
   ...SHAIVA_ENTRIES,
-  ...SHIVA_PURANA_ENTRIES,
+  ...SHIVA_PURANA_ENTRIES.filter(e => !SHAIVA_ENTRIES.some(s => s.id === e.id)),
   // Shakta
   ...SHAKTA_ENTRIES,
   ...DEVI_MAHATMYAM_ENTRIES.filter(e => !SHAKTA_ENTRIES.some(s => s.id === e.id)),
@@ -1301,7 +1301,7 @@ export const ALL_LIBRARY_ENTRIES: LibraryEntry[] = [
   ...ANAND_SAHIB_ENTRIES.filter(e => !GURBANI_ENTRIES.some(g => g.id === e.id)),
   // Buddhist
   ...BUDDHIST_ENTRIES,
-  ...BUDDHIST_ADDITIONAL_ENTRIES,
+  ...BUDDHIST_ADDITIONAL_ENTRIES.filter(e => !BUDDHIST_ENTRIES.some(b => b.id === e.id)),
   ...DHAMMAPADA_ENTRIES,
   ...NOBLE_TRUTHS_ENTRIES,
   ...HEART_SUTRA_ENTRIES,
