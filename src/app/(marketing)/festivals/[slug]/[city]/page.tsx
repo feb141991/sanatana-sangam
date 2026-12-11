@@ -221,6 +221,21 @@ export default async function FestivalCityPage({ params }: FestivalCityPageProps
                 ? `${campaign.astronomicalTimingExplanation} Shoonaya currently publishes the Ujjain reference date (${facts.festivalDate}) and shows the local astronomical context for ${facts.city.name}: sunrise ${facts.panchang.sunrise} and sunset ${facts.panchang.sunset} (${facts.city.tz}). Local civil-date derivation is deferred until stored astronomical instants are available.`
                 : `No reference date is published for ${campaign.festivalName} in ${year}. The page does not substitute a generic Indian date.`}
             </p>
+            {facts.city.nearbyAreas && facts.city.nearbyAreas.length > 0 && (
+              <p className="mt-3 text-xs leading-relaxed text-[var(--text-dim)]">
+                Also valid for nearby areas: {facts.city.nearbyAreas.join(', ')} (within ~60 km of{' '}
+                {facts.city.name}; local sunrise and sunset shift by at most ~2–3 minutes).
+              </p>
+            )}
+            <div className="mt-4">
+              <Link
+                href={`/panchang/${facts.city.id}`}
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--brand-primary-strong)] underline underline-offset-4"
+              >
+                Check Today&apos;s Panchang in {facts.city.name}
+                <ArrowRight className="size-3.5" />
+              </Link>
+            </div>
           </div>
 
           {/* Classical Significance */}

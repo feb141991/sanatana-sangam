@@ -3,6 +3,7 @@ import sitemap from '@/app/sitemap';
 import { calculateObservancesForYearCorrected } from '@/lib/calendar/engine';
 import { lunarMonthLabel } from '@/lib/calendar/lunar-month-label';
 import rules from '@sangam/dharma-rules/src/festivals/rules.json';
+import { MAJOR_FESTIVAL_SLUGS_FOR_SEO, TOP_DIASPORA_CITIES } from './festival-seo-pages';
 import {
   computeFestivalCityFacts,
   FESTIVAL_DATE_LOCATION,
@@ -51,7 +52,7 @@ describe('lunar month on festival city pages', () => {
 
   it('is Margashirsha for Gita Jayanti in every published city', async () => {
     const cities = (await publishedPairs()).filter(({ slug }) => slug === 'gita-jayanti').map(({ city }) => city);
-    expect(cities).toHaveLength(15);
+    expect(cities).toHaveLength(TOP_DIASPORA_CITIES.length);
     for (const city of cities) {
       for (const year of years) {
         const date = calculateObservancesForYearCorrected(year, FESTIVAL_DATE_LOCATION).find((o) => o.slug === 'gita-jayanti')?.date ?? null;
@@ -66,7 +67,7 @@ describe('lunar month on festival city pages', () => {
 
   it('contains each festival rule\'s own month, in its own month system, in every published city', async () => {
     const pairs = await publishedPairs();
-    expect(pairs).toHaveLength(300);
+    expect(pairs).toHaveLength(MAJOR_FESTIVAL_SLUGS_FOR_SEO.length * TOP_DIASPORA_CITIES.length);
     const bySlug = new Map((rules as unknown as MonthRule[]).map((rule) => [rule.slug, rule]));
     let checked = 0;
     for (const year of years) {
@@ -86,7 +87,7 @@ describe('lunar month on festival city pages', () => {
     }
     // 18 festivals have both a rule month and an engine date (Dhanteras joined 2026-11-26 when it became its
     // own tithi rule instead of a Diwali offset): a skip must not pass quietly.
-    expect(checked).toBe(18 * 15 * years.length);
+    expect(checked).toBe(18 * TOP_DIASPORA_CITIES.length * years.length);
   });
 
   it('shows no lunar month when there is no festival date to take it from', () => {

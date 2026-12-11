@@ -8,6 +8,7 @@ import type { MetadataRoute } from "next";
 import { createClient } from "@supabase/supabase-js";
 import { VRAT_DATABASE } from "@/lib/vrat-data";
 import { MAJOR_FESTIVAL_SLUGS_FOR_SEO, TOP_DIASPORA_CITIES } from "@/lib/seo/festival-seo-pages";
+import { EMBED_POPULAR_CITIES } from "@/lib/embed/cities";
 import { STOTRAMS } from "@/lib/stotrams";
 import { ALL_KATHAS, getCanonicalKathaId } from "@/lib/katha-library";
 import { getPublishableFestivalSlugs } from "@/lib/festival-data";
@@ -244,6 +245,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...discoverRoutes,
     ...getPublishableFestivalSlugs().map((slug) => ({
       url: `${BASE_URL}/festival/${slug}`,
+    })),
+    { url: `${BASE_URL}/festivals`, changeFrequency: "weekly" as const, priority: 0.9 },
+    ...MAJOR_FESTIVAL_SLUGS_FOR_SEO.map((slug) => ({
+      url: `${BASE_URL}/festivals/${slug}`,
+      changeFrequency: "weekly" as const,
+      priority: 0.85,
+    })),
+    ...Object.keys(EMBED_POPULAR_CITIES).map((cityId) => ({
+      url: `${BASE_URL}/panchang/${cityId}`,
+      changeFrequency: "daily" as const,
+      priority: 0.85,
     })),
     ...MAJOR_FESTIVAL_SLUGS_FOR_SEO.flatMap((slug) =>
       TOP_DIASPORA_CITIES.map((city) => ({

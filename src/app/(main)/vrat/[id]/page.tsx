@@ -1,11 +1,28 @@
 import { createServerSupabaseClient } from '@/lib/supabase-server';
 import { notFound } from 'next/navigation';
+import Link from 'next/link';
 import VratClient from './VratClient';
 import { lookupVratData } from '@/lib/vrat-data';
+import { EMBED_POPULAR_CITIES } from '@/lib/embed/cities';
 import { getRelatedWisdomForVrat } from '@/lib/seo/related-wisdom';
 import type { Metadata } from 'next';
 import { GeoArticleJsonLd, BreadcrumbJsonLd } from '@/components/seo/JsonLd';
 import { extractVratGeo } from '@/lib/seo/geo-extractors';
+
+const VRAT_LOCAL_CITY_IDS = [
+  'new-delhi',
+  'mumbai',
+  'bengaluru',
+  'varanasi',
+  'london',
+  'new-york',
+  'san-francisco',
+  'toronto',
+  'sydney',
+  'singapore',
+  'dubai',
+  'kathmandu',
+] as const;
 
 interface Props {
   params: Promise<{ id: string }>;
@@ -79,6 +96,39 @@ export default async function VratPage({ params }: Props) {
         showTransliteration={(profile as any)?.show_transliteration ?? true}
         scriptureScript={(profile as any)?.scripture_script ?? 'original'}
       />
+
+      <section
+        aria-label="Local Sunrise and Timing by City"
+        className="mx-auto max-w-4xl px-4 pb-10 pt-4 border-t border-[#c5a059]/20"
+      >
+        <h2 className="font-serif text-base font-semibold text-[#c5a059]">
+          Check Local Sunrise &amp; Parana Timing by City
+        </h2>
+        <p className="mt-1 text-xs text-[#f7f2ea]/70">
+          Vrat observance and Parana windows follow local sunrise and prevailing tithi. View today&apos;s Panchang for your city:
+        </p>
+        <div className="mt-3 flex flex-wrap gap-2">
+          {VRAT_LOCAL_CITY_IDS.map((cityId) => {
+            const city = EMBED_POPULAR_CITIES[cityId];
+            if (!city) return null;
+            return (
+              <Link
+                key={cityId}
+                href={`/panchang/${cityId}`}
+                className="rounded-lg border border-[#c5a059]/25 bg-[#16100a] px-3 py-1.5 text-xs text-[#f7f2ea]/85 hover:border-[#c5a059]"
+              >
+                {city.name}
+              </Link>
+            );
+          })}
+          <Link
+            href="/festivals"
+            className="rounded-lg border border-[#c5a059]/40 px-3 py-1.5 text-xs font-medium text-[#c5a059] hover:border-[#c5a059]"
+          >
+            All 61 Countries →
+          </Link>
+        </div>
+      </section>
     </>
   );
 }

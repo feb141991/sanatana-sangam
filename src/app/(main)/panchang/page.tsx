@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { cache } from 'react';
 import { calculatePanchang, REFERENCE_LOCATION_UJJAIN } from '@/lib/panchang';
+import { EMBED_POPULAR_CITIES } from '@/lib/embed/cities';
 import { BreadcrumbJsonLd, PanchangPageJsonLd } from '@/components/seo/JsonLd';
 import PanchangHub from './PanchangHub';
 
@@ -58,6 +60,29 @@ export default function PanchangHubPage() {
       {/* userRashi and tradition are fetched client-side in PanchangHub
           so this page can be fully cached at the edge. */}
       <PanchangHub panchang={panchang as any} />
+
+      <section
+        aria-label="Daily Panchang by City"
+        className="mx-auto max-w-5xl px-4 pb-12 pt-6 border-t border-[#c5a059]/20"
+      >
+        <h2 className="font-serif text-xl font-semibold text-[#c5a059]">
+          Aaj Ka Panchang by City (61 Countries)
+        </h2>
+        <p className="mt-1 text-xs text-[#f7f2ea]/70">
+          Select a city for local sunrise, sunset, Tithi, Nakshatra, Rahu Kaal, and Brahma Muhurta timings.
+        </p>
+        <div className="mt-4 flex flex-wrap gap-2">
+          {Object.values(EMBED_POPULAR_CITIES).map((city) => (
+            <Link
+              key={city.id}
+              href={`/panchang/${city.id}`}
+              className="rounded-lg border border-[#c5a059]/25 bg-[#16100a] px-3 py-1.5 text-xs text-[#f7f2ea]/85 hover:border-[#c5a059]"
+            >
+              {city.name}
+            </Link>
+          ))}
+        </div>
+      </section>
     </>
   );
 }

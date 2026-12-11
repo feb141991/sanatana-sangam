@@ -74,6 +74,42 @@ export default function Kumbh2027Page() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            '@context': 'https://schema.org',
+            '@graph': [
+              {
+                '@type': 'Event',
+                name: 'Haridwar Kumbh Mela 2027',
+                startDate: '2027-01-14',
+                endDate: '2027-04-20',
+                eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+                location: {
+                  '@type': 'Place',
+                  name: 'Har Ki Pauri, Haridwar',
+                  address: { '@type': 'PostalAddress', addressLocality: 'Haridwar', addressRegion: 'Uttarakhand', addressCountry: 'IN' },
+                  geo: { '@type': 'GeoCoordinates', latitude: 29.9457, longitude: 78.1642 },
+                },
+              },
+              {
+                '@type': 'Event',
+                name: 'Nashik-Trimbakeshwar Simhastha Kumbh Mela 2027',
+                startDate: '2026-10-31',
+                endDate: '2027-09-12',
+                eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+                location: {
+                  '@type': 'Place',
+                  name: 'Ramtirth & Kushavarta, Nashik-Trimbakeshwar',
+                  address: { '@type': 'PostalAddress', addressLocality: 'Nashik', addressRegion: 'Maharashtra', addressCountry: 'IN' },
+                  geo: { '@type': 'GeoCoordinates', latitude: 19.9975, longitude: 73.7898 },
+                },
+              },
+            ],
+          }),
+        }}
+      />
 
       <div className="max-w-5xl mx-auto flex flex-col gap-12">
         {/* Page Hero */}
@@ -176,6 +212,27 @@ export default function Kumbh2027Page() {
               </div>
             </div>
           </div>
+        </div>
+
+        {/* ── Sacred Locations & Nearby Hubs ──────────────────────── */}
+        <div className="p-6 rounded-2xl bg-stone-100 dark:bg-stone-900 border border-stone-200 dark:border-stone-800 space-y-3 text-xs text-stone-600 dark:text-stone-400">
+          <h2 className="font-semibold text-stone-800 dark:text-stone-200 text-sm">
+            Sacred Kumbh Locations &amp; Nearby Hubs
+          </h2>
+          <p>
+            <strong>Haridwar Kumbh (29.9457° N, 78.1642° E):</strong> Har Ki Pauri on the Ganga; nearby hubs include Rishikesh, Dehradun, Roorkee, and{' '}
+            <Link href="/panchang/new-delhi" className="underline text-amber-700 dark:text-amber-400">
+              New Delhi / NCR
+            </Link>
+            .
+          </p>
+          <p>
+            <strong>Nashik-Trimbakeshwar Simhastha (19.9975° N, 73.7898° E):</strong> Ramtirth &amp; Kushavarta on the Godavari; nearby hubs include Trimbakeshwar, Panchavati, Shirdi, Pune, and{' '}
+            <Link href="/panchang/mumbai" className="underline text-amber-700 dark:text-amber-400">
+              Mumbai
+            </Link>
+            .
+          </p>
         </div>
 
         {/* ── Official Authority Sources & Link Magnet ──────────────────────── */}

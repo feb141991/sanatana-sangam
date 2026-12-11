@@ -136,12 +136,20 @@ export function PanchangPageJsonLd({
   url,
   name,
   description,
+  city,
 }: {
   url: string;
   name: string;
   description: string;
+  city?: {
+    name: string;
+    lat: number;
+    lon: number;
+    country: string;
+    nearbyAreas?: string[];
+  };
 }) {
-  const panchangSchema = {
+  const panchangSchema: Record<string, unknown> = {
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": name,
@@ -155,6 +163,35 @@ export function PanchangPageJsonLd({
     },
     "about": { "@type": "Thing", "name": "Hindu Panchang" },
   };
+
+  if (city) {
+    panchangSchema.spatialCoverage = {
+      "@type": "Place",
+      "name": city.name,
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": city.name,
+        "addressCountry": city.country,
+      },
+      "geo": {
+        "@type": "GeoCircle",
+        "geoMidpoint": {
+          "@type": "GeoCoordinates",
+          "latitude": city.lat,
+          "longitude": city.lon,
+        },
+        "geoRadius": 60000,
+      },
+      ...(city.nearbyAreas?.length
+        ? {
+            "containsPlace": city.nearbyAreas.map((area) => ({
+              "@type": "Place",
+              "name": area,
+            })),
+          }
+        : {}),
+    };
+  }
 
   return <JsonLd data={panchangSchema} />;
 }
