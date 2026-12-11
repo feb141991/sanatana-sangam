@@ -1,4 +1,5 @@
 import type { GeoModel, GeoQA, GeoFact } from './geo-model';
+import { JOURNAL_SEARCH_TITLES } from '@/config/journal-search-titles';
 import type { VratData } from '@/lib/vrat-data';
 import type { Katha } from '@/lib/katha-library';
 import type { Stotram } from '@/lib/stotrams';
@@ -482,7 +483,8 @@ export function journalShareImageUrl(slug: string): string {
 export const JOURNAL_TITLE_BRAND_SUFFIX = ' | Shoonaya';
 export const JOURNAL_TITLE_MAX_LENGTH = 60;
 
-export function journalDocumentTitle(title: string): string {
-  const withBrand = `${title}${JOURNAL_TITLE_BRAND_SUFFIX}`;
-  return withBrand.length <= JOURNAL_TITLE_MAX_LENGTH ? withBrand : title;
+export function journalDocumentTitle(title: string, slug?: string): string {
+  const searchTitle = (slug && JOURNAL_SEARCH_TITLES[slug]) || title;
+  const withBrand = `${searchTitle}${JOURNAL_TITLE_BRAND_SUFFIX}`;
+  return withBrand.length <= JOURNAL_TITLE_MAX_LENGTH ? withBrand : searchTitle;
 }

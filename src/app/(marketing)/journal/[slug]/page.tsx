@@ -53,7 +53,7 @@ export async function generateMetadata({
   const ogImageUrl = journalShareImageUrl(essay.slug);
 
   return {
-    title: journalDocumentTitle(essay.title),
+    title: journalDocumentTitle(essay.title, essay.slug),
     description: essay.excerpt,
     alternates: {
       canonical: `https://www.shoonaya.com/journal/${essay.slug}`,
