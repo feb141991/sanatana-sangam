@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { ALL_LIBRARY_ENTRIES } from "@/lib/library-content";
+import { hasWithheldTranslation } from "@/lib/withheld-translation";
 import { generateWithProvider } from "@/lib/ai/providers/inference";
 import { emitEvent, emitError } from "@/lib/monitoring/events";
 import { getApiAuthFailureResponse, getApiUser } from "@/lib/api-auth";
@@ -93,9 +94,10 @@ export async function POST(req: NextRequest) {
   const moodKey = mood.toLowerCase() + ":" + (tradition ?? "");
   const keywords = MOOD_SEEDS[mood.toLowerCase()] ?? MOOD_SEEDS.seeking;
 
-  const pool = tradition
+  const pool = (tradition
     ? ALL_LIBRARY_ENTRIES.filter(e => e.tradition === tradition)
-    : ALL_LIBRARY_ENTRIES;
+    : ALL_LIBRARY_ENTRIES
+  ).filter(e => !hasWithheldTranslation(e));
 
   const scored = pool
     .map(e => ({ entry: e, score: scoreEntry(e, keywords) }))

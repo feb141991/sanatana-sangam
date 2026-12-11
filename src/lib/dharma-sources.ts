@@ -1,4 +1,5 @@
 import { ALL_LIBRARY_ENTRIES, type LibraryEntry, type LibraryTradition } from '@/lib/library-content';
+import { hasWithheldTranslation } from '@/lib/withheld-translation';
 
 export interface DharmaReference {
   id: string;
@@ -63,6 +64,7 @@ export function getDharmaReferences(query: string, tradition?: string | null, li
   if (tokens.length === 0) return [];
 
   return ALL_LIBRARY_ENTRIES
+    .filter((entry) => !hasWithheldTranslation(entry))
     .map((entry) => ({
       entry,
       score: getEntryScore(entry, tokens, tradition),
