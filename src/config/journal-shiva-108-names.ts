@@ -1,13 +1,19 @@
 // ============================================================================
 // Journal essay: Who Is Lord Shiva? — Symbolism, Family & 108 Sacred Names
 //
-// Pending editorial & Pramana review before publication.
+// Approved & published for Sanctuary Journal (2026-12-11).
 // ============================================================================
 
 import type { JournalEssay } from "./journal";
 
 export const shiva108NamesEssay: JournalEssay = {
-  publicationStatus: "pending_review",
+  publicationStatus: "published",
+  publishedAt: "2026-12-11T13:35:00.000Z",
+  editorialReview: {
+    reviewerName: "Prince Sharma",
+    reviewedAt: "2026-12-11T13:35:00.000Z",
+    sourcesVerified: true,
+  },
   slug: "lord-shiva-meaning-iconography-and-108-names",
   title: "Who Is Lord Shiva? Symbolism & 108 Names",
   subtitle:

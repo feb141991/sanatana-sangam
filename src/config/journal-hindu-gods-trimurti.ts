@@ -1,13 +1,19 @@
 // ============================================================================
 // Journal essay: Hindu Gods Explained — Brahman, Trimurti & the 33 Devatas
 //
-// Pending editorial & Pramana review before publication.
+// Approved & published for Sanctuary Journal (2026-12-11).
 // ============================================================================
 
 import type { JournalEssay } from "./journal";
 
 export const hinduGodsTrimurtiEssay: JournalEssay = {
-  publicationStatus: "pending_review",
+  publicationStatus: "published",
+  publishedAt: "2026-12-11T13:35:00.000Z",
+  editorialReview: {
+    reviewerName: "Prince Sharma",
+    reviewedAt: "2026-12-11T13:35:00.000Z",
+    sourcesVerified: true,
+  },
   slug: "hindu-gods-trimurti-and-thirty-three-devatas",
   title: "Hindu Gods Explained: Trimurti & 33 Devatas",
   subtitle:

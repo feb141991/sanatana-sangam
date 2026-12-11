@@ -1,13 +1,19 @@
 // ============================================================================
 // Journal essay: What Is Hinduism? — Dharma, Karma, Samsara & Moksha
 //
-// Pending editorial & Pramana review before publication.
+// Approved & published for Sanctuary Journal (2026-12-11).
 // ============================================================================
 
 import type { JournalEssay } from "./journal";
 
 export const whatIsHinduismEssay: JournalEssay = {
-  publicationStatus: "pending_review",
+  publicationStatus: "published",
+  publishedAt: "2026-12-11T13:35:00.000Z",
+  editorialReview: {
+    reviewerName: "Prince Sharma",
+    reviewedAt: "2026-12-11T13:35:00.000Z",
+    sourcesVerified: true,
+  },
   slug: "what-is-hinduism-dharma-karma-samsara-moksha",
   title: "What Is Hinduism? Dharma, Samsara & Moksha",
   subtitle:

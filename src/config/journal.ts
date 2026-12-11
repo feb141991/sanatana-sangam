@@ -1013,7 +1013,7 @@ const journalEssays: JournalEssay[] = [
   amavasyaPurnimaEssay,
   // Dietary Purity & The Science of Fasting: Ayurvedic Autophagy
   fastingScienceEssay,
-  // Evergreen SEO Pillar Drafts (pending_review until Pramana / Ritual / founder sign-off).
+  // Evergreen SEO Pillar Essays (14 approved & published 2026-12-11).
   hinduGodsTrimurtiEssay,
   whatIsHinduismEssay,
   durgaSaptashati32NamesEssay,

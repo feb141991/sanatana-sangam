@@ -1,13 +1,19 @@
 // ============================================================================
 // Journal essay: Hanuman Ji — The 12 Sacred Names & Chiranjeevi Tradition
 //
-// Pending editorial & Pramana review before publication.
+// Approved & published for Sanctuary Journal (2026-12-11).
 // ============================================================================
 
 import type { JournalEssay } from "./journal";
 
 export const hanuman12NamesEssay: JournalEssay = {
-  publicationStatus: "pending_review",
+  publicationStatus: "published",
+  publishedAt: "2026-12-11T13:35:00.000Z",
+  editorialReview: {
+    reviewerName: "Prince Sharma",
+    reviewedAt: "2026-12-11T13:35:00.000Z",
+    sourcesVerified: true,
+  },
   slug: "hanuman-ji-twelve-names-and-chiranjeevi-tradition",
   title: "Hanuman Ji: 12 Names & Chiranjeevi Tradition",
   subtitle:

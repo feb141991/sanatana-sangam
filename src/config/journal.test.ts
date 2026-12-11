@@ -34,8 +34,8 @@ describe("journal publication gate", () => {
       expect(getRelatedEssays(essay.slug, 100).some((item) => held.some((pending) => pending.slug === item.slug))).toBe(false);
     }
   });
-  it("keeps newly drafted SEO pillar essays gated as pending_review with <=60 char titles", () => {
-    const drafts = [
+  it("publishes the 14 approved SEO pillar essays with <=60 char titles", () => {
+    const publishedBatch = [
       hinduGodsTrimurtiEssay,
       whatIsHinduismEssay,
       durgaSaptashati32NamesEssay,
@@ -51,19 +51,18 @@ describe("journal publication gate", () => {
       vishwakarmaPujaEssay,
       purattasiAndSantoshiMataEssay,
     ];
-    for (const essay of drafts) {
-      expect(essay.publicationStatus).toBe("pending_review");
-      expect(essay.editorialReview).toBeUndefined();
-      expect(findJournalEssay(essay.slug)).toBeUndefined();
+    for (const essay of publishedBatch) {
+      expect(essay.publicationStatus).toBe("published");
+      expect(essay.editorialReview?.sourcesVerified).toBe(true);
+      expect(findJournalEssay(essay.slug)?.slug).toBe(essay.slug);
       expect(journalDocumentTitle(essay.title, essay.slug).length).toBeLessThanOrEqual(60);
     }
   });
   it("exposes verified, published essays through public readers", () => {
     const essays = getAllJournalEssays();
     // The two eye-safety essays remain withheld until their source review is complete.
-    // The committed 2026-11-28 catalogue added 5 guides and a 45-essay batch.
-    // This reconciles the old count; it does not add publication approvals.
-    expect(essays.length).toBe(80);
+    // Includes 80 prior published essays plus 14 approved on 2026-12-11.
+    expect(essays.length).toBe(94);
 
     const mandirEssay = findJournalEssay("architecture-of-silence-ancient-mandirs");
     expect(mandirEssay).toBeDefined();

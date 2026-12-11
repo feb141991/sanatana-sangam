@@ -4,8 +4,8 @@ import { findJournalEssay, getAllJournalEssays } from "./journal";
 describe("45-essay batch verification", () => {
   const all = getAllJournalEssays();
 
-  it("exposes all 80 published journal essays with unique slugs", () => {
-    expect(all.length).toBe(80); // 35 prior + 45 newly published
+  it("exposes all 94 published journal essays with unique slugs", () => {
+    expect(all.length).toBe(94); // 80 prior + 14 approved 2026-12-11
     const slugs = new Set(all.map((e) => e.slug));
     expect(slugs.size).toBe(all.length);
   });

@@ -1,13 +1,19 @@
 // ============================================================================
 // Journal essay: Maa Durga, Durga Saptashati Path & the 32 Names of Durga
 //
-// Pending editorial & Pramana review before publication.
+// Approved & published for Sanctuary Journal (2026-12-11).
 // ============================================================================
 
 import type { JournalEssay } from "./journal";
 
 export const durgaSaptashati32NamesEssay: JournalEssay = {
-  publicationStatus: "pending_review",
+  publicationStatus: "published",
+  publishedAt: "2026-12-11T13:35:00.000Z",
+  editorialReview: {
+    reviewerName: "Prince Sharma",
+    reviewedAt: "2026-12-11T13:35:00.000Z",
+    sourcesVerified: true,
+  },
   slug: "durga-mata-saptashati-path-and-32-names",
   title: "Durga Mata, Saptashati Path & 32 Sacred Names",
   subtitle:
