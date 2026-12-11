@@ -17,16 +17,33 @@ const JAIN_PILOT_REVIEWED_FIELDS: Record<string, string[]> = {
   'kartik-purnima-jain': ['name', 'tagline', 'significance', 'rituals'],
 };
 
+// Deferred Ekadashi candidates added in 7d3bf8c (docs/audits/ekadashi-coverage/FOLLOW-UP.md). They stay gated off the
+// calendar and have no sourced text yet. This list may only shrink: a rule leaves it when its reviewed content is added.
+const DEFERRED_WITHOUT_CONTENT = new Set([
+  'padmini-ekadashi',
+  'parama-ekadashi',
+  'mokshada-ekadashi',
+  'vaikunta-ekadashi-dhanurmasa',
+]);
+
 describe('Single-Day Festival Content — Sourced Provenance & Zero Fabrication', () => {
   const data = festivalContentJson;
   const rules = rulesJson;
 
-  it('1. covers 100% of the 127 rules in rules.json (125 unique slugs)', () => {
+  it('1. has content for every rule except the listed deferred candidates', () => {
     const contentSlugs = new Set(data.festivals.map(f => f.definitionKey));
     expect(data.festivals.length).toBe(125);
 
     for (const rule of rules) {
+      if (DEFERRED_WITHOUT_CONTENT.has(rule.slug)) {
+        expect(rule.launch_status, `${rule.slug} has no content, so it must stay deferred`).toBe('deferred');
+        continue;
+      }
       expect(contentSlugs.has(rule.slug), `Missing content entry for rule "${rule.slug}" (${rule.display_name})`).toBe(true);
+    }
+    for (const slug of DEFERRED_WITHOUT_CONTENT) {
+      expect(rules.some(rule => rule.slug === slug), `${slug} is no longer a rule: remove it from the list`).toBe(true);
+      expect(contentSlugs.has(slug), `${slug} now has content: remove it from the list`).toBe(false);
     }
   });
 

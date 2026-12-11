@@ -22,6 +22,7 @@ export const CALENDAR_CHECK_PATHS = [
   'src/lib/calendar/',
   'src/lib/observance-route.ts',
   'src/lib/panchang.ts',
+  'src/lib/panchang/precomputed-grid.ts',
   'src/lib/vrat-data.ts',
   'src/types/database.ts',
   'supabase/migrations/',
