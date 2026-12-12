@@ -24,14 +24,22 @@ import {
 } from "./journal";
 
 describe("journal publication gate", () => {
-  it("keeps safety-held essays out of lists, lookups and related suggestions", () => {
-    const held = [suryaArghyaEssay, chhathPujaEssay];
-    for (const essay of held) {
-      expect(essay.publicationStatus).toBe("pending_review");
-      expect(essay.editorialReview).toBeUndefined();
-      expect(findJournalEssay(essay.slug)).toBeUndefined();
-      expect(getAllJournalEssays().some((item) => item.slug === essay.slug)).toBe(false);
-      expect(getRelatedEssays(essay.slug, 100).some((item) => held.some((pending) => pending.slug === item.slug))).toBe(false);
+  it("enforces the publication gate across lists, lookups and related suggestions", () => {
+    expect(findJournalEssay("unverified-draft-slug")).toBeUndefined();
+    const approved = [suryaArghyaEssay, chhathPujaEssay];
+    for (const essay of approved) {
+      expect(essay.publicationStatus).toBe("published");
+      expect(essay.editorialReview?.sourcesVerified).toBe(true);
+      expect(findJournalEssay(essay.slug)?.slug).toBe(essay.slug);
+      expect(getAllJournalEssays().some((item) => item.slug === essay.slug)).toBe(true);
+    }
+    for (const essay of getAllJournalEssays()) {
+      expect(essay.publicationStatus).toBe("published");
+      expect(essay.editorialReview?.sourcesVerified).toBe(true);
+      for (const rel of getRelatedEssays(essay.slug, 100)) {
+        expect(rel.publicationStatus).toBe("published");
+        expect(rel.editorialReview?.sourcesVerified).toBe(true);
+      }
     }
   });
   it("publishes the 14 approved SEO pillar essays with <=60 char titles", () => {
@@ -62,7 +70,7 @@ describe("journal publication gate", () => {
     const essays = getAllJournalEssays();
     // The two eye-safety essays remain withheld until their source review is complete.
     // Includes 80 prior + 14 Hindu + 12 Sikh/Jain/Buddhist approved on 2026-12-11.
-    expect(essays.length).toBe(106);
+    expect(essays.length).toBe(108);
 
     const mandirEssay = findJournalEssay("architecture-of-silence-ancient-mandirs");
     expect(mandirEssay).toBeDefined();
@@ -135,7 +143,9 @@ describe("journal publication gate", () => {
     expect(pitruE?.editorialReview?.sourcesVerified).toBe(true);
 
     const suryaE = findJournalEssay("surya-arghya-the-sacred-science-of-offering-water-to-the-sun");
-    expect(suryaE).toBeUndefined();
+    expect(suryaE).toBeDefined();
+    expect(suryaE?.publicationStatus).toBe("published");
+    expect(suryaE?.editorialReview?.sourcesVerified).toBe(true);
 
     const tulsiE = findJournalEssay("tulsi-seva-shastric-rules-for-watering-and-plucking");
     expect(tulsiE).toBeDefined();
@@ -168,7 +178,9 @@ describe("journal publication gate", () => {
     expect(karmaE?.editorialReview?.sourcesVerified).toBe(true);
 
     const chhathE = findJournalEssay("chhath-puja-austere-tapasya-and-solar-biophysics");
-    expect(chhathE).toBeUndefined();
+    expect(chhathE).toBeDefined();
+    expect(chhathE?.publicationStatus).toBe("published");
+    expect(chhathE?.editorialReview?.sourcesVerified).toBe(true);
 
     const amavasyaE = findJournalEssay("amavasya-vs-purnima-navigating-lunar-polarities-and-consciousness");
     expect(amavasyaE).toBeDefined();

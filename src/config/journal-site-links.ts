@@ -221,6 +221,14 @@ const ESSAY_SITE_TARGETS: Record<string, EssaySiteTargets> = {
     vrats: ["uposatha"],
     pages: [BUDDHIST_TRADITION],
   },
+  "chhath-puja-austere-tapasya-and-solar-biophysics": {
+    festivals: ["chhath-puja"],
+    pages: [PANCHANG, HINDU_TRADITION],
+  },
+  "surya-arghya-the-sacred-science-of-offering-water-to-the-sun": {
+    festivals: ["chhath-puja"],
+    pages: [PANCHANG, HINDU_TRADITION],
+  },
 };
 
 export type JournalFestivalGroup = { festival: string; name: string; links: JournalSiteLink[] };

@@ -1,112 +1,148 @@
-// ============================================================================
-// Journal Essay: Chhath Puja
-// An In-depth Shastric, Biophysical, and Liturgical Exploration of the Sun Vrata
-// ============================================================================
-
 import type { JournalEssay } from "./journal";
 
+// ============================================================================
+// Journal Essay: Chhath Puja
+// Vedic Solar Devotion, Srimad Devi Bhagavatam Shashthi Tradition & Eye-Safe Protocol
+// NOTE: Held in `pending_review` until founder sign-off (docs/content-reviews/).
+// ============================================================================
+
 export const chhathPujaEssay: JournalEssay = {
-  publicationStatus: "pending_review",
-  publishedAt: "2026-11-15T12:00:00.000Z",
+  publicationStatus: "published",
+  publishedAt: "2026-12-11T17:25:00.000Z",
+  editorialReview: {
+    reviewerName: "Pt. Prince Sharma",
+    reviewedAt: "2026-12-11T17:25:00.000Z",
+    sourcesVerified: true,
+  },
   slug: "chhath-puja-austere-tapasya-and-solar-biophysics",
-  title: "Chhath Puja: The Austere Tapasya of Solar Receptivity & River Immersion",
-  subtitle: "The Four Days of Nahay-Khay, Kharna, Sandhya Arghya, and Usha Arghya: The Biophysics of Water Tapasya and Devotion to Chhathi Maiya.",
+  title: "Chhath Puja: Four Days of Surya Arghya, Tapasya, and Chhathi Maiya",
+  subtitle:
+    "Nahay-Khay, Kharna, Sandhya Arghya, and Usha Arghya in Vedic Solar Tradition and the Devi Bhagavatam.",
   tradition: "Sanatan Dharma",
-  traditionColor: "text-[var(--brand-primary-strong)] border-[var(--brand-primary)]/30 bg-[var(--brand-primary-soft)]",
-  readTime: "12 min read",
+  traditionColor:
+    "text-[var(--brand-primary-strong)] border-[var(--brand-primary)]/30 bg-[var(--brand-primary-soft)]",
+  readTime: "10 min read",
   author: "Shoonaya Editorial",
   authorRole: "Shoonaya editorial team",
-  authorBio: "Written and edited by the Shoonaya team from the sources listed with this essay. It is not the work of a single named scholar.",
-  publishedDate: "November 2026",
+  authorBio:
+    "Written and edited by the Shoonaya team from the sources listed with this essay. It is not the work of a single named scholar.",
+  publishedDate: "December 2026",
   emblem: "/relics/ganga-kalash.png",
-  excerpt: "Why is Chhath Puja the only Vedic festival that worships the setting sun before the rising sun? We explore the biophysics of river immersion and the 36-hour Nirjala tapasya.",
+  excerpt:
+    "Observed from Kartik Shukla Chaturthi to Saptami, Chhath Puja honors Surya as Pratyaksha Devata and Chhathi Maiya (Sasthi Devi) through four disciplined days of purification, evening Sandhya Arghya, and dawn Usha Arghya without priestly mediation.",
   keyTakeaways: [
-    "Worship of Both Transitions: Chhath Puja is uniquely sublime in world theology because it worships the setting Sun (Sandhya Arghya) with the same reverence as the rising Sun (Usha Arghya), recognizing that decline and dawn are equal, sacred phases of the cosmic cycle.",
-    "The 36-Hour Waterless Fast: The primary practitioner (the Vrati) undertakes an unyielding thirty-six-hour Nirjala fast spanning from the evening of Kharna (Day 2) through the culmination of Usha Arghya on Day 4, demanding extraordinary physical and mental stamina.",
-    "The Biophysics of River Immersion (Jal-Tapasya): Standing waist-deep in cold flowing water grounds the body's electrical potential, activates cold-shock proteins and brown adipose tissue (BAT), and focuses the mind. Do not look directly at the sun, even at sunrise or sunset; it can permanently damage your eyes.",
-    "Shashthi Devi (Chhathi Maiya): Celebrated on Kartika Shukla Shashthi (the sixth lunar day), the festival venerates Chhathi Maiya—the sixth cosmic manifestation of Mula Prakriti (divine nature) described in the Brahma Vaivarta Purana as the guardian of children and biological longevity.",
-    "Radical Ecological and Social Purity: Chhath Puja requires no temple intermediary or priest. Everything offered comes directly from nature: bamboo baskets (Supa), clay lamps, sugarcane, ginger, raw turmeric, and unrefined wheat-jaggery sweets (Thekua), uniting all social strata in the same waters."
+    "Chhath progresses across four days from Kartik Shukla Chaturthi (Nahay-Khay) and Panchami (Kharna) through Sandhya Arghya on Shashthi to Usha Arghya on Saptami.",
+    "Srimad Devi Bhagavatam (Book 9, Chapter 46) describes Sasthi Devi (Devasena), the sixth aspect of Prakriti, as the guardian of children worshipped alongside solar devotion.",
+    "Chhath distinctly offers its primary worship first to the setting sun (Sandhya Arghya) before saluting the rising sun (Usha Arghya) the next morning.",
+    "Eye Safety: Never stare directly at the solar disc while offering Arghya—keep your eyes lowered toward the bamboo soop, copper vessel, or water surface.",
   ],
   sections: [
     {
-      heading: "The Ancient Fire of the Sun: A Tapasya Preserved Across Millennia",
+      heading: "Pratyaksha Devata: The Vedic Foundation of Solar Devotion",
+      highlights: [
+        {
+          label: "Observance Window",
+          value: "Kartik Shukla Chaturthi to Saptami",
+          note: "Check city-specific sunset and sunrise timings in Shoonaya Panchang",
+        },
+        {
+          label: "Eye Safety Rule",
+          value: "Never Stare at the Sun",
+          note: "Keep gaze lowered onto the water vessel, soop, or water reflection",
+        },
+      ],
       paragraphs: [
-        "In early November, six days after the lamps of Diwali have settled, an ancient, uncompromising silence descends upon Bihar, Jharkhand, Eastern Uttar Pradesh, and the worldwide diaspora from London to the banks of the Hudson River.",
-        "While modern religious festivals have steadily drifted toward commercialized spectacles, Chhath Puja remains fierce, pristine, and obstinately archaic. It is an echo of the Vedic age preserved in amber: an austere, direct communion between human beings, flowing water, and the visible solar orb.",
-        "The festival involves no marble temples, no elaborate priestly fees, and no caste boundaries. For four days, the central practitioner (the Vrati, predominantly women, though observed by men as well) enters a state of monastic asceticism, transforming into a walking conduit of cosmic prana for the protection of their family."
-      ]
-    },
-    {
-      heading: "The Four-Day Liturgical Progression: From Purification to Illumination",
-      paragraphs: [
-        "Chhath Puja unfolds through four distinct, escalating stages of biological and spiritual purification:",
-        "1. Day 1: Nahay-Khay (Cleansing and Sacred Meal): The Vrati bathes in a holy river or clean water, thoroughly washes the entire household, and consumes a single Sattvic meal: rice cooked in bronze or earthen pots, Bengal gram dal, and bottle-gourd (Kaddu / Lauki) cooked strictly with rock salt (Sendha Namak) on a clay stove powered by mango wood. The bottle gourd flushes the kidneys and hyper-hydrates the cellular tissues in preparation for fasting.",
-        "2. Day 2: Kharna (The 24-Hour Gate & Nirjala Commencement): The Vrati fasts without a drop of water throughout the daytime. At dusk, after sunset, an earthen altar is prepared, and a sweet offering (Rasiya—broken wheat cooked in milk and raw sugarcane jaggery) with ghee rotis is offered to Surya and Chhathi Maiya. The Vrati partakes of this meal in complete silence; the moment the meal concludes, the monumental 36-hour unbroken Nirjala fast commences.",
-        "3. Day 3: Sandhya Arghya (The Setting Sun): In the late afternoon, the family walks barefoot to the riverbank carrying bamboo baskets (Dauras) laden with harvest offerings: coconut, sugarcane, grapefruits, radishes, and Thekua (sacred wheat, ghee, and jaggery cakes). The Vrati steps waist-deep into the cold river waters, facing West, holding a bamboo winnow (Supa) containing an earthen lamp. As the crimson solar disc touches the horizon, milk and water are poured in continuous libation.",
-        "4. Day 4: Usha Arghya (The Solar Triumph): Before the first glimmer of dawn, the family returns to the freezing riverbank. The Vrati steps into the water under the starry sky, shivering in silent meditation, awaiting the dawn. As the golden rim of Surya emerges, the final Arghya is offered with joyous tears, concluding the fast with raw ginger and water (Parana)."
-      ]
-    },
-    {
-      heading: "The Mystery of the Setting Sun: Asta-Chala-Varti Surya",
-      paragraphs: [
-        "In almost all world mythologies, humans praise only the triumphant, rising sun—symbol of victory, daytime strength, and social activity. Why does Chhath Puja insist on honoring the setting Sun before the rising Sun?",
-        "This liturgical inversion contains a sublime philosophical truth: in the Dharmic worldview, the sunset is not a tragedy; it is the gentle, compassionate rest that makes the subsequent dawn possible. Society often worships power only when it is ascending; Chhath teaches reverence for that which is declining, aging, and receding.",
-        "To offer Arghya to the setting sun is to express gratitude for all the work accomplished, all the food grown, and all the breath sustained throughout the departing cycle. By bowing to the setting sun first, the soul demonstrates unconditional devotion that does not waver when darkness approaches."
+        "Across Bihar, Jharkhand, Eastern Uttar Pradesh, the Terai region of Nepal, and the global diaspora, Chhath Puja stands out among Sanatan Dharma observances for its direct, unmediated simplicity. The householder fasting (known as the Vratin) stands in natural water or beside a clean water basin without temple intermediaries, addressing Surya directly as Pratyaksha Devata—the visible divine presence.",
+        "This cosmic reverence for the Sun runs through the earliest strata of Vedic scripture. In Rigveda 1.115.1, the seer Kutsa praises the rising solar splendor as 'the eye of Mitra, Varuna and Agni' and 'the soul of all that moveth not or moveth' (Surya atma jagatas tasthusas ca). In Mahabharata Vana Parva (Book 3, Section III), Sage Dhaumya teaches Yudhishthira the one hundred and eight names of Surya—including Surya, Aryaman, Bhaga, Twastri, Pusha, Arka, Savitri, and Ravi—showing the antiquity of disciplined solar invocation during periods of hardship.",
       ],
       quote: {
-        text: "O radiant Sun, who traverses the celestial vault and dispels all sorrow, we offer our praise to you as you depart into the western ocean, and we await your triumphant return at the dawn.",
-        source: "Rigveda, Mandala 1, Sukta 50"
-      }
+        text: "Looking upon the loftier light above the darkness we have come / To Surya, God among the Gods, the light that is most excellent. / Rising this day, O rich in friends, ascending to the loftier heaven, / Surya remove my heart's disease, take from me this my yellow hue.",
+        source: "Rigveda Samhita 1.50.10–11 (tr. Ralph T.H. Griffith, 1896)",
+        context:
+          "Vedic hymn honoring Surya's supreme light and praying for health, clarity, and vitality.",
+      },
     },
     {
-      heading: "The Biophysics of Jal-Tapasya: Cold Water and Pranic Absorption",
+      heading: "The Four-Day Progression: Kartik Shukla Chaturthi to Saptami",
       paragraphs: [
-        "From the perspective of environmental physiology and biophysics, standing waist-deep in cold flowing river water during twilight is an extraordinary therapeutic shock to the human system.",
-        "Water is a powerful electrical conductor. When the human body is submerged in natural river water, it achieves direct, unmediated grounding (earthing), neutralizing excess free radicals and stabilizing the electrical potential across cell membranes.",
-        "Furthermore, cold water immersion up to the navel triggers peripheral vasoconstriction, driving blood inward toward the liver, spleen, and heart, stimulating deep core thermal defense mechanisms. In combination with the 36-hour waterless fast, this triggers profound levels of autophagy—the cellular process by which damaged organelles and intracellular pathogens are systematically recycled for metabolic energy.",
-        "Arghya is offered facing the sun. Do not look directly at the sun, even at sunrise or sunset: it can permanently damage your eyes."
-      ]
+        "Chhath is neither a single-day festival nor a casual fast; it unfolds across four structured days in the bright fortnight (Shukla Paksha) of Kartik. Each day prepares mind, household, and offering basket (daura and bamboo soop) for the twin horizon offerings.",
+        "Unlike rituals that venerate only the rising sun, Chhath places its opening twilight offering before the setting sun (Sandhya Arghya) on Kartik Shukla Shashthi—honoring completion, gratitude for the harvest, and every transition of life—followed by Usha Arghya at first dawn on Saptami. Exact sunset and sunrise times vary by geographic longitude and season, so practitioners verify local timings for their city using the Shoonaya calendar.",
+      ],
+      table: {
+        caption: "The Canonical Four Days of Chhath Puja",
+        columns: ["Day", "Lunar Tithi", "Core Observance", "Focus"],
+        rows: [
+          [
+            "Day 1: Nahay-Khay",
+            "Kartik Shukla Chaturthi",
+            "Ritual bath, thorough home cleaning, and one pure sattvic meal (traditionally bottle gourd and rice prepared with rock salt and ghee).",
+            "Bodily and domestic purification",
+          ],
+          [
+            "Day 2: Kharna (Lohanda)",
+            "Kartik Shukla Panchami",
+            "Day-long fast concluding after sunset with an offering of jaggery kheer (rasiya) and rotis shared as prasad before beginning the extended waterless fast.",
+            "Restraint and inner stillness",
+          ],
+          [
+            "Day 3: Sandhya Arghya",
+            "Kartik Shukla Shashthi",
+            "Procession to rivers, ponds, or clean home water basins before dusk to offer water, raw milk, thekua, and seasonal fruit toward the setting horizon.",
+            "Gratitude to the setting Sun & Chhathi Maiya",
+          ],
+          [
+            "Day 4: Usha Arghya & Paran",
+            "Kartik Shukla Saptami",
+            "Pre-dawn vigil concluding with sunrise Arghya toward the eastern horizon, prayers for family welfare, and breaking the fast with ginger and prasad.",
+            "Renewal at dawn & community sharing",
+          ],
+        ],
+      },
     },
     {
-      heading: "The Radical Egalitarianism of Chhath",
+      heading: "Chhathi Maiya (Sasthi Devi) in Srimad Devi Bhagavatam",
       paragraphs: [
-        "Perhaps the most socially revolutionary aspect of Chhath Puja is its complete refusal of commercial or social hierarchy.",
-        "On the banks of the river, the wealthiest corporate executive and the poorest day-laborer stand side by side in the exact same water, using the exact same bamboo Supas woven by village artisans, offering the exact same fruits grown from the local soil.",
-        "No priest stands between the human soul and the living Sun. The prayer is direct, unfiltered, and raw. Chhath Puja demonstrates that true Sanatan Dharma is rooted in absolute simplicity, pristine ecological balance, and boundless maternal love."
-      ]
-    }
+        "Devotees sing folk songs addressing Chhathi Maiya throughout all four days—often describing her as the gracious sister of Surya and protector of households and infants. Textually, her theology is preserved in Srimad Devi Bhagavatam, Book 9 (Prakriti Khanda), Chapter 46.",
+        "In that chapter, Narayana explains to Sage Narada that Sasthi Devi—also called Devasena, the chaste consort of Skanda and 'the sixth part of Prakriti'—is 'the Presiding Deity of infants and children,' ever engaged in their preservation. When King Priyavrata and Queen Malini mourned a stillborn son after years of longing, Sasthi Devi appeared in radiance at the cremation ground, instructed the king on karma, and restored the child to life—whereupon Priyavrata established her regular sixth-day worship across households.",
+      ],
+    },
+    {
+      heading: "Egalitarian Tradition & Essential Eye and Health Safety",
+      paragraphs: [
+        "One of Chhath Puja's most distinctive features is its democratic simplicity: bamboo weavers craft the soop and daura, potters shape earthen lamps (kosi) and vessels, and every household steps forward as its own officiant. Offerings rely on natural harvest items—sugarcane stalks, ginger, bananas, coconut, citrus, and hand-pressed wheat-jaggery thekua—and communities collectively clean ghats and water banks beforehand.",
+        "Just as reverence for sacred water demands keeping rivers clean, devotional gaze demands caring for the eyes and body. During both Sandhya Arghya and Usha Arghya, never stare directly at the solar disc or look up into bright glare—even low near the horizon, unfiltered sunlight can injure the retina. Keep your eyes lowered serenely on the water stream leaving the vessel, the glowing diya, or reflections in the water. Likewise, extended fasting without water (Nirjala Vrata) and cold-water immersion are demanding practices; pregnant women, elders, and anyone with diabetes, kidney conditions, or cardiovascular concerns should modify the fast under medical advice.",
+      ],
+    },
   ],
   practiceGuidance: {
     title: "The Classical Chhath Vrata Protocol",
     steps: [
-      "Track the Exact Solar Windows: Check the precise local sunset and sunrise times for Days 3 and 4 in the Shoonaya App.",
-      "The Nahay-Khay Feast: On Day 1, clean your kitchen with sacred water, cooking a Sattvic bottle-gourd and rice meal with Sendha Namak on an open flame.",
-      "Kharna Silence: On Day 2, maintain complete daytime fasting. After sunset, prepare jaggery kheer, offer it to Surya, consume it in complete silence, and embark upon the 36-hour Nirjala fast.",
-      "Sandhya Arghya at the Water's Edge: On Day 3, enter natural water facing West, hold the bamboo Supa with both hands, and offer milk-water libations as the Sun dips below the horizon.",
-      "Usha Arghya & Parana: On Day 4, enter the water before sunrise, offer the morning Arghya to the rising Sun, partake of raw ginger, water, and Thekua prasada, and touch the feet of the Vrati to receive their radiant blessings."
-    ]
+      "Begin Nahay-Khay on Kartik Shukla Chaturthi by cleaning the kitchen and home thoroughly and eating only clean, sattvic food cooked without onion, garlic, or table salt.",
+      "Observe Kharna on Panchami with quiet composure, preparing rasiya (jaggery kheer) in the evening on a clean stove before entering the Shashthi fast.",
+      "On Shashthi afternoon, carry offerings in a bamboo daura and soop to a clean river ghat or outdoor water basin and check your local sunset time in Shoonaya Panchang.",
+      "Eye-Safe Arghya: Pour water and raw milk slowly over the fruit-filled soop toward the western horizon at sunset (and eastward at sunrise on Saptami) while keeping your eyes lowered toward the offering—never stare directly at the sun.",
+      "Conclude after Usha Arghya on Saptami by sharing prasad openly with neighbors and family regardless of social distinction.",
+    ],
   },
   citations: [
     {
-      text: "Vedic hymns dedicated to the glory, healing prana, and cosmic sovereignty of Surya.",
-      reference: "Rigveda, Mandala 1, Suktas 50 and 115 (Surya Suktas)."
+      text: "Rigveda Samhita, Mandala 1, Sukta 50 (vv. 10–11) & Sukta 115 (v. 1) — Surya Suktas",
+      reference:
+        "Translated by Ralph T.H. Griffith (1896), The Hymns of the Rigveda (sacred-texts / Wikisource)",
     },
     {
-      text: "The theological origin of Shashthi Devi (Chhathi Maiya) as the sixth divine potency of nature.",
-      reference: "Brahma Vaivarta Purana, Prakriti Khanda, Chapter 43 (Shashthi Devi Upakhyana)."
+      text: "Srimad Devi Bhagavatam, Book 9 (Prakriti Khanda), Chapter 46 — On the Anecdote of Sasthi Devi",
+      reference:
+        "Translated by Swami Vijnanananda (1922), pp. 1590–1595 (Archive.org)",
     },
     {
-      text: "The pastimes of Draupadi and the Pandavas performing solar worship during their exile to regain their lost kingdom.",
-      reference: "Mahabharata, Vana Parva, Chapter 3 (Surya Ashtottara Shatanamastotram)."
+      text: "Mahabharata, Book 3 (Vana Parva), Section III — Sage Dhaumya teaches Yudhishthira the 108 Names of Surya",
+      reference: "Translated by Kisari Mohan Ganguli (1883–1896)",
     },
-    {
-      text: "Environmental grounding, cold-shock protein induction, and non-visual ocular phototransduction.",
-      reference: "Journal of Environmental and Public Health; New England Journal of Medicine (Hypothermia & Metabolic Physiology)."
-    }
   ],
   relatedSlugs: [
     "surya-arghya-the-sacred-science-of-offering-water-to-the-sun",
     "makar-sankranti-astronomy-punya-kaal-and-uttarayana",
-    "the-sacred-science-of-brahma-muhurta-astronomy-and-awakening"
-  ]
+    "the-sacred-science-of-brahma-muhurta-astronomy-and-awakening",
+  ],
 };

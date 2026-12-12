@@ -33,7 +33,23 @@ const SIKH_GURPURAB_REVIEWED_FIELDS: Record<string, string[]> = {
   'guru-gobind-singh-gurpurab': ['name', 'tagline', 'significance', 'rituals'],
   'guru-ram-das-gurpurab': ['name', 'tagline', 'significance', 'rituals'],
 };
-const reviewRefFor = (key: string) => (JAIN_PILOT_REVIEWED_FIELDS[key] ? JAIN_PILOT_REVIEW_REF : SIKH_GURPURAB_REVIEW_REF);
+
+// Approved 2026-12-11 (docs/content-reviews/non-hindu-festivals-2026-12-batch2.md). Mirrors shoonaya-mobile __tests__/festival-batch1.test.ts.
+const NON_HINDU_BATCH2_REVIEW_REF = 'docs/content-reviews/non-hindu-festivals-2026-12-batch2.md';
+const NON_HINDU_BATCH2_REVIEWED_FIELDS: Record<string, string[]> = {
+  'vesak-buddha-purnima': ['name', 'tagline', 'significance', 'rituals'],
+  'asalha-puja': ['name', 'tagline', 'significance', 'rituals'],
+  baisakhi: ['name', 'tagline', 'significance', 'rituals'],
+  'guru-nanak-gurpurab': ['name', 'tagline', 'significance', 'rituals'],
+  'mahavir-jayanti': ['name', 'tagline', 'significance', 'rituals'],
+};
+
+const reviewRefFor = (key: string) =>
+  JAIN_PILOT_REVIEWED_FIELDS[key]
+    ? JAIN_PILOT_REVIEW_REF
+    : SIKH_GURPURAB_REVIEWED_FIELDS[key]
+      ? SIKH_GURPURAB_REVIEW_REF
+      : NON_HINDU_BATCH2_REVIEW_REF;
 
 describe('Single-Day Festival Content — Sourced Provenance & Zero Fabrication', () => {
   const data = festivalContentJson;
@@ -58,7 +74,11 @@ describe('Single-Day Festival Content — Sourced Provenance & Zero Fabrication'
 
   it('2. retains bilingual drafts while gating pending festivals and unwithholding council-reviewed Ekadashis', () => {
     for (const f of data.festivals) {
-      const jainReviewed = JAIN_PILOT_REVIEWED_FIELDS[f.definitionKey] ?? SIKH_GURPURAB_REVIEWED_FIELDS[f.definitionKey] ?? [];
+      const jainReviewed =
+        JAIN_PILOT_REVIEWED_FIELDS[f.definitionKey] ??
+        SIKH_GURPURAB_REVIEWED_FIELDS[f.definitionKey] ??
+        NON_HINDU_BATCH2_REVIEWED_FIELDS[f.definitionKey] ??
+        [];
       // A field rewritten from sources drops its old Hindi draft and is marked hi: 'pending' (checked below).
       const expectHi = (fieldName: string) => !jainReviewed.includes(fieldName);
 

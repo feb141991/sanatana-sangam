@@ -49,7 +49,10 @@ describe("journal links to the rest of the site", () => {
       "diwali-lakshmi-puja-sthira-lagna-and-dhanteras-astronomy",
     ]);
     expect(getEssaySlugsForFestival("holi")).toEqual([]);
-    expect(getEssaySlugsForFestival("chhath-puja")).toEqual([]);
+    expect(getEssaySlugsForFestival("chhath-puja")).toEqual([
+      "chhath-puja-austere-tapasya-and-solar-biophysics",
+      "surya-arghya-the-sacred-science-of-offering-water-to-the-sun",
+    ]);
   });
 });
 
