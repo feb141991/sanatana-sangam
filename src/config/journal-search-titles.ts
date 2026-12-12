@@ -44,6 +44,7 @@ export const JOURNAL_SEARCH_TITLES: Readonly<Record<string, string>> = {
   "sandhyavandanam-cosmic-science-of-trisandhya-and-solar-meditation": "Sandhyavandanam: Trisandhya and Solar Meditation",
   "mantra-japa-tulsi-vs-rudraksha-mala-and-meru-bead-rule": "Japa Mala: Tulsi vs Rudraksha and the Meru Bead Rule",
   "understanding-karma-sanchita-prarabdha-and-kriyamana": "Karma Explained: Sanchita, Prarabdha and Kriyamana",
+  "micchami-dukkadam-the-jain-practice-of-seeking-forgiveness": "Micchami Dukkadam: Meaning & Jain Practice",
   "amavasya-vs-purnima-navigating-lunar-polarities-and-consciousness": "Amavasya vs Purnima: What Each Lunar Day Means",
   "dietary-purity-and-the-science-of-fasting-ayurvedic-autophagy": "Fasting and Dietary Purity: Sattva, Rajas, Tamas",
 };

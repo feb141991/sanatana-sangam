@@ -29,7 +29,7 @@ export const micchamiDukkadamEssay: JournalEssay = {
   publishedDate: "November 2026",
   emblem: "/relics/jain-kalasha.png",
   excerpt:
-    "Micchami Dukkadam ('may my misdeeds be rendered fruitless') crowns Pratikramana—a disciplined turning back from harm and releasing of resentment.",
+    "Micchami Dukkadam means 'may my misdeeds be rendered fruitless'—the Jain practice of asking and offering universal forgiveness at the close of Pratikramana and Samvatsari.",
   keyTakeaways: [
     "Pratikramana literally means 'turning back'—stepping out of habitual reactivity to examine faults in thought, speech, and conduct.",
     "Micchami Dukkadam (Prakrit for Sanskrit mithya me duskrtam) asks that any harm caused knowingly or unknowingly bear no lingering bitterness.",

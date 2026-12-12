@@ -47,8 +47,14 @@ export async function generateMetadata({
   const festName = rule ? rule.display_name : slug.replace(/-/g, ' ');
 
   const year = new Date().getFullYear();
-  const title = `${festName} ${year} in ${capitalizedCity}: Precise Timings & Muhurta | Shoonaya`;
-  const description = `Canonical ${festName} ${year} timings for ${capitalizedCity}. Real-time astronomical calculation (Drigganita), local sunrise rules, and puja windows on Shoonaya.`;
+  const title = `${festName} ${year} in ${capitalizedCity}: Timings & Muhurta | Shoonaya`;
+  const regionalAlias =
+    slug === 'vaikunta-ekadashi'
+      ? ' (also spelled Vaikunta Ekadasi)'
+      : slug === 'kartik-purnima'
+        ? ' (also observed as Karthika Pournami)'
+        : '';
+  const description = `Canonical ${festName}${regionalAlias} ${year} timings for ${capitalizedCity}. Astronomical calculation (Drigganita), local sunrise rules, and puja windows on Shoonaya.`;
 
   return {
     title,
@@ -247,6 +253,8 @@ export default async function FestivalCityPage({ params }: FestivalCityPageProps
               {facts.festivalDate
                 ? `${campaign.astronomicalTimingExplanation} Shoonaya currently publishes the Ujjain reference date (${facts.festivalDate}) and shows the local astronomical context for ${facts.city.name}: sunrise ${facts.panchang.sunrise} and sunset ${facts.panchang.sunset} (${facts.city.tz}). Local civil-date derivation is deferred until stored astronomical instants are available.`
                 : `No reference date is published for ${campaign.festivalName} in ${year}. The page does not substitute a generic Indian date.`}
+              {slug === 'vaikunta-ekadashi' && ' Also widely observed and searched as Vaikunta Ekadasi.'}
+              {slug === 'kartik-purnima' && ' Also widely observed and searched as Karthika Pournami.'}
             </p>
             {facts.city.nearbyAreas && facts.city.nearbyAreas.length > 0 && (
               <p className="mt-3 text-xs leading-relaxed text-[var(--text-dim)]">

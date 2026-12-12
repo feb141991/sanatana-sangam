@@ -6866,7 +6866,7 @@ const KATHA_LIBRARY: Katha[] = [
     title: `Mai Bhago's Roar`,
     tradition: 'sikh',
     occasion: 'general',
-    preview: `When 40 men desert the Guru in his darkest hour, a village woman shames them into returning, leading them into glorious battle.`,
+    preview: `Mai Bhago (Mata Bhag Kaur) rallies the forty Majha Sikhs (Chali Mukte) back to Guru Gobind Singh Ji and leads them into the Battle of Muktsar.`,
     body: [
       `During the agonizing, months-long siege of Anandpur Sahib, starvation pushed the Sikh defenders to their absolute limits. Unable to bear the hunger, forty Sikhs from the Majha region approached Guru Gobind Singh Ji and demanded to leave.`,
       `The Guru said they could leave, but only if they signed a document stating they were no longer his Sikhs, and he was no longer their Guru. Desperate, the forty men signed the paper and returned to their villages.`,

@@ -45,7 +45,7 @@ export const sikhCalendar2027Essay: JournalEssay = {
         { label: "Guru Nanak Gurpurab", value: "13 November 2027", note: "Saturday · Kartik Purnima" },
       ],
       paragraphs: [
-        "Sikh observances balance joyful Prakash Utsav celebrations (Gurpurabs and Baisakhi) with solemn Shaheedi Diwas remembrances centered on Gurbani kirtan, Nitnem, and selfless Langar/Chhabeel seva.",
+        "In 2027, Guru Gobind Singh Ji's Gurpurab is on 15 January, Baisakhi (Khalsa Sajna Diwas) is on 14 April, Bandhi Chhor Divas is on 28 October, and Guru Nanak Dev Ji's Gurpurab is on 13 November. Across the year, Sikh observances balance joyful Prakash Utsav celebrations with solemn Shaheedi Diwas remembrances centered on Gurbani kirtan, Nitnem, and selfless Langar/Chhabeel seva.",
       ],
       table: {
         caption: "Confirmed 2027 Sikh observances",

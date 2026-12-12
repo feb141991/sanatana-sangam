@@ -27,8 +27,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     `https://www.shoonaya.com/bhakti/katha/${canonicalId}`;
 
   return {
-    title: `${katha.title}: Story, Meaning & Significance | Shoonaya`,
+    title: `${katha.title} — Story & Meaning | Shoonaya`,
     description,
+    robots: { index: true, follow: true },
     openGraph: {
       title: `${katha.title}: Story & Meaning`,
       description,
