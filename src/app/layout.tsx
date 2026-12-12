@@ -74,6 +74,15 @@ export const metadata: Metadata = {
   category: "lifestyle",
   creator: "The RDS Ventures",
   publisher: "The RDS Ventures",
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+    },
+  },
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },

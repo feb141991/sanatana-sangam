@@ -48,7 +48,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const essay = findJournalEssay(slug);
 
-  if (!essay) return {};
+  if (!essay) notFound();
 
   const ogImageUrl = journalShareImageUrl(essay.slug);
 
