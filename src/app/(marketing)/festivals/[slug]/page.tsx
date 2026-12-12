@@ -6,6 +6,8 @@ import { MAJOR_FESTIVAL_SLUGS_FOR_SEO, TOP_DIASPORA_CITIES } from '@/lib/seo/fes
 import { resolveFestivalSeoCity } from '@/lib/seo/festival-city-facts';
 import { BreadcrumbJsonLd } from '@/components/seo/JsonLd';
 
+export const revalidate = 86400;
+
 interface RuleRecord {
   slug: string;
   display_name: string;

@@ -80,5 +80,25 @@ describe('/api/cron/email-outbox', () => {
       })
     );
   });
+
+  it('dispatches P0 Slack alert when Supabase returns unknown code / timeout error', async () => {
+    vi.mocked(processEmailOutboxBatch).mockRejectedValue(
+      new Error('email_outbox_claim_failed:unknown')
+    );
+
+    const req = new Request('https://shoonaya.com/api/cron/email-outbox', {
+      headers: { authorization: 'Bearer test-cron-secret-123' },
+    });
+    const res = await GET(req);
+    expect(res.status).toBe(500);
+
+    expect(postSlackOperationalAlert).toHaveBeenCalledWith(
+      expect.objectContaining({
+        severity: 'P0',
+        domain: 'database',
+        title: expect.stringContaining('Database Unreachable in Email Outbox'),
+      })
+    );
+  });
 });
 

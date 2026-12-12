@@ -2,12 +2,16 @@ import { verifyAdminCookieAuth } from "@/lib/admin-auth";
 import { NextRequest, NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase-admin";
 import { postSlackOperationalAlert, scheduleSlack } from "@/lib/slack-alerts";
+import {
+  DEFAULT_SUPABASE_HEALTH_TIMEOUT_MS,
+  probeSupabaseAuthHealth,
+} from "@/lib/supabase-timed-fetch";
 
 export async function GET(request: NextRequest) {
   const authError = await verifyAdminCookieAuth(request);
   if (authError) return authError;
 
-  const supabase = createAdminClient();
+  const supabase = createAdminClient(DEFAULT_SUPABASE_HEALTH_TIMEOUT_MS);
 
   try {
     const [
@@ -18,6 +22,7 @@ export async function GET(request: NextRequest) {
       mandaliCount,
       traditionsData,
       dharmVeerReviewCount,
+      authHealth,
     ] = await Promise.all([
       supabase.from("profiles").select("id", { count: "exact", head: true }),
       supabase.from("profiles").select("id", { count: "exact", head: true }).eq("onboarding_completed", true),
@@ -26,10 +31,23 @@ export async function GET(request: NextRequest) {
       supabase.from("mandalis").select("id", { count: "exact", head: true }),
       supabase.from("profiles").select("tradition").limit(2000),
       supabase.from("dharm_veers").select("slug", { count: "exact", head: true }).eq("review_status", "pending_review"),
+      probeSupabaseAuthHealth(DEFAULT_SUPABASE_HEALTH_TIMEOUT_MS),
     ]);
 
     // Check if Postgres returned an error or connection failure
     const dbError = usersCount.error || onboardedCount.error || activeCount.error;
+    if (!authHealth.ok) {
+      scheduleSlack(() =>
+        postSlackOperationalAlert({
+          severity: "P0",
+          domain: "auth",
+          title: "🚨 SUPABASE AUTH FAILURE (AUTH DOWN)",
+          desc: `Auth health check failed in /api/admin/stats: ${authHealth.error || `HTTP ${authHealth.status}`}`,
+          route: "/api/admin/stats",
+          href: "/admin/monitoring",
+        })
+      );
+    }
     if (dbError) {
       const errMsg = dbError.message || "Database query failed";
       scheduleSlack(() =>
@@ -84,7 +102,7 @@ export async function GET(request: NextRequest) {
       },
       health: {
         database: "up",
-        auth: "up",
+        auth: authHealth.ok ? "up" : "down",
         functions: "not_monitored",
         storage: "not_monitored",
         _placeholder: false

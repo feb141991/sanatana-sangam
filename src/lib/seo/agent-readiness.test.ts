@@ -8,24 +8,31 @@ import sitemap from "@/app/sitemap";
 import { NextRequest } from "next/server";
 
 describe("Agent-Readiness 8-Pillars Validation", () => {
-  it("Pillar 1: robots.txt / robots.ts includes search & AI crawler bots", () => {
+  it("Pillar 1: robots.txt / robots.ts separates search crawlers from blocked training scrapers", () => {
     const robotsModule = readFileSync(resolve(process.cwd(), "src/app/robots.ts"), "utf8");
     expect(robotsModule).toContain("Google-Agent");
     expect(robotsModule).toContain("Google-CloudVertexBot");
     expect(robotsModule).toContain("Google-NotebookLM");
+    expect(robotsModule).toContain("PerplexityBot");
+    expect(robotsModule).toContain("AI_TRAINING_USER_AGENTS");
     expect(robotsModule).toContain("GPTBot");
     expect(robotsModule).toContain("ClaudeBot");
-    expect(robotsModule).toContain("PerplexityBot");
+    expect(robotsModule).toContain("Bytespider");
   });
 
-  it("Pillar 1: middleware serves Content-Signal in robots.txt text and header", async () => {
+  it("Pillar 1: middleware keeps robots.txt RFC 9309 clean while sending Content-Signal header", async () => {
     const req = new NextRequest("https://www.shoonaya.com/robots.txt");
     const res = await middleware(req);
     expect(res.headers.get("Content-Signal")).toBe("search=yes, ai-train=no");
     expect(res.headers.get("Content-Type")).toContain("text/plain");
 
     const text = await res.text();
-    expect(text).toContain("Content-Signal: search=yes, ai-train=no");
+    // Raw un-commented Content-Signal lines trigger RFC 9309 syntax warnings in Google Search Console;
+    // keep the directive in HTTP headers and as a comment in robots.txt.
+    expect(text).not.toMatch(/^Content-Signal:/m);
+    expect(text).toContain("# Content-Signal HTTP Header: search=yes, ai-train=no");
+    expect(text).toContain("User-agent: GPTBot\nDisallow: /");
+    expect(text).toContain("User-agent: Bytespider\nDisallow: /");
     expect(text).toContain("Sitemap: https://www.shoonaya.com/sitemap.xml");
   });
 

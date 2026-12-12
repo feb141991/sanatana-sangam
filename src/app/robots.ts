@@ -1,23 +1,34 @@
 import type { MetadataRoute } from 'next';
 
+/**
+ * Search & user-initiated assistant agents permitted on public content
+ * (`search=yes` / user-requested lookup).
+ */
 export const AI_CRAWLER_USER_AGENTS = [
   'Googlebot',
   'Bingbot',
   'BingPreview',
   'AdsBot-Google',
-  'GPTBot',
   'OAI-SearchBot',
   'ChatGPT-User',
-  'ClaudeBot',
   'Claude-User',
   'Claude-SearchBot',
-  'anthropic-ai',
   'PerplexityBot',
   'Google-Agent',
   'Google-CloudVertexBot',
   'Google-NotebookLM',
   'GoogleAgent-Mariner',
   'GoogleAgent-URLContext',
+] as const;
+
+/**
+ * Bulk model-training / indiscriminate scrapers blocked (`ai-train=no`),
+ * protecting origin capacity and Vercel CDN edge budget.
+ */
+export const AI_TRAINING_USER_AGENTS = [
+  'GPTBot',
+  'ClaudeBot',
+  'anthropic-ai',
   'Google-Extended',
   'GoogleOther',
   'GoogleOther-Image',
@@ -42,6 +53,10 @@ export default function robots(): MetadataRoute.Robots {
         userAgent: [...AI_CRAWLER_USER_AGENTS],
         allow: '/',
         disallow: PRIVATE_PATHS,
+      },
+      {
+        userAgent: [...AI_TRAINING_USER_AGENTS],
+        disallow: '/',
       },
     ],
     sitemap: 'https://www.shoonaya.com/sitemap.xml',

@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import robots, { AI_CRAWLER_USER_AGENTS } from '@/app/robots';
+import robots, { AI_CRAWLER_USER_AGENTS, AI_TRAINING_USER_AGENTS } from '@/app/robots';
 import type { FestivalContent } from '@/lib/festival-data';
 import { extractFestivalGeo, extractVratGeo, extractJournalGeo } from './geo-extractors';
 import { buildLlmsFull } from './llms-full';
@@ -22,13 +22,17 @@ const reviewedList = (value: string[]) => ({
 });
 
 describe('AI crawler discovery', () => {
-  it('allows public content and applies private-path exclusions to every AI crawler', () => {
+  it('allows search/assistant crawlers with private-path exclusions and blocks bulk AI training scrapers', () => {
     const rules = robots().rules;
     const aiRule = Array.isArray(rules) ? rules[1] : undefined;
+    const trainRule = Array.isArray(rules) ? rules[2] : undefined;
 
     expect(aiRule?.userAgent).toEqual([...AI_CRAWLER_USER_AGENTS]);
     expect(aiRule?.allow).toBe('/');
     expect(aiRule?.disallow).toEqual(['/api/', '/admin/']);
+
+    expect(trainRule?.userAgent).toEqual([...AI_TRAINING_USER_AGENTS]);
+    expect(trainRule?.disallow).toBe('/');
   });
 
   it('keeps the committed full corpus in sync with canonical public content', () => {

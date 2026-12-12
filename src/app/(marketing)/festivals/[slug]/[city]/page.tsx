@@ -14,6 +14,8 @@ import {
   resolveFestivalSeoCity,
 } from '@/lib/seo/festival-city-facts';
 
+export const revalidate = 86400;
+
 type FestivalCityPageProps = {
   params: Promise<{ slug: string; city: string }>;
 };
