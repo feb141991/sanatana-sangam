@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import { resolve } from 'node:path';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
@@ -7,6 +8,11 @@ import sitemap from '@/app/sitemap';
 import { FaqClient } from '@/app/(marketing)/faq/FaqClient';
 import { SitemapClient } from '@/app/(marketing)/sitemap/SitemapClient';
 import { metadata as helpMetadata } from '@/app/(marketing)/help/page';
+import { metadata as festivalsMetadata } from '@/app/(marketing)/festivals/page';
+import { metadata as guidelinesMetadata } from '@/app/guidelines/layout';
+import { metadata as dataDeletionMetadata } from '@/app/data-deletion/page';
+import { metadata as pricingMetadata } from '@/app/pricing/page';
+import { publicPanchatantraUrlForKathaId, listPublicPanchatantraStories } from '@/lib/panchatantra-public';
 import PanchangHub from '@/app/(main)/panchang/PanchangHub';
 import { OrganizationJsonLd } from '@/components/seo/JsonLd';
 import { marketingFeatures } from '@/config/marketing';
@@ -91,6 +97,43 @@ describe('sitemap.xml dates', () => {
 describe('individual pages', () => {
   it('/help is canonical to itself', () => {
     expect(helpMetadata.alternates?.canonical).toBe('https://www.shoonaya.com/help');
+  });
+
+  it('/festivals, /guidelines, and /data-deletion each declare their own self-canonical URL', () => {
+    expect(festivalsMetadata.alternates?.canonical).toBe('https://www.shoonaya.com/festivals');
+    expect(guidelinesMetadata.alternates?.canonical).toBe('https://www.shoonaya.com/guidelines');
+    expect(dataDeletionMetadata.alternates?.canonical).toBe('https://www.shoonaya.com/data-deletion');
+  });
+
+  it('retired /pricing shell is marked noindex so non-redirecting crawlers do not index it', () => {
+    expect(pricingMetadata.robots).toEqual({ index: false, follow: true });
+  });
+
+  it('root layout does not force homepage canonical onto unrelated child routes', () => {
+    const rootLayoutSource = readFileSync(resolve(process.cwd(), 'src/app/layout.tsx'), 'utf8');
+    expect(rootLayoutSource).not.toMatch(/alternates:\s*\{\s*canonical:\s*['"]https:\/\/www\.shoonaya\.com\/?['"]/);
+  });
+
+  it('next.config.js does not redirect /festivals away from its sitemap-listed hub page', async () => {
+    const requireFromCwd = createRequire(import.meta.url);
+    const nextConfig = requireFromCwd(resolve(process.cwd(), 'next.config.js')) as {
+      redirects: () => Promise<Array<{ source: string; destination: string }>>;
+    };
+    const redirects = await nextConfig.redirects();
+    expect(redirects.some((rule) => rule.source === '/festivals')).toBe(false);
+  });
+
+  it('consolidates overlapping Panchatantra katha routes to /stories/panchatantra/* and omits duplicates from sitemap', async () => {
+    expect(publicPanchatantraUrlForKathaId('panchatantra-lion-and-bull')).toBe(
+      'https://www.shoonaya.com/stories/panchatantra/lion-and-bull',
+    );
+    expect(publicPanchatantraUrlForKathaId('dhamma-kisa-gotami')).toBeNull();
+
+    const paths = new Set((await sitemap()).map(({ url }) => new URL(url).pathname));
+    for (const story of listPublicPanchatantraStories()) {
+      expect(paths.has(`/stories/panchatantra/${story.slug}`)).toBe(true);
+      expect(paths.has(`/bhakti/katha/${story.id}`)).toBe(false);
+    }
   });
 
   it('/panchang has exactly one H1 in its source', () => {

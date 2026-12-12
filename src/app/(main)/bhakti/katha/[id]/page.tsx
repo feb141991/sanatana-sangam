@@ -6,6 +6,7 @@ import KathaReaderClient from './KathaReaderClient';
 import type { Metadata } from 'next';
 import { GeoArticleJsonLd, BreadcrumbJsonLd } from '@/components/seo/JsonLd';
 import { extractKathaGeo } from '@/lib/seo/geo-extractors';
+import { publicPanchatantraUrlForKathaId } from '@/lib/panchatantra-public';
 
 interface Props {
   params: Promise<{ id: string }>;
@@ -21,6 +22,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const description = `${katha.preview} Read the complete story, meaning and spiritual significance.`.slice(0, 160);
   
   const ogImageUrl = `https://www.shoonaya.com/api/og/wisdom?type=katha&id=${canonicalId}`;
+  const canonicalUrl =
+    publicPanchatantraUrlForKathaId(canonicalId) ??
+    `https://www.shoonaya.com/bhakti/katha/${canonicalId}`;
 
   return {
     title: `${katha.title}: Story, Meaning & Significance | Shoonaya`,
@@ -29,7 +33,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: `${katha.title}: Story & Meaning`,
       description,
       type: 'article',
-      url: `https://www.shoonaya.com/bhakti/katha/${canonicalId}`,
+      url: canonicalUrl,
       images: [
         {
           url: ogImageUrl,
@@ -46,7 +50,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       images: [ogImageUrl],
     },
     alternates: {
-      canonical: `https://www.shoonaya.com/bhakti/katha/${canonicalId}`
+      canonical: canonicalUrl
     }
   };
 }

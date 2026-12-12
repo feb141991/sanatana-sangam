@@ -1,7 +1,13 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { ArrowRight, Bell, Heart, MapPin, MessageSquare, Users } from 'lucide-react';
 import { getAuthUser } from '@/lib/auth-cache';
+
+export const metadata: Metadata = {
+  title: 'Guest Preview | Shoonaya',
+  robots: { index: false, follow: true },
+};
 
 const guestPaths = [
   {

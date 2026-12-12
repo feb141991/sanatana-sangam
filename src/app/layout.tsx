@@ -74,9 +74,6 @@ export const metadata: Metadata = {
   category: "lifestyle",
   creator: "The RDS Ventures",
   publisher: "The RDS Ventures",
-  alternates: {
-    canonical: "https://www.shoonaya.com/",
-  },
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },

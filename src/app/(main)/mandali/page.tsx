@@ -1,7 +1,13 @@
+import type { Metadata } from 'next';
 import { redirect } from 'next/navigation';
 import { createServerSupabaseClient } from '@/lib/supabase-server';
 import { loadMandaliDataForUser } from '@/lib/mandali-data-server';
 import MandaliClient from './MandaliClient';
+
+export const metadata: Metadata = {
+  title: 'Mandali | Shoonaya',
+  robots: { index: false, follow: true },
+};
 
 export default async function MandaliPage() {
   const supabase = await createServerSupabaseClient();

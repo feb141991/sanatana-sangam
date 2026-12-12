@@ -28,6 +28,9 @@ export async function generateMetadata({ searchParams }: EmbedStoryPageProps): P
   return {
     title: `${title} | Panchatantra Story of the Day`,
     description: `Read the illustrated fable "${title}" with moral takeaway. Powered by Shoonaya Panchatantra Library.`,
+    alternates: {
+      canonical: 'https://www.shoonaya.com/embed/panchatantra',
+    },
   };
 }
 

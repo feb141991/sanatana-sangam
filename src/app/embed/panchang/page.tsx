@@ -25,6 +25,9 @@ export async function generateMetadata({ searchParams }: EmbedPanchangPageProps)
   return {
     title: `Today's Panchang for ${location.name} | Shoonaya Widget`,
     description: `Astronomically verified daily Vedic Panchang for ${location.name}, ${location.country}. Powered by Shoonaya Sacred Calendar.`,
+    alternates: {
+      canonical: 'https://www.shoonaya.com/embed/panchang',
+    },
   };
 }
 

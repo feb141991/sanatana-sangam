@@ -3,6 +3,7 @@ import {
   PANCHATANTRA_HUB_PATH,
   listPublicPanchatantraStories,
   panchatantraStoryUrl,
+  publicPanchatantraUrlForKathaId,
 } from "@/lib/panchatantra-public";
 import type { MetadataRoute } from "next";
 import { createClient } from "@supabase/supabase-js";
@@ -174,11 +175,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.8,
   }));
 
-  const kathaRoutes: MetadataRoute.Sitemap = ALL_KATHAS.map((katha) => ({
-    url: `${BASE_URL}/bhakti/katha/${getCanonicalKathaId(katha.id)}`,
-    changeFrequency: "monthly",
-    priority: 0.7,
-  }));
+  const kathaRoutes: MetadataRoute.Sitemap = ALL_KATHAS.flatMap((katha) => {
+    const canonicalId = getCanonicalKathaId(katha.id);
+    if (publicPanchatantraUrlForKathaId(canonicalId)) return [];
+    return [
+      {
+        url: `${BASE_URL}/bhakti/katha/${canonicalId}`,
+        changeFrequency: "monthly" as const,
+        priority: 0.7,
+      },
+    ];
+  });
 
   const pathshalaRoutes: MetadataRoute.Sitemap = [
     {

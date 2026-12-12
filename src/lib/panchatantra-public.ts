@@ -561,3 +561,15 @@ export function getStoryOfTheDay(date: Date = new Date()): PublicPanchatantraSto
   const index = Math.abs(dayOfYear) % (stories.length || 1);
   return stories[index] || stories[0];
 }
+
+const PUBLIC_PANCHATANTRA_ID_SET = new Set<string>(PUBLIC_PANCHATANTRA_IDS);
+
+/**
+ * Returns the canonical public `/stories/panchatantra/<slug>` URL when a katha ID
+ * is already published in the richer bilingual story library, avoiding duplicate
+ * indexing against the shorter `/bhakti/katha/<id>` app-reader page.
+ */
+export function publicPanchatantraUrlForKathaId(kathaId: string): string | null {
+  if (!PUBLIC_PANCHATANTRA_ID_SET.has(kathaId)) return null;
+  return panchatantraStoryUrl(kathaId.replace(/^panchatantra-/, ''), 'en');
+}

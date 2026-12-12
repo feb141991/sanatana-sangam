@@ -5,6 +5,9 @@ import { OFFICIAL_EMAILS } from '@/config/official-links';
 export const metadata: Metadata = {
   title: 'Data Deletion Request | Shoonaya',
   description: 'Request deletion of specific data types or your entire Shoonaya account.',
+  alternates: {
+    canonical: 'https://www.shoonaya.com/data-deletion',
+  },
 };
 
 export default function DataDeletionPage() {

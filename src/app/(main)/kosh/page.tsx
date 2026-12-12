@@ -1,6 +1,12 @@
+import type { Metadata } from 'next';
 import { redirect } from 'next/navigation';
 import { createServerSupabaseClient } from '@/lib/supabase-server';
 import KoshClient from './KoshClient';
+
+export const metadata: Metadata = {
+  title: 'Kosh | Shoonaya',
+  robots: { index: false, follow: true },
+};
 
 export default async function KoshPage() {
   const supabase = await createServerSupabaseClient();
