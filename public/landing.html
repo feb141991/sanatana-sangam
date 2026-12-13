@@ -3839,7 +3839,7 @@
         min-height: 46px;
         padding: 12px 22px;
         border-radius: 999px;
-        background: var(--saffron);
+        background: #8d550e;
         color: var(--warm-white);
         font-size: 13px;
         font-weight: 700;
@@ -5290,7 +5290,7 @@
         <div class="mh-tip" aria-hidden="true"></div>
         <nav class="hero-nav" aria-label="Homepage navigation">
           <a class="hero-nav-brand" href="/" aria-label="Shoonaya home">
-            <img src="/icons/icon-192x192.png" alt="Shoonaya" />
+            <img src="/icons/icon-192x192.png" alt="Shoonaya" width="36" height="36" decoding="async" />
             <span>Shoonaya</span>
           </a>
           <div class="hero-nav-links">
@@ -5461,7 +5461,16 @@
           s.async = true;
           document.body.appendChild(s);
         }
-        function whenIdle() { (window.requestIdleCallback || function (f) { setTimeout(f, 200); })(loadPicture, { timeout: 2000 }); }
+        function whenIdle() {
+          var timer = setTimeout(loadPicture, 4500);
+          function trigger() {
+            clearTimeout(timer);
+            loadPicture();
+          }
+          ['scroll', 'pointerdown', 'keydown', 'touchstart'].forEach(function (ev) {
+            window.addEventListener(ev, trigger, { once: true, passive: true });
+          });
+        }
         if (document.readyState === "complete") whenIdle();
         else window.addEventListener("load", whenIdle, { once: true });
         if (still) return;
@@ -5470,12 +5479,12 @@
           el.addEventListener("focusin", function () { if (Math.round(state.p * n) !== i) goTo(i / n, true); });
         });
         var target = 0;
+        var wide = window.innerWidth >= 720 && window.innerWidth > window.innerHeight;
         function read() {
           var r = hero.getBoundingClientRect(), s = r.height - window.innerHeight;
           target = s > 0 ? Math.min(1, Math.max(0, -r.top / s)) : 0;
         }
         function paint(p) {
-          var wide = window.innerWidth >= 720 && window.innerWidth > window.innerHeight;
           for (var i = 0; i < chapters.length; i++) {
             // Each chapter stays fully readable for most of its stretch and crossfades only near the midpoint.
             var d = (p - i / n) * n, o = Math.min(1, Math.max(0, (0.5 - Math.abs(d)) * 5)), el = chapters[i];
@@ -5498,54 +5507,70 @@
         }
         function start() { if (!running) { running = true; requestAnimationFrame(tick); } }
         function onMove() { read(); start(); }
+        function onResize() {
+          wide = window.innerWidth >= 720 && window.innerWidth > window.innerHeight;
+          onMove();
+        }
         window.addEventListener("scroll", onMove, { passive: true });
-        window.addEventListener("resize", onMove);
+        window.addEventListener("resize", onResize, { passive: true });
         if ("IntersectionObserver" in window) {
           new IntersectionObserver(function (e) { state.visible = e[0].isIntersecting; if (state.visible) start(); }).observe(hero);
         }
-        read();
-        state.p = target;
-        paint(state.p);
-        start();
+        requestAnimationFrame(function () {
+          read();
+          state.p = target;
+          paint(state.p);
+          start();
+        });
       })();
     </script>
     <script>
       function loadShoonayaPublicCalendar() {
         if (!window.shoonayaPublicCalendarPromise) {
-          // A daily snapshot, not a live query. Give up after 8 seconds so the
-          // page never sits on "Loading" while the backend is slow.
-          var controller = new AbortController();
-          var timeout = setTimeout(function () {
-            controller.abort();
-          }, 8000);
-          window.shoonayaPublicCalendarPromise = fetch(
-            "/api/public/calendar/upcoming",
-            { headers: { Accept: "application/json" }, signal: controller.signal },
-          )
-            .then(function (response) {
-              if (!response.ok) throw new Error("Calendar unavailable");
-              return response.json();
-            })
-            .then(function (payload) {
-              clearTimeout(timeout);
-              // Between refreshes a date can pass; never show it as upcoming.
-              var today = new Intl.DateTimeFormat("en-CA", {
-                timeZone: "Asia/Kolkata",
-              }).format(new Date());
-              payload.displayObservances = (payload.displayObservances || []).filter(
-                function (item) {
-                  return item && item.civilDate >= today;
-                },
-              );
-              // A copy older than a normal refresh says so on every card.
-              var generated = new Date(payload.generatedAt);
-              window.shoonayaCalendarAsOf =
-                Date.now() - generated.getTime() > 36 * 60 * 60 * 1000
-                  ? " · as of " +
-                    generated.toLocaleDateString("en-GB", { day: "numeric", month: "short" })
-                  : "";
-              return payload;
-            });
+          window.shoonayaPublicCalendarPromise = new Promise(function (resolve, reject) {
+            function runFetch() {
+              // A daily snapshot, not a live query. Give up after 8 seconds so the
+              // page never sits on "Loading" while the backend is slow.
+              var controller = new AbortController();
+              var timeout = setTimeout(function () {
+                controller.abort();
+              }, 8000);
+              fetch(
+                "/api/public/calendar/upcoming",
+                { headers: { Accept: "application/json" }, signal: controller.signal },
+              )
+                .then(function (response) {
+                  if (!response.ok) throw new Error("Calendar unavailable");
+                  return response.json();
+                })
+                .then(function (payload) {
+                  clearTimeout(timeout);
+                  // Between refreshes a date can pass; never show it as upcoming.
+                  var today = new Intl.DateTimeFormat("en-CA", {
+                    timeZone: "Asia/Kolkata",
+                  }).format(new Date());
+                  payload.displayObservances = (payload.displayObservances || []).filter(
+                    function (item) {
+                      return item && item.civilDate >= today;
+                    },
+                  );
+                  // A copy older than a normal refresh says so on every card.
+                  var generated = new Date(payload.generatedAt);
+                  window.shoonayaCalendarAsOf =
+                    Date.now() - generated.getTime() > 36 * 60 * 60 * 1000
+                      ? " · as of " +
+                        generated.toLocaleDateString("en-GB", { day: "numeric", month: "short" })
+                      : "";
+                  return payload;
+                })
+                .then(resolve, reject);
+            }
+            if (document.readyState === "complete") {
+              setTimeout(runFetch, 0);
+            } else {
+              window.addEventListener("load", function () { setTimeout(runFetch, 0); }, { once: true });
+            }
+          });
         }
         return window.shoonayaPublicCalendarPromise;
       }
@@ -5964,7 +5989,7 @@
             font-weight: 600;
             letter-spacing: 0.18em;
             text-transform: uppercase;
-            color: var(--saffron);
+            color: #7c4909;
             background: var(--saffron-lt);
             border: 1px solid rgba(216, 138, 28, 0.25);
             border-radius: 20px;
@@ -5981,11 +6006,11 @@
           }
           .gc-title em {
             font-style: italic;
-            color: var(--saffron);
+            color: #8a520b;
           }
           .gc-sub {
             font-size: 13px;
-            color: var(--ink-soft);
+            color: var(--ink-mid);
             max-width: 440px;
             line-height: 1.55;
           }
@@ -5996,7 +6021,7 @@
             border-radius: 10px;
             padding: 8px 14px;
             font-size: 12px;
-            color: var(--ink-soft);
+            color: var(--ink-mid);
             cursor: pointer;
             display: flex;
             align-items: center;
@@ -6153,7 +6178,7 @@
           .gc-sq-num {
             font-size: 7px;
             font-weight: 700;
-            color: var(--ink-soft);
+            color: var(--ink-mid);
             position: absolute;
             top: 2px;
             left: 3px;
@@ -8811,7 +8836,7 @@
             <!-- Brand Column -->
             <div class="footer-brand-col">
               <a href="/" class="footer-brand-logo-row">
-                <img src="/icons/icon-192x192.png" alt="Shoonaya" />
+                <img src="/icons/icon-192x192.png" alt="Shoonaya" width="36" height="36" decoding="async" />
                 <span class="footer-brand-name">Shoonaya</span>
               </a>
               <p class="footer-brand-bio">
