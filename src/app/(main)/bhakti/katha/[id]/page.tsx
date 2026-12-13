@@ -5,6 +5,7 @@ import { createServerSupabaseClient } from '@/lib/supabase-server';
 import KathaReaderClient from './KathaReaderClient';
 import type { Metadata } from 'next';
 import { GeoArticleJsonLd, BreadcrumbJsonLd } from '@/components/seo/JsonLd';
+import { INDEXABLE_ROBOTS } from '@/lib/seo/robots-meta';
 import { extractKathaGeo } from '@/lib/seo/geo-extractors';
 import { publicPanchatantraUrlForKathaId } from '@/lib/panchatantra-public';
 
@@ -29,7 +30,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: `${katha.title} — Story & Meaning | Shoonaya`,
     description,
-    robots: { index: true, follow: true },
+    robots: INDEXABLE_ROBOTS,
     openGraph: {
       title: `${katha.title}: Story & Meaning`,
       description,

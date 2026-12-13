@@ -8,6 +8,7 @@ import { resolveFestivalSeoCity, formatCityCoordinates } from '@/lib/seo/festiva
 import { extractPanchangGeo } from '@/lib/seo/geo-extractors';
 import { GeoMicroSummary } from '@/components/seo/GeoMicroSummary';
 import { BreadcrumbJsonLd, JsonLd, PanchangPageJsonLd } from '@/components/seo/JsonLd';
+import { INDEXABLE_ROBOTS } from '@/lib/seo/robots-meta';
 
 export const revalidate = 3600;
 
@@ -35,7 +36,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title,
     description: description.slice(0, 160),
-    robots: { index: true, follow: true },
+    robots: INDEXABLE_ROBOTS,
     openGraph: {
       title: `Panchang Today in ${resolved.name} — ${panchang.tithi}`,
       description: description.slice(0, 160),

@@ -4,6 +4,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { getLibraryEntryById } from '@/lib/library-content';
 import { ScriptureCreativeWorkJsonLd, BreadcrumbJsonLd } from '@/components/seo/JsonLd';
+import { INDEXABLE_ROBOTS } from '@/lib/seo/robots-meta';
 import { verseHeading } from '@/lib/seo/verse-seo';
 
 export const revalidate = 86400;
@@ -27,7 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: `${heading} | Shoonaya`,
     description,
-    robots: { index: true, follow: true },
+    robots: INDEXABLE_ROBOTS,
     openGraph: {
       title: heading,
       description,

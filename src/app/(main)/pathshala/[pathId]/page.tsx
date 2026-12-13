@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { SEED_PATHS } from '@/lib/pathshala-paths';
 import { GeoArticleJsonLd, BreadcrumbJsonLd } from '@/components/seo/JsonLd';
+import { INDEXABLE_ROBOTS } from '@/lib/seo/robots-meta';
 import { extractPathshalaGeo } from '@/lib/seo/geo-extractors';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -21,7 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: `${path.title}: Guided Scripture Course | Shoonaya`,
     description,
-    robots: { index: true, follow: true },
+    robots: INDEXABLE_ROBOTS,
     openGraph: {
       title: `${path.title}: Guided Scripture Course`,
       description,

@@ -5,6 +5,7 @@ import festivalRulesJson from '../../../../../packages/dharma-rules/src/festival
 import { MAJOR_FESTIVAL_SLUGS_FOR_SEO, TOP_DIASPORA_CITIES } from '@/lib/seo/festival-seo-pages';
 import { resolveFestivalSeoCity } from '@/lib/seo/festival-city-facts';
 import { BreadcrumbJsonLd } from '@/components/seo/JsonLd';
+import { INDEXABLE_ROBOTS } from '@/lib/seo/robots-meta';
 
 export const revalidate = 86400;
 
@@ -40,7 +41,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title,
     description: description.slice(0, 160),
-    robots: { index: true, follow: true },
+    robots: INDEXABLE_ROBOTS,
     openGraph: {
       title,
       description: description.slice(0, 160),

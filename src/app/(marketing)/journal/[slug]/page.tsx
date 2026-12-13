@@ -38,6 +38,8 @@ type JournalArticleProps = {
   params: Promise<{ slug: string }>;
 };
 
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return getAllJournalEssays().map((essay) => ({ slug: essay.slug }));
 }

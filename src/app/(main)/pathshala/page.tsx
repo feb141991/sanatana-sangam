@@ -4,6 +4,7 @@ import { createServerSupabaseClient } from '@/lib/supabase-server';
 import { getAuthUser } from '@/lib/auth-cache';
 import { SEED_PATHS, type PathshalaPath } from '@/lib/pathshala-paths';
 import { BreadcrumbJsonLd } from '@/components/seo/JsonLd';
+import { INDEXABLE_ROBOTS } from '@/lib/seo/robots-meta';
 import PathshalaClient from './PathshalaClient';
 
 const PATHSHALA_TITLE = 'Pathshala: Guided Scripture Courses | Shoonaya';
@@ -13,7 +14,7 @@ const PATHSHALA_DESCRIPTION =
 export const metadata: Metadata = {
   title: PATHSHALA_TITLE,
   description: PATHSHALA_DESCRIPTION,
-  robots: { index: true, follow: true },
+  robots: INDEXABLE_ROBOTS,
   openGraph: {
     title: PATHSHALA_TITLE,
     description: PATHSHALA_DESCRIPTION,

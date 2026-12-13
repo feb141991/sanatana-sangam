@@ -4,6 +4,7 @@ import festivalRulesJson from '../../../../packages/dharma-rules/src/festivals/r
 import { MAJOR_FESTIVAL_SLUGS_FOR_SEO, TOP_DIASPORA_CITIES } from '@/lib/seo/festival-seo-pages';
 import { resolveFestivalSeoCity } from '@/lib/seo/festival-city-facts';
 import { BreadcrumbJsonLd } from '@/components/seo/JsonLd';
+import { INDEXABLE_ROBOTS } from '@/lib/seo/robots-meta';
 
 interface RuleRecord {
   slug: string;
@@ -15,7 +16,7 @@ const year = new Date().getFullYear();
 export const metadata: Metadata = {
   title: `Hindu & Dharmic Festivals ${year} by City: Timings & Muhurta | Shoonaya`,
   description: `Explore ${year} festival dates, local sunrise rules, and puja windows across 15 global cities including London, New York, Toronto, Sydney, Delhi, and Mumbai.`,
-  robots: { index: true, follow: true },
+  robots: INDEXABLE_ROBOTS,
   openGraph: {
     title: `Festivals ${year} by City | Shoonaya`,
     description: `Localised ${year} festival timings and muhurta across 15 global cities.`,

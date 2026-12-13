@@ -6,6 +6,7 @@ import AuthSessionGuard from "@/components/providers/AuthSessionGuard";
 import WebConsentManager from "@/components/privacy/WebConsentManager";
 import ClientErrorReporter from "@/components/monitoring/ClientErrorReporter";
 import { OrganizationJsonLd } from "@/components/seo/JsonLd";
+import { INDEXABLE_ROBOTS } from "@/lib/seo/robots-meta";
 import {
   Inter,
   Cormorant_Garamond,
@@ -74,15 +75,7 @@ export const metadata: Metadata = {
   category: "lifestyle",
   creator: "The RDS Ventures",
   publisher: "The RDS Ventures",
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-image-preview": "large",
-    },
-  },
+  robots: INDEXABLE_ROBOTS,
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },
