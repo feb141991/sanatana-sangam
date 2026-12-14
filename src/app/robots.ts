@@ -19,6 +19,9 @@ export const AI_CRAWLER_USER_AGENTS = [
   'Google-NotebookLM',
   'GoogleAgent-Mariner',
   'GoogleAgent-URLContext',
+  // Allowed 2026-12-15 (founder decision): Gemini grounds its answers through this token, so blocking it kept
+  // Shoonaya out of the Gemini app's answers. It also permits Gemini training on public pages.
+  'Google-Extended',
 ] as const;
 
 /**
@@ -29,7 +32,6 @@ export const AI_TRAINING_USER_AGENTS = [
   'GPTBot',
   'ClaudeBot',
   'anthropic-ai',
-  'Google-Extended',
   'GoogleOther',
   'GoogleOther-Image',
   'GoogleOther-Video',

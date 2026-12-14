@@ -35,6 +35,19 @@ describe('AI crawler discovery', () => {
     expect(trainRule?.disallow).toBe('/');
   });
 
+  it('serves the same crawler policy from the middleware robots.txt as from robots.ts', () => {
+    // The live /robots.txt is written by src/middleware.ts; robots.ts is the declared policy. Keep them equal.
+    const middleware = readFileSync('src/middleware.ts', 'utf8');
+    const ruleFor = (agent: string) => {
+      const match = new RegExp(`"User-agent: ${agent}",\\s*"(Allow|Disallow): /"`).exec(middleware);
+      return match?.[1];
+    };
+    expect(AI_CRAWLER_USER_AGENTS.filter((agent) => ruleFor(agent) !== 'Allow')).toEqual([]);
+    expect(AI_TRAINING_USER_AGENTS.filter((agent) => ruleFor(agent) !== 'Disallow')).toEqual([]);
+    // Founder decision 2026-12-15: Gemini may ground answers on public pages.
+    expect(AI_CRAWLER_USER_AGENTS).toContain('Google-Extended');
+  });
+
   it('keeps the committed full corpus in sync with canonical public content', () => {
     const indexContent = readFileSync('public/llms.txt', 'utf8');
     const committedFullContent = readFileSync('public/llms-full.txt', 'utf8');
