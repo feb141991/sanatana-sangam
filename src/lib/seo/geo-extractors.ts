@@ -1,3 +1,4 @@
+import { festivalQuestionsFor } from '@/config/festival-questions';
 import type { GeoModel, GeoQA, GeoFact } from './geo-model';
 import { JOURNAL_SEARCH_TITLES } from '@/config/journal-search-titles';
 import type { VratData } from '@/lib/vrat-data';
@@ -357,6 +358,11 @@ export function extractFestivalGeo(festival: FestivalContent): GeoModel {
     });
   }
 
+  // Specific questions first; a generic question whose answer repeats one of them is dropped.
+  const specific = festivalQuestionsFor(festival);
+  const specificAnswers = new Set(specific.map((item) => item.answer));
+  const allQa = [...specific, ...qa.filter((item) => !specificAnswers.has(item.answer))];
+
   const sourceNames = [...festival.significance.sourceRefs, ...festival.rituals.sourceRefs]
     .map(source => source.sourceName)
     .filter((sourceName, index, all) => all.indexOf(sourceName) === index);
@@ -368,7 +374,7 @@ export function extractFestivalGeo(festival: FestivalContent): GeoModel {
       ? sourceNames.join('; ')
       : `Shoonaya reviewed editorial for the ${festival.tradition} tradition`,
     facts,
-    qa,
+    qa: allQa,
     relatedLinks: [],
     canonicalUrl: `https://www.shoonaya.com/festival/${festival.definitionKey}`,
   };

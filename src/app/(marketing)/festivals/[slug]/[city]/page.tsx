@@ -13,6 +13,7 @@ import {
   getFestivalCityFacts,
   resolveFestivalSeoCity,
 } from '@/lib/seo/festival-city-facts';
+import { buildFestivalCityFaq, festivalCityFaqJsonLd } from '@/lib/seo/festival-city-faq';
 
 export const revalidate = 86400;
 
@@ -106,6 +107,15 @@ export default async function FestivalCityPage({ params }: FestivalCityPageProps
   });
 
   const canonicalUrl = `https://www.shoonaya.com/festivals/${slug}/${city.toLowerCase()}`;
+  const faq = buildFestivalCityFaq({
+    festivalName: campaign.festivalName,
+    cityName: capitalizedCity,
+    year,
+    festivalDate: facts.festivalDate,
+    sunrise: facts.panchang.sunrise,
+    timezone: facts.city.tz,
+    coordinates: formatCityCoordinates(facts.city),
+  });
 
   return (
     <main className="min-h-screen bg-[var(--page-bg)] text-[var(--text-cream)]">
@@ -133,7 +143,7 @@ export default async function FestivalCityPage({ params }: FestivalCityPageProps
       {/* Schema.org FAQ JSON-LD */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: campaign.jsonLdFaqSchema }}
+        dangerouslySetInnerHTML={{ __html: festivalCityFaqJsonLd(faq) }}
       />
 
       {/* Header & Breadcrumb */}
@@ -294,16 +304,16 @@ export default async function FestivalCityPage({ params }: FestivalCityPageProps
               Frequently Asked Questions ({campaign.festivalName} in {campaign.city})
             </h2>
             <div className="space-y-4">
-              {campaign.faqItems.map((faq, index) => (
+              {faq.map((item, index) => (
                 <div
                   key={index}
                   className="rounded-xl border border-[var(--card-border)] bg-[var(--page-bg)]/50 p-4 transition-all"
                 >
                   <h3 className="font-semibold text-sm text-[var(--text-cream)]">
-                    {faq.question}
+                    {item.question}
                   </h3>
                   <p className="mt-2 text-xs leading-relaxed text-[var(--text-muted-warm)]">
-                    {faq.answer}
+                    {item.answer}
                   </p>
                 </div>
               ))}
