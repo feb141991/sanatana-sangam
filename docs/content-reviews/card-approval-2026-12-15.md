@@ -1,7 +1,7 @@
 # Card text: source check and approval, 15 December 2026
 
-**Status:** Approved in chat by the founder, on condition that the text is backed by the books. Not applied to
-`festival-content.json`, not released, nothing pushed.
+**Status:** Approved in chat by the founder, on condition that the text is backed by the books. Placed in
+`festival-content.json` on 2026-12-15 (see "Placed in the card data" below); not released, nothing pushed.
 **Reviewer:** Pt. Prince Sharma (Founder, Council Reviewer), 2026-12-15, in chat: "check if they are books backed,
 then approve." One reviewer; no other council member has seen the texts. No Sikh, Jain or Buddhist reader has seen the
 drafts of those traditions.
@@ -113,8 +113,50 @@ These rest on custom, not on a book. The condition was books, so they stay withh
 - Onam and Ganeshotsav days 2 to 10: no source.
 - Gita Jayanti, Vaikuntha Ekadashi (Dhanurmasa), Padmini and Parama Ekadashi: the texts read teach the Ekadashi vrat; none gives the name or the day for these.
 
+## Placed in the card data (2026-12-15)
+
+78 of the 79 approved cards (70 of the 71 texts) are in `packages/dharma-rules/src/festivals/festival-content.json`.
+Each placed field is `council_reviewed_editorial`, English only (`hi: pending`), with this record as its `reviewRef`.
+
+- **Fields placed:** the name, tagline and significance of every card, and the ritual, do, don't and puja-item lists
+  wherever the approved text has that line. A line the text does not have is not placed and not padded.
+- **Names, for the founder to confirm:** the drafts have review headings, not card names. The website titles a
+  published guide from the name field, so each card keeps the English name it already had, marked reviewed with the
+  card's sources, and its Hindi and Gurmukhi forms stay in place, marked pending. You approved the texts under their
+  headings, not these names: several carry an extra gloss (for example "Kartik Purnima (Dev Diwali / Tripurari
+  Purnima)", "Sankashti Chaturthi (Sankat Chauth)") that the sources do not give. Say if any should be shortened.
+- **Sources:** the draft lists its sources per card, not per line, so every placed field of a card carries all of that
+  card's sources. Tier follows `docs/archive/source-governance.md`: 2 for the traditional and canonical texts, 4 for
+  the Encyclopaedia of Sikhism, the Soto school, the Central Tibetan Administration and the Triratna Buddhist Centre,
+  5 for Stevenson's 1915 account, the BBC and the Thailand Foundation. Tiers 4 and 5 for reference works and web pages
+  are provisional ("no tier in the scale fits"), as in the Jain and Sikh pilots, and are the reviewer's to change.
+- **Rights:** `public_domain` for the old works read in Wikisource, in the 1884 and 1915 books and in the SuttaCentral
+  translations (dedicated to the public domain by their translators; that licence was not re-checked); the Dharmasindhu
+  pages are recorded as the public-domain work read in TransLiteral's transcription, with the transcription's own
+  terms noted as unchecked; `unverified` for modern editions and translations (Ananda Ramayana in Hindi, the 1940
+  Nirnayasindhu, Varsha Kritya, Hemachandra in Johnson's translation, the Tattvartha Sutra translation);
+  `in_copyright` for the Encyclopaedia of Sikhism and the web pages. Nothing is quoted from the unverified or
+  in-copyright sources: the cards paraphrase.
+- **Limits lines:** stored in `scholarNotes` of the first source on the significance and ritual fields.
+- **Mantras and the old drafts:** every mantra stays withheld; a card's old unreviewed do, don't and puja-item
+  drafts stay in the file, withheld, as in the Jain and Sikh pilots.
+- **Three cards stay hidden:** Guru Ravidas Jayanti, Das Lakshana Dharma and Jain New Year have no ritual line in the
+  approved text, and a card is shown only when both its significance and its rituals are approved.
+- **Effect once released:** the website's list of publishable festivals grows from 36 to 111 (75 cards), so those
+  guides get public pages and enter the sitemap; `public/llms-full.txt` is regenerated for them. The Native snapshot
+  is not regenerated yet, so the app is unchanged until that is done and built.
+- **Tests:** `festival-content.test.ts` pins the 78 cards and their fields, and fails if a held text or a mantra is
+  marked reviewed, or if a field has Hindi text, no source link, a tier outside 1 to 5 or another reviewRef.
+  Two older tests assumed these cards stayed unpublished and were changed: the journal-link test no longer uses
+  `/festival/diwali` as its example of a missing page, and the Radha Ashtami story test now expects the sourced card
+  text (its story, the katha, stays withheld).
+
 ## Not done by this approval
 
 - Mantras are not applied: the app's mantra block also needs a transliteration and an English and Hindi translation,
   none of which exist for the sourced verses.
-- Nothing in `festival-content.json`, `dated-without-card.json` or the Native snapshot has changed.
+- Mokshada Ekadashi (text 39) is approved but not placed: it needs a new card entry, its rule is deferred, and the
+  card test treats every Ekadashi card as a complete series card. It is its own step.
+- The six held texts are untouched. `dated-without-card.json` is unchanged. The Native snapshot
+  (`lib/festival-content.generated.ts`) and the Native mirror test are not regenerated.
+- Hindi and Punjabi: none.

@@ -7,8 +7,10 @@ import datedWithoutCard from '../../../packages/dharma-rules/src/festivals/dated
 
 describe('festival story coverage and claim boundaries', () => {
   it('resolves launch-included stories and keeps source-pending narratives withheld', () => {
-    // Radha Ashtami is calendar-visible while its narrative remains pending
-    // source review. Keep that gate closed rather than invent story content.
+    // Radha Ashtami is calendar-visible while its narrative (the story) remains pending
+    // source review. Keep that gate closed rather than invent story content. Its card carries
+    // the short sourced text approved on 2026-12-15 (Narada Purana 1.117.41-44): that is the
+    // significance, not a katha, so it does not open the story.
     const pendingStorySlugs = new Set(['radha-ashtami']);
     // Ahoi Ashtami has a reviewed card but no story: no katha was found in a text or approved
     // (docs/content-reviews/ahoi-ashtami-2026-12.md). It must not borrow another festival's story.
@@ -25,8 +27,9 @@ describe('festival story coverage and claim boundaries', () => {
     expect(missing).toEqual([]);
     for (const slug of pendingStorySlugs) {
       const content = festivalContent.festivals.find((entry) => entry.definitionKey === slug);
-      expect(content?.significance.status, `${slug} story remains withheld pending source review`).toBe('pending_source');
-      expect(getFestivalStory(slug)).toBeNull();
+      expect(content?.significance.status, `${slug} card text is the sourced 2026-12-15 text`).toBe('council_reviewed_editorial');
+      expect(content?.significance.reviewRef, `${slug} card text is the sourced 2026-12-15 text`).toBe('docs/content-reviews/card-approval-2026-12-15.md');
+      expect(getFestivalStory(slug), `${slug} story remains withheld pending source review`).toBeNull();
     }
   });
 

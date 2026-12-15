@@ -4,6 +4,8 @@
  * Test suite for Festival Content Canonical Schema & 100% Rule Coverage
  */
 
+import { existsSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { describe, it, expect } from 'vitest';
 import festivalContentJson from '../festival-content.json';
 import rulesJson from '../rules.json';
@@ -56,6 +58,108 @@ const NON_HINDU_BATCH2_REVIEWED_FIELDS: Record<string, string[]> = {
   'mahavir-jayanti': ['name', 'tagline', 'significance', 'rituals'],
 };
 
+// Approved 2026-12-15 in chat by the founder, on condition that the text is backed by the books
+// (docs/content-reviews/card-approval-2026-12-15.md): 70 texts for 78 cards. Only these fields are published; every other
+// field of these cards stays withheld, as in the pilots above. A field is listed only where the approved text has that
+// line: a card whose draft had no ritual line keeps its ritual field withheld, so it is not shown. Mantras are not part of
+// this approval. The name is the English name the card already had (the website titles a published guide from it); it is
+// marked reviewed because the guide needs a title, and its Hindi and Gurmukhi forms stay marked pending. The founder
+// approved the texts under their headings, not these names. Mirrors shoonaya-mobile __tests__/festival-batch1.test.ts.
+const CARD_APPROVAL_REVIEW_REF = 'docs/content-reviews/card-approval-2026-12-15.md';
+const CARD_APPROVAL_REVIEWED_FIELDS: Record<string, string[]> = {
+  'akshaya-tritiya': ['name', 'tagline', 'significance', 'rituals', 'dos', 'pujaItems'],
+  'akshaya-tritiya-jain': ['name', 'tagline', 'significance', 'rituals'],
+  'amavasya-vrat': ['name', 'tagline', 'significance', 'rituals', 'pujaItems'],
+  'anant-chaturdashi-ganesh-visarjan': ['name', 'tagline', 'significance', 'rituals', 'dos', 'pujaItems'],
+  'bandhi-chhor-divas': ['name', 'tagline', 'significance', 'rituals'],
+  'bhai-dooj': ['name', 'tagline', 'significance', 'rituals', 'dos', 'donts', 'pujaItems'],
+  'bodhi-day': ['name', 'tagline', 'significance', 'rituals'],
+  'chaitra-navratri-begins': ['name', 'tagline', 'significance', 'rituals', 'dos', 'donts', 'pujaItems'],
+  'chhath-kharna': ['name', 'tagline', 'significance', 'rituals', 'dos', 'donts'],
+  'chhath-nahay-khay': ['name', 'tagline', 'significance', 'rituals', 'donts'],
+  'chhath-puja': ['name', 'tagline', 'significance', 'rituals', 'dos', 'pujaItems'],
+  'chhath-usha-arghya': ['name', 'tagline', 'significance', 'rituals', 'pujaItems'],
+  'chintpurni-mata-chaitra-navratri': ['name', 'tagline', 'significance', 'rituals', 'dos', 'pujaItems'],
+  'chintpurni-mata-sharad-navratri': ['name', 'tagline', 'significance', 'rituals', 'dos', 'pujaItems'],
+  'das-lakshana-dharma-begins': ['name', 'tagline', 'significance'],
+  dhanteras: ['name', 'tagline', 'significance', 'rituals', 'pujaItems'],
+  diwali: ['name', 'tagline', 'significance', 'rituals', 'dos', 'pujaItems'],
+  'ganesh-chaturthi': ['name', 'tagline', 'significance', 'rituals', 'dos', 'donts', 'pujaItems'],
+  'govardhan-puja': ['name', 'tagline', 'significance', 'rituals', 'dos', 'pujaItems'],
+  'gudi-padwa': ['name', 'tagline', 'significance', 'rituals', 'dos', 'pujaItems'],
+  'gupt-navratri-ashadha-begins': ['name', 'tagline', 'significance', 'rituals'],
+  'gupt-navratri-magha-begins': ['name', 'tagline', 'significance', 'rituals'],
+  'guru-amar-das-gurpurab': ['name', 'tagline', 'significance', 'rituals'],
+  'guru-arjan-dev-martyrdom': ['name', 'tagline', 'significance', 'rituals'],
+  'guru-har-krishan-gurpurab': ['name', 'tagline', 'significance', 'rituals'],
+  'guru-purnima': ['name', 'tagline', 'significance', 'rituals', 'dos'],
+  'guru-ravidas-jayanti': ['name', 'tagline', 'significance'],
+  'guru-tegh-bahadur-martyrdom': ['name', 'tagline', 'significance', 'rituals'],
+  'hanuman-jayanti': ['name', 'tagline', 'significance', 'rituals'],
+  'hartalika-teej': ['name', 'tagline', 'significance', 'rituals', 'dos', 'pujaItems'],
+  holi: ['name', 'tagline', 'significance', 'rituals', 'dos', 'donts', 'pujaItems'],
+  'holla-mohalla': ['name', 'tagline', 'significance', 'rituals'],
+  'jagannath-rath-yatra': ['name', 'tagline', 'significance', 'rituals', 'pujaItems'],
+  'jain-diwali-nirvana-ladnun': ['name', 'tagline', 'significance', 'rituals'],
+  'jain-new-year-pratipada': ['name', 'tagline', 'significance'],
+  'kartik-purnima': ['name', 'tagline', 'significance', 'rituals', 'dos', 'pujaItems'],
+  'karva-chauth': ['name', 'tagline', 'significance', 'rituals', 'dos', 'pujaItems'],
+  kathina: ['name', 'tagline', 'significance', 'rituals'],
+  'krishna-janmashtami': ['name', 'tagline', 'significance', 'rituals', 'dos', 'pujaItems'],
+  lohri: ['name', 'tagline', 'significance', 'rituals'],
+  'losar-tibetan-new-year': ['name', 'tagline', 'significance', 'rituals', 'pujaItems'],
+  'magha-puja': ['name', 'tagline', 'significance', 'rituals'],
+  'maha-shivaratri': ['name', 'tagline', 'significance', 'rituals', 'dos', 'pujaItems'],
+  'mahalaya-amavasya': ['name', 'tagline', 'significance', 'rituals', 'dos', 'donts', 'pujaItems'],
+  'makar-sankranti': ['name', 'tagline', 'significance', 'rituals', 'dos', 'donts', 'pujaItems'],
+  'mangala-gauri-vrat': ['name', 'tagline', 'significance', 'rituals'],
+  'nag-panchami': ['name', 'tagline', 'significance', 'rituals', 'pujaItems'],
+  'naraka-chaturdashi': ['name', 'tagline', 'significance', 'rituals', 'dos', 'pujaItems'],
+  'narasimha-jayanti': ['name', 'tagline', 'significance', 'rituals', 'pujaItems'],
+  'navratri-begins': ['name', 'tagline', 'significance', 'rituals', 'dos', 'donts', 'pujaItems'],
+  'parinirvana-day': ['name', 'tagline', 'significance', 'rituals'],
+  'paryushana-day-2': ['name', 'tagline', 'significance', 'rituals', 'dos', 'donts'],
+  'paryushana-day-3': ['name', 'tagline', 'significance', 'rituals', 'dos', 'donts'],
+  'paryushana-day-4': ['name', 'tagline', 'significance', 'rituals'],
+  'paryushana-day-5': ['name', 'tagline', 'significance', 'rituals', 'dos', 'donts'],
+  'paryushana-day-6': ['name', 'tagline', 'significance', 'rituals', 'dos', 'donts'],
+  'paryushana-day-7': ['name', 'tagline', 'significance', 'rituals', 'dos', 'donts'],
+  'pavarana-end-of-vassa': ['name', 'tagline', 'significance', 'rituals'],
+  'pradosh-vrat': ['name', 'tagline', 'significance', 'rituals'],
+  'purnima-vrat': ['name', 'tagline', 'significance', 'rituals', 'dos', 'pujaItems'],
+  'radha-ashtami': ['name', 'tagline', 'significance', 'rituals', 'pujaItems'],
+  'raksha-bandhan': ['name', 'tagline', 'significance', 'rituals', 'dos', 'donts', 'pujaItems'],
+  'ram-navami': ['name', 'tagline', 'significance', 'rituals', 'dos', 'donts', 'pujaItems'],
+  'rangwali-holi': ['name', 'tagline', 'significance', 'rituals', 'pujaItems'],
+  'sahibzade-elder-shaheedi-diwas': ['name', 'tagline', 'significance', 'rituals'],
+  'sahibzade-shaheedi-diwas': ['name', 'tagline', 'significance', 'rituals'],
+  'sahibzade-younger-shaheedi-diwas': ['name', 'tagline', 'significance', 'rituals'],
+  'sangha-day-loy-krathong': ['name', 'tagline', 'significance', 'rituals'],
+  'sankashti-chaturthi': ['name', 'tagline', 'significance', 'rituals', 'dos', 'pujaItems'],
+  'shravan-somvar': ['name', 'tagline', 'significance', 'rituals'],
+  ugadi: ['name', 'tagline', 'significance', 'rituals', 'dos', 'pujaItems'],
+  'ullambana-ancestor-day': ['name', 'tagline', 'significance', 'rituals', 'dos', 'pujaItems'],
+  'vasant-panchami': ['name', 'tagline', 'significance', 'rituals'],
+  'vassa-begins-rains-retreat': ['name', 'tagline', 'significance', 'rituals'],
+  'vat-savitri-amavasya': ['name', 'tagline', 'significance', 'rituals', 'dos', 'pujaItems'],
+  'vat-savitri-purnima': ['name', 'tagline', 'significance', 'rituals', 'dos', 'pujaItems'],
+  'vinayaka-chaturthi': ['name', 'tagline', 'significance', 'rituals', 'dos'],
+  'vivah-panchami': ['name', 'tagline', 'significance', 'rituals', 'dos'],
+};
+
+// Not part of the approval above, whatever a later edit does: six texts rest on custom with no book, and Mokshada
+// Ekadashi is approved but needs a new card entry (its rule is deferred), which is its own step.
+const CARD_APPROVAL_HELD = [
+  'shani-jayanti',
+  'onam',
+  'gita-jayanti',
+  'vaikunta-ekadashi-dhanurmasa',
+  'padmini-ekadashi',
+  'parama-ekadashi',
+  ...Array.from({ length: 9 }, (_, i) => `ganeshotsav-day-${i + 2}`),
+];
+const CARD_APPROVAL_APPROVED_NOT_PLACED = ['mokshada-ekadashi'];
+
 const reviewRefFor = (key: string) =>
   AHOI_REVIEWED_FIELDS[key]
     ? AHOI_REVIEW_REF
@@ -63,7 +167,9 @@ const reviewRefFor = (key: string) =>
     ? JAIN_PILOT_REVIEW_REF
     : SIKH_GURPURAB_REVIEWED_FIELDS[key]
       ? SIKH_GURPURAB_REVIEW_REF
-      : NON_HINDU_BATCH2_REVIEW_REF;
+      : CARD_APPROVAL_REVIEWED_FIELDS[key]
+        ? CARD_APPROVAL_REVIEW_REF
+        : NON_HINDU_BATCH2_REVIEW_REF;
 
 describe('Single-Day Festival Content — Sourced Provenance & Zero Fabrication', () => {
   const data = festivalContentJson;
@@ -100,6 +206,7 @@ describe('Single-Day Festival Content — Sourced Provenance & Zero Fabrication'
         SIKH_GURPURAB_REVIEWED_FIELDS[f.definitionKey] ??
         NON_HINDU_BATCH2_REVIEWED_FIELDS[f.definitionKey] ??
         AHOI_REVIEWED_FIELDS[f.definitionKey] ??
+        CARD_APPROVAL_REVIEWED_FIELDS[f.definitionKey] ??
         [];
       // A field rewritten from sources drops its old Hindi draft and is marked hi: 'pending' (checked below).
       const expectHi = (fieldName: string) => !jainReviewed.includes(fieldName);
@@ -112,7 +219,9 @@ describe('Single-Day Festival Content — Sourced Provenance & Zero Fabrication'
       expect(f.significance?.value?.en?.length, `Significance EN too short for ${f.definitionKey}`).toBeGreaterThan(20);
       if (expectHi('significance')) expect(f.significance?.value?.hi?.length, `Significance HI too short for ${f.definitionKey}`).toBeGreaterThan(20);
 
-      expect(f.rituals?.value?.en?.length, `Expected at least 3 EN rituals for ${f.definitionKey}`).toBeGreaterThanOrEqual(3);
+      // A sourced list is as long as its source: the approved batch is never padded to three lines.
+      expect(f.rituals?.value?.en?.length, `Expected at least ${jainReviewed.includes('rituals') ? 1 : 3} EN rituals for ${f.definitionKey}`)
+        .toBeGreaterThanOrEqual(jainReviewed.includes('rituals') ? 1 : 3);
       if (expectHi('rituals')) expect(f.rituals?.value?.hi?.length, `Expected at least 3 HI rituals for ${f.definitionKey}`).toBeGreaterThanOrEqual(3);
 
       if (AHOI_REVIEWED_FIELDS[f.definitionKey]) {
@@ -122,7 +231,8 @@ describe('Single-Day Festival Content — Sourced Provenance & Zero Fabrication'
         expect(f.dos?.value?.en?.length, `Expected dos for ${f.definitionKey}`).toBeGreaterThanOrEqual(1);
         expect(f.donts?.value?.en?.length, `Expected donts for ${f.definitionKey}`).toBeGreaterThanOrEqual(1);
 
-        expect(f.pujaItems?.value?.en?.length, `Expected >= 3 pujaItems for ${f.definitionKey}`).toBeGreaterThanOrEqual(3);
+        expect(f.pujaItems?.value?.en?.length, `Expected >= ${jainReviewed.includes('pujaItems') ? 1 : 3} pujaItems for ${f.definitionKey}`)
+          .toBeGreaterThanOrEqual(jainReviewed.includes('pujaItems') ? 1 : 3);
       }
 
       const isEkadashi = f.definitionKey.includes('ekadashi');
@@ -187,6 +297,80 @@ describe('Single-Day Festival Content — Sourced Provenance & Zero Fabrication'
     for (const f of sikhFestivals) {
       expect(f.name?.value?.pa, `Missing Gurmukhi name for ${f.definitionKey}`).toBeDefined();
       expect(f.name.value.pa.length).toBeGreaterThan(0);
+    }
+  });
+
+  it('5. the 15 December card approval covers exactly its cards and fields, and nothing held', () => {
+    const byKey = new Map(data.festivals.map(f => [f.definitionKey, f]));
+    const keys = Object.keys(CARD_APPROVAL_REVIEWED_FIELDS);
+    expect(keys.length).toBe(78);
+
+    // The record the reviewRef names must exist, or the approval points at nothing.
+    expect(
+      existsSync(fileURLToPath(new URL(`../../../../../${CARD_APPROVAL_REVIEW_REF}`, import.meta.url))),
+      `${CARD_APPROVAL_REVIEW_REF} is missing`,
+    ).toBe(true);
+
+    // No card is claimed by two batches (two review refs on one card).
+    const others = [
+      JAIN_PILOT_REVIEWED_FIELDS,
+      SIKH_GURPURAB_REVIEWED_FIELDS,
+      NON_HINDU_BATCH2_REVIEWED_FIELDS,
+      AHOI_REVIEWED_FIELDS,
+    ];
+    for (const key of keys) {
+      expect(others.some(o => key in o), `${key} is in two review batches`).toBe(false);
+      expect(byKey.has(key), `${key} has no card`).toBe(true);
+    }
+
+    // Held texts and the approved-but-unplaced card are not in the batch and carry no reviewed field.
+    for (const key of [...CARD_APPROVAL_HELD, ...CARD_APPROVAL_APPROVED_NOT_PLACED]) {
+      expect(key in CARD_APPROVAL_REVIEWED_FIELDS, `${key} must stay out of the approved batch`).toBe(false);
+      const card = byKey.get(key);
+      if (!card) continue;
+      for (const fieldName of ['name', 'tagline', 'significance', 'rituals', 'dos', 'donts', 'pujaItems'] as const) {
+        expect(card[fieldName].status, `${key}.${fieldName} is held`).toBe('pending_source');
+      }
+    }
+
+    // Every approved field is council reviewed with this record, is English only, and says where it came from.
+    for (const key of keys) {
+      const card = byKey.get(key)!;
+      expect(CARD_APPROVAL_REVIEWED_FIELDS[key], `${key} lists no name, tagline or significance`).toEqual(expect.arrayContaining(['name', 'tagline', 'significance']));
+      for (const fieldName of CARD_APPROVAL_REVIEWED_FIELDS[key] as ('name' | 'tagline' | 'significance' | 'rituals' | 'dos' | 'donts' | 'pujaItems')[]) {
+        const field = card[fieldName];
+        expect(field.status, `${key}.${fieldName}`).toBe('council_reviewed_editorial');
+        expect(field.reviewRef, `${key}.${fieldName} reviewRef`).toBe(CARD_APPROVAL_REVIEW_REF);
+        expect(field.applicability, `${key}.${fieldName} applicability`).toEqual({ universal: true });
+        if (fieldName === 'name') {
+          // The card's own name: English, with any Hindi or Gurmukhi form it already had, both pending.
+          const value = field.value as { en?: string; hi?: string; pa?: string };
+          expect(value.en?.trim().length, `${key}.name English`).toBeGreaterThan(2);
+          expect(Object.keys(value).every(k => ['en', 'hi', 'pa'].includes(k)), `${key}.name has an unknown language`).toBe(true);
+          if (value.pa) expect(field.translationStatus?.pa, `${key}.name Gurmukhi`).toBe('pending');
+        } else {
+          expect(Object.keys(field.value), `${key}.${fieldName} must be English only`).toEqual(['en']);
+        }
+        expect(field.translationStatus?.hi, `${key}.${fieldName} Hindi`).toBe('pending');
+        expect(field.sourceRefs.length, `${key}.${fieldName} sources`).toBeGreaterThan(0);
+        for (const source of field.sourceRefs as { sourceName?: string; tier?: number; url?: string; copyrightStatus?: string; usagePermitted?: string }[]) {
+          expect(source.sourceName, `${key}.${fieldName} source name`).toBeTruthy();
+          expect(source.url, `${key}.${fieldName} source link`).toMatch(/^https:\/\//);
+          expect([1, 2, 3, 4, 5], `${key}.${fieldName} source tier`).toContain(source.tier);
+          expect(source.copyrightStatus, `${key}.${fieldName} rights status`).toBeTruthy();
+          expect(source.usagePermitted, `${key}.${fieldName} usage`).toBeTruthy();
+        }
+        // A list is a list, a line is a line, and neither is empty.
+        const en = (field.value as { en: string | string[] }).en;
+        if (Array.isArray(en)) {
+          expect(en.length, `${key}.${fieldName} is empty`).toBeGreaterThan(0);
+          for (const line of en) expect(line.trim().length, `${key}.${fieldName} has an empty line`).toBeGreaterThan(0);
+        } else {
+          expect(en.trim().length, `${key}.${fieldName} is empty`).toBeGreaterThan(2);
+        }
+      }
+      // Mantras are not part of this approval.
+      if (card.mantra) expect(card.mantra.translation.status, `${key} mantra`).toBe('pending_source');
     }
   });
 });
