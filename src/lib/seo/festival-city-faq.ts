@@ -19,7 +19,7 @@ export interface FestivalCityFaqInput {
   coordinates: string;
 }
 
-function formatDate(isoDate: string): string {
+export function formatFestivalDate(isoDate: string): string {
   const [year, month, day] = isoDate.split('-').map(Number);
   return new Date(Date.UTC(year, month - 1, day)).toLocaleDateString('en-GB', {
     weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC',
@@ -31,7 +31,7 @@ export function buildFestivalCityFaq(input: FestivalCityFaqInput): GeoQA[] {
   const faq: GeoQA[] = [];
 
   if (festivalDate && /^\d{4}-\d{2}-\d{2}$/.test(festivalDate)) {
-    const date = formatDate(festivalDate);
+    const date = formatFestivalDate(festivalDate);
     faq.push({
       question: `When is ${festivalName} ${year} in ${cityName}?`,
       answer: `Shoonaya's published date for ${festivalName} ${year} is ${date}, worked out for the Ujjain reference location. `
