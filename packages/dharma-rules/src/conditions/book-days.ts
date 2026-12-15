@@ -26,6 +26,7 @@ import { civilDateFromUtcFields } from '../../../panchang-engine/src/core/astron
 import { findNextMoonrise } from '../../../panchang-engine/src/core/moon-rise-set.js';
 import type { BookRule, BookRuleId } from './types.js';
 import { OCCASION_RULES, YEAR_RULES } from './book-occasions.js';
+import { OLDER_RULES } from './book-older-rules.js';
 import type { OccasionRule } from './book-occasions.js';
 
 export type { BookRule, BookRuleId };
@@ -596,7 +597,7 @@ export function bookDays(rule: BookRule, year: number, location: LocationInput):
   if (fromSky) {
     found = fromSky(year, place, rule);
   } else {
-    const apply = (TITHI_RULES[rule.id] as OccasionRule | undefined) ?? OCCASION_RULES[rule.id];
+    const apply = (TITHI_RULES[rule.id] as OccasionRule | undefined) ?? OCCASION_RULES[rule.id] ?? OLDER_RULES[rule.id];
     if (!apply) throw new Error(`book-days: no rule named ${rule.id}`);
     found = place.tithis
       .filter(t => (rule.tithis ?? []).includes(t.n)

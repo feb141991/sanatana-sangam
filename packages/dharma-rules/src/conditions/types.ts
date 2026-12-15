@@ -150,7 +150,13 @@ export type BookRuleId =
   | 'mahadvadashi'
   | 'sankranti'
   | 'lunar_eclipse'
-  | 'solar_eclipse';
+  | 'solar_eclipse'
+  | 'sunrise_first'
+  | 'sunset_second'
+  | 'anant_chaturdashi'
+  | 'durga_ashtami'
+  | 'raksha_bandhan'
+  | 'moonrise_tithi';
 
 /** A part of the day a text names. See book-occasions.ts for the exact spans. */
 export type BookWindow = 'forenoon' | 'midday' | 'afternoon' | 'evening' | 'pradosha' | 'arunodaya' | 'first_watch' | 'nishitha';

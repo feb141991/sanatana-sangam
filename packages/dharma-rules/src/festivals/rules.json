@@ -179,6 +179,13 @@
     "corrected_lunar_masa_name": "Chaitra",
     "corrected_month_system": "amanta",
     "adhika_policy": "nija",
+    "book_rule": {
+      "id": "sunrise_first",
+      "month": "Chaitra",
+      "tithis": [
+        1
+      ]
+    },
     "lunar_tithi_index": 1,
     "allow_skipped_tithi": true,
     "launch_status": "included",
@@ -396,6 +403,13 @@
     "corrected_lunar_masa_name": "Chaitra",
     "corrected_month_system": "amanta",
     "adhika_policy": "nija",
+    "book_rule": {
+      "id": "sunrise_first",
+      "month": "Chaitra",
+      "tithis": [
+        1
+      ]
+    },
     "lunar_tithi_index": 1,
     "allow_skipped_tithi": true,
     "launch_status": "included",
@@ -586,6 +600,13 @@
     "corrected_lunar_masa_name": "Vaishakha",
     "corrected_month_system": "amanta",
     "adhika_policy": "nija",
+    "book_rule": {
+      "id": "sunset_second",
+      "month": "Vaishakha",
+      "tithis": [
+        14
+      ]
+    },
     "lunar_tithi_index": 14,
     "corrected_allow_skipped_tithi": true,
     "evaluator_conditions": [
@@ -960,6 +981,13 @@
     "corrected_lunar_masa_name": "Shravana",
     "corrected_month_system": "amanta",
     "adhika_policy": "nija",
+    "book_rule": {
+      "id": "raksha_bandhan",
+      "month": "Shravana",
+      "tithis": [
+        15
+      ]
+    },
     "lunar_tithi_index": 15,
     "corrected_allow_skipped_tithi": true,
     "evaluator_conditions": [
@@ -1392,6 +1420,13 @@
     "corrected_lunar_masa_name": "Bhadrapada",
     "corrected_month_system": "amanta",
     "adhika_policy": "nija",
+    "book_rule": {
+      "id": "anant_chaturdashi",
+      "month": "Bhadrapada",
+      "tithis": [
+        14
+      ]
+    },
     "lunar_tithi_index": 14,
     "corrected_allow_skipped_tithi": true,
     "evaluator_conditions": [
@@ -1463,6 +1498,13 @@
     "corrected_lunar_masa_name": "Bhadrapada",
     "corrected_month_system": "amanta",
     "adhika_policy": "nija",
+    "book_rule": {
+      "id": "later_sunrise",
+      "month": "Bhadrapada",
+      "tithis": [
+        3
+      ]
+    },
     "lunar_tithi_index": 3,
     "route_kind": "vrat",
     "route_slug": "hartalika-teej",
@@ -1667,7 +1709,14 @@
         ],
         "kind": "major",
         "launch_status": "included",
-        "citation": "Rashtriya Panchang Saka 1948, Ashwin Shukla Ashtami"
+        "citation": "Rashtriya Panchang Saka 1948, Ashwin Shukla Ashtami",
+        "book_rule": {
+          "id": "durga_ashtami",
+          "month": "Ashwin",
+          "tithis": [
+            8
+          ]
+        }
       },
       {
         "tithi": 9,
@@ -1800,6 +1849,13 @@
     "corrected_lunar_masa_name": "Kartika",
     "corrected_month_system": "purnimanta",
     "adhika_policy": "nija",
+    "book_rule": {
+      "id": "moonrise_tithi",
+      "month": "Ashwin",
+      "tithis": [
+        19
+      ]
+    },
     "lunar_tithi_index": 19,
     "route_kind": "vrat",
     "route_slug": "karva-chauth",

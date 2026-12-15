@@ -52,13 +52,16 @@ describe('2028 at Ujjain on the production evaluator path', () => {
   let rows: ReturnType<typeof calculateOccurrencesWithEvaluator>;
   beforeAll(() => { rows = calculateOccurrencesWithEvaluator(2028); }, 600_000);
 
-  // Since 2026-12-15 the founder's ruling is that the books decide: Vasant Panchami, Dhanteras and Ekadashi take
-  // their day from Dharmasindhu (book_day). Hartalika Teej and Sankashti still use the 2026-11-26/27 rulings.
+  // Since 2026-12-15 the founder's ruling is that the books decide: Vasant Panchami, Dhanteras, Ekadashi and (second
+  // pass, same day) Hartalika Teej take their day from Dharmasindhu (book_day). Sankashti still uses the 2026-11-26/27 ruling.
+  // Hartalika 2028: Tritiya runs 08:44 on 22 Aug to 05:10 on 23 Aug, before that sunrise, so the later day holds none and
+  // the text takes the earlier. The date is the one the 2026-11-26 kshaya ruling gave; only the evaluator's own
+  // 'kshaya_previous_day' tag is gone, because the book rule no longer goes through that fallback.
   it('2028: Vasant Panchami 31 Jan, Hartalika Teej 22 Aug, Sankashti 8 Aug, Smarta and Vaishnava Ekadashi', () => {
     const on = (slug: string) => rows.resolved.filter(r => r.slug === slug);
     expect(on('vasant-panchami').map(r => r.date)).toEqual(['2028-01-31']);
     expect(on('hartalika-teej').map(r => r.date)).toEqual(['2028-08-22']);
-    expect(on('hartalika-teej')[0].diagnostics).toContain('kshaya_previous_day');
+    expect(on('hartalika-teej')[0].diagnostics).not.toContain('kshaya_previous_day');
     expect(on('sankashti-chaturthi').map(r => r.date)).toContain('2028-08-08');
     expect(on('sankashti-chaturthi').map(r => r.date)).not.toContain('2028-08-09');
     // Dashami touches dawn on 16 August: Smartas keep that day, Vaishnavas the next (Hari Bhakti Vilasa).
