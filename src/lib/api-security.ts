@@ -1,4 +1,8 @@
 import { NextResponse } from "next/server";
+import { emitEvent } from "@/lib/monitoring/events";
+
+const RATE_LIMIT_RPC_ROUTE = "rpc:check_and_increment_rate_limit";
+const RATE_LIMIT_SLOW_MS = 300;
 
 type Bucket = {
   count: number;
@@ -84,6 +88,21 @@ export async function checkDurableRateLimit(
         p_limit: limit,
         p_window_seconds: Math.ceil(windowMs / 1000),
       });
+      const rpcMs = Date.now() - now;
+
+      if (error || rpcMs >= RATE_LIMIT_SLOW_MS) {
+        emitEvent({
+          severity: "P2",
+          domain: "app",
+          route: RATE_LIMIT_RPC_ROUTE,
+          latency_ms: rpcMs,
+          error_code: error ? "RATE_LIMIT_RPC_ERROR" : "RATE_LIMIT_RPC_SLOW",
+          error_message: error
+            ? "check_and_increment_rate_limit RPC failed"
+            : `Rate-limit RPC took ${rpcMs}ms (threshold ${RATE_LIMIT_SLOW_MS}ms)`,
+          context: { threshold_ms: RATE_LIMIT_SLOW_MS, failed: Boolean(error) },
+        });
+      }
 
       if (!error && data && typeof data === "object") {
         const allowed = Boolean(data.allowed);
