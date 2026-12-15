@@ -88,7 +88,9 @@ describe('LunarTithiSpanHandler — Multi-day cluster span resolution', () => {
 
       const navami = occs.find(o => o.slug === 'maha-navami');
       expect(navami).toBeDefined();
-      expect(navami!.date).toBe('2026-10-20');
+      // Dharmasindhu (2026-12-15): Navami begins about 10:50 on 19 October and holds the last three muhurtas
+      // of that day, so Maha Navami is the 19th and Dussehra stays on the 20th.
+      expect(navami!.date).toBe('2026-10-19');
 
       const dussehra = occs.find(o => o.slug === 'dussehra');
       expect(dussehra).toBeDefined();

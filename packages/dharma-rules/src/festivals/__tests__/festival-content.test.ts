@@ -7,6 +7,7 @@
 import { describe, it, expect } from 'vitest';
 import festivalContentJson from '../festival-content.json';
 import rulesJson from '../rules.json';
+import datedWithoutCard from '../dated-without-card.json';
 
 // Approved 2026-12-11 (docs/content-reviews/jain-festivals-2026-12-pilot.md). Only these fields are published;
 // every other field of these festivals stays withheld. Mirrors shoonaya-mobile __tests__/festival-batch1.test.ts.
@@ -25,6 +26,17 @@ const DEFERRED_WITHOUT_CONTENT = new Set([
   'mokshada-ekadashi',
   'vaikunta-ekadashi-dhanurmasa',
 ]);
+
+// Added 2026-12-15 from the books: each has a day rule but no card text has been written or reviewed. A card must not be
+// filled with drafts to satisfy this test (AGENTS.md section 3). The list may only shrink.
+const DATED_WITHOUT_CARD = new Set<string>(datedWithoutCard);
+
+// Approved 2026-12-13 (docs/content-reviews/ahoi-ashtami-2026-12.md). The reviewer approved these four fields only.
+// Do's, don'ts, puja items and mantra are left empty, never filled with drafts (AGENTS.md section 3).
+const AHOI_REVIEW_REF = 'docs/content-reviews/ahoi-ashtami-2026-12.md';
+const AHOI_REVIEWED_FIELDS: Record<string, string[]> = {
+  'ahoi-ashtami': ['name', 'tagline', 'significance', 'rituals'],
+};
 
 // Approved 2026-12-11 (docs/content-reviews/sikh-gurpurabs-2026-12.md). Same rule as the Jain pilot.
 // Mirrors shoonaya-mobile __tests__/festival-batch1.test.ts.
@@ -45,7 +57,9 @@ const NON_HINDU_BATCH2_REVIEWED_FIELDS: Record<string, string[]> = {
 };
 
 const reviewRefFor = (key: string) =>
-  JAIN_PILOT_REVIEWED_FIELDS[key]
+  AHOI_REVIEWED_FIELDS[key]
+    ? AHOI_REVIEW_REF
+    : JAIN_PILOT_REVIEWED_FIELDS[key]
     ? JAIN_PILOT_REVIEW_REF
     : SIKH_GURPURAB_REVIEWED_FIELDS[key]
       ? SIKH_GURPURAB_REVIEW_REF
@@ -57,14 +71,21 @@ describe('Single-Day Festival Content — Sourced Provenance & Zero Fabrication'
 
   it('1. has content for every rule except the listed deferred candidates', () => {
     const contentSlugs = new Set(data.festivals.map(f => f.definitionKey));
-    expect(data.festivals.length).toBe(125);
+    expect(data.festivals.length).toBe(126);
 
     for (const rule of rules) {
+      if (DATED_WITHOUT_CARD.has(rule.slug)) {
+        expect(contentSlugs.has(rule.slug), `${rule.slug} now has content: remove it from dated-without-card.json`).toBe(false);
+        continue;
+      }
       if (DEFERRED_WITHOUT_CONTENT.has(rule.slug)) {
         expect(rule.launch_status, `${rule.slug} has no content, so it must stay deferred`).toBe('deferred');
         continue;
       }
       expect(contentSlugs.has(rule.slug), `Missing content entry for rule "${rule.slug}" (${rule.display_name})`).toBe(true);
+    }
+    for (const slug of DATED_WITHOUT_CARD) {
+      expect(rules.some(rule => rule.slug === slug), `${slug} is no longer a rule: remove it from the list`).toBe(true);
     }
     for (const slug of DEFERRED_WITHOUT_CONTENT) {
       expect(rules.some(rule => rule.slug === slug), `${slug} is no longer a rule: remove it from the list`).toBe(true);
@@ -78,6 +99,7 @@ describe('Single-Day Festival Content — Sourced Provenance & Zero Fabrication'
         JAIN_PILOT_REVIEWED_FIELDS[f.definitionKey] ??
         SIKH_GURPURAB_REVIEWED_FIELDS[f.definitionKey] ??
         NON_HINDU_BATCH2_REVIEWED_FIELDS[f.definitionKey] ??
+        AHOI_REVIEWED_FIELDS[f.definitionKey] ??
         [];
       // A field rewritten from sources drops its old Hindi draft and is marked hi: 'pending' (checked below).
       const expectHi = (fieldName: string) => !jainReviewed.includes(fieldName);
@@ -93,10 +115,15 @@ describe('Single-Day Festival Content — Sourced Provenance & Zero Fabrication'
       expect(f.rituals?.value?.en?.length, `Expected at least 3 EN rituals for ${f.definitionKey}`).toBeGreaterThanOrEqual(3);
       if (expectHi('rituals')) expect(f.rituals?.value?.hi?.length, `Expected at least 3 HI rituals for ${f.definitionKey}`).toBeGreaterThanOrEqual(3);
 
-      expect(f.dos?.value?.en?.length, `Expected dos for ${f.definitionKey}`).toBeGreaterThanOrEqual(1);
-      expect(f.donts?.value?.en?.length, `Expected donts for ${f.definitionKey}`).toBeGreaterThanOrEqual(1);
+      if (AHOI_REVIEWED_FIELDS[f.definitionKey]) {
+        // No text or reviewer supplied these; they stay empty until one does.
+        expect([f.dos.value.en, f.donts.value.en, f.pujaItems.value.en], `${f.definitionKey} lists`).toEqual([[], [], []]);
+      } else {
+        expect(f.dos?.value?.en?.length, `Expected dos for ${f.definitionKey}`).toBeGreaterThanOrEqual(1);
+        expect(f.donts?.value?.en?.length, `Expected donts for ${f.definitionKey}`).toBeGreaterThanOrEqual(1);
 
-      expect(f.pujaItems?.value?.en?.length, `Expected >= 3 pujaItems for ${f.definitionKey}`).toBeGreaterThanOrEqual(3);
+        expect(f.pujaItems?.value?.en?.length, `Expected >= 3 pujaItems for ${f.definitionKey}`).toBeGreaterThanOrEqual(3);
+      }
 
       const isEkadashi = f.definitionKey.includes('ekadashi');
 
@@ -133,7 +160,7 @@ describe('Single-Day Festival Content — Sourced Provenance & Zero Fabrication'
   it('3. retains structurally complete mantra drafts, verified for Ekadashis and gated for others', () => {
     for (const f of data.festivals) {
       if (!f.mantra) {
-        expect(f.definitionKey, 'Only the explicitly teacher-guided Gupt Navratri card may omit a mantra').toBe('gupt-navratri-ashadha-begins');
+        expect(['gupt-navratri-ashadha-begins', 'ahoi-ashtami'], 'Only the teacher-guided Gupt Navratri card and Ahoi (no sourced mantra) may omit one').toContain(f.definitionKey);
         continue;
       }
       expect(f.mantra.sanskrit.length, `Mantra text too short for ${f.definitionKey}`).toBeGreaterThan(5);

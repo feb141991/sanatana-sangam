@@ -7,6 +7,8 @@ export {
   type PeriodWindow,
 } from './evaluator.js';
 
+export { bookDays, bookDayOn, type BookDay } from './book-days.js';
+
 export {
   type LocationInputWithTz,
   type PeriodType,
@@ -23,6 +25,9 @@ export {
   type HolikaDahanCondition,
   type RakshaBandhanCondition,
   type ViddhaCondition,
+  type BookRule,
+  type BookRuleId,
+  type BookDayCondition,
   type EvaluationReason,
   type ConditionEvaluationResult,
   type VariantEvaluationResult,

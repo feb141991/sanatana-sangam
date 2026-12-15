@@ -193,7 +193,8 @@
             "citation": {
               "type": "string"
             },
-            "date_selection": {
+            "book_rule": { "type": "object", "required": ["id"], "properties": { "id": { "type": "string" }, "month": { "type": "string" }, "tithis": { "type": "array", "items": { "type": "integer" } }, "adhika": { "type": "string" } } },
+          "date_selection": {
               "type": "object",
               "required": ["period", "mode"],
               "properties": {
@@ -262,6 +263,11 @@
         "minimum": 1,
         "maximum": 31,
         "description": "Day of the month in the Nanakshahi calendar"
+      },
+      "parent_reading": {
+        "type": "string",
+        "enum": ["calculated"],
+        "description": "A relative day that stays on its parent's calculated date although the parent follows a book rule."
       },
       "relative_base_slug": {
         "type": "string",
@@ -466,7 +472,9 @@
               "sayahna",
               "nishita",
               "moonrise",
-              "arunodaya"
+              "arunodaya",
+              "sunset_vedha",
+              "night_moonrise"
             ]
           },
           "mode": {
@@ -506,6 +514,28 @@
         "additionalProperties": false,
         "description": "Future explicit ritual-window declaration. Every rule using this declaration must also provide window_source."
       },
+      "book_rule": {
+        "type": "object",
+        "required": ["id"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "enum": ["navratri_start", "ram_navami", "vinayaka", "bhai_dooj", "janmashtami_smarta", "maha_navami", "vijaya_dashami", "evening_tithi", "naraka_chaturdashi", "lakshmi_puja", "full_day_else_later", "vasant_panchami", "holika_dahan", "spring_pratipada", "shivaratri", "later_sunrise", "saptami_shashthi", "pradosh", "sarva_pitru", "ekadashi_smarta", "ekadashi_vaishnava", "ekadashi_vaishnava_distinct", "makar_sankranti", "tithi_window", "purva_viddha", "shraddha", "ekadashi_parana", "first_daytime", "akshaya_tritiya", "savitri", "vyasa_purnima", "naga_panchami", "rath_yatra", "vamana", "ganga_dashahara", "champa_shashthi", "surya_shashthi", "patrika", "bhishma_panchaka", "shravana_dvadashi", "kapila_shashthi", "saraswati", "upakarma_rig", "upakarma_yajur", "mahadvadashi", "sankranti", "lunar_eclipse", "solar_eclipse"]
+          },
+          "month": { "type": "string" },
+          "tithis": { "type": "array", "items": { "type": "integer", "minimum": 1, "maximum": 30 } },
+          "adhika": { "type": "string", "enum": ["nija", "both"] },
+          "window": { "type": "string", "enum": ["forenoon", "midday", "afternoon", "evening", "pradosha", "arunodaya", "first_watch", "nishitha"] },
+          "both": { "type": "string", "enum": ["earlier", "later"] },
+          "neither": { "type": "string", "enum": ["earlier", "later", "none"] },
+          "tieSilent": { "type": "boolean" },
+          "rashi": { "type": "integer", "minimum": 0, "maximum": 11 },
+          "step": { "type": "string", "enum": ["avahan", "puja", "balidan", "visarjan"] },
+          "kind": { "type": "string", "enum": ["unmilani", "vyanjuli", "trisparsha", "pakshavardhini", "jaya", "vijaya", "jayanti", "papanashini"] }
+        },
+        "description": "Day rule read from the books (conditions/book-days.ts). When present it decides the date."
+      },
       "evaluator_conditions": {
         "type": "array",
         "items": {
@@ -529,6 +559,19 @@
           "additionalProperties": true
         },
         "description": "Conditions used only when no day in the window satisfies evaluator_conditions (the primary rule) and no day is a vrddhi candidate. Exactly one qualifying day is required; otherwise the occurrence stays unresolved."
+      },
+      "evaluator_alternative_date": {
+        "type": "object",
+        "properties": {
+          "label": { "type": "string", "minLength": 1 },
+          "note": { "type": "string", "minLength": 1 },
+          "conditions": { "type": "array", "items": { "type": "object", "required": ["type"], "additionalProperties": true }, "minItems": 1 },
+          "fallback_conditions": { "type": "array", "items": { "type": "object", "required": ["type"], "additionalProperties": true } },
+          "tie_break": { "type": "string", "enum": ["first_qualifying_day", "last_qualifying_day"] }
+        },
+        "required": ["label", "note", "conditions"],
+        "additionalProperties": false,
+        "description": "A second day some families keep. Attached to the occurrence as a reason, never a second row."
       },
       "evaluator_tie_break": {
         "type": "string",

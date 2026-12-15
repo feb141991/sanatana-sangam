@@ -2,7 +2,7 @@ import { CANONICAL_RULES, evaluatorVariantToRuleQualifier, ObservanceRule } from
 import { calculatePanchang, REFERENCE_LOCATION_UJJAIN } from '../panchang';
 import { computeAstronomy, getLunarMonth, getSunriseForDateStr, resolveVedicDayForInstant, offsetCivilDateStr, findSankrantisBetween, assignSankrantiToCivilDay, PROFILE_RULE, MONTH_NAMES, nextMonthIndex, type LocationInput } from '@sangam/panchang-engine';
 import { calculateOccurrencesWithEvaluator } from './materialize';
-import { evaluateCondition } from '@sangam/dharma-rules';
+import { bookDays, evaluateCondition } from '@sangam/dharma-rules';
 import { editionForDate, findMappedSidebarRow, mappedDateForEdition, regionalCalendarProvenanceFor, SGPC_EDITIONS, type RegionalCalendarDateResult } from './regional-calendar-provenance';
 
 // Coordinates of Ujjain - traditional meridian for Hindu calendar calculations
@@ -649,11 +649,26 @@ export const RecurringWeekdayHandler = {
 };
 
 /**
- * Handler for Nakshatra Based rules
+ * Handler for Nakshatra Based rules.
+ *
+ * The month that qualifies the star is either a lunar month (the default) or, when the rule names a
+ * `solar_month_profile`, a regional SOLAR month. Onam is the second kind: Thiruvonam (Shravana) in the
+ * Malayalam month Chingam. Testing it against a lunar month put it a month early in 8 of the 10 years
+ * 2027-2036, because lunar Shravana/Bhadrapada can hold that star while the Sun is still in Karka.
  */
 export const NakshatraBasedHandler = {
-  evaluate(rule: ObservanceRule, days: Array<{ dateStr: string; panchang: any }>): string[] {
-    if (!rule.lunar_masa_name || !rule.nakshatra_name) {
+  evaluate(
+    rule: ObservanceRule,
+    days: Array<{ dateStr: string; panchang: any }>,
+    location: LocationInput = DEFAULT_LOCATION,
+  ): string[] {
+    if (!rule.nakshatra_name) {
+      return [];
+    }
+    if (rule.solar_month_profile !== undefined && rule.solar_month_target_rashi !== undefined) {
+      return solarMonthNakshatraDates(rule, days, location);
+    }
+    if (!rule.lunar_masa_name) {
       return [];
     }
     const matchedDates: string[] = [];
@@ -668,6 +683,57 @@ export const NakshatraBasedHandler = {
     return matchedDates;
   }
 };
+
+/**
+ * One date for each occurrence of the rule's solar month inside `days`:
+ *  - the last day on which the star holds at sunrise (the later one when the month has it twice);
+ *  - if it holds at no sunrise in that month, the civil day in which it runs.
+ * The month starts by the profile's Sankranti day-assignment rule (unratified `[S]`, see solar-month).
+ */
+function solarMonthNakshatraDates(
+  rule: ObservanceRule,
+  days: Array<{ dateStr: string; panchang: any }>,
+  location: LocationInput,
+): string[] {
+  if (days.length === 0 || rule.solar_month_profile === undefined) return [];
+  const assignmentRule = PROFILE_RULE[rule.solar_month_profile];
+  const searchStart = new Date(Date.parse(`${days[0].dateStr}T00:00:00Z`) - 40 * 86_400_000);
+  const searchEnd = new Date(Date.parse(`${days[days.length - 1].dateStr}T00:00:00Z`) + 40 * 86_400_000);
+  const monthStarts = findSankrantisBetween(searchStart, searchEnd).map(s => ({
+    rashi: s.rashi,
+    start: assignSankrantiToCivilDay(s.at, assignmentRule, location).civilDate,
+  }));
+  const nakshatraAtSunrise = (dateStr: string) =>
+    Math.floor(computeAstronomy(getSunriseForDateStr(dateStr, location).sunrise!).moonSidereal / (360 / 27)) % 27;
+
+  const matches: string[] = [];
+  monthStarts.forEach((month, i) => {
+    if (month.rashi !== rule.solar_month_target_rashi) return;
+    const end = monthStarts[i + 1]?.start;
+    if (!end) return;
+    const inMonth = days.filter(d => d.dateStr >= month.start && d.dateStr < end);
+    const atSunrise = inMonth.filter(d => d.panchang.nakshatra === rule.nakshatra_name);
+    if (atSunrise.length > 0) {
+      matches.push(atSunrise[atSunrise.length - 1].dateStr);
+      return;
+    }
+    const target = NAKSHATRA_INDEX[rule.nakshatra_name!];
+    if (target === undefined) return;
+    for (const d of inMonth) {
+      const next = offsetCivilDateStr(d.dateStr, 1);
+      if (
+        nakshatraAtSunrise(d.dateStr) === (target + 26) % 27 &&
+        nakshatraAtSunrise(next) === (target + 1) % 27
+      ) {
+        matches.push(d.dateStr);
+      }
+    }
+  });
+  return matches;
+}
+
+// Index 0 = Ashwini. Only the stars a solar-month rule names need to be listed.
+const NAKSHATRA_INDEX: Record<string, number> = { Shravana: 21 };
 
 /**
  * Handler for Regional Calendar rules (e.g. Nanakshahi, etc.) - Defined for future expansion
@@ -961,7 +1027,7 @@ function buildOccurrencesMap(
     } else if (rule.rule_family === 'weekday_recurring') {
       occurrencesMap[rk] = RecurringWeekdayHandler.evaluate(rule, days);
     } else if (rule.rule_family === 'nakshatra_based') {
-      occurrencesMap[rk] = NakshatraBasedHandler.evaluate(rule, days);
+      occurrencesMap[rk] = NakshatraBasedHandler.evaluate(rule, days, location);
     } else if (rule.rule_family === 'regional_calendar') {
       occurrencesMap[rk] = NanakshahiHandler.evaluate(rule, year).map(result => result.date);
     } else if (rule.rule_family === 'solar_sankranti') {
@@ -1140,9 +1206,12 @@ export function calculateObservancesForYearMasaGated(
   }
   const corrected = calculateObservancesForYearCorrected(year, location);
   const legacy = calculateObservancesForYearLegacy(year, location);
+  // A vrat with a book day rule is dated by that rule, in the corrected map; the legacy hold-back ends for it.
+  const heldBack = (slug: string) =>
+    LEGACY_ONLY_PENDING_MUHURTA_EVALUATOR.has(slug) && !CANONICAL_RULES.some(r => r.slug === slug && r.book_rule);
   return [
-    ...corrected.filter(o => !LEGACY_ONLY_PENDING_MUHURTA_EVALUATOR.has(o.slug)),
-    ...legacy.filter(o => LEGACY_ONLY_PENDING_MUHURTA_EVALUATOR.has(o.slug)),
+    ...corrected.filter(o => !heldBack(o.slug)),
+    ...legacy.filter(o => heldBack(o.slug)),
   ];
 }
 
@@ -1433,6 +1502,9 @@ function buildOccurrencesMapCorrected(
   const days = precomputePanchangCorrectedForYear(year, location);
   // Keyed by ruleIdentityKey(rule) — same reasoning as buildOccurrencesMap.
   const occurrencesMap: Record<string, string[]> = {};
+  // What the family handler gives for a rule that now has a book day. Days of other traditions that hang off such a
+  // rule and declare parent_reading 'calculated' stay on it: a Hindu book does not move them.
+  const calculatedMap: Record<string, string[]> = {};
 
   // slug → ruleIdentityKey[] for relative-rule resolution (same as legacy path).
   const slugIndex = new Map<string, string[]>();
@@ -1489,7 +1561,7 @@ function buildOccurrencesMapCorrected(
     } else if (r.rule_family === 'weekday_recurring') {
       occurrencesMap[rk] = RecurringWeekdayHandler.evaluate(r, d);
     } else if (r.rule_family === 'nakshatra_based') {
-      occurrencesMap[rk] = NakshatraBasedHandler.evaluate(r, d);
+      occurrencesMap[rk] = NakshatraBasedHandler.evaluate(r, d, location);
     } else if (r.rule_family === 'regional_calendar') {
       occurrencesMap[rk] = NanakshahiHandler.evaluate(r, year).map(result => result.date);
     } else if (r.rule_family === 'solar_sankranti') {
@@ -1499,10 +1571,15 @@ function buildOccurrencesMapCorrected(
     } else if (r.rule_family === 'lunar_tithi_span') {
       const span = LunarTithiSpanHandler.resolveSpan(r, d, location);
       occurrencesMap[rk] = span.startDate ? [span.startDate] : [];
+      const bookStart = r.book_rule ? bookDays(r.book_rule, year, location).map(day => day.date) : null;
       if (r.sub_observances) {
         for (const sub of r.sub_observances) {
           if (gate && sub.launch_status === 'deferred') {
             occurrencesMap[sub.slug] = [];
+          } else if (sub.book_rule) {
+            occurrencesMap[sub.slug] = bookDays(sub.book_rule, year, location).map(day => day.date);
+          } else if (bookStart && sub.tithi === r.span_tithis?.[0]) {
+            occurrencesMap[sub.slug] = bookStart;
           } else {
             const subDate = span.subObservanceDates.get(sub.slug);
             occurrencesMap[sub.slug] = subDate ? [subDate] : [];
@@ -1512,6 +1589,10 @@ function buildOccurrencesMapCorrected(
       }
     } else {
       occurrencesMap[rk] = [];
+    }
+    if (r.book_rule) {
+      calculatedMap[rk] = occurrencesMap[rk];
+      occurrencesMap[rk] = bookDays(r.book_rule, year, location).map(day => day.date);
     }
   }
 
@@ -1528,13 +1609,15 @@ function buildOccurrencesMapCorrected(
       // sangha-day-loy-krathong, chintpurni-mata-sharad-navratri).
       if (gate && !isPublishableForYear(rule, year)) continue;
       if (rule.tradition === 'sikh' && rule.slug !== 'lohri') continue;
+      if (rule.book_rule) continue; // Its own book day was set in the first pass.
       if (rule.rule_family === 'relative_to_other_observance') {
         const baseSlug = rule.relation?.parent_slug ?? rule.relative_base_slug;
         const offset = rule.relation?.offset_days ?? rule.relative_offset_days ?? 0;
         if (!baseSlug) continue;
 
         const baseKeys = slugIndex.get(baseSlug) ?? [];
-        const baseDates = [...new Set(baseKeys.flatMap(k => occurrencesMap[k] ?? []))];
+        const calculated = rule.parent_reading === 'calculated';
+        const baseDates = [...new Set(baseKeys.flatMap(k => (calculated ? calculatedMap[k] : undefined) ?? occurrencesMap[k] ?? []))];
         const resolvedDates: string[] = [];
 
         for (const baseDate of baseDates) {

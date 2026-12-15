@@ -2,15 +2,23 @@ import { describe, expect, it } from 'vitest';
 import rules from '../../../packages/dharma-rules/src/festivals/rules.json';
 import festivalContent from '../../../packages/dharma-rules/src/festivals/festival-content.json';
 import { FESTIVAL_STORIES, getFestivalStory } from '../festival-stories';
+// Rules added 2026-12-15 from the books: no card and no story yet, and none may borrow another festival's.
+import datedWithoutCard from '../../../packages/dharma-rules/src/festivals/dated-without-card.json';
 
 describe('festival story coverage and claim boundaries', () => {
   it('resolves launch-included stories and keeps source-pending narratives withheld', () => {
     // Radha Ashtami is calendar-visible while its narrative remains pending
     // source review. Keep that gate closed rather than invent story content.
     const pendingStorySlugs = new Set(['radha-ashtami']);
+    // Ahoi Ashtami has a reviewed card but no story: no katha was found in a text or approved
+    // (docs/content-reviews/ahoi-ashtami-2026-12.md). It must not borrow another festival's story.
+    const noStorySlugs = new Set(['ahoi-ashtami']);
+    for (const slug of noStorySlugs) {
+      expect(getFestivalStory(slug, 'Ahoi Ashtami')).toBeNull();
+    }
     const missing = rules
       .filter((rule) => rule.launch_status === 'included')
-      .filter((rule) => !pendingStorySlugs.has(rule.slug))
+      .filter((rule) => !pendingStorySlugs.has(rule.slug) && !noStorySlugs.has(rule.slug) && !datedWithoutCard.includes(rule.slug))
       .filter((rule) => !getFestivalStory(rule.slug, rule.display_name))
       .map((rule) => rule.slug);
 

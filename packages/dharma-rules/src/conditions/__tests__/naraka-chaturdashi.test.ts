@@ -146,7 +146,8 @@ describe('Naraka Chaturdashi — Prompt 1 Remediation Suite', () => {
     // Production calculation filters launch_status === 'included'
     const includedRules = (rules as any[]).filter(r => r.launch_status === 'included');
     expect(includedRules.filter(r => r.slug === 'naraka-chaturdashi')).toHaveLength(1);
-    expect((rules as any[]).find(r => r.slug === 'mahalaya-amavasya')?.launch_status).toBe('deferred');
+    // Switched on 2026-12-15 at the founder's request (Sarva Pitru Amavasya, the book's afternoon rule).
+    expect((rules as any[]).find(r => r.slug === 'mahalaya-amavasya')?.launch_status).toBe('included');
   });
 
   /**

@@ -160,14 +160,6 @@
     "corrected_month_system": "amanta"
   },
   {
-    "slug": "onam",
-    "display_name": "Onam",
-    "legacy_lunar_masa_name": "Ashadha",
-    "corrected_lunar_masa_name": "Bhadrapada",
-    "adhika_policy": "nija",
-    "corrected_month_system": "amanta"
-  },
-  {
     "slug": "hartalika-teej",
     "display_name": "Hartalika Teej",
     "legacy_lunar_masa_name": "Ashadha",

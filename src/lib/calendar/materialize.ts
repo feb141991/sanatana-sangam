@@ -2,6 +2,7 @@ import { calculateObservancesForYear, RULE_ENGINE_VERSION, USE_CONDITION_EVALUAT
 import { openBatch, closeBatch, buildSeriesInstanceKey, retireObsoleteBatchesForCompleteFamily, canonicalMaterializationIdentityKey, currentMaterializationProvenance } from './materialisation-batch';
 import {
   evaluateVariant,
+  type BookRule,
   type EvaluationReason,
   type RuleCondition,
   type SourceReference,
@@ -148,6 +149,8 @@ function resolveCanonicalEvaluatorVariant(
     rule.variant_key === variant.variantId,
   ) ?? (variant.variantId === 'smarta'
     ? candidates.find((rule) => rule.sampradaya?.startsWith('smarta'))
+    : undefined) ?? (variant.variantId === 'standard'
+    ? candidates.find((rule) => !rule.variant_key && !rule.sampradaya)
     : undefined) ?? (candidates.length === 1 ? candidates[0] : undefined);
 }
 
@@ -155,11 +158,19 @@ function resolveEvaluatorConditions(
   eRule: EvaluatorRuleDefinition,
   variant: EvaluatorVariantDefinition,
 ): RuleCondition[] {
-  const conditions = resolveCanonicalEvaluatorVariant(eRule, variant)?.evaluator_conditions ?? variant.conditions;
+  const canonical = resolveCanonicalEvaluatorVariant(eRule, variant);
+  if (canonical?.book_rule) return [{ type: 'book_day', rule: canonical.book_rule }];
+  const conditions = canonical?.evaluator_conditions ?? variant.conditions;
   if (!conditions) {
     throw new Error(`Missing evaluator_conditions for ${eRule.slug}/${variant.variantId}`);
   }
   return conditions;
+}
+
+/** The book a day rule was read from, for rows dated by it. */
+function bookSourceRefs(rule: BookRule): SourceReference[] {
+  const sourceName = rule.id.startsWith('ekadashi_vaishnava') ? 'Hari Bhakti Vilasa' : 'Dharmasindhu';
+  return [{ sourceName, tier: 2, copyrightStatus: 'public_domain', usagePermitted: 'academic_citation' }];
 }
 
 export const EVALUATOR_RULES: EvaluatorRuleDefinition[] = [
@@ -233,6 +244,33 @@ export const EVALUATOR_RULES: EvaluatorRuleDefinition[] = [
           // Founder decision 2026-11-26: Ashtami at sunrise decides; Rohini is only the vrddhi preference
           // (rules.json evaluator_vrddhi_preference), never a gate that pushes the vrata onto Navami.
           { type: 'tithi_presence', tithi: 8, period: 'sunrise', mode: 'at' },
+        ],
+      },
+    ],
+  },
+  {
+    // Moonrise of the night (Dharma Sindhu karma-kala; rite time from Narada Purana). Conditions and the
+    // family-custom alternative date live in rules.json.
+    slug: 'ahoi-ashtami',
+    windowDays: 15,
+    variants: [
+      {
+        variantId: 'standard',
+        spiritualTradition: null,
+        isPrimary: true,
+        sourceRefs: [
+          {
+            sourceName: 'Dharma Sindhu',
+            tier: 2,
+            copyrightStatus: 'public_domain',
+            usagePermitted: 'academic_citation',
+            pageOrSection: 'General rule: the tithi present when the rite is done (the text does not name Ahoi)'
+          }
+        ],
+        conditions: [
+          { type: 'lunar_month', value: 'Ashwin', monthSystem: 'amanta' },
+          { type: 'paksha', value: 'krishna' },
+          { type: 'tithi_presence', tithi: 8, period: 'night_moonrise', mode: 'at' },
         ],
       },
     ],
@@ -773,17 +811,23 @@ export function calculateOccurrencesWithEvaluator(
         const key = qualifier ? `${candidate.slug}::${qualifier}` : candidate.slug;
         return key === occ.ruleKey;
       });
+      // A Vaishnava Ekadashi row exists only when its day differs from the Smarta one, a day or two earlier.
+      const isVaishnavaDay = rule?.book_rule?.id === 'ekadashi_vaishnava_distinct';
+      const smartaDate = isVaishnavaDay
+        ? baseline.find(item => item.slug === occ.slug && item.ruleKey !== occ.ruleKey &&
+            item.date >= offsetDateStr(occ.date, -2) && item.date <= offsetDateStr(occ.date, 2))?.date
+        : undefined;
       finalOccurrences.push({
         slug: occ.slug,
         date: occ.date,
         year: occ.year,
-        // No variants for this rule, so the occurrence is its own instance.
-        instance_anchor: occ.date,
+        // A rule with no variants is its own instance; a Vaishnava day is a reading of the Smarta one.
+        instance_anchor: smartaDate ?? occ.date,
         recurring: occ.recurring,
         occurrencePolicy: occ.occurrencePolicy,
         variant_key: rule?.variant_key ?? rule?.sampradaya ?? 'legacy-default',
         spiritual_tradition: rule?.spiritual_tradition ?? null,
-        is_primary_variant: true,
+        is_primary_variant: !isVaishnavaDay,
         reasons: null,
         diagnostics: null,
       });
@@ -879,6 +923,32 @@ export function calculateOccurrencesWithEvaluator(
           },
         });
 
+        const alternative = canonicalVariant?.evaluator_alternative_date;
+        if (match && alternative) {
+          const windowDates = Array.from({ length: windowSize * 2 + 1 }, (_, i) => offsetDateStr(candidate.date, i - windowSize));
+          const days = windowDates.map(date => ({ date, res: evaluateWith(alternative.conditions, date) }))
+            .filter(day => day.res.qualified === true)
+            .map(day => ({ date: day.date, reasoning: day.res.reasons, diagnostics: day.res.diagnostics }));
+          const other = selectEvaluatorMatch({
+            qualified: days.filter(day => !day.diagnostics.includes('vrddhi_tithi')),
+            vrddhiDates: days.filter(day => day.diagnostics.includes('vrddhi_tithi')),
+            fallbackConditions: alternative.fallback_conditions,
+            tieBreak: alternative.tie_break,
+            windowDates,
+            evaluate: (ruleConditions, checkDate) => {
+              const res = evaluateWith(ruleConditions, checkDate);
+              return { qualified: res.qualified, reasoning: res.reasons, diagnostics: res.diagnostics };
+            },
+          });
+          if (other && other.date !== match.date) {
+            match.reasoning = [...match.reasoning, {
+              code: 'alternative_date',
+              text: alternative.note,
+              details: { date: other.date, label: alternative.label },
+            }];
+          }
+        }
+
         if (match) {
           finalOccurrences.push({
             slug: eRule.slug,
@@ -896,7 +966,7 @@ export function calculateOccurrencesWithEvaluator(
             is_primary_variant: variant.isPrimary,
             reasons: match.reasoning,
             diagnostics: match.diagnostics,
-            source_refs: variant.sourceRefs ?? [],
+            source_refs: canonicalVariant?.book_rule ? bookSourceRefs(canonicalVariant.book_rule) : variant.sourceRefs ?? [],
           });
         } else {
           let ambiguity_type: ReviewQueueAmbiguityType;
@@ -945,8 +1015,18 @@ export function calculateOccurrencesWithEvaluator(
     const rule = CANONICAL_RULES.find(r => r.slug === occ.slug);
     if (rule && rule.rule_family === 'relative_to_other_observance') {
       const baseSlug = rule.relation?.parent_slug ?? rule.relative_base_slug;
-      if (baseSlug) {
-        const baseOccs = finalOccurrences.filter(o => o.slug === baseSlug);
+      const baseOccs = baseSlug ? finalOccurrences.filter(o => o.slug === baseSlug) : [];
+      if (rule.book_rule || rule.parent_reading === 'calculated') {
+        // It has its own date already; it only takes the parent's variant identity.
+        const parent = baseOccs[0];
+        resolvedOccurrences.push(parent ? {
+          ...occ,
+          variant_key: parent.variant_key,
+          spiritual_tradition: parent.spiritual_tradition,
+          is_primary_variant: parent.is_primary_variant,
+          source_refs: rule.book_rule && rule.tradition === 'hindu' ? bookSourceRefs(rule.book_rule) : parent.source_refs ?? [],
+        } : occ);
+      } else if (baseSlug) {
         for (const baseOcc of baseOccs) {
           const bd = new Date(baseOcc.date + 'T00:00:00Z');
         const offset = rule.relation?.offset_days ?? rule.relative_offset_days ?? 0;

@@ -126,12 +126,18 @@ describe('Sharad and Chaitra Navratri (span handler)', () => {
 });
 
 describe('rules that set the policy are the ones this change names', () => {
-  it('leaves only the previously active Ekadashi policies enabled', () => {
+  // 2026-12-13: ahoi-ashtami, shani-jayanti and vivah-panchami are new to the calculation, so no published
+  // behaviour changes. Without the policy a tithi that reaches no sunrise would be dated to the next day,
+  // which does not have that tithi at all.
+  it('leaves only the previously active Ekadashi policies and the three new rules enabled', () => {
     const withPolicy = CANONICAL_RULES
       .filter((r) => r.corrected_skipped_tithi_policy === 'previous_day' || r.skipped_tithi_policy === 'previous_day')
       .map((r) => r.slug);
     expect([...new Set(withPolicy)].sort()).toEqual([
+      'ahoi-ashtami',
       'devutthana-ekadashi',
+      'shani-jayanti',
+      'vivah-panchami',
       'yogini-ekadashi',
     ]);
   });

@@ -3359,6 +3359,145 @@
       }
     },
     {
+      "definitionKey": "ahoi-ashtami",
+      "emoji": "🌟",
+      "tradition": "hindu",
+      "name": {
+        "value": {
+          "en": "Ahoi Ashtami"
+        },
+        "status": "council_reviewed_editorial",
+        "sourceRefs": [
+          {
+            "sourceName": "Narada Purana, Purva Bhaga",
+            "url": "https://sa.wikisource.org/wiki/नारदपुराणम्-_पूर्वार्धः/अध्यायः_११७",
+            "pageOrSection": "Adhyaya 117, verses 78-80",
+            "tier": 2,
+            "scholarNotes": "The text calls the vrat Karaka; it does not use the name Ahoi. Read in one online transcription, not checked against a printed edition.",
+            "copyrightStatus": "public_domain",
+            "usagePermitted": "public_domain"
+          }
+        ],
+        "applicability": {
+          "universal": true
+        },
+        "reviewRef": "docs/content-reviews/ahoi-ashtami-2026-12.md",
+        "translationStatus": {
+          "en": "source",
+          "hi": "pending"
+        }
+      },
+      "tagline": {
+        "value": {
+          "en": "A mother's fast on the dark eighth of Kartik"
+        },
+        "status": "council_reviewed_editorial",
+        "sourceRefs": [
+          {
+            "sourceName": "Narada Purana, Purva Bhaga",
+            "url": "https://sa.wikisource.org/wiki/नारदपुराणम्-_पूर्वार्धः/अध्यायः_११७",
+            "pageOrSection": "Adhyaya 117, verses 78-80",
+            "tier": 2,
+            "scholarNotes": "The text calls the vrat Karaka; it does not use the name Ahoi. Read in one online transcription, not checked against a printed edition.",
+            "copyrightStatus": "public_domain",
+            "usagePermitted": "public_domain"
+          }
+        ],
+        "applicability": {
+          "universal": true
+        },
+        "reviewRef": "docs/content-reviews/ahoi-ashtami-2026-12.md",
+        "translationStatus": {
+          "en": "source",
+          "hi": "pending"
+        }
+      },
+      "significance": {
+        "value": {
+          "en": "On the eighth day of the dark fortnight of Kartik the Narada Purana teaches a vrat, called Karaka, with worship of Shiva and Uma and an offering at moonrise, for a son. Families keep this day as Ahoi Ashtami; the name and its customs come from family tradition."
+        },
+        "status": "council_reviewed_editorial",
+        "sourceRefs": [
+          {
+            "sourceName": "Narada Purana, Purva Bhaga",
+            "url": "https://sa.wikisource.org/wiki/नारदपुराणम्-_पूर्वार्धः/अध्यायः_११७",
+            "pageOrSection": "Adhyaya 117, verses 78-80",
+            "tier": 2,
+            "scholarNotes": "The text calls the vrat Karaka; it does not use the name Ahoi. Read in one online transcription, not checked against a printed edition.",
+            "copyrightStatus": "public_domain",
+            "usagePermitted": "public_domain"
+          }
+        ],
+        "applicability": {
+          "universal": true
+        },
+        "reviewRef": "docs/content-reviews/ahoi-ashtami-2026-12.md",
+        "translationStatus": {
+          "en": "source",
+          "hi": "pending"
+        }
+      },
+      "rituals": {
+        "value": {
+          "en": [
+            "Keep the vrat",
+            "Worship Shiva with Uma",
+            "Offer arghya at moonrise"
+          ]
+        },
+        "status": "council_reviewed_editorial",
+        "sourceRefs": [
+          {
+            "sourceName": "Narada Purana, Purva Bhaga",
+            "url": "https://sa.wikisource.org/wiki/नारदपुराणम्-_पूर्वार्धः/अध्यायः_११७",
+            "pageOrSection": "Adhyaya 117, verses 78-80",
+            "tier": 2,
+            "scholarNotes": "The text calls the vrat Karaka; it does not use the name Ahoi. Read in one online transcription, not checked against a printed edition.",
+            "copyrightStatus": "public_domain",
+            "usagePermitted": "public_domain"
+          }
+        ],
+        "applicability": {
+          "universal": true
+        },
+        "reviewRef": "docs/content-reviews/ahoi-ashtami-2026-12.md",
+        "translationStatus": {
+          "en": "source",
+          "hi": "pending"
+        }
+      },
+      "dos": {
+        "value": {
+          "en": []
+        },
+        "status": "pending_source",
+        "sourceRefs": [],
+        "applicability": {
+          "universal": true
+        }
+      },
+      "donts": {
+        "value": {
+          "en": []
+        },
+        "status": "pending_source",
+        "sourceRefs": [],
+        "applicability": {
+          "universal": true
+        }
+      },
+      "pujaItems": {
+        "value": {
+          "en": []
+        },
+        "status": "pending_source",
+        "sourceRefs": [],
+        "applicability": {
+          "universal": true
+        }
+      }
+    },
+    {
       "definitionKey": "gita-jayanti",
       "emoji": "📖",
       "tradition": "hindu",

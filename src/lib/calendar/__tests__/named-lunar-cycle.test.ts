@@ -34,7 +34,8 @@ describe('explicit named lunar-cycle cardinality', () => {
 
   // Regression snapshots of existing rule candidates, NOT external date-authority fixtures.
   it.each([
-    [2025, 'pausha-putrada-ekadashi', ['2025-01-10', '2025-12-31']],
+    // The December 2025 instance has two days since 2026-12-15: Smarta 30th, Vaishnava 31st.
+    [2025, 'pausha-putrada-ekadashi', ['2025-01-10', '2025-12-30', '2025-12-31']],
     [2027, 'saphala-ekadashi', ['2027-01-03', '2027-12-23']],
     [2028, 'pausha-putrada-ekadashi', ['2028-01-08', '2028-12-27']],
     [2032, 'saphala-ekadashi', ['2032-01-09', '2032-12-28']],

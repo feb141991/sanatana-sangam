@@ -1,19 +1,14 @@
 import rulesJson from '../../../packages/dharma-rules/src/festivals/rules.json';
 import contentJson from '../../../packages/dharma-rules/src/festivals/festival-content.json';
 
-export const EXTERNALLY_CURATED_SLUGS = [
-  'shani-jayanti',
-  'vat-savitri-amavasya',
-  'vat-savitri-purnima',
-  'nag-panchami',
-  'guru-purnima',
-  'vivah-panchami',
-  'gupt-navratri-ashadha-begins',
-  'gupt-navratri-magha-begins',
-  'jagannath-rath-yatra',
-] as const;
+/**
+ * Observances whose date a person enters by hand. Empty since 2026-12-15: Vat Savitri (both forms), Nag Panchami,
+ * Guru Purnima, both Gupt Navratris and Rath Yatra are now computed from the books' day rules (their rules.json
+ * entries carry book_rule). Dates already entered by hand stay as they are; the engine does not overwrite them.
+ */
+export const EXTERNALLY_CURATED_SLUGS: readonly string[] = [];
 
-export type ExternallyCuratedSlug = typeof EXTERNALLY_CURATED_SLUGS[number];
+export type ExternallyCuratedSlug = string;
 
 export const EXTERNALLY_CURATED_SET = new Set<string>(EXTERNALLY_CURATED_SLUGS);
 export const UJJAIN_REFERENCE = {

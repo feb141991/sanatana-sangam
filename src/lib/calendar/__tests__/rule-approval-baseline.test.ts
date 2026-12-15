@@ -53,6 +53,22 @@ import { calculateObservancesForYear } from '../engine';
  * all four remain deferred, the blocked set is unchanged, and included/missing-
  * citation counts remain 116/96. No rule, date, source or approval is altered.
  *
+ * Updated 2026-12-13 (founder asked for engine rules): shani-jayanti and vivah-panchami moved from
+ * externally_curated (10->8) to computed and included; ahoi-ashtami added (total_rules 131->132).
+ * implicitDefault 120->123, included 116->119, missing-citation 96->97 (shani-jayanti is a custom date with
+ * no text to cite; vivah-panchami cites Mithila Varsha Kritya and ahoi-ashtami cites Narada Purana 1.117 for
+ * the vrat, not for its day). None is council ratified.
+ *
+ * Updated 2026-12-15 (books decide the dates): 23 Vaishnava Ekadashi variant rules added (22 named and the
+ * recurring one, total_rules 132->155), each computed and included: implicitDefault 123->146, included
+ * 119->142, missing-citation 97->120. Their source is Hari Bhakti Vilasa; none is pandit reviewed.
+ *
+ * Updated 2026-12-15 (occasions the books date): the seven rules that were entered by hand are computed and
+ * included (externally_curated 8->1, only pavarana-end-of-vassa left), Sarva Pitru is switched on, and 74 rules
+ * were added (total_rules 155->229): implicitDefault 146->227, included 142->223, missing-citation 120->201.
+ * Their day rules are readings of Dharmasindhu (the Mahadvadashis of Hari Bhakti Vilasa); none is pandit
+ * reviewed and none of the new ones has card text.
+ *
  * These numbers are expected to CHANGE as scholar/product work classifies
  * more rules and sources more citations -- a change here is real progress
  * or a real regression, not drift to silently absorb. When this test goes
@@ -71,30 +87,18 @@ describe('rule approval / source-evidence baseline (tripwire, not a content gate
     }
     expect(counts).toEqual({
       explicit: 0,
-      implicitDefault: 120,
+      implicitDefault: 227,
       requiresTraditionProfile: 1,
-      externallyCurated: 10,
+      externallyCurated: 1,
     });
   });
 
-  it('the blocked rules are exactly kathina, pavarana-end-of-vassa, and the 9 externally curated annual authority observances', () => {
+  it('the blocked rules are exactly kathina and pavarana-end-of-vassa', () => {
     const blocked = CANONICAL_RULES
       .filter((r) => r.derivability === 'requires_tradition_profile' || r.derivability === 'externally_curated')
       .map((r) => r.slug)
       .sort();
-    expect(blocked).toEqual([
-      'gupt-navratri-ashadha-begins',
-      'gupt-navratri-magha-begins',
-      'guru-purnima',
-      'jagannath-rath-yatra',
-      'kathina',
-      'nag-panchami',
-      'pavarana-end-of-vassa',
-      'shani-jayanti',
-      'vat-savitri-amavasya',
-      'vat-savitri-purnima',
-      'vivah-panchami',
-    ]);
+    expect(blocked).toEqual(['kathina', 'pavarana-end-of-vassa']);
   });
 
   // Behavioral proof, not just a data check: the derivability gate
@@ -109,19 +113,7 @@ describe('rule approval / source-evidence baseline (tripwire, not a content gate
   // full-year integration test uses.
   it('the blocked rules never appear in calculateObservancesForYear output (fail-closed, both directions)', () => {
     const occurrences2026 = calculateObservancesForYear(2026);
-    const blockedSlugs = new Set([
-      'gupt-navratri-ashadha-begins',
-      'gupt-navratri-magha-begins',
-      'guru-purnima',
-      'jagannath-rath-yatra',
-      'kathina',
-      'nag-panchami',
-      'pavarana-end-of-vassa',
-      'shani-jayanti',
-      'vat-savitri-amavasya',
-      'vat-savitri-purnima',
-      'vivah-panchami',
-    ]);
+    const blockedSlugs = new Set(['kathina', 'pavarana-end-of-vassa']);
     for (const occ of occurrences2026) {
       expect(blockedSlugs.has(occ.slug)).toBe(false);
     }
@@ -135,7 +127,7 @@ describe('rule approval / source-evidence baseline (tripwire, not a content gate
   it('included rules missing a citation', () => {
     const included = CANONICAL_RULES.filter((r) => r.launch_status === 'included');
     const missing = included.filter((r) => !r.citation);
-    expect(included.length).toBe(116);
-    expect(missing.length).toBe(96);
+    expect(included.length).toBe(223);
+    expect(missing.length).toBe(201);
   });
 });
