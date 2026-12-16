@@ -14,6 +14,7 @@ Updated by the `shoonaya-knowledge-curator` agent.
 
 ## Key Documents
 
+- [Follow the books for day rules](decisions/follow-the-books-for-day-rules.md) — Which day, time or form a rite follows is answered by the text (Dharmasindhu first), recorded as proposed, not put to the founder each time
 - [Reviewed branch publication boundaries](decisions/reviewed-branch-publication-boundaries.md) — Samagri/source withholding, isolated calendar proposals and current-shell Kanu integration
 
 ### Architecture
