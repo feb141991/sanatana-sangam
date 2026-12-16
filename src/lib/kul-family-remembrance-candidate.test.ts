@@ -57,6 +57,7 @@ function gregorianEvent(overrides: Partial<FamilyRemembranceEvent> = {}): Family
     tithi: null,
     month_system: null,
     masa_is_adhika: false,
+    tithi_resolution: 'sunrise',
     member_remembrance_generation: 2,
     ...overrides,
   };
@@ -258,6 +259,33 @@ describe('KUL family remembrance candidate producer', () => {
     expect(result.candidates).toHaveLength(1);
     const metadata = result.candidates[0]!.metadata as Record<string, unknown>;
     expect(metadata.family_calendar_dates).toContain(date);
+  });
+
+  it('dates a remembrance saved under the afternoon rule by that rule, and an older sunrise row by sunrise', () => {
+    // Chaitra Shukla Dashami 2027 at Ujjain: the afternoon has it on 15 April, sunrise on 16 April.
+    const build = (tithi_resolution: 'sunrise' | 'afternoon') => buildFamilyRemembranceCandidates({
+      profiles: [profile()],
+      memberships: [membership()],
+      calendars: [calendar()],
+      events: [gregorianEvent({ date_system: 'tithi', masa: 1, paksha: 'shukla', tithi: 10, month_system: 'amanta', tithi_resolution })],
+      deceasedMemberIds: deceased(),
+      now: new Date('2027-04-01T00:00:00.000Z'),
+    });
+    expect(build('afternoon').candidates.map((candidate) => candidate.local_date)).toEqual(['2027-04-15']);
+    expect(build('sunrise').candidates.map((candidate) => candidate.local_date)).toEqual(['2027-04-16']);
+  });
+
+  it('reminds for an afternoon remembrance on a tithi no sunrise carries', () => {
+    const result = buildFamilyRemembranceCandidates({
+      profiles: [profile()],
+      memberships: [membership()],
+      calendars: [calendar()],
+      events: [gregorianEvent({ date_system: 'tithi', masa: 6, paksha: 'krishna', tithi: 6, month_system: 'amanta', tithi_resolution: 'afternoon' })],
+      deceasedMemberIds: deceased(),
+      now: new Date('2027-09-01T00:00:00.000Z'),
+    });
+    expect(result.unresolvedCount).toBe(0);
+    expect(result.candidates.map((candidate) => candidate.local_date)).toEqual(['2027-09-21']);
   });
 
   it('fails closed when the KUL location cannot calculate a tithi', () => {

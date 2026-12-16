@@ -8,6 +8,7 @@ export {
 } from './evaluator.js';
 
 export { bookDays, bookDayOn, type BookDay } from './book-days.js';
+export { nextAnnualShraddhaDate, type TithiAnniversary } from './annual-shraddha.js';
 
 export {
   type LocationInputWithTz,

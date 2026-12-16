@@ -9,6 +9,7 @@ import {
   resolveNextKulTithiDates,
   validateKulCalendarTimezone,
   type KulTithiRequest,
+  type KulTithiRule,
 } from './native-kul-tithi';
 
 const DEFAULT_REMINDER_TIME = '09:00';
@@ -48,6 +49,8 @@ export type FamilyRemembranceEvent = {
   tithi: number | null;
   month_system: 'amanta' | 'purnimanta' | null;
   masa_is_adhika: boolean;
+  /** The rule the row was saved under; its date is found the same way it was found then. */
+  tithi_resolution: KulTithiRule;
   member_remembrance_generation: number;
 };
 
@@ -77,6 +80,7 @@ function eventTithiRequest(event: FamilyRemembranceEvent): KulTithiRequest | nul
     event.tithi === null || event.month_system === null
   ) return null;
   return {
+    rule: event.tithi_resolution,
     masa: event.masa,
     paksha: event.paksha,
     tithi: event.tithi,
@@ -122,8 +126,8 @@ function planLocalReminder(
 
 /**
  * Builds at most one privacy-safe reminder per user and local date. Each event
- * is resolved against its own KUL reference; tithis use the existing sunrise
- * calculation and are never described as a ritual muhurta.
+ * is resolved against its own KUL reference; a tithi date uses the rule its row
+ * was saved under (afternoon or sunrise) and is never described as a ritual muhurta.
  */
 export function buildFamilyRemembranceCandidates(input: {
   profiles: FamilyRemembranceProfile[];

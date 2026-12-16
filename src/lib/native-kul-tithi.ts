@@ -7,8 +7,21 @@ import {
   type LocationInput,
   type MonthSystem,
 } from "@sangam/panchang-engine";
+import { nextAnnualShraddhaDate } from "@sangam/dharma-rules";
+
+/**
+ * Which time of day fixes a family's lunar date, stored on the row as `tithi_resolution`.
+ * `afternoon`: a death anniversary, the yearly shraddha in its normal (Parvana) form, by the Dharmasindhu (proposed
+ * reading, not checked by a pandit). `sunrise`: every other family date, and rows saved before 2026-12-16.
+ */
+export type KulTithiRule = "sunrise" | "afternoon";
+
+export function kulTithiRuleFor(eventType: string): KulTithiRule {
+  return eventType === "death_anniversary" ? "afternoon" : "sunrise";
+}
 
 export type KulTithiRequest = {
+  rule: KulTithiRule;
   masa: number;
   paksha: "shukla" | "krishna";
   tithi: number;
@@ -42,6 +55,7 @@ const PAKSHA_TITHI_NAMES = [
 
 function requestKey(request: KulTithiRequest): string {
   return [
+    request.rule,
     request.masa,
     request.paksha,
     request.tithi,
@@ -77,13 +91,31 @@ export function resolveNextKulTithiDates(
       !Number.isInteger(request.masa) || request.masa < 1 || request.masa > 12 ||
       !Number.isInteger(request.tithi) || request.tithi < 1 || request.tithi > 15 ||
       (request.paksha !== "shukla" && request.paksha !== "krishna") ||
-      (request.monthSystem !== "amanta" && request.monthSystem !== "purnimanta")
+      (request.monthSystem !== "amanta" && request.monthSystem !== "purnimanta") ||
+      (request.rule !== "sunrise" && request.rule !== "afternoon")
     ) continue;
     unique.set(requestKey(request), request);
   }
 
-  const unresolved = new Set(unique.keys());
+  const unresolved = new Set<string>();
   const datesByKey = new Map<string, string>();
+  for (const [key, request] of unique) {
+    if (request.rule === "sunrise") {
+      unresolved.add(key);
+      continue;
+    }
+    const day = nextAnnualShraddhaDate(
+      {
+        tithi: request.paksha === "shukla" ? request.tithi : 15 + request.tithi,
+        masa: request.masa,
+        adhika: request.masaIsAdhika,
+        monthSystem: request.monthSystem,
+      },
+      fromDate,
+      location,
+    );
+    if (day) datesByKey.set(key, day.date);
+  }
   let civilDate = fromDate;
 
   // Resolve all due family dates in one bounded pass so a KUL with many dates
@@ -142,6 +174,13 @@ export function resolveNextKulTithiDates(
 
 export function kulTithiRequestKey(request: KulTithiRequest): string {
   return requestKey(request);
+}
+
+/** Why no date came out, said for the person saving it. It names the cause and never blames their location. */
+export function kulTithiUnresolvedMessage(request: KulTithiRequest): string {
+  if (request.masaIsAdhika) return "This Adhika month does not come in the next 400 days, so this date cannot be set yet.";
+  if (request.rule === "sunrise") return "No sunrise falls on this tithi in the next 400 days, so this date cannot be set.";
+  return "This tithi could not be resolved for the next 400 days.";
 }
 
 export function resolveKulRecurringGregorianDate(

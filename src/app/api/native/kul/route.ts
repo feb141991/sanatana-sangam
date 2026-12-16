@@ -14,6 +14,7 @@ import {
   kulTithiRequestKey,
   resolveKulRecurringGregorianDate,
   resolveNextKulTithiDates,
+  type KulTithiRule,
   type KulTithiRequest,
 } from "@/lib/native-kul-tithi";
 
@@ -98,7 +99,7 @@ type EventRow = {
   tithi: number | null;
   month_system: "amanta" | "purnimanta" | null;
   masa_is_adhika: boolean;
-  tithi_resolution: "sunrise";
+  tithi_resolution: KulTithiRule;
 };
 type KulTirthaRow = {
   id: string;
@@ -269,7 +270,7 @@ export async function GET(request: NextRequest) {
     );
     const tithiRequests: KulTithiRequest[] = tithiRows.flatMap((event) =>
       event.masa !== null && event.paksha !== null && event.tithi !== null && event.month_system !== null
-        ? [{ masa: event.masa, paksha: event.paksha, tithi: event.tithi, monthSystem: event.month_system, masaIsAdhika: event.masa_is_adhika }]
+        ? [{ rule: event.tithi_resolution, masa: event.masa, paksha: event.paksha, tithi: event.tithi, monthSystem: event.month_system, masaIsAdhika: event.masa_is_adhika }]
         : [],
     );
     const calendarStartedAt = performance.now();
@@ -282,7 +283,7 @@ export async function GET(request: NextRequest) {
       if (event.date_system === "tithi") {
         const request: KulTithiRequest | null =
           event.masa !== null && event.paksha !== null && event.tithi !== null && event.month_system !== null
-            ? { masa: event.masa, paksha: event.paksha, tithi: event.tithi, monthSystem: event.month_system, masaIsAdhika: event.masa_is_adhika }
+            ? { rule: event.tithi_resolution, masa: event.masa, paksha: event.paksha, tithi: event.tithi, monthSystem: event.month_system, masaIsAdhika: event.masa_is_adhika }
             : null;
         const resolution = request ? tithiResolutions.get(kulTithiRequestKey(request)) : null;
         return {

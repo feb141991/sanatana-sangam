@@ -129,7 +129,7 @@ export interface Place {
   atSunrise: (t: Tithi) => string[];
 }
 
-function placeFor(year: number, location: LocationInput): Place {
+export function placeFor(year: number, location: LocationInput): Place {
   const sunCache = new Map<string, { sr: number; ss: number }>();
   const effLat = Math.abs(location.lat) >= 66.5 ? (location.lat >= 0 ? 60 : -60) : location.lat;
   const sun = (date: string) => {

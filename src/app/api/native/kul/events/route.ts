@@ -3,6 +3,8 @@ import { NextRequest, NextResponse } from "next/server";
 import { getApiAuthFailureResponse, getApiUser } from "@/lib/api-auth";
 import {
   getKulLocalDate,
+  kulTithiRuleFor,
+  kulTithiUnresolvedMessage,
   resolveKulRecurringGregorianDate,
   resolveNextKulTithiDates,
   type KulTithiRequest,
@@ -77,7 +79,7 @@ function parseEventInput(body: unknown): EventInput | null {
       (monthSystem !== "amanta" && monthSystem !== "purnimanta") ||
       typeof masaIsAdhika !== "boolean" || recurring !== true
     ) return null;
-    tithiRequest = { masa: Number(masa), tithi: Number(tithi), paksha, monthSystem, masaIsAdhika };
+    tithiRequest = { rule: kulTithiRuleFor(eventType ?? ""), masa: Number(masa), tithi: Number(tithi), paksha, monthSystem, masaIsAdhika };
   }
   if (
     !title || !eventType || !dateSystem ||
@@ -139,7 +141,7 @@ async function handleEventWrite(request: NextRequest, method: "POST" | "PATCH") 
         today,
         { lat: calendar.calendar_latitude, lon: calendar.calendar_longitude, tz: calendar.calendar_timezone },
       ).values().next().value;
-      if (!resolution?.civilDate) return fail("This tithi could not be resolved for the next 400 days. Check the family calendar reference.", 422);
+      if (!resolution?.civilDate) return fail(kulTithiUnresolvedMessage(input.tithiRequest), 422);
       eventDate = resolution.civilDate;
       resolvedCivilDate = resolution.civilDate;
       tithiLabel = resolution.tithiLabel;
@@ -164,7 +166,8 @@ async function handleEventWrite(request: NextRequest, method: "POST" | "PATCH") 
       tithi: input.tithiRequest?.tithi ?? null,
       month_system: input.tithiRequest?.monthSystem ?? null,
       masa_is_adhika: input.tithiRequest?.masaIsAdhika ?? false,
-      tithi_resolution: "sunrise",
+      // A civil date has no time-of-day rule; the column keeps its default for it, which every installed app accepts.
+      tithi_resolution: input.tithiRequest?.rule ?? "sunrise",
     };
 
     const query = method === "POST"

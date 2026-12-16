@@ -153,7 +153,7 @@ export async function GET(request: Request) {
         supabase, 'kuls', 'id, remembrance_generation, calendar_latitude, calendar_longitude, calendar_timezone, calendar_reference_label, calendar_month_system', 'id', kulIds,
       ),
       readRowsForIds<FamilyRemembranceEvent>(
-        supabase, 'kul_events', 'id, remembrance_generation, kul_id, member_id, event_date, recurring, date_system, masa, paksha, tithi, month_system, masa_is_adhika', 'kul_id', kulIds,
+        supabase, 'kul_events', 'id, remembrance_generation, kul_id, member_id, event_date, recurring, date_system, masa, paksha, tithi, month_system, masa_is_adhika, tithi_resolution', 'kul_id', kulIds,
         { equals: [['event_type', 'death_anniversary'], ['recurring', true]], notNull: 'member_id' },
       ),
       readRowsForIds<{ id: string; kul_id: string; remembrance_generation: number }>(
