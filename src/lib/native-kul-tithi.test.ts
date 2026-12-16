@@ -90,12 +90,19 @@ describe("which rule a family date follows", () => {
     expect(both.map((request) => resolved.get(kulTithiRequestKey(request))?.civilDate)).toEqual(["2027-04-16", "2027-04-15"]);
   });
 
+  it("keeps a death in an added month in the regular month of a year without one, and in the added month when there is one", () => {
+    const added = ask("afternoon", 3, "shukla", 5, { masaIsAdhika: true });
+    expect(dateOf(added)).toBe(dateOf(ask("afternoon", 3, "shukla", 5)));
+    expect(dateOf(added, "2026-05-01")).toBe("2026-05-20");
+  });
+
   it("names the cause when no date comes, without blaming the family calendar", () => {
-    const adhika = ask("afternoon", 3, "shukla", 5, { masaIsAdhika: true });
+    const adhika = ask("sunrise", 3, "shukla", 5, { masaIsAdhika: true });
     expect(dateOf(adhika)).toBeNull();
     expect(kulTithiUnresolvedMessage(adhika)).toContain("Adhika month");
     expect(kulTithiUnresolvedMessage(ask("sunrise", 6, "krishna", 6))).toContain("No sunrise falls on this tithi");
     for (const request of [adhika, ask("sunrise", 6, "krishna", 6), ask("afternoon", 6, "krishna", 6)]) {
+      // None of these messages points the person at their location or calendar reference.
       expect(kulTithiUnresolvedMessage(request)).not.toMatch(/location|reference/i);
     }
   });

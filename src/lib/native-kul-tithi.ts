@@ -157,19 +157,21 @@ export function resolveNextKulTithiDates(
   }
 
   return new Map(
-    [...unique.entries()].map(([key, request]) => {
-      const masaName = MONTH_NAMES[request.masa - 1] ?? "Unknown";
-      const masaLabel = request.masaIsAdhika ? `Adhika ${masaName}` : masaName;
-      const tithiName = request.tithi === 15
-        ? request.paksha === "shukla" ? "Purnima" : "Amavasya"
-        : PAKSHA_TITHI_NAMES[request.tithi - 1] ?? "Tithi";
-      return [key, {
-        civilDate: datesByKey.get(key) ?? null,
-        masaLabel,
-        tithiLabel: `${masaLabel} ${request.paksha === "shukla" ? "Shukla" : "Krishna"} ${tithiName}`,
-      }];
-    }),
+    [...unique.entries()].map(([key, request]) => [key, {
+      civilDate: datesByKey.get(key) ?? null,
+      ...kulTithiNames(request),
+    }]),
   );
+}
+
+/** The month and tithi as words, the same wherever a family date is named. */
+export function kulTithiNames(request: Pick<KulTithiRequest, "masa" | "paksha" | "tithi" | "masaIsAdhika">): { masaLabel: string; tithiLabel: string } {
+  const masaName = MONTH_NAMES[request.masa - 1] ?? "Unknown";
+  const masaLabel = request.masaIsAdhika ? `Adhika ${masaName}` : masaName;
+  const tithiName = request.tithi === 15
+    ? request.paksha === "shukla" ? "Purnima" : "Amavasya"
+    : PAKSHA_TITHI_NAMES[request.tithi - 1] ?? "Tithi";
+  return { masaLabel, tithiLabel: `${masaLabel} ${request.paksha === "shukla" ? "Shukla" : "Krishna"} ${tithiName}` };
 }
 
 export function kulTithiRequestKey(request: KulTithiRequest): string {
@@ -178,8 +180,12 @@ export function kulTithiRequestKey(request: KulTithiRequest): string {
 
 /** Why no date came out, said for the person saving it. It names the cause and never blames their location. */
 export function kulTithiUnresolvedMessage(request: KulTithiRequest): string {
-  if (request.masaIsAdhika) return "This Adhika month does not come in the next 400 days, so this date cannot be set yet.";
-  if (request.rule === "sunrise") return "No sunrise falls on this tithi in the next 400 days, so this date cannot be set.";
+  // An afternoon date of an added month falls back to the regular month, so only sunrise dates can wait for one.
+  if (request.rule === "sunrise") {
+    return request.masaIsAdhika
+      ? "This Adhika month does not come in the next 400 days, so this date cannot be set yet."
+      : "No sunrise falls on this tithi in the next 400 days, so this date cannot be set.";
+  }
   return "This tithi could not be resolved for the next 400 days.";
 }
 

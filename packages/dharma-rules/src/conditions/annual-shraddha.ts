@@ -9,6 +9,11 @@
  * Both days whole, and equal parts, are marked provisional: Madhava, quoted there, lets the growth of the next tithi
  * decide between the two days, where the Dharmasindhu's default is the earlier.
  *
+ * Added months, same paricheda (the first annual rite in an added month): the later yearly rites are in the regular
+ * month and nothing is done in the added one; but for a death in an added month, in a year when that same month is
+ * added again, the rite is in the added month. The first anniversary with an added month in between is counted
+ * differently there and is not built.
+ *
  * Read from OCR of the text, not yet checked by a pandit: proposed, not ratified. Midday is the rule of the one-person
  * (Ekoddishta) form only, which applies in particular cases and is not built here. The Pitru Paksha rules
  * (`sarvaPitru`) take the later day in two tie cases where the text, as read, says the earlier; that is open.
@@ -35,20 +40,30 @@ export function annualShraddhaDay(t: Tithi, p: Place): BookDay {
   return { date: earlier, note: 'equal parts of the afternoon: the earlier', provisional: true };
 }
 
+/** True when the lunar month before this one is the added month of the same name, so that year's rite was kept there. */
+function followsItsAddedMonth(month: { monthStartUtc: string; amantaMonthName: string }): boolean {
+  const before = getLunarMonth(new Date(Date.parse(month.monthStartUtc) - 10 * 86_400_000), 'amanta');
+  return before.ok && before.isAdhika && before.amantaMonthName === month.amantaMonthName;
+}
+
 export type TithiAnniversary = {
   /** 1 to 30: Shukla Pratipada is 1, Purnima 15, Amavasya 30. */
   tithi: number;
   /** 1 to 12, Chaitra is 1, named in `monthSystem`. */
   masa: number;
-  /** True only for the extra month. A date of an ordinary month never moves into an extra one, or the reverse. */
+  /**
+   * True when the death was in an added month. Its rite is kept in that added month in a year that has it again, and
+   * otherwise in the regular month. A death in a regular month is never kept in an added one.
+   */
   adhika: boolean;
   monthSystem: MonthSystem;
 };
 
 /**
  * The first day on or after `from` (a civil date, `YYYY-MM-DD`, at `location`) on which the yearly rite for this month
- * and tithi falls, or null when none falls within `withinDays`. An ordinary month and tithi comes round inside a lunar
- * year and a month; an extra month may not return for many years.
+ * and tithi falls, or null when none falls within `withinDays`. 400 days is enough for every month and tithi, a death
+ * in an added month included: just after its added month has passed, that year's regular month is skipped and the next
+ * is about 384 days on, because added months never come within a year of each other.
  */
 export function nextAnnualShraddhaDate(
   wanted: TithiAnniversary,
@@ -70,7 +85,9 @@ export function nextAnnualShraddhaDate(
       if (place.civil(t.start) > addDays(until, 1)) break;
       // The month is read inside the tithi, so it is the month of the tithi and not of whichever day is kept.
       const month = getLunarMonth(new Date((t.start + t.end) / 2), wanted.monthSystem);
-      if (!month.ok || month.monthIndex !== wanted.masa - 1 || month.isAdhika !== wanted.adhika) continue;
+      if (!month.ok || month.monthIndex !== wanted.masa - 1) continue;
+      if (month.isAdhika && !wanted.adhika) continue;
+      if (!month.isAdhika && wanted.adhika && followsItsAddedMonth(month)) continue;
       const day = annualShraddhaDay(t, place);
       if (day.date >= from && day.date <= until) return day;
     }

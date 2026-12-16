@@ -92,8 +92,15 @@ describe('saving a Kutumb lunar date', () => {
     expect(written).toEqual([expect.objectContaining({ tithi_resolution: 'afternoon', event_date: '2027-04-15' })]);
   });
 
+  it('never refuses a death in an added month: it is kept in the regular month of a year without one', async () => {
+    const saved = await send('POST', tithiDate('death_anniversary', 3, 'shukla', 5, { masaIsAdhika: true }));
+    expect(saved.status).toBe(201);
+    expect(saved.body).toMatchObject({ tithi_label: 'Adhika Jyeshtha Shukla Panchami', resolved_civil_date: '2027-06-08' });
+    expect(written).toEqual([expect.objectContaining({ masa: 3, masa_is_adhika: true, event_date: '2027-06-08' })]);
+  });
+
   it('refuses with the reason, and writes nothing, when no date can be found', async () => {
-    const adhika = await send('POST', tithiDate('death_anniversary', 3, 'shukla', 5, { masaIsAdhika: true }));
+    const adhika = await send('POST', tithiDate('puja', 3, 'shukla', 5, { masaIsAdhika: true }));
     expect(adhika).toMatchObject({ status: 422, body: { error: expect.stringContaining('Adhika month') } });
     const noSunrise = await send('POST', tithiDate('puja', 6, 'krishna', 6));
     expect(noSunrise).toMatchObject({ status: 422, body: { error: expect.stringContaining('No sunrise falls on this tithi') } });

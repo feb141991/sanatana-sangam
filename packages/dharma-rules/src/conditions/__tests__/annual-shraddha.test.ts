@@ -98,14 +98,52 @@ describe('the next day of a month and tithi by the afternoon rule', () => {
     expect(next(1, 24)).toEqual({ date: '2027-04-30', note: 'the later afternoon holds more of the tithi' });
   });
 
-  it('never moves a date into the extra month, or out of it', () => {
-    // 2026 had an Adhika Jyeshtha (mid May to mid June) before the ordinary one.
-    expect(next(3, 5, '2026-05-01', { adhika: true })?.date).toBe('2026-05-20');
+  it('never keeps a regular month date in an added month', () => {
+    // 2026 had an Adhika Jyeshtha (mid May to mid June) before the regular one.
     expect(next(3, 5, '2026-05-01')?.date).toBe('2026-06-19');
-    expect(next(3, 20, '2026-05-01', { adhika: true })?.date).toBe('2026-06-05');
     expect(next(3, 20, '2026-05-01')?.date).toBe('2026-07-04');
-    // No Adhika Jyeshtha follows within 400 days, and the ordinary month is not offered in its place.
-    expect(next(3, 5, FROM, { adhika: true })).toBeNull();
+  });
+
+  const added = (tithi: number, from: string, extra: Partial<TithiAnniversary> = {}, masa = 3) =>
+    next(masa, tithi, from, { adhika: true, ...extra })?.date;
+
+  it('keeps a death in an added month in that month when the year has it again', () => {
+    expect(added(5, '2026-05-01')).toBe('2026-05-20');
+    expect(added(20, '2026-05-01')).toBe('2026-06-05');
+  });
+
+  it('does not use the regular month of a year whose added month has passed', () => {
+    // The day after the 2026 added-month rite: the regular Jyeshtha of 19 June is not used; 2027 is next.
+    expect(added(5, '2026-05-21')).toBe(next(3, 5, '2026-08-01')?.date);
+    expect(added(5, '2026-05-21')?.slice(0, 4)).toBe('2027');
+  });
+
+  it('keeps it in the regular month in a year without the added one', () => {
+    expect(added(5, FROM)).toBe(next(3, 5)?.date);
+  });
+
+  it('gives a death in any added month a day, even just after that month has passed', () => {
+    const missing: string[] = [];
+    for (const from of [FROM, '2026-05-21', '2026-06-06']) {
+      for (let masa = 1; masa <= 12; masa += 1) {
+        for (const tithi of [1, 5, 15, 20, 30]) if (!added(tithi, from, {}, masa)) missing.push(`${from} ${masa}/${tithi}`);
+      }
+    }
+    expect(missing).toEqual([]);
+  });
+
+  it('returns to the added month the next time it is added, years later', () => {
+    // Jyeshtha is added again in 2037.
+    expect(added(5, '2037-03-01')).toBe('2037-05-19');
+    expect(next(3, 5, '2037-03-01')?.date).toBe('2037-06-17');
+  });
+
+  it('pairs the added month with its own regular month in the purnimanta system too', () => {
+    // The engine names the dark half of the added Jyeshtha "Adhika Ashadha"; its partner is the regular dark half
+    // named Ashadha, which must not be used in 2026.
+    const dark = { monthSystem: 'purnimanta' as const };
+    expect(added(20, '2026-05-01', dark, 4)).toBe('2026-06-05');
+    expect(added(20, '2026-06-06', dark, 4)?.slice(0, 4)).toBe('2027');
   });
 
   it('reads the month in the family month system', () => {
