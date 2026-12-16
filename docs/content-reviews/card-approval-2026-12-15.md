@@ -160,3 +160,6 @@ Each placed field is `council_reviewed_editorial`, English only (`hi: pending`),
 - The six held texts are untouched. `dated-without-card.json` is unchanged. The Native snapshot
   (`lib/festival-content.generated.ts`) and the Native mirror test are not regenerated.
 - Hindi and Punjabi: none.
+
+## Update, 16 December 2026: Mokshada Ekadashi placed
+On the founder's go in chat, text 39 (Mokshada Ekadashi) was placed as a new card `mokshada-ekadashi`: name, tagline, significance, rituals and one puja item as approved above, marked reviewed with this record, Hindi pending; no Do's, Don'ts or mantra. This makes 71 approved texts placed for 79 cards. The rule behind it is still deferred (no date). Details: `source-check-2026-12-16.md`.

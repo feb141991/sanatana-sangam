@@ -25,7 +25,6 @@ const JAIN_PILOT_REVIEWED_FIELDS: Record<string, string[]> = {
 const DEFERRED_WITHOUT_CONTENT = new Set([
   'padmini-ekadashi',
   'parama-ekadashi',
-  'mokshada-ekadashi',
   'vaikunta-ekadashi-dhanurmasa',
 ]);
 
@@ -59,7 +58,8 @@ const NON_HINDU_BATCH2_REVIEWED_FIELDS: Record<string, string[]> = {
 };
 
 // Approved 2026-12-15 in chat by the founder, on condition that the text is backed by the books
-// (docs/content-reviews/card-approval-2026-12-15.md): 70 texts for 78 cards. Only these fields are published; every other
+// (docs/content-reviews/card-approval-2026-12-15.md): 71 texts for 79 cards (Mokshada Ekadashi was approved that day and
+// placed on 2026-12-16 as a new card, with the same four reviewed fields plus one puja item and no Do's or Don'ts). Only these fields are published; every other
 // field of these cards stays withheld, as in the pilots above. A field is listed only where the approved text has that
 // line: a card whose draft had no ritual line keeps its ritual field withheld, so it is not shown. Mantras are not part of
 // this approval. The name is the English name the card already had (the website titles a published guide from it); it is
@@ -67,6 +67,7 @@ const NON_HINDU_BATCH2_REVIEWED_FIELDS: Record<string, string[]> = {
 // approved the texts under their headings, not these names. Mirrors shoonaya-mobile __tests__/festival-batch1.test.ts.
 const CARD_APPROVAL_REVIEW_REF = 'docs/content-reviews/card-approval-2026-12-15.md';
 const CARD_APPROVAL_REVIEWED_FIELDS: Record<string, string[]> = {
+  'mokshada-ekadashi': ['name', 'tagline', 'significance', 'rituals', 'pujaItems'],
   'akshaya-tritiya': ['name', 'tagline', 'significance', 'rituals', 'dos', 'pujaItems'],
   'akshaya-tritiya-jain': ['name', 'tagline', 'significance', 'rituals'],
   'amavasya-vrat': ['name', 'tagline', 'significance', 'rituals', 'pujaItems'],
@@ -147,8 +148,7 @@ const CARD_APPROVAL_REVIEWED_FIELDS: Record<string, string[]> = {
   'vivah-panchami': ['name', 'tagline', 'significance', 'rituals', 'dos'],
 };
 
-// Not part of the approval above, whatever a later edit does: six texts rest on custom with no book, and Mokshada
-// Ekadashi is approved but needs a new card entry (its rule is deferred), which is its own step.
+// Not part of the approval above, whatever a later edit does: these texts rest on custom with no book.
 const CARD_APPROVAL_HELD = [
   'shani-jayanti',
   'onam',
@@ -158,7 +158,10 @@ const CARD_APPROVAL_HELD = [
   'parama-ekadashi',
   ...Array.from({ length: 9 }, (_, i) => `ganeshotsav-day-${i + 2}`),
 ];
-const CARD_APPROVAL_APPROVED_NOT_PLACED = ['mokshada-ekadashi'];
+
+// A card added with its approved fields only: no Do's or Don'ts were approved, so they stay empty and withheld (never
+// filled with drafts, AGENTS.md section 3), and no mantra was approved, so it has none. Precedent: Ahoi Ashtami.
+const CARD_WITHOUT_DOS_DONTS_OR_MANTRA = new Set(['mokshada-ekadashi']);
 
 const reviewRefFor = (key: string) =>
   AHOI_REVIEWED_FIELDS[key]
@@ -177,7 +180,7 @@ describe('Single-Day Festival Content — Sourced Provenance & Zero Fabrication'
 
   it('1. has content for every rule except the listed deferred candidates', () => {
     const contentSlugs = new Set(data.festivals.map(f => f.definitionKey));
-    expect(data.festivals.length).toBe(126);
+    expect(data.festivals.length).toBe(127);
 
     for (const rule of rules) {
       if (DATED_WITHOUT_CARD.has(rule.slug)) {
@@ -227,6 +230,10 @@ describe('Single-Day Festival Content — Sourced Provenance & Zero Fabrication'
       if (AHOI_REVIEWED_FIELDS[f.definitionKey]) {
         // No text or reviewer supplied these; they stay empty until one does.
         expect([f.dos.value.en, f.donts.value.en, f.pujaItems.value.en], `${f.definitionKey} lists`).toEqual([[], [], []]);
+      } else if (CARD_WITHOUT_DOS_DONTS_OR_MANTRA.has(f.definitionKey)) {
+        // The approved text has a puja item but no Do's or Don'ts: those stay empty, the puja item is checked below.
+        expect([f.dos.value.en, f.donts.value.en], `${f.definitionKey} dos and donts`).toEqual([[], []]);
+        expect(f.pujaItems.value.en.length, `${f.definitionKey} pujaItems`).toBeGreaterThanOrEqual(1);
       } else {
         expect(f.dos?.value?.en?.length, `Expected dos for ${f.definitionKey}`).toBeGreaterThanOrEqual(1);
         expect(f.donts?.value?.en?.length, `Expected donts for ${f.definitionKey}`).toBeGreaterThanOrEqual(1);
@@ -235,7 +242,8 @@ describe('Single-Day Festival Content — Sourced Provenance & Zero Fabrication'
           .toBeGreaterThanOrEqual(jainReviewed.includes('pujaItems') ? 1 : 3);
       }
 
-      const isEkadashi = f.definitionKey.includes('ekadashi');
+      // A card added from the 15 December approval follows that approval's rules, not the Ekadashi series' (its own record).
+      const isEkadashi = f.definitionKey.includes('ekadashi') && !CARD_APPROVAL_REVIEWED_FIELDS[f.definitionKey];
 
       for (const [fieldName, field] of Object.entries({
         name: f.name,
@@ -270,7 +278,10 @@ describe('Single-Day Festival Content — Sourced Provenance & Zero Fabrication'
   it('3. retains structurally complete mantra drafts, verified for Ekadashis and gated for others', () => {
     for (const f of data.festivals) {
       if (!f.mantra) {
-        expect(['gupt-navratri-ashadha-begins', 'ahoi-ashtami'], 'Only the teacher-guided Gupt Navratri card and Ahoi (no sourced mantra) may omit one').toContain(f.definitionKey);
+        expect(
+          ['gupt-navratri-ashadha-begins', 'ahoi-ashtami', ...CARD_WITHOUT_DOS_DONTS_OR_MANTRA],
+          'Only the teacher-guided Gupt Navratri card and the cards with no sourced mantra (Ahoi, Mokshada) may omit one',
+        ).toContain(f.definitionKey);
         continue;
       }
       expect(f.mantra.sanskrit.length, `Mantra text too short for ${f.definitionKey}`).toBeGreaterThan(5);
@@ -303,7 +314,7 @@ describe('Single-Day Festival Content — Sourced Provenance & Zero Fabrication'
   it('5. the 15 December card approval covers exactly its cards and fields, and nothing held', () => {
     const byKey = new Map(data.festivals.map(f => [f.definitionKey, f]));
     const keys = Object.keys(CARD_APPROVAL_REVIEWED_FIELDS);
-    expect(keys.length).toBe(78);
+    expect(keys.length).toBe(79);
 
     // The record the reviewRef names must exist, or the approval points at nothing.
     expect(
@@ -323,8 +334,8 @@ describe('Single-Day Festival Content — Sourced Provenance & Zero Fabrication'
       expect(byKey.has(key), `${key} has no card`).toBe(true);
     }
 
-    // Held texts and the approved-but-unplaced card are not in the batch and carry no reviewed field.
-    for (const key of [...CARD_APPROVAL_HELD, ...CARD_APPROVAL_APPROVED_NOT_PLACED]) {
+    // Held texts are not in the batch and carry no reviewed field.
+    for (const key of CARD_APPROVAL_HELD) {
       expect(key in CARD_APPROVAL_REVIEWED_FIELDS, `${key} must stay out of the approved batch`).toBe(false);
       const card = byKey.get(key);
       if (!card) continue;
