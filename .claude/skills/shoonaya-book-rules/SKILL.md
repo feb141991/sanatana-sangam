@@ -107,8 +107,8 @@ Not yet found in the text: which day in the fortnight serves a death on Purnima.
 | Date | Question | Answer | State |
 |---|---|---|---|
 | 2026-12-08 | A tie-break that differs from Dharmasindhu | the text wins | in force |
-| 2026-12-16 | Pitru Paksha shraddha day and its reminder | afternoon rule; the "Day N" count stays on the sunrise window | built in the backend, uncommitted: `src/lib/pitru-paksha-shraddha.ts`, the reminder cron, the shraddha rule reasons |
-| 2026-12-16 | Kutumb death-anniversary date | afternoon (the yearly rite's normal Parvana form). First recorded as midday in error, corrected the same day | building in its own session: Native update first, then a migration (below) |
+| 2026-12-16 | Pitru Paksha shraddha day and its reminder | afternoon rule; the "Day N" count stays on the sunrise window | built in the backend (`392231d`, not pushed): `src/lib/pitru-paksha-shraddha.ts`, the reminder cron, the shraddha rule reasons |
+| 2026-12-16 | Kutumb death-anniversary date | afternoon (the yearly rite's normal Parvana form). First recorded as midday in error, corrected the same day | built with the death-tithi helper (`24a248d`, `f26a290`), not released: Native update first, then the migration, then the backend |
 | 2026-12-16 | Day rule when asked again | follow the book, do not ask | this skill |
 
 Open, for the pandit and not for engineering: the engine's `sarvaPitru` takes the later day when both afternoons hold
