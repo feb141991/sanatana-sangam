@@ -1,5 +1,7 @@
--- Undo book-occasions-2026-12-release.sql: puts the 15 rows back as they were on 15 December 2026.
--- Note: this brings back the Guru Purnima row dated 5 August 2028, which is wrong.
+-- Undo book-occasions-2026-12-release.sql: puts the 15 rows back as they were before it ran (statuses, notes and, for five
+-- rows, dates).
+-- Guru Purnima 2028 keeps its corrected date (6 July 2028) here: the correction file moved it, and
+-- published-dates-2026-12-correction-rollback.sql moves it back. Run THIS file first, then that one.
 do $$
 declare n integer;
 begin
@@ -17,7 +19,7 @@ begin
     ('fb3f938f-eb20-476e-bbe2-7989d353e1fc', '2028-06-23', '2028-06-23', 'withheld_disputed', 'needs_review', 'not_checked', 'completed', 'Withheld by 20260908164500_withhold_deferred_observance_occurrences: deferred canonical rule should not appear in app.'),  -- Gupt Navratri (Ashadha)
     ('00727263-be19-42ac-bee7-b18416f5d48c', '2027-02-07', '2027-02-07', 'withheld_disputed', 'needs_review', 'not_checked', 'completed', 'Withheld by 20260908164500_withhold_deferred_observance_occurrences: deferred canonical rule should not appear in app.'),  -- Gupt Navratri (Magha)
     ('962b47ea-b532-4d53-ad51-f9cb010fa276', '2028-01-27', '2028-01-27', 'withheld_disputed', 'needs_review', 'not_checked', 'completed', 'Withheld by 20260908164500_withhold_deferred_observance_occurrences: deferred canonical rule should not appear in app.'),  -- Gupt Navratri (Magha)
-    ('f4131147-0a0b-4742-8b48-73fed6040c1f', '2028-08-05', '2028-07-06', 'published', '', 'not_checked', 'not_run', ''),  -- Guru Purnima, was 2028-08-05
+    ('f4131147-0a0b-4742-8b48-73fed6040c1f', '2028-07-06', '2028-07-06', 'published', '', 'not_checked', 'not_run', ''),  -- Guru Purnima: date stays as corrected
     ('d3ebc577-6e3b-41eb-b8c0-bc6ade13bfe5', '2027-07-05', '2027-07-05', 'withheld_disputed', 'needs_review', 'not_checked', 'completed', 'Withheld by 20260908164500_withhold_deferred_observance_occurrences: deferred canonical rule should not appear in app.'),  -- Rath Yatra
     ('c56444ea-06e2-48cb-9977-72b5ee227ba7', '2028-06-24', '2028-06-24', 'withheld_disputed', 'needs_review', 'not_checked', 'completed', 'Withheld by 20260908164500_withhold_deferred_observance_occurrences: deferred canonical rule should not appear in app.'),  -- Rath Yatra
     ('50d0de29-2ef0-4fb8-9c3e-89e7da549f0e', '2027-09-30', '2027-09-29', 'withheld_disputed', 'needs_review', 'not_checked', 'completed', 'Withheld by 20260908164500_withhold_deferred_observance_occurrences: deferred canonical rule should not appear in app.'),  -- Sarva Pitru Amavasya, was 2027-09-30
