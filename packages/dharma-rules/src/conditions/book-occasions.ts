@@ -126,8 +126,25 @@ const purvaViddha: OccasionRule = (t, p) => {
     : { date: next, note: 'the later day' };
 };
 
-/** The new-moon shraddha rule, used for every tithi of the dark fortnight of the ancestors. */
-const shraddha: OccasionRule = (t, p) => sarvaPitru(t, p);
+const TITHI_NAMES = [
+  'Pratipada', 'Dwitiya', 'Tritiya', 'Chaturthi', 'Panchami', 'Shashthi', 'Saptami', 'Ashtami',
+  'Navami', 'Dashami', 'Ekadashi', 'Dwadashi', 'Trayodashi', 'Chaturdashi',
+];
+/** The name of tithi 1 to 30 (1 to 15 bright fortnight, 16 to 30 dark). */
+function tithiNameOf(n: number): string {
+  const k = ((n - 1) % 15) + 1;
+  return k === 15 ? (n <= 15 ? 'Purnima' : 'Amavasya') : TITHI_NAMES[k - 1];
+}
+
+/**
+ * The afternoon rule of the new-moon shraddha, used for every tithi of the dark fortnight of the ancestors. The
+ * day is the one `sarvaPitru` picks; only its reason is renamed, because that function writes "Amavasya" and
+ * these rules date other tithis (a reason saying Amavasya on an Ashtami shraddha would be shown to people).
+ */
+const shraddha: OccasionRule = (t, p) => {
+  const day = sarvaPitru(t, p);
+  return day ? { ...day, note: day.note.replace('Amavasya', tithiNameOf(t.n)) } : day;
+};
 
 /** The day the Ekadashi fast is broken (Damanotsava and Vishnu's Pavitraropana, on Dvadashi). */
 const ekadashiParana: OccasionRule = (t, p) => ({

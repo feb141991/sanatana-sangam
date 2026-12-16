@@ -21,10 +21,15 @@ export interface PitruPakshaDay {
   day: number;
   /** Number of civil days in the window (normally 15, but tithi growth/loss can vary it). */
   totalDays: number;
-  /** True only on the final sunrise-qualified Amavasya day. */
+  /**
+   * True on the last day of the sunrise window. The Amavasya shraddha itself falls on the day whose afternoon has
+   * Amavasya, which can be the day before; `withAfternoonMahalaya` (pitru-paksha-shraddha.ts) moves this mark.
+   */
   isMahalaya: boolean;
-  /** Sunrise tithi for this civil day. */
+  /** The day's name: the sunrise tithi, or 'Mahalaya Amavasya' on the marked day. */
   tithiName: string;
+  /** The tithi at this civil day's sunrise, whatever the day is marked. */
+  sunriseTithiName: string;
 }
 
 export type PitruPakshaLocation = LocationInput;
@@ -121,6 +126,7 @@ export function getPitruPakshaDay(
     totalDays: civilDayDistance(start, end) + 1,
     isMahalaya: dateStr === end,
     tithiName: dateStr === end ? 'Mahalaya Amavasya' : classification.tithiName,
+    sunriseTithiName: classification.tithiName,
   };
 }
 
@@ -131,7 +137,11 @@ export function isInPitruPaksha(
   return getPitruPakshaDay(date, location) !== null;
 }
 
-/** Banner copy for each day (rotates through ancestor-focused themes). */
+/**
+ * Banner copy for each day (rotates through ancestor-focused themes). It never names a tithi: the day's count comes
+ * from the sunrise window, and the day a tithi's shraddha is done is a different day (the one whose afternoon has it,
+ * Dharmasindhu), so a line like "Pitru Paksha: Panchami" would state the wrong tithi on some days.
+ */
 export function getPitruPakshaBannerCopy(info: PitruPakshaDay): { title: string; subtitle: string } {
   if (info.isMahalaya) {
     return {
@@ -144,10 +154,6 @@ export function getPitruPakshaBannerCopy(info: PitruPakshaDay): { title: string;
     {
       title: `Pitru Paksha — Day ${info.day}`,
       subtitle: 'A sacred time to remember your ancestors with gratitude and prayer.',
-    },
-    {
-      title: `Pitru Paksha — ${info.tithiName}`,
-      subtitle: 'Offer water, sesame, or a quiet prayer in honour of those who came before you.',
     },
     {
       title: `Pitru Paksha — Day ${info.day} of ${info.totalDays}`,
