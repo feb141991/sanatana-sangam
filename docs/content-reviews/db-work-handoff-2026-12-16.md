@@ -12,8 +12,8 @@ step, or tells the agent to, one step at a time, after seeing the dry run.
 
 ## State checked on 2026-12-16 (read-only)
 * Project `mnbwodcswxoojndytngu`. The newest applied migration is `20261209100000` (vaishnava tradition profile). `20261213090000`, `20261215090000` and `20261216090000` are **not applied**.
-* Backend branch `calendar/onam-vivah-shani-ahoi`, worktree `/Users/Business(C)/Sanatan Sangam/Shoonaya.worktrees/calendar-new-rules`, is 5 commits ahead of `origin/main`, not pushed, not merged, not deployed.
-* The Native branch `festival-card-sync` is 5 commits ahead of `origin/main`, not pushed. It needs no database change and no backend change (it only reads the generated card snapshot).
+* Backend branch `calendar/onam-vivah-shani-ahoi`, worktree `/Users/Business(C)/Sanatan Sangam/Shoonaya.worktrees/calendar-new-rules`, is 14 commits ahead of `origin/main`, not pushed, not merged, not deployed.
+* The Native branch `festival-card-sync` is 6 commits ahead of `origin/main`, not pushed. It needs no database change and no backend change (it only reads the generated card snapshot).
 * The SQL files below are in `docs/content-reviews/` of the backend worktree. They are committed (`ac6b3db`). None has been run.
 
 ## Order
@@ -45,7 +45,7 @@ step, or tells the agent to, one step at a time, after seeing the dry run.
 ## Not database work, but waiting on the founder
 * Published stories: 30 of 31 are approved by the shared admin login with no named reviewer or source. Native already refuses a story's copy of anything the card withholds. Whether to unpublish or re-review the 30 is the founder's call. If unpublish is chosen, prepare an explicit list of story ids and a rollback that restores the previous status; do not run a blanket update.
 * Card data: the Mokshada Ekadashi card was placed in `festival-content.json` on 16 December (committed `af39009`, with its test changes). The Padmini and Parama names and the held cards stay held: see `source-check-2026-12-16.md`. A card-data change in the backend must merge before the Native snapshot is regenerated.
-* Pitru Paksha (decisions, then data): production holds Day 1 to 13 and Mahalaya for 2026 only. 2027 and 2028 need either generated Day 1 to 13 rows or a decision that the series follows the per-tithi shraddha rules instead; and production's daily reminder and Kutumb death-tithi resolver use the sunrise tithi while the new rules use the afternoon (both have uncommitted fixes in this worktree; Kutumb is item 6). The founder decided on 16 December that the afternoon rule is the app's rule for the shraddha day (the day count stays on sunrise). Still do not generate or publish rows until a pandit has checked the afternoon rule's tie cases; the 2027 Mahalaya row in production says 30 September and the release file moves it to 29 September. Details: `source-check-2026-12-16.md`.
+* Pitru Paksha (decisions, then data): production holds Day 1 to 13 and Mahalaya for 2026 only. 2027 and 2028 need either generated Day 1 to 13 rows or a decision that the series follows the per-tithi shraddha rules instead; and production's daily reminder and Kutumb death-tithi resolver use the sunrise tithi while the new rules use the afternoon (both are fixed and committed, not released; Kutumb is item 6). The founder decided on 16 December that the afternoon rule is the app's rule for the shraddha day (the day count stays on sunrise). Still do not generate or publish rows until a pandit has checked the afternoon rule's tie cases; the 2027 Mahalaya row in production says 30 September and the release file moves it to 29 September. Details: `source-check-2026-12-16.md`.
 * Govardhan Puja stays on hold; change nothing for it.
 
 ## After each step
