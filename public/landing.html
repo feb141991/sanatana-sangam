@@ -10526,6 +10526,7 @@
         var $ = function (id) { return document.getElementById(id); };
         var panel = $("privacy-choices");
         var loaded = false;
+        var GA_ID = "G-548KZ0TBHD";
 
         // Only a complete choice under the current version counts; anything else means nothing was chosen.
         function read() {
@@ -10536,7 +10537,7 @@
             return v;
           } catch (e) { return null; }
         }
-        function loadClarity() {
+        function loadAnalytics() {
           if (loaded) return;
           loaded = true;
           (function (c, l, a, r, i, t, y) {
@@ -10544,6 +10545,18 @@
             t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i;
             y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
           })(window, document, "clarity", "script", "ze1obrqvfw");
+          try {
+            window["ga-disable-" + GA_ID] = false;
+            window.dataLayer = window.dataLayer || [];
+            window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+            window.gtag("js", new Date());
+            window.gtag("config", GA_ID, { send_page_view: true, allow_google_signals: false, allow_ad_personalization_signals: false });
+            var gs = document.createElement("script");
+            gs.async = true;
+            gs.src = "https://www.googletagmanager.com/gtag/js?id=" + GA_ID;
+            var firstScript = document.getElementsByTagName("script")[0];
+            firstScript.parentNode.insertBefore(gs, firstScript);
+          } catch (e) {}
         }
         function clear(names) {
           var host = location.hostname;
@@ -10561,6 +10574,7 @@
           } catch (e) {}
         }
         function clearGoogleAnalytics() {
+          try { window["ga-disable-" + GA_ID] = true; } catch (e) {}
           var names = ["_ga", "_gid", "_gat"];
           document.cookie.split(";").forEach(function (entry) {
             var name = entry.split("=")[0].trim();
@@ -10584,7 +10598,7 @@
           var before = saved;
           saved = { version: VERSION, analytics: analytics, advertising: advertising, decidedAt: new Date().toISOString() };
           try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
-          if (analytics) loadClarity();
+          if (analytics) loadAnalytics();
           else {
             clearAnalytics();
             if (before && before.analytics) clearGoogleAnalytics();
@@ -10595,7 +10609,7 @@
         }
 
         var saved = read();
-        if (saved && saved.analytics) loadClarity();
+        if (saved && saved.analytics) loadAnalytics();
         else clearAnalytics();
 
         $("privacy-refuse").addEventListener("click", function () { save(false, false); });

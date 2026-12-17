@@ -702,6 +702,7 @@ User Question: ${message}
       effectiveSystemPrompt = `${systemPrompt}\n\n${grounding.groundingPromptText}`;
     }
 
+    const llmStart = Date.now();
     const result = await generateWithProvider(
       // Backstop against the model ignoring the "keep it short" system
       // instruction — 500 tokens (~350-400 words) still leaves real room
@@ -719,6 +720,7 @@ User Question: ${message}
       },
       { providerOverride: 'sarvam-hosted' }
     );
+    const llmLatencyMs = Date.now() - llmStart;
 
     // Remember the answer and give back the remembered one: if two identical requests race, both get the same text.
     const finalAnswer = cacheDb && answerKey
@@ -739,10 +741,13 @@ User Question: ${message}
       context: {
         status: 'generated',
         output_length: result.text.length,
+        grounded: grounding.isGrounded,
         rag_grounded: grounding.isGrounded,
         rag_corpus: grounding.corpus,
+        tradition: tradition ?? null,
         chunks_count: grounding.documents.length,
         rag_latency_ms: ragLatencyMs,
+        llm_latency_ms: llmLatencyMs,
         rag_query_language: retrievalQuery.language,
         rag_query_translated: retrievalQuery.translated,
         rag_query_fallback: retrievalQuery.fallbackReason ?? null,
