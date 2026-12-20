@@ -12,6 +12,8 @@ import { metadata as festivalsMetadata } from '@/app/(marketing)/festivals/page'
 import { metadata as guidelinesMetadata } from '@/app/guidelines/layout';
 import { metadata as dataDeletionMetadata } from '@/app/data-deletion/page';
 import { metadata as pricingMetadata } from '@/app/pricing/page';
+import { metadata as whatIsShoonayaMetadata } from '@/app/what-is-shoonaya/page';
+import { fitDocumentTitle, trimMetaDescription } from '@/lib/seo/geo-extractors';
 import { publicPanchatantraUrlForKathaId, listPublicPanchatantraStories } from '@/lib/panchatantra-public';
 import PanchangHub from '@/app/(main)/panchang/PanchangHub';
 import { OrganizationJsonLd } from '@/components/seo/JsonLd';
@@ -97,6 +99,28 @@ describe('sitemap.xml dates', () => {
 describe('individual pages', () => {
   it('/help is canonical to itself', () => {
     expect(helpMetadata.alternates?.canonical).toBe('https://www.shoonaya.com/help');
+  });
+
+  it('/what-is-shoonaya keeps title <=60 chars and clarifies spiritual Panchang app in description', () => {
+    expect(String(whatIsShoonayaMetadata.title).length).toBeLessThanOrEqual(60);
+    expect(String(whatIsShoonayaMetadata.title)).toContain('Spiritual & Panchang App');
+    expect(String(whatIsShoonayaMetadata.description).length).toBeLessThanOrEqual(160);
+  });
+
+  it('fitDocumentTitle and trimMetaDescription stay within SERP snippet bounds cleanly', () => {
+    expect(fitDocumentTitle('The Gullible Carpenter: Panchatantra Story')).toBe(
+      'The Gullible Carpenter: Panchatantra Story | Shoonaya',
+    );
+    expect(fitDocumentTitle('The King and the Wise Minister: Panchatantra Story')).toBe(
+      'The King and the Wise Minister: Panchatantra Story',
+    );
+    const trimmed = trimMetaDescription(
+      'The Gullible Carpenter — Panchatantra story in English & Hindi with moral: A person determined to believe something can be talked out of truth.',
+      95,
+    );
+    expect(trimmed.length).toBeLessThanOrEqual(95);
+    expect(trimmed.endsWith('…')).toBe(true);
+    expect(trimmed).not.toContain('determin…');
   });
 
   it('/festivals, /guidelines, and /data-deletion each declare their own self-canonical URL', () => {

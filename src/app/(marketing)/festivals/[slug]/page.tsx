@@ -6,6 +6,7 @@ import { MAJOR_FESTIVAL_SLUGS_FOR_SEO, TOP_DIASPORA_CITIES } from '@/lib/seo/fes
 import { resolveFestivalSeoCity } from '@/lib/seo/festival-city-facts';
 import { BreadcrumbJsonLd } from '@/components/seo/JsonLd';
 import { INDEXABLE_ROBOTS } from '@/lib/seo/robots-meta';
+import { fitDocumentTitle, trimMetaDescription } from '@/lib/seo/geo-extractors';
 
 export const revalidate = 86400;
 
@@ -34,17 +35,20 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!festName) notFound();
 
   const year = new Date().getFullYear();
-  const title = `${festName} ${year} Dates & Timings by City | Shoonaya`;
-  const description = `Compare ${festName} ${year} local sunrise, lunar month, and puja windows across London, New York, Toronto, Sydney, Delhi, Mumbai, and more.`;
+  const title = fitDocumentTitle(`${festName} ${year} Dates & Timings by City`);
+  const description = trimMetaDescription(
+    `Compare ${festName} ${year} local sunrise, lunar month, and puja windows across London, New York, Toronto, Sydney, Delhi, Mumbai, and more.`,
+    160,
+  );
   const canonicalUrl = `https://www.shoonaya.com/festivals/${slug}`;
 
   return {
     title,
-    description: description.slice(0, 160),
+    description,
     robots: INDEXABLE_ROBOTS,
     openGraph: {
       title,
-      description: description.slice(0, 160),
+      description,
       url: canonicalUrl,
       type: 'website',
     },

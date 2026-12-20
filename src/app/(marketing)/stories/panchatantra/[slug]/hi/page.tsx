@@ -9,6 +9,7 @@ import {
   panchatantraCoverImage,
   panchatantraStoryUrl,
 } from "@/lib/panchatantra-public";
+import { fitDocumentTitle, trimMetaDescription } from "@/lib/seo/geo-extractors";
 import { PanchatantraStoryView } from "../../PanchatantraStoryView";
 
 type StoryPageProps = { params: Promise<{ slug: string }> };
@@ -26,8 +27,8 @@ export async function generateMetadata({ params }: StoryPageProps): Promise<Meta
 
   const url = panchatantraStoryUrl(slug, "hi");
   const enUrl = panchatantraStoryUrl(slug, "en");
-  const title = `${story.titleHi}: पंचतंत्र की कहानी | Shoonaya`;
-  const description = `${story.titleHi}, पंचतंत्र की एक कथा। ${story.moralHi}`;
+  const title = fitDocumentTitle(`${story.titleHi}: पंचतंत्र की कहानी`);
+  const description = trimMetaDescription(`${story.titleHi} — पंचतंत्र कथा व सीख: ${story.moralHi}`);
   const cover = panchatantraCoverImage(story, "hi");
 
   return {

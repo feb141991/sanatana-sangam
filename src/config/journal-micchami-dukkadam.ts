@@ -29,7 +29,7 @@ export const micchamiDukkadamEssay: JournalEssay = {
   publishedDate: "November 2026",
   emblem: "/relics/jain-kalasha.png",
   excerpt:
-    "Micchami Dukkadam means 'may my misdeeds be rendered fruitless'—the Jain practice of asking and offering universal forgiveness at the close of Pratikramana and Samvatsari.",
+    "Micchami Dukkadam means 'may my misdeeds be fruitless'—the Jain forgiveness prayer on Samvatsari and Kshamavani, with its Prakrit verse and reply.",
   keyTakeaways: [
     "Pratikramana literally means 'turning back'—stepping out of habitual reactivity to examine faults in thought, speech, and conduct.",
     "Micchami Dukkadam (Prakrit for Sanskrit mithya me duskrtam) asks that any harm caused knowingly or unknowingly bear no lingering bitterness.",
@@ -53,6 +53,13 @@ export const micchamiDukkadamEssay: JournalEssay = {
         source: "Āvaśyaka Sūtra / Pratikramaṇa Sūtra (Kṣamāpanā Gāthā)",
         context: "I forgive all living beings; may all living beings forgive me. My friendship is with all beings; I bear enmity toward none.",
       },
+    },
+    {
+      heading: "How Do You Reply to Micchami Dukkadam?",
+      paragraphs: [
+        "When someone offers Micchami Dukkadam on Samvatsari (Śvetāmbara) or Kshamavani (Digambara), respond in the same spirit by saying 'Micchāmi Dukkadaṁ' in return—granting mutual pardon without keeping score.",
+        "In classical Pratikramaṇa liturgy, this reciprocal stance echoes the Kṣamāpanā Gāthā: 'Khāmemi savve jīvā, savve jīvā khamaṃtu me' ('I forgive all living beings; may all living beings forgive me').",
+      ],
     },
     {
       heading: "The Five Rhythms of Pratikramana",

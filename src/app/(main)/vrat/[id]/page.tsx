@@ -7,7 +7,7 @@ import { EMBED_POPULAR_CITIES } from '@/lib/embed/cities';
 import { getRelatedWisdomForVrat } from '@/lib/seo/related-wisdom';
 import type { Metadata } from 'next';
 import { GeoArticleJsonLd, BreadcrumbJsonLd } from '@/components/seo/JsonLd';
-import { extractVratGeo } from '@/lib/seo/geo-extractors';
+import { extractVratGeo, fitDocumentTitle, trimMetaDescription } from '@/lib/seo/geo-extractors';
 
 const VRAT_LOCAL_CITY_IDS = [
   'new-delhi',
@@ -36,10 +36,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   
   if (!vrat) return { title: 'Vrat | Shoonaya' };
 
-  const description = `${vrat.tagline}. Learn its meaning, fasting rules, puja practice, parana guidance and mantra.`.slice(0, 160);
+  const description = trimMetaDescription(
+    `${vrat.tagline}. Learn its meaning, fasting rules, puja practice, parana guidance and mantra.`,
+  );
   
   return {
-    title: `${vrat.name}: Meaning, Fasting Rules, Puja & Mantra | Shoonaya`,
+    title: fitDocumentTitle(`${vrat.name}: Fasting Rules, Puja & Mantra`),
     description,
     openGraph: {
       title: `${vrat.name}: Meaning, Rules & Puja`,

@@ -30,7 +30,7 @@ export const chaturmasya2027Essay: JournalEssay = {
   publishedDate: "November 2026",
   emblem: "/relics/ananta-shesha.png",
   excerpt:
-    "In 2027, Chaturmasya opens on Wednesday, 14 July (Devshayani Ekadashi), anchors Guru Purnima on Sunday, 18 July, and concludes on Wednesday, 10 November (Devutthana Ekadashi).",
+    "Chaturmasya 2027 runs from Devshayani Ekadashi (14 July) through Guru Purnima (18 July) to Devutthana Ekadashi (10 November) with verified rules & dates.",
   keyTakeaways: [
     "Devshayani Ekadashi falls on Wednesday, 14 July 2027, marking the opening of Chaturmasya.",
     "Guru Purnima (Vyasa Purnima) falls four days later on Sunday, 18 July 2027.",
@@ -38,7 +38,7 @@ export const chaturmasya2027Essay: JournalEssay = {
   ],
   sections: [
     {
-      heading: "2027 Chaturmasya Milestones",
+      heading: "When Is Chaturmasya in 2027?",
       highlights: [
         { label: "Devshayani Ekadashi", value: "14 July 2027", note: "Wednesday · Chaturmasya Opens" },
         { label: "Guru Purnima", value: "18 July 2027", note: "Sunday · Vyasa Purnima" },

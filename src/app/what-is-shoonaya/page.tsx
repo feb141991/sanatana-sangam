@@ -4,16 +4,16 @@ import PublicPageShell from "@/components/public/PublicPageShell";
 import { BreadcrumbJsonLd, JsonLd } from "@/components/seo/JsonLd";
 
 export const metadata: Metadata = {
-  title: "What Is Shoonaya? | Find your infinite.",
+  title: "What Is Shoonaya? Free Daily Spiritual & Panchang App",
   description:
-    "Shoonaya is a daily spiritual sanctuary for sacred time, practice, and connection. Explore Panchang, observances, Japa, scripture, reflection, family, and community.",
+    "Shoonaya is a free daily spiritual sanctuary and Panchang app for Hindu, Sikh, Buddhist, and Jain sacred calendars, Japa, scriptures, and community.",
   alternates: {
     canonical: "https://www.shoonaya.com/what-is-shoonaya",
   },
   openGraph: {
-    title: "What Is Shoonaya? | Find your infinite.",
+    title: "What Is Shoonaya? Free Daily Spiritual & Panchang App",
     description:
-      "Shoonaya is a daily spiritual sanctuary for sacred time, practice, and connection. Explore Panchang, observances, Japa, scripture, reflection, family, and community.",
+      "Shoonaya is a free daily spiritual sanctuary and Panchang app for Hindu, Sikh, Buddhist, and Jain sacred calendars, Japa, scriptures, and community.",
     url: "https://www.shoonaya.com/what-is-shoonaya",
   },
 };

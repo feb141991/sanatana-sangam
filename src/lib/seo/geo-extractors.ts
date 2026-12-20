@@ -494,3 +494,19 @@ export function journalDocumentTitle(title: string, slug?: string): string {
   const withBrand = `${searchTitle}${JOURNAL_TITLE_BRAND_SUFFIX}`;
   return withBrand.length <= JOURNAL_TITLE_MAX_LENGTH ? withBrand : searchTitle;
 }
+
+/** Keeps document `<title>` concise for Google results without exceeding 60 characters when adding the brand suffix. */
+export function fitDocumentTitle(title: string, maxLength = JOURNAL_TITLE_MAX_LENGTH): string {
+  const withBrand = `${title}${JOURNAL_TITLE_BRAND_SUFFIX}`;
+  return withBrand.length <= maxLength ? withBrand : title;
+}
+
+/** Trims a meta description on a word boundary so search snippets never cut mid-word. */
+export function trimMetaDescription(text: string, maxLength = 158): string {
+  const clean = text.replace(/\s+/g, ' ').trim();
+  if (clean.length <= maxLength) return clean;
+  const slice = clean.slice(0, maxLength - 1);
+  const lastSpace = slice.lastIndexOf(' ');
+  const trimmed = (lastSpace > maxLength * 0.6 ? slice.slice(0, lastSpace) : slice).replace(/[,;:\-–—]+$/, '').trim();
+  return `${trimmed}…`;
+}

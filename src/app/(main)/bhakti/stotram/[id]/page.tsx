@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import { getStotramById, DEITY_META } from '@/lib/stotrams';
 import { GeoArticleJsonLd, BreadcrumbJsonLd, JsonLd } from '@/components/seo/JsonLd';
 import { DEVOTIONAL_STARTER_TRACKS } from '@/lib/devotional-audio';
-import { extractStotramGeo } from '@/lib/seo/geo-extractors';
+import { extractStotramGeo, fitDocumentTitle, trimMetaDescription } from '@/lib/seo/geo-extractors';
 import StotramClient from './StotramClient';
 
 interface Props {
@@ -17,12 +17,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   
   if (!stotram) return { title: 'Stotram | Shoonaya' };
 
-  const description = `${stotram.description} Read the original ${stotram.language}, transliteration and verse-by-verse meaning.`.slice(0, 160);
+  const description = trimMetaDescription(
+    `${stotram.description} Read the original ${stotram.language}, transliteration and verse-by-verse meaning.`,
+  );
+  const documentTitle = fitDocumentTitle(`${stotram.title}: Lyrics & Meaning`);
   
   const ogImageUrl = `https://www.shoonaya.com/api/og/wisdom?type=stotram&id=${encodeURIComponent(decodedId)}`;
 
   return {
-    title: `${stotram.title}: Lyrics, Transliteration & Meaning | Shoonaya`,
+    title: documentTitle,
     description,
     openGraph: {
       title: `${stotram.title}: Lyrics & Meaning`,
