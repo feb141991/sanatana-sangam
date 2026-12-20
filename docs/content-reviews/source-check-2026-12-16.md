@@ -123,3 +123,10 @@ In short:
 
 ## What changed because of this check
 Card data: one new card, Mokshada Ekadashi (see above), with its guard tests. Nothing else in app data, rules or the database. These notes and the private sheet were written. The Pitru Paksha and Kutumb code changes above are separate work, uncommitted.
+
+## Added 20 December: a family's Pitru Paksha day
+
+The three open points of `docs/KUTUMB_DEATH_TITHI_PLAN.md` (death on Purnima, death by weapon on another tithi, reach of
+the married-woman Navami rite) were read and the feature built: `pitru-paksha-family-day-2026-12-17.md`. Still proposed,
+not pandit-read.
+

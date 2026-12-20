@@ -69,8 +69,40 @@ describe('KUL family remembrance cron gate', () => {
     const response = await GET(cronRequest());
 
     expect(response.status).toBe(200);
-    expect(await response.json()).toMatchObject({ unresolvedCount: 0, candidatesCreated: 1 });
-    expect(inserted.map((row) => row.local_date)).toEqual(['2027-04-15']);
+    expect(await response.json()).toMatchObject({ unresolvedCount: 0, candidatesCreated: 2 });
+    // The yearly day, and the family's Pitru Paksha day for an unset tradition.
+    expect(inserted.map((row) => row.local_date)).toEqual(['2027-04-15', '2027-09-25']);
+  });
+
+  // One lunar death anniversary on Chaitra Shukla Dashami, run on 1 April 2027: yearly on 15 April.
+  async function produced(profile: Record<string, unknown>, eventExtra: Record<string, unknown> = {}) {
+    process.env.CRON_SECRET = 'test-secret';
+    process.env.NOTIFICATION_RESOLVER_ENABLED = 'true';
+    process.env.NOTIFICATION_CANDIDATE_MODE_FAMILY_REMEMBRANCE = 'candidate';
+    process.env.NEXT_PUBLIC_SUPABASE_URL = 'https://example.invalid';
+    process.env.SUPABASE_SERVICE_ROLE_KEY = 'test-service-role';
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date('2027-04-01T00:00:00.000Z'));
+    const inserted: Array<{ local_date: string }> = [];
+    createClient.mockReturnValue(projectingClient({
+      profiles: [{ id: 'user-1', timezone: 'Asia/Kolkata', app_language: 'en', wants_family_remembrance_reminders: true, family_remembrance_time: '09:00', family_remembrance_opt_in_generation: 1, notification_quiet_hours_start: 22, notification_quiet_hours_end: 7, ...profile }],
+      kul_members: [{ id: 'membership-1', user_id: 'user-1', kul_id: 'kul-1' }],
+      kuls: [{ id: 'kul-1', remembrance_generation: 1, calendar_latitude: 23.1765, calendar_longitude: 75.7885, calendar_timezone: 'Asia/Kolkata', calendar_reference_label: 'Family calendar', calendar_month_system: 'amanta' }],
+      kul_events: [{ id: 'event-1', remembrance_generation: 1, kul_id: 'kul-1', member_id: 'member-1', event_date: '2027-04-15', recurring: true, date_system: 'tithi', masa: 1, paksha: 'shukla', tithi: 10, month_system: 'amanta', masa_is_adhika: false, tithi_resolution: 'afternoon', ...eventExtra }],
+      kul_family_members: [{ id: 'member-1', kul_id: 'kul-1', remembrance_generation: 1 }],
+      notification_candidates: [],
+    }, inserted));
+    expect((await GET(cronRequest())).status).toBe(200);
+    return inserted.map((row) => row.local_date);
+  }
+
+  it('reads the recipient tradition, so no Pitru Paksha day is queued for a Sikh profile', async () => {
+    expect(await produced({ tradition: 'sikh' })).toEqual(['2027-04-15']);
+  });
+
+  it('queues the Pitru Paksha day the family chose', async () => {
+    // Navami is a day before the Dashami the book gives.
+    expect(await produced({ tradition: 'hindu' }, { pitru_paksha_day: 9 })).toEqual(['2027-04-15', '2027-09-24']);
   });
 
   it('keeps production candidate creation off until both rollout gates are enabled', async () => {

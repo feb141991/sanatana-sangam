@@ -65,6 +65,22 @@ function gregorianEvent(overrides: Partial<FamilyRemembranceEvent> = {}): Family
 
 const deceased = (kulId = KUL_ID, memberId = MEMBER_ID) => new Set([`${kulId}:${memberId}`]);
 
+const reminderKind = (candidate: { metadata?: unknown }) => (candidate.metadata as Record<string, unknown>).reminder_kind;
+
+const tithiEvent = (overrides: Partial<FamilyRemembranceEvent> = {}) => gregorianEvent({
+  date_system: 'tithi', masa: 1, paksha: 'shukla', tithi: 10, month_system: 'amanta', tithi_resolution: 'afternoon', ...overrides,
+});
+
+const pitruInput = (overrides: Partial<Parameters<typeof buildFamilyRemembranceCandidates>[0]> = {}) => ({
+  profiles: [profile()],
+  memberships: [membership()],
+  calendars: [calendar()],
+  events: [tithiEvent()],
+  deceasedMemberIds: deceased(),
+  now: new Date('2027-09-01T00:00:00.000Z'),
+  ...overrides,
+});
+
 describe('KUL family remembrance candidate producer', () => {
   it('requires explicit opt-in and a deceased person in the same KUL', () => {
     const base = {
@@ -100,7 +116,7 @@ describe('KUL family remembrance candidate producer', () => {
       local_date: '2026-10-20',
       scheduled_for: '2026-10-20T03:45:00.000Z',
       timezone: 'Asia/Kolkata',
-      action_url: '/kul?section=family',
+      action_url: '/kul?section=home',
     });
     expect(candidate.title).toBe('Family remembrance');
     expect(candidate.body).not.toContain(MEMBER_ID);
@@ -256,13 +272,13 @@ describe('KUL family remembrance candidate producer', () => {
       deceasedMemberIds: deceased(),
       now: new Date('2026-10-03T00:00:00.000Z'),
     });
-    expect(result.candidates).toHaveLength(1);
-    const metadata = result.candidates[0]!.metadata as Record<string, unknown>;
-    expect(metadata.family_calendar_dates).toContain(date);
+    const annual = result.candidates.find((candidate) => reminderKind(candidate) === 'annual_family_remembrance')!;
+    expect((annual.metadata as Record<string, unknown>).family_calendar_dates).toContain(date);
   });
 
   it('dates a remembrance saved under the afternoon rule by that rule, and an older sunrise row by sunrise', () => {
-    // Chaitra Shukla Dashami 2027 at Ujjain: the afternoon has it on 15 April, sunrise on 16 April.
+    // Chaitra Shukla Dashami 2027 at Ujjain: the afternoon has it on 15 April, sunrise on 16 April. The second date
+    // each time is the family's Pitru Paksha day, Dashami, which the afternoon rule dates whatever the row says.
     const build = (tithi_resolution: 'sunrise' | 'afternoon') => buildFamilyRemembranceCandidates({
       profiles: [profile()],
       memberships: [membership()],
@@ -271,8 +287,8 @@ describe('KUL family remembrance candidate producer', () => {
       deceasedMemberIds: deceased(),
       now: new Date('2027-04-01T00:00:00.000Z'),
     });
-    expect(build('afternoon').candidates.map((candidate) => candidate.local_date)).toEqual(['2027-04-15']);
-    expect(build('sunrise').candidates.map((candidate) => candidate.local_date)).toEqual(['2027-04-16']);
+    expect(build('afternoon').candidates.map((candidate) => candidate.local_date)).toEqual(['2027-04-15', '2027-09-25']);
+    expect(build('sunrise').candidates.map((candidate) => candidate.local_date)).toEqual(['2027-04-16', '2027-09-25']);
   });
 
   it('reminds for an afternoon remembrance on a tithi no sunrise carries', () => {
@@ -285,7 +301,8 @@ describe('KUL family remembrance candidate producer', () => {
       now: new Date('2027-09-01T00:00:00.000Z'),
     });
     expect(result.unresolvedCount).toBe(0);
-    expect(result.candidates.map((candidate) => candidate.local_date)).toEqual(['2027-09-21']);
+    // This death tithi is inside Pitru Paksha: the yearly rite keeps it and the Mahalaya goes to Amavasya.
+    expect(result.candidates.map((candidate) => candidate.local_date)).toEqual(['2027-09-21', '2027-09-29']);
   });
 
   it('fails closed when the KUL location cannot calculate a tithi', () => {
@@ -313,5 +330,74 @@ describe('KUL family remembrance candidate producer', () => {
     expect(result.candidates).toHaveLength(1);
     expect(result.candidates[0]?.local_date).toBe('2026-10-20');
     expect(result.unresolvedCount).toBe(0);
+  });
+});
+
+describe('the family Pitru Paksha day reminder', () => {
+  const pitruOnly = (input: Parameters<typeof buildFamilyRemembranceCandidates>[0]) =>
+    buildFamilyRemembranceCandidates(input).candidates.filter((c) => reminderKind(c) === 'pitru_paksha_family_remembrance');
+
+  it('reminds on the day, under the same opt-in, with no name in it', () => {
+    const [candidate, ...others] = pitruOnly(pitruInput());
+    expect(others).toEqual([]);
+    expect(candidate).toMatchObject({
+      event_type: 'family_remembrance', event_id: 'kul-family-remembrance', local_date: '2027-09-25',
+      scheduled_for: '2027-09-25T03:30:00.000Z', action_url: '/kul?section=home', title: 'Family remembrance',
+    });
+    expect(candidate.body).toContain('Pitru Paksha');
+    expect(candidate.body).toContain('confirm with your tradition');
+    expect(candidate.body).not.toContain(MEMBER_ID);
+    const metadata = candidate.metadata as Record<string, unknown>;
+    expect(metadata).toMatchObject({ event_ids: ['event-1'], kul_ids: [KUL_ID], member_ids: [MEMBER_ID] });
+    expect(metadata.event_sources).toEqual([expect.objectContaining({ occurrence_date: '2027-09-25', pitru_paksha_day: 10 })]);
+  });
+
+  it('never reaches someone who has not opted in', () => {
+    for (const wants of [false, null as unknown as boolean, undefined as unknown as boolean]) {
+      const result = buildFamilyRemembranceCandidates(pitruInput({ profiles: [profile({ wants_family_remembrance_reminders: wants })] }));
+      expect(result.candidates.filter((c) => reminderKind(c) === 'pitru_paksha_family_remembrance')).toEqual([]);
+    }
+  });
+
+  it('is for a Hindu or unset profile; the yearly reminder is unchanged for everyone', () => {
+    for (const tradition of ['sikh', 'jain', 'buddhist']) {
+      expect(pitruOnly(pitruInput({ profiles: [profile({ tradition })] }))).toEqual([]);
+    }
+    for (const tradition of ['hindu', null]) {
+      expect(pitruOnly(pitruInput({ profiles: [profile({ tradition })] }))).toHaveLength(1);
+    }
+  });
+
+  it('uses the day the family chose', () => {
+    expect(pitruOnly(pitruInput({ events: [tithiEvent({ pitru_paksha_day: 9 })] })).map((c) => c.local_date)).toEqual(['2027-09-24']);
+  });
+
+  it('plans none from a guess when the choices could not be read', () => {
+    const result = buildFamilyRemembranceCandidates(pitruInput({ pitruChoicesRead: false }));
+    expect(result.candidates.map(reminderKind)).toEqual(['annual_family_remembrance']);
+  });
+
+  it('sends one reminder when the yearly date and the Pitru Paksha day fall together', () => {
+    // Amavasya of Bhadrapada: the yearly shraddha and the Mahalaya are the same afternoon.
+    const result = buildFamilyRemembranceCandidates(pitruInput({ events: [tithiEvent({ masa: 6, paksha: 'krishna', tithi: 15 })] }));
+    expect(result.candidates).toHaveLength(1);
+    expect(result.candidates[0]).toMatchObject({ local_date: '2027-09-29', body: 'Today is a day to remember someone dear. Open your KUL family dates.' });
+    expect((result.candidates[0]!.metadata as Record<string, unknown>).event_sources).toHaveLength(2);
+  });
+
+  it('leaves the fingerprint of an already planned yearly reminder as it was', () => {
+    const gregorian = buildFamilyRemembranceCandidates(pitruInput({
+      events: [gregorianEvent()], now: new Date('2026-10-03T00:00:00.000Z'),
+    })).candidates[0]!;
+    expect(gregorian.event_instance).toBe('08ae491a0f9f298550edc0f5');
+    const annual = buildFamilyRemembranceCandidates(pitruInput({ now: new Date('2026-10-03T00:00:00.000Z') }))
+      .candidates.find((c) => reminderKind(c) === 'annual_family_remembrance')!;
+    expect(annual.local_date).toBe('2027-04-15');
+    expect(annual.event_instance).toBe('a9faf3d6d3c42bd3d414190f');
+  });
+
+  it('writes to a Hindi reader in Hindi and to a Punjabi profile in English', () => {
+    expect(pitruOnly(pitruInput({ profiles: [profile({ app_language: 'hi' })] }))[0]!.body).toContain('पितृ पक्ष');
+    expect(pitruOnly(pitruInput({ profiles: [profile({ app_language: 'pa' })] }))[0]).toMatchObject({ language: 'en', title: 'Family remembrance' });
   });
 });

@@ -2377,6 +2377,7 @@ export type Database = {
           member_id: string | null
           month_system: string | null
           paksha: string | null
+          pitru_paksha_day: number | null
           recurring: boolean
           remembrance_generation: number
           tithi: number | null
@@ -2398,6 +2399,7 @@ export type Database = {
           member_id?: string | null
           month_system?: string | null
           paksha?: string | null
+          pitru_paksha_day?: number | null
           recurring?: boolean
           remembrance_generation?: number
           tithi?: number | null
@@ -2419,6 +2421,7 @@ export type Database = {
           member_id?: string | null
           month_system?: string | null
           paksha?: string | null
+          pitru_paksha_day?: number | null
           recurring?: boolean
           remembrance_generation?: number
           tithi?: number | null

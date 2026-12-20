@@ -218,7 +218,7 @@ export function getScheduledNotificationActionPath(row: ScheduledNotificationRow
   }
 
   const notificationType = row.notification_type ?? "generic";
-  if (notificationType === "family_remembrance") return "/kul?section=family";
+  if (notificationType === "family_remembrance") return "/kul?section=home";
   if (notificationType === "sankalpa_midpoint") return "/sankalpa";
   if (notificationType === "shloka") return "/home?focus=shloka";
   if (notificationType === "quiz") return "/quiz";

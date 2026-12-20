@@ -74,7 +74,7 @@ describe("notification delivery policy", () => {
       notification_type: "family_remembrance",
       notification_key: "family-remembrance:annual",
     };
-    expect(getScheduledNotificationActionPath(row)).toBe("/kul?section=family");
+    expect(getScheduledNotificationActionPath(row)).toBe("/kul?section=home");
     expect(getScheduledNotificationPushData(row)).toEqual({
       type: "family_remembrance",
       notification_key: "family-remembrance:annual",

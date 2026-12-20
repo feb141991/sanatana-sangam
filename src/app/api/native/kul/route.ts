@@ -10,6 +10,11 @@ import {
   textField,
 } from "@/lib/native-kul";
 import {
+  observesPitruPaksha,
+  readPitruPakshaChoices,
+  resolveFamilyPitruPakshaDay,
+} from "@/lib/kul-pitru-paksha";
+import {
   getKulLocalDate,
   kulTithiRequestKey,
   resolveKulRecurringGregorianDate,
@@ -242,14 +247,16 @@ export async function GET(request: NextRequest) {
     const profileStartedAt = performance.now();
     const memberRows = (membersResult.data ?? []) as MemberRow[];
     const memberIds = memberRows.map((member) => member.user_id);
+    // The viewer's own tradition decides what is shown, and they may not be among the members listed above.
+    const profileIds = [...new Set([...memberIds, user.id])];
     const profilesResult =
-      memberIds.length > 0
+      profileIds.length > 0
         ? await supabase
             .from("profiles")
             .select(
               "id, full_name, username, avatar_url, tradition, sampradaya",
             )
-            .in("id", memberIds)
+            .in("id", profileIds)
         : { data: [], error: null };
     if (profilesResult.error) {
       throw new NativeKulDependencyError("member_profiles", profilesResult.error.code);
@@ -273,6 +280,14 @@ export async function GET(request: NextRequest) {
         ? [{ rule: event.tithi_resolution, masa: event.masa, paksha: event.paksha, tithi: event.tithi, monthSystem: event.month_system, masaIsAdhika: event.masa_is_adhika }]
         : [],
     );
+    const showPitruPaksha = observesPitruPaksha(profileById.get(user.id)?.tradition) &&
+      Number.isFinite(kul.calendar_latitude) && Number.isFinite(kul.calendar_longitude) &&
+      tithiRows.some((event) => event.event_type === "death_anniversary");
+    const pitruChoices = showPitruPaksha
+      ? await readPitruPakshaChoices(supabase, [membership.kulId]).catch((error: unknown) => {
+          throw new NativeKulDependencyError("pitru_paksha_choices", error instanceof Error ? error.message : undefined);
+        })
+      : new Map<string, number>();
     const calendarStartedAt = performance.now();
     const tithiResolutions = resolveNextKulTithiDates(
       tithiRequests,
@@ -286,11 +301,20 @@ export async function GET(request: NextRequest) {
             ? { rule: event.tithi_resolution, masa: event.masa, paksha: event.paksha, tithi: event.tithi, monthSystem: event.month_system, masaIsAdhika: event.masa_is_adhika }
             : null;
         const resolution = request ? tithiResolutions.get(kulTithiRequestKey(request)) : null;
+        const pitruPaksha = showPitruPaksha && event.event_type === "death_anniversary" && request
+          ? resolveFamilyPitruPakshaDay(
+              request,
+              pitruChoices.get(event.id),
+              today,
+              { lat: kul.calendar_latitude, lon: kul.calendar_longitude, tz: kul.calendar_timezone },
+            )
+          : null;
         return {
           ...event,
           resolved_civil_date: resolution?.civilDate ?? null,
           tithi_label: resolution?.tithiLabel ?? null,
           calculation_location: kul.calendar_reference_label,
+          ...(pitruPaksha ? { pitru_paksha: pitruPaksha } : {}),
         };
       }
       return {

@@ -18,6 +18,10 @@ Correction, same day: this record first said Kutumb follows the midday rule. Tha
 (Ekoddishta) form, read without the section that says which form the yearly shraddha takes. Read the section on the
 occasion, not only the time rule, before mapping a feature to it.
 
+Added 20 December: a family's Pitru Paksha day follows the same reading (founder approved the feature on 17 December).
+Where the book allows two other days, the app takes Amavasya and lets the family choose; it does not ask how a person
+died. Record: `docs/content-reviews/pitru-paksha-family-day-2026-12-17.md`.
+
 ## Why
 
 The founder is the pandit and the named approver, and had been asked the same kind of question several times (sunrise,
