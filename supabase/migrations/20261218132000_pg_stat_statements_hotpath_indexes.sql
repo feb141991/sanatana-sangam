@@ -47,18 +47,10 @@ CREATE INDEX CONCURRENTLY IF NOT EXISTS idx_notification_schedule_terminal_creat
   WHERE status IN ('sent', 'failed', 'skipped', 'cancelled');
 RESET lock_timeout;
 
--- 5. notification_schedule (claim_due_scheduled_notifications: 148.6ms avg, every 10 min):
---    Restores lease-recovery partial index missing from the 2026-12-04 baseline snapshot.
-SET lock_timeout = '5s';
-CREATE INDEX CONCURRENTLY IF NOT EXISTS idx_notification_schedule_claimed_lease
-  ON public.notification_schedule (status, claimed_at)
-  WHERE status = 'sending';
-RESET lock_timeout;
-
--- 6. notification_schedule (1.07% DB time, lowest 98.73% cache-hit rate):
+-- 5. notification_schedule (1.07% DB time, lowest 98.73% cache-hit rate):
 --    Stopgap for send_at history reads in src/lib/notification-resolver-pipeline.ts until
---    cadence_local_date (20261204150000-170000) is applied. Deliberately omits INCLUDE (metadata)
---    to prevent B-tree leaf bloat and 2,704-byte index row size failures.
+--    that caller switches from send_at to cadence_local_date (idx_notification_schedule_user_cadence_date
+--    is already valid in production). Deliberately omits INCLUDE (metadata) to prevent B-tree leaf bloat.
 SET lock_timeout = '5s';
 CREATE INDEX CONCURRENTLY IF NOT EXISTS idx_notification_schedule_user_send_at
   ON public.notification_schedule (user_id, send_at);

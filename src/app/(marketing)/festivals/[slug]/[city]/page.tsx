@@ -14,6 +14,7 @@ import {
 } from '@/lib/seo/festival-city-facts';
 import { buildFestivalCityFaq, festivalCityFaqJsonLd } from '@/lib/seo/festival-city-faq';
 import { buildFestivalCityCopy, festivalCityAbout } from '@/lib/seo/festival-city-copy';
+import { fitDocumentTitle } from '@/lib/seo/geo-extractors';
 
 export const revalidate = 86400;
 
@@ -51,7 +52,15 @@ export async function generateMetadata({
   const copy = buildFestivalCityCopy({
     festivalName: festName, cityName: capitalizedCity, year, festivalDate: null, timezone: resolvedCity.tz,
   });
-  const title = copy.metaTitle;
+  const shortCity = capitalizedCity.replace(/\s*\([^)]*\)/g, '').trim() || capitalizedCity;
+  const compactWithDate = `${festName} ${year} in ${shortCity}: Date & Sunrise`;
+  const compactInCity = `${festName} ${year} in ${shortCity}`;
+  const title =
+    fitDocumentTitle(compactWithDate).length <= 60
+      ? fitDocumentTitle(compactWithDate)
+      : fitDocumentTitle(compactInCity).length <= 60
+        ? fitDocumentTitle(compactInCity)
+        : compactInCity;
   const regionalAlias =
     slug === 'vaikunta-ekadashi'
       ? ' (also spelled Vaikunta Ekadasi)'

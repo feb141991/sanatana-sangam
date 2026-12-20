@@ -171,7 +171,7 @@ export async function fetchPublishedFestivalDate(festivalSlug: string, year: num
   return selectPublishedFestivalDate(joinedRows, festivalSlug, year);
 }
 
-const getCachedPublishedFestivalDate = unstable_cache(
+export const getCachedPublishedFestivalDate = unstable_cache(
   async (festivalSlug: string, year: number) => fetchPublishedFestivalDate(festivalSlug, year),
   ['published-festival-date-v1'],
   { revalidate: 86_400 },

@@ -3,7 +3,12 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import festivalRulesJson from '../../../../../packages/dharma-rules/src/festivals/rules.json';
 import { MAJOR_FESTIVAL_SLUGS_FOR_SEO, TOP_DIASPORA_CITIES } from '@/lib/seo/festival-seo-pages';
-import { resolveFestivalSeoCity } from '@/lib/seo/festival-city-facts';
+import {
+  getCachedPublishedFestivalDate,
+  resolveFestivalSeoCity,
+} from '@/lib/seo/festival-city-facts';
+import { formatFestivalDate } from '@/lib/seo/festival-city-faq';
+import { festivalCityAbout } from '@/lib/seo/festival-city-copy';
 import { BreadcrumbJsonLd } from '@/components/seo/JsonLd';
 import { INDEXABLE_ROBOTS } from '@/lib/seo/robots-meta';
 import { fitDocumentTitle, trimMetaDescription } from '@/lib/seo/geo-extractors';
@@ -65,6 +70,9 @@ export default async function FestivalCityHubPage({ params }: Props) {
 
   const year = new Date().getFullYear();
   const canonicalUrl = `https://www.shoonaya.com/festivals/${slug}`;
+  const publishedDate = await getCachedPublishedFestivalDate(slug, year);
+  const formattedDate = publishedDate ? formatFestivalDate(publishedDate) : null;
+  const about = festivalCityAbout(slug);
 
   return (
     <div className="min-h-screen bg-[#0d0905] text-[#f7f2ea] px-4 py-10 max-w-5xl mx-auto">
@@ -80,12 +88,22 @@ export default async function FestivalCityHubPage({ params }: Props) {
         <h1 className="text-2xl sm:text-3xl font-serif font-bold text-[#c5a059]">
           {festName} {year} Timings by City
         </h1>
-        <p className="mt-2 text-sm sm:text-base text-[#f7f2ea]/80 max-w-3xl">
+        {formattedDate && (
+          <p className="mt-3 inline-flex items-center rounded-lg border border-[#c5a059]/35 bg-[#c5a059]/10 px-3 py-1.5 text-sm font-medium text-[#f7f2ea]">
+            Published date (Ujjain reference): <strong className="ml-1.5 text-[#c5a059]">{formattedDate}</strong>
+          </p>
+        )}
+        <p className="mt-3 text-sm sm:text-base text-[#f7f2ea]/80 max-w-3xl">
           Select your city below to view local sunrise, sunset, and astronomical tithi context for{' '}
-          {festName} {year}, or read the full{' '}
-          <Link href={`/festival/${slug}`} className="underline text-[#c5a059]">
-            {festName} significance and practice guide
-          </Link>
+          {festName} {year}
+          {about ? (
+            <>
+              , or read the full{' '}
+              <Link href={about.href} className="underline text-[#c5a059]">
+                {festName} significance and practice guide
+              </Link>
+            </>
+          ) : null}
           .
         </p>
       </header>

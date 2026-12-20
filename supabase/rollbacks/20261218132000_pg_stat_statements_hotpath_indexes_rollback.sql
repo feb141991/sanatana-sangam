@@ -8,10 +8,6 @@ DROP INDEX CONCURRENTLY IF EXISTS public.idx_notification_schedule_user_send_at;
 RESET lock_timeout;
 
 SET lock_timeout = '5s';
-DROP INDEX CONCURRENTLY IF EXISTS public.idx_notification_schedule_claimed_lease;
-RESET lock_timeout;
-
-SET lock_timeout = '5s';
 DROP INDEX CONCURRENTLY IF EXISTS public.idx_notification_schedule_terminal_created;
 RESET lock_timeout;
 

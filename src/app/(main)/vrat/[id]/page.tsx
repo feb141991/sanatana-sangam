@@ -129,6 +129,22 @@ export default async function VratPage({ params }: Props) {
           >
             All 61 Countries →
           </Link>
+          {(decodedId === 'purnima' || decodedId === 'amavasya') && (
+            <Link
+              href="/journal/purnima-and-amavasya-dates-2027-lunar-calendar"
+              className="rounded-lg border border-[#c5a059]/40 bg-[#c5a059]/10 px-3 py-1.5 text-xs font-medium text-[#c5a059] hover:border-[#c5a059]"
+            >
+              2027 Purnima &amp; Amavasya Dates →
+            </Link>
+          )}
+          {decodedId.includes('ekadashi') && (
+            <Link
+              href="/journal/ekadashi-dates-2027-complete-calendar-and-parana"
+              className="rounded-lg border border-[#c5a059]/40 bg-[#c5a059]/10 px-3 py-1.5 text-xs font-medium text-[#c5a059] hover:border-[#c5a059]"
+            >
+              2027 Ekadashi Calendar →
+            </Link>
+          )}
         </div>
       </section>
     </>
