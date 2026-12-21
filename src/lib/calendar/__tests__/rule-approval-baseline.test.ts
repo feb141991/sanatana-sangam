@@ -69,6 +69,11 @@ import { calculateObservancesForYear } from '../engine';
  * Their day rules are readings of Dharmasindhu (the Mahadvadashis of Hari Bhakti Vilasa); none is pandit
  * reviewed and none of the new ones has card text.
  *
+ * Updated 2026-12-22 (parked rules sorted by the books): mokshada-ekadashi moved from deferred to included
+ * and gained its Vaishnava variant (total_rules 229->230): implicitDefault 227->228, included 223->225.
+ * Both rows name their book (Dharmasindhu, Hari Bhakti Vilasa), so missing-citation is unchanged at 162.
+ * Padmini, Parama and Dhanurmasa Vaikunta stay deferred; Pavarana and Kathina stay blocked.
+ *
  * These numbers are expected to CHANGE as scholar/product work classifies
  * more rules and sources more citations -- a change here is real progress
  * or a real regression, not drift to silently absorb. When this test goes
@@ -87,7 +92,7 @@ describe('rule approval / source-evidence baseline (tripwire, not a content gate
     }
     expect(counts).toEqual({
       explicit: 0,
-      implicitDefault: 227,
+      implicitDefault: 228,
       requiresTraditionProfile: 1,
       externallyCurated: 1,
     });
@@ -127,7 +132,7 @@ describe('rule approval / source-evidence baseline (tripwire, not a content gate
   it('included rules missing a citation', () => {
     const included = CANONICAL_RULES.filter((r) => r.launch_status === 'included');
     const missing = included.filter((r) => !r.citation);
-    expect(included.length).toBe(223);
+    expect(included.length).toBe(225);
     // 2026-12-20: 201 -> 162. The 39 Ekadashi rows now name the book their date rule follows (Dharmasindhu for
     // Smarta, Hari Bhakti Vilasa for Vaishnava). The citations say the readings are proposed, not pandit-checked.
     expect(missing.length).toBe(162);

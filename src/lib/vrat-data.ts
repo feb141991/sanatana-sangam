@@ -1461,7 +1461,9 @@ const NAMED_VRAT_ALIASES: Array<{ canonical: string; aliases: string[] }> = [
   { canonical: 'vat-savitri', aliases: ['vat savitri vrat', 'vat savitri', 'vat-savitri', 'savitri vrat', 'savitri'] },
   { canonical: 'hartalika-teej', aliases: ['hartalika teej', 'hartalika-teej', 'hartalika'] },
   { canonical: 'karva-chauth', aliases: ['karva chauth', 'karwa chauth', 'karva-chauth', 'karwa-chauth'] },
-  { canonical: 'vaikunta-ekadashi', aliases: ['vaikunta ekadashi', 'vaikuntha ekadashi', 'vaikunta-ekadashi', 'vaikuntha-ekadashi', 'mokshada ekadashi'] },
+  { canonical: 'vaikunta-ekadashi', aliases: ['vaikunta ekadashi', 'vaikuntha ekadashi', 'vaikunta-ekadashi', 'vaikuntha-ekadashi'] },
+  // Its own observance with its own approved card. As an alias of Vaikunta it opened the Vaikunta page.
+  { canonical: 'mokshada-ekadashi', aliases: ['mokshada ekadashi', 'mokshada-ekadashi'] },
   { canonical: 'navratri', aliases: ['navratri', 'navaratri'] },
   { canonical: 'diwali', aliases: ['diwali', 'deepavali', 'divali'] },
   { canonical: 'janmashtami', aliases: ['janmashtami', 'krishna jayanti', 'gokulashtami'] },
