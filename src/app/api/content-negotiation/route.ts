@@ -6,6 +6,7 @@ import { getPublishableFestivalContent, resolveFestivalList, resolveFestivalText
 import { findJournalEssay, getAllJournalEssays } from "@/config/journal";
 import { FESTIVAL_NAMES, getEssaySlugsForFestival } from "@/config/journal-site-links";
 import { calculatePanchang } from "@/lib/panchang";
+import { lunarMonthLabel } from "@/lib/calendar/lunar-month-label";
 import { formatCityCoordinates, resolveFestivalSeoCity } from "@/lib/seo/festival-city-facts";
 import { MAJOR_FESTIVAL_SLUGS_FOR_SEO, TOP_DIASPORA_CITIES } from "@/lib/seo/festival-seo-pages";
 import { getTraditionHubData } from "@/lib/seo/tradition-hub";
@@ -225,7 +226,9 @@ export async function GET(req: NextRequest) {
     const resolvedCity = resolveFestivalSeoCity(citySlug);
 
     if (resolvedCity) {
-      const panchang = calculatePanchang(new Date(), resolvedCity.lat, resolvedCity.lon, resolvedCity.tz);
+      const now = new Date();
+      const panchang = calculatePanchang(now, resolvedCity.lat, resolvedCity.lon, resolvedCity.tz);
+      const month = lunarMonthLabel(now)?.text;
       const md = [
         `# Today's Panchang in ${resolvedCity.name}, ${resolvedCity.country}`,
         "",
@@ -241,7 +244,7 @@ export async function GET(req: NextRequest) {
         `- **Yoga**: ${panchang.yoga} (until ${panchang.yogaUpto})`,
         `- **Karana**: ${panchang.karana} (until ${panchang.karanaUpto})`,
         `- **Vara**: ${panchang.vara}`,
-        `- **Lunar Month / Samvat**: ${panchang.masaName} · ${panchang.samvatName} ${panchang.samvatYear}`,
+        `- **Lunar Month / Samvat**: ${month ? `${month} · ` : ""}Vikram Samvat ${panchang.samvatYear}`,
         `- **Sunrise / Sunset**: ${panchang.sunrise} / ${panchang.sunset}`,
         `- **Brahma Muhurta**: ${panchang.brahmaMuhurta}`,
         `- **Abhijit Muhurat**: ${panchang.abhijitMuhurat}`,

@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { cache } from 'react';
 import { calculatePanchang } from '@/lib/panchang';
+import { lunarMonthLabel } from '@/lib/calendar/lunar-month-label';
 import { EMBED_POPULAR_CITIES } from '@/lib/embed/cities';
 import { resolveFestivalSeoCity, formatCityCoordinates } from '@/lib/seo/festival-city-facts';
 import { extractPanchangGeo } from '@/lib/seo/geo-extractors';
@@ -19,8 +20,10 @@ interface Props {
 const getCityPanchang = cache((citySlug: string) => {
   const resolved = resolveFestivalSeoCity(citySlug);
   if (!resolved) return null;
-  const panchang = calculatePanchang(new Date(), resolved.lat, resolved.lon, resolved.tz);
-  return { city: resolved, panchang };
+  const now = new Date();
+  const panchang = calculatePanchang(now, resolved.lat, resolved.lon, resolved.tz);
+  // The month is solved for the same instant as the tithi. The engine's old month field is never shown (lunar-month-label).
+  return { city: resolved, panchang, month: lunarMonthLabel(now)?.text ?? null };
 });
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -91,7 +94,7 @@ export default async function CityPanchangPage({ params }: Props) {
     ['Yoga', `${panchang.yoga} (until ${panchang.yogaUpto})`],
     ['Karana', `${panchang.karana} (until ${panchang.karanaUpto})`],
     ['Vara (Day)', panchang.vara],
-    ['Lunar Month / Samvat', `${panchang.masaName} · ${panchang.samvatName} ${panchang.samvatYear}`],
+    ['Lunar Month / Samvat', [data.month, `Vikram Samvat ${panchang.samvatYear}`].filter(Boolean).join(' · ')],
     ['Sunrise & Sunset', `${panchang.sunrise} / ${panchang.sunset}`],
     ['Brahma Muhurta', panchang.brahmaMuhurta],
     ['Abhijit Muhurat', panchang.abhijitMuhurat],
