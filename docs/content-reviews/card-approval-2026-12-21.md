@@ -141,3 +141,37 @@ Left out, and shown to the founder before approval:
   reader has seen the card.
 - The three-headed form of Datta. The passages read give three separate sons, and no source for the three-headed
   form was read.
+
+## 22 December: Hindi for cards 1 to 10
+
+**Status:** approved in chat by the founder on 2026-12-22: "Approve 1 to 10". This adds Hindi to cards 1 to 10 of the
+list above (the ten avatar and spring days from Matsya Jayanti to Ganga Dashahara), for the name, tagline,
+significance, rituals and puja items that each card already has. The English is unchanged. Not released, not merged.
+One reviewer; no other council member has seen the texts, and no separate Hindi language reviewer has.
+
+How the Hindi was made: drafted by another assistant (Antigravity), then checked against the English by a program
+(every English line equals the approved card; the Hindi has no English words; numbers match) and read line by line
+by Claude, then read and approved by the founder. It is a translation of the approved English, not a new text:
+no source, verse or mantra was added.
+
+Words the founder chose, which later cards must keep: the afternoon is दोपहर बाद, midday दोपहर, evening शाम के समय
+(plain words, as in the English card); "wrongs" is अनुचित कर्म, not पाप, where the English says "wrongs"; "sexual
+relations" is सहवास, and an offering named "bali" is नैवेद्य (these two belong to cards 38, 65 and 66, which are not
+yet approved in Hindi). The Hindi name of each card was already in the file; it is now marked reviewed with the card.
+
+| No | Card | Key |
+|---|---|---|
+| 1 | Matsya Jayanti | `matsya-jayanti` |
+| 2 | Parashurama Jayanti | `parashurama-jayanti` |
+| 3 | Kurma Jayanti | `kurma-jayanti` |
+| 4 | Kalki Jayanti | `kalki-jayanti` |
+| 5 | Varaha Jayanti | `varaha-jayanti` |
+| 6 | Vamana Jayanti | `vamana-jayanti` |
+| 7 | Buddha Avatar Jayanti (Ashwin) | `buddha-avatar-jayanti` |
+| 8 | Damanotsava | `damanotsava` |
+| 9 | Ananga Trayodashi | `ananga-trayodashi` |
+| 10 | Ganga Dashahara | `ganga-dashahara` |
+
+Every other card keeps its Hindi marked pending, so it is not shown. Each app screen that reads a card shows the
+Hindi only when it is present and not pending; the Native app takes cards from a generated snapshot that has not
+been regenerated.

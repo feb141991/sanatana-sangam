@@ -29018,12 +29018,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "tagline": {
         "value": {
-          "en": "The day of the fish avatar"
+          "en": "The day of the fish avatar",
+          "hi": "मत्स्य अवतार का दिन"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -29053,12 +29054,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "significance": {
         "value": {
-          "en": "The Bhagavata Purana tells how Vishnu came as a fish. King Satyavrata was offering water in a river when a tiny fish came into his hands and begged not to be put back among creatures that would prey on it. It outgrew a pot, then a jar, then a lake, until he carried it to the sea and knew it was the Lord. The fish warned him of a coming flood. The king boarded a great boat with the seven sages and the seeds of every plant, and tied it to the fish's horn. After the flood Vishnu won back the Vedas, which a demon had stolen, and Satyavrata became the Manu of our age. Dharmasindhu places the day on Chaitra Shukla Tritiya, in the afternoon."
+          "en": "The Bhagavata Purana tells how Vishnu came as a fish. King Satyavrata was offering water in a river when a tiny fish came into his hands and begged not to be put back among creatures that would prey on it. It outgrew a pot, then a jar, then a lake, until he carried it to the sea and knew it was the Lord. The fish warned him of a coming flood. The king boarded a great boat with the seven sages and the seeds of every plant, and tied it to the fish's horn. After the flood Vishnu won back the Vedas, which a demon had stolen, and Satyavrata became the Manu of our age. Dharmasindhu places the day on Chaitra Shukla Tritiya, in the afternoon.",
+          "hi": "भागवत पुराण बताता है कि विष्णु मछली के रूप में कैसे आए। राजा सत्यव्रत एक नदी में जल अर्पित कर रहे थे, तभी उनके हाथों में एक नन्ही मछली आई और उसने विनती की कि उसे उन जीवों के बीच वापस न छोड़ा जाए जो उसका शिकार कर लें। वह पहले एक बर्तन से बड़ी हुई, फिर एक घड़े से, फिर एक झील से, यहाँ तक कि राजा उसे समुद्र तक ले गए और जान गए कि वह स्वयं प्रभु हैं। मछली ने उन्हें आने वाली बाढ़ की चेतावनी दी। राजा सात ऋषियों और हर पौधे के बीजों के साथ एक विशाल नाव पर सवार हुए, और उसे मछली के सींग से बाँध दिया। बाढ़ के बाद विष्णु ने वेदों को वापस जीत लिया, जिन्हें एक असुर ने चुरा लिया था, और सत्यव्रत हमारे मन्वंतर के मनु बने। धर्मसिंधु इस दिन को चैत्र शुक्ल तृतीया को, दोपहर बाद रखता है।"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -29098,7 +29100,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "rituals": {
@@ -29106,6 +29108,10 @@
           "en": [
             "Worship the Matsya avatar, with celebration",
             "Devotees of Matsya fast on the day"
+          ],
+          "hi": [
+            "मत्स्य अवतार की पूजा करें, उत्सव के साथ",
+            "मत्स्य के भक्त इस दिन उपवास रखते हैं"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -29136,7 +29142,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "dos": {
@@ -29208,12 +29214,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "tagline": {
         "value": {
-          "en": "The day of Lord Parashurama"
+          "en": "The day of Lord Parashurama",
+          "hi": "भगवान परशुराम का दिन"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -29244,12 +29251,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "significance": {
         "value": {
-          "en": "The birth of Parashurama, an avatar of Vishnu, on Vaishakha Shukla Tritiya. Dharmasindhu takes the Tritiya that falls in the first watch of the night."
+          "en": "The birth of Parashurama, an avatar of Vishnu, on Vaishakha Shukla Tritiya. Dharmasindhu takes the Tritiya that falls in the first watch of the night.",
+          "hi": "वैशाख शुक्ल तृतीया को विष्णु के अवतार परशुराम का जन्म। धर्मसिंधु उस तृतीया को लेता है जो रात के पहले पहर में पड़ती है।"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -29280,7 +29288,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "rituals": {
@@ -29288,6 +29296,10 @@
           "en": [
             "Worship Parashurama in the evening (pradosha)",
             "Offer arghya (water offering) to Parashurama"
+          ],
+          "hi": [
+            "शाम को (प्रदोष में) परशुराम की पूजा करें",
+            "परशुराम को अर्घ्य (जल अर्पण) अर्पित करें"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -29319,7 +29331,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "dos": {
@@ -29381,12 +29393,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "tagline": {
         "value": {
-          "en": "The day of the tortoise avatar"
+          "en": "The day of the tortoise avatar",
+          "hi": "कूर्म अवतार का दिन"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -29407,12 +29420,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "significance": {
         "value": {
-          "en": "The Bhagavata Purana tells how the gods and the asuras churned the ocean of milk to win amrita, the nectar of immortality. Mount Mandara was their churning rod and the serpent Vasuki their rope. With nothing to rest on, the mountain sank. Vishnu took the form of a vast tortoise, went down into the water, raised the mountain and held it on his back while they churned. The first thing to rise was a deadly poison, and Shiva drank it to save all beings; it turned his throat blue. Dharmasindhu places the day on Vaishakha Purnima, towards evening."
+          "en": "The Bhagavata Purana tells how the gods and the asuras churned the ocean of milk to win amrita, the nectar of immortality. Mount Mandara was their churning rod and the serpent Vasuki their rope. With nothing to rest on, the mountain sank. Vishnu took the form of a vast tortoise, went down into the water, raised the mountain and held it on his back while they churned. The first thing to rise was a deadly poison, and Shiva drank it to save all beings; it turned his throat blue. Dharmasindhu places the day on Vaishakha Purnima, towards evening.",
+          "hi": "भागवत पुराण बताता है कि देवताओं और असुरों ने अमरता के अमृत को पाने के लिए दूध के समुद्र का मंथन कैसे किया। मंदार पर्वत उनकी मथनी और नाग वासुकि उनकी रस्सी थे। किसी आधार के बिना, पर्वत डूब गया। विष्णु ने एक विशाल कछुए का रूप धारण किया, जल के भीतर नीचे गए, पर्वत को ऊपर उठाया और मंथन के दौरान उसे अपनी पीठ पर थामे रखा। सबसे पहले एक घातक विष निकला, और सभी प्राणियों की रक्षा के लिए शिव ने उसे पी लिया; इससे उनका कंठ नीला हो गया। धर्मसिंधु इस दिन को वैशाख पूर्णिमा को, शाम के समय रखता है।"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -29453,13 +29467,16 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "rituals": {
         "value": {
           "en": [
             "Devotees of Kurma fast on the day"
+          ],
+          "hi": [
+            "कूर्म के भक्त इस दिन उपवास रखते हैं"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -29481,7 +29498,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "dos": {
@@ -29543,12 +29560,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "tagline": {
         "value": {
-          "en": "The day of the Kalki avatar"
+          "en": "The day of the Kalki avatar",
+          "hi": "कल्कि अवतार का दिन"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -29569,12 +29587,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "significance": {
         "value": {
-          "en": "Kalki is the avatar still to come. The Bhagavata Purana says that near the end of the Kali age, when truth, compassion and dharma have all but gone, Vishnu will be born as Kalki in the home of Vishnuyashas, a leading Brahmin of the village of Sambhala. Riding a swift horse named Devadatta, sword in hand, he will destroy the robbers who pose as kings. People's minds will grow clear again, and the Krita (Satya) age will begin once more. Dharmasindhu places the day on Shravana Shukla Shashthi, towards evening."
+          "en": "Kalki is the avatar still to come. The Bhagavata Purana says that near the end of the Kali age, when truth, compassion and dharma have all but gone, Vishnu will be born as Kalki in the home of Vishnuyashas, a leading Brahmin of the village of Sambhala. Riding a swift horse named Devadatta, sword in hand, he will destroy the robbers who pose as kings. People's minds will grow clear again, and the Krita (Satya) age will begin once more. Dharmasindhu places the day on Shravana Shukla Shashthi, towards evening.",
+          "hi": "कल्कि वे अवतार हैं जिनका आना अभी शेष है। भागवत पुराण कहता है कि कलियुग के अंत के निकट, जब सत्य, करुणा और धर्म लगभग समाप्त हो चुके होंगे, तब विष्णु संभल गाँव के एक प्रमुख ब्राह्मण विष्णुयश के घर कल्कि के रूप में जन्म लेंगे। देवदत्त नामक तीव्रगामी घोड़े पर सवार होकर, हाथ में तलवार लिए, वे उन लुटेरों का नाश करेंगे जो राजा होने का ढोंग करते हैं। लोगों के मन फिर से निर्मल हो जाएँगे, और कृत (सत्य) युग एक बार फिर आरंभ होगा। धर्मसिंधु इस दिन को श्रावण शुक्ल षष्ठी को, शाम के समय रखता है।"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -29605,13 +29624,16 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "rituals": {
         "value": {
           "en": [
             "Devotees of Kalki fast on the day"
+          ],
+          "hi": [
+            "कल्कि के भक्त इस दिन उपवास रखते हैं"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -29633,7 +29655,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "dos": {
@@ -29695,12 +29717,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "tagline": {
         "value": {
-          "en": "The day of the boar avatar"
+          "en": "The day of the boar avatar",
+          "hi": "वराह अवतार का दिन"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -29721,12 +29744,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "significance": {
         "value": {
-          "en": "The Bhagavata Purana tells that the earth had sunk beneath the waters. While Brahma wondered how to raise it, a boar no bigger than a thumb came out of his nostril and in a moment grew as large as an elephant. It roared, plunged into the waters, found the earth in the depths and lifted it on its tusk. The demon Hiranyaksha challenged the boar, and Vishnu killed him. The sages praised the boar as the Vedas and the sacrifice in living form, and the earth was set back upon the waters. Dharmasindhu places the day on Bhadrapada Shukla Tritiya, in the afternoon."
+          "en": "The Bhagavata Purana tells that the earth had sunk beneath the waters. While Brahma wondered how to raise it, a boar no bigger than a thumb came out of his nostril and in a moment grew as large as an elephant. It roared, plunged into the waters, found the earth in the depths and lifted it on its tusk. The demon Hiranyaksha challenged the boar, and Vishnu killed him. The sages praised the boar as the Vedas and the sacrifice in living form, and the earth was set back upon the waters. Dharmasindhu places the day on Bhadrapada Shukla Tritiya, in the afternoon.",
+          "hi": "भागवत पुराण बताता है कि पृथ्वी जल के नीचे डूब गई थी। जब ब्रह्मा सोच रहे थे कि उसे ऊपर कैसे उठाया जाए, तब उनकी नासिका से अंगूठे से बड़ा न होने वाला एक वराह निकला और क्षण भर में हाथी जितना विशाल हो गया। उसने गर्जना की, जल में डुबकी लगाई, गहराइयों में पृथ्वी को खोजा और उसे अपने दाँत पर उठा लिया। असुर हिरण्याक्ष ने वराह को ललकारा, और विष्णु ने उसका वध कर दिया। ऋषियों ने वराह की स्तुति सजीव रूप में वेद और यज्ञ के रूप में की, और पृथ्वी को पुनः जल पर स्थापित किया गया। धर्मसिंधु इस दिन को भाद्रपद शुक्ल तृतीया को, दोपहर बाद रखता है।"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -29777,13 +29801,16 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "rituals": {
         "value": {
           "en": [
             "Devotees of Varaha fast on the day"
+          ],
+          "hi": [
+            "वराह के भक्त इस दिन उपवास रखते हैं"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -29805,7 +29832,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "dos": {
@@ -29886,12 +29913,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "tagline": {
         "value": {
-          "en": "The midday appearance of Vamana"
+          "en": "The midday appearance of Vamana",
+          "hi": "दोपहर में वामन का प्राकट्य"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -29931,12 +29959,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "significance": {
         "value": {
-          "en": "The appearance of Vishnu as Vamana, the dwarf, on Bhadrapada Shukla Dvadashi at midday, joined with the Shravana star."
+          "en": "The appearance of Vishnu as Vamana, the dwarf, on Bhadrapada Shukla Dvadashi at midday, joined with the Shravana star.",
+          "hi": "भाद्रपद शुक्ल द्वादशी को दोपहर में, श्रवण नक्षत्र के संयोग के साथ, वामन, बौने, के रूप में विष्णु का प्राकट्य।"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -29976,7 +30005,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "rituals": {
@@ -29987,6 +30016,13 @@
             "Offer arghya",
             "Next day give the image to a Brahmin",
             "If you keep the month-by-month food vows: after worship that night, make a gift of curd to close the curd vow, then take up the milk vow"
+          ],
+          "hi": [
+            "दोपहर में स्नान करें, जहाँ संभव हो वहाँ नदियों के संगम पर",
+            "वामन की मूर्ति (मूल पाठ में सोने की) की पूजा करें",
+            "अर्घ्य अर्पित करें",
+            "अगले दिन मूर्ति किसी ब्राह्मण को दें",
+            "यदि आप महीने-दर-महीने के भोजन व्रत रखते हैं: उस रात पूजा के बाद दही का व्रत समाप्त करने के लिए दही का दान करें, फिर दूध का व्रत आरंभ करें"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -30027,7 +30063,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "dos": {
@@ -30056,6 +30092,11 @@
             "Image of Vamana",
             "Vessel for arghya (gold in the text)",
             "Curd"
+          ],
+          "hi": [
+            "वामन की मूर्ति",
+            "अर्घ्य के लिए पात्र (मूल पाठ में सोने का)",
+            "दही"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -30096,7 +30137,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       }
     },
@@ -30128,12 +30169,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "tagline": {
         "value": {
-          "en": "The avatar day of the Buddha in the Hindu count"
+          "en": "The avatar day of the Buddha in the Hindu count",
+          "hi": "हिंदू गणना में बुद्ध का अवतार दिवस"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -30154,12 +30196,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "significance": {
         "value": {
-          "en": "The Bhagavata Purana counts the Buddha among the avatars of Vishnu, born in the Kali age among the Kikatas. The poet Jayadeva, in the Gita Govinda's hymn to the ten avatars, praises him for his compassion: moved by the killing of animals, he spoke against the sacrifices that called for it. This is the Hindu avatar day, separate from Buddha Purnima. Dharmasindhu places it on Ashwin Shukla Dashami, towards evening."
+          "en": "The Bhagavata Purana counts the Buddha among the avatars of Vishnu, born in the Kali age among the Kikatas. The poet Jayadeva, in the Gita Govinda's hymn to the ten avatars, praises him for his compassion: moved by the killing of animals, he spoke against the sacrifices that called for it. This is the Hindu avatar day, separate from Buddha Purnima. Dharmasindhu places it on Ashwin Shukla Dashami, towards evening.",
+          "hi": "भागवत पुराण बुद्ध को विष्णु के अवतारों में गिनता है, जिनका जन्म कलियुग में कीकटों के बीच हुआ। कवि जयदेव, गीत गोविंद में दशावतार स्तुति में, उनकी करुणा के लिए उनकी प्रशंसा करते हैं: पशुओं की हत्या से द्रवित होकर, उन्होंने उन यज्ञों के विरुद्ध कहा जिनमें इसकी माँग की जाती थी। यह हिंदू अवतार दिवस है, जो बुद्ध पूर्णिमा से अलग है। धर्मसिंधु इसे आश्विन शुक्ल दशमी को, शाम के समय रखता है।"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -30200,13 +30243,16 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "rituals": {
         "value": {
           "en": [
             "Devotees of this form fast on the day"
+          ],
+          "hi": [
+            "इस रूप के भक्त इस दिन उपवास रखते हैं"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -30228,7 +30274,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "dos": {
@@ -30290,12 +30336,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "tagline": {
         "value": {
-          "en": "Offering the damana plant to Vishnu"
+          "en": "Offering the damana plant to Vishnu",
+          "hi": "विष्णु को दमन का पौधा अर्पित करना"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -30316,12 +30363,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "significance": {
         "value": {
-          "en": "An offering of fresh damana (a plant) to Vishnu. Dharmasindhu keeps it on the day the Ekadashi fast is broken in Chaitra's bright half."
+          "en": "An offering of fresh damana (a plant) to Vishnu. Dharmasindhu keeps it on the day the Ekadashi fast is broken in Chaitra's bright half.",
+          "hi": "विष्णु को ताज़ा दमन (एक पौधा) अर्पित करने का दिन। धर्मसिंधु इसे चैत्र के शुक्ल पक्ष में एकादशी का उपवास खोलने के दिन रखता है।"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -30342,7 +30390,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "rituals": {
@@ -30353,6 +30401,13 @@
             "Consecrate it at night and keep vigil",
             "In the morning offer the damana shoots to the deity",
             "Give some to Brahmins, wear the rest, and break the fast with friends"
+          ],
+          "hi": [
+            "उपवास के दिन दमन लाएँ, चंदन के लेप से उसकी पूजा करें और उसे घर ले आएँ",
+            "उसे पंचगव्य और जल से धोकर देवता के सामने रखें",
+            "रात में उसे पवित्र करें और जागरण करें",
+            "सुबह देवता को दमन की कोंपलें अर्पित करें",
+            "थोड़ा हिस्सा ब्राह्मणों को दें, शेष स्वयं धारण करें, और मित्रों के साथ उपवास खोलें"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -30374,7 +30429,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "dos": {
@@ -30404,6 +30459,12 @@
             "Sandal paste",
             "Panchagavya and water",
             "Bamboo tray and cloth"
+          ],
+          "hi": [
+            "दमन का पौधा",
+            "चंदन का लेप",
+            "पंचगव्य और जल",
+            "बाँस की डलिया और वस्त्र"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -30425,7 +30486,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       }
     },
@@ -30466,12 +30527,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "tagline": {
         "value": {
-          "en": "Worship of Ananga, the god of love"
+          "en": "Worship of Ananga, the god of love",
+          "hi": "प्रेम के देवता अनंग की पूजा"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -30501,12 +30563,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "significance": {
         "value": {
-          "en": "A vrat for Ananga (Kamadeva) on Chaitra Shukla Trayodashi. Dharmasindhu takes the Trayodashi joined to the day before."
+          "en": "A vrat for Ananga (Kamadeva) on Chaitra Shukla Trayodashi. Dharmasindhu takes the Trayodashi joined to the day before.",
+          "hi": "चैत्र शुक्ल त्रयोदशी को अनंग (कामदेव) के लिए एक व्रत। धर्मसिंधु पिछले दिन से जुड़ी त्रयोदशी को लेता है।"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -30536,7 +30599,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "rituals": {
@@ -30545,6 +30608,11 @@
             "Draw or make Ananga with Rati and Priti, holding a flower bow and arrows",
             "Worship at midday with fragrance, garlands, ornaments, cloth and food",
             "Honour a Brahmin couple with fragrance, cloth and ornaments"
+          ],
+          "hi": [
+            "रति और प्रीति के साथ, फूलों का धनुष और बाण लिए हुए अनंग का चित्र या आकृति बनाएँ",
+            "दोपहर में सुगंध, माला, आभूषण, वस्त्र और भोजन से पूजा करें",
+            "एक ब्राह्मण दंपति का सुगंध, वस्त्र और आभूषणों से सम्मान करें"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -30575,7 +30643,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "dos": {
@@ -30604,6 +30672,11 @@
             "Sandal paste",
             "Sindoor or turmeric",
             "Flowers and garlands"
+          ],
+          "hi": [
+            "चंदन का लेप",
+            "सिंदूर या हल्दी",
+            "फूल और मालाएँ"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -30634,7 +30707,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       }
     },
@@ -30685,12 +30758,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "tagline": {
         "value": {
-          "en": "The day the Ganga came down to earth"
+          "en": "The day the Ganga came down to earth",
+          "hi": "वह दिन जब गंगा पृथ्वी पर आईं"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -30730,12 +30804,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "significance": {
         "value": {
-          "en": "Jyeshtha Shukla Dashami, the day the Ganga came to earth. Dharmasindhu lists ten signs that make the day holy and says it takes away ten kinds of wrong done by body, speech and mind."
+          "en": "Jyeshtha Shukla Dashami, the day the Ganga came to earth. Dharmasindhu lists ten signs that make the day holy and says it takes away ten kinds of wrong done by body, speech and mind.",
+          "hi": "ज्येष्ठ शुक्ल दशमी, वह दिन जब गंगा पृथ्वी पर आईं। धर्मसिंधु इस दिन को पवित्र बनाने वाले दस लक्षणों की सूची देता है और कहता है कि यह शरीर, वाणी और मन से किए गए दस प्रकार के अनुचित कर्मों को दूर करता है।"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -30775,7 +30850,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "rituals": {
@@ -30787,6 +30862,14 @@
             "Offer ten handfuls of black sesame with ghee into the water, and ten balls of roasted flour and jaggery",
             "Offer ten lamps, ten kinds of flowers and foods, a ten-ingredient incense and ten fruits",
             "Give sesame and barley to ten Brahmins"
+          ],
+          "hi": [
+            "गंगा में, या पास की किसी नदी में स्नान करें",
+            "गंगा की पूजा करें",
+            "दस डुबकियाँ लगाएँ और गंगा स्तुति का पाठ करें",
+            "जल में घी मिले काले तिल की दस अंजलियाँ, और भुने आटे तथा गुड़ के दस पिंड अर्पित करें",
+            "दस दीपक, दस प्रकार के फूल और भोजन, दशांग धूप और दस फल अर्पित करें",
+            "दस ब्राह्मणों को तिल और जौ दें"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -30827,7 +30910,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "dos": {
@@ -30857,6 +30940,12 @@
             "Roasted flour (sattu) and jaggery",
             "Ten lamps",
             "Flowers, incense, fruit"
+          ],
+          "hi": [
+            "काला तिल और घी",
+            "भुना आटा (सत्तू) और गुड़",
+            "दस दीपक",
+            "फूल, धूप, फल"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -30897,7 +30986,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       }
     },
