@@ -29,7 +29,7 @@ export const fastingScienceEssay: JournalEssay = {
     "The Food-Mind Continuum: In the Chandogya Upanishad, Sage Uddalaka teaches that food is not merely calories or fuel: the coarsest part becomes waste, the middle part becomes physical flesh, but the subtlest, energetic essence of food becomes the human mind (Manas).",
     "The Three Gunas of Food: The Bhagavad Gita (Chapter 17) classifies all food into three energetic vibrations: Sattvic (wholesome, juicy, seasonal, fostering longevity, mental clarity, and joy), Rajasic (overly bitter, spicy, pungent, and salty, producing restlessness, anxiety, and inflammation), and Tamasic (stale, putrid, violent, and decomposed, causing mental fog, inertia, and depression).",
     "Langhana Param Aushadham: Classical Ayurveda declares fasting (Langhana—lightening the body) to be the supreme medicine. When the continuous burden of digesting heavy grains is suspended, the internal biological fire (Jatharagni) redirects its metabolic power inward to consume metabolic sludge (Ama) and clean cellular debris.",
-    "The Tiers of Fasting (Vrata): The Shastras distinguish between three distinct intensities of fasting tailored to constitutional capacity: Nirjala (complete waterless fasting for deep spiritual austerity), Jalahar (hydration with pure water and herbal infusions for detoxification), and Phalahar (seasonal fruits, dairy, and ancient pseudograins like buckwheat and amaranth for daily householder functionality).",
+    "The Tiers of Fasting (Vrata): Traditional practice distinguishes three intensities of fasting, chosen by what a person's health allows: Nirjala (complete waterless fasting for deep spiritual austerity), Jalahar (no solid food, only water, herbal infusions or coconut water), and Phalahar (seasonal fruits, dairy, and ancient pseudograins like buckwheat and amaranth for daily householder functionality).",
     "Spiritual Fasting vs. Neurotic Starvation: In Sanatan Dharma, fasting (Upavasa) literally means 'dwelling close to the Divine.' It is undertaken with an attitude of joyous self-mastery and prayer, never out of body-shaming, self-hatred, or fanatical asceticism."
   ],
   sections: [
@@ -79,9 +79,9 @@ export const fastingScienceEssay: JournalEssay = {
     {
       heading: "The Three Tiers of Sacred Fasting (Vrata)",
       paragraphs: [
-        "In traditional Dharmic practice, fasting is never a one-size-fits-all ordeal. The Shastras categorize fasting into three progressive tiers calibrated to constitutional stamina:",
+        "In traditional Dharmic practice, fasting is never a one-size-fits-all ordeal. Common practice sorts fasting into three tiers, chosen by what a person's health allows:",
         "1. Phalahar Vrata (Fruit and Pseudograin Fasting): The standard, sustainable fast for active householders. The devotee abstains from all conventional grains (wheat, rice, lentils) and seed oils, consuming instead seasonal fruits, raw milk, almonds, and ancient non-grain pseudoflours like buckwheat (Kuttu), water chestnut (Singhara), and amaranth (Rajgira) seasoned with natural rock salt (Sendha Namak). This gives the digestive tract an 80% rest while providing clean glucose for daily responsibilities.",
-        "2. Jalahar Vrata (Hydration Fasting): Abstaining from all solid food, consuming only pure water, herbal infusions, and fresh coconut water. This induces rapid lymphatic flushing and cellular cleansing while preventing dehydration.",
+        "2. Jalahar Vrata (Hydration Fasting): Abstaining from all solid food, consuming only pure water, herbal infusions, and fresh coconut water. Because water is taken through the day, it is gentler on the body than a waterless fast.",
         "3. Nirjala Vrata (Waterless Fasting): The peak austerity, undertaken only on specific high-intensity celestial dates (such as Nirjala Ekadashi or Chhath Puja). It requires immense mental fortitude and should be observed only by healthy individuals without severe medical frailties. It induces profound mental silence, stripping away the illusion of bodily dependency."
       ]
     }
@@ -92,7 +92,7 @@ export const fastingScienceEssay: JournalEssay = {
       "Prepare with Sattva: On the day preceding a fast, consume a light, clean, home-cooked meal without heavy spices, garlic, or onion to ease the digestive transition.",
       "The Morning Sankalp: Awaken at Brahma Muhurta, take a cleansing bath, and declare your conscious spiritual intention: 'Today, for the love of the Supreme and the purification of my being, I observe this sacred vrata.'",
       "Choose Your Tier Wisely: Select Phalahar, Jalahar, or Nirjala based on your genuine health and constitutional capacity; remember that a peaceful Phalahar fast is a thousand times more spiritual than a resentful, angry Nirjala fast.",
-      "Stay Hydrated on Phalahar Days: Drink warm water, tender coconut water, or herbal tulsi tea throughout the day to flush metabolic toxins without irritating the stomach lining.",
+      "Stay Hydrated on Phalahar Days: Drink warm water, tender coconut water, or herbal tulsi tea throughout the day so that you stay well hydrated.",
       "Gentle Parana (Breaking the Fast): Break your fast at the verified Shastric Parana time with sacred Charanamrita, a fresh Tulsi leaf, and light, warm, soothing foods like moong dal khichdi or seasonal fruits, avoiding an immediate heavy binge."
     ]
   },
