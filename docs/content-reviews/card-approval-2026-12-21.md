@@ -198,3 +198,83 @@ kusha grass is "कुश", sandals are "जूते". "Married women" (card 12
 | 18 | Shravana Dvadashi | `shravana-dvadashi` |
 | 19 | Kapila Shashthi | `kapila-shashthi` |
 | 20 | Pratipada Shraddha (Pitru Paksha begins) | `pratipada-shraddha` |
+
+## 22 December: Hindi for cards 21 to 74
+
+**Status:** approved in chat by the founder on 2026-12-22: "approve all pending 54 now". This adds Hindi to the remaining
+54 cards of the list above (numbers 21 to 74), for the name, tagline, significance, rituals, puja items, dos and do-nots
+each card already has. The English is unchanged. One reviewer; no separate Hindi language reviewer; not released, not merged.
+
+**What was and was not shown first:** cards 1 to 10 and 11 to 20 were shown to the founder in full in the chat before
+approval. Cards 21 to 74 were not shown in the chat before this approval; the founder approved them without a walk-through
+in the chat (the private review sheet holding all 74 was available to them). They were drafted by Antigravity, checked against the
+English by program (every English line equals the approved card, no English words in the Hindi, numbers match, all Hindi
+names equal the ones in the file) and read by Claude: the eleven tithi shraddha cards and the Sankranti and
+Mahadvadashi groups were compared line by line with the first card of their group; the others were read one by one.
+A second sweep for the same kinds of wording problems found on the first twenty cards (an awkward "after" on a time
+of day, a calque of "renewal", the forenoon, married women) found nothing further: each English term is rendered with
+one Hindi word on every card.
+
+Choices that carry over from the founder's earlier decisions: the afternoon part of a day is "दोपहर बाद के भाग"; a
+sankalpa is "संकल्प"; kusha is "कुश"; sandals are "जूते"; "wrongs" is "अनुचित कर्म" and "sexual relations" (eclipse
+cards) is "सहवास". Kalabhairava Jayanti keeps "पाप" because its English says "sin"; the names पापनाशिनी महाद्वादशी and
+सरस्वती बलिदान are existing names and stay; in the Saraswati Balidan text the offering is "नैवेद्य", the food offering the
+next line describes (the book's own word is बलि). The two eclipse cards carry Shoonaya's own advice about a doctor,
+labelled as not from the book; the Hindi says so too.
+
+| No | Card | Key |
+|---|---|---|
+| 21 | Dvitiya Shraddha | `dvitiya-shraddha` |
+| 22 | Tritiya Shraddha | `tritiya-shraddha` |
+| 23 | Chaturthi Shraddha | `chaturthi-shraddha` |
+| 24 | Panchami Shraddha | `panchami-shraddha` |
+| 25 | Shashthi Shraddha | `shashthi-shraddha` |
+| 26 | Saptami Shraddha | `saptami-shraddha` |
+| 27 | Ashtami Shraddha | `ashtami-shraddha` |
+| 28 | Navami Shraddha | `navami-shraddha` |
+| 29 | Dashami Shraddha | `dashami-shraddha` |
+| 30 | Ekadashi Shraddha | `ekadashi-shraddha` |
+| 31 | Dvadashi Shraddha | `dvadashi-shraddha` |
+| 32 | Trayodashi Shraddha | `trayodashi-shraddha` |
+| 33 | Chaturdashi Shraddha | `chaturdashi-shraddha` |
+| 34 | Dauhitra Shraddha | `dauhitra-shraddha` |
+| 35 | Lalita Panchami | `lalita-panchami` |
+| 36 | Saraswati Avahan | `saraswati-avahan` |
+| 37 | Saraswati Puja | `saraswati-puja` |
+| 38 | Saraswati Balidan | `saraswati-balidan` |
+| 39 | Saraswati Visarjan | `saraswati-visarjan` |
+| 40 | Patrika Puja | `patrika-puja` |
+| 41 | Sharad Purnima (Kojagara) | `sharad-purnima` |
+| 42 | Vasu Baras (Govatsa Dvadashi) | `govatsa-dvadashi` |
+| 43 | Amla Navami (Akshaya Navami) | `amla-navami` |
+| 44 | Vaikuntha Chaturdashi | `vaikuntha-chaturdashi` |
+| 45 | Bhishma Panchaka begins | `bhishma-panchaka` |
+| 46 | Chaturmasya ends | `chaturmasya-ends` |
+| 47 | Kalabhairava Jayanti (Kalashtami) | `kalashtami` |
+| 48 | Champa Shashthi | `champa-shashthi` |
+| 49 | Datta Jayanti | `datta-jayanti` |
+| 50 | Ashtaka Shraddha | `ashtaka-shraddha` |
+| 51 | Ganesh Jayanti (Magha) | `ganesh-jayanti` |
+| 52 | Ratha Saptami | `ratha-saptami` |
+| 53 | Bhishmashtami | `bhishmashtami` |
+| 54 | Mesha Sankranti | `mesha-sankranti` |
+| 55 | Vrishabha Sankranti | `vrishabha-sankranti` |
+| 56 | Mithuna Sankranti | `mithuna-sankranti` |
+| 57 | Karka Sankranti | `karka-sankranti` |
+| 58 | Simha Sankranti | `simha-sankranti` |
+| 59 | Kanya Sankranti | `kanya-sankranti` |
+| 60 | Tula Sankranti | `tula-sankranti` |
+| 61 | Vrishchika Sankranti | `vrishchika-sankranti` |
+| 62 | Dhanu Sankranti | `dhanu-sankranti` |
+| 63 | Kumbha Sankranti | `kumbha-sankranti` |
+| 64 | Meena Sankranti | `meena-sankranti` |
+| 65 | Chandra Grahan (lunar eclipse) | `chandra-grahan` |
+| 66 | Surya Grahan (solar eclipse) | `surya-grahan` |
+| 67 | Unmilani Mahadvadashi (Vaishnava) | `unmilani-mahadvadashi` |
+| 68 | Vanjuli Mahadvadashi (Vaishnava) | `vanjuli-mahadvadashi` |
+| 69 | Trisprisha Mahadvadashi (Vaishnava) | `trisprisha-mahadvadashi` |
+| 70 | Pakshavardhini Mahadvadashi (Vaishnava) | `pakshavardhini-mahadvadashi` |
+| 71 | Jaya Mahadvadashi (Vaishnava) | `jaya-mahadvadashi` |
+| 72 | Vijaya Mahadvadashi (Vaishnava) | `vijaya-mahadvadashi` |
+| 73 | Jayanti Mahadvadashi (Vaishnava) | `jayanti-mahadvadashi` |
+| 74 | Papanashini Mahadvadashi (Vaishnava) | `papanashini-mahadvadashi` |

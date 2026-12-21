@@ -33610,12 +33610,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "tagline": {
         "value": {
-          "en": "Shraddha for those who passed on Dvitiya"
+          "en": "Shraddha for those who passed on Dvitiya",
+          "hi": "जिनका निधन द्वितीया को हुआ उनके लिए श्राद्ध"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -33656,12 +33657,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "significance": {
         "value": {
-          "en": "The shraddha of the Pitru Paksha day for family members who died on a Dvitiya tithi. It is kept on the day whose afternoon has the tithi."
+          "en": "The shraddha of the Pitru Paksha day for family members who died on a Dvitiya tithi. It is kept on the day whose afternoon has the tithi.",
+          "hi": "परिवार के उन सदस्यों के लिए पितृ पक्ष के दिन का श्राद्ध जिनका निधन द्वितीया तिथि को हुआ। यह उस दिन रखा जाता है जिसके दोपहर बाद के भाग में वह तिथि हो।"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -33702,7 +33704,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "rituals": {
@@ -33713,6 +33715,13 @@
             "Invite Brahmins and offer pindas",
             "If the full rite is not possible, do the simpler rite with a declared intention (sankalpa), without pindas",
             "After a single yearly Mahalaya, offer sesame water to all ancestors the next morning"
+          ],
+          "hi": [
+            "श्राद्ध दोपहर बाद करें",
+            "पका हुआ भोजन अर्पित करें, कच्चा अन्न नहीं",
+            "ब्राह्मणों को आमंत्रित करें और पिंड अर्पित करें",
+            "यदि पूरा अनुष्ठान संभव न हो, तो बिना पिंडों के, संकल्प के साथ सरल अनुष्ठान करें",
+            "एक वार्षिक महालया के बाद, अगली सुबह सभी पितरों को तिल मिला जल अर्पित करें"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -33754,7 +33763,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "dos": {
@@ -33771,6 +33780,9 @@
         "value": {
           "en": [
             "Do not do Mahalaya in an extra (adhika) month"
+          ],
+          "hi": [
+            "अधिक मास में महालया न करें"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -33812,7 +33824,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "pujaItems": {
@@ -33874,12 +33886,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "tagline": {
         "value": {
-          "en": "Shraddha for those who passed on Tritiya"
+          "en": "Shraddha for those who passed on Tritiya",
+          "hi": "जिनका निधन तृतीया को हुआ उनके लिए श्राद्ध"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -33920,12 +33933,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "significance": {
         "value": {
-          "en": "The shraddha of the Pitru Paksha day for family members who died on a Tritiya tithi. It is kept on the day whose afternoon has the tithi."
+          "en": "The shraddha of the Pitru Paksha day for family members who died on a Tritiya tithi. It is kept on the day whose afternoon has the tithi.",
+          "hi": "परिवार के उन सदस्यों के लिए पितृ पक्ष के दिन का श्राद्ध जिनका निधन तृतीया तिथि को हुआ। यह उस दिन रखा जाता है जिसके दोपहर बाद के भाग में वह तिथि हो।"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -33966,7 +33980,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "rituals": {
@@ -33977,6 +33991,13 @@
             "Invite Brahmins and offer pindas",
             "If the full rite is not possible, do the simpler rite with a declared intention (sankalpa), without pindas",
             "After a single yearly Mahalaya, offer sesame water to all ancestors the next morning"
+          ],
+          "hi": [
+            "श्राद्ध दोपहर बाद करें",
+            "पका हुआ भोजन अर्पित करें, कच्चा अन्न नहीं",
+            "ब्राह्मणों को आमंत्रित करें और पिंड अर्पित करें",
+            "यदि पूरा अनुष्ठान संभव न हो, तो बिना पिंडों के, संकल्प के साथ सरल अनुष्ठान करें",
+            "एक वार्षिक महालया के बाद, अगली सुबह सभी पितरों को तिल मिला जल अर्पित करें"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -34018,7 +34039,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "dos": {
@@ -34035,6 +34056,9 @@
         "value": {
           "en": [
             "Do not do Mahalaya in an extra (adhika) month"
+          ],
+          "hi": [
+            "अधिक मास में महालया न करें"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -34076,7 +34100,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "pujaItems": {
@@ -34138,12 +34162,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "tagline": {
         "value": {
-          "en": "Shraddha for those who passed on Chaturthi"
+          "en": "Shraddha for those who passed on Chaturthi",
+          "hi": "जिनका निधन चतुर्थी को हुआ उनके लिए श्राद्ध"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -34184,12 +34209,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "significance": {
         "value": {
-          "en": "The shraddha of the Pitru Paksha day for family members who died on a Chaturthi tithi. It is kept on the day whose afternoon has the tithi."
+          "en": "The shraddha of the Pitru Paksha day for family members who died on a Chaturthi tithi. It is kept on the day whose afternoon has the tithi.",
+          "hi": "परिवार के उन सदस्यों के लिए पितृ पक्ष के दिन का श्राद्ध जिनका निधन चतुर्थी तिथि को हुआ। यह उस दिन रखा जाता है जिसके दोपहर बाद के भाग में वह तिथि हो।"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -34230,7 +34256,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "rituals": {
@@ -34241,6 +34267,13 @@
             "Invite Brahmins and offer pindas",
             "If the full rite is not possible, do the simpler rite with a declared intention (sankalpa), without pindas",
             "After a single yearly Mahalaya, offer sesame water to all ancestors the next morning"
+          ],
+          "hi": [
+            "श्राद्ध दोपहर बाद करें",
+            "पका हुआ भोजन अर्पित करें, कच्चा अन्न नहीं",
+            "ब्राह्मणों को आमंत्रित करें और पिंड अर्पित करें",
+            "यदि पूरा अनुष्ठान संभव न हो, तो बिना पिंडों के, संकल्प के साथ सरल अनुष्ठान करें",
+            "एक वार्षिक महालया के बाद, अगली सुबह सभी पितरों को तिल मिला जल अर्पित करें"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -34282,7 +34315,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "dos": {
@@ -34299,6 +34332,9 @@
         "value": {
           "en": [
             "Do not do Mahalaya in an extra (adhika) month"
+          ],
+          "hi": [
+            "अधिक मास में महालया न करें"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -34340,7 +34376,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "pujaItems": {
@@ -34402,12 +34438,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "tagline": {
         "value": {
-          "en": "Shraddha for those who passed on Panchami"
+          "en": "Shraddha for those who passed on Panchami",
+          "hi": "जिनका निधन पंचमी को हुआ उनके लिए श्राद्ध"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -34448,12 +34485,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "significance": {
         "value": {
-          "en": "The shraddha of the Pitru Paksha day for family members who died on a Panchami tithi. It is kept on the day whose afternoon has the tithi."
+          "en": "The shraddha of the Pitru Paksha day for family members who died on a Panchami tithi. It is kept on the day whose afternoon has the tithi.",
+          "hi": "परिवार के उन सदस्यों के लिए पितृ पक्ष के दिन का श्राद्ध जिनका निधन पंचमी तिथि को हुआ। यह उस दिन रखा जाता है जिसके दोपहर बाद के भाग में वह तिथि हो।"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -34494,7 +34532,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "rituals": {
@@ -34505,6 +34543,13 @@
             "Invite Brahmins and offer pindas",
             "If the full rite is not possible, do the simpler rite with a declared intention (sankalpa), without pindas",
             "After a single yearly Mahalaya, offer sesame water to all ancestors the next morning"
+          ],
+          "hi": [
+            "श्राद्ध दोपहर बाद करें",
+            "पका हुआ भोजन अर्पित करें, कच्चा अन्न नहीं",
+            "ब्राह्मणों को आमंत्रित करें और पिंड अर्पित करें",
+            "यदि पूरा अनुष्ठान संभव न हो, तो बिना पिंडों के, संकल्प के साथ सरल अनुष्ठान करें",
+            "एक वार्षिक महालया के बाद, अगली सुबह सभी पितरों को तिल मिला जल अर्पित करें"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -34546,7 +34591,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "dos": {
@@ -34563,6 +34608,9 @@
         "value": {
           "en": [
             "Do not do Mahalaya in an extra (adhika) month"
+          ],
+          "hi": [
+            "अधिक मास में महालया न करें"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -34604,7 +34652,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "pujaItems": {
@@ -34666,12 +34714,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "tagline": {
         "value": {
-          "en": "Shraddha for those who passed on Shashthi"
+          "en": "Shraddha for those who passed on Shashthi",
+          "hi": "जिनका निधन षष्ठी को हुआ उनके लिए श्राद्ध"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -34712,12 +34761,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "significance": {
         "value": {
-          "en": "The shraddha of the Pitru Paksha day for family members who died on a Shashthi tithi. It is kept on the day whose afternoon has the tithi."
+          "en": "The shraddha of the Pitru Paksha day for family members who died on a Shashthi tithi. It is kept on the day whose afternoon has the tithi.",
+          "hi": "परिवार के उन सदस्यों के लिए पितृ पक्ष के दिन का श्राद्ध जिनका निधन षष्ठी तिथि को हुआ। यह उस दिन रखा जाता है जिसके दोपहर बाद के भाग में वह तिथि हो।"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -34758,7 +34808,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "rituals": {
@@ -34769,6 +34819,13 @@
             "Invite Brahmins and offer pindas",
             "If the full rite is not possible, do the simpler rite with a declared intention (sankalpa), without pindas",
             "After a single yearly Mahalaya, offer sesame water to all ancestors the next morning"
+          ],
+          "hi": [
+            "श्राद्ध दोपहर बाद करें",
+            "पका हुआ भोजन अर्पित करें, कच्चा अन्न नहीं",
+            "ब्राह्मणों को आमंत्रित करें और पिंड अर्पित करें",
+            "यदि पूरा अनुष्ठान संभव न हो, तो बिना पिंडों के, संकल्प के साथ सरल अनुष्ठान करें",
+            "एक वार्षिक महालया के बाद, अगली सुबह सभी पितरों को तिल मिला जल अर्पित करें"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -34810,7 +34867,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "dos": {
@@ -34827,6 +34884,9 @@
         "value": {
           "en": [
             "Do not do Mahalaya in an extra (adhika) month"
+          ],
+          "hi": [
+            "अधिक मास में महालया न करें"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -34868,7 +34928,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "pujaItems": {
@@ -34940,12 +35000,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "tagline": {
         "value": {
-          "en": "Shraddha for those who passed on Saptami"
+          "en": "Shraddha for those who passed on Saptami",
+          "hi": "जिनका निधन सप्तमी को हुआ उनके लिए श्राद्ध"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -34996,12 +35057,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "significance": {
         "value": {
-          "en": "The shraddha of the Pitru Paksha day for family members who died on a Saptami tithi. It is kept on the day whose afternoon has the tithi."
+          "en": "The shraddha of the Pitru Paksha day for family members who died on a Saptami tithi. It is kept on the day whose afternoon has the tithi.",
+          "hi": "परिवार के उन सदस्यों के लिए पितृ पक्ष के दिन का श्राद्ध जिनका निधन सप्तमी तिथि को हुआ। यह उस दिन रखा जाता है जिसके दोपहर बाद के भाग में वह तिथि हो।"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -35052,7 +35114,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "rituals": {
@@ -35063,6 +35125,13 @@
             "Invite Brahmins and offer pindas",
             "If the full rite is not possible, do the simpler rite with a declared intention (sankalpa), without pindas",
             "After a single yearly Mahalaya, offer sesame water to all ancestors the next morning"
+          ],
+          "hi": [
+            "श्राद्ध दोपहर बाद करें",
+            "पका हुआ भोजन अर्पित करें, कच्चा अन्न नहीं",
+            "ब्राह्मणों को आमंत्रित करें और पिंड अर्पित करें",
+            "यदि पूरा अनुष्ठान संभव न हो, तो बिना पिंडों के, संकल्प के साथ सरल अनुष्ठान करें",
+            "एक वार्षिक महालया के बाद, अगली सुबह सभी पितरों को तिल मिला जल अर्पित करें"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -35114,7 +35183,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "dos": {
@@ -35131,6 +35200,9 @@
         "value": {
           "en": [
             "Do not do Mahalaya in an extra (adhika) month"
+          ],
+          "hi": [
+            "अधिक मास में महालया न करें"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -35182,7 +35254,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "pujaItems": {
@@ -35254,12 +35326,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "tagline": {
         "value": {
-          "en": "Shraddha for those who passed on Ashtami"
+          "en": "Shraddha for those who passed on Ashtami",
+          "hi": "जिनका निधन अष्टमी को हुआ उनके लिए श्राद्ध"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -35310,12 +35383,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "significance": {
         "value": {
-          "en": "The shraddha of the Pitru Paksha day for family members who died on an Ashtami tithi. It is kept on the day whose afternoon has the tithi."
+          "en": "The shraddha of the Pitru Paksha day for family members who died on an Ashtami tithi. It is kept on the day whose afternoon has the tithi.",
+          "hi": "परिवार के उन सदस्यों के लिए पितृ पक्ष के दिन का श्राद्ध जिनका निधन अष्टमी तिथि को हुआ। यह उस दिन रखा जाता है जिसके दोपहर बाद के भाग में वह तिथि हो।"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -35366,7 +35440,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "rituals": {
@@ -35377,6 +35451,13 @@
             "Invite Brahmins and offer pindas",
             "If the full rite is not possible, do the simpler rite with a declared intention (sankalpa), without pindas",
             "After a single yearly Mahalaya, offer sesame water to all ancestors the next morning"
+          ],
+          "hi": [
+            "श्राद्ध दोपहर बाद करें",
+            "पका हुआ भोजन अर्पित करें, कच्चा अन्न नहीं",
+            "ब्राह्मणों को आमंत्रित करें और पिंड अर्पित करें",
+            "यदि पूरा अनुष्ठान संभव न हो, तो बिना पिंडों के, संकल्प के साथ सरल अनुष्ठान करें",
+            "एक वार्षिक महालया के बाद, अगली सुबह सभी पितरों को तिल मिला जल अर्पित करें"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -35428,7 +35509,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "dos": {
@@ -35445,6 +35526,9 @@
         "value": {
           "en": [
             "Do not do Mahalaya in an extra (adhika) month"
+          ],
+          "hi": [
+            "अधिक मास में महालया न करें"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -35496,7 +35580,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "pujaItems": {
@@ -35568,12 +35652,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "tagline": {
         "value": {
-          "en": "Shraddha for Navami, and for mothers and married women who passed"
+          "en": "Shraddha for Navami, and for mothers and married women who passed",
+          "hi": "नवमी का श्राद्ध, तथा दिवंगत माताओं और सुहागिन स्त्रियों के लिए श्राद्ध"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -35624,12 +35709,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "significance": {
         "value": {
-          "en": "The shraddha for family members who died on a Navami tithi. It is also the day for women who died while their husbands were living (Avidhava Navami). The book also gives a rite on this day chiefly for the mother (anvashtakya)."
+          "en": "The shraddha for family members who died on a Navami tithi. It is also the day for women who died while their husbands were living (Avidhava Navami). The book also gives a rite on this day chiefly for the mother (anvashtakya).",
+          "hi": "परिवार के उन सदस्यों के लिए श्राद्ध जिनका निधन नवमी तिथि को हुआ। यह उन स्त्रियों के लिए भी दिन है जिनका निधन उनके पति के जीवित रहते हुआ (अविधवा नवमी)। ग्रंथ इस दिन मुख्य रूप से माता के लिए एक अनुष्ठान (अन्वष्टक्य) भी देता है।"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -35680,7 +35766,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "rituals": {
@@ -35692,6 +35778,14 @@
             "If the full rite is not possible, do the simpler rite with a declared intention (sankalpa), without pindas",
             "After a single yearly Mahalaya, offer sesame water to all ancestors the next morning",
             "For a woman who died before her husband, a married woman (suvasini) is also fed"
+          ],
+          "hi": [
+            "श्राद्ध दोपहर बाद करें",
+            "पका हुआ भोजन अर्पित करें, कच्चा अन्न नहीं",
+            "ब्राह्मणों को आमंत्रित करें और पिंड अर्पित करें",
+            "यदि पूरा अनुष्ठान संभव न हो, तो बिना पिंडों के, संकल्प के साथ सरल अनुष्ठान करें",
+            "एक वार्षिक महालया के बाद, अगली सुबह सभी पितरों को तिल मिला जल अर्पित करें",
+            "अपने पति से पहले दिवंगत हुई स्त्री के लिए, एक सुहागिन स्त्री (सुवासिनी) को भी भोजन कराया जाता है"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -35743,7 +35837,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "dos": {
@@ -35760,6 +35854,9 @@
         "value": {
           "en": [
             "Do not do Mahalaya in an extra (adhika) month"
+          ],
+          "hi": [
+            "अधिक मास में महालया न करें"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -35811,7 +35908,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "pujaItems": {
@@ -35873,12 +35970,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "tagline": {
         "value": {
-          "en": "Shraddha for those who passed on Dashami"
+          "en": "Shraddha for those who passed on Dashami",
+          "hi": "जिनका निधन दशमी को हुआ उनके लिए श्राद्ध"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -35919,12 +36017,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "significance": {
         "value": {
-          "en": "The shraddha of the Pitru Paksha day for family members who died on a Dashami tithi. It is kept on the day whose afternoon has the tithi."
+          "en": "The shraddha of the Pitru Paksha day for family members who died on a Dashami tithi. It is kept on the day whose afternoon has the tithi.",
+          "hi": "परिवार के उन सदस्यों के लिए पितृ पक्ष के दिन का श्राद्ध जिनका निधन दशमी तिथि को हुआ। यह उस दिन रखा जाता है जिसके दोपहर बाद के भाग में वह तिथि हो।"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -35965,7 +36064,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "rituals": {
@@ -35976,6 +36075,13 @@
             "Invite Brahmins and offer pindas",
             "If the full rite is not possible, do the simpler rite with a declared intention (sankalpa), without pindas",
             "After a single yearly Mahalaya, offer sesame water to all ancestors the next morning"
+          ],
+          "hi": [
+            "श्राद्ध दोपहर बाद करें",
+            "पका हुआ भोजन अर्पित करें, कच्चा अन्न नहीं",
+            "ब्राह्मणों को आमंत्रित करें और पिंड अर्पित करें",
+            "यदि पूरा अनुष्ठान संभव न हो, तो बिना पिंडों के, संकल्प के साथ सरल अनुष्ठान करें",
+            "एक वार्षिक महालया के बाद, अगली सुबह सभी पितरों को तिल मिला जल अर्पित करें"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -36017,7 +36123,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "dos": {
@@ -36034,6 +36140,9 @@
         "value": {
           "en": [
             "Do not do Mahalaya in an extra (adhika) month"
+          ],
+          "hi": [
+            "अधिक मास में महालया न करें"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -36075,7 +36184,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "pujaItems": {
@@ -36137,12 +36246,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "tagline": {
         "value": {
-          "en": "Shraddha for those who passed on Ekadashi"
+          "en": "Shraddha for those who passed on Ekadashi",
+          "hi": "जिनका निधन एकादशी को हुआ उनके लिए श्राद्ध"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -36183,12 +36293,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "significance": {
         "value": {
-          "en": "The shraddha of the Pitru Paksha day for family members who died on an Ekadashi tithi. It is kept on the day whose afternoon has the tithi."
+          "en": "The shraddha of the Pitru Paksha day for family members who died on an Ekadashi tithi. It is kept on the day whose afternoon has the tithi.",
+          "hi": "परिवार के उन सदस्यों के लिए पितृ पक्ष के दिन का श्राद्ध जिनका निधन एकादशी तिथि को हुआ। यह उस दिन रखा जाता है जिसके दोपहर बाद के भाग में वह तिथि हो।"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -36229,7 +36340,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "rituals": {
@@ -36240,6 +36351,13 @@
             "Invite Brahmins and offer pindas",
             "If the full rite is not possible, do the simpler rite with a declared intention (sankalpa), without pindas",
             "After a single yearly Mahalaya, offer sesame water to all ancestors the next morning"
+          ],
+          "hi": [
+            "श्राद्ध दोपहर बाद करें",
+            "पका हुआ भोजन अर्पित करें, कच्चा अन्न नहीं",
+            "ब्राह्मणों को आमंत्रित करें और पिंड अर्पित करें",
+            "यदि पूरा अनुष्ठान संभव न हो, तो बिना पिंडों के, संकल्प के साथ सरल अनुष्ठान करें",
+            "एक वार्षिक महालया के बाद, अगली सुबह सभी पितरों को तिल मिला जल अर्पित करें"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -36281,7 +36399,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "dos": {
@@ -36298,6 +36416,9 @@
         "value": {
           "en": [
             "Do not do Mahalaya in an extra (adhika) month"
+          ],
+          "hi": [
+            "अधिक मास में महालया न करें"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -36339,7 +36460,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "pujaItems": {
@@ -36411,12 +36532,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "tagline": {
         "value": {
-          "en": "Shraddha for Dvadashi, sannyasis and some others"
+          "en": "Shraddha for Dvadashi, sannyasis and some others",
+          "hi": "द्वादशी, संन्यासियों और कुछ अन्य लोगों के लिए श्राद्ध"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -36467,12 +36589,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "significance": {
         "value": {
-          "en": "The shraddha for family members who died on a Dvadashi tithi. Dharmasindhu also gives this day for sannyasis, and as one of the days for those who died (not violently) on Chaturdashi or on Purnima."
+          "en": "The shraddha for family members who died on a Dvadashi tithi. Dharmasindhu also gives this day for sannyasis, and as one of the days for those who died (not violently) on Chaturdashi or on Purnima.",
+          "hi": "परिवार के उन सदस्यों के लिए श्राद्ध जिनका निधन द्वादशी तिथि को हुआ। धर्मसिंधु यह दिन संन्यासियों के लिए भी देता है, और उन लोगों के लिए भी एक दिन के रूप में बताता है जिनका निधन (हिंसक रूप से नहीं) चतुर्दशी या पूर्णिमा को हुआ।"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -36523,7 +36646,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "rituals": {
@@ -36534,6 +36657,13 @@
             "Invite Brahmins and offer pindas",
             "If the full rite is not possible, do the simpler rite with a declared intention (sankalpa), without pindas",
             "After a single yearly Mahalaya, offer sesame water to all ancestors the next morning"
+          ],
+          "hi": [
+            "श्राद्ध दोपहर बाद करें",
+            "पका हुआ भोजन अर्पित करें, कच्चा अन्न नहीं",
+            "ब्राह्मणों को आमंत्रित करें और पिंड अर्पित करें",
+            "यदि पूरा अनुष्ठान संभव न हो, तो बिना पिंडों के, संकल्प के साथ सरल अनुष्ठान करें",
+            "एक वार्षिक महालया के बाद, अगली सुबह सभी पितरों को तिल मिला जल अर्पित करें"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -36585,7 +36715,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "dos": {
@@ -36602,6 +36732,9 @@
         "value": {
           "en": [
             "Do not do Mahalaya in an extra (adhika) month"
+          ],
+          "hi": [
+            "अधिक मास में महालया न करें"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -36653,7 +36786,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "pujaItems": {
@@ -36705,12 +36838,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "tagline": {
         "value": {
-          "en": "A standing shraddha day, with the Magha star"
+          "en": "A standing shraddha day, with the Magha star",
+          "hi": "मघा नक्षत्र के साथ एक नित्य श्राद्ध का दिन"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -36741,12 +36875,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "significance": {
         "value": {
-          "en": "Dharmasindhu calls the shraddha of this Trayodashi a standing duty, with the Magha star or without it. When the Sun is in Hasta and Magha joins, it is called Gajacchaya and is more fruitful. It is also the Pitru Paksha day for family members who died on a Trayodashi tithi."
+          "en": "Dharmasindhu calls the shraddha of this Trayodashi a standing duty, with the Magha star or without it. When the Sun is in Hasta and Magha joins, it is called Gajacchaya and is more fruitful. It is also the Pitru Paksha day for family members who died on a Trayodashi tithi.",
+          "hi": "धर्मसिंधु इस त्रयोदशी के श्राद्ध को, मघा नक्षत्र के साथ या उसके बिना, एक नित्य कर्तव्य कहता है। जब सूर्य हस्त में हों और मघा का संयोग हो, तो इसे गजच्छाया कहा जाता है और यह अधिक फलदायी होता है। यह परिवार के उन सदस्यों के लिए पितृ पक्ष का दिन भी है जिनका निधन त्रयोदशी तिथि को हुआ।"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -36777,7 +36912,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "rituals": {
@@ -36788,6 +36923,13 @@
             "Feed Brahmins milk rice (payasa) or other sweet food",
             "Eat the meal yourself afterwards",
             "If your family's Mahalaya falls on this day, do the two together (shared preparation, separate offerings)"
+          ],
+          "hi": [
+            "श्राद्ध दोपहर बाद, बिना पिंडों के करें (एक मत बिना पुत्र वालों को पिंड देने की अनुमति देता है)",
+            "पुत्रों वाला गृहस्थ जो किसी विशेष फल की कामना नहीं करता, वह केवल संकल्प के साथ ब्राह्मणों को भोजन कराता है",
+            "ब्राह्मणों को दूध की खीर (पायस) या अन्य मीठा भोजन कराएँ",
+            "बाद में स्वयं भोजन करें",
+            "यदि आपके परिवार का महालया इसी दिन पड़ता है, तो दोनों साथ करें (साझा तैयारी, अलग-अलग अर्पण)"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -36819,7 +36961,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "dos": {
@@ -36836,6 +36978,9 @@
         "value": {
           "en": [
             "Do not do Mahalaya in an extra (adhika) month"
+          ],
+          "hi": [
+            "अधिक मास में महालया न करें"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -36867,7 +37012,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "pujaItems": {
@@ -36919,12 +37064,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "tagline": {
         "value": {
-          "en": "Shraddha only for violent or unnatural death"
+          "en": "Shraddha only for violent or unnatural death",
+          "hi": "केवल हिंसक या अस्वाभाविक मृत्यु के लिए श्राद्ध"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -36955,12 +37101,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "significance": {
         "value": {
-          "en": "This day's shraddha is for ancestors who died violently or by accident: by weapon, poison, fire, water, a horned or wild animal, or a snake. Others who died on Chaturdashi do theirs on Dvadashi or Amavasya."
+          "en": "This day's shraddha is for ancestors who died violently or by accident: by weapon, poison, fire, water, a horned or wild animal, or a snake. Others who died on Chaturdashi do theirs on Dvadashi or Amavasya.",
+          "hi": "इस दिन का श्राद्ध उन पितरों के लिए है जिनकी मृत्यु हिंसक रूप से या दुर्घटना से हुई हो: शस्त्र, विष, अग्नि, जल, सींग वाले या जंगली पशु, या साँप से। चतुर्दशी को दिवंगत हुए अन्य लोगों का श्राद्ध द्वादशी या अमावस्या को किया जाता है।"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -36991,7 +37138,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "rituals": {
@@ -36999,6 +37146,10 @@
           "en": [
             "Do the one-person (ekoddishta) shraddha for that ancestor, in the afternoon",
             "Also do a single Mahalaya shraddha for all ancestors on another day"
+          ],
+          "hi": [
+            "उस पितर के लिए एक-व्यक्ति (एकोद्दिष्ट) श्राद्ध दोपहर बाद करें",
+            "किसी अन्य दिन सभी पितरों के लिए एक महालया श्राद्ध भी करें"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -37030,7 +37181,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "dos": {
@@ -37047,6 +37198,9 @@
         "value": {
           "en": [
             "Do not do this day's shraddha for a natural death"
+          ],
+          "hi": [
+            "स्वाभाविक मृत्यु के लिए इस दिन का श्राद्ध न करें"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -37078,7 +37232,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "pujaItems": {
@@ -37120,12 +37274,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "tagline": {
         "value": {
-          "en": "A grandson's shraddha for his mother's father"
+          "en": "A grandson's shraddha for his mother's father",
+          "hi": "नाती का अपनी माता के पिता के लिए श्राद्ध"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -37146,12 +37301,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "significance": {
         "value": {
-          "en": "On Ashwin Shukla Pratipada a daughter's son offers shraddha for his maternal grandfather, even if he has not had the sacred thread and even if a maternal uncle is living."
+          "en": "On Ashwin Shukla Pratipada a daughter's son offers shraddha for his maternal grandfather, even if he has not had the sacred thread and even if a maternal uncle is living.",
+          "hi": "आश्विन शुक्ल प्रतिपदा को पुत्री का पुत्र अपने नाना के लिए श्राद्ध अर्पित करता है, भले ही उसका यज्ञोपवीत न हुआ हो और भले ही मामा जीवित हों।"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -37172,7 +37328,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "rituals": {
@@ -37181,6 +37337,11 @@
             "Do the shraddha in the afternoon",
             "Offer it for the maternal grandfather and grandmother (only the grandfather if the grandmother is living)",
             "Offer pindas, or do it without them"
+          ],
+          "hi": [
+            "श्राद्ध दोपहर बाद करें",
+            "इसे नाना और नानी के लिए अर्पित करें (यदि नानी जीवित हों तो केवल नाना के लिए)",
+            "पिंड अर्पित करें, या उनके बिना करें"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -37202,7 +37363,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "dos": {
@@ -37273,12 +37434,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "tagline": {
         "value": {
-          "en": "The Upanga Lalita vrata"
+          "en": "The Upanga Lalita vrata",
+          "hi": "उपांग ललिता व्रत"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -37308,12 +37470,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "significance": {
         "value": {
-          "en": "A vrat for Goddess Lalita on Ashwin Shukla Panchami. Dharmasindhu takes the Panchami that covers the afternoon."
+          "en": "A vrat for Goddess Lalita on Ashwin Shukla Panchami. Dharmasindhu takes the Panchami that covers the afternoon.",
+          "hi": "आश्विन शुक्ल पंचमी को देवी ललिता के लिए एक व्रत। धर्मसिंधु उस पंचमी को लेता है जो दोपहर बाद के भाग में व्याप्त हो।"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -37343,7 +37506,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "rituals": {
@@ -37353,6 +37516,12 @@
             "Worship her with sixteen offerings",
             "Give cooked food with fruit and ghee, and a gift of money, to a worthy Brahmin",
             "Bid the Goddess farewell"
+          ],
+          "hi": [
+            "अपनी सामर्थ्य के अनुसार देवी की मूर्ति बनाएँ (मूल पाठ में सोने की)",
+            "सोलह अर्पणों से उनकी पूजा करें",
+            "किसी योग्य ब्राह्मण को फल और घी सहित पका हुआ भोजन, तथा धन का दान दें",
+            "देवी को विदाई दें"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -37383,7 +37552,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "dos": {
@@ -37412,6 +37581,11 @@
             "Image of the Goddess",
             "Sixteen offerings",
             "Cooked food, fruit, ghee"
+          ],
+          "hi": [
+            "देवी की मूर्ति",
+            "सोलह अर्पण",
+            "पका हुआ भोजन, फल, घी"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -37442,7 +37616,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       }
     },
@@ -37474,12 +37648,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "tagline": {
         "value": {
-          "en": "Welcoming Saraswati into your books"
+          "en": "Welcoming Saraswati into your books",
+          "hi": "अपनी पुस्तकों में सरस्वती का स्वागत"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -37500,12 +37675,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "significance": {
         "value": {
-          "en": "In the Navaratri, on the day of the Mula star, Goddess Saraswati is invoked into books and worshipped."
+          "en": "In the Navaratri, on the day of the Mula star, Goddess Saraswati is invoked into books and worshipped.",
+          "hi": "नवरात्रि में, मूल नक्षत्र के दिन, देवी सरस्वती का पुस्तकों में आवाहन कर उनकी पूजा की जाती है।"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -37526,7 +37702,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "rituals": {
@@ -37534,6 +37710,10 @@
           "en": [
             "Resolve the rite",
             "Invoke Saraswati in your books and worship her"
+          ],
+          "hi": [
+            "अनुष्ठान का संकल्प लें",
+            "अपनी पुस्तकों में सरस्वती का आवाहन करें और उनकी पूजा करें"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -37555,7 +37735,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "dos": {
@@ -37582,6 +37762,9 @@
         "value": {
           "en": [
             "Books"
+          ],
+          "hi": [
+            "पुस्तकें"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -37603,7 +37786,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       }
     },
@@ -37635,12 +37818,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "tagline": {
         "value": {
-          "en": "Worship of Saraswati"
+          "en": "Worship of Saraswati",
+          "hi": "सरस्वती की पूजा"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -37661,12 +37845,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "significance": {
         "value": {
-          "en": "On the day of the Purvashadha star in Navaratri, Saraswati, invoked earlier in the books, is worshipped."
+          "en": "On the day of the Purvashadha star in Navaratri, Saraswati, invoked earlier in the books, is worshipped.",
+          "hi": "नवरात्रि में पूर्वाषाढ़ा नक्षत्र के दिन, पुस्तकों में पहले से आवाहित सरस्वती की पूजा की जाती है।"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -37687,13 +37872,16 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "rituals": {
         "value": {
           "en": [
             "Resolve the worship and worship Saraswati (no new invocation)"
+          ],
+          "hi": [
+            "पूजा का संकल्प लें और सरस्वती की पूजा करें (कोई नया आवाहन नहीं)"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -37715,7 +37903,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "dos": {
@@ -37742,6 +37930,9 @@
         "value": {
           "en": [
             "Books"
+          ],
+          "hi": [
+            "पुस्तकें"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -37763,7 +37954,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       }
     },
@@ -37805,12 +37996,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "tagline": {
         "value": {
-          "en": "An offering to Saraswati"
+          "en": "An offering to Saraswati",
+          "hi": "सरस्वती को एक अर्पण"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -37841,12 +38033,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "significance": {
         "value": {
-          "en": "On the day of the Uttarashadha star, an offering (bali) is made to Saraswati with worship."
+          "en": "On the day of the Uttarashadha star, an offering (bali) is made to Saraswati with worship.",
+          "hi": "उत्तराषाढ़ा नक्षत्र के दिन, पूजा के साथ सरस्वती को एक अर्पण (नैवेद्य) दिया जाता है।"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -37877,7 +38070,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "rituals": {
@@ -37885,6 +38078,10 @@
           "en": [
             "Worship Saraswati",
             "Make an offering of food with black gram (urad) or an ash gourd"
+          ],
+          "hi": [
+            "सरस्वती की पूजा करें",
+            "उड़द या पेठे के साथ भोजन का अर्पण करें"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -37916,7 +38113,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "dos": {
@@ -37978,12 +38175,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "tagline": {
         "value": {
-          "en": "Farewell to Saraswati"
+          "en": "Farewell to Saraswati",
+          "hi": "सरस्वती को विदाई"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -38004,12 +38202,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "significance": {
         "value": {
-          "en": "On the first quarter of the Shravana star the worship of Saraswati is brought to a close."
+          "en": "On the first quarter of the Shravana star the worship of Saraswati is brought to a close.",
+          "hi": "श्रवण नक्षत्र के पहले चरण में सरस्वती की पूजा का समापन किया जाता है।"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -38030,7 +38229,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "rituals": {
@@ -38038,6 +38237,10 @@
           "en": [
             "Worship Saraswati once more",
             "Bid her farewell"
+          ],
+          "hi": [
+            "एक बार फिर सरस्वती की पूजा करें",
+            "उन्हें विदाई दें"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -38059,7 +38262,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "dos": {
@@ -38121,12 +38324,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "tagline": {
         "value": {
-          "en": "Worship of the patrika (leaves) in Navaratri"
+          "en": "Worship of the patrika (leaves) in Navaratri",
+          "hi": "नवरात्रि में पत्रिका (पत्तों) की पूजा"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -38147,12 +38351,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "significance": {
         "value": {
-          "en": "A rite of the Navaratri that begins on Ashwin Shukla Saptami and runs with Saptami, Ashtami and Navami."
+          "en": "A rite of the Navaratri that begins on Ashwin Shukla Saptami and runs with Saptami, Ashtami and Navami.",
+          "hi": "नवरात्रि का एक अनुष्ठान जो आश्विन शुक्ल सप्तमी से आरंभ होकर सप्तमी, अष्टमी और नवमी के साथ चलता है।"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -38173,13 +38378,16 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "rituals": {
         "value": {
           "en": [
             "Consecrate the patrika (adhivasana), then worship it"
+          ],
+          "hi": [
+            "पत्रिका को पवित्र करें (अधिवासन), फिर उसकी पूजा करें"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -38201,7 +38409,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "dos": {
@@ -38272,12 +38480,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "tagline": {
         "value": {
-          "en": "Stay awake for Lakshmi"
+          "en": "Stay awake for Lakshmi",
+          "hi": "लक्ष्मी के लिए जागते रहें"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -38307,12 +38516,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "significance": {
         "value": {
-          "en": "On the night of Ashwin Purnima, Lakshmi is said to walk at midnight asking who is awake, and to give wealth to those who are."
+          "en": "On the night of Ashwin Purnima, Lakshmi is said to walk at midnight asking who is awake, and to give wealth to those who are.",
+          "hi": "आश्विन पूर्णिमा की रात को, कहा जाता है कि लक्ष्मी मध्यरात्रि में यह पूछती हुई विचरण करती हैं कि कौन जाग रहा है, और जो जाग रहे होते हैं उन्हें धन देती हैं।"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -38342,7 +38552,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "rituals": {
@@ -38356,6 +38566,16 @@
             "Stay awake",
             "Offer coconut and flattened rice to the gods and ancestors, then eat them with family",
             "Play dice"
+          ],
+          "hi": [
+            "दिन में उपवास रखें",
+            "चावल के ढेर पर कमल पर विराजमान लक्ष्मी की पूजा करें",
+            "इंद्र की भी पूजा करें",
+            "चंद्रोदय के समय घी के दीपक जलाएँ",
+            "घी और शक्कर के साथ दूध की खीर चाँदनी में रखें और रात के एक पहर के बाद लक्ष्मी को अर्पित करें",
+            "जागते रहें",
+            "देवताओं और पितरों को नारियल तथा चिवड़ा अर्पित करें, फिर परिवार के साथ उन्हें खाएँ",
+            "पासा खेलें"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -38386,7 +38606,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "dos": {
@@ -38417,6 +38637,13 @@
             "Ghee lamps",
             "Milk, sugar, ghee",
             "Coconut and flattened rice"
+          ],
+          "hi": [
+            "लक्ष्मी की मूर्ति या चित्र",
+            "अखंड चावल",
+            "घी के दीपक",
+            "दूध, शक्कर, घी",
+            "नारियल और चिवड़ा"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -38447,7 +38674,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       }
     },
@@ -38488,12 +38715,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "tagline": {
         "value": {
-          "en": "Worship of the cow and her calf"
+          "en": "Worship of the cow and her calf",
+          "hi": "गाय और उसके बछड़े की पूजा"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -38523,12 +38751,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "significance": {
         "value": {
-          "en": "On Ashwin Krishna Dvadashi (north Indian count: Kartik Krishna) the milk cow with her calf is worshipped in the evening."
+          "en": "On Ashwin Krishna Dvadashi (north Indian count: Kartik Krishna) the milk cow with her calf is worshipped in the evening.",
+          "hi": "आश्विन कृष्ण द्वादशी (उत्तर भारतीय गणना: कार्तिक कृष्ण) को शाम को बछड़े के साथ दुधारू गाय की पूजा की जाती है।"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -38558,7 +38787,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "rituals": {
@@ -38569,6 +38798,13 @@
             "Feed her urad-gram cakes and pray for your wishes",
             "At night eat food made with urad, sleep on the floor and keep celibacy",
             "From this day, wave lamps for five evenings before the gods, Brahmins, cows, horses and elders, mothers first"
+          ],
+          "hi": [
+            "समान रंग के बछड़े वाली दुधारू गाय की पूजा करें",
+            "ताँबे के पात्र से उसके चरणों में अर्घ्य अर्पित करें",
+            "उसे उड़द के बड़े खिलाएँ और अपनी कामनाओं के लिए प्रार्थना करें",
+            "रात में उड़द से बना भोजन करें, भूमि पर सोएँ और ब्रह्मचर्य का पालन करें",
+            "इस दिन से पाँच शामों तक देवताओं, ब्राह्मणों, गायों, घोड़ों और बड़ों के सामने, सबसे पहले माताओं के सामने, दीपक घुमाएँ"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -38599,7 +38835,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "dos": {
@@ -38616,6 +38852,9 @@
         "value": {
           "en": [
             "On this day avoid oil-fried and pot-cooked food, and cow's milk, ghee, curd and buttermilk"
+          ],
+          "hi": [
+            "इस दिन तेल में तले हुए और बर्तन में पके भोजन, तथा गाय के दूध, घी, दही और छाछ से परहेज करें"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -38646,7 +38885,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "pujaItems": {
@@ -38655,6 +38894,11 @@
             "Copper vessel",
             "Urad-gram cakes",
             "Lamps"
+          ],
+          "hi": [
+            "ताँबे का पात्र",
+            "उड़द के बड़े",
+            "दीपक"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -38685,7 +38929,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       }
     },
@@ -38756,12 +39000,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "tagline": {
         "value": {
-          "en": "A day whose gifts do not run out"
+          "en": "A day whose gifts do not run out",
+          "hi": "ऐसा दिन जिसके दान कभी क्षीण नहीं होते"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -38821,12 +39066,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "significance": {
         "value": {
-          "en": "Kartik Shukla Navami is counted a start of an age (yugadi), when gifts and rites are said not to run out. Separately, in the month of Kartik, Dharmasindhu has Vishnu (Damodara) worshipped at the foot of the amla tree; that tree worship is a Kartik custom, not tied to this day in the text."
+          "en": "Kartik Shukla Navami is counted a start of an age (yugadi), when gifts and rites are said not to run out. Separately, in the month of Kartik, Dharmasindhu has Vishnu (Damodara) worshipped at the foot of the amla tree; that tree worship is a Kartik custom, not tied to this day in the text.",
+          "hi": "कार्तिक शुक्ल नवमी को एक युग का आरंभ (युगादि) माना जाता है, जब कहा जाता है कि दान और अनुष्ठान क्षीण नहीं होते। अलग से, कार्तिक मास में, धर्मसिंधु आंवले के वृक्ष के नीचे विष्णु (दामोदर) की पूजा करवाता है; वह वृक्ष पूजा कार्तिक की एक परंपरा है, मूल पाठ में केवल इसी दिन से जुड़ी नहीं है।"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -38886,7 +39132,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "rituals": {
@@ -38899,6 +39145,15 @@
             "Set eight lamps and walk round the tree eight times",
             "Feed Brahmins under the tree and eat with your family",
             "Give a bronze vessel filled with ghee and gold"
+          ],
+          "hi": [
+            "इस नवमी को: पूर्वाह्न में बिना पिंडों के श्राद्ध अर्पित करें (यदि वह संभव न हो तो तिल मिला जल), जप करें और दान दें",
+            "कार्तिक परंपरा: आंवले के वृक्ष के नीचे सोलह अर्पणों से दामोदर की पूजा करें",
+            "पितरों के लिए जड़ में जल डालें",
+            "तने के चारों ओर सूत लपेटें",
+            "आठ दीपक रखें और वृक्ष की आठ परिक्रमा करें",
+            "वृक्ष के नीचे ब्राह्मणों को भोजन कराएँ और अपने परिवार के साथ खाएँ",
+            "घी और सोने से भरा काँसे का पात्र दें"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -38959,7 +39214,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "dos": {
@@ -38988,6 +39243,11 @@
             "Thread",
             "Eight lamps",
             "Flowers, fragrance, fruit"
+          ],
+          "hi": [
+            "सूत",
+            "आठ दीपक",
+            "फूल, सुगंध, फल"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -39048,7 +39308,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       }
     },
@@ -39089,12 +39349,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "tagline": {
         "value": {
-          "en": "Shiva worshipped at the break of dawn"
+          "en": "Shiva worshipped at the break of dawn",
+          "hi": "पौ फटने के समय शिव की पूजा"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -39124,12 +39385,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "significance": {
         "value": {
-          "en": "Kartik Shukla Chaturdashi. Shiva is worshipped at the break of dawn; some books hold that Vishnu is worshipped at midnight."
+          "en": "Kartik Shukla Chaturdashi. Shiva is worshipped at the break of dawn; some books hold that Vishnu is worshipped at midnight.",
+          "hi": "कार्तिक शुक्ल चतुर्दशी। पौ फटने के समय शिव की पूजा की जाती है; कुछ ग्रंथ मानते हैं कि मध्यरात्रि में विष्णु की पूजा की जाती है।"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -39159,7 +39421,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "rituals": {
@@ -39169,6 +39431,12 @@
             "Worship Shiva at dawn",
             "Offer bel leaves and flowers to the linga",
             "Break the fast in the morning"
+          ],
+          "hi": [
+            "एक दिन पहले उपवास रखें (धर्मसिंधु), या केवल एक समय भोजन करें (नारद पुराण)",
+            "भोर में शिव की पूजा करें",
+            "लिंग पर बेल के पत्ते और फूल अर्पित करें",
+            "सुबह उपवास खोलें"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -39199,7 +39467,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "dos": {
@@ -39227,6 +39495,10 @@
           "en": [
             "Bel (bilva) leaves",
             "Drona, arka and ketaki flowers"
+          ],
+          "hi": [
+            "बेल (बिल्व) के पत्ते",
+            "द्रोण, अर्क और केतकी के फूल"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -39257,7 +39529,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       }
     },
@@ -39289,12 +39561,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "tagline": {
         "value": {
-          "en": "The first day of a five-day vow"
+          "en": "The first day of a five-day vow",
+          "hi": "पाँच दिन के व्रत का पहला दिन"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -39315,12 +39588,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "significance": {
         "value": {
-          "en": "A five-day vow that begins on Ekadashi in Kartik's bright half and ends on Purnima."
+          "en": "A five-day vow that begins on Ekadashi in Kartik's bright half and ends on Purnima.",
+          "hi": "पाँच दिन का एक व्रत जो कार्तिक के शुक्ल पक्ष की एकादशी को आरंभ होता है और पूर्णिमा को समाप्त होता है।"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -39341,13 +39615,16 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "rituals": {
         "value": {
           "en": [
             "Take up the five-day vow"
+          ],
+          "hi": [
+            "पाँच दिन का व्रत ग्रहण करें"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -39369,7 +39646,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "dos": {
@@ -39431,12 +39708,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "tagline": {
         "value": {
-          "en": "The end of the four-month vows"
+          "en": "The end of the four-month vows",
+          "hi": "चार महीनों के व्रतों की समाप्ति"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -39457,12 +39735,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "significance": {
         "value": {
-          "en": "The vows kept through the four months of the rains are brought to a close. Kartik Purnima with the Krittika star is called very holy."
+          "en": "The vows kept through the four months of the rains are brought to a close. Kartik Purnima with the Krittika star is called very holy.",
+          "hi": "वर्षा के चार महीनों में रखे गए व्रतों का समापन किया जाता है। कृत्तिका नक्षत्र के साथ कार्तिक पूर्णिमा को अत्यंत पवित्र कहा गया है।"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -39483,7 +39762,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "rituals": {
@@ -39491,6 +39770,10 @@
           "en": [
             "Close the vow you kept",
             "Give the gift that matches it (for example a bed for sleeping on the floor, a pot of salt for giving up salt, gold and a cow where nothing else is named)"
+          ],
+          "hi": [
+            "आपने जो व्रत रखा है उसका समापन करें",
+            "उसके अनुरूप दान दें (उदाहरण के लिए भूमि पर सोने के लिए बिस्तर, नमक त्यागने के लिए नमक का पात्र, जहाँ कुछ और न कहा गया हो वहाँ सोना और गाय)"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -39512,7 +39795,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "dos": {
@@ -39583,12 +39866,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "tagline": {
         "value": {
-          "en": "A day for Kalabhairava"
+          "en": "A day for Kalabhairava",
+          "hi": "कालभैरव का दिन"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -39618,12 +39902,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "significance": {
         "value": {
-          "en": "The Kashi Khanda of the Skanda Purana tells how Bhairava came forth from Shiva's anger when Brahma spoke with pride. Shiva named him Kalabhairava, for even Time would fear him, and gave him charge of Kashi. Bhairava cut off Brahma's fifth head and, to atone, wandered the worlds carrying the skull as a begging bowl. Only when he entered Kashi did the sin leave him and the skull fall, at the place called Kapalamochana. He stays there as the guardian of Kashi, taking away his devotees' sins. The same chapter says that fasting and keeping vigil near him on Kartik Krishna Ashtami (north Indian count: Margashirsha Krishna) frees one from grave sins."
+          "en": "The Kashi Khanda of the Skanda Purana tells how Bhairava came forth from Shiva's anger when Brahma spoke with pride. Shiva named him Kalabhairava, for even Time would fear him, and gave him charge of Kashi. Bhairava cut off Brahma's fifth head and, to atone, wandered the worlds carrying the skull as a begging bowl. Only when he entered Kashi did the sin leave him and the skull fall, at the place called Kapalamochana. He stays there as the guardian of Kashi, taking away his devotees' sins. The same chapter says that fasting and keeping vigil near him on Kartik Krishna Ashtami (north Indian count: Margashirsha Krishna) frees one from grave sins.",
+          "hi": "स्कंद पुराण का काशी खंड बताता है कि जब ब्रह्मा ने अभिमान से बात की तब शिव के क्रोध से भैरव कैसे प्रकट हुए। शिव ने उनका नाम कालभैरव रखा, क्योंकि काल भी उनसे डरेगा, और उन्हें काशी का भार सौंपा। भैरव ने ब्रह्मा का पाँचवाँ सिर काट दिया और प्रायश्चित के लिए कपाल को भिक्षापात्र बनाकर लोकों में घूमते रहे। जब उन्होंने काशी में प्रवेश किया तभी वह पाप उनसे छूटा और कपालमोचन नामक स्थान पर कपाल गिर पड़ा। वे वहाँ काशी के रक्षक के रूप में रहते हैं और अपने भक्तों के पाप हरते हैं। वही अध्याय कहता है कि कार्तिक कृष्ण अष्टमी (उत्तर भारतीय गणना: मार्गशीर्ष कृष्ण) को उनके निकट उपवास और जागरण करने से मनुष्य गंभीर पापों से मुक्त हो जाता है।"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -39663,7 +39948,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "rituals": {
@@ -39672,6 +39957,11 @@
             "Worship Kalabhairava",
             "Offer three arghyas",
             "Fast and keep vigil"
+          ],
+          "hi": [
+            "कालभैरव की पूजा करें",
+            "तीन अर्घ्य अर्पित करें",
+            "उपवास रखें और जागरण करें"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -39702,7 +39992,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "dos": {
@@ -39773,12 +40063,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "tagline": {
         "value": {
-          "en": "Skanda's victory day"
+          "en": "Skanda's victory day",
+          "hi": "स्कंद का विजय दिवस"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -39808,12 +40099,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "significance": {
         "value": {
-          "en": "Margashirsha Shukla Shashthi. The Narada Purana says Skanda killed the demon Taraka on this day. With Sunday and the Shatabhisha star it is called Champa."
+          "en": "Margashirsha Shukla Shashthi. The Narada Purana says Skanda killed the demon Taraka on this day. With Sunday and the Shatabhisha star it is called Champa.",
+          "hi": "मार्गशीर्ष शुक्ल षष्ठी। नारद पुराण कहता है कि स्कंद ने इस दिन तारक असुर का वध किया था। रविवार और शतभिषा नक्षत्र के साथ इसे चम्पा कहा जाता है।"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -39843,7 +40135,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "rituals": {
@@ -39852,6 +40144,11 @@
             "Worship Skanda with fragrance, flowers, rice, fruit, cloth and food",
             "When it falls with Sunday and Shatabhisha, see and worship Vishveshvara (Shiva)",
             "Bathe and give; the merit is said not to run out"
+          ],
+          "hi": [
+            "सुगंध, फूल, चावल, फल, वस्त्र और भोजन के साथ स्कंद की पूजा करें",
+            "जब यह रविवार और शतभिषा के साथ पड़े, तो विश्वेश्वर (शिव) के दर्शन और पूजा करें",
+            "स्नान करें और दान दें; कहा जाता है कि इसका पुण्य क्षीण नहीं होता"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -39882,7 +40179,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "dos": {
@@ -39909,6 +40206,9 @@
         "value": {
           "en": [
             "Fragrance, flowers, rice, fruit, cloth"
+          ],
+          "hi": [
+            "सुगंध, फूल, चावल, फल, वस्त्र"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -39939,7 +40239,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       }
     },
@@ -39971,12 +40271,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "tagline": {
         "value": {
-          "en": "The birth of Dattatreya"
+          "en": "The birth of Dattatreya",
+          "hi": "दत्तात्रेय का जन्म"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -39997,12 +40298,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "significance": {
         "value": {
-          "en": "The Bhagavata Purana tells that the sage Atri and his wife Anasuya did austerity, longing for a child. Brahma, Vishnu and Shiva blessed them with three sons: Soma, born of a portion of Brahma; Datta, of Vishnu; and Durvasa, of Shiva. The name Datta means 'given', for the Lord said, 'I have given myself.' Datta was a master of yoga and taught the knowledge of the Self to Alarka, Prahlada and others. Dharmasindhu places his birth on Margashirsha Purnima, in the evening."
+          "en": "The Bhagavata Purana tells that the sage Atri and his wife Anasuya did austerity, longing for a child. Brahma, Vishnu and Shiva blessed them with three sons: Soma, born of a portion of Brahma; Datta, of Vishnu; and Durvasa, of Shiva. The name Datta means 'given', for the Lord said, 'I have given myself.' Datta was a master of yoga and taught the knowledge of the Self to Alarka, Prahlada and others. Dharmasindhu places his birth on Margashirsha Purnima, in the evening.",
+          "hi": "भागवत पुराण बताता है कि ऋषि अत्रि और उनकी पत्नी अनसूया ने संतान की कामना से तपस्या की। ब्रह्मा, विष्णु और शिव ने उन्हें तीन पुत्रों का आशीर्वाद दिया: ब्रह्मा के अंश से उत्पन्न सोम; विष्णु के अंश से दत्त; और शिव के अंश से दुर्वासा। दत्त नाम का अर्थ है 'दिया हुआ', क्योंकि प्रभु ने कहा था, 'मैंने स्वयं को दे दिया है।' दत्त योग के आचार्य थे और उन्होंने अलर्क, प्रह्लाद तथा अन्य लोगों को आत्मज्ञान का उपदेश दिया। धर्मसिंधु उनका जन्म मार्गशीर्ष पूर्णिमा को, शाम के समय रखता है।"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -40053,13 +40355,16 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "rituals": {
         "value": {
           "en": [
             "Remember the birth of Dattatreya in the evening"
+          ],
+          "hi": [
+            "शाम को दत्तात्रेय के जन्म का स्मरण करें"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -40081,7 +40386,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "dos": {
@@ -40162,12 +40467,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "tagline": {
         "value": {
-          "en": "Shraddha for the ancestors in winter"
+          "en": "Shraddha for the ancestors in winter",
+          "hi": "शीत ऋतु में पितरों के लिए श्राद्ध"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -40207,12 +40513,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "significance": {
         "value": {
-          "en": "Shraddha on the dark Ashtami that follows the Pausha, Magha and Phalguna full moons (north Indian count: Magha, Phalguna and Chaitra Krishna). Ashvalayanas keep one more, after the Margashirsha full moon."
+          "en": "Shraddha on the dark Ashtami that follows the Pausha, Magha and Phalguna full moons (north Indian count: Magha, Phalguna and Chaitra Krishna). Ashvalayanas keep one more, after the Margashirsha full moon.",
+          "hi": "पौष, माघ और फाल्गुन की पूर्णिमाओं के बाद आने वाली कृष्ण अष्टमी को श्राद्ध (उत्तर भारतीय गणना: माघ, फाल्गुन और चैत्र कृष्ण)। आश्वलायन मार्गशीर्ष पूर्णिमा के बाद एक और रखते हैं।"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -40252,7 +40559,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "rituals": {
@@ -40262,6 +40569,12 @@
             "Where possible, also do the offering the day before and the Anvashtakya rite the day after",
             "If all cannot be done, do the one after the Magha full moon (north Indian count: Phalguna Krishna)",
             "If it cannot be done at all, give fodder to an ox, bring a pot of water to a learned person, or recite the shraddha mantras"
+          ],
+          "hi": [
+            "श्राद्ध दोपहर बाद करें",
+            "जहाँ संभव हो, एक दिन पहले का अर्पण और अगले दिन अन्वष्टक्य अनुष्ठान भी करें",
+            "यदि सभी न किए जा सकें, तो माघ पूर्णिमा के बाद वाला करें (उत्तर भारतीय गणना: फाल्गुन कृष्ण)",
+            "यदि यह बिल्कुल न हो सके, तो बैल को चारा दें, किसी विद्वान व्यक्ति के पास जल का घड़ा ले जाएँ, या श्राद्ध मंत्रों का पाठ करें"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -40302,7 +40615,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "dos": {
@@ -40319,6 +40632,9 @@
         "value": {
           "en": [
             "Not done in an extra (adhika) month"
+          ],
+          "hi": [
+            "अधिक मास में नहीं किया जाता"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -40359,7 +40675,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "pujaItems": {
@@ -40421,12 +40737,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "tagline": {
         "value": {
-          "en": "Midday worship of Ganesha"
+          "en": "Midday worship of Ganesha",
+          "hi": "दोपहर में गणेश की पूजा"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -40467,12 +40784,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "significance": {
         "value": {
-          "en": "On Magha Shukla Chaturthi Dharmasindhu gives the Vinayaka vow and says its day is decided as for Bhadrapada's Ganesh Chaturthi, that is by midday."
+          "en": "On Magha Shukla Chaturthi Dharmasindhu gives the Vinayaka vow and says its day is decided as for Bhadrapada's Ganesh Chaturthi, that is by midday.",
+          "hi": "माघ शुक्ल चतुर्थी को धर्मसिंधु विनायक व्रत देता है और कहता है कि इसका दिन भाद्रपद की गणेश चतुर्थी की तरह, अर्थात दोपहर के अनुसार तय होता है।"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -40513,7 +40831,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "rituals": {
@@ -40523,6 +40841,12 @@
             "Worship an image of Vinayaka with sixteen offerings and offer a modaka",
             "Offer twenty-one blades of durva grass, naming ten names of Ganesha",
             "Give ten modakas to a Brahmin and eat ten"
+          ],
+          "hi": [
+            "विनायक व्रत रखें और दोपहर में गणेश की पूजा करें",
+            "विनायक की मूर्ति की सोलह अर्पणों से पूजा करें और मोदक अर्पित करें",
+            "गणेश के दस नाम लेते हुए इक्कीस दूर्वा घास के तिनके अर्पित करें",
+            "ब्राह्मण को दस मोदक दें और दस स्वयं खाएँ"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -40564,7 +40888,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "dos": {
@@ -40593,6 +40917,11 @@
             "Image of Vinayaka",
             "Modakas",
             "Durva grass"
+          ],
+          "hi": [
+            "विनायक की मूर्ति",
+            "मोदक",
+            "दूर्वा घास"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -40634,7 +40963,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       }
     },
@@ -40675,12 +41004,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "tagline": {
         "value": {
-          "en": "A dawn bath for the Sun"
+          "en": "A dawn bath for the Sun",
+          "hi": "सूर्य के लिए भोर का स्नान"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -40710,12 +41040,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "significance": {
         "value": {
-          "en": "Magha Shukla Saptami is a day for the Sun. The prayer said while bathing before sunrise asks that the wrongs of this and earlier births be cleared."
+          "en": "Magha Shukla Saptami is a day for the Sun. The prayer said while bathing before sunrise asks that the wrongs of this and earlier births be cleared.",
+          "hi": "माघ शुक्ल सप्तमी सूर्य का दिन है। सूर्योदय से पहले स्नान करते समय की जाने वाली प्रार्थना में इस जन्म और पहले के जन्मों के अनुचित कर्मों के दूर होने की याचना की जाती है।"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -40745,7 +41076,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "rituals": {
@@ -40755,6 +41086,12 @@
             "Bathe at dawn, with seven arka and seven ber (badari) leaves on the head",
             "Offer arghya to the Sun",
             "Gift a golden image of the Sun on a chariot"
+          ],
+          "hi": [
+            "षष्ठी को एक समय भोजन करें",
+            "सिर पर सात अर्क के और सात बेर (बदरी) के पत्ते रखकर भोर में स्नान करें",
+            "सूर्य को अर्घ्य अर्पित करें",
+            "रथ पर विराजमान सूर्य की सोने की मूर्ति का दान करें"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -40785,7 +41122,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "dos": {
@@ -40813,6 +41150,10 @@
           "en": [
             "Arka and ber leaves",
             "Water vessel for arghya"
+          ],
+          "hi": [
+            "अर्क और बेर के पत्ते",
+            "अर्घ्य के लिए जल का पात्र"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -40843,7 +41184,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       }
     },
@@ -40884,12 +41225,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "tagline": {
         "value": {
-          "en": "Water offerings for Bhishma"
+          "en": "Water offerings for Bhishma",
+          "hi": "भीष्म के लिए जल अर्पण"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -40919,12 +41261,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "significance": {
         "value": {
-          "en": "On Magha Shukla Ashtami water is offered for Bhishma, who kept the vow of celibacy. Dharmasindhu says the offering clears the year's wrongs and should not be skipped."
+          "en": "On Magha Shukla Ashtami water is offered for Bhishma, who kept the vow of celibacy. Dharmasindhu says the offering clears the year's wrongs and should not be skipped.",
+          "hi": "माघ शुक्ल अष्टमी को ब्रह्मचर्य का व्रत रखने वाले भीष्म के लिए जल अर्पित किया जाता है। धर्मसिंधु कहता है कि यह अर्पण वर्ष भर के अनुचित कर्मों को दूर करता है और इसे छोड़ा नहीं जाना चाहिए।"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -40954,7 +41297,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "rituals": {
@@ -40963,6 +41306,11 @@
             "Offer water (tarpana) to Bhishma at midday",
             "Then offer arghya",
             "Those who wish for children may also do shraddha"
+          ],
+          "hi": [
+            "दोपहर में भीष्म को जल (तर्पण) अर्पित करें",
+            "फिर अर्घ्य अर्पित करें",
+            "जो संतान की कामना रखते हैं वे श्राद्ध भी कर सकते हैं"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -40993,7 +41341,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "dos": {
@@ -41065,12 +41413,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "tagline": {
         "value": {
-          "en": "The Sun enters Aries (Mesha)"
+          "en": "The Sun enters Aries (Mesha)",
+          "hi": "सूर्य मेष में प्रवेश करते हैं"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -41101,12 +41450,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "significance": {
         "value": {
-          "en": "The day of bathing and giving when the Sun enters Aries (Mesha)."
+          "en": "The day of bathing and giving when the Sun enters Aries (Mesha).",
+          "hi": "जब सूर्य मेष में प्रवेश करते हैं तब स्नान और दान का दिन।"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -41137,7 +41487,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "rituals": {
@@ -41148,6 +41498,13 @@
             "Give a ram, or give as you are able",
             "Offer shraddha without pindas to the ancestors",
             "Those who wish may fast one day or three before this Sankranti (not for a householder with sons)"
+          ],
+          "hi": [
+            "पवित्र समय के दौरान स्नान करें। दिन के समय प्रवेश होने पर यह सूर्य के राशि में प्रवेश करने के क्षण से लगभग छह घंटे पहले और बाद तक होता है",
+            "यदि सूर्य रात में प्रवेश करे, तो पवित्र समय दिन के प्रकाश में होता है: मध्यरात्रि से पहले होने पर, अभी समाप्त हुए दिन का दूसरा भाग; मध्यरात्रि के बाद होने पर, आगे आने वाले दिन का पहला भाग",
+            "मेढ़ा दें, या अपनी सामर्थ्य के अनुसार दें",
+            "पितरों को बिना पिंडों के श्राद्ध अर्पित करें",
+            "जो चाहें वे इस संक्रांति से पहले एक दिन या तीन दिन का उपवास रख सकते हैं (पुत्रों वाले गृहस्थ के लिए नहीं)"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -41179,7 +41536,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "dos": {
@@ -41251,12 +41608,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "tagline": {
         "value": {
-          "en": "The Sun enters Taurus (Vrishabha)"
+          "en": "The Sun enters Taurus (Vrishabha)",
+          "hi": "सूर्य वृषभ में प्रवेश करते हैं"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -41287,12 +41645,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "significance": {
         "value": {
-          "en": "The day of bathing and giving when the Sun enters Taurus (Vrishabha)."
+          "en": "The day of bathing and giving when the Sun enters Taurus (Vrishabha).",
+          "hi": "जब सूर्य वृषभ में प्रवेश करते हैं तब स्नान और दान का दिन।"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -41323,7 +41682,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "rituals": {
@@ -41333,6 +41692,12 @@
             "If the Sun enters at night, the holy time is in daylight: before midnight, the second half of the day just ended; after midnight, the first half of the day that follows",
             "Give a cow, or give as you are able",
             "Offer shraddha without pindas to the ancestors"
+          ],
+          "hi": [
+            "पवित्र समय के दौरान स्नान करें। दिन के समय प्रवेश होने पर यह सूर्य के राशि में प्रवेश करने के क्षण से लगभग साढ़े छह घंटे पहले का समय होता है",
+            "यदि सूर्य रात में प्रवेश करे, तो पवित्र समय दिन के प्रकाश में होता है: मध्यरात्रि से पहले होने पर, अभी समाप्त हुए दिन का दूसरा भाग; मध्यरात्रि के बाद होने पर, आगे आने वाले दिन का पहला भाग",
+            "गाय दें, या अपनी सामर्थ्य के अनुसार दें",
+            "पितरों को बिना पिंडों के श्राद्ध अर्पित करें"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -41364,7 +41729,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "dos": {
@@ -41436,12 +41801,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "tagline": {
         "value": {
-          "en": "The Sun enters Gemini (Mithuna)"
+          "en": "The Sun enters Gemini (Mithuna)",
+          "hi": "सूर्य मिथुन में प्रवेश करते हैं"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -41472,12 +41838,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "significance": {
         "value": {
-          "en": "The day of bathing and giving when the Sun enters Gemini (Mithuna)."
+          "en": "The day of bathing and giving when the Sun enters Gemini (Mithuna).",
+          "hi": "जब सूर्य मिथुन में प्रवेश करते हैं तब स्नान और दान का दिन।"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -41508,7 +41875,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "rituals": {
@@ -41518,6 +41885,12 @@
             "If the Sun enters at night, the holy time is in daylight: before midnight, the second half of the day just ended; after midnight, the first half of the day that follows",
             "Give cloth and food, or give as you are able",
             "Offer shraddha without pindas to the ancestors"
+          ],
+          "hi": [
+            "पवित्र समय के दौरान स्नान करें। दिन के समय प्रवेश होने पर यह सूर्य के राशि में प्रवेश करने के क्षण से लगभग साढ़े छह घंटे बाद का समय होता है",
+            "यदि सूर्य रात में प्रवेश करे, तो पवित्र समय दिन के प्रकाश में होता है: मध्यरात्रि से पहले होने पर, अभी समाप्त हुए दिन का दूसरा भाग; मध्यरात्रि के बाद होने पर, आगे आने वाले दिन का पहला भाग",
+            "वस्त्र और भोजन दें, या अपनी सामर्थ्य के अनुसार दें",
+            "पितरों को बिना पिंडों के श्राद्ध अर्पित करें"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -41549,7 +41922,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "dos": {
@@ -41621,12 +41994,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "tagline": {
         "value": {
-          "en": "The Sun enters Cancer (Karka)"
+          "en": "The Sun enters Cancer (Karka)",
+          "hi": "सूर्य कर्क में प्रवेश करते हैं"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -41657,12 +42031,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "significance": {
         "value": {
-          "en": "The day of bathing and giving when the Sun enters Cancer (Karka)."
+          "en": "The day of bathing and giving when the Sun enters Cancer (Karka).",
+          "hi": "जब सूर्य कर्क में प्रवेश करते हैं तब स्नान और दान का दिन।"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -41693,7 +42068,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "rituals": {
@@ -41704,6 +42079,13 @@
             "Give a cow of ghee (a symbolic gift), or give as you are able",
             "Offer shraddha without pindas to the ancestors",
             "Those who wish may fast one day or three before this Sankranti (not for a householder with sons)"
+          ],
+          "hi": [
+            "पवित्र समय के दौरान स्नान करें। दिन के समय प्रवेश होने पर यह सूर्य के राशि में प्रवेश करने के क्षण से लगभग बारह घंटे पहले का समय होता है",
+            "यदि सूर्य रात में प्रवेश करे, तो पवित्र समय अभी समाप्त हुआ दिन होता है",
+            "घी की गाय (एक प्रतीकात्मक दान) दें, या अपनी सामर्थ्य के अनुसार दें",
+            "पितरों को बिना पिंडों के श्राद्ध अर्पित करें",
+            "जो चाहें वे इस संक्रांति से पहले एक दिन या तीन दिन का उपवास रख सकते हैं (पुत्रों वाले गृहस्थ के लिए नहीं)"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -41735,7 +42117,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "dos": {
@@ -41807,12 +42189,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "tagline": {
         "value": {
-          "en": "The Sun enters Leo (Simha)"
+          "en": "The Sun enters Leo (Simha)",
+          "hi": "सूर्य सिंह में प्रवेश करते हैं"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -41843,12 +42226,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "significance": {
         "value": {
-          "en": "The day of bathing and giving when the Sun enters Leo (Simha)."
+          "en": "The day of bathing and giving when the Sun enters Leo (Simha).",
+          "hi": "जब सूर्य सिंह में प्रवेश करते हैं तब स्नान और दान का दिन।"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -41879,7 +42263,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "rituals": {
@@ -41889,6 +42273,12 @@
             "If the Sun enters at night, the holy time is in daylight: before midnight, the second half of the day just ended; after midnight, the first half of the day that follows",
             "Give an umbrella and gold, or give as you are able",
             "Offer shraddha without pindas to the ancestors"
+          ],
+          "hi": [
+            "पवित्र समय के दौरान स्नान करें। दिन के समय प्रवेश होने पर यह सूर्य के राशि में प्रवेश करने के क्षण से लगभग साढ़े छह घंटे पहले का समय होता है",
+            "यदि सूर्य रात में प्रवेश करे, तो पवित्र समय दिन के प्रकाश में होता है: मध्यरात्रि से पहले होने पर, अभी समाप्त हुए दिन का दूसरा भाग; मध्यरात्रि के बाद होने पर, आगे आने वाले दिन का पहला भाग",
+            "छत्र और सोना दें, या अपनी सामर्थ्य के अनुसार दें",
+            "पितरों को बिना पिंडों के श्राद्ध अर्पित करें"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -41920,7 +42310,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "dos": {
@@ -41992,12 +42382,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "tagline": {
         "value": {
-          "en": "The Sun enters Virgo (Kanya)"
+          "en": "The Sun enters Virgo (Kanya)",
+          "hi": "सूर्य कन्या में प्रवेश करते हैं"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -42028,12 +42419,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "significance": {
         "value": {
-          "en": "The day of bathing and giving when the Sun enters Virgo (Kanya)."
+          "en": "The day of bathing and giving when the Sun enters Virgo (Kanya).",
+          "hi": "जब सूर्य कन्या में प्रवेश करते हैं तब स्नान और दान का दिन।"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -42064,7 +42456,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "rituals": {
@@ -42074,6 +42466,12 @@
             "If the Sun enters at night, the holy time is in daylight: before midnight, the second half of the day just ended; after midnight, the first half of the day that follows",
             "Give a house and cloth, or give as you are able",
             "Offer shraddha without pindas to the ancestors"
+          ],
+          "hi": [
+            "पवित्र समय के दौरान स्नान करें। दिन के समय प्रवेश होने पर यह सूर्य के राशि में प्रवेश करने के क्षण से लगभग साढ़े छह घंटे बाद का समय होता है",
+            "यदि सूर्य रात में प्रवेश करे, तो पवित्र समय दिन के प्रकाश में होता है: मध्यरात्रि से पहले होने पर, अभी समाप्त हुए दिन का दूसरा भाग; मध्यरात्रि के बाद होने पर, आगे आने वाले दिन का पहला भाग",
+            "घर और वस्त्र दें, या अपनी सामर्थ्य के अनुसार दें",
+            "पितरों को बिना पिंडों के श्राद्ध अर्पित करें"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -42105,7 +42503,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "dos": {
@@ -42177,12 +42575,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "tagline": {
         "value": {
-          "en": "The Sun enters Libra (Tula)"
+          "en": "The Sun enters Libra (Tula)",
+          "hi": "सूर्य तुला में प्रवेश करते हैं"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -42213,12 +42612,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "significance": {
         "value": {
-          "en": "The day of bathing and giving when the Sun enters Libra (Tula)."
+          "en": "The day of bathing and giving when the Sun enters Libra (Tula).",
+          "hi": "जब सूर्य तुला में प्रवेश करते हैं तब स्नान और दान का दिन।"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -42249,7 +42649,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "rituals": {
@@ -42260,6 +42660,13 @@
             "Give sesame and milk products, or give as you are able",
             "Offer shraddha without pindas to the ancestors",
             "Those who wish may fast one day or three before this Sankranti (not for a householder with sons)"
+          ],
+          "hi": [
+            "पवित्र समय के दौरान स्नान करें। दिन के समय प्रवेश होने पर यह सूर्य के राशि में प्रवेश करने के क्षण से लगभग छह घंटे पहले और बाद तक होता है",
+            "यदि सूर्य रात में प्रवेश करे, तो पवित्र समय दिन के प्रकाश में होता है: मध्यरात्रि से पहले होने पर, अभी समाप्त हुए दिन का दूसरा भाग; मध्यरात्रि के बाद होने पर, आगे आने वाले दिन का पहला भाग",
+            "तिल और दूध से बने पदार्थ दें, या अपनी सामर्थ्य के अनुसार दें",
+            "पितरों को बिना पिंडों के श्राद्ध अर्पित करें",
+            "जो चाहें वे इस संक्रांति से पहले एक दिन या तीन दिन का उपवास रख सकते हैं (पुत्रों वाले गृहस्थ के लिए नहीं)"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -42291,7 +42698,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "dos": {
@@ -42363,12 +42770,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "tagline": {
         "value": {
-          "en": "The Sun enters Scorpio (Vrishchika)"
+          "en": "The Sun enters Scorpio (Vrishchika)",
+          "hi": "सूर्य वृश्चिक में प्रवेश करते हैं"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -42399,12 +42807,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "significance": {
         "value": {
-          "en": "The day of bathing and giving when the Sun enters Scorpio (Vrishchika)."
+          "en": "The day of bathing and giving when the Sun enters Scorpio (Vrishchika).",
+          "hi": "जब सूर्य वृश्चिक में प्रवेश करते हैं तब स्नान और दान का दिन।"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -42435,7 +42844,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "rituals": {
@@ -42445,6 +42854,12 @@
             "If the Sun enters at night, the holy time is in daylight: before midnight, the second half of the day just ended; after midnight, the first half of the day that follows",
             "Give a lamp, or give as you are able",
             "Offer shraddha without pindas to the ancestors"
+          ],
+          "hi": [
+            "पवित्र समय के दौरान स्नान करें। दिन के समय प्रवेश होने पर यह सूर्य के राशि में प्रवेश करने के क्षण से लगभग साढ़े छह घंटे पहले का समय होता है",
+            "यदि सूर्य रात में प्रवेश करे, तो पवित्र समय दिन के प्रकाश में होता है: मध्यरात्रि से पहले होने पर, अभी समाप्त हुए दिन का दूसरा भाग; मध्यरात्रि के बाद होने पर, आगे आने वाले दिन का पहला भाग",
+            "दीपक दें, या अपनी सामर्थ्य के अनुसार दें",
+            "पितरों को बिना पिंडों के श्राद्ध अर्पित करें"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -42476,7 +42891,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "dos": {
@@ -42548,12 +42963,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "tagline": {
         "value": {
-          "en": "The Sun enters Sagittarius (Dhanu)"
+          "en": "The Sun enters Sagittarius (Dhanu)",
+          "hi": "सूर्य धनु में प्रवेश करते हैं"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -42584,12 +43000,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "significance": {
         "value": {
-          "en": "The day of bathing and giving when the Sun enters Sagittarius (Dhanu)."
+          "en": "The day of bathing and giving when the Sun enters Sagittarius (Dhanu).",
+          "hi": "जब सूर्य धनु में प्रवेश करते हैं तब स्नान और दान का दिन।"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -42620,7 +43037,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "rituals": {
@@ -42630,6 +43047,12 @@
             "If the Sun enters at night, the holy time is in daylight: before midnight, the second half of the day just ended; after midnight, the first half of the day that follows",
             "Give cloth and a vehicle, or give as you are able",
             "Offer shraddha without pindas to the ancestors"
+          ],
+          "hi": [
+            "पवित्र समय के दौरान स्नान करें। दिन के समय प्रवेश होने पर यह सूर्य के राशि में प्रवेश करने के क्षण से लगभग साढ़े छह घंटे बाद का समय होता है",
+            "यदि सूर्य रात में प्रवेश करे, तो पवित्र समय दिन के प्रकाश में होता है: मध्यरात्रि से पहले होने पर, अभी समाप्त हुए दिन का दूसरा भाग; मध्यरात्रि के बाद होने पर, आगे आने वाले दिन का पहला भाग",
+            "वस्त्र और वाहन दें, या अपनी सामर्थ्य के अनुसार दें",
+            "पितरों को बिना पिंडों के श्राद्ध अर्पित करें"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -42661,7 +43084,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "dos": {
@@ -42733,12 +43156,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "tagline": {
         "value": {
-          "en": "The Sun enters Aquarius (Kumbha)"
+          "en": "The Sun enters Aquarius (Kumbha)",
+          "hi": "सूर्य कुम्भ में प्रवेश करते हैं"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -42769,12 +43193,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "significance": {
         "value": {
-          "en": "The day of bathing and giving when the Sun enters Aquarius (Kumbha)."
+          "en": "The day of bathing and giving when the Sun enters Aquarius (Kumbha).",
+          "hi": "जब सूर्य कुम्भ में प्रवेश करते हैं तब स्नान और दान का दिन।"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -42805,7 +43230,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "rituals": {
@@ -42815,6 +43240,12 @@
             "If the Sun enters at night, the holy time is in daylight: before midnight, the second half of the day just ended; after midnight, the first half of the day that follows",
             "Give a cow, water and grass, or give as you are able",
             "Offer shraddha without pindas to the ancestors"
+          ],
+          "hi": [
+            "पवित्र समय के दौरान स्नान करें। दिन के समय प्रवेश होने पर यह सूर्य के राशि में प्रवेश करने के क्षण से लगभग साढ़े छह घंटे पहले का समय होता है",
+            "यदि सूर्य रात में प्रवेश करे, तो पवित्र समय दिन के प्रकाश में होता है: मध्यरात्रि से पहले होने पर, अभी समाप्त हुए दिन का दूसरा भाग; मध्यरात्रि के बाद होने पर, आगे आने वाले दिन का पहला भाग",
+            "गाय, जल और घास दें, या अपनी सामर्थ्य के अनुसार दें",
+            "पितरों को बिना पिंडों के श्राद्ध अर्पित करें"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -42846,7 +43277,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "dos": {
@@ -42918,12 +43349,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "tagline": {
         "value": {
-          "en": "The Sun enters Pisces (Meena)"
+          "en": "The Sun enters Pisces (Meena)",
+          "hi": "सूर्य मीन में प्रवेश करते हैं"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -42954,12 +43386,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "significance": {
         "value": {
-          "en": "The day of bathing and giving when the Sun enters Pisces (Meena)."
+          "en": "The day of bathing and giving when the Sun enters Pisces (Meena).",
+          "hi": "जब सूर्य मीन में प्रवेश करते हैं तब स्नान और दान का दिन।"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -42990,7 +43423,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "rituals": {
@@ -43000,6 +43433,12 @@
             "If the Sun enters at night, the holy time is in daylight: before midnight, the second half of the day just ended; after midnight, the first half of the day that follows",
             "Give land and garlands, or give as you are able",
             "Offer shraddha without pindas to the ancestors"
+          ],
+          "hi": [
+            "पवित्र समय के दौरान स्नान करें। दिन के समय प्रवेश होने पर यह सूर्य के राशि में प्रवेश करने के क्षण से लगभग साढ़े छह घंटे बाद का समय होता है",
+            "यदि सूर्य रात में प्रवेश करे, तो पवित्र समय दिन के प्रकाश में होता है: मध्यरात्रि से पहले होने पर, अभी समाप्त हुए दिन का दूसरा भाग; मध्यरात्रि के बाद होने पर, आगे आने वाले दिन का पहला भाग",
+            "भूमि और मालाएँ दें, या अपनी सामर्थ्य के अनुसार दें",
+            "पितरों को बिना पिंडों के श्राद्ध अर्पित करें"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -43031,7 +43470,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "dos": {
@@ -43113,12 +43552,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "tagline": {
         "value": {
-          "en": "The Moon in shadow"
+          "en": "The Moon in shadow",
+          "hi": "छाया में चंद्रमा"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -43159,12 +43599,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "significance": {
         "value": {
-          "en": "A lunar eclipse seen from your place. A lunar eclipse on a Monday is called Chudamani and is said to carry great merit."
+          "en": "A lunar eclipse seen from your place. A lunar eclipse on a Monday is called Chudamani and is said to carry great merit.",
+          "hi": "आपके स्थान से दिखाई देने वाला चंद्र ग्रहण। सोमवार को पड़ने वाला चंद्र ग्रहण चूड़ामणि कहलाता है और कहा जाता है कि यह महान पुण्य देता है।"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -43205,7 +43646,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "rituals": {
@@ -43219,6 +43660,16 @@
             "In the middle: worship, offer homa and do shraddha for the ancestors (raw grain or gold will do)",
             "Give gifts as it ends",
             "Bathe again when it is over"
+          ],
+          "hi": [
+            "ग्रहण आरंभ होने से कम से कम नौ घंटे पहले भोजन करना बंद कर दें (बच्चे, वृद्ध और रोगी: लगभग साढ़े चार घंटे पहले, या एक अन्य गणना के अनुसार लगभग ढाई घंटे पहले)",
+            "यदि चंद्रमा पहले से ही ग्रहण लगा हुआ उदित हो, तो उस पूरे दिन भोजन न करें",
+            "यदि चंद्रमा ग्रहण लगे रहते ही अस्त हो जाए, तो उसके अगली बार स्पष्ट उदित होने और आपके स्नान करने के बाद ही भोजन करें",
+            "ग्रहण आरंभ होने पर स्नान करें",
+            "इसके दौरान अपने गुरु का मंत्र और गायत्री मंत्र जपें",
+            "मध्य में: पूजा करें, होम अर्पित करें और पितरों के लिए श्राद्ध करें (कच्चा अन्न या सोना पर्याप्त होगा)",
+            "जैसे ही यह समाप्त होने लगे, दान दें",
+            "यह समाप्त होने पर फिर से स्नान करें"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -43260,7 +43711,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "dos": {
@@ -43268,6 +43719,10 @@
           "en": [
             "Put kusha grass into stored ghee, pickles and milk products",
             "Shoonaya's own advice, not from the book: if you are pregnant or unwell, follow your doctor before keeping the fast"
+          ],
+          "hi": [
+            "रखे हुए घी, अचार और दूध से बने पदार्थों में कुश घास डाल दें",
+            "शून्या का अपना सुझाव, पुस्तक से नहीं: यदि आप गर्भवती हैं या अस्वस्थ हैं, तो उपवास रखने से पहले अपने चिकित्सक की सलाह मानें"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -43309,7 +43764,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "donts": {
@@ -43317,6 +43772,10 @@
           "en": [
             "Do not sleep, eat, have an oil massage or have sexual relations during the eclipse",
             "Do not eat food or drink water that was cooked or stored before it (milk and food cooked in ghee or oil, buttermilk and sour gruel may be taken after)"
+          ],
+          "hi": [
+            "ग्रहण के दौरान न सोएँ, न खाएँ, न तेल की मालिश कराएँ और न ही सहवास करें",
+            "इससे पहले पकाया हुआ भोजन न खाएँ या पहले से रखा पानी न पिएँ (बाद में दूध और घी या तेल में पका भोजन, छाछ और कांजी लिए जा सकते हैं)"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -43358,13 +43817,16 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "pujaItems": {
         "value": {
           "en": [
             "Kusha grass"
+          ],
+          "hi": [
+            "कुश घास"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -43406,7 +43868,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       }
     },
@@ -43458,12 +43920,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "tagline": {
         "value": {
-          "en": "The Sun in shadow"
+          "en": "The Sun in shadow",
+          "hi": "छाया में सूर्य"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -43504,12 +43967,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "significance": {
         "value": {
-          "en": "A solar eclipse seen from your place. A solar eclipse on a Sunday is called Chudamani and is said to carry great merit."
+          "en": "A solar eclipse seen from your place. A solar eclipse on a Sunday is called Chudamani and is said to carry great merit.",
+          "hi": "आपके स्थान से दिखाई देने वाला सूर्य ग्रहण। रविवार को पड़ने वाला सूर्य ग्रहण चूड़ामणि कहलाता है और कहा जाता है कि यह महान पुण्य देता है।"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -43550,7 +44014,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "rituals": {
@@ -43563,6 +44027,15 @@
             "In the middle: worship, offer homa and do shraddha for the ancestors (raw grain or gold will do)",
             "Give gifts as it ends",
             "Bathe again when it is over"
+          ],
+          "hi": [
+            "ग्रहण आरंभ होने से कम से कम बारह घंटे पहले भोजन करना बंद कर दें (बच्चे, वृद्ध और रोगी: लगभग साढ़े चार घंटे पहले, या एक अन्य गणना के अनुसार लगभग ढाई घंटे पहले)",
+            "यदि सूर्य ग्रहण लगे रहते ही अस्त हो जाए, तो उसके अगली बार स्पष्ट उदित होने और आपके स्नान करने के बाद ही भोजन करें",
+            "ग्रहण आरंभ होने पर स्नान करें",
+            "इसके दौरान अपने गुरु का मंत्र और गायत्री मंत्र जपें",
+            "मध्य में: पूजा करें, होम अर्पित करें और पितरों के लिए श्राद्ध करें (कच्चा अन्न या सोना पर्याप्त होगा)",
+            "जैसे ही यह समाप्त होने लगे, दान दें",
+            "यह समाप्त होने पर फिर से स्नान करें"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -43604,7 +44077,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "dos": {
@@ -43612,6 +44085,10 @@
           "en": [
             "Put kusha grass into stored ghee, pickles and milk products",
             "Shoonaya's own advice, not from the book: if you are pregnant or unwell, follow your doctor before keeping the fast"
+          ],
+          "hi": [
+            "रखे हुए घी, अचार और दूध से बने पदार्थों में कुश घास डाल दें",
+            "शून्या का अपना सुझाव, पुस्तक से नहीं: यदि आप गर्भवती हैं या अस्वस्थ हैं, तो उपवास रखने से पहले अपने चिकित्सक की सलाह मानें"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -43653,7 +44130,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "donts": {
@@ -43661,6 +44138,10 @@
           "en": [
             "Do not sleep, eat, have an oil massage or have sexual relations during the eclipse",
             "Do not eat food or drink water that was cooked or stored before it (milk and food cooked in ghee or oil, buttermilk and sour gruel may be taken after)"
+          ],
+          "hi": [
+            "ग्रहण के दौरान न सोएँ, न खाएँ, न तेल की मालिश कराएँ और न ही सहवास करें",
+            "इससे पहले पकाया हुआ भोजन न खाएँ या पहले से रखा पानी न पिएँ (बाद में दूध और घी या तेल में पका भोजन, छाछ और कांजी लिए जा सकते हैं)"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -43702,13 +44183,16 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "pujaItems": {
         "value": {
           "en": [
             "Kusha grass"
+          ],
+          "hi": [
+            "कुश घास"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -43750,7 +44234,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       }
     },
@@ -43782,12 +44266,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "tagline": {
         "value": {
-          "en": "When Ekadashi stretches over two sunrises and Dvadashi does not"
+          "en": "When Ekadashi stretches over two sunrises and Dvadashi does not",
+          "hi": "जब एकादशी दो सूर्योदयों तक रहे और द्वादशी न रहे"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -43808,12 +44293,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "significance": {
         "value": {
-          "en": "Ekadashi is still running at the next sunrise while Dvadashi does not stretch. The fast moves to the second day."
+          "en": "Ekadashi is still running at the next sunrise while Dvadashi does not stretch. The fast moves to the second day.",
+          "hi": "अगले सूर्योदय पर एकादशी अभी चल रही होती है जबकि द्वादशी आगे नहीं बढ़ती। उपवास दूसरे दिन चला जाता है।"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -43834,7 +44320,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "rituals": {
@@ -43844,6 +44330,12 @@
             "Set a water pot, place on it a golden image of Govinda, and worship it by the name of that month",
             "Offer arghya and keep vigil",
             "Next day break the fast and give the image to your guru"
+          ],
+          "hi": [
+            "इस द्वादशी को उपवास रखें",
+            "जल कलश स्थापित करें, उस पर गोविंद की सोने की मूर्ति रखें, और उस महीने के नाम से उसकी पूजा करें",
+            "अर्घ्य अर्पित करें और जागरण करें",
+            "अगले दिन उपवास खोलें और अपने गुरु को मूर्ति दें"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -43865,7 +44357,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "dos": {
@@ -43894,6 +44386,11 @@
             "Water pot",
             "Image for worship",
             "Flowers, tulsi, sandal paste"
+          ],
+          "hi": [
+            "जल कलश",
+            "पूजा के लिए मूर्ति",
+            "फूल, तुलसी, चंदन का लेप"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -43915,7 +44412,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       }
     },
@@ -43947,12 +44444,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "tagline": {
         "value": {
-          "en": "When Dvadashi stretches over two sunrises"
+          "en": "When Dvadashi stretches over two sunrises",
+          "hi": "जब द्वादशी दो सूर्योदयों तक रहे"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -43973,12 +44471,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "significance": {
         "value": {
-          "en": "Dvadashi is at two sunrises and Ekadashi is not. The fast is kept on the first of the two Dvadashi days."
+          "en": "Dvadashi is at two sunrises and Ekadashi is not. The fast is kept on the first of the two Dvadashi days.",
+          "hi": "द्वादशी दो सूर्योदयों पर होती है और एकादशी नहीं होती। दोनों द्वादशी के दिनों में से पहले दिन उपवास रखा जाता है।"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -43999,7 +44498,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "rituals": {
@@ -44009,6 +44508,12 @@
             "Set a water pot, place on it a golden image of Narayana, and worship it",
             "Offer arghya and keep vigil",
             "Next day, while Dvadashi is still running, give the image to your guru and break the fast"
+          ],
+          "hi": [
+            "इस द्वादशी को उपवास रखें",
+            "जल कलश स्थापित करें, उस पर नारायण की सोने की मूर्ति रखें, और उसकी पूजा करें",
+            "अर्घ्य अर्पित करें और जागरण करें",
+            "अगले दिन, जब द्वादशी अभी चल रही हो, अपने गुरु को मूर्ति दें और उपवास खोलें"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -44030,7 +44535,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "dos": {
@@ -44059,6 +44564,11 @@
             "Water pot",
             "Image for worship",
             "Flowers, tulsi, sandal paste"
+          ],
+          "hi": [
+            "जल कलश",
+            "पूजा के लिए मूर्ति",
+            "फूल, तुलसी, चंदन का लेप"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -44080,7 +44590,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       }
     },
@@ -44112,12 +44622,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "tagline": {
         "value": {
-          "en": "Three tithis touch one day"
+          "en": "Three tithis touch one day",
+          "hi": "एक दिन को तीन तिथियाँ स्पर्श करें"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -44138,12 +44649,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "significance": {
         "value": {
-          "en": "Ekadashi at first light, Dvadashi through the day and Trayodashi before the next dawn. It does not count if Dashami touches that Ekadashi."
+          "en": "Ekadashi at first light, Dvadashi through the day and Trayodashi before the next dawn. It does not count if Dashami touches that Ekadashi.",
+          "hi": "प्रथम प्रकाश पर एकादशी, दिन भर द्वादशी और अगले भोर से पहले त्रयोदशी। यदि दशमी उस एकादशी को स्पर्श करे तो यह नहीं गिना जाता।"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -44164,7 +44676,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "rituals": {
@@ -44174,6 +44686,12 @@
             "Set a water pot, place on it a golden image of Damodara, and worship it",
             "Offer arghya and keep vigil",
             "Next day break the fast and give the image to your guru"
+          ],
+          "hi": [
+            "इस द्वादशी को उपवास रखें",
+            "जल कलश स्थापित करें, उस पर दामोदर की सोने की मूर्ति रखें, और उसकी पूजा करें",
+            "अर्घ्य अर्पित करें और जागरण करें",
+            "अगले दिन उपवास खोलें और अपने गुरु को मूर्ति दें"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -44195,7 +44713,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "dos": {
@@ -44224,6 +44742,11 @@
             "Water pot",
             "Image for worship",
             "Flowers, tulsi, sandal paste"
+          ],
+          "hi": [
+            "जल कलश",
+            "पूजा के लिए मूर्ति",
+            "फूल, तुलसी, चंदन का लेप"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -44245,7 +44768,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       }
     },
@@ -44277,12 +44800,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "tagline": {
         "value": {
-          "en": "When the fortnight grows"
+          "en": "When the fortnight grows",
+          "hi": "जब पक्ष बढ़ता है"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -44303,12 +44827,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "significance": {
         "value": {
-          "en": "When Purnima or Amavasya is at two sunrises, the fast of that fortnight moves from Ekadashi to Dvadashi."
+          "en": "When Purnima or Amavasya is at two sunrises, the fast of that fortnight moves from Ekadashi to Dvadashi.",
+          "hi": "जब पूर्णिमा या अमावस्या दो सूर्योदयों पर हो, तो उस पक्ष का उपवास एकादशी से द्वादशी पर चला जाता है।"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -44329,7 +44854,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "rituals": {
@@ -44339,6 +44864,12 @@
             "Set a water pot, place on it a golden image of Vishnu made in the name of that month, and worship it",
             "Offer arghya and keep vigil",
             "Next day break the fast and give the image to your guru"
+          ],
+          "hi": [
+            "इस द्वादशी को उपवास रखें",
+            "जल कलश स्थापित करें, उस पर उस महीने के नाम से बनी विष्णु की सोने की मूर्ति रखें, और उसकी पूजा करें",
+            "अर्घ्य अर्पित करें और जागरण करें",
+            "अगले दिन उपवास खोलें और अपने गुरु को मूर्ति दें"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -44360,7 +44891,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "dos": {
@@ -44389,6 +44920,11 @@
             "Water pot",
             "Image for worship",
             "Flowers, tulsi, sandal paste"
+          ],
+          "hi": [
+            "जल कलश",
+            "पूजा के लिए मूर्ति",
+            "फूल, तुलसी, चंदन का लेप"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -44410,7 +44946,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       }
     },
@@ -44442,12 +44978,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "tagline": {
         "value": {
-          "en": "Dvadashi with the Punarvasu star"
+          "en": "Dvadashi with the Punarvasu star",
+          "hi": "पुनर्वसु नक्षत्र के साथ द्वादशी"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -44468,12 +45005,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "significance": {
         "value": {
-          "en": "A bright Dvadashi with the Punarvasu star."
+          "en": "A bright Dvadashi with the Punarvasu star.",
+          "hi": "पुनर्वसु नक्षत्र के साथ शुक्ल द्वादशी।"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -44494,7 +45032,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "rituals": {
@@ -44504,6 +45042,12 @@
             "Set a water pot, place on it a golden image of Govinda, and worship it",
             "Offer arghya and keep vigil",
             "Next day break the fast and give the image to your guru"
+          ],
+          "hi": [
+            "इस द्वादशी को उपवास रखें",
+            "जल कलश स्थापित करें, उस पर गोविंद की सोने की मूर्ति रखें, और उसकी पूजा करें",
+            "अर्घ्य अर्पित करें और जागरण करें",
+            "अगले दिन उपवास खोलें और अपने गुरु को मूर्ति दें"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -44525,7 +45069,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "dos": {
@@ -44554,6 +45098,11 @@
             "Water pot",
             "Image for worship",
             "Flowers, tulsi, sandal paste"
+          ],
+          "hi": [
+            "जल कलश",
+            "पूजा के लिए मूर्ति",
+            "फूल, तुलसी, चंदन का लेप"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -44575,7 +45124,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       }
     },
@@ -44607,12 +45156,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "tagline": {
         "value": {
-          "en": "Dvadashi with the Shravana star"
+          "en": "Dvadashi with the Shravana star",
+          "hi": "श्रवण नक्षत्र के साथ द्वादशी"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -44633,12 +45183,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "significance": {
         "value": {
-          "en": "A bright Dvadashi with the Shravana star. With Wednesday in Bhadrapada it is held especially great."
+          "en": "A bright Dvadashi with the Shravana star. With Wednesday in Bhadrapada it is held especially great.",
+          "hi": "श्रवण नक्षत्र के साथ शुक्ल द्वादशी। भाद्रपद में बुधवार के साथ इसे विशेष रूप से महान माना जाता है।"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -44659,7 +45210,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "rituals": {
@@ -44669,6 +45220,12 @@
             "Set a water pot, place on it a golden image of Vishnu holding the Sharnga bow, and worship it",
             "Offer arghya and keep vigil",
             "Next day break the fast and give the image to your guru"
+          ],
+          "hi": [
+            "इस द्वादशी को उपवास रखें",
+            "जल कलश स्थापित करें, उस पर शार्ङ्ग धनुष धारण किए हुए विष्णु की सोने की मूर्ति रखें, और उसकी पूजा करें",
+            "अर्घ्य अर्पित करें और जागरण करें",
+            "अगले दिन उपवास खोलें और अपने गुरु को मूर्ति दें"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -44690,7 +45247,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "dos": {
@@ -44719,6 +45276,11 @@
             "Water pot",
             "Image for worship",
             "Flowers, tulsi, sandal paste"
+          ],
+          "hi": [
+            "जल कलश",
+            "पूजा के लिए मूर्ति",
+            "फूल, तुलसी, चंदन का लेप"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -44740,7 +45302,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       }
     },
@@ -44772,12 +45334,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "tagline": {
         "value": {
-          "en": "Dvadashi with the Rohini star"
+          "en": "Dvadashi with the Rohini star",
+          "hi": "रोहिणी नक्षत्र के साथ द्वादशी"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -44798,12 +45361,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "significance": {
         "value": {
-          "en": "A bright Dvadashi with the Rohini star."
+          "en": "A bright Dvadashi with the Rohini star.",
+          "hi": "रोहिणी नक्षत्र के साथ शुक्ल द्वादशी।"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -44824,7 +45388,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "rituals": {
@@ -44835,6 +45399,13 @@
             "Set a water pot, place on it a golden image of the infant Krishna with Devaki, and worship it",
             "Offer arghya and keep vigil",
             "Next day break the fast and give the image to your guru"
+          ],
+          "hi": [
+            "इस द्वादशी को उपवास रखें",
+            "दोपहर में काले तिल और आंवले के साथ स्नान करें",
+            "जल कलश स्थापित करें, उस पर देवकी के साथ बाल कृष्ण की सोने की मूर्ति रखें, और उसकी पूजा करें",
+            "अर्घ्य अर्पित करें और जागरण करें",
+            "अगले दिन उपवास खोलें और अपने गुरु को मूर्ति दें"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -44856,7 +45427,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "dos": {
@@ -44885,6 +45456,11 @@
             "Water pot",
             "Image for worship",
             "Flowers, tulsi, sandal paste"
+          ],
+          "hi": [
+            "जल कलश",
+            "पूजा के लिए मूर्ति",
+            "फूल, तुलसी, चंदन का लेप"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -44906,7 +45482,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       }
     },
@@ -44938,12 +45514,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "tagline": {
         "value": {
-          "en": "Dvadashi with the Pushya star"
+          "en": "Dvadashi with the Pushya star",
+          "hi": "पुष्य नक्षत्र के साथ द्वादशी"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -44964,12 +45541,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "significance": {
         "value": {
-          "en": "A bright Dvadashi with the Pushya star, said to clear wrongs of body, speech and mind. It is held greater still in Phalguna."
+          "en": "A bright Dvadashi with the Pushya star, said to clear wrongs of body, speech and mind. It is held greater still in Phalguna.",
+          "hi": "पुष्य नक्षत्र के साथ शुक्ल द्वादशी, जिसे शरीर, वाणी और मन के अनुचित कर्मों को दूर करने वाला कहा जाता है। फाल्गुन में इसे और भी महान माना जाता है।"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -44990,7 +45568,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "rituals": {
@@ -45000,6 +45578,12 @@
             "Set a water pot at the foot of an amla tree, place on it a golden image of Parashurama, and worship it",
             "Offer arghya and keep vigil",
             "Next day break the fast and give the image to your guru"
+          ],
+          "hi": [
+            "इस द्वादशी को उपवास रखें",
+            "आंवले के वृक्ष के नीचे जल कलश स्थापित करें, उस पर परशुराम की सोने की मूर्ति रखें, और उसकी पूजा करें",
+            "अर्घ्य अर्पित करें और जागरण करें",
+            "अगले दिन उपवास खोलें और अपने गुरु को मूर्ति दें"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -45021,7 +45605,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "dos": {
@@ -45050,6 +45634,11 @@
             "Water pot",
             "Image for worship",
             "Flowers, tulsi, sandal paste"
+          ],
+          "hi": [
+            "जल कलश",
+            "पूजा के लिए मूर्ति",
+            "फूल, तुलसी, चंदन का लेप"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -45071,7 +45660,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       }
     }
