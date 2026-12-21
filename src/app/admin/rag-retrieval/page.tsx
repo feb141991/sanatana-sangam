@@ -3,6 +3,7 @@ export const dynamic = "force-dynamic";
 import fs from "fs";
 import path from "path";
 import { createAdminClient } from "@/lib/supabase-admin";
+import { summarizeChatObservability, type ChatMonitoringEvent } from "@/lib/admin-ai-telemetry";
 import RagRetrievalClient, { type RetrievalEvent } from "./RagRetrievalClient";
 
 function readReportIfPresent(fileName: string): string | null {
@@ -19,24 +20,37 @@ export default async function RagRetrievalPage() {
   const adminSupabase = createAdminClient();
 
   let events: RetrievalEvent[] = [];
+  let chatEvents: ChatMonitoringEvent[] = [];
   try {
-    const { data } = await adminSupabase
-      .from("monitoring_events")
-      .select("timestamp, latency_ms, provider, context")
-      .eq("route", "ai/retrieval/pathshala_context")
-      .order("timestamp", { ascending: false })
-      .limit(500);
-    events = (data ?? []) as RetrievalEvent[];
+    const [{ data: retrievalData }, { data: chatData }] = await Promise.all([
+      adminSupabase
+        .from("monitoring_events")
+        .select("timestamp, latency_ms, provider, context")
+        .eq("route", "ai/retrieval/pathshala_context")
+        .order("timestamp", { ascending: false })
+        .limit(500),
+      adminSupabase
+        .from("monitoring_events")
+        .select("timestamp, latency_ms, provider, context")
+        .eq("route", "/api/ai/chat")
+        .order("timestamp", { ascending: false })
+        .limit(500),
+    ]);
+    events = (retrievalData ?? []) as RetrievalEvent[];
+    chatEvents = (chatData ?? []) as ChatMonitoringEvent[];
   } catch {
     events = [];
+    chatEvents = [];
   }
 
+  const chatObservability = summarizeChatObservability(chatEvents);
   const gitaReport = readReportIfPresent("gita_retrieval_comparison.md");
   const upanishadsReport = readReportIfPresent("upanishads_retrieval_comparison.md");
 
   return (
     <RagRetrievalClient
       events={events}
+      chatObservability={chatObservability}
       gitaReport={gitaReport}
       upanishadsReport={upanishadsReport}
     />

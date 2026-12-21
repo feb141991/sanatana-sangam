@@ -4,7 +4,6 @@ import { ArrowLeft, ArrowRight, Calendar, Compass, ShieldCheck, Sparkles, MapPin
 import { notFound } from 'next/navigation';
 import { findJournalEssay } from '@/config/journal';
 import { getEssaySlugsForFestival } from '@/config/journal-site-links';
-import { generateFestivalSeoCampaign } from '@/lib/ai/marketing-rag';
 import { AppStoreBadges } from '@/components/marketing/AppStoreBadges';
 import { BreadcrumbJsonLd, FestivalCityPageJsonLd } from '@/components/seo/JsonLd';
 import festivalRulesJson from '../../../../../../packages/dharma-rules/src/festivals/rules.json';
@@ -13,6 +12,9 @@ import {
   getFestivalCityFacts,
   resolveFestivalSeoCity,
 } from '@/lib/seo/festival-city-facts';
+import { buildFestivalCityFaq, festivalCityFaqJsonLd } from '@/lib/seo/festival-city-faq';
+import { buildFestivalCityCopy, festivalCityAbout } from '@/lib/seo/festival-city-copy';
+import { fitDocumentTitle } from '@/lib/seo/geo-extractors';
 
 export const revalidate = 86400;
 
@@ -47,14 +49,25 @@ export async function generateMetadata({
   const festName = rule ? rule.display_name : slug.replace(/-/g, ' ');
 
   const year = new Date().getFullYear();
-  const title = `${festName} ${year} in ${capitalizedCity}: Timings & Muhurta | Shoonaya`;
+  const copy = buildFestivalCityCopy({
+    festivalName: festName, cityName: capitalizedCity, year, festivalDate: null, timezone: resolvedCity.tz,
+  });
+  const shortCity = capitalizedCity.replace(/\s*\([^)]*\)/g, '').trim() || capitalizedCity;
+  const compactWithDate = `${festName} ${year} in ${shortCity}: Date & Sunrise`;
+  const compactInCity = `${festName} ${year} in ${shortCity}`;
+  const title =
+    fitDocumentTitle(compactWithDate).length <= 60
+      ? fitDocumentTitle(compactWithDate)
+      : fitDocumentTitle(compactInCity).length <= 60
+        ? fitDocumentTitle(compactInCity)
+        : compactInCity;
   const regionalAlias =
     slug === 'vaikunta-ekadashi'
       ? ' (also spelled Vaikunta Ekadasi)'
       : slug === 'kartik-purnima'
         ? ' (also observed as Karthika Pournami)'
         : '';
-  const description = `Canonical ${festName}${regionalAlias} ${year} timings for ${capitalizedCity}. Astronomical calculation (Drigganita), local sunrise rules, and puja windows on Shoonaya.`;
+  const description = `${copy.metaDescription}${regionalAlias ? ` ${festName}${regionalAlias}.` : ''}`;
 
   return {
     title,
@@ -89,23 +102,22 @@ export default async function FestivalCityPage({ params }: FestivalCityPageProps
     .map((essaySlug) => findJournalEssay(essaySlug))
     .filter((essay) => essay !== undefined);
 
-  const campaign = await generateFestivalSeoCampaign({
-    festivalSlug: slug,
-    city: capitalizedCity,
-    year,
-    locationFacts: {
-      festivalDate: facts.festivalDate,
-      festivalDateBasis: 'Shoonaya published calendar, Ujjain reference set; local date derivation is deferred',
-      timezone: facts.city.tz,
-      coordinates: formatCityCoordinates(facts.city),
-      sunrise: facts.panchang.sunrise,
-      sunset: facts.panchang.sunset,
-      tithi: facts.festivalDate ? `${facts.panchang.paksha} ${facts.panchang.tithi}` : '',
-      masa: facts.lunarMonth?.text ?? '',
-    },
+  const festivalName = rule ? rule.display_name : slug.replace(/-/g, ' ');
+  const copy = buildFestivalCityCopy({
+    festivalName, cityName: capitalizedCity, year, festivalDate: facts.festivalDate, timezone: facts.city.tz,
   });
+  const about = festivalCityAbout(slug);
 
   const canonicalUrl = `https://www.shoonaya.com/festivals/${slug}/${city.toLowerCase()}`;
+  const faq = buildFestivalCityFaq({
+    festivalName,
+    cityName: capitalizedCity,
+    year,
+    festivalDate: facts.festivalDate,
+    sunrise: facts.panchang.sunrise,
+    timezone: facts.city.tz,
+    coordinates: formatCityCoordinates(facts.city),
+  });
 
   return (
     <main className="min-h-screen bg-[var(--page-bg)] text-[var(--text-cream)]">
@@ -113,15 +125,15 @@ export default async function FestivalCityPage({ params }: FestivalCityPageProps
         items={[
           { name: 'Home', url: 'https://www.shoonaya.com' },
           { name: 'Festivals', url: 'https://www.shoonaya.com/festivals' },
-          { name: campaign.festivalName, url: `https://www.shoonaya.com/festivals/${slug}` },
+          { name: festivalName, url: `https://www.shoonaya.com/festivals/${slug}` },
           { name: capitalizedCity, url: canonicalUrl },
         ]}
       />
       <FestivalCityPageJsonLd
         url={canonicalUrl}
-        name={`${campaign.festivalName} ${year} in ${capitalizedCity}`}
-        description={`Astronomical horizon, local sunrise/sunset context, and shastric guidance for ${campaign.festivalName} in ${capitalizedCity}.`}
-        festivalName={campaign.festivalName}
+        name={`${festivalName} ${year} in ${capitalizedCity}`}
+        description={copy.jsonLdDescription}
+        festivalName={festivalName}
         city={{
           name: facts.city.name,
           lat: facts.city.lat,
@@ -133,7 +145,7 @@ export default async function FestivalCityPage({ params }: FestivalCityPageProps
       {/* Schema.org FAQ JSON-LD */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: campaign.jsonLdFaqSchema }}
+        dangerouslySetInnerHTML={{ __html: festivalCityFaqJsonLd(faq) }}
       />
 
       {/* Header & Breadcrumb */}
@@ -149,7 +161,7 @@ export default async function FestivalCityPage({ params }: FestivalCityPageProps
             </Link>
             <span>/</span>
             <span className="text-[var(--brand-primary-strong)] font-medium">
-              {campaign.festivalName} in {campaign.city}
+              {festivalName} in {capitalizedCity}
             </span>
           </div>
         </div>
@@ -161,23 +173,23 @@ export default async function FestivalCityPage({ params }: FestivalCityPageProps
           <div className="mx-auto max-w-3xl text-center">
             <div className="inline-flex items-center gap-2 rounded-full border border-[var(--brand-primary)]/30 bg-[var(--brand-primary-soft)] px-3.5 py-1 text-xs font-semibold text-[var(--brand-primary-strong)]">
               <MapPin className="size-3.5" />
-              <span>Location-Specific Astrometry ({campaign.city})</span>
+              <span>{copy.heroBadge}</span>
             </div>
 
             <h1 className="mt-6 font-display text-3xl font-bold tracking-tight sm:text-5xl text-[var(--text-cream)]">
-              {campaign.h1}
+              {copy.h1}
             </h1>
 
             <p className="mt-4 text-base leading-relaxed text-[var(--text-muted-warm)] sm:text-lg">
-              A location-specific observance date and daily Panchang context for devotees in {campaign.city}.
+              {copy.heroLine}
             </p>
 
             <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
               <Link
-                href={`/get?utm_source=seo&utm_medium=landing-hero&utm_campaign=${campaign.festivalSlug}-${campaign.city.toLowerCase()}`}
+                href={`/get?utm_source=seo&utm_medium=landing-hero&utm_campaign=${slug}-${city.toLowerCase()}`}
                 className="inline-flex items-center gap-2 rounded-full bg-[var(--brand-primary)] px-6 py-3 text-sm font-semibold text-[var(--bg-dark)] shadow-md hover:bg-[var(--brand-primary-hover)] transition-all card-lift"
               >
-                <span>Get Real-Time {campaign.festivalName} Alarms</span>
+                <span>{copy.ctaLabel}</span>
                 <ArrowRight className="size-4" />
               </Link>
             </div>
@@ -191,7 +203,7 @@ export default async function FestivalCityPage({ params }: FestivalCityPageProps
               </div>
               <div>
                 <h2 className="font-display text-xl font-bold text-[var(--text-cream)]">
-                  {campaign.festivalName} in {facts.city.name}
+                  {festivalName} in {facts.city.name}
                 </h2>
                 <p className="text-xs text-[var(--text-dim)]">
                   {facts.city.country} · {facts.city.tz} · {formatCityCoordinates(facts.city)}
@@ -200,8 +212,8 @@ export default async function FestivalCityPage({ params }: FestivalCityPageProps
             </div>
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
               <Fact label="Reference date" value={facts.festivalDate ?? 'No reference date available'} />
-              <Fact label="Local sunrise" value={facts.panchang.sunrise} />
-              <Fact label="Local sunset" value={facts.panchang.sunset} />
+              <Fact label={copy.sunriseLabel} value={facts.panchang.sunrise} />
+              <Fact label={copy.sunsetLabel} value={facts.panchang.sunset} />
               {facts.festivalDate ? (
                 <Fact label="Tithi at local noon" value={`${facts.panchang.paksha} ${facts.panchang.tithi}`} />
               ) : null}
@@ -228,10 +240,11 @@ export default async function FestivalCityPage({ params }: FestivalCityPageProps
                 Observance Overview
               </h2>
             </div>
-            <div
-              className="prose prose-invert max-w-none text-sm leading-relaxed text-[var(--text-muted-warm)] space-y-3"
-              dangerouslySetInnerHTML={{ __html: campaign.introHtml }}
-            />
+            <div className="text-sm leading-relaxed text-[var(--text-muted-warm)] space-y-3">
+              {copy.overview.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+            </div>
           </div>
 
           {/* Astronomical Precision Breakdown */}
@@ -242,7 +255,7 @@ export default async function FestivalCityPage({ params }: FestivalCityPageProps
               </div>
               <div>
                 <h2 className="font-display text-xl font-bold text-[var(--text-cream)]">
-                  Astronomical Timing & Horizon in {campaign.city}
+                  Astronomical Timing & Horizon in {capitalizedCity}
                 </h2>
                 <p className="text-xs text-[var(--text-dim)]">
                   Why universal instants create different civil dates
@@ -250,9 +263,7 @@ export default async function FestivalCityPage({ params }: FestivalCityPageProps
               </div>
             </div>
             <p className="text-sm leading-relaxed text-[var(--text-muted-warm)]">
-              {facts.festivalDate
-                ? `${campaign.astronomicalTimingExplanation} Shoonaya currently publishes the Ujjain reference date (${facts.festivalDate}) and shows the local astronomical context for ${facts.city.name}: sunrise ${facts.panchang.sunrise} and sunset ${facts.panchang.sunset} (${facts.city.tz}). Local civil-date derivation is deferred until stored astronomical instants are available.`
-                : `No reference date is published for ${campaign.festivalName} in ${year}. The page does not substitute a generic Indian date.`}
+              {copy.timingNote}
               {slug === 'vaikunta-ekadashi' && ' Also widely observed and searched as Vaikunta Ekadasi.'}
               {slug === 'kartik-purnima' && ' Also widely observed and searched as Karthika Pournami.'}
             </p>
@@ -273,37 +284,44 @@ export default async function FestivalCityPage({ params }: FestivalCityPageProps
             </div>
           </div>
 
-          {/* Classical Significance */}
-          <div className="rounded-2xl border border-[var(--card-border)] bg-[var(--card-bg)] p-6 sm:p-8 shadow-sm">
-            <div className="flex items-center gap-3 mb-4">
-              <div className="flex size-10 items-center justify-center rounded-xl bg-[var(--brand-primary-soft)] text-[var(--brand-primary-strong)]">
-                <ShieldCheck className="size-5" />
+          {/* Reviewed significance, verbatim; no section when the festival's text has not cleared review. */}
+          {about ? (
+            <div className="rounded-2xl border border-[var(--card-border)] bg-[var(--card-bg)] p-6 sm:p-8 shadow-sm">
+              <div className="flex items-center gap-3 mb-4">
+                <div className="flex size-10 items-center justify-center rounded-xl bg-[var(--brand-primary-soft)] text-[var(--brand-primary-strong)]">
+                  <ShieldCheck className="size-5" />
+                </div>
+                <h2 className="font-display text-xl font-bold text-[var(--text-cream)]">
+                  About {festivalName}
+                </h2>
               </div>
-              <h2 className="font-display text-xl font-bold text-[var(--text-cream)]">
-                Classical Shastric Foundations
-              </h2>
+              <p className="text-sm leading-relaxed text-[var(--text-muted-warm)]">{about.significance}</p>
+              <Link
+                href={about.href}
+                className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--brand-primary-strong)] underline underline-offset-4"
+              >
+                Read the full {festivalName} guide
+                <ArrowRight className="size-3.5" />
+              </Link>
             </div>
-            <p className="text-sm leading-relaxed text-[var(--text-muted-warm)]">
-              {campaign.classicalSignificance}
-            </p>
-          </div>
+          ) : null}
 
           {/* FAQ Accordion */}
           <div className="rounded-2xl border border-[var(--card-border)] bg-[var(--card-bg)] p-6 sm:p-8 shadow-sm">
             <h2 className="font-display text-xl font-bold text-[var(--text-cream)] mb-6">
-              Frequently Asked Questions ({campaign.festivalName} in {campaign.city})
+              Frequently Asked Questions ({festivalName} in {capitalizedCity})
             </h2>
             <div className="space-y-4">
-              {campaign.faqItems.map((faq, index) => (
+              {faq.map((item, index) => (
                 <div
                   key={index}
                   className="rounded-xl border border-[var(--card-border)] bg-[var(--page-bg)]/50 p-4 transition-all"
                 >
                   <h3 className="font-semibold text-sm text-[var(--text-cream)]">
-                    {faq.question}
+                    {item.question}
                   </h3>
                   <p className="mt-2 text-xs leading-relaxed text-[var(--text-muted-warm)]">
-                    {faq.answer}
+                    {item.answer}
                   </p>
                 </div>
               ))}
@@ -321,7 +339,7 @@ export default async function FestivalCityPage({ params }: FestivalCityPageProps
             </h3>
 
             <p className="mx-auto mt-2 max-w-xl text-sm leading-relaxed text-[var(--text-muted-warm)]">
-              Get exact horizon-verified alarms for {campaign.festivalName}, Brahma Muhurta, and Choghadiya in {campaign.city}. Completely ad-free and grounded in classical Shastras.
+              {copy.appLine}
             </p>
 
             <div className="mt-6 flex flex-wrap items-center justify-center gap-4">
@@ -337,7 +355,7 @@ export default async function FestivalCityPage({ params }: FestivalCityPageProps
               From the Shoonaya Journal
             </p>
             <h2 id="journal-heading" className="mt-1 font-display text-2xl font-bold text-[var(--text-cream)]">
-              Read more about {campaign.festivalName}
+              Read more about {festivalName}
             </h2>
             <ul className="mt-6 space-y-4">
               {journalEssays.map((essay) => (

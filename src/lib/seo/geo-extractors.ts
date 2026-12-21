@@ -1,3 +1,4 @@
+import { festivalQuestionsFor } from '@/config/festival-questions';
 import type { GeoModel, GeoQA, GeoFact } from './geo-model';
 import { JOURNAL_SEARCH_TITLES } from '@/config/journal-search-titles';
 import type { VratData } from '@/lib/vrat-data';
@@ -357,6 +358,11 @@ export function extractFestivalGeo(festival: FestivalContent): GeoModel {
     });
   }
 
+  // Specific questions first; a generic question whose answer repeats one of them is dropped.
+  const specific = festivalQuestionsFor(festival);
+  const specificAnswers = new Set(specific.map((item) => item.answer));
+  const allQa = [...specific, ...qa.filter((item) => !specificAnswers.has(item.answer))];
+
   const sourceNames = [...festival.significance.sourceRefs, ...festival.rituals.sourceRefs]
     .map(source => source.sourceName)
     .filter((sourceName, index, all) => all.indexOf(sourceName) === index);
@@ -368,7 +374,7 @@ export function extractFestivalGeo(festival: FestivalContent): GeoModel {
       ? sourceNames.join('; ')
       : `Shoonaya reviewed editorial for the ${festival.tradition} tradition`,
     facts,
-    qa,
+    qa: allQa,
     relatedLinks: [],
     canonicalUrl: `https://www.shoonaya.com/festival/${festival.definitionKey}`,
   };
@@ -487,4 +493,20 @@ export function journalDocumentTitle(title: string, slug?: string): string {
   const searchTitle = (slug && JOURNAL_SEARCH_TITLES[slug]) || title;
   const withBrand = `${searchTitle}${JOURNAL_TITLE_BRAND_SUFFIX}`;
   return withBrand.length <= JOURNAL_TITLE_MAX_LENGTH ? withBrand : searchTitle;
+}
+
+/** Keeps document `<title>` concise for Google results without exceeding 60 characters when adding the brand suffix. */
+export function fitDocumentTitle(title: string, maxLength = JOURNAL_TITLE_MAX_LENGTH): string {
+  const withBrand = `${title}${JOURNAL_TITLE_BRAND_SUFFIX}`;
+  return withBrand.length <= maxLength ? withBrand : title;
+}
+
+/** Trims a meta description on a word boundary so search snippets never cut mid-word. */
+export function trimMetaDescription(text: string, maxLength = 158): string {
+  const clean = text.replace(/\s+/g, ' ').trim();
+  if (clean.length <= maxLength) return clean;
+  const slice = clean.slice(0, maxLength - 1);
+  const lastSpace = slice.lastIndexOf(' ');
+  const trimmed = (lastSpace > maxLength * 0.6 ? slice.slice(0, lastSpace) : slice).replace(/[,;:\-–—]+$/, '').trim();
+  return `${trimmed}…`;
 }

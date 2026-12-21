@@ -6,8 +6,16 @@ import KathaReaderClient from './KathaReaderClient';
 import type { Metadata } from 'next';
 import { GeoArticleJsonLd, BreadcrumbJsonLd } from '@/components/seo/JsonLd';
 import { INDEXABLE_ROBOTS } from '@/lib/seo/robots-meta';
-import { extractKathaGeo } from '@/lib/seo/geo-extractors';
+import { extractKathaGeo, fitDocumentTitle, trimMetaDescription } from '@/lib/seo/geo-extractors';
 import { publicPanchatantraUrlForKathaId } from '@/lib/panchatantra-public';
+
+const KATHA_SEARCH_META: Readonly<Record<string, { title: string; description: string }>> = {
+  'katha-sikh-mai-bhago': {
+    title: 'Mai Bhago (Mata Bhag Kaur): Battle of Muktsar | Shoonaya',
+    description:
+      'Read the Sakhi of Mai Bhago (Mata Bhag Kaur), who rallied the 40 Majha Sikhs (Chali Mukte) back to Guru Gobind Singh Ji at the Battle of Muktsar.',
+  },
+};
 
 interface Props {
   params: Promise<{ id: string }>;
@@ -20,7 +28,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   
   if (!katha) return { title: 'Katha | Shoonaya' };
 
-  const description = `${katha.preview} Read the complete story, meaning and spiritual significance.`.slice(0, 160);
+  const customMeta = KATHA_SEARCH_META[canonicalId];
+  const documentTitle = customMeta?.title ?? fitDocumentTitle(`${katha.title} — Story & Meaning`);
+  const description = trimMetaDescription(
+    customMeta?.description ??
+      `${katha.preview} Read the complete story, meaning and spiritual significance.`,
+  );
   
   const ogImageUrl = `https://www.shoonaya.com/api/og/wisdom?type=katha&id=${canonicalId}`;
   const canonicalUrl =
@@ -28,11 +41,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     `https://www.shoonaya.com/bhakti/katha/${canonicalId}`;
 
   return {
-    title: `${katha.title} — Story & Meaning | Shoonaya`,
+    title: documentTitle,
     description,
     robots: INDEXABLE_ROBOTS,
     openGraph: {
-      title: `${katha.title}: Story & Meaning`,
+      title: documentTitle,
       description,
       type: 'article',
       url: canonicalUrl,
@@ -47,7 +60,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     },
     twitter: {
       card: 'summary_large_image',
-      title: `${katha.title}: Story & Meaning`,
+      title: documentTitle,
       description,
       images: [ogImageUrl],
     },

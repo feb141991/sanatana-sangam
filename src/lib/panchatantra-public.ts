@@ -31,9 +31,9 @@ export const PANCHATANTRA_HUB_PATH = '/stories/panchatantra';
 export const SITE_ORIGIN = 'https://www.shoonaya.com';
 
 /**
- * Listed on the founder's instructions (14 name-clean stories on 2026-11-03 + 64 clean
- * titles approved on 2026-12-11). The remaining 20 stories (7 brand/SafeSearch-sensitive
- * and 13 recently renamed) stay held.
+ * Listed on the founder's instructions (14 name-clean stories on 2026-11-03 + 62 clean
+ * source-aligned titles approved on 2026-12-11/14). The remaining 22 stories (7 brand/SafeSearch-sensitive,
+ * 13 recently renamed, and 2 with unverified invented names) stay held.
  */
 export const PUBLIC_PANCHATANTRA_IDS = [
   'panchatantra-crane-and-crab',
@@ -57,7 +57,6 @@ export const PUBLIC_PANCHATANTRA_IDS = [
   'panchatantra-crows-and-cobra',
   'panchatantra-talkative-tortoise',
   'panchatantra-mongoose-and-child',
-  'panchatantra-foolish-friend-monkey',
   'panchatantra-two-fish-and-frog',
   'panchatantra-bird-with-two-heads',
   'panchatantra-merchant-and-iron-balance',
@@ -68,7 +67,6 @@ export const PUBLIC_PANCHATANTRA_IDS = [
   'panchatantra-greedy-jackal',
   'panchatantra-heron-and-fish',
   'panchatantra-sparrow-and-elephant',
-  'panchatantra-king-and-minister',
   'panchatantra-owl-and-crows',
   'panchatantra-moon-lake-rabbits',
   'panchatantra-weaver-as-vishnu',
@@ -553,13 +551,15 @@ export function findPublicPanchatantraStory(slug: string): PublicPanchatantraSto
 /** Resolves a deterministic daily story rotating across all published public stories. */
 export function getStoryOfTheDay(date: Date = new Date()): PublicPanchatantraStory {
   const stories = listPublicPanchatantraStories();
+  const illustrated = stories.filter((s) => s.scenes.length > 0);
+  const pool = illustrated.length > 0 ? illustrated : stories;
   const dayOfYear = Math.floor(
     (Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) -
       Date.UTC(date.getFullYear(), 0, 0)) /
       (24 * 60 * 60 * 1000),
   );
-  const index = Math.abs(dayOfYear) % (stories.length || 1);
-  return stories[index] || stories[0];
+  const index = Math.abs(dayOfYear) % (pool.length || 1);
+  return pool[index] || pool[0];
 }
 
 const PUBLIC_PANCHATANTRA_ID_SET = new Set<string>(PUBLIC_PANCHATANTRA_IDS);

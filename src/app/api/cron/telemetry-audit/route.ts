@@ -103,12 +103,12 @@ export async function GET(request: Request) {
     // past rows -- there are none to exclude.
     const { data: monEvents, error: monErr } = await supabase
       .from('monitoring_events')
-      .select('severity, domain, route, error_code, error_message, timestamp')
+      .select('severity, domain, route, error_code, error_message, latency_ms, timestamp')
       .gt('timestamp', sinceIso)
-      .in('severity', ['P0', 'P1'])
+      .in('severity', ['P0', 'P1', 'P2'])
       .neq('route', '/api/cron/telemetry-audit')
       .order('timestamp', { ascending: false })
-      .limit(50);
+      .limit(200);
 
     const dbErr = apiErr || clientErr || monErr;
     if (dbErr) {
@@ -141,14 +141,33 @@ export async function GET(request: Request) {
 
     const staleChunkCount = allClientErrors.filter(isStaleDeployChunkError).length;
     const clientCrashes = allClientErrors.filter((e) => !isStaleDeployChunkError(e));
-    const criticalMonEvents = monEvents || [];
+    const allMonEvents = monEvents || [];
+    const criticalMonEvents = allMonEvents.filter((e) => e.severity === 'P0' || e.severity === 'P1');
+    const rateLimitSlowEvents = allMonEvents.filter(
+      (e) => e.severity === 'P2' && e.route === 'rpc:check_and_increment_rate_limit'
+    );
+    const rateLimitTotalMs = rateLimitSlowEvents.reduce(
+      (sum, e) => sum + (typeof e.latency_ms === 'number' ? e.latency_ms : 0),
+      0
+    );
+    const rateLimitAvgMs = rateLimitSlowEvents.length > 0 ? Math.round(rateLimitTotalMs / rateLimitSlowEvents.length) : 0;
+    // Alert when >= 20 slow/error events occur AND either avg latency exceeds +50% over 174ms baseline (>= 260ms)
+    // or total slow DB time in the window reaches >= 10s.
+    const rateLimitDegraded =
+      rateLimitSlowEvents.length >= 20 && (rateLimitAvgMs >= 260 || rateLimitTotalMs >= 10_000);
+    const rateLimitAlertSeverity: 'P1' | 'P2' | null = rateLimitDegraded
+      ? rateLimitAvgMs >= 500 || rateLimitSlowEvents.length >= 100
+        ? 'P1'
+        : 'P2'
+      : null;
 
     // Categorize server errors (HTTP 5xx) vs client 4xx
     const serverErrors = nativeFailures.filter(
       (e) => (typeof e.final_status === 'number' && e.final_status >= 500) || e.outcome === 'network_timeout'
     );
 
-    const hasCriticalIncidents = serverErrors.length > 0 || clientCrashes.length > 0 || criticalMonEvents.length > 0;
+    const hasCriticalIncidents =
+      serverErrors.length > 0 || clientCrashes.length > 0 || criticalMonEvents.length > 0 || rateLimitDegraded;
 
     let alertDispatched = false;
 
@@ -187,10 +206,21 @@ export async function GET(request: Request) {
         errorHighlights.push(`⚠️ *Critical Operational Events:*\n${topMon}`);
       }
 
-      const severity: 'P0' | 'P1' = serverErrors.length > 0 ? 'P0' : 'P1';
+      if (rateLimitDegraded) {
+        errorHighlights.push(
+          `🐢 *Rate-Limit RPC Degraded (\`check_and_increment_rate_limit\`):*\n• ${rateLimitSlowEvents.length} slow/error calls in ${hours}h (${rateLimitAvgMs}ms avg, ${Math.round(rateLimitTotalMs)}ms total)`
+        );
+      }
+
+      const severity: 'P0' | 'P1' | 'P2' =
+        serverErrors.length > 0
+          ? 'P0'
+          : clientCrashes.length > 0 || criticalMonEvents.length > 0 || rateLimitAlertSeverity === 'P1'
+            ? 'P1'
+            : 'P2';
 
       alertDispatched = await postSlackOperationalAlert({
-        title: `Telemetry Audit: ${severity === 'P0' ? 'Critical Outages / Errors' : 'Operational Issues'} Detected`,
+        title: `Telemetry Audit: ${severity === 'P0' ? 'Critical Outages / Errors' : severity === 'P1' ? 'Operational Issues' : 'Performance Degradation'} Detected`,
         desc: errorHighlights.join('\n\n'),
         severity,
         domain: 'monitoring',

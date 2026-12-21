@@ -105,17 +105,52 @@ export function selectPublishedFestivalDate(
   return dates.size === 1 ? [...dates][0] : null;
 }
 
-async function fetchPublishedFestivalDate(festivalSlug: string, year: number): Promise<string | null> {
+const PUBLISHED_OCCURRENCE_COLUMNS = [
+  'id',
+  'date',
+  'occurrence_date',
+  'year',
+  'publication_status',
+  'calendar_profile',
+  'computed_timezone',
+  'computed_latitude',
+  'computed_longitude',
+  'spiritual_tradition',
+  'variant_key',
+  'is_primary_variant',
+  'manual_date_override',
+  'final_date_source',
+  'calculated_by',
+  'review_status',
+  'verification_status',
+  'audit_status',
+  'source_provenance',
+  'source_refs',
+  'diagnostics',
+].join(',');
+
+export async function fetchPublishedFestivalDate(festivalSlug: string, year: number): Promise<string | null> {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
   if (!url || !anonKey) throw new Error('Supabase is not configured for festival city pages.');
   const supabase = createClient(url, anonKey, {
     auth: { autoRefreshToken: false, persistSession: false, detectSessionInUrl: false },
   });
+
+  // Two-step lookup avoids PostgREST INNER JOIN LATERAL scanning observance_occurrences
+  // before filtering definition slug, allowing exact equality-first index narrowing.
+  const { data: defRow, error: defError } = await supabase
+    .from('observance_definitions')
+    .select('id, slug, tradition, verification_type')
+    .eq('slug', festivalSlug)
+    .maybeSingle();
+  if (defError) throw new Error('Published festival dates are unavailable.');
+  if (!defRow) return null;
+
   const { data, error } = await supabase
     .from('observance_occurrences')
-    .select('*, observance_definitions!inner(*)')
-    .eq('observance_definitions.slug', festivalSlug)
+    .select(PUBLISHED_OCCURRENCE_COLUMNS)
+    .eq('definition_id', defRow.id)
     .eq('publication_status', 'published')
     .eq('calendar_profile', PUBLISHED_REFERENCE_PROFILE)
     .gte('computed_latitude', FESTIVAL_DATE_LOCATION.lat - COORDINATE_TOLERANCE)
@@ -127,8 +162,20 @@ async function fetchPublishedFestivalDate(festivalSlug: string, year: number): P
     .limit(500);
   // A failed read is not "no published date" (AGENTS.md section 18): throw, so nothing is cached.
   if (error) throw new Error('Published festival dates are unavailable.');
-  return selectPublishedFestivalDate((data ?? []) as PublishedOccurrenceRow[], festivalSlug, year);
+
+  const joinedRows = ((data ?? []) as unknown as Array<Record<string, unknown>>).map((row) => ({
+    ...row,
+    observance_definitions: defRow,
+  })) as unknown as PublishedOccurrenceRow[];
+
+  return selectPublishedFestivalDate(joinedRows, festivalSlug, year);
 }
+
+export const getCachedPublishedFestivalDate = unstable_cache(
+  async (festivalSlug: string, year: number) => fetchPublishedFestivalDate(festivalSlug, year),
+  ['published-festival-date-v1'],
+  { revalidate: 86_400 },
+);
 
 /** City facts around a festival date that was already published; never derives the date. */
 export function computeFestivalCityFacts(
@@ -154,9 +201,9 @@ export function computeFestivalCityFacts(
 const getCachedFestivalCityFacts = unstable_cache(
   async (festivalSlug: string, citySlug: string, year: number) => {
     if (!resolveFestivalSeoCity(citySlug)) return null;
-    return computeFestivalCityFacts(citySlug, year, await fetchPublishedFestivalDate(festivalSlug, year));
+    return computeFestivalCityFacts(citySlug, year, await getCachedPublishedFestivalDate(festivalSlug, year));
   },
-  ['festival-city-facts-v3'],
+  ['festival-city-facts-v4'],
   { revalidate: 86_400 },
 );
 

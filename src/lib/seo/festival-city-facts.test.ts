@@ -166,8 +166,11 @@ describe('published festival date on city pages', () => {
     expect(selectPublishedFestivalDate([row('2026-11-09', { manual_date_override: '2026-11-08', is_primary_variant: true })], 'diwali', 2026)).toBe('2026-11-08');
   });
 
-  it('never computes a date of its own', () => {
+  it('never computes a date of its own and avoids LATERAL wildcard joins', () => {
     const source = readFileSync(new URL('./festival-city-facts.ts', import.meta.url), 'utf8');
     expect(source).not.toMatch(/calculateObservancesForYear/);
+    expect(source).not.toContain('observance_definitions!inner');
+    expect(source).not.toContain(".select('*')");
+    expect(source).toContain("['published-festival-date-v1']");
   });
 });

@@ -80,3 +80,15 @@ In accordance with Shoonaya Rule 3 (Spiritual Content Integrity), all 25 Ekadash
    - Every Ekadashi story is calibrated to strictly >= 500 words (507–555 words) with exact chapter/verse citations and authentic Sanskrit shlokas, certified in `docs/content-reviews/festival-stories-critical-apparatus-concordance.md`.
 
 
+
+## Amendment, 2026-12-16 (wording approved by the founder)
+
+Unsupported claims removed; no new religious claim added.
+
+- `ekadashi` significance, English: removed the sentence saying "scientific and ayurvedic wisdom" affirms that the fast rebalances bodily bio-rhythms with the Moon's "gravitational phases".
+- `ekadashi` significance, Hindi: removed the sentence saying that, according to Ayurveda, the fortnightly fast detoxifies the body and gives health and long life.
+- `vaikunta-ekadashi` don'ts, English: "rice harbors papal sins on Ekadashi" replaced by "Do not eat rice or other grains on this day".
+- Ekadashi story (`src/lib/festival-stories.ts`): removed two sentences on the Moon's pull on bodily fluids and on fasting purifying the blood.
+
+Guard: `src/lib/__tests__/festival-unsupported-science.test.ts`.
+Not changed and not verified: the story's statement, credited to the Padma Purana, that Papa-Purusha takes shelter in food grains on Ekadashi.

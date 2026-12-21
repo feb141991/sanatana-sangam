@@ -8,6 +8,8 @@ import type { SacredText } from './types';
  * Katha, Prashna, Mundaka, Mandukya, Taittiriya, Aitareya, Chandogya,
  * Brihadaranyaka, Shvetashvatara), Chanakya Niti, and classical Subhashitas.
  * Orthography: Canonical Devanagari Sanskrit + IAST transliteration + English meaning
+ * Bhagavad Gita English: Annie Besant's public-domain translation (as in src/lib/gita-full-data.ts). 57 entries
+ * carried Prabhupada's copyrighted wording until 2026-12-13 and were replaced; a test keeps them in step.
  * -----------------------------------------------------------------------------
  */
 
@@ -17,7 +19,7 @@ export const HINDU_SHLOKAS: SacredText[] = [
     tradition: 'hindu',
     original: "कर्मण्येवाधिकारस्ते मा फलेषु कदाचन।\\nमा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि॥",
     transliteration: "Karmaṇyevādhikāraste mā phaleṣu kadācana,\\nmā karmaphalaheturbhūr mā te saṅgo'stvakarmaṇi.",
-    meaning: "You have a right to perform your prescribed duties, but you are not entitled to the fruits of your actions. Never consider yourself the cause of the results of your activities, and never be attached to not doing your duty.",
+    meaning: "Thy business is with the action only, never with its fruits; so let not the fruit of action be thy motive, nor be thou to inaction attached.",
     meaning_hi: "तुम्हारा कर्म करने में ही अधिकार है, फलों में कभी नहीं। स्वयं को कर्मों के फल का कारण मत मानो, और कर्म न करने में भी आसक्ति न रखो।",
     source: "Bhagavad Gita 2.47",
   },
@@ -26,7 +28,7 @@ export const HINDU_SHLOKAS: SacredText[] = [
     tradition: 'hindu',
     original: "योगस्थः कुरु कर्माणि सङ्गं त्यक्त्वा धनञ्जय।\\nसिद्ध्यसिद्ध्योः समो भूत्वा समत्वं योग उच्यते॥",
     transliteration: "Yogasthaḥ kuru karmāṇi saṅgaṃ tyaktvā dhanañjaya,\\nsiddhyasiddhyoḥ samo bhūtvā samatvaṃ yoga ucyate.",
-    meaning: "Be steadfast in yoga, O Arjuna. Perform your duty and abandon all attachment to success or failure. Such equanimity is called yoga.",
+    meaning: "Perform action, O Dhananjaya, dwelling in union with the divine, renouncing attachments and balanced evenly in success and failure: equilibrium is called yoga.",
     meaning_hi: "हे अर्जुन, योग में स्थित होकर कर्म करो, सफलता या विफलता की आसक्ति को त्याग कर। यह समभाव ही योग कहलाता है।",
     source: "Bhagavad Gita 2.48",
   },
@@ -35,7 +37,7 @@ export const HINDU_SHLOKAS: SacredText[] = [
     tradition: 'hindu',
     original: "श्रद्धावान्लभते ज्ञानं तत्परः संयतेन्द्रियः।\\nज्ञानं लब्ध्वा परां शान्तिमचिरेणाधिगच्छति॥",
     transliteration: "Śraddhāvān labhate jñānaṃ tatparaḥ saṃyatendriyaḥ,\\njñānaṃ labdhvā parāṃ śāntim acireṇādhigacchati.",
-    meaning: "A faithful man who is dedicated to transcendental knowledge and who subdues his senses is eligible to achieve such knowledge, and having achieved it, he quickly attains the supreme spiritual peace.",
+    meaning: "The man who is full of faith obtaineth wisdom, and he also who hath mastery over his senses; and, having obtained wisdom, he goeth swiftly to the supreme Peace.",
     meaning_hi: "श्रद्धावान व्यक्ति जो ज्ञान के प्रति समर्पित है और अपनी इंद्रियों को वश में रखता है, वह ज्ञान प्राप्त करता है और शीघ्र ही परम शांति को प्राप्त होता है।",
     source: "Bhagavad Gita 4.39",
   },
@@ -44,7 +46,7 @@ export const HINDU_SHLOKAS: SacredText[] = [
     tradition: 'hindu',
     original: "सर्वधर्मान्परित्यज्य मामेकं शरणं व्रज।\\nअहं त्वां सर्वपापेभ्यो मोक्षयिष्यामि मा शुचः॥",
     transliteration: "Sarvadharmān parityajya mām ekaṃ śaraṇaṃ vraja,\\nahaṃ tvāṃ sarvapāpebhyo mokṣayiṣyāmi mā śucaḥ.",
-    meaning: "Abandon all varieties of religion and just surrender unto Me. I shall deliver you from all sinful reactions. Do not fear.",
+    meaning: "Abandoning all duties come unto Me alone for shelter; sorrow not, I will liberate thee from all sins.",
     meaning_hi: "सभी प्रकार के धर्मों का परित्याग करो और केवल मेरी शरण में आओ। मैं तुम्हें सभी पापों से मुक्त कर दूंगा। डरो मत।",
     source: "Bhagavad Gita 18.66",
   },
@@ -373,7 +375,7 @@ export const HINDU_SHLOKAS: SacredText[] = [
     tradition: 'hindu',
     original: "न जायते म्रियते वा कदाचिन्\\nनायं भूत्वा भविता वा न भूयः।\\nअजो नित्यः शाश्वतोऽयं पुराणो\\nन हन्यते हन्यमाने शरीरे॥",
     transliteration: "Na jāyate mriyate vā kadācin\\nnāyaṃ bhūtvā bhavitā vā na bhūyaḥ,\\najo nityaḥ śāśvato'yaṃ purāṇo\\nna hanyate hanyamāne śarīre.",
-    meaning: "The soul is never born nor does it ever die. It has not come into being, does not come into being, and will not come into being. It is unborn, eternal, ever-existing, and primeval. It is not slain when the body is slain.",
+    meaning: "He is not born, nor doth he die; nor having been, ceaseth he any more to be; unborn, perpetual, eternal and ancient, he is not slain when the body is slaughtered.",
     source: "Bhagavad Gita 2.20",
   },
   {
@@ -381,7 +383,7 @@ export const HINDU_SHLOKAS: SacredText[] = [
     tradition: 'hindu',
     original: "यदा यदा हि धर्मस्य ग्लानिर्भवति भारत।\\nअभ्युत्थानमधर्मस्य तदात्मानं सृजाम्यहम्॥",
     transliteration: "Yadā yadā hi dharmasya glānirbhavati bhārata,\\nabhyutthānam adharmasya tadātmānaṃ sṛjāmyaham.",
-    meaning: "Whenever and wherever there is a decline in righteousness and a rise in unrighteousness, at that time I manifest myself.",
+    meaning: "Whenever there is decay of righteousness, O Bhârata, and there is exaltation of unrighteousness, then I Myself come forth;",
     source: "Bhagavad Gita 4.7",
   },
   {
@@ -389,7 +391,7 @@ export const HINDU_SHLOKAS: SacredText[] = [
     tradition: 'hindu',
     original: "परित्राणाय साधूनां विनाशाय च दुष्कृताम्।\\nधर्मसंस्थापनार्थाय सम्भवामि युगे युगे॥",
     transliteration: "Paritrāṇāya sādhūnāṃ vināśāya ca duṣkṛtām,\\ndharmasaṃsthāpanārthāya sambhavāmi yuge yuge.",
-    meaning: "To deliver the pious and to annihilate the miscreants, as well as to reestablish the principles of religion, I advent myself millennium after millennium.",
+    meaning: "For the protection of the good, for the destruction of evil-doers, for the sake of firmly establishing righteousness, I am born from age to age.",
     source: "Bhagavad Gita 4.8",
   },
   {
@@ -421,7 +423,7 @@ export const HINDU_SHLOKAS: SacredText[] = [
     tradition: 'hindu',
     original: "मनुष्याणां सहस्रेषु कश्चिद्यतति सिद्धये।\\nयततामपि सिद्धानां कश्चिन्मां वेत्ति तत्त्वतः॥",
     transliteration: "Manuṣyāṇāṃ sahasreṣu kaścid yatati siddhaye,\\nyatatām api siddhānāṃ kaścin māṃ vetti tattvataḥ.",
-    meaning: "Among thousands of men, one perhaps strives for perfection; among those who strive and attain perfection, one perhaps knows Me in truth.",
+    meaning: "Among thousands of men scarce one striveth for perfection; of the successful strivers scarce one knoweth Me in essence.",
     source: "Bhagavad Gita 7.3",
   },
   {
@@ -429,7 +431,7 @@ export const HINDU_SHLOKAS: SacredText[] = [
     tradition: 'hindu',
     original: "अनित्यमसुखं लोकमिमं प्राप्य भजस्व माम्।",
     transliteration: "Anityam asukhaṃ lokam imaṃ prāpya bhajasva mām.",
-    meaning: "Having come to this world which is impermanent and a source of misery, worship Me.",
+    meaning: "How much rather then holy Brâhmanas and devoted royal saints; having obtained this transient joyless world, worship thou Me.",
     source: "Bhagavad Gita 9.33",
   },
   {
@@ -437,7 +439,7 @@ export const HINDU_SHLOKAS: SacredText[] = [
     tradition: 'hindu',
     original: "मन्मना भव मद्भक्तो मद्याजी मां नमस्कुरु।\\nमामेवैष्यसि सत्यं ते प्रतिजाने प्रियोऽसि मे॥",
     transliteration: "Manmanā bhava madbhakto madyājī māṃ namaskuru,\\nmām evaiṣyasi satyaṃ te pratijāne priyo'si me.",
-    meaning: "Always think of Me, become My devotee, worship Me and offer your homage to Me. Thus you will come to Me without fail. I promise you this because you are My very dear friend.",
+    meaning: "Merge thy mind in Me, be my devotee, sacrifice to Me, prostrate thyself before Me, thou shalt come even to Me. I pledge thee My troth; thou art dear to Me.",
     source: "Bhagavad Gita 18.65",
   },
   {
@@ -445,7 +447,7 @@ export const HINDU_SHLOKAS: SacredText[] = [
     tradition: 'hindu',
     original: "अहं वैश्वानरो भूत्वा प्राणिनां देहमाश्रितः।\\nप्राणापानसमायुक्तः पचाम्यन्नं चतुर्विधम्॥",
     transliteration: "Ahaṃ vaiśvānaro bhūtvā prāṇināṃ dehamāśritaḥ,\\nprāṇāpānasamāyuktaḥ pacāmy annaṃ caturvidham.",
-    meaning: "I am the fire of digestion in every living body, and I am the air of life. I digest the four kinds of food.",
+    meaning: "I, having become the Fire of Life, take possession of the bodies of breathing things, and united with the life-breaths, I digest the four kinds of food.",
     source: "Bhagavad Gita 15.14",
   },
   {
@@ -453,7 +455,7 @@ export const HINDU_SHLOKAS: SacredText[] = [
     tradition: 'hindu',
     original: "सर्वस्य चाहं हृदि सन्निविष्टो\\nमत्तः स्मृतिर्ज्ञानमपोहनं च।",
     transliteration: "Sarvasya cāhaṃ hṛdi sanniviṣṭo\\nmattaḥ smṛtir jñānam apohanaṃ ca.",
-    meaning: "I am seated in everyone's heart, and from Me come remembrance, knowledge, and forgetfulness.",
+    meaning: "And I am seated in the hearts of all, and from Me memory and wisdom and their absence. And that which is to be known in all the Vedas am I; and I indeed the Veda-knower and the author of the Vedanta.",
     source: "Bhagavad Gita 15.15",
   },
   {
@@ -461,7 +463,7 @@ export const HINDU_SHLOKAS: SacredText[] = [
     tradition: 'hindu',
     original: "ईश्वरः सर्वभूतानां हृद्देशेऽर्जुन तिष्ठति।\\nभ्रामयन्सर्वभूतानि यन्त्रारूढानि मायया॥",
     transliteration: "Īśvaraḥ sarvabhūtānāṃ hṛddeśe'rjuna tiṣṭhati,\\nbhrāmayan sarvabhūtāni yantrārūḍhāni māyayā.",
-    meaning: "The Supreme Lord is situated in everyone's heart, O Arjuna, and is directing the wanderings of all living entities, who are seated as on a machine, made of the material energy.",
+    meaning: "The Lord dwelleth in the hearts of all beings, O Arjuna, by His illusive Power causing all beings to revolve, as though mounted on a potter's wheel.",
     source: "Bhagavad Gita 18.61",
   },
   {
@@ -469,7 +471,7 @@ export const HINDU_SHLOKAS: SacredText[] = [
     tradition: 'hindu',
     original: "यं लब्ध्वा चापरं लाभं मन्यते नाधिकं ततः।\\nयस्मिन्स्थितो न दुःखेन गुरुणापि विचाल्यते॥",
     transliteration: "Yaṃ labdhvā cāparaṃ lābhaṃ manyate nādhikaṃ tataḥ,\\nyasmin sthito na duḥkhena guruṇāpi vicālyate.",
-    meaning: "Upon gaining which one thinks there is no greater gain, and being situated in which one is not shaken even by the greatest difficulty.",
+    meaning: "Which, having obtained, he thinketh there is no greater gain beyond it; wherein, established, he is not shaken even by heavy sorrow;",
     source: "Bhagavad Gita 6.22",
   },
   {
@@ -477,7 +479,7 @@ export const HINDU_SHLOKAS: SacredText[] = [
     tradition: 'hindu',
     original: "यो न हृष्यति न द्वेष्टि न शोचति न काङ्क्षति।\\nशुभाशुभपरित्यागी भक्तिमान्यः स मे प्रियः॥",
     transliteration: "Yo na hṛṣyati na dveṣṭi na śocati na kāṅkṣati,\\nśubhāśubhaparityāgī bhaktimān yaḥ sa me priyaḥ.",
-    meaning: "One who neither rejoices nor grieves, who neither laments nor desires, and who renounces both auspicious and inauspicious things — such a devotee is very dear to Me.",
+    meaning: "He who neither loveth nor hateth, nor grieveth, nor desireth, renouncing good and evil, full of devotion, he is dear to Me.",
     source: "Bhagavad Gita 12.17",
   },
   {
@@ -485,7 +487,7 @@ export const HINDU_SHLOKAS: SacredText[] = [
     tradition: 'hindu',
     original: "सुखदुःखे समे कृत्वा लाभालाभौ जयाजयौ।\\nततो युद्धाय युज्यस्व नैवं पापमवाप्स्यसि॥",
     transliteration: "Sukhaduḥkhe same kṛtvā lābhālābhau jayājayau,\\ntato yuddhāya yujyasva naivaṃ pāpamavāpsyasi.",
-    meaning: "Do thou fight for the sake of fighting, without considering happiness or distress, loss or gain, victory or defeat — and by so doing you shall never incur sin.",
+    meaning: "Taking as equal pleasure and pain, gain and loss, victory and defeat, gird thee for the battle; thus thou shalt not incur sin.",
     source: "Bhagavad Gita 2.38",
   },
   {
@@ -493,7 +495,7 @@ export const HINDU_SHLOKAS: SacredText[] = [
     tradition: 'hindu',
     original: "बहूनां जन्मनामन्ते ज्ञानवान्मां प्रपद्यते।\\nवासुदेवः सर्वमिति स महात्मा सुदुर्लभः॥",
     transliteration: "Bahūnāṃ janmanām ante jñānavān māṃ prapadyate,\\nvāsudevaḥ sarvam iti sa mahātmā sudurlabhaḥ.",
-    meaning: "After many births and deaths, he who is actually in knowledge surrenders unto Me, knowing Me to be the cause of all causes and all that is. Such a great soul is very rare.",
+    meaning: "At the close of many births the man full of wisdom cometh unto Me; \"Vâsudeva is all.\" saith he, the Mahâtmâ, very difficult to find.",
     source: "Bhagavad Gita 7.19",
   },
   {
@@ -501,7 +503,7 @@ export const HINDU_SHLOKAS: SacredText[] = [
     tradition: 'hindu',
     original: "न त्वेवाहं जातु नासं न त्वं नेमे जनाधिपाः।\\nन चैव न भविष्यामः सर्वे वयमतः परम्॥",
     transliteration: "Na tvevahaṃ jātu nāsaṃ na tvaṃ neme janādhipāḥ,\\nna caiva na bhaviṣyāmaḥ sarve vayam ataḥ param.",
-    meaning: "Never was there a time when I did not exist, nor you, nor all these kings; nor in the future shall any of us cease to be.",
+    meaning: "Nor at any time verily was I not, nor thou, nor these princes of men, nor verily shall we ever cease to be, hereafter.",
     source: "Bhagavad Gita 2.12",
   },
   {
@@ -517,7 +519,7 @@ export const HINDU_SHLOKAS: SacredText[] = [
     tradition: 'hindu',
     original: "उद्धरेदात्मनात्मानं नात्मानमवसादयेत्।\\nआत्मैव ह्यात्मनो बन्धुरात्मैव रिपुरात्मनः॥",
     transliteration: "Uddhared ātmanātmānaṃ nātmānam avasādayet,\\nātmaiva hyātmano bandhur ātmaiva ripur ātmanaḥ.",
-    meaning: "One must deliver oneself with the help of one's mind, and not degrade oneself. The mind is the friend of the conditioned soul, and the mind is its enemy.",
+    meaning: "Let him raise the self by the Self and not let the self become depressed; for verily is the Self the friend of the self, and also the Self the self's enemy;",
     source: "Bhagavad Gita 6.5",
   },
   {
@@ -525,7 +527,7 @@ export const HINDU_SHLOKAS: SacredText[] = [
     tradition: 'hindu',
     original: "प्रकाशं च प्रवृत्तिं च मोहमेव च पाण्डव।\\nन द्वेष्टि संप्रवृत्तानि न निवृत्तानि काङ्क्षति॥",
     transliteration: "Prakāśaṃ ca pravṛttiṃ ca moham eva ca pāṇḍava,\\nna dveṣṭi sampravṛttāni na nivṛttāni kāṅkṣati.",
-    meaning: "O son of Pandu, one who does not hate illumination, attachment and delusion when they are present or long for them when they disappear.",
+    meaning: "The Blessed Lord said:\nHe, O Pândava, who hateth not radiance, nor outgoing energy, nor even delusion, when present, nor longeth after them, absent;",
     source: "Bhagavad Gita 14.22",
   },
   {
@@ -533,7 +535,7 @@ export const HINDU_SHLOKAS: SacredText[] = [
     tradition: 'hindu',
     original: "सततं कीर्तयन्तो मां यतन्तश्च दृढव्रताः।\\nनमस्यन्तश्च मां भक्त्या नित्ययुक्ता उपासते॥",
     transliteration: "Satataṃ kīrtayanto māṃ yatantaśca dṛḍhavratāḥ,\\nnamasyantaśca māṃ bhaktyā nityayuktā upāsate.",
-    meaning: "Always chanting My glories, endeavoring with great determination, bowing down before Me, these great souls perpetually worship Me with devotion.",
+    meaning: "Always magnifying Me, strenuous, firm in vows, prostrating themselves before Me, they worship Me with devotion ever harmonised. (14",
     source: "Bhagavad Gita 9.14",
   },
   {
@@ -541,7 +543,7 @@ export const HINDU_SHLOKAS: SacredText[] = [
     tradition: 'hindu',
     original: "सर्वभूतस्थितं यो मां भजत्येकत्वमास्थितः।\\nसर्वथा वर्तमानोऽपि स योगी मयि वर्तते॥",
     transliteration: "Sarvabhūtasthitaṃ yo māṃ bhajaty ekatvam āsthitaḥ,\\nsarvathā vartamāno'pi sa yogī mayi vartate.",
-    meaning: "Such a yogi, who engages in the worshipful service of the Supersoul knowing that I and the Supersoul are one, remains always in Me in all circumstances.",
+    meaning: "He who, established in unity, worshippeth Me abiding in all beings, that Yogi liveth in Me, whatever his mode of living.",
     source: "Bhagavad Gita 6.31",
   },
   {
@@ -549,7 +551,7 @@ export const HINDU_SHLOKAS: SacredText[] = [
     tradition: 'hindu',
     original: "भोक्तारं यज्ञतपसां सर्वलोकमहेश्वरम्।\\nसुहृदं सर्वभूतानां ज्ञात्वा मां शान्तिमृच्छति॥",
     transliteration: "Bhoktāraṃ yajñatapasāṃ sarvalokamaheśvaram,\\nsuhṛdaṃ sarvabhūtānāṃ jñātvā māṃ śāntim ṛcchati.",
-    meaning: "A person in full consciousness of Me, knowing Me to be the ultimate beneficiary of all sacrifices and austerities, the Supreme Lord of all planets and demigods, and the benefactor and well-wisher of all living entities, attains peace from the pangs of material miseries.",
+    meaning: "Having known Me, as the Enjoyer of sacrifice and of austerity, the mighty Ruler of all the worlds, and the Lover of all beings, he goeth to Peace.",
     source: "Bhagavad Gita 5.29",
   },
   {
@@ -557,7 +559,7 @@ export const HINDU_SHLOKAS: SacredText[] = [
     tradition: 'hindu',
     original: "प्रयाण काले मनसाचलेन\\nभक्त्या युक्तो योगबलेन चैव।\\nभ्रुवोर्मध्ये प्राणमावेश्य सम्यक्\\nस तं परं पुरुषमुपैति दिव्यम्॥",
     transliteration: "Prayāṇa kāle manasācalena\\nbhaktyā yukto yogabalena caiva,\\nbhruvormadhye prāṇam āveśya samyak\\nsa taṃ paraṃ puruṣam upaiti divyam.",
-    meaning: "One who, at the time of death, fixes his life air between the eyebrows and in full devotion engages himself in remembering the Supreme Lord will certainly attain the Supreme Personality of Godhead.",
+    meaning: "In the time of forthgoing, with unshaken mind, fixed in devotion, by the power of yoga drawing together his life-breath in the centre of the two eyebrows, he goeth to this Spirit, supreme, divine.",
     source: "Bhagavad Gita 8.10",
   },
   {
@@ -565,7 +567,7 @@ export const HINDU_SHLOKAS: SacredText[] = [
     tradition: 'hindu',
     original: "धर्मक्षेत्रे कुरुक्षेत्रे समवेता युयुत्सवः।\\nमामकाः पाण्डवाश्चैव किमकुर्वत सञ्जय॥",
     transliteration: "Dharmakṣetre kurukṣetre samavetā yuyutsavaḥ,\\nmāmakāḥ pāṇḍavāścaiva kim akurvata sañjaya.",
-    meaning: "O Sanjaya, after assembling in the place of pilgrimage at Kurukshetra, what did my sons and the sons of Pandu do, being desirous to fight?",
+    meaning: "Dhritarâshtra said:\nOn the holy plain, on the field of Kuru, gathered together, eager for battle, what did they, O Sanjaya, my people and the Pândavas?",
     source: "Bhagavad Gita 1.1",
   },
   {
@@ -573,7 +575,7 @@ export const HINDU_SHLOKAS: SacredText[] = [
     tradition: 'hindu',
     original: "नास्ति बुद्धिरयुक्तस्य न चायुक्तस्य भावना।\\nन चाभावयतः शान्तिरशान्तस्य कुतः सुखम्॥",
     transliteration: "Nāsti buddhir ayuktasya na cāyuktasya bhāvanā,\\nna cābhāvayataḥ śāntir aśāntasya kutaḥ sukham.",
-    meaning: "One who is not connected with the Supreme can have neither transcendental intelligence nor a steady mind. Without which there is no possibility of peace; and how can there be any happiness without peace?",
+    meaning: "There is no Pure Reason for the non-harmonised, nor for the non-harmonised is there concentration; for him without concentration there is no peace, and for the unpeaceful how can there be happiness?",
     source: "Bhagavad Gita 2.66",
   },
   {
@@ -581,7 +583,7 @@ export const HINDU_SHLOKAS: SacredText[] = [
     tradition: 'hindu',
     original: "इन्द्रियाणां हि चरतां यन्मनोऽनुविधीयते।\\nतदस्य हरति प्रज्ञां वायुर्नावमिवाम्भसि॥",
     transliteration: "Indriyāṇāṃ hi caratāṃ yan mano'nuvidhīyate,\\ntadasya harati prajñāṃ vāyur nāvam ivāmbhasi.",
-    meaning: "As a strong wind sweeps away a boat on the water, even one of the roaming senses on which the mind focuses can carry away a man's intelligence.",
+    meaning: "Such of the roving senses as the mind yieldeth to, that hurries away the understanding, just as the gale hurries away a ship upon the waters.",
     source: "Bhagavad Gita 2.67",
   },
   {
@@ -589,7 +591,7 @@ export const HINDU_SHLOKAS: SacredText[] = [
     tradition: 'hindu',
     original: "ध्यायतो विषयान्पुंसः सङ्गस्तेषूपजायते।\\nसङ्गात् सञ्जायते कामः कामात्क्रोधोऽभिजायते॥",
     transliteration: "Dhyāyato viṣayān puṃsaḥ saṅgas teṣūpajāyate,\\nsaṅgāt sañjāyate kāmaḥ kāmāt krodho'bhijāyate.",
-    meaning: "While contemplating the objects of the senses, a person develops attachment for them, and from such attachment lust develops, and from lust anger arises.",
+    meaning: "Man, musing on the objects of sense, conceiveth an attachment to these; from attachment ariseth desire; from desire anger cometh forth;",
     source: "Bhagavad Gita 2.62",
   },
   {
@@ -597,7 +599,7 @@ export const HINDU_SHLOKAS: SacredText[] = [
     tradition: 'hindu',
     original: "क्रोधाद्भवति संमोहः संमोहात्स्मृतिविभ्रमः।\\nस्मृतिभ्रंशाद् बुद्धिनाशो बुद्धिनाशात्प्रणश्यति॥",
     transliteration: "Krodhād bhavati saṃmohaḥ saṃmohāt smṛtivibhramaḥ,\\nsmṛtibhraṃśād buddhi nāśo buddhi nāśāt praṇaśyati.",
-    meaning: "From anger comes delusion; from delusion, bewilderment of memory; from bewilderment of memory, loss of intelligence; and from loss of intelligence one falls down again into the material pool.",
+    meaning: "From anger proceedeth delusion; from delusion confused memory; from confused memory the destruction of Reason; from destruction of Reason he perishes.",
     source: "Bhagavad Gita 2.63",
   },
   {
@@ -605,7 +607,7 @@ export const HINDU_SHLOKAS: SacredText[] = [
     tradition: 'hindu',
     original: "रागद्वेषवियुक्तैस्तु विषयानिन्द्रियैश्चरन्।\\nआत्मवश्यैर्विधेयात्मा प्रसादमधिगच्छति॥",
     transliteration: "Rāgadveṣaviyuktais tu viṣayān indriyaiścaran,\\nātmavaśyair vidheyātmā prasādam adhigacchati.",
-    meaning: "But a person free from all attachment and aversion and able to control his senses through regulative principles of freedom can obtain the complete mercy of the Lord.",
+    meaning: "But the disciplined self, moving among sense-objects with senses free from attraction and repulsion, mastered by the Self, goeth to peace.",
     source: "Bhagavad Gita 2.64",
   },
   {
@@ -613,7 +615,7 @@ export const HINDU_SHLOKAS: SacredText[] = [
     tradition: 'hindu',
     original: "प्रसादे सर्वदुःखानां हानिरस्योपजायते।\\nप्रसन्नचेतसो ह्याशु बुद्धिः पर्यवतिष्ठते॥",
     transliteration: "Prasāde sarvaduḥkhānāṃ hānir asyopajāyate,\\nprasannacetaso hyāśu buddhiḥ paryavatiṣṭhate.",
-    meaning: "For one thus satisfied, the threefold misery of material existence no longer exists; and for one thus contented, intelligence becomes steady.",
+    meaning: "In that Peace the extinction of all pains ariseth for him, for of him whose heart is peaceful the Reason soon attaineth equilibrium.",
     source: "Bhagavad Gita 2.65",
   },
   {
@@ -621,7 +623,7 @@ export const HINDU_SHLOKAS: SacredText[] = [
     tradition: 'hindu',
     original: "असक्तो ह्याचरन्कर्म परमाप्नोति पूरुषः।",
     transliteration: "Asakto hyācaran karma param āpnoti pūruṣaḥ.",
-    meaning: "By performing one's work without attachment, one attains the Supreme.",
+    meaning: "Therefore, without attachment, constantly perform action which is duty, for, by performing action without attachment, man verily reacheth the Supreme.",
     source: "Bhagavad Gita 3.19",
   },
   {
@@ -629,7 +631,7 @@ export const HINDU_SHLOKAS: SacredText[] = [
     tradition: 'hindu',
     original: "श्रेयान्स्वधर्मो विगुणः परधर्मात्स्वनुष्ठितात्।\\nस्वधर्मे निधनं श्रेयः परधर्मो भयावहः॥",
     transliteration: "Śreyān svadharmo viguṇaḥ paradharmāt svanuṣṭhitāt,\\nsvadharme nidhanaṃ śreyaḥ paradharmo bhayāvahaḥ.",
-    meaning: "It is far better to discharge one's prescribed duties, even though faultily, than another's duties perfectly. Destruction in the course of performing one's own duty is better than engaging in another's duties, for to follow another's path is dangerous.",
+    meaning: "Better one's own duty, though destitute of merit, than the duty of another, well discharged. Better death in the discharge of one's own duty; the duty of another is full of danger.",
     source: "Bhagavad Gita 3.35",
   },
   {
@@ -637,7 +639,7 @@ export const HINDU_SHLOKAS: SacredText[] = [
     tradition: 'hindu',
     original: "विद्या विनयसंपन्ने ब्राह्मणे गवि हस्तिनि।\\nशुनि चैव श्वपाके च पण्डिताः समदर्शिनः॥",
     transliteration: "Vidyā vinayasaṃpanne brāhmaṇe gavi hastini,\\nśuni caiva śvapāke ca paṇḍitāḥ samadarśinaḥ.",
-    meaning: "The humble sages, by virtue of true knowledge, see with equal vision a learned and gentle brahmana, a cow, an elephant, a dog, and a dog-eater.",
+    meaning: "Sages look equally on a Brâhmana adorned with learning and humility, a cow, an elephant, and even a dog and an outcaste.",
     source: "Bhagavad Gita 5.18",
   },
   {
@@ -645,7 +647,7 @@ export const HINDU_SHLOKAS: SacredText[] = [
     tradition: 'hindu',
     original: "अभयं सत्त्वसंशुद्धिर्ज्ञानयोगव्यवस्थितिः।\\nदानं दमश्च यज्ञश्च स्वाध्यायस्तप आर्जवम्॥",
     transliteration: "Abhayaṃ sattvasaṃśuddhir jñānayogavyavasthitiḥ,\\ndānaṃ damaśca yajñaśca svādhyāyas tapa ārjavam.",
-    meaning: "Fearlessness, purification of one's existence, cultivation of spiritual knowledge, charity, self-control, performance of sacrifice, study of the Vedas, austerity, simplicity.",
+    meaning: "The Blessed Lord said:\nFearlessness, cleanness of life, steadfastness in the Yoga of wisdom, almsgiving, self-restraint and sacrifice and study of the Scriptures, austerity and straightforwardness,",
     source: "Bhagavad Gita 16.1",
   },
   {
@@ -677,7 +679,7 @@ export const HINDU_SHLOKAS: SacredText[] = [
     tradition: 'hindu',
     original: "मनः प्रसादः सौम्यत्वं मौनमात्मविनिग्रहः।\\nभावसंशुद्धिरित्येतत्तपो मानसमुच्यते॥",
     transliteration: "Manaḥ prasādaḥ saumyatvaṃ maunam ātmavinigrahaḥ,\\nbhāvasaṃśuddhir ity etat tapo mānasamucyate.",
-    meaning: "Serenity of mind, gentleness, equanimity, self-control, and purity of thought — these are called the austerities of the mind.",
+    meaning: "Mental happiness, equilibrium, silence, self-control, purity of nature—these are called the austerity of the mind.",
     source: "Bhagavad Gita 17.16",
   },
   {
@@ -685,7 +687,7 @@ export const HINDU_SHLOKAS: SacredText[] = [
     tradition: 'hindu',
     original: "दैवी ह्येषा गुणमयी मम माया दुरत्यया।\\nमामेव ये प्रपद्यन्ते मायामेतां तरन्ति ते॥",
     transliteration: "Daivī hyeṣā guṇamayī mama māyā duratyayā,\\nmām eva ye prapadyante māyām etāṃ taranti te.",
-    meaning: "This divine energy of Mine, consisting of the three modes of material nature, is difficult to overcome. But those who have surrendered unto Me can easily cross beyond it.",
+    meaning: "This divine illusion of Mine, caused by the qualities, is hard to pierce; they who come to Me, they cross over this illusion.",
     source: "Bhagavad Gita 7.14",
   },
   {
@@ -693,7 +695,7 @@ export const HINDU_SHLOKAS: SacredText[] = [
     tradition: 'hindu',
     original: "नहि ज्ञानेन सदृशं पवित्रमिह विद्यते।",
     transliteration: "Nahi jñānena sadṛśaṃ pavitram iha vidyate.",
-    meaning: "In this world, there is nothing so sublime and pure as transcendental knowledge.",
+    meaning: "Verily there is no purifier in this world like wisdom; he that is perfected in yoga finds it in the Self in due season.",
     source: "Bhagavad Gita 4.38",
   },
   {
@@ -701,7 +703,7 @@ export const HINDU_SHLOKAS: SacredText[] = [
     tradition: 'hindu',
     original: "यो यो यां यां तनुं भक्तः श्रद्धयार्चितुमिच्छति।\\nतस्य तस्याचलां श्रद्धां तामेव विदधाम्यहम्॥",
     transliteration: "Yo yo yāṃ yāṃ tanuṃ bhaktaḥ śraddhayārcitum icchati,\\ntasya tasyācalāṃ śraddhāṃ tām eva vidadhāmyaham.",
-    meaning: "I am in everyone's heart as the Supersoul. As soon as one desires to worship some deity, I make his faith steady so he can devote himself to that particular deity.",
+    meaning: "Any devotee who seeketh to worship with faith any such aspect, I verily bestow the unswerving faith of that man.",
     source: "Bhagavad Gita 7.21",
   },
   {
@@ -709,7 +711,7 @@ export const HINDU_SHLOKAS: SacredText[] = [
     tradition: 'hindu',
     original: "अनन्याश्चिन्तयन्तो मां ये जनाः पर्युपासते।\\nतेषां नित्याभियुक्तानां योगक्षेमं वहाम्यहम्॥",
     transliteration: "Ananyāścintayanto māṃ ye janāḥ paryupāsate,\\nteṣāṃ nityābhiyuktānāṃ yogakṣemaṃ vahāmyaham.",
-    meaning: "But those who always worship Me with exclusive devotion, meditating on My transcendental form — to them I carry what they lack, and I preserve what they have.",
+    meaning: "To those men who worship Me alone thinking of no other, to those ever harmonious, I bring full security.",
     source: "Bhagavad Gita 9.22",
   },
   {
@@ -717,7 +719,7 @@ export const HINDU_SHLOKAS: SacredText[] = [
     tradition: 'hindu',
     original: "पत्रं पुष्पं फलं तोयं यो मे भक्त्या प्रयच्छति।\\nतदहं भक्त्युपहृतमश्नामि प्रयतात्मनः॥",
     transliteration: "Patraṃ puṣpaṃ phalaṃ toyaṃ yo me bhaktyā prayacchati,\\ntad ahaṃ bhaktyupahṛtam aśnāmi prayatātmanaḥ.",
-    meaning: "If one offers Me with love and devotion a leaf, a flower, fruit or water, I will accept it.",
+    meaning: "He who offereth to Me with devotion a leaf, a flower, a fruit, water, that I accept from the striving self, offered as it is with devotion.",
     source: "Bhagavad Gita 9.26",
   },
   {
@@ -725,7 +727,7 @@ export const HINDU_SHLOKAS: SacredText[] = [
     tradition: 'hindu',
     original: "यत्करोषि यदश्नासि यज्जुहोषि ददासि यत्।\\nयत्तपस्यसि कौन्तेय तत्कुरुष्व मदर्पणम्॥",
     transliteration: "Yat karoṣi yad aśnāsi yaj juhoṣi dadāsi yat,\\nyat tapasyasi kaunteya tat kuruṣva mad-arpaṇam.",
-    meaning: "O son of Kunti, all that you do, all that you eat, all that you offer and give away, as well as all austerities that you may perform, should be done as an offering unto Me.",
+    meaning: "Whatsoever thou doest, whatsoever thou eatest, whatsoever thou offerest, whatsoever thou givest, whatsoever thou doest of austerity, O Kaunteya, do thou that as an offering unto Me.",
     source: "Bhagavad Gita 9.27",
   },
   {
@@ -733,7 +735,7 @@ export const HINDU_SHLOKAS: SacredText[] = [
     tradition: 'hindu',
     original: "समोऽहं सर्वभूतेषु न मे द्वेष्योऽस्ति न प्रियः।\\nये भजन्ति तु मां भक्त्या मयि ते तेषु चाप्यहम्॥",
     transliteration: "Samo'haṃ sarvabhūteṣu na me dveṣyo'sti na priyaḥ,\\nye bhajanti tu māṃ bhaktyā mayi te teṣu cāpyaham.",
-    meaning: "I envy no one, nor am I partial to anyone. I am equal to all. But whoever renders service unto Me in devotion is a friend, is in Me, and I am also a friend to him.",
+    meaning: "The same am I to all beings; there is none hateful to Me nor dear. They verily who worship Me with devotion, they are in Me, and I also in them.",
     source: "Bhagavad Gita 9.29",
   },
   {
@@ -741,7 +743,7 @@ export const HINDU_SHLOKAS: SacredText[] = [
     tradition: 'hindu',
     original: "अपि चेत्सुदुराचारो भजते मामनन्यभाक्।\\nसाधुरेव स मन्तव्यः सम्यग्व्यवसितो हि सः॥",
     transliteration: "Api cet sudurācāro bhajate mām ananya-bhāk,\\nsādhur eva sa mantavyaḥ samyag vyavasito hi saḥ.",
-    meaning: "Even if one commits the most abominable action, if he is engaged in devotional service he is to be considered saintly because he is properly situated in his determination.",
+    meaning: "Even if the most sinful worship Me, with undivided heart, he too must be accounted righteous, for he hath rightly resolved;",
     source: "Bhagavad Gita 9.30",
   },
   {
@@ -749,7 +751,7 @@ export const HINDU_SHLOKAS: SacredText[] = [
     tradition: 'hindu',
     original: "क्षिप्रं भवति धर्मात्मा शश्वच्छान्तिं निगच्छति।\\nकौन्तेय प्रतिजानीहि न मे भक्तः प्रणश्यति॥",
     transliteration: "Kṣipraṃ bhavati dharmātmā śaśvacchāntiṃ nigacchati,\\nkaunteya pratijānīhi na me bhaktaḥ praṇaśyati.",
-    meaning: "He quickly becomes virtuous and attains lasting peace. O son of Kunti, declare it boldly that My devotee never perishes.",
+    meaning: "Speedily he becometh dutiful and goeth to eternal peace; O Kaunteya, know thou for certain that My devotee perisheth never.",
     source: "Bhagavad Gita 9.31",
   },
   {
@@ -757,7 +759,7 @@ export const HINDU_SHLOKAS: SacredText[] = [
     tradition: 'hindu',
     original: "मयि सर्वाणि कर्माणि संन्यस्याध्यात्मचेतसा।\\nनिराशीर्निर्ममो भूत्वा युध्यस्व विगतज्वरः॥",
     transliteration: "Mayi sarvāṇi karmāṇi sannyasyādhyātmacetasā,\\nnirāśīrnirmamo bhūtvā yudhyasva vigatajvaraḥ.",
-    meaning: "Therefore, O Arjuna, surrendering all your works unto Me, with mind intent on Me, and without desire for gain and free from egoism and lethargy, fight.",
+    meaning: "Surrendering all actions to Me, with thy thoughts resting on the supreme Self, from hope and egoism freed, and of mental fever cured, engage in battle.",
     source: "Bhagavad Gita 3.30",
   },
   {
@@ -765,7 +767,7 @@ export const HINDU_SHLOKAS: SacredText[] = [
     tradition: 'hindu',
     original: "ज्ञानं तेऽहं सविज्ञानमिदं वक्ष्याम्यशेषतः।\\nयज्ज्ञात्वा नेह भूयोऽन्यज्ज्ञातव्यमवशिष्यते॥",
     transliteration: "Jñānaṃ te'haṃ savijñānam idaṃ vakṣyāmyaśeṣataḥ,\\nyaj jñātvā neha bhūyo'nyaj jñātavyam avaśiṣyate.",
-    meaning: "I shall now declare unto you in full this knowledge both phenomenal and numinous. This being known, nothing further shall remain for you to know.",
+    meaning: "I will declare to thee this knowledge and wisdom in its completeness, which, having known, there is nothing more here needeth to be known.",
     source: "Bhagavad Gita 7.2",
   },
   {
@@ -781,7 +783,7 @@ export const HINDU_SHLOKAS: SacredText[] = [
     tradition: 'hindu',
     original: "सर्वतः पाणिपादं तत्सर्वतोऽक्षिशिरोमुखम्।\\nसर्वतः श्रुतिमल्लोके सर्वमावृत्य तिष्ठति॥",
     transliteration: "Sarvataḥ pāṇipādaṃ tat sarvato'kṣiśiromukham,\\nsarvataḥ śrutimalloke sarvam āvṛtya tiṣṭhati.",
-    meaning: "Everywhere are His hands and legs, His eyes and faces, and He hears everything. In this way the Supersoul exists, pervading everything.",
+    meaning: "Everywhere That hath hands and feet, everywhere eyes, heads, and mouths; all-hearing, He dwelleth in the world, enveloping all,",
     source: "Bhagavad Gita 13.14",
   },
   {
@@ -789,7 +791,7 @@ export const HINDU_SHLOKAS: SacredText[] = [
     tradition: 'hindu',
     original: "यत्र योगेश्वरः कृष्णो यत्र पार्थो धनुर्धरः।\\nतत्र श्रीर्विजयो भूतिर्ध्रुवा नीतिर्मतिर्मम॥",
     transliteration: "Yatra yogeśvaraḥ kṛṣṇo yatra pārtho dhanurdharaḥ,\\ntatra śrīr vijayo bhūtir dhruvā nītir matir mama.",
-    meaning: "Wherever there is Krishna, the master of all mystics, and wherever there is Arjuna, the supreme archer, there will also certainly be opulence, victory, extraordinary power, and morality. That is my opinion.",
+    meaning: "Wherever is Krishna, Yoga's Lord, wherever is Pârtha, the archer, assured are there prosperity, victory and happiness. So I think.",
     source: "Bhagavad Gita 18.78",
   },
   {
@@ -829,7 +831,7 @@ export const HINDU_SHLOKAS: SacredText[] = [
     tradition: 'hindu',
     original: "दिव्यं ददामि ते चक्षुः पश्य मे योगमैश्वरम्।",
     transliteration: "Divyaṃ dadāmi te cakṣuḥ paśya me yogam aiśvaram.",
-    meaning: "I give you divine eyes to behold My mystic opulence.",
+    meaning: "But verily thou art not able to behold Me with these thine eyes; the divine eye I give unto thee. Behold My sovereign Yoga.",
     source: "Bhagavad Gita 11.8",
   },
   {
@@ -837,7 +839,7 @@ export const HINDU_SHLOKAS: SacredText[] = [
     tradition: 'hindu',
     original: "श्रेयो हि ज्ञानमभ्यासाज्ज्ञानाद्ध्यानं विशिष्यते।\\nध्यानात्कर्मफलत्यागस्त्यागाच्छान्तिरनन्तरम्॥",
     transliteration: "Śreyo hi jñānam abhyāsāj jñānād dhyānaṃ viśiṣyate,\\ndhyānāt karmaphalatyāgas tyāgāc chāntir anantaram.",
-    meaning: "If you cannot take to this practice, then engage yourself in the cultivation of knowledge. Better than knowledge, however, is meditation, and better than meditation is renunciation of the fruits of action, for by such renunciation one can attain peace of mind.",
+    meaning: "Better indeed is wisdom than constant-practice; than wisdom, meditation is better; than meditation, renunciation of the fruit of action; on renunciation follows peace.",
     source: "Bhagavad Gita 12.12",
   },
   {
@@ -845,7 +847,7 @@ export const HINDU_SHLOKAS: SacredText[] = [
     tradition: 'hindu',
     original: "अमानित्वमदम्भित्वमहिंसा क्षान्तिरार्जवम्।\\nआचार्योपासनं शौचं स्थैर्यमात्मविनिग्रहः॥",
     transliteration: "Amānitvam adambhitvam ahiṃsā kṣāntir ārjavam,\\nācāryopāsanaṃ śaucaṃ sthairyam ātma-vinigrahaḥ.",
-    meaning: "Humility, pridelessness, nonviolence, tolerance, simplicity, approaching a bona fide spiritual master, cleanliness, steadiness and self-control.",
+    meaning: "Humility, unpretentiousness, harmlessness, forgiveness, rectitude, service of the teacher, purity, steadfastness, self-control.",
     source: "Bhagavad Gita 13.8",
   },
   {
@@ -853,7 +855,7 @@ export const HINDU_SHLOKAS: SacredText[] = [
     tradition: 'hindu',
     original: "इन्द्रियाणि पराण्याहुरिन्द्रियेभ्यः परं मनः।\\nमनसस्तु परा बुद्धिर्यो बुद्धेः परतस्तु सः॥",
     transliteration: "Indriyāṇi parāṇy āhur indriyebhyaḥ paraṃ manaḥ,\\nmanasas tu parā buddhir yo buddheḥ paratas tu saḥ.",
-    meaning: "The working senses are superior to dull matter; mind is higher than the senses; intelligence is still higher than the mind; and he [the soul] is even higher than the intelligence.",
+    meaning: "It is said that the senses are great; greater than the senses is the mind: greater than the mind is the Reason; but what is greater than the Reason, is He. (42",
     source: "Bhagavad Gita 3.42",
   },
   {
@@ -861,7 +863,7 @@ export const HINDU_SHLOKAS: SacredText[] = [
     tradition: 'hindu',
     original: "एवं बुद्धेः परं बुद्ध्वा संस्तभ्यात्मानमात्मना।\\nजहि शत्रुं महाबाहो कामरूपं दुरासदम्॥",
     transliteration: "Evaṃ buddheḥ paraṃ buddhvā saṃstabhyātmānam ātmanā,\\njahi śatruṃ mahābāho kāmarūpaṃ durāsadam.",
-    meaning: "Thus knowing oneself to be transcendental to the material senses, mind and intelligence, O mighty-armed Arjuna, one should steady the mind by deliberate spiritual intelligence and thus — by spiritual strength — conquer this insatiable enemy known as lust.",
+    meaning: "Thus understanding Him as greater than the Reason, restraining the self by the Self, slay thou, O mighty-armed, the enemy in the form of desire, difficult to overcome.",
     source: "Bhagavad Gita 3.43",
   },
   {
@@ -869,7 +871,7 @@ export const HINDU_SHLOKAS: SacredText[] = [
     tradition: 'hindu',
     original: "देही नित्यमवध्योऽयं देहे सर्वस्य भारत।\\nतस्मात्सर्वाणि भूतानि न त्वं शोचितुमर्हसि॥",
     transliteration: "Dehī nityam avadhyo'yaṃ dehe sarvasya bhārata,\\ntasmāt sarvāṇi bhūtāni na tvaṃ śocitum arhasi.",
-    meaning: "O descendant of Bharata, the soul which dwells in the body can never be killed. Therefore you need not grieve for any creature.",
+    meaning: "This dweller in the body of everyone is ever invulnerable, O Bhârata; therefore thou shouldst not grieve for any creature.",
     source: "Bhagavad Gita 2.30",
   },
   {
@@ -877,7 +879,7 @@ export const HINDU_SHLOKAS: SacredText[] = [
     tradition: 'hindu',
     original: "हतो वा प्राप्स्यसि स्वर्गं जित्वा वा भोक्ष्यसे महीम्।\\nतस्मादुत्तिष्ठ कौन्तेय युद्धाय कृतनिश्चयः॥",
     transliteration: "Hato vā prāpsyasi svargaṃ jitvā vā bhokṣyase mahīm,\\ntasmād uttiṣṭha kaunteya yuddhāya kṛtaniścayaḥ.",
-    meaning: "Either you will be killed on the battlefield and attain the heavenly planets, or you will conquer and enjoy the earthly kingdom. Therefore, get up with determination and fight.",
+    meaning: "Slain, thou wilt obtain heaven; victorious, thou wilt enjoy the earth; therefore stand up, O son of Kuntî, resolute to fight.",
     source: "Bhagavad Gita 2.37",
   },
   {
@@ -885,7 +887,7 @@ export const HINDU_SHLOKAS: SacredText[] = [
     tradition: 'hindu',
     original: "अथ चेत्त्वमिमं धर्म्यं संग्रामं न करिष्यसि।\\nततः स्वधर्मं कीर्तिं च हित्वा पापमवाप्स्यसि॥",
     transliteration: "Atha cet tvam imaṃ dharmyaṃ saṃgrāmaṃ na kariṣyasi,\\ntataḥ svadharmaṃ kīrtiṃ ca hitvā pāpam avāpsyasi.",
-    meaning: "If, however, you do not perform your religious duty of fighting, then you will certainly incur sins for neglecting your duties and thus lose your reputation as a fighter.",
+    meaning: "But if thou wilt not carry on this righteous warfare, then casting away thine own duty and thine honour, thou wilt incur sin.",
     source: "Bhagavad Gita 2.33",
   },
   {

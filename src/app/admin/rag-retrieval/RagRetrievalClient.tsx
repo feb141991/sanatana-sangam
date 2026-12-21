@@ -31,6 +31,7 @@ import {
   TrendingUp,
 } from "lucide-react";
 import { AdminTabs } from "@/components/admin/AdminTabs";
+import type { ChatObservabilitySummary } from "@/lib/admin-ai-telemetry";
 
 export interface RetrievalEvent {
   timestamp: string;
@@ -48,6 +49,7 @@ export interface RetrievalEvent {
 
 interface Props {
   events: RetrievalEvent[];
+  chatObservability: ChatObservabilitySummary;
   gitaReport: string | null;
   upanishadsReport: string | null;
 }
@@ -133,7 +135,7 @@ const PRESET_SIM_QUERIES = [
   },
 ];
 
-export default function RagRetrievalClient({ events, gitaReport, upanishadsReport }: Props) {
+export default function RagRetrievalClient({ events, chatObservability, gitaReport, upanishadsReport }: Props) {
   const [activeTab, setActiveTab] = useState<"telemetry" | "simulator" | "benchmarks" | "pipeline">("telemetry");
   const [corpusFilter, setCorpusFilter] = useState<string>("all");
   const [searchQuery, setSearchQuery] = useState("");
@@ -480,6 +482,70 @@ export default function RagRetrievalClient({ events, gitaReport, upanishadsRepor
       {/* TAB 1: TELEMETRY & HEALTH */}
       {activeTab === "telemetry" && (
         <div className="space-y-6">
+          {/* Dharma Mitra Chat Observability: Hit-rate, p95 RAG vs LLM latency, Unmatched grounding */}
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+            <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-2.5">
+              <div className="flex items-center justify-between">
+                <h3 className="text-sm font-bold text-slate-900 dark:text-white">Dharma Mitra Hit-Rate</h3>
+                <span className="text-xs font-mono text-slate-400">{chatObservability.totalCalls} calls</span>
+              </div>
+              <div className="grid grid-cols-3 gap-2 pt-1 text-center">
+                <div className="rounded-xl bg-emerald-50 dark:bg-emerald-950/30 p-2.5 border border-emerald-200/70 dark:border-emerald-800/40">
+                  <div className="text-base font-bold text-emerald-700 dark:text-emerald-300">{chatObservability.faqHitPct}%</div>
+                  <div className="text-[11px] text-slate-600 dark:text-slate-400">FAQ ({chatObservability.faqHitCount})</div>
+                </div>
+                <div className="rounded-xl bg-sky-50 dark:bg-sky-950/30 p-2.5 border border-sky-200/70 dark:border-sky-800/40">
+                  <div className="text-base font-bold text-sky-700 dark:text-sky-300">{chatObservability.answerCachePct}%</div>
+                  <div className="text-[11px] text-slate-600 dark:text-slate-400">Cache ({chatObservability.answerCacheCount})</div>
+                </div>
+                <div className="rounded-xl bg-amber-50 dark:bg-amber-950/30 p-2.5 border border-amber-200/70 dark:border-amber-800/40">
+                  <div className="text-base font-bold text-amber-700 dark:text-amber-300">{chatObservability.liveSarvamPct}%</div>
+                  <div className="text-[11px] text-slate-600 dark:text-slate-400">Sarvam ({chatObservability.liveSarvamCount})</div>
+                </div>
+              </div>
+            </div>
+
+            <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-2.5">
+              <div className="flex items-center justify-between">
+                <h3 className="text-sm font-bold text-slate-900 dark:text-white">p95 Latency: RAG vs Sarvam</h3>
+                <span className="text-xs font-mono text-slate-400">Live calls</span>
+              </div>
+              <div className="grid grid-cols-2 gap-2.5 pt-1">
+                <div className="rounded-xl bg-slate-50 dark:bg-slate-800/60 p-2.5 border border-slate-200/70 dark:border-slate-700/50">
+                  <div className="text-base font-bold text-slate-900 dark:text-white">{chatObservability.p95RagLatencyMs} ms</div>
+                  <div className="text-[11px] text-slate-500 dark:text-slate-400">p95 RAG (avg {chatObservability.avgRagLatencyMs} ms)</div>
+                </div>
+                <div className="rounded-xl bg-slate-50 dark:bg-slate-800/60 p-2.5 border border-slate-200/70 dark:border-slate-700/50">
+                  <div className="text-base font-bold text-slate-900 dark:text-white">{chatObservability.p95LlmLatencyMs} ms</div>
+                  <div className="text-[11px] text-slate-500 dark:text-slate-400">p95 LLM (avg {chatObservability.avgLlmLatencyMs} ms)</div>
+                </div>
+              </div>
+            </div>
+
+            <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-2">
+              <div className="flex items-center justify-between">
+                <h3 className="text-sm font-bold text-slate-900 dark:text-white">Unmatched Grounding</h3>
+                <span className="text-xs font-mono text-rose-600 dark:text-rose-400">
+                  {chatObservability.unmatchedGroundingCount} / {chatObservability.groundedEvaluatedCount} ({chatObservability.unmatchedGroundingPct}%)
+                </span>
+              </div>
+              {chatObservability.unmatchedByTradition.length === 0 ? (
+                <p className="text-xs text-slate-500 dark:text-slate-400 pt-1">No unmatched grounding events in this window.</p>
+              ) : (
+                <div className="space-y-1 pt-1">
+                  {chatObservability.unmatchedByTradition.slice(0, 4).map((row) => (
+                    <div key={row.tradition} className="flex items-center justify-between text-xs">
+                      <span className="font-medium text-slate-700 dark:text-slate-300 capitalize">{row.tradition}</span>
+                      <span className="font-mono text-slate-500 dark:text-slate-400">
+                        {row.unmatched}/{row.total} ({row.unmatchedPct}%)
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+
           {/* Visual Interactive Histograms & Spectrum Grid */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
             {/* Latency Spectrum */}

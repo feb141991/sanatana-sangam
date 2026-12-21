@@ -73,10 +73,6 @@ export const pradoshVratEssay: JournalEssay = {
         "6. Shukra Pradosh (Friday): Governed by Venus (Shukra). It dissolves marital discord, attracts virtuous relationships, and restores aesthetic vitality and prosperity.",
         "7. Ravi Pradosh (Sunday): Governed by the Sun (Surya). It enhances physical vitality, builds leadership aura, resolves bureaucratic hurdles, and supports fathers' health."
       ],
-      quote: {
-        text: "Especially on the day of Shani, the worship of Hara at twilight brings the fulfillment of all righteous desires and frees the soul from the clutches of Yamaraja.",
-        source: "Vratraj, Pradosha Vrata Nirnaya"
-      }
     },
     {
       heading: "Automating Your Pradosh Timing with Shoonaya",
@@ -105,10 +101,6 @@ export const pradoshVratEssay: JournalEssay = {
     {
       text: "The celestial Ananda Tandava dance on Mount Kailash during Trayodashi dusk.",
       reference: "Shiva Purana, Rudra Samhita; Suta Samhita, Pradosha Mahatmya."
-    },
-    {
-      text: "Planetary remedial classifications of weekday Pradosh vrats (Shani, Bhauma, Soma).",
-      reference: "Vishvanatha Daivajna, Vratraj, Pradosha Vrata Vidhi Prakarana."
     },
     {
       text: "The symbolism and liturgy of Nandi worship during Pradosh Kaal.",

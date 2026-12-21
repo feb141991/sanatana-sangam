@@ -29,15 +29,15 @@ const devanagariShare = (text: string) => {
 };
 
 describe('public Panchatantra stories: what is listed', () => {
-  it('lists exactly the 78 approved stories, in order, each with a readable slug', () => {
-    expect(PUBLIC_PANCHATANTRA_IDS).toHaveLength(78);
+  it('lists exactly the 76 approved stories, in order, each with a readable slug', () => {
+    expect(PUBLIC_PANCHATANTRA_IDS).toHaveLength(76);
     expect(listPublicPanchatantraStories().map((s) => s.id)).toEqual([...PUBLIC_PANCHATANTRA_IDS]);
     expect(listPublicPanchatantraStories().map((s) => s.slug)).toEqual(
       PUBLIC_PANCHATANTRA_IDS.map((id) => id.replace(/^panchatantra-/, '')),
     );
   });
 
-  it('never lists any of the 20 held stories (7 brand-sensitive + 13 recently renamed)', () => {
+  it('never lists any of the 22 held stories (7 brand-sensitive + 13 recently renamed + 2 unverified names)', () => {
     const heldIds = new Set([
       'panchatantra-three-breasted-princess',
       'panchatantra-ass-in-tiger-skin',
@@ -59,6 +59,8 @@ describe('public Panchatantra stories: what is listed', () => {
       'panchatantra-leap-and-creep',
       'panchatantra-poor-blossom',
       'panchatantra-results-of-education',
+      'panchatantra-foolish-friend-monkey',
+      'panchatantra-king-and-minister',
     ]);
     for (const id of PUBLIC_PANCHATANTRA_IDS) {
       expect(heldIds.has(id), `${id} is held and must not be public`).toBe(false);

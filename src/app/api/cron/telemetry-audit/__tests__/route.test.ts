@@ -380,4 +380,54 @@ describe('/api/cron/telemetry-audit', () => {
       expect(postSlackOperationalAlert).toHaveBeenCalled();
     });
   });
+
+  describe('rate-limit RPC degradation guard', () => {
+    it('does not alert on isolated slow rate-limit RPC calls below the 20-call volume floor', async () => {
+      const now = new Date().toISOString();
+      mocks.mockMonEvents = Array.from({ length: 5 }, () => ({
+        severity: 'P2',
+        domain: 'app',
+        route: 'rpc:check_and_increment_rate_limit',
+        error_code: 'RATE_LIMIT_RPC_SLOW',
+        latency_ms: 420,
+        timestamp: now,
+      }));
+
+      const req = new Request('https://shoonaya.com/api/cron/telemetry-audit', {
+        headers: { authorization: 'Bearer test-cron-secret-123' },
+      });
+      const res = await GET(req);
+      const body = await res.json();
+
+      expect(body.summary.clean).toBe(true);
+      expect(postSlackOperationalAlert).not.toHaveBeenCalled();
+    });
+
+    it('dispatches P2 Slack alert when >= 20 slow rate-limit RPC calls average >= 260ms', async () => {
+      const now = new Date().toISOString();
+      mocks.mockMonEvents = Array.from({ length: 20 }, () => ({
+        severity: 'P2',
+        domain: 'app',
+        route: 'rpc:check_and_increment_rate_limit',
+        error_code: 'RATE_LIMIT_RPC_SLOW',
+        latency_ms: 350,
+        timestamp: now,
+      }));
+
+      const req = new Request('https://shoonaya.com/api/cron/telemetry-audit', {
+        headers: { authorization: 'Bearer test-cron-secret-123' },
+      });
+      const res = await GET(req);
+      const body = await res.json();
+
+      expect(body.summary.clean).toBe(false);
+      expect(postSlackOperationalAlert).toHaveBeenCalledWith(
+        expect.objectContaining({
+          severity: 'P2',
+          title: expect.stringContaining('Performance Degradation'),
+          desc: expect.stringContaining('check_and_increment_rate_limit'),
+        })
+      );
+    });
+  });
 });

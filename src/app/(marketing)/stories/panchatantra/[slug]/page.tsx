@@ -9,6 +9,7 @@ import {
   panchatantraCoverImage,
   panchatantraStoryUrl,
 } from "@/lib/panchatantra-public";
+import { fitDocumentTitle, trimMetaDescription } from "@/lib/seo/geo-extractors";
 import { PanchatantraStoryView } from "../PanchatantraStoryView";
 
 type StoryPageProps = { params: Promise<{ slug: string }> };
@@ -25,8 +26,10 @@ export async function generateMetadata({ params }: StoryPageProps): Promise<Meta
   if (!story) return {};
 
   const url = panchatantraStoryUrl(slug, "en");
-  const title = `${story.title}: Panchatantra Story | Shoonaya`;
-  const description = `${story.title}, a Panchatantra fable retold by Shoonaya. ${story.moral}`;
+  const title = fitDocumentTitle(`${story.title}: Panchatantra Story`);
+  const description = trimMetaDescription(
+    `${story.title} — Panchatantra story in English & Hindi with moral: ${story.moral}`,
+  );
   const cover = panchatantraCoverImage(story, "en");
 
   return {

@@ -38,15 +38,15 @@ export const whatIsHinduismEssay: JournalEssay = {
   ],
   sections: [
     {
-      heading: "Sanatan Dharma and Core Beliefs",
+      heading: "What Are the Core Beliefs of Hinduism (Dharma, Karma & Samsara)?",
       highlights: [
         { label: "Traditional Name", value: "Sanatana Dharma", note: "Timeless order & right living" },
         { label: "Four Human Aims", value: "4 Purusharthas", note: "Dharma, Artha, Kama, Moksha" },
         { label: "Canonical Triad", value: "Prasthanatrayi", note: "Upanishads, Gita, Brahma Sutras" },
       ],
       paragraphs: [
-        "Unlike traditions anchored in a single historical prophet or uniform dogma, Sanatana Dharma grew as a family of contemplative lineages united by shared philosophical touchstones: the Vedas and Upanishads (Shruti), the Ramayana, Mahabharata, Bhagavad Gita, and Puranas (Smriti), and lived community practices.",
-        "At the heart of this worldview is Dharma—not merely external ritual, but truthfulness (Satya), non-harm (Ahimsa), compassion, and fulfilling one's responsibilities without selfishness. Prosperity (Artha) and joy (Kama) are affirmed as wholesome when guided by Dharma, pointing ultimately toward inner freedom (Moksha).",
+        "The core beliefs of Hinduism center on Dharma (truthful, non-harming duty), Karma (moral cause and effect in thought, word, and action), Samsara (the cycle of birth, death, and rebirth), and Moksha (spiritual liberation from ignorance). Together they describe a living journey rather than a single fixed dogma.",
+        "Traditionally called Sanatana Dharma, this family of contemplative lineages is anchored in shared scriptural touchstones: the Vedas and Upanishads (Shruti), along with the Ramayana, Mahabharata, Bhagavad Gita, and Puranas (Smriti). Right living also affirms honest prosperity (Artha) and wholesome joy (Kama) whenever guided by Dharma and oriented toward Moksha.",
       ],
       quote: {
         text: "वासांसि जीर्णानि यथा विहाय नवानि गृह्णाति नरोऽपराणि । तथा शरीराणि विहाय जीर्णान्यन्यानि संयाति नवानि देही ॥",

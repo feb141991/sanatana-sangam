@@ -30,7 +30,7 @@ export const sikhCalendar2027Essay: JournalEssay = {
   publishedDate: "November 2026",
   emblem: "/relics/deg-teg.png",
   excerpt:
-    "A clear, verified 2027 Sikh calendar covering Guru Gobind Singh Gurpurab (15 Jan), Holla Mohalla (21 Feb), Baisakhi (14 Apr), Bandhi Chhor Divas (28 Oct), and Guru Nanak Gurpurab (13 Nov).",
+    "Confirmed 2027 Sikh calendar dates: Guru Gobind Singh Gurpurab (15 Jan), Holla Mohalla (21 Feb), Baisakhi (14 Apr), Bandhi Chhor Divas & Guru Nanak Gurpurab.",
   keyTakeaways: [
     "9 major Sikh observances are confirmed in Shoonaya's 2027 register.",
     "Baisakhi (Khalsa Sajna Diwas) falls on Wednesday, 14 April 2027.",
@@ -38,14 +38,14 @@ export const sikhCalendar2027Essay: JournalEssay = {
   ],
   sections: [
     {
-      heading: "2027 Sikh Calendar Overview",
+      heading: "What Are the Sikh Gurpurab & Khalsa Dates in 2027?",
       highlights: [
         { label: "Baisakhi 2027", value: "14 April 2027", note: "Khalsa Sajna Diwas" },
         { label: "Bandhi Chhor Divas", value: "28 October 2027", note: "Thursday" },
         { label: "Guru Nanak Gurpurab", value: "13 November 2027", note: "Saturday · Kartik Purnima" },
       ],
       paragraphs: [
-        "In 2027, Guru Gobind Singh Ji's Gurpurab is on 15 January, Baisakhi (Khalsa Sajna Diwas) is on 14 April, Bandhi Chhor Divas is on 28 October, and Guru Nanak Dev Ji's Gurpurab is on 13 November. Across the year, Sikh observances balance joyful Prakash Utsav celebrations with solemn Shaheedi Diwas remembrances centered on Gurbani kirtan, Nitnem, and selfless Langar/Chhabeel seva.",
+        "In 2027, Guru Gobind Singh Ji's Gurpurab falls on 15 January, Baisakhi (Khalsa Sajna Diwas) on 14 April, Bandhi Chhor Divas on 28 October, and Guru Nanak Dev Ji's Gurpurab on 13 November. Across the year, Sikh observances balance joyful Prakash Utsav celebrations with solemn Shaheedi Diwas remembrances centered on Gurbani kirtan, Nitnem, and selfless Langar/Chhabeel seva.",
       ],
       table: {
         caption: "Confirmed 2027 Sikh observances",
@@ -63,6 +63,12 @@ export const sikhCalendar2027Essay: JournalEssay = {
           ["26 December 2027", "Sahibzade Shaheedi Diwas", "Shaheedi", "Honoring the Chhote Sahibzade"],
         ],
       },
+    },
+    {
+      heading: "What Is Bandhi Chhor Divas & When Is It in 2027?",
+      paragraphs: [
+        "Bandhi Chhor Divas ('Day of Liberation') commemorates Guru Hargobind Sahib Ji's release from detention at Gwalior fort and return to Amritsar. In 2027, it is published for Thursday, 28 October 2027, marked by Gurbani kirtan, lighting of Sri Harmandir Sahib and homes, and Langar seva.",
+      ],
     },
   ],
   practiceGuidance: {
