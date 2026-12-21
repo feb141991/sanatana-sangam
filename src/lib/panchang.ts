@@ -13,6 +13,7 @@ import {
   PANCHANG_TRUST_META,
 } from '@sangam/panchang-engine';
 import { getCachedPanchang, setCachedPanchang } from '@/lib/panchang/precomputed-grid';
+import { civilDateOf, vikramSamvatYear } from '@/lib/calendar/era-year';
 
 // Re-exported, not redeclared -- was previously duplicated verbatim in both
 // this file and packages/panchang-engine/src/index.ts, with no single
@@ -485,11 +486,12 @@ export function calculatePanchang(
   const masaIndex = (Math.floor(astro.sunSidereal / 30) + 11) % 12;
   const masaName = MASA_NAMES[masaIndex];
 
-  const gregYear = utcOffsetHours !== undefined ? civilDateAtOffset(date, utcOffsetHours).year : date.getFullYear();
-  // Vikrama Samvat increases by 1 at Chaitra Shukla Pratipada (~late March/early April).
-  // We use April 1 as the approximate cutover — accurate to ±14 days for display purposes.
-  const samvatCutover = new Date(gregYear, 3, 1); // April 1 (month is 0-indexed)
-  const samvatYear = date >= samvatCutover ? gregYear + 57 : gregYear + 56;
+  // The Vikram Samvat turns on Chaitra Shukla Pratipada at this place (the rule and its source: era-year.ts).
+  const samvatYear = vikramSamvatYear(civilDateOf(date, timezone), {
+    lat,
+    lon,
+    tz: timezone ?? Intl.DateTimeFormat().resolvedOptions().timeZone,
+  });
   const samvatName = SAMVAT_NAMES[(samvatYear - 1) % 60] ?? '';
 
   const result: PanchangData = {
