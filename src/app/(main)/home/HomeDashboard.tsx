@@ -1291,25 +1291,27 @@ export default function HomeDashboard({
                 </section>
 
                 {/* Shloka block */}
-                <section
-                  className="rounded-[1.4rem] p-5"
-                  style={{ background: 'rgba(197, 160, 89,0.09)', border: '1px solid rgba(197, 160, 89,0.18)' }}
-                >
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.16em] mb-3"
-                    style={{ color: 'var(--brand-primary)' }}>
-                    Sacred Verse
-                  </p>
-                  <p className="festival-story-verse">{_activeStory.shloka.text}</p>
-                  {getTransliteration(_activeStory.shloka.text, _activeStory.shloka.transliteration || '', transliterationLanguage ?? 'en') !== _activeStory.shloka.text && (
-                    <p className="festival-story-transliteration">
-                      {getTransliteration(_activeStory.shloka.text, _activeStory.shloka.transliteration || '', transliterationLanguage ?? 'en')}
+                {_activeStory.shloka && (
+                  <section
+                    className="rounded-[1.4rem] p-5"
+                    style={{ background: 'rgba(197, 160, 89,0.09)', border: '1px solid rgba(197, 160, 89,0.18)' }}
+                  >
+                    <p className="text-[10px] font-semibold uppercase tracking-[0.16em] mb-3"
+                      style={{ color: 'var(--brand-primary)' }}>
+                      Sacred Verse
                     </p>
-                  )}
-                  <p className="festival-story-prose mt-3 italic">&ldquo;{_activeStory.shloka.translation}&rdquo;</p>
-                  <p className="text-[10px] mt-2" style={{ color: 'var(--text-dim)' }}>
-                    — {_activeStory.shloka.source}
-                  </p>
-                </section>
+                    <p className="festival-story-verse">{_activeStory.shloka.text}</p>
+                    {getTransliteration(_activeStory.shloka.text, _activeStory.shloka.transliteration || '', transliterationLanguage ?? 'en') !== _activeStory.shloka.text && (
+                      <p className="festival-story-transliteration">
+                        {getTransliteration(_activeStory.shloka.text, _activeStory.shloka.transliteration || '', transliterationLanguage ?? 'en')}
+                      </p>
+                    )}
+                    <p className="festival-story-prose mt-3 italic">&ldquo;{_activeStory.shloka.translation}&rdquo;</p>
+                    <p className="text-[10px] mt-2" style={{ color: 'var(--text-dim)' }}>
+                      — {_activeStory.shloka.source}
+                    </p>
+                  </section>
+                )}
 
                 {/* Rituals */}
                 <section>

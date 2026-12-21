@@ -388,8 +388,8 @@ describe('Single-Day Festival Content — Sourced Provenance & Zero Fabrication'
     for (const f of data.festivals) {
       if (!f.mantra) {
         expect(
-          ['gupt-navratri-ashadha-begins', 'ahoi-ashtami', ...CARD_WITHOUT_DOS_DONTS_OR_MANTRA, ...Object.keys(DATED_CARDS_REVIEWED_FIELDS)],
-          'Only the teacher-guided Gupt Navratri card and the cards with no sourced mantra (Ahoi, Mokshada) may omit one',
+          ['gupt-navratri-ashadha-begins', 'ahoi-ashtami', 'lohri', ...CARD_WITHOUT_DOS_DONTS_OR_MANTRA, ...Object.keys(DATED_CARDS_REVIEWED_FIELDS)],
+          'Only the teacher-guided Gupt Navratri card, Lohri (lines withdrawn 2026-12-22: not in Gurbani as written) and the cards with no sourced mantra (Ahoi, Mokshada) may omit one',
         ).toContain(f.definitionKey);
         continue;
       }

@@ -36,7 +36,10 @@ describe('festival story coverage and claim boundaries', () => {
   });
 
   it('requires story citation structure without claiming that structure proves authenticity', () => {
+    // Lohri's verse was withdrawn on 2026-12-22: not in Gurbani as written. This list may only shrink.
+    expect(FESTIVAL_STORIES.filter((story) => !story.shloka).map((story) => story.slug)).toEqual(['Lohri']);
     for (const story of FESTIVAL_STORIES) {
+      if (!story.shloka) continue;
       expect(story.shloka.text.trim().length, story.slug).toBeGreaterThan(0);
       expect(story.shloka.translation.trim().length, story.slug).toBeGreaterThan(0);
       expect(story.shloka.source.trim().length, story.slug).toBeGreaterThan(0);

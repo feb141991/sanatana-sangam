@@ -12,11 +12,16 @@
  * Council Review founder:pt-prince-20261031. Detailed concordance registered in
  * docs/content-reviews/festival-stories-critical-apparatus-concordance.md.
  *
+ * Correction 2026-12-22: three Sikh entries failed that claim (Lohri verse withdrawn; Bandhi Chhor and
+ * Har Krishan credits fixed). See docs/content-reviews/mantra-check-2026-12-22.md. Not every other entry
+ * has been checked again.
+ *
  * Content per festival:
  *  - origin      : In-depth historical / scriptural background (~150-200 words)
  *  - significance: Philosophical and spiritual essence (~150-200 words)
  *  - rituals     : 4-5 concrete, step-by-step liturgical and community practices
- *  - shloka      : Primary canonical verse (Sanskrit / Gurmukhi / Prakrit / Pali) with translation & source
+ *  - shloka      : Primary canonical verse (Sanskrit / Gurmukhi / Prakrit / Pali) with translation & source.
+ *                  Absent where no verse could be confirmed; never fill the gap from memory.
  *  - practice    : Contemplative call-to-action for the practitioner today
  * ─────────────────────────────────────────────────────────────────────────────
  */
@@ -36,7 +41,7 @@ export interface FestivalStory {
   origin: string;
   significance: string;
   rituals: string[];
-  shloka: ShlokaEntry;
+  shloka?: ShlokaEntry;
   practice: string;
 }
 
@@ -413,12 +418,6 @@ export const FESTIVAL_STORIES: FestivalStory[] = [
       "Singing traditional Punjabi folk songs celebrating Dulla Bhatti and dancing Bhangra and Giddha",
       "Sharing a festive feast of Sarson da Saag, Makki di Roti, and winter sweets with family and neighbors"
     ],
-    "shloka": {
-      "text": "ਸਭੇ ਜੀਅ ਸਮਾਲਿ ਨਿਰੰਜਨੁ ਆਪਣਾ।\nਜੀਅ ਜੰਤ ਸਭਿ ਤਿਸ ਕੇ ਸਭਨਾ ਰਿਜਕੁ ਦਿਤੋਨੁ ਅਪਾਰਾ॥",
-      "transliteration": "Sabhe jīa samāli nirañjanu āpaṇā,\nJīa jaṃta sabhi tisa ke sabhanā rijaku ditonu apārā.",
-      "translation": "The Immaculate Lord cherishes all His creation.\nAll beings belong to Him; He bestows boundless sustenance upon everyone.",
-      "source": "Guru Granth Sahib Ji (Ang 652, Guru Ram Das Ji)"
-    },
     "practice": "Today, share warmth with those outside your circle. Gift warm food, tea, or winter essentials to someone working outdoors in the cold."
   },
   {
@@ -517,7 +516,7 @@ export const FESTIVAL_STORIES: FestivalStory[] = [
       "text": "ਸਤਿਗੁਰ ਬੰਦੀਛੋੜੁ ਹੈ ਜੀਵਣ ਮੁਕਤਿ ਕਰੈ ਓਡੀਣਾ॥",
       "transliteration": "Satigur bandīchoṛu hai jīvaṇa mukati karai oḍīṇā.",
       "translation": "The True Guru is the Liberator from all bondage;\nHe brings liberation to the soul even while living in this world.",
-      "source": "Bhai Gurdas Ji Vaaran (Vaar 24, Pauri 20)"
+      "source": "Bhai Gurdas Ji Vaaran (Vaar 26, Pauri 20)"
     },
     "practice": "Today, light a diya with the conscious intention of releasing a habit, fear, or resentment that has kept you in inner captivity. Seek to help someone else feel free."
   },
@@ -1009,7 +1008,7 @@ export const FESTIVAL_STORIES: FestivalStory[] = [
     "origin": "Sri Guru Har Krishan Ji, the eighth Sikh Guru, was born at Kiratpur Sahib in 1656 to Guru Har Rai Ji and Mata Sulakkhani Ji, and assumed the spiritual throne of Guruship in 1661 at the tender age of five, becoming revered across history as the \"Bal Guru\" (Child Guru). Despite his young age, Guru Har Krishan possessed profound spiritual maturity, razor-sharp intellect, and boundless divine compassion. When a proud Brahmin scholar named Pandit Lal Chand challenged the young Guru at Panjokhra near Ambala to debate and translate the complex Sanskrit verses of the Bhagavad Gita, the Guru did not enter into an intellectual contest. Instead, he summoned a poor, uneducated, mute water-carrier from the village named Chhaju, touched him on the head with his walking stick, and instructed him to expound the scripture. To the astonishment of the assembled crowd and the utter humbling of the proud scholar, Chhaju delivered an extraordinarily penetrating, scholarly exposition of the Gita's philosophy, demonstrating that divine wisdom flows from the grace of the Guru, not from scholastic arrogance. Summoned to Delhi by Mughal Emperor Aurangzeb, the Guru agreed to visit on the condition that he would not meet the Emperor personally. Arriving in Delhi, he resided at the royal bungalow of Raja Jai Singh of Amber (the site of modern Gurdwara Bangla Sahib), which soon became a sanctuary of solace for thousands of afflicted citizens. Raja Jai Singh's queen, wishing to test the young Guru's spiritual discernment, disguised herself as a humble maidservant and sat among the palace attendants; the child Guru walked straight to her, sat in her lap, and gently affirmed her true royal identity, dispelling all doubts about his divine perception.",
     "significance": "During Guru Har Krishan's stay in Delhi, the city was struck by a devastating epidemic of smallpox and cholera that claimed thousands of lives daily. While the wealthy and powerful fled the capital in panic, the seven-year-old Guru walked fearlessly through the narrow, infected alleys, personally nursing the sick, comforting the destitute, and providing clean water from the well of Raja Jai Singh's mansion, which had been blessed by his prayers. Disregarding his own physical safety, the young Guru contracted the virulent smallpox himself. Even as high fever engulfed his mortal frame, he refused medical treatment, declaring that his physical body was willingly sacrificed so that the suffering citizens of Delhi could be healed and liberated from the epidemic. Before casting off his mortal frame in 1664 at the age of seven, he uttered his historic final words: \"Baba Bakale,\" pointing the Sikhs toward his grand-uncle, Guru Tegh Bahadur, residing in Bakala as the ninth Guru. Daily Sikh morning prayer (Ardas) opens with the revered invocation: \"Sri Har Krishan dhiaiye, jis dithe sab dukh jaye\" (Contemplate Sri Har Krishan, by whose holy vision all suffering vanishes). His legacy inspires practitioners to recognize that spiritual authority is not measured by physical age, but by the purity, fearlessness, and selflessness of the soul. His short life stands as an eternal testament to supreme childhood innocence, selfless healing, and ultimate sacrifice for the welfare of humanity.",
     "rituals": [
-      "Recitation of the Sikh Ardas: chanting the sacred lines of Bhai Gurdas: \"Sri Har Krishan Dhiyaye Jis Dithe Sabh Dukh Jaye\" with folded hands",
+      "Recitation of the Sikh Ardas: chanting its opening lines, \"Sri Har Krishan Dhiyaye Jis Dithe Sabh Dukh Jaye\", with folded hands",
       "Consuming Amrit Jal: drinking water sanctified from the holy sarovar of Gurdwara Bangla Sahib, praying for physical healing and spiritual solace",
       "Free Medical Seva: organizing free medical dispensaries, blood donation camps, and distributing medicines to the destitute on Gurpurab",
       "Langar of Healing: serving clean, nutritious meals to patients and families outside public hospitals in the Guru's memory",
@@ -1019,7 +1018,7 @@ export const FESTIVAL_STORIES: FestivalStory[] = [
       "text": "ਸ੍ਰੀ ਹਰਿਕਿਸਨ ਧਿਆਈਐ ਜਿਸੁ ਡਿਠੇ ਸਭਿ ਦੁਖਿ ਜਾਇ ॥",
       "transliteration": "Sree Hari Krishan dhee-aa-ee-ai jisu dithe sabhi dukhi jaa-i.",
       "translation": "Meditate with deep reverence upon Sri Guru Har Krishan; beholding his divine countenance, all afflictions, sufferings, and sorrows dissolve away.",
-      "source": "Bhai Gurdas Ji Vaaran, Vaar 1, Pauri 48 / Sikh Ardas 1"
+      "source": "Var Sri Bhagauti Ji Ki, Sri Dasam Granth, Ang 119 (opening of the Sikh Ardas)"
     },
     "practice": "Think of someone who is currently suffering from illness, grief, or distress. Offer tangible help today: bring them nourishing food, assist with their chores, or send a heartfelt message wishing them healing and strength."
   },
