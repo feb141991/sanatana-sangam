@@ -175,3 +175,26 @@ yet approved in Hindi). The Hindi name of each card was already in the file; it 
 Every other card keeps its Hindi marked pending, so it is not shown. Each app screen that reads a card shows the
 Hindi only when it is present and not pending; the Native app takes cards from a generated snapshot that has not
 been regenerated.
+
+## 22 December: Hindi for cards 11 to 20
+
+**Status:** approved in chat by the founder on 2026-12-22: "Approve 11 to 20". Same terms as the entry for cards 1 to 10
+above: Hindi added for the name, tagline, significance, rituals, puja items and do-nots each card already has; the
+English is unchanged; one reviewer; no separate Hindi language reviewer; not released, not merged. Drafted by
+Antigravity, checked against the English by program and by Claude, read and approved by the founder.
+
+Wording kept from the earlier decisions: the afternoon part of a day is "दोपहर बाद के भाग", a sankalpa is "संकल्प",
+kusha grass is "कुश", sandals are "जूते". "Married women" (card 12) is सुहागिन; the book's word सुवासिनी means the same.
+
+| No | Card | Key |
+|---|---|---|
+| 11 | Rambha Tritiya | `rambha-tritiya` |
+| 12 | Vishnu Pavitraropana | `vishnu-pavitraropana` |
+| 13 | Shiva Pavitraropana | `shiva-pavitraropana` |
+| 14 | Rigveda Upakarma | `upakarma-rigveda` |
+| 15 | Yajurveda Upakarma | `upakarma-yajurveda` |
+| 16 | Rishi Panchami | `rishi-panchami` |
+| 17 | Surya Shashthi | `surya-shashthi` |
+| 18 | Shravana Dvadashi | `shravana-dvadashi` |
+| 19 | Kapila Shashthi | `kapila-shashthi` |
+| 20 | Pratipada Shraddha (Pitru Paksha begins) | `pratipada-shraddha` |

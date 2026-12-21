@@ -31027,12 +31027,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "tagline": {
         "value": {
-          "en": "A vrat for good fortune"
+          "en": "A vrat for good fortune",
+          "hi": "सौभाग्य के लिए एक व्रत"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -31062,12 +31063,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "significance": {
         "value": {
-          "en": "A vrat on Jyeshtha Shukla Tritiya. The Narada Purana says it gives a woman good fortune, wealth, children and a mind set on dharma."
+          "en": "A vrat on Jyeshtha Shukla Tritiya. The Narada Purana says it gives a woman good fortune, wealth, children and a mind set on dharma.",
+          "hi": "ज्येष्ठ शुक्ल तृतीया को एक व्रत। नारद पुराण कहता है कि यह स्त्री को सौभाग्य, धन, संतान और धर्म में लगा मन देता है।"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -31097,7 +31099,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "rituals": {
@@ -31106,6 +31108,11 @@
             "Worship Goddess Bhavani",
             "Offer homa",
             "Honour a Brahmin couple with fragrance, flowers and cloth, and feed them"
+          ],
+          "hi": [
+            "देवी भवानी की पूजा करें",
+            "होम अर्पित करें",
+            "एक ब्राह्मण दंपति का सुगंध, फूल और वस्त्र से सम्मान करें, और उन्हें भोजन कराएँ"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -31136,7 +31143,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "dos": {
@@ -31218,12 +31225,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "tagline": {
         "value": {
-          "en": "Offering sacred threads to Vishnu"
+          "en": "Offering sacred threads to Vishnu",
+          "hi": "विष्णु को पवित्र सूत्र अर्पित करना"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -31264,12 +31272,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "significance": {
         "value": {
-          "en": "Garlands of sacred thread (pavitra) are offered to Vishnu on the day the Ekadashi fast is broken in Shravana's bright half. Dharmasindhu calls it a standing duty that completes the year's worship."
+          "en": "Garlands of sacred thread (pavitra) are offered to Vishnu on the day the Ekadashi fast is broken in Shravana's bright half. Dharmasindhu calls it a standing duty that completes the year's worship.",
+          "hi": "श्रावण के शुक्ल पक्ष में एकादशी का उपवास खोलने के दिन विष्णु को पवित्र सूत्र (पवित्रा) की मालाएँ अर्पित की जाती हैं। धर्मसिंधु इसे एक नित्य कर्तव्य कहता है जो पूरे वर्ष की पूजा को पूर्ण करता है।"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -31310,7 +31319,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "rituals": {
@@ -31322,6 +31331,14 @@
             "Offer them in the morning",
             "Honour the guru, and give pavitras to Brahmins and married women",
             "Wear one with your family; after three nights worship the deity and take the pavitras down"
+          ],
+          "hi": [
+            "सूती धागे से, नौ लड़ियों और गाँठों के साथ, पवित्रा बनाएँ",
+            "उन पर पंचगव्य छिड़कें, धोएँ, और उन पर देवता के मंत्र का 108 बार जाप करें",
+            "उन्हें रात भर ढककर रखें और जागरण करें",
+            "उन्हें सुबह अर्पित करें",
+            "गुरु का सम्मान करें, और ब्राह्मणों तथा सुहागिन स्त्रियों को पवित्रा दें",
+            "अपने परिवार के साथ एक धारण करें; तीन रातों के बाद देवता की पूजा करें और पवित्रा उतार लें"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -31363,7 +31380,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "dos": {
@@ -31393,6 +31410,12 @@
             "Kumkum",
             "Bamboo tray and cloth",
             "Panchagavya"
+          ],
+          "hi": [
+            "सूती धागा",
+            "कुमकुम",
+            "बाँस की डलिया और वस्त्र",
+            "पंचगव्य"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -31434,7 +31457,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       }
     },
@@ -31495,12 +31518,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "tagline": {
         "value": {
-          "en": "Offering sacred threads to Shiva"
+          "en": "Offering sacred threads to Shiva",
+          "hi": "शिव को पवित्र सूत्र अर्पित करना"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -31550,12 +31574,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "significance": {
         "value": {
-          "en": "Garlands of sacred thread (pavitra) are offered to Shiva on Shravana Shukla Chaturdashi. Dharmasindhu calls it a standing duty that completes the year's worship."
+          "en": "Garlands of sacred thread (pavitra) are offered to Shiva on Shravana Shukla Chaturdashi. Dharmasindhu calls it a standing duty that completes the year's worship.",
+          "hi": "श्रावण शुक्ल चतुर्दशी को शिव को पवित्र सूत्र (पवित्रा) की मालाएँ अर्पित की जाती हैं। धर्मसिंधु इसे एक नित्य कर्तव्य कहता है जो पूरे वर्ष की पूजा को पूर्ण करता है।"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -31605,7 +31630,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "rituals": {
@@ -31616,6 +31641,13 @@
             "Keep them covered overnight and keep vigil",
             "Offer them in the morning",
             "Honour the guru and share pavitras"
+          ],
+          "hi": [
+            "सूती धागे से, नौ लड़ियों और गाँठों के साथ, पवित्रा बनाएँ",
+            "उन पर पंचगव्य छिड़कें, धोएँ, और उन पर देवता के मंत्र का 108 बार जाप करें",
+            "उन्हें रात भर ढककर रखें और जागरण करें",
+            "उन्हें सुबह अर्पित करें",
+            "गुरु का सम्मान करें और पवित्रा बाँटें"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -31666,7 +31698,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "dos": {
@@ -31695,6 +31727,11 @@
             "Cotton thread",
             "Kumkum",
             "Panchagavya"
+          ],
+          "hi": [
+            "सूती धागा",
+            "कुमकुम",
+            "पंचगव्य"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -31745,7 +31782,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       }
     },
@@ -31796,12 +31833,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "tagline": {
         "value": {
-          "en": "The yearly renewal of Veda study for Rigvedis"
+          "en": "The yearly renewal of Veda study for Rigvedis",
+          "hi": "ऋग्वेदियों के लिए वेद अध्ययन का वार्षिक पुनरारंभ"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -31841,12 +31879,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "significance": {
         "value": {
-          "en": "The yearly rite of beginning Veda study again. For those of the Rigveda, Dharmasindhu takes the day of the Shravana star in Shravana's bright half, else Panchami or the Hasta star, in the forenoon."
+          "en": "The yearly rite of beginning Veda study again. For those of the Rigveda, Dharmasindhu takes the day of the Shravana star in Shravana's bright half, else Panchami or the Hasta star, in the forenoon.",
+          "hi": "वेद अध्ययन को पुनः आरंभ करने का वार्षिक अनुष्ठान। ऋग्वेद से जुड़े लोगों के लिए, धर्मसिंधु श्रावण के शुक्ल पक्ष में श्रवण नक्षत्र का दिन लेता है, अन्यथा पंचमी या हस्त नक्षत्र, पूर्वाह्न में।"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -31886,7 +31925,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "rituals": {
@@ -31895,6 +31934,11 @@
             "Do the rite in the forenoon",
             "Worship the rishis",
             "Bathe (the text says bathing that day removes faults)"
+          ],
+          "hi": [
+            "अनुष्ठान पूर्वाह्न में करें",
+            "ऋषियों की पूजा करें",
+            "स्नान करें (मूल पाठ कहता है कि उस दिन स्नान करने से दोष दूर होते हैं)"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -31935,7 +31979,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "dos": {
@@ -32036,12 +32080,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "tagline": {
         "value": {
-          "en": "The yearly renewal of Veda study for Yajurvedis"
+          "en": "The yearly renewal of Veda study for Yajurvedis",
+          "hi": "यजुर्वेदियों के लिए वेद अध्ययन का वार्षिक पुनरारंभ"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -32101,12 +32146,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "significance": {
         "value": {
-          "en": "The yearly rite of beginning Veda study again. For most Yajurvedis Dharmasindhu takes Shravana Purnima; the branches differ in some years."
+          "en": "The yearly rite of beginning Veda study again. For most Yajurvedis Dharmasindhu takes Shravana Purnima; the branches differ in some years.",
+          "hi": "वेद अध्ययन को पुनः आरंभ करने का वार्षिक अनुष्ठान। अधिकांश यजुर्वेदियों के लिए धर्मसिंधु श्रावण पूर्णिमा लेता है; कुछ वर्षों में शाखाओं के अनुसार अंतर होता है।"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -32166,7 +32212,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "rituals": {
@@ -32176,6 +32222,12 @@
             "Worship the rishis",
             "Put on a new sacred thread",
             "Eat one meal"
+          ],
+          "hi": [
+            "देवताओं, ऋषियों और पितरों को अर्पण करें",
+            "ऋषियों की पूजा करें",
+            "नया यज्ञोपवीत धारण करें",
+            "एक समय भोजन करें"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -32236,7 +32288,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "dos": {
@@ -32263,6 +32315,9 @@
         "value": {
           "en": [
             "New sacred thread"
+          ],
+          "hi": [
+            "नया यज्ञोपवीत"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -32323,7 +32378,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       }
     },
@@ -32364,12 +32419,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "tagline": {
         "value": {
-          "en": "A vrat honouring the seven rishis"
+          "en": "A vrat honouring the seven rishis",
+          "hi": "सात ऋषियों के सम्मान में एक व्रत"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -32399,12 +32455,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "significance": {
         "value": {
-          "en": "On Bhadrapada Shukla Panchami, at midday, the seven rishis are worshipped."
+          "en": "On Bhadrapada Shukla Panchami, at midday, the seven rishis are worshipped.",
+          "hi": "भाद्रपद शुक्ल पंचमी को, दोपहर में, सात ऋषियों की पूजा की जाती है।"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -32434,7 +32491,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "rituals": {
@@ -32445,6 +32502,13 @@
             "Worship the seven rishis (Kashyapa, Atri, Bharadvaja, Vishvamitra, Gautama, Jamadagni, Vasishtha) with fragrance, flowers, incense and lamps",
             "Offer arghya",
             "Eat food grown on unploughed land"
+          ],
+          "hi": [
+            "किसी नदी या स्वच्छ जल में स्नान करें",
+            "लीपी हुई वेदी बनाएँ और उस पर कुश घास बिछाएँ",
+            "सात ऋषियों (कश्यप, अत्रि, भारद्वाज, विश्वामित्र, गौतम, जमदग्नि, वसिष्ठ) की सुगंध, फूल, धूप और दीपक से पूजा करें",
+            "अर्घ्य अर्पित करें",
+            "बिना जोती गई भूमि पर उगा अन्न खाएँ"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -32475,7 +32539,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "dos": {
@@ -32504,6 +32568,11 @@
             "Kusha grass",
             "Fragrance, flowers, incense, lamps",
             "Grain grown without ploughing (for example shyamaka)"
+          ],
+          "hi": [
+            "कुश घास",
+            "सुगंध, फूल, धूप, दीपक",
+            "बिना जोते उगाया गया अन्न (उदाहरण के लिए श्यामाक)"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -32534,7 +32603,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       }
     },
@@ -32566,12 +32635,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "tagline": {
         "value": {
-          "en": "A day of Sun worship in Bhadrapada"
+          "en": "A day of Sun worship in Bhadrapada",
+          "hi": "भाद्रपद में सूर्य पूजा का एक दिन"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -32592,12 +32662,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "significance": {
         "value": {
-          "en": "On Bhadrapada Shukla Shashthi joined with Saptami, the Sun is worshipped. This is not the Chhath festival of Kartik."
+          "en": "On Bhadrapada Shukla Shashthi joined with Saptami, the Sun is worshipped. This is not the Chhath festival of Kartik.",
+          "hi": "सप्तमी से जुड़ी भाद्रपद शुक्ल षष्ठी को सूर्य की पूजा की जाती है। यह कार्तिक का छठ पर्व नहीं है।"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -32618,7 +32689,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "rituals": {
@@ -32627,6 +32698,11 @@
             "Bathe",
             "Worship the Sun",
             "Take panchagavya"
+          ],
+          "hi": [
+            "स्नान करें",
+            "सूर्य की पूजा करें",
+            "पंचगव्य ग्रहण करें"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -32648,7 +32724,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "dos": {
@@ -32675,6 +32751,9 @@
         "value": {
           "en": [
             "Panchagavya"
+          ],
+          "hi": [
+            "पंचगव्य"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -32696,7 +32775,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       }
     },
@@ -32738,12 +32817,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "tagline": {
         "value": {
-          "en": "A fast when Dvadashi meets the Shravana star"
+          "en": "A fast when Dvadashi meets the Shravana star",
+          "hi": "जब द्वादशी का मिलन श्रवण नक्षत्र से होता है तब का उपवास"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -32774,12 +32854,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "significance": {
         "value": {
-          "en": "A fast on the Bhadrapada Shukla Dvadashi that has the Shravana star, even for a short while. If Dvadashi never has the star but Ekadashi does, the fast is kept on Ekadashi; with neither, there is no such day."
+          "en": "A fast on the Bhadrapada Shukla Dvadashi that has the Shravana star, even for a short while. If Dvadashi never has the star but Ekadashi does, the fast is kept on Ekadashi; with neither, there is no such day.",
+          "hi": "भाद्रपद शुक्ल द्वादशी को उपवास, जिसमें श्रवण नक्षत्र हो, चाहे थोड़े ही समय के लिए हो। यदि द्वादशी में यह नक्षत्र कभी न हो परंतु एकादशी में हो, तो उपवास एकादशी को रखा जाता है; दोनों में न होने पर, ऐसा कोई दिन नहीं होता।"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -32810,7 +32891,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "rituals": {
@@ -32821,6 +32902,13 @@
             "Offer cloth, sacred thread, sandals and an umbrella",
             "Fast",
             "Next day give a pot of water with curd and rice wrapped in cloth, with the umbrella and the image"
+          ],
+          "hi": [
+            "जहाँ संभव हो वहाँ नदियों के संगम पर स्नान करें",
+            "जल कलश पर जनार्दन के रूप में विष्णु की पूजा करें (मूल पाठ में सोने की मूर्ति)",
+            "वस्त्र, यज्ञोपवीत, जूते और छाता अर्पित करें",
+            "उपवास रखें",
+            "अगले दिन वस्त्र में लिपटे दही और चावल के साथ जल का कलश, छाता और मूर्ति दें"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -32852,7 +32940,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "dos": {
@@ -32882,6 +32970,12 @@
             "Image of Vishnu",
             "Cloth, sacred thread, sandals, umbrella",
             "Curd and rice"
+          ],
+          "hi": [
+            "जल कलश",
+            "विष्णु की मूर्ति",
+            "वस्त्र, यज्ञोपवीत, जूते, छाता",
+            "दही और चावल"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -32913,7 +33007,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       }
     },
@@ -32964,12 +33058,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "tagline": {
         "value": {
-          "en": "A rare meeting of tithi, weekday, star and yoga"
+          "en": "A rare meeting of tithi, weekday, star and yoga",
+          "hi": "तिथि, वार, नक्षत्र और योग का एक दुर्लभ संयोग"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -33009,12 +33104,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "significance": {
         "value": {
-          "en": "A rare day: Bhadrapada Krishna Shashthi falling on Tuesday with the Rohini star and Vyatipata yoga (stronger still when the Sun is in Hasta). Gifts and offerings made that day are said to multiply greatly."
+          "en": "A rare day: Bhadrapada Krishna Shashthi falling on Tuesday with the Rohini star and Vyatipata yoga (stronger still when the Sun is in Hasta). Gifts and offerings made that day are said to multiply greatly.",
+          "hi": "एक दुर्लभ दिन: मंगलवार को रोहिणी नक्षत्र और व्यतीपात योग के साथ पड़ने वाली भाद्रपद कृष्ण षष्ठी (जब सूर्य हस्त में हों तब और भी प्रबल)। कहा जाता है कि उस दिन दिए गए दान और अर्पण कई गुना बढ़ते हैं।"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -33054,7 +33150,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "rituals": {
@@ -33066,6 +33162,14 @@
             "Worship the Sun, with karavira and arka flowers, and offer twelve arghyas",
             "Keep vigil and offer homa",
             "Give food and a brown (kapila) cow; shraddha may also be done"
+          ],
+          "hi": [
+            "इसे दिन में करें",
+            "सूर्य के लिए उपवास का संकल्प लें",
+            "सुगंधित लेप और पंचगव्य से स्नान करें",
+            "करवीर और अर्क के फूलों के साथ सूर्य की पूजा करें, और बारह अर्घ्य अर्पित करें",
+            "जागरण करें और होम अर्पित करें",
+            "भोजन और एक भूरी (कपिला) गाय दें; श्राद्ध भी किया जा सकता है"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -33106,7 +33210,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "dos": {
@@ -33134,6 +33238,10 @@
           "en": [
             "Karavira and arka flowers",
             "Water pot"
+          ],
+          "hi": [
+            "करवीर और अर्क के फूल",
+            "जल कलश"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -33174,7 +33282,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       }
     },
@@ -33226,12 +33334,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "tagline": {
         "value": {
-          "en": "Shraddha for those who passed on Pratipada"
+          "en": "Shraddha for those who passed on Pratipada",
+          "hi": "जिनका निधन प्रतिपदा को हुआ उनके लिए श्राद्ध"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -33272,12 +33381,13 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "significance": {
         "value": {
-          "en": "Pitru Paksha, the fortnight of the ancestors, begins here. The shraddha of the Pitru Paksha day for family members who died on a Pratipada tithi. It is kept on the day whose afternoon has the tithi."
+          "en": "Pitru Paksha, the fortnight of the ancestors, begins here. The shraddha of the Pitru Paksha day for family members who died on a Pratipada tithi. It is kept on the day whose afternoon has the tithi.",
+          "hi": "पितृ पक्ष, पितरों का पखवाड़ा, यहीं से आरंभ होता है। परिवार के उन सदस्यों के लिए पितृ पक्ष के दिन का श्राद्ध जिनका निधन प्रतिपदा तिथि को हुआ। यह उस दिन रखा जाता है जिसके दोपहर बाद के भाग में वह तिथि हो।"
         },
         "status": "council_reviewed_editorial",
         "sourceRefs": [
@@ -33318,7 +33428,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "rituals": {
@@ -33329,6 +33439,13 @@
             "Invite Brahmins and offer pindas",
             "If the full rite is not possible, do the simpler rite with a declared intention (sankalpa), without pindas",
             "After a single yearly Mahalaya, offer sesame water to all ancestors the next morning"
+          ],
+          "hi": [
+            "श्राद्ध दोपहर बाद करें",
+            "पका हुआ भोजन अर्पित करें, कच्चा अन्न नहीं",
+            "ब्राह्मणों को आमंत्रित करें और पिंड अर्पित करें",
+            "यदि पूरा अनुष्ठान संभव न हो, तो बिना पिंडों के, संकल्प के साथ सरल अनुष्ठान करें",
+            "एक वार्षिक महालया के बाद, अगली सुबह सभी पितरों को तिल मिला जल अर्पित करें"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -33370,7 +33487,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "dos": {
@@ -33387,6 +33504,9 @@
         "value": {
           "en": [
             "Do not do Mahalaya in an extra (adhika) month"
+          ],
+          "hi": [
+            "अधिक मास में महालया न करें"
           ]
         },
         "status": "council_reviewed_editorial",
@@ -33428,7 +33548,7 @@
         "reviewRef": "docs/content-reviews/card-approval-2026-12-21.md",
         "translationStatus": {
           "en": "source",
-          "hi": "pending"
+          "hi": "reviewed_translation"
         }
       },
       "pujaItems": {
