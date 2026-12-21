@@ -1023,7 +1023,7 @@ const journalEssays: JournalEssay[] = [
   chhathPujaEssay,
   // Amavasya vs. Purnima: Navigating Lunar Polarities and Consciousness
   amavasyaPurnimaEssay,
-  // Dietary Purity & The Science of Fasting: Ayurvedic Autophagy
+  // Dietary Purity & The Science of Fasting: Sattva, Rajas, Tamas, and Langhana
   fastingScienceEssay,
   // Evergreen SEO Pillar Essays (14 approved & published 2026-12-11).
   hinduGodsTrimurtiEssay,

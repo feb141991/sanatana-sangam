@@ -15,7 +15,7 @@ export const fastingScienceEssay: JournalEssay = {
   },
   slug: "dietary-purity-and-the-science-of-fasting-ayurvedic-autophagy",
   title: "Dietary Purity & The Science of Fasting: Sattva, Rajas, Tamas, and Langhana",
-  subtitle: "The Physiological and Spiritual Difference Between Phalahar, Jalahar, and Nirjala Vrats, Ayurvedic Autophagy, and Mental Sovereignty.",
+  subtitle: "The Physiological and Spiritual Difference Between Phalahar, Jalahar, and Nirjala Vrats, Langhana in Ayurveda, and Mental Sovereignty.",
   tradition: "Sanatan Dharma",
   traditionColor: "text-[var(--brand-primary-strong)] border-[var(--brand-primary)]/30 bg-[var(--brand-primary-soft)]",
   readTime: "12 min read",
@@ -24,11 +24,11 @@ export const fastingScienceEssay: JournalEssay = {
   authorBio: "Written and edited by the Shoonaya team from the sources listed with this essay. It is not the work of a single named scholar.",
   publishedDate: "November 2026",
   emblem: "/relics/lotus-bloom.png",
-  excerpt: "Did you know that in Vedic psychology, what you eat literally becomes your thoughts? We explore the three Gunas of nutrition, Ayurvedic autophagy (Langhana), and the tiers of sacred fasting.",
+  excerpt: "Did you know that in Vedic psychology, what you eat literally becomes your thoughts? We explore the three Gunas of nutrition, what Ayurveda means by Langhana, and the tiers of sacred fasting.",
   keyTakeaways: [
     "The Food-Mind Continuum: In the Chandogya Upanishad, Sage Uddalaka teaches that food is not merely calories or fuel: the coarsest part becomes waste, the middle part becomes physical flesh, but the subtlest, energetic essence of food becomes the human mind (Manas).",
     "The Three Gunas of Food: The Bhagavad Gita (Chapter 17) classifies all food into three energetic vibrations: Sattvic (wholesome, juicy, seasonal, fostering longevity, mental clarity, and joy), Rajasic (overly bitter, spicy, pungent, and salty, producing restlessness, anxiety, and inflammation), and Tamasic (stale, putrid, violent, and decomposed, causing mental fog, inertia, and depression).",
-    "Langhana Param Aushadham: Classical Ayurveda declares fasting (Langhana—lightening the body) to be the supreme medicine. When the continuous burden of digesting heavy grains is suspended, the internal biological fire (Jatharagni) redirects its metabolic power inward to consume metabolic sludge (Ama) and clean cellular debris.",
+    "Langhana Param Aushadham: 'In fever and in diarrhoea, fasting is the supreme medicine' is a saying of Ayurveda quoted in the Mitakshara (on Yajnavalkya Smriti 3.219). The Charaka Samhita counts fasting (Upavasa) among the ten ways of Langhana, the therapy that brings lightness to the body, and prescribes it for particular illnesses, not as a cure for everything.",
     "The Tiers of Fasting (Vrata): Traditional practice distinguishes three intensities of fasting, chosen by what a person's health allows: Nirjala (complete waterless fasting for deep spiritual austerity), Jalahar (no solid food, only water, herbal infusions or coconut water), and Phalahar (seasonal fruits, dairy, and ancient pseudograins like buckwheat and amaranth for daily householder functionality).",
     "Spiritual Fasting vs. Neurotic Starvation: In Sanatan Dharma, fasting (Upavasa) literally means 'dwelling close to the Divine.' It is undertaken with an attitude of joyous self-mastery and prayer, never out of body-shaming, self-hatred, or fanatical asceticism."
   ],
@@ -68,12 +68,12 @@ export const fastingScienceEssay: JournalEssay = {
       }
     },
     {
-      heading: "Ayurvedic Autophagy: Langhana Param Aushadham",
+      heading: "Langhana: Fasting as the Charaka Samhita Describes It",
       paragraphs: [
-        "For centuries, classical Ayurvedic physicians have treated disease through a fundamental maxim: 'Langhana param aushadham'—Fasting is the supreme medicine.",
+        "A saying of Ayurveda, quoted by the Mitakshara in its commentary on Yajnavalkya Smriti 3.219, runs: 'Jvare caivātisāre ca laṅghanaṃ paramauṣadham'—in fever and in diarrhoea, fasting is the supreme medicine. The saying names two illnesses; it does not make fasting a medicine for every condition.",
         "In modern nutrition science, digestion's share of daily energy (the thermic effect of food) runs roughly 5 to 15% of total expenditure for a typical mixed diet, varying by how much protein is eaten (see citations). Constant grazing and heavy meals throughout the day keep the digestive system continuously working, leaving less of a true rest period than a defined fasting window provides.",
-        "When you undertake a sacred fast (such as Ekadashi, Navratri, or Pradosham), your digestive fire (Jatharagni) is liberated. Deprived of external food, this metabolic fire redirects its heat inward, consuming toxic undigested residues (Ama), burning through inflammatory visceral fat, and triggering deep cellular autophagy (the Nobel Prize-winning mechanism by which cells recycle damaged proteins and organelles).",
-        "In the Shastras, this is not mere physical dieting; it is Tapasya—the voluntary heat of self-discipline that burns away both physical toxins and spiritual impurities."
+        "The Charaka Samhita (Sutra Sthana 22.9) defines Langhana as whatever brings lightness to the body, and names ten ways of doing it, among them fasting (Upavasa), restraint from drinking, and exercise (22.18). It prescribes fasting for mild forms of particular illnesses, such as vomiting, diarrhoea, fever, nausea and loss of appetite (22.20–22). It gives the signs of a fast done well: wind, urine and stool pass freely, the body feels light, drowsiness and tiredness lift, and hunger, thirst and taste return with a sense of well-being (22.34–35). It also warns that too much Langhana brings joint pain, body ache, weakness of hearing and sight, confusion, and loss of digestive fire and strength (22.36–37).",
+        "A vrata, though, is not kept as a treatment. It is Tapasya, a discipline undertaken for the Divine; anyone who is ill, pregnant or frail should fast only as a physician advises."
       ]
     },
     {
@@ -106,7 +106,7 @@ export const fastingScienceEssay: JournalEssay = {
       reference: "Chandogya Upanishad, Prapathaka 6, Khandas 5 and 6 (Uddalaka and Shvetaketu Dialogue)."
     },
     {
-      text: "The clinical doctrine of Langhana (therapeutic fasting) and digestion of Ama (metabolic toxins).",
+      text: "Langhana defined (22.9), its ten methods including fasting (22.18), the illnesses fasting is prescribed for (22.20–22), and the signs of a fast done well or overdone (22.34–37).",
       reference: "Charaka Samhita, Sutra Sthana, Chapter 22 (Langhanabrimhaniya Adhyaya)."
     },
     {
@@ -114,8 +114,8 @@ export const fastingScienceEssay: JournalEssay = {
       reference: "Westerterp KR. Diet induced thermogenesis. Nutrition & Metabolism. 2004;1:5."
     },
     {
-      text: "Autophagy mechanisms, for which Yoshinori Ohsumi won the 2016 Nobel Prize in Physiology or Medicine.",
-      reference: "Mizushima N, Komatsu M. Autophagy: Renovation of Cells and Tissues. Cell. 2011;147(4):728-741."
+      text: "'In fever and in diarrhoea, fasting is the supreme medicine', quoted as a saying of Ayurveda.",
+      reference: "Vijnaneshvara, Mitakshara on Yajnavalkya Smriti 3.219 (Prayashchitta Adhyaya)."
     }
   ],
   relatedSlugs: [
