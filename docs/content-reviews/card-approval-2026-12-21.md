@@ -114,3 +114,30 @@ stays withheld.
 | 72 | Vijaya Mahadvadashi (Vaishnava) | `vijaya-mahadvadashi` | rituals, pujaItems | Hari Bhakti Vilasa |
 | 73 | Jayanti Mahadvadashi (Vaishnava) | `jayanti-mahadvadashi` | rituals, pujaItems | Hari Bhakti Vilasa |
 | 74 | Papanashini Mahadvadashi (Vaishnava) | `papanashini-mahadvadashi` | rituals, pujaItems | Hari Bhakti Vilasa |
+
+## 22 December: fuller significance for seven avatar days
+
+**Status:** approved in chat by the founder on 2026-12-22: "Approve all seven". This replaces only the significance
+text of these seven cards; name, tagline, rituals and the other fields are unchanged. Not released, not merged.
+One reviewer; no other council member has seen the texts.
+
+The stories are English summaries of Sanskrit transcriptions on Wikisource, not checked against print. A story does
+not say that the event happened on the card's date; the date still comes from Dharmasindhu (the Kashi Khanda chapter
+also names the Kalabhairava day).
+
+| Card | Key | Sources added |
+|---|---|---|
+| Matsya Jayanti | `matsya-jayanti` | Bhagavata 8.24.8-58 |
+| Kurma Jayanti | `kurma-jayanti` | Bhagavata 8.7.1-44, 1.3.16 |
+| Kalki Jayanti | `kalki-jayanti` | Bhagavata 12.2.16-23 |
+| Varaha Jayanti | `varaha-jayanti` | Bhagavata 3.13.15-47, 3.18.1-2, 3.19.25-31 |
+| Buddha Avatar Jayanti (Ashwin) | `buddha-avatar-jayanti` | Bhagavata 1.3.24; Gita Govinda 1, verse 9 |
+| Kalabhairava Jayanti (Kalashtami) | `kalashtami` | Skanda Purana, Kashi Khanda 31.41-61 and 121-143 |
+| Datta Jayanti | `datta-jayanti` | Bhagavata 4.1.17-33, 2.7.4, 1.3.11 |
+
+Left out, and shown to the founder before approval:
+
+- The Bhagavata verse on the Buddha also gives a second purpose, to delude the enemies of the gods. No Buddhist
+  reader has seen the card.
+- The three-headed form of Datta. The passages read give three separate sons, and no source for the three-headed
+  form was read.

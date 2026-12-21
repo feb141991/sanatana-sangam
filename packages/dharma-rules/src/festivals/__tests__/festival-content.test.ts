@@ -528,4 +528,24 @@ describe('Single-Day Festival Content — Sourced Provenance & Zero Fabrication'
       }
     }
   });
+
+  it('7. the 22 December fuller texts keep their story source and leave out what was not approved', () => {
+    const storySource: Record<string, string> = {
+      'matsya-jayanti': 'Bhagavata Purana',
+      'kurma-jayanti': 'Bhagavata Purana',
+      'kalki-jayanti': 'Bhagavata Purana',
+      'varaha-jayanti': 'Bhagavata Purana',
+      'buddha-avatar-jayanti': 'Bhagavata Purana',
+      'kalashtami': 'Skanda Purana, Kashi Khanda',
+      'datta-jayanti': 'Bhagavata Purana',
+    };
+    const byKey = new Map(festivalContentJson.festivals.map((f) => [f.definitionKey, f]));
+    for (const [key, sourceName] of Object.entries(storySource)) {
+      const field = byKey.get(key)!.significance as { value: { en: string }; sourceRefs: { sourceName: string }[] };
+      expect(field.sourceRefs.map((s) => s.sourceName), key).toContain(sourceName);
+    }
+    const textOf = (key: string) => (byKey.get(key)!.significance as { value: { en: string } }).value.en;
+    expect(textOf('buddha-avatar-jayanti')).not.toMatch(/delude|mislead|enemies of the gods/i);
+    expect(textOf('datta-jayanti')).not.toMatch(/three[- ]headed|three heads/i);
+  });
 });
