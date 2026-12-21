@@ -4,6 +4,8 @@
  * is unchanged. Approved by the founder on 2026-12-11; a new entry needs the same approval.
  */
 export const JOURNAL_SEARCH_TITLES: Readonly<Record<string, string>> = {
+  "surya-arghya-the-sacred-science-of-offering-water-to-the-sun": "Surya Arghya: Offering Water to the Rising Sun",
+  "chhath-puja-austere-tapasya-and-solar-biophysics": "Chhath Puja: Surya Arghya, Tapasya and Chhathi Maiya",
   "architecture-of-silence-ancient-mandirs": "Why Ancient Mandirs Were Built for Resonance",
   "seva-as-stillness-unconditional-presence": "Seva as Stillness: Presence in Daily Action",
   "aparigraha-in-the-screen-age": "Aparigraha in the Screen Age: Decluttering the Mind",

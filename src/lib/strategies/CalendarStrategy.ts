@@ -1,5 +1,8 @@
 import type { PanchangData } from '@/lib/panchang';
 
+/** What a tradition's calendar returns: the panchang plus the name of the era its year is counted in. */
+export type TraditionPanchang = PanchangData & { eraName: string };
+
 /**
  * Strategy interface for sacred calendar calculations.
  * Allows different traditions to have entirely different calculation engines
@@ -18,7 +21,7 @@ export interface CalendarStrategy {
    *   all time strings (sunrise, Rahu Kaal, etc.) are formatted in that timezone
    *   so diaspora users see their local timings rather than IST.
    */
-  calculate(date: Date, lat: number, lon: number, timezone?: string): PanchangData;
+  calculate(date: Date, lat: number, lon: number, timezone?: string): TraditionPanchang;
 
   /**
    * Get tradition-specific labels for certain calendar elements.

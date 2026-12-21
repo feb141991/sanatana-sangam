@@ -73,7 +73,7 @@ export const suryaArghyaEssay: JournalEssay = {
       heading: "Copper Vessels, Etiquette & Strict Eye Protection",
       paragraphs: [
         "Smriti custom favors a copper vessel (tamra patra) or clean brass lota dedicated solely to Arghya, sometimes with pure water alone or accompanied by a few grains of unbroken rice (akshata) or red flower petals. Pour the stream steadily onto clean earth, a Tulsi soil pot (avoiding splashing directly onto roots where excess water pools), or a wide brass plate—never letting offerings scatter across unclean pathways where they will be stepped on.",
-        "Equally important is protecting your eyesight from dangerous folk myths. Some modern social-media posts mistakenly advise 'gazing at the sun through the stream of pouring water.' Falling water droplets do not filter harmful solar radiation, and looking straight at the solar disc—even shortly after sunrise—can cause permanent photic injury (solar retinopathy). Keep your neck relaxed, lower your gaze to the rim of the lota or the glistening stream at chest height, and enjoy natural peripheral morning brightness with complete retinal safety.",
+        "Equally important is protecting your eyesight from dangerous folk myths. Some modern social-media posts mistakenly advise 'looking at the sun through the stream of pouring water.' Falling water droplets do not filter harmful solar radiation, and looking straight at the solar disc—even shortly after sunrise—can permanently damage the retina (solar retinopathy). Keep your neck relaxed and lower your gaze to the rim of the lota or the glistening stream at chest height.",
       ],
     },
   ],

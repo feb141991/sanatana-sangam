@@ -93,6 +93,7 @@
 .admin-pages.admin-pages.admin-pages .border-amber-200:not(.admin-light-island, .admin-light-island *) { border-color: rgba(251, 191, 36, 0.28); }
 .admin-pages.admin-pages.admin-pages .border-amber-200\/50:not(.admin-light-island, .admin-light-island *) { border-color: rgba(251, 191, 36, 0.14); }
 .admin-pages.admin-pages.admin-pages .border-amber-200\/60:not(.admin-light-island, .admin-light-island *) { border-color: rgba(251, 191, 36, 0.168); }
+.admin-pages.admin-pages.admin-pages .border-amber-200\/70:not(.admin-light-island, .admin-light-island *) { border-color: rgba(251, 191, 36, 0.196); }
 .admin-pages.admin-pages.admin-pages .border-amber-200\/80:not(.admin-light-island, .admin-light-island *) { border-color: rgba(251, 191, 36, 0.224); }
 .admin-pages.admin-pages.admin-pages .border-amber-300:not(.admin-light-island, .admin-light-island *) { border-color: rgba(251, 191, 36, 0.4); }
 .admin-pages.admin-pages.admin-pages .border-amber-300\/60:not(.admin-light-island, .admin-light-island *) { border-color: rgba(251, 191, 36, 0.24); }
@@ -106,6 +107,7 @@
 .admin-pages.admin-pages.admin-pages .border-emerald-100:not(.admin-light-island, .admin-light-island *) { border-color: rgba(52, 211, 153, 0.18); }
 .admin-pages.admin-pages.admin-pages .border-emerald-200:not(.admin-light-island, .admin-light-island *) { border-color: rgba(52, 211, 153, 0.28); }
 .admin-pages.admin-pages.admin-pages .border-emerald-200\/60:not(.admin-light-island, .admin-light-island *) { border-color: rgba(52, 211, 153, 0.168); }
+.admin-pages.admin-pages.admin-pages .border-emerald-200\/70:not(.admin-light-island, .admin-light-island *) { border-color: rgba(52, 211, 153, 0.196); }
 .admin-pages.admin-pages.admin-pages .border-emerald-200\/80:not(.admin-light-island, .admin-light-island *) { border-color: rgba(52, 211, 153, 0.224); }
 .admin-pages.admin-pages.admin-pages .border-emerald-300:not(.admin-light-island, .admin-light-island *) { border-color: rgba(52, 211, 153, 0.4); }
 .admin-pages.admin-pages.admin-pages .border-gray-100:not(.admin-light-island, .admin-light-island *) { border-color: rgba(255, 255, 255, 0.08); }
@@ -125,8 +127,10 @@
 .admin-pages.admin-pages.admin-pages .border-rose-200\/60:not(.admin-light-island, .admin-light-island *) { border-color: rgba(251, 113, 133, 0.168); }
 .admin-pages.admin-pages.admin-pages .border-rose-300:not(.admin-light-island, .admin-light-island *) { border-color: rgba(251, 113, 133, 0.4); }
 .admin-pages.admin-pages.admin-pages .border-sky-200:not(.admin-light-island, .admin-light-island *) { border-color: rgba(56, 189, 248, 0.28); }
+.admin-pages.admin-pages.admin-pages .border-sky-200\/70:not(.admin-light-island, .admin-light-island *) { border-color: rgba(56, 189, 248, 0.196); }
 .admin-pages.admin-pages.admin-pages .border-slate-100:not(.admin-light-island, .admin-light-island *) { border-color: rgba(255, 255, 255, 0.08); }
 .admin-pages.admin-pages.admin-pages .border-slate-200:not(.admin-light-island, .admin-light-island *) { border-color: rgba(255, 255, 255, 0.12); }
+.admin-pages.admin-pages.admin-pages .border-slate-200\/70:not(.admin-light-island, .admin-light-island *) { border-color: rgba(255, 255, 255, 0.084); }
 .admin-pages.admin-pages.admin-pages .border-slate-200\/80:not(.admin-light-island, .admin-light-island *) { border-color: rgba(255, 255, 255, 0.096); }
 .admin-pages.admin-pages.admin-pages .border-slate-300:not(.admin-light-island, .admin-light-island *) { border-color: rgba(255, 255, 255, 0.18); }
 .admin-pages.admin-pages.admin-pages .border-stone-200:not(.admin-light-island, .admin-light-island *) { border-color: rgba(255, 255, 255, 0.12); }

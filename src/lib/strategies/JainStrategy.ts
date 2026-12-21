@@ -1,15 +1,15 @@
-import { calculatePanchang, type PanchangData } from '@/lib/panchang';
-import { CalendarStrategy } from './CalendarStrategy';
+import { calculatePanchang } from '@/lib/panchang';
+import { CalendarStrategy, type TraditionPanchang } from './CalendarStrategy';
 
 export class JainStrategy implements CalendarStrategy {
   name = 'Vira Samvat';
 
-  calculate(date: Date, lat: number, lon: number, timezone?: string): PanchangData {
+  calculate(date: Date, lat: number, lon: number, timezone?: string): TraditionPanchang {
     const p = calculatePanchang(date, lat, lon, timezone);
     return {
       ...p,
       samvatYear: date.getFullYear() + 527,
-      samvatName: 'V.N.S.',
+      eraName: 'V.N.S.',
     };
   }
 

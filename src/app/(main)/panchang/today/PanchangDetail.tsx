@@ -637,11 +637,11 @@ export default function PanchangDetail({ lat, lon, city, tradition, timezone, is
             </GlassCard>
 
             {/* Custom Samvat block */}
-            {(p as any).samvatYear && (
+            {p.samvatYear > 0 && (
               <div className="rounded-xl px-4 py-2 border border-white/5 bg-black/25 flex items-center justify-between text-[11px] text-white/50">
                 <span>Vedic Era Reference</span>
                 <span className="font-semibold text-white/70">
-                  {(p as any).samvatYear} {(p as any).samvatName}
+                  {p.samvatYear} {p.eraName}
                 </span>
               </div>
             )}

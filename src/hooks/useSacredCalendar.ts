@@ -5,6 +5,7 @@ import { CalendarFactory } from '@/lib/strategies/CalendarFactory';
 
 export interface SacredCalendarData extends PanchangData {
   calendarName: string;
+  eraName: string;
   labels: {
     monthLabel: string;
     yearLabel: string;
