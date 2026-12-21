@@ -5,7 +5,7 @@ Old date = what the app calculates today. New date = the book rule, now in code 
 
 ## The count
 
-**26** festivals and vrats differed from the books: 20 festivals, 5 vrats (Ekadashi, Pradosh, Purnima, Amavasya, Vinayaka) and the missing second Vaishnava Ekadashi day. All 26 now follow the books in code. 104 dates moved and 50 missing dates were added across 2027–2036, not counting the Vaishnava days.
+**26** festivals and vrats differed from the books: 20 festivals, 5 vrats (Ekadashi, Pradosh, Purnima, Amavasya, Vinayaka) and the missing second Vaishnava Ekadashi day. All 26 now follow the books in code. 103 dates moved and 50 missing dates were added across 2027–2036, not counting the Vaishnava days.
 
 ## Act on these first (published today, wrong soonest)
 
@@ -38,10 +38,10 @@ Old date = what the app calculates today. New date = the book rule, now in code 
 ### Chaitra Navratri begins — 1 moved, 0 added
 - 11 Apr 2032 → 10 Apr 2032
 
-### Ram Navami — 3 moved, 0 added
+### Ram Navami — 2 moved, 0 added
+Corrected 21 December (`source-check-2026-12-21.md`); 7 April 2033 no longer moves.
 - 23 Apr 2029 → 22 Apr 2029
 - 18 Apr 2032 → 19 Apr 2032
-- 7 Apr 2033 → 8 Apr 2033
 
 ### Janmashtami (Smarta) — 2 moved, 0 added
 - 24 Aug 2027 → 25 Aug 2027

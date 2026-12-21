@@ -208,24 +208,33 @@ const navratriStart: Rule = (t, p) => {
     : { date: addDays(d, -1), note: 'under a muhurta after sunrise: the day before' };
 };
 
-/** Rama Navami: the later sunrise day if Navami lasts three muhurtas after its sunrise, else the day before. */
+/**
+ * Rama Navami: the day whose midday has Navami, since Rama was born at midday; if midday has it on both days or on
+ * neither, the later, because an Ashtami-joined day is refused (Dharmasindhu, Rama Navami nirnaya). The same passage
+ * reports, as "some say", a different rule that prefers any later day with three muhurtas after sunrise; it is not used.
+ */
 const ramNavamiBase: Rule = (t, p) => {
-  const later = last(p.atSunrise(t));
-  if (later && t.end - p.sunrise(later) >= 3 * p.muhurta(later)) return { date: later, note: 'Navami for three muhurtas after sunrise' };
-  return { date: later ? addDays(later, -1) : p.days(t)[0], note: 'no sunrise holds three muhurtas of Navami: the Ashtami-joined day' };
+  const days = p.days(t);
+  const hit = days.filter(d => overlap(t, p.day(d, 0.4, 0.6)) > 0);
+  if (hit.length === 1) return { date: hit[0], note: 'Navami at midday' };
+  return {
+    date: last(hit.length ? hit : days),
+    note: hit.length ? 'midday has Navami on both days: the later' : 'midday has Navami on neither day: the later',
+  };
 };
 
 /**
- * Dharmasindhu's one exception: if Dashami is lost so that the Smarta Ekadashi fast falls on the day the Navami
- * fast is broken, Smartas keep the Ashtami-joined day. (Vaishnavas keep the later; the app has one Rama Navami.)
+ * One exception, given in the passage's reported view and kept from the earlier reading: if Dashami is lost so that the
+ * Smarta Ekadashi fast falls on the day the Navami fast is broken, Smartas keep the Ashtami-joined day. (Vaishnavas
+ * keep the later; the app has one Rama Navami.)
  */
 const ramNavami: Rule = (t, p) => {
   const base = ramNavamiBase(t, p)!;
   const ekadashi = following(p, t, 11);
   const fast = ekadashi ? ekadashiSmarta(ekadashi, p)! : null;
   if (fast?.date === addDays(base.date, 1) && p.days(t).includes(addDays(base.date, -1))) {
-    // Only as firm as the Ekadashi day it depends on.
-    return { date: addDays(base.date, -1), note: 'the Smarta Ekadashi falls on the parana day: the Ashtami-joined Navami', provisional: fast.provisional };
+    // Provisional every time: the passage gives this exception only inside its reported view.
+    return { date: addDays(base.date, -1), note: 'the Smarta Ekadashi falls on the parana day: the Ashtami-joined Navami', provisional: true };
   }
   return base;
 };

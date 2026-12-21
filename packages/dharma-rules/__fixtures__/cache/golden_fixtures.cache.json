@@ -530,25 +530,25 @@
       "tradition": "smarta"
     },
     "expected": {
-      "civilDate": "2026-04-20"
+      "civilDate": "2026-04-19"
     },
     "tolerance": {
       "windowMinutes": 2
     },
     "source": {
-      "ref": "rashtriya-panchang-1948-akshaya-tritiya",
-      "tier": 1,
-      "citation": "Rashtriya Panchang, Saka Era 1948 (2026-27 A.D.), Positional Astronomy Centre / IMD -- Principal Festivals and Anniversaries table, entry #13 (Akshaya Tritiya), 20 Apr. 2026 (Mon). See docs/sources/rashtriya-panchang-saka-1948.manifest.md batch 2.",
-      "verifiedBy": "Engineering source verification; pending council ratification.",
-      "verifiedOn": "2026-08-17"
+      "citation": "Dharmasindhu, Akshaya Tritiya nirnaya (yugadi rule): the forenoon; with Tritiya on two forenoons, the later only if it holds over three muhurtas, else the earlier. Scan: archive.org ksu.d617.dharmasindhu0000unse (OCR).",
+      "ref": "dharmasindhu-ocr-akshaya-tritiya",
+      "tier": 2,
+      "verifiedBy": "Read from OCR by an AI assistant; Pt. Prince Sharma asked to follow the book. Not checked by a pandit.",
+      "verifiedOn": "2026-12-21"
     },
-    "reasoning": "Corrected engine independently computes 2026-04-20 for this rule, matching the printed source date exactly -- cross-validated, not self-derived.",
+    "reasoning": "Tritiya starts on the forenoon of 19 April and lasts under three muhurtas after sunrise on the 20th, so the 19th.",
     "approved": true,
     "reviewed_by": "prince",
-    "reviewed_at": "2026-08-17T15:46:59.304+00:00",
-    "review_notes": null,
+    "reviewed_at": "2026-12-21T12:45:23.770359+00:00",
+    "review_notes": "Changed 2026-12-21 on Pt. Prince Sharma's instruction in chat: 2026-04-20 -> 2026-04-19. Earlier source: Rashtriya Panchang, Saka Era 1948 (2026-27 A.D.), Positional Astronomy Centre / IMD -- Principal Festivals and Anniversaries table, entry #13 (Akshaya Tritiya), 20 Apr. 2026 (Mon). See docs/sources/rashtriya-panchang-saka-1948.manifest.md batch 2.",
     "created_at": "2026-08-12T09:13:38.738271+00:00",
-    "updated_at": "2026-08-17T15:47:01.10227+00:00",
+    "updated_at": "2026-12-21T12:45:23.770359+00:00",
     "effective_from": "2026-08-17"
   },
   {
@@ -1354,25 +1354,25 @@
       "tradition": "smarta"
     },
     "expected": {
-      "civilDate": "2027-01-14"
+      "civilDate": "2027-01-15"
     },
     "tolerance": {
       "windowMinutes": 2
     },
     "source": {
-      "ref": "rashtriya-panchang-1948-makar-sankranti",
-      "tier": 1,
-      "citation": "Rashtriya Panchang, Saka Era 1948 (2026-27 A.D.), Positional Astronomy Centre / IMD -- Principal Festivals and Anniversaries table, entry #67, \"Bhogi (S.India), Makara Samkranti (Bengal)\", 14 Jan. 2027 (Thu). See docs/sources/rashtriya-panchang-saka-1948.manifest.md batch 6.",
-      "verifiedBy": "Engineering source verification; pending council ratification.",
-      "verifiedOn": "2026-08-21"
+      "citation": "Sankranti day rule as recorded for the Dharmasindhu reading in docs/content-reviews/book-rules-2026-12.md: when the Sun enters Makara after sunset, the next day. Scan: archive.org ksu.d617.dharmasindhu0000unse (OCR).",
+      "ref": "dharmasindhu-ocr-makar-sankranti",
+      "tier": 2,
+      "verifiedBy": "Read from OCR by an AI assistant; Pt. Prince Sharma asked to follow the book. Not checked by a pandit.",
+      "verifiedOn": "2026-12-21"
     },
-    "reasoning": "makar-sankranti is solar_sankranti (real sun-transit computation, D37), not lunar-month-sensitive. Production entry point calculateObservancesForYear(2027) independently computes 2027-01-14, matching the printed source exactly.",
+    "reasoning": "The Sun enters Makara after sunset on 14 January at Ujjain, so 15 January.",
     "approved": true,
     "reviewed_by": "prince",
-    "reviewed_at": "2026-08-26T17:45:57.51+00:00",
-    "review_notes": null,
+    "reviewed_at": "2026-12-21T12:45:23.770359+00:00",
+    "review_notes": "Changed 2026-12-21 on Pt. Prince Sharma's instruction in chat: 2027-01-14 -> 2027-01-15. Earlier source: Rashtriya Panchang, Saka Era 1948 (2026-27 A.D.), Positional Astronomy Centre / IMD -- Principal Festivals and Anniversaries table, entry #67, \"Bhogi (S.India), Makara Samkranti (Bengal)\", 14 Jan. 2027 (Thu). See docs/sources/rashtriya-panchang-saka-1948.manifest.md batch 6.",
     "created_at": "2026-08-12T09:13:39.214513+00:00",
-    "updated_at": "2026-08-26T17:45:58.19282+00:00",
+    "updated_at": "2026-12-21T12:45:23.770359+00:00",
     "effective_from": "2026-08-26"
   },
   {
@@ -4735,25 +4735,25 @@
       "tradition": "smarta"
     },
     "expected": {
-      "civilDate": "2027-01-14"
+      "civilDate": "2027-01-15"
     },
     "tolerance": {
       "windowMinutes": 2
     },
     "source": {
-      "ref": "rashtriya-panchang-1948-makar-sankranti",
-      "tier": 1,
-      "citation": "Rashtriya Panchang, Saka Era 1948 (2026-27 A.D.), Positional Astronomy Centre / IMD -- Principal Festivals and Anniversaries table, entry #67, \"Bhogi (S.India), Makara Samkranti (Bengal)\", 14 Jan. 2027 (Thu). See docs/sources/rashtriya-panchang-saka-1948.manifest.md batch 6.",
-      "verifiedBy": "Engineering source verification; pending council ratification.",
-      "verifiedOn": "2026-08-21"
+      "citation": "Sankranti day rule as recorded for the Dharmasindhu reading in docs/content-reviews/book-rules-2026-12.md: when the Sun enters Makara after sunset, the next day. Scan: archive.org ksu.d617.dharmasindhu0000unse (OCR).",
+      "ref": "dharmasindhu-ocr-makar-sankranti",
+      "tier": 2,
+      "verifiedBy": "Read from OCR by an AI assistant; Pt. Prince Sharma asked to follow the book. Not checked by a pandit.",
+      "verifiedOn": "2026-12-21"
     },
-    "reasoning": "makar-sankranti is solar_sankranti (real sun-transit computation, D37), not lunar-month-sensitive. Production entry point calculateObservancesForYear(2027) independently computes 2027-01-14, matching the printed source exactly.",
+    "reasoning": "The Sun enters Makara after sunset on 14 January at Ujjain, so 15 January.",
     "approved": true,
     "reviewed_by": "prince",
-    "reviewed_at": "2026-08-26T17:45:57.51+00:00",
-    "review_notes": null,
+    "reviewed_at": "2026-12-21T12:45:23.770359+00:00",
+    "review_notes": "Changed 2026-12-21 on Pt. Prince Sharma's instruction in chat: 2027-01-14 -> 2027-01-15. Earlier source: Rashtriya Panchang, Saka Era 1948 (2026-27 A.D.), Positional Astronomy Centre / IMD -- Principal Festivals and Anniversaries table, entry #67, \"Bhogi (S.India), Makara Samkranti (Bengal)\", 14 Jan. 2027 (Thu). See docs/sources/rashtriya-panchang-saka-1948.manifest.md batch 6.",
     "created_at": "2026-08-12T09:13:39.214513+00:00",
-    "updated_at": "2026-08-26T17:45:58.494009+00:00",
+    "updated_at": "2026-12-21T12:45:23.770359+00:00",
     "effective_from": "2026-08-26"
   },
   {
@@ -9700,25 +9700,25 @@
       "tradition": "smarta"
     },
     "expected": {
-      "civilDate": "2026-04-20"
+      "civilDate": "2026-04-19"
     },
     "tolerance": {
       "windowMinutes": 2
     },
     "source": {
-      "ref": "rashtriya-panchang-1948-akshaya-tritiya",
-      "tier": 1,
-      "citation": "Rashtriya Panchang, Saka Era 1948 (2026-27 A.D.), Positional Astronomy Centre / IMD -- Principal Festivals and Anniversaries table, entry #13 (Akshaya Tritiya), 20 Apr. 2026 (Mon). See docs/sources/rashtriya-panchang-saka-1948.manifest.md batch 2.",
-      "verifiedBy": "Engineering source verification; pending council ratification.",
-      "verifiedOn": "2026-08-17"
+      "citation": "Dharmasindhu, Akshaya Tritiya nirnaya (yugadi rule): the forenoon; with Tritiya on two forenoons, the later only if it holds over three muhurtas, else the earlier. Scan: archive.org ksu.d617.dharmasindhu0000unse (OCR).",
+      "ref": "dharmasindhu-ocr-akshaya-tritiya",
+      "tier": 2,
+      "verifiedBy": "Read from OCR by an AI assistant; Pt. Prince Sharma asked to follow the book. Not checked by a pandit.",
+      "verifiedOn": "2026-12-21"
     },
-    "reasoning": "Corrected engine independently computes 2026-04-20 for this rule, matching the printed source date exactly -- cross-validated, not self-derived.",
+    "reasoning": "Tritiya starts on the forenoon of 19 April and lasts under three muhurtas after sunrise on the 20th, so the 19th.",
     "approved": true,
     "reviewed_by": "prince",
-    "reviewed_at": "2026-08-17T15:47:00.257+00:00",
-    "review_notes": null,
+    "reviewed_at": "2026-12-21T12:45:23.770359+00:00",
+    "review_notes": "Changed 2026-12-21 on Pt. Prince Sharma's instruction in chat: 2026-04-20 -> 2026-04-19. Earlier source: Rashtriya Panchang, Saka Era 1948 (2026-27 A.D.), Positional Astronomy Centre / IMD -- Principal Festivals and Anniversaries table, entry #13 (Akshaya Tritiya), 20 Apr. 2026 (Mon). See docs/sources/rashtriya-panchang-saka-1948.manifest.md batch 2.",
     "created_at": "2026-08-12T09:13:38.738271+00:00",
-    "updated_at": "2026-08-17T15:47:01.406493+00:00",
+    "updated_at": "2026-12-21T12:45:23.770359+00:00",
     "effective_from": "2026-08-17"
   },
   {
@@ -9772,25 +9772,25 @@
       "tradition": "smarta"
     },
     "expected": {
-      "civilDate": "2026-04-20"
+      "civilDate": "2026-04-19"
     },
     "tolerance": {
       "windowMinutes": 2
     },
     "source": {
-      "ref": "rashtriya-panchang-1948-akshaya-tritiya",
-      "tier": 1,
-      "citation": "Rashtriya Panchang, Saka Era 1948 (2026-27 A.D.), Positional Astronomy Centre / IMD -- Principal Festivals and Anniversaries table, entry #13 (Akshaya Tritiya), 20 Apr. 2026 (Mon). See docs/sources/rashtriya-panchang-saka-1948.manifest.md batch 2.",
-      "verifiedBy": "Engineering source verification; pending council ratification.",
-      "verifiedOn": "2026-08-17"
+      "citation": "Dharmasindhu, Akshaya Tritiya nirnaya (yugadi rule): the forenoon; with Tritiya on two forenoons, the later only if it holds over three muhurtas, else the earlier. Scan: archive.org ksu.d617.dharmasindhu0000unse (OCR).",
+      "ref": "dharmasindhu-ocr-akshaya-tritiya",
+      "tier": 2,
+      "verifiedBy": "Read from OCR by an AI assistant; Pt. Prince Sharma asked to follow the book. Not checked by a pandit.",
+      "verifiedOn": "2026-12-21"
     },
-    "reasoning": "Corrected engine independently computes 2026-04-20 for this rule, matching the printed source date exactly -- cross-validated, not self-derived.",
+    "reasoning": "Tritiya starts on the forenoon of 19 April and lasts under three muhurtas after sunrise on the 20th, so the 19th.",
     "approved": true,
     "reviewed_by": "prince",
-    "reviewed_at": "2026-08-17T12:18:58.005+00:00",
-    "review_notes": null,
+    "reviewed_at": "2026-12-21T12:45:23.770359+00:00",
+    "review_notes": "Changed 2026-12-21 on Pt. Prince Sharma's instruction in chat: 2026-04-20 -> 2026-04-19. Earlier source: Rashtriya Panchang, Saka Era 1948 (2026-27 A.D.), Positional Astronomy Centre / IMD -- Principal Festivals and Anniversaries table, entry #13 (Akshaya Tritiya), 20 Apr. 2026 (Mon). See docs/sources/rashtriya-panchang-saka-1948.manifest.md batch 2.",
     "created_at": "2026-08-12T09:13:38.738271+00:00",
-    "updated_at": "2026-08-17T12:18:59.070247+00:00",
+    "updated_at": "2026-12-21T12:45:23.770359+00:00",
     "effective_from": "2026-08-17"
   },
   {
@@ -9808,25 +9808,25 @@
       "tradition": "smarta"
     },
     "expected": {
-      "civilDate": "2026-04-20"
+      "civilDate": "2026-04-19"
     },
     "tolerance": {
       "windowMinutes": 2
     },
     "source": {
-      "ref": "rashtriya-panchang-1948-akshaya-tritiya",
-      "tier": 1,
-      "citation": "Rashtriya Panchang, Saka Era 1948 (2026-27 A.D.), Positional Astronomy Centre / IMD -- Principal Festivals and Anniversaries table, entry #13 (Akshaya Tritiya), 20 Apr. 2026 (Mon). See docs/sources/rashtriya-panchang-saka-1948.manifest.md batch 2.",
-      "verifiedBy": "Engineering source verification; pending council ratification.",
-      "verifiedOn": "2026-08-17"
+      "citation": "Dharmasindhu, Akshaya Tritiya nirnaya (yugadi rule): the forenoon; with Tritiya on two forenoons, the later only if it holds over three muhurtas, else the earlier. Scan: archive.org ksu.d617.dharmasindhu0000unse (OCR).",
+      "ref": "dharmasindhu-ocr-akshaya-tritiya",
+      "tier": 2,
+      "verifiedBy": "Read from OCR by an AI assistant; Pt. Prince Sharma asked to follow the book. Not checked by a pandit.",
+      "verifiedOn": "2026-12-21"
     },
-    "reasoning": "Corrected engine independently computes 2026-04-20 for this rule, matching the printed source date exactly -- cross-validated, not self-derived.",
+    "reasoning": "Tritiya starts on the forenoon of 19 April and lasts under three muhurtas after sunrise on the 20th, so the 19th.",
     "approved": true,
     "reviewed_by": "prince",
-    "reviewed_at": "2026-08-17T15:47:03.695+00:00",
-    "review_notes": null,
+    "reviewed_at": "2026-12-21T12:45:23.770359+00:00",
+    "review_notes": "Changed 2026-12-21 on Pt. Prince Sharma's instruction in chat: 2026-04-20 -> 2026-04-19. Earlier source: Rashtriya Panchang, Saka Era 1948 (2026-27 A.D.), Positional Astronomy Centre / IMD -- Principal Festivals and Anniversaries table, entry #13 (Akshaya Tritiya), 20 Apr. 2026 (Mon). See docs/sources/rashtriya-panchang-saka-1948.manifest.md batch 2.",
     "created_at": "2026-08-12T09:13:38.738271+00:00",
-    "updated_at": "2026-08-17T15:47:04.593742+00:00",
+    "updated_at": "2026-12-21T12:45:23.770359+00:00",
     "effective_from": "2026-08-17"
   },
   {
@@ -10168,25 +10168,25 @@
       "tradition": "smarta"
     },
     "expected": {
-      "civilDate": "2027-03-22"
+      "civilDate": "2027-03-21"
     },
     "tolerance": {
       "windowMinutes": 2
     },
     "source": {
-      "ref": "rashtriya-panchang-1948-holi",
-      "tier": 1,
-      "citation": "Rashtriya Panchang, Saka Era 1948 (2026-27 A.D.), Positional Astronomy Centre / IMD -- Principal Festivals and Anniversaries table, entry #85 (Indian New Years day, Holikadahana, Dolayatra), 22 Mar. 2027 (Mon). See docs/sources/rashtriya-panchang-saka-1948.manifest.md batch 2 for the Holikadahana-vs-Holi naming caveat.",
-      "verifiedBy": "Engineering source verification; pending council ratification.",
-      "verifiedOn": "2026-08-17"
+      "citation": "Dharmasindhu, Holika nirnaya: the Purnima that holds in the evening after sunset (pradosha), clear of Bhadra where it can be. Scan: archive.org ksu.d617.dharmasindhu0000unse (OCR).",
+      "ref": "dharmasindhu-ocr-holi",
+      "tier": 2,
+      "verifiedBy": "Read from OCR by an AI assistant; Pt. Prince Sharma asked to follow the book. Not checked by a pandit.",
+      "verifiedOn": "2026-12-21"
     },
-    "reasoning": "Rule targets tithi 15 (Phalguna Purnima), i.e. Holika Dahan night. Corrected engine independently computes 2027-03-22, matching the sources Holikadahana entry exactly -- NOT the separately-listed Holi/color-day entry (2027-03-23), which is a different tithi. See manifest for the display-name caveat.",
+    "reasoning": "This case is Holika Dahan, the Phalguna Purnima evening: 21 March. The festival of colours is the next day and is a separate observance.",
     "approved": true,
     "reviewed_by": "prince",
-    "reviewed_at": "2026-08-19T13:11:58.369+00:00",
-    "review_notes": null,
+    "reviewed_at": "2026-12-21T12:45:23.770359+00:00",
+    "review_notes": "Changed 2026-12-21 on Pt. Prince Sharma's instruction in chat: 2027-03-22 -> 2027-03-21. Earlier source: Rashtriya Panchang, Saka Era 1948 (2026-27 A.D.), Positional Astronomy Centre / IMD -- Principal Festivals and Anniversaries table, entry #85 (Indian New Years day, Holikadahana, Dolayatra), 22 Mar. 2027 (Mon). See docs/sources/rashtriya-panchang-saka-1948.manifest.md batch 2 for the Holikadahana-vs-Holi naming caveat.",
     "created_at": "2026-08-12T09:13:39.134616+00:00",
-    "updated_at": "2026-08-19T13:12:08.781205+00:00",
+    "updated_at": "2026-12-21T12:45:23.770359+00:00",
     "effective_from": "2026-08-19"
   },
   {
@@ -10204,25 +10204,25 @@
       "tradition": "smarta"
     },
     "expected": {
-      "civilDate": "2027-03-22"
+      "civilDate": "2027-03-21"
     },
     "tolerance": {
       "windowMinutes": 2
     },
     "source": {
-      "ref": "rashtriya-panchang-1948-holi",
-      "tier": 1,
-      "citation": "Rashtriya Panchang, Saka Era 1948 (2026-27 A.D.), Positional Astronomy Centre / IMD -- Principal Festivals and Anniversaries table, entry #85 (Indian New Years day, Holikadahana, Dolayatra), 22 Mar. 2027 (Mon). See docs/sources/rashtriya-panchang-saka-1948.manifest.md batch 2 for the Holikadahana-vs-Holi naming caveat.",
-      "verifiedBy": "Engineering source verification; pending council ratification.",
-      "verifiedOn": "2026-08-17"
+      "citation": "Dharmasindhu, Holika nirnaya: the Purnima that holds in the evening after sunset (pradosha), clear of Bhadra where it can be. Scan: archive.org ksu.d617.dharmasindhu0000unse (OCR).",
+      "ref": "dharmasindhu-ocr-holi",
+      "tier": 2,
+      "verifiedBy": "Read from OCR by an AI assistant; Pt. Prince Sharma asked to follow the book. Not checked by a pandit.",
+      "verifiedOn": "2026-12-21"
     },
-    "reasoning": "Rule targets tithi 15 (Phalguna Purnima), i.e. Holika Dahan night. Corrected engine independently computes 2027-03-22, matching the sources Holikadahana entry exactly -- NOT the separately-listed Holi/color-day entry (2027-03-23), which is a different tithi. See manifest for the display-name caveat.",
+    "reasoning": "This case is Holika Dahan, the Phalguna Purnima evening: 21 March. The festival of colours is the next day and is a separate observance.",
     "approved": true,
     "reviewed_by": "prince",
-    "reviewed_at": "2026-08-19T13:11:58.369+00:00",
-    "review_notes": null,
+    "reviewed_at": "2026-12-21T12:45:23.770359+00:00",
+    "review_notes": "Changed 2026-12-21 on Pt. Prince Sharma's instruction in chat: 2027-03-22 -> 2027-03-21. Earlier source: Rashtriya Panchang, Saka Era 1948 (2026-27 A.D.), Positional Astronomy Centre / IMD -- Principal Festivals and Anniversaries table, entry #85 (Indian New Years day, Holikadahana, Dolayatra), 22 Mar. 2027 (Mon). See docs/sources/rashtriya-panchang-saka-1948.manifest.md batch 2 for the Holikadahana-vs-Holi naming caveat.",
     "created_at": "2026-08-12T09:13:39.134616+00:00",
-    "updated_at": "2026-08-19T13:12:09.410191+00:00",
+    "updated_at": "2026-12-21T12:45:23.770359+00:00",
     "effective_from": "2026-08-19"
   },
   {
@@ -10240,25 +10240,25 @@
       "tradition": "smarta"
     },
     "expected": {
-      "civilDate": "2027-03-22"
+      "civilDate": "2027-03-21"
     },
     "tolerance": {
       "windowMinutes": 2
     },
     "source": {
-      "ref": "rashtriya-panchang-1948-holi",
-      "tier": 1,
-      "citation": "Rashtriya Panchang, Saka Era 1948 (2026-27 A.D.), Positional Astronomy Centre / IMD -- Principal Festivals and Anniversaries table, entry #85 (Indian New Years day, Holikadahana, Dolayatra), 22 Mar. 2027 (Mon). See docs/sources/rashtriya-panchang-saka-1948.manifest.md batch 2 for the Holikadahana-vs-Holi naming caveat.",
-      "verifiedBy": "Engineering source verification; pending council ratification.",
-      "verifiedOn": "2026-08-17"
+      "citation": "Dharmasindhu, Holika nirnaya: the Purnima that holds in the evening after sunset (pradosha), clear of Bhadra where it can be. Scan: archive.org ksu.d617.dharmasindhu0000unse (OCR).",
+      "ref": "dharmasindhu-ocr-holi",
+      "tier": 2,
+      "verifiedBy": "Read from OCR by an AI assistant; Pt. Prince Sharma asked to follow the book. Not checked by a pandit.",
+      "verifiedOn": "2026-12-21"
     },
-    "reasoning": "Rule targets tithi 15 (Phalguna Purnima), i.e. Holika Dahan night. Corrected engine independently computes 2027-03-22, matching the sources Holikadahana entry exactly -- NOT the separately-listed Holi/color-day entry (2027-03-23), which is a different tithi. See manifest for the display-name caveat.",
+    "reasoning": "This case is Holika Dahan, the Phalguna Purnima evening: 21 March. The festival of colours is the next day and is a separate observance.",
     "approved": true,
     "reviewed_by": "prince",
-    "reviewed_at": "2026-08-19T13:11:58.369+00:00",
-    "review_notes": null,
+    "reviewed_at": "2026-12-21T12:45:23.770359+00:00",
+    "review_notes": "Changed 2026-12-21 on Pt. Prince Sharma's instruction in chat: 2027-03-22 -> 2027-03-21. Earlier source: Rashtriya Panchang, Saka Era 1948 (2026-27 A.D.), Positional Astronomy Centre / IMD -- Principal Festivals and Anniversaries table, entry #85 (Indian New Years day, Holikadahana, Dolayatra), 22 Mar. 2027 (Mon). See docs/sources/rashtriya-panchang-saka-1948.manifest.md batch 2 for the Holikadahana-vs-Holi naming caveat.",
     "created_at": "2026-08-12T09:13:39.134616+00:00",
-    "updated_at": "2026-08-19T13:12:09.872541+00:00",
+    "updated_at": "2026-12-21T12:45:23.770359+00:00",
     "effective_from": "2026-08-19"
   },
   {
@@ -10276,25 +10276,25 @@
       "tradition": "smarta"
     },
     "expected": {
-      "civilDate": "2027-03-22"
+      "civilDate": "2027-03-21"
     },
     "tolerance": {
       "windowMinutes": 2
     },
     "source": {
-      "ref": "rashtriya-panchang-1948-holi",
-      "tier": 1,
-      "citation": "Rashtriya Panchang, Saka Era 1948 (2026-27 A.D.), Positional Astronomy Centre / IMD -- Principal Festivals and Anniversaries table, entry #85 (Indian New Years day, Holikadahana, Dolayatra), 22 Mar. 2027 (Mon). See docs/sources/rashtriya-panchang-saka-1948.manifest.md batch 2 for the Holikadahana-vs-Holi naming caveat.",
-      "verifiedBy": "Engineering source verification; pending council ratification.",
-      "verifiedOn": "2026-08-17"
+      "citation": "Dharmasindhu, Holika nirnaya: the Purnima that holds in the evening after sunset (pradosha), clear of Bhadra where it can be. Scan: archive.org ksu.d617.dharmasindhu0000unse (OCR).",
+      "ref": "dharmasindhu-ocr-holi",
+      "tier": 2,
+      "verifiedBy": "Read from OCR by an AI assistant; Pt. Prince Sharma asked to follow the book. Not checked by a pandit.",
+      "verifiedOn": "2026-12-21"
     },
-    "reasoning": "Rule targets tithi 15 (Phalguna Purnima), i.e. Holika Dahan night. Corrected engine independently computes 2027-03-22, matching the sources Holikadahana entry exactly -- NOT the separately-listed Holi/color-day entry (2027-03-23), which is a different tithi. See manifest for the display-name caveat.",
+    "reasoning": "This case is Holika Dahan, the Phalguna Purnima evening: 21 March. The festival of colours is the next day and is a separate observance.",
     "approved": true,
     "reviewed_by": "prince",
-    "reviewed_at": "2026-08-19T13:11:58.369+00:00",
-    "review_notes": null,
+    "reviewed_at": "2026-12-21T12:45:23.770359+00:00",
+    "review_notes": "Changed 2026-12-21 on Pt. Prince Sharma's instruction in chat: 2027-03-22 -> 2027-03-21. Earlier source: Rashtriya Panchang, Saka Era 1948 (2026-27 A.D.), Positional Astronomy Centre / IMD -- Principal Festivals and Anniversaries table, entry #85 (Indian New Years day, Holikadahana, Dolayatra), 22 Mar. 2027 (Mon). See docs/sources/rashtriya-panchang-saka-1948.manifest.md batch 2 for the Holikadahana-vs-Holi naming caveat.",
     "created_at": "2026-08-12T09:13:39.134616+00:00",
-    "updated_at": "2026-08-19T13:12:10.335831+00:00",
+    "updated_at": "2026-12-21T12:45:23.770359+00:00",
     "effective_from": "2026-08-19"
   },
   {

@@ -14,7 +14,7 @@ A rule in `rules.json` with a `book_rule` field takes its date from
 | Observance | `book_rule.id` | What decides the day |
 |---|---|---|
 | Chaitra and Sharad Navratri start | `navratri_start` | Pratipada holding at least a muhurta after sunrise, else the day before |
-| Ram Navami | `ram_navami` | The later day if Navami holds three muhurtas after sunrise, else the day before; a Smarta Ekadashi clash moves it earlier |
+| Ram Navami | `ram_navami` | Navami at midday; on both days or neither, the later. A Smarta Ekadashi clash moves it earlier (provisional). Corrected 21 December, see `source-check-2026-12-21.md` |
 | Ganesh and Vinayaka Chaturthi | `vinayaka` | Chaturthi at midday |
 | Bhai Dooj | `bhai_dooj` | Dvitiya in the afternoon |
 | Janmashtami (Smarta) | `janmashtami_smarta` | Ashtami at midnight, with Rohini |
