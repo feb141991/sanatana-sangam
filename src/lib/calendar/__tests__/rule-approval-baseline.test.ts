@@ -128,6 +128,8 @@ describe('rule approval / source-evidence baseline (tripwire, not a content gate
     const included = CANONICAL_RULES.filter((r) => r.launch_status === 'included');
     const missing = included.filter((r) => !r.citation);
     expect(included.length).toBe(223);
-    expect(missing.length).toBe(201);
+    // 2026-12-20: 201 -> 162. The 39 Ekadashi rows now name the book their date rule follows (Dharmasindhu for
+    // Smarta, Hari Bhakti Vilasa for Vaishnava). The citations say the readings are proposed, not pandit-checked.
+    expect(missing.length).toBe(162);
   });
 });

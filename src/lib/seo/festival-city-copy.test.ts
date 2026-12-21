@@ -37,7 +37,9 @@ describe('festival city page copy', () => {
     const about = festivalCityAbout('nirjala-ekadashi');
     expect(about?.significance).toBe(resolveFestivalText(lookupFestivalData('nirjala-ekadashi')!.significance));
     expect(about?.href).toBe('/festival/nirjala-ekadashi');
-    expect(festivalCityAbout('diwali')).toBeNull();
+    // Gita Jayanti's card is held for want of a book, so it is a real card whose text is not reviewed.
+    expect(lookupFestivalData('gita-jayanti')).toBeTruthy();
+    expect(festivalCityAbout('gita-jayanti')).toBeNull();
     expect(festivalCityAbout('no-such-festival')).toBeNull();
   });
 

@@ -2546,6 +2546,7 @@
   },
   {
     "slug": "kamada-ekadashi",
+    "citation": "Dharmasindhu, Ekadashi decision for householders (Smarta). Proposed reading, not checked by a pandit.",
     "display_name": "Kamada Ekadashi",
     "emoji": "🌿",
     "description": "First Ekadashi of the Hindu New Year — fulfills all pure desires",
@@ -2594,6 +2595,7 @@
   },
   {
     "slug": "kamada-ekadashi",
+    "citation": "Hari Bhakti Vilasa, Ekadashi rule for Vaishnavas (Dashami before dawn). Proposed reading, not checked by a pandit.",
     "variant_key": "vaishnava_vidhava",
     "display_name": "Kamada Ekadashi (Vaishnava)",
     "emoji": "🌿",
@@ -2629,6 +2631,7 @@
   },
   {
     "slug": "nirjala-ekadashi",
+    "citation": "Dharmasindhu, Ekadashi decision for householders (Smarta). Proposed reading, not checked by a pandit.",
     "display_name": "Nirjala Ekadashi",
     "emoji": "🌿",
     "description": "Waterless fast granting the merit of all 24 Ekadashis",
@@ -2677,6 +2680,7 @@
   },
   {
     "slug": "nirjala-ekadashi",
+    "citation": "Hari Bhakti Vilasa, Ekadashi rule for Vaishnavas (Dashami before dawn). Proposed reading, not checked by a pandit.",
     "variant_key": "vaishnava_vidhava",
     "display_name": "Nirjala Ekadashi (Vaishnava)",
     "emoji": "🌿",
@@ -2712,6 +2716,7 @@
   },
   {
     "slug": "devshayani-ekadashi",
+    "citation": "Dharmasindhu, Ekadashi decision for householders (Smarta). Proposed reading, not checked by a pandit.",
     "display_name": "Devshayani Ekadashi",
     "emoji": "🌿",
     "description": "Beginning of Lord Vishnu's four-month cosmic slumber (Chaturmas)",
@@ -2760,6 +2765,7 @@
   },
   {
     "slug": "devshayani-ekadashi",
+    "citation": "Hari Bhakti Vilasa, Ekadashi rule for Vaishnavas (Dashami before dawn). Proposed reading, not checked by a pandit.",
     "variant_key": "vaishnava_vidhava",
     "display_name": "Devshayani Ekadashi (Vaishnava)",
     "emoji": "🌿",
@@ -2795,6 +2801,7 @@
   },
   {
     "slug": "shravana-putrada-ekadashi",
+    "citation": "Dharmasindhu, Ekadashi decision for householders (Smarta). Proposed reading, not checked by a pandit.",
     "display_name": "Putrada Ekadashi (Shravana)",
     "emoji": "🌿",
     "description": "Shravana Ekadashi for progeny, family lineage, and prosperity",
@@ -2843,6 +2850,7 @@
   },
   {
     "slug": "shravana-putrada-ekadashi",
+    "citation": "Hari Bhakti Vilasa, Ekadashi rule for Vaishnavas (Dashami before dawn). Proposed reading, not checked by a pandit.",
     "variant_key": "vaishnava_vidhava",
     "display_name": "Putrada Ekadashi (Shravana) (Vaishnava)",
     "emoji": "🌿",
@@ -2878,6 +2886,7 @@
   },
   {
     "slug": "parivartini-ekadashi",
+    "citation": "Dharmasindhu, Ekadashi decision for householders (Smarta). Proposed reading, not checked by a pandit.",
     "display_name": "Parivartini Ekadashi",
     "emoji": "🌿",
     "description": "The day Lord Vishnu turns upon His side during Chaturmas slumber",
@@ -2926,6 +2935,7 @@
   },
   {
     "slug": "parivartini-ekadashi",
+    "citation": "Hari Bhakti Vilasa, Ekadashi rule for Vaishnavas (Dashami before dawn). Proposed reading, not checked by a pandit.",
     "variant_key": "vaishnava_vidhava",
     "display_name": "Parivartini Ekadashi (Vaishnava)",
     "emoji": "🌿",
@@ -2961,6 +2971,7 @@
   },
   {
     "slug": "devutthana-ekadashi",
+    "citation": "Dharmasindhu, Ekadashi decision for householders (Smarta). Proposed reading, not checked by a pandit.",
     "display_name": "Devutthana Ekadashi",
     "emoji": "🌿",
     "description": "Awakening of Lord Vishnu from cosmic sleep, marking the end of Chaturmas",
@@ -3010,6 +3021,7 @@
   },
   {
     "slug": "devutthana-ekadashi",
+    "citation": "Hari Bhakti Vilasa, Ekadashi rule for Vaishnavas (Dashami before dawn). Proposed reading, not checked by a pandit.",
     "variant_key": "vaishnava_vidhava",
     "display_name": "Devutthana Ekadashi (Vaishnava)",
     "emoji": "🌿",
@@ -3045,6 +3057,7 @@
   },
   {
     "slug": "amalaki-ekadashi",
+    "citation": "Dharmasindhu, Ekadashi decision for householders (Smarta). Proposed reading, not checked by a pandit.",
     "display_name": "Amalaki Ekadashi",
     "emoji": "🌳",
     "description": "Celebration of the sacred Amla tree as the abode of Lord Vishnu",
@@ -3093,6 +3106,7 @@
   },
   {
     "slug": "amalaki-ekadashi",
+    "citation": "Hari Bhakti Vilasa, Ekadashi rule for Vaishnavas (Dashami before dawn). Proposed reading, not checked by a pandit.",
     "variant_key": "vaishnava_vidhava",
     "display_name": "Amalaki Ekadashi (Vaishnava)",
     "emoji": "🌳",
@@ -3128,6 +3142,7 @@
   },
   {
     "slug": "papmochani-ekadashi",
+    "citation": "Dharmasindhu, Ekadashi decision for householders (Smarta). Proposed reading, not checked by a pandit.",
     "display_name": "Papmochani Ekadashi",
     "emoji": "🌿",
     "description": "The Ekadashi that liberates from accumulated sins",
@@ -3176,6 +3191,7 @@
   },
   {
     "slug": "papmochani-ekadashi",
+    "citation": "Hari Bhakti Vilasa, Ekadashi rule for Vaishnavas (Dashami before dawn). Proposed reading, not checked by a pandit.",
     "variant_key": "vaishnava_vidhava",
     "display_name": "Papmochani Ekadashi (Vaishnava)",
     "emoji": "🌿",
@@ -3260,6 +3276,7 @@
   },
   {
     "slug": "apara-ekadashi",
+    "citation": "Hari Bhakti Vilasa, Ekadashi rule for Vaishnavas (Dashami before dawn). Proposed reading, not checked by a pandit.",
     "variant_key": "vaishnava_vidhava",
     "display_name": "Apara Ekadashi (Vaishnava)",
     "emoji": "🌿",
@@ -3344,6 +3361,7 @@
   },
   {
     "slug": "kamika-ekadashi",
+    "citation": "Hari Bhakti Vilasa, Ekadashi rule for Vaishnavas (Dashami before dawn). Proposed reading, not checked by a pandit.",
     "variant_key": "vaishnava_vidhava",
     "display_name": "Kamika Ekadashi (Vaishnava)",
     "emoji": "🌿",
@@ -3428,6 +3446,7 @@
   },
   {
     "slug": "aja-ekadashi",
+    "citation": "Hari Bhakti Vilasa, Ekadashi rule for Vaishnavas (Dashami before dawn). Proposed reading, not checked by a pandit.",
     "variant_key": "vaishnava_vidhava",
     "display_name": "Aja Ekadashi (Vaishnava)",
     "emoji": "🌿",
@@ -3512,6 +3531,7 @@
   },
   {
     "slug": "rama-ekadashi",
+    "citation": "Hari Bhakti Vilasa, Ekadashi rule for Vaishnavas (Dashami before dawn). Proposed reading, not checked by a pandit.",
     "variant_key": "vaishnava_vidhava",
     "display_name": "Rama Ekadashi (Vaishnava)",
     "emoji": "🌿",
@@ -3596,6 +3616,7 @@
   },
   {
     "slug": "utpanna-ekadashi",
+    "citation": "Hari Bhakti Vilasa, Ekadashi rule for Vaishnavas (Dashami before dawn). Proposed reading, not checked by a pandit.",
     "variant_key": "vaishnava_vidhava",
     "display_name": "Utpanna Ekadashi (Vaishnava)",
     "emoji": "🌿",
@@ -3680,6 +3701,7 @@
   },
   {
     "slug": "saphala-ekadashi",
+    "citation": "Hari Bhakti Vilasa, Ekadashi rule for Vaishnavas (Dashami before dawn). Proposed reading, not checked by a pandit.",
     "variant_key": "vaishnava_vidhava",
     "display_name": "Saphala Ekadashi (Vaishnava)",
     "emoji": "🌿",
@@ -3765,6 +3787,7 @@
   },
   {
     "slug": "vijaya-ekadashi",
+    "citation": "Hari Bhakti Vilasa, Ekadashi rule for Vaishnavas (Dashami before dawn). Proposed reading, not checked by a pandit.",
     "variant_key": "vaishnava_vidhava",
     "display_name": "Vijaya Ekadashi (Vaishnava)",
     "emoji": "🌿",
@@ -4883,6 +4906,7 @@
   },
   {
     "slug": "ekadashi",
+    "citation": "Dharmasindhu, Ekadashi decision for householders (Smarta). Proposed reading, not checked by a pandit.",
     "display_name": "Ekadashi",
     "emoji": "🌙",
     "description": "Fortnightly Ekadashi vrat — the 11th tithi of both the waxing and waning moon, a day of fasting for Vishnu.",
@@ -4929,6 +4953,7 @@
   },
   {
     "slug": "ekadashi",
+    "citation": "Hari Bhakti Vilasa, Ekadashi rule for Vaishnavas (Dashami before dawn). Proposed reading, not checked by a pandit.",
     "variant_key": "vaishnava_vidhava",
     "display_name": "Ekadashi (Vaishnava)",
     "emoji": "🌙",
@@ -5370,6 +5395,7 @@
   },
   {
     "slug": "pausha-putrada-ekadashi",
+    "citation": "Dharmasindhu, Ekadashi decision for householders (Smarta). Proposed reading, not checked by a pandit.",
     "display_name": "Putrada Ekadashi (Pausha)",
     "emoji": "🌿",
     "description": "Pausha Ekadashi for progeny, family lineage, and prosperity",
@@ -5418,6 +5444,7 @@
   },
   {
     "slug": "pausha-putrada-ekadashi",
+    "citation": "Hari Bhakti Vilasa, Ekadashi rule for Vaishnavas (Dashami before dawn). Proposed reading, not checked by a pandit.",
     "variant_key": "vaishnava_vidhava",
     "display_name": "Putrada Ekadashi (Pausha) (Vaishnava)",
     "emoji": "🌿",
@@ -5453,6 +5480,7 @@
   },
   {
     "slug": "shattila-ekadashi",
+    "citation": "Dharmasindhu, Ekadashi decision for householders (Smarta). Proposed reading, not checked by a pandit.",
     "display_name": "Shattila Ekadashi",
     "emoji": "🌿",
     "description": "The Ekadashi of six-fold sesame offerings purifying past sins",
@@ -5501,6 +5529,7 @@
   },
   {
     "slug": "shattila-ekadashi",
+    "citation": "Hari Bhakti Vilasa, Ekadashi rule for Vaishnavas (Dashami before dawn). Proposed reading, not checked by a pandit.",
     "variant_key": "vaishnava_vidhava",
     "display_name": "Shattila Ekadashi (Vaishnava)",
     "emoji": "🌿",
@@ -5536,6 +5565,7 @@
   },
   {
     "slug": "jaya-ekadashi",
+    "citation": "Dharmasindhu, Ekadashi decision for householders (Smarta). Proposed reading, not checked by a pandit.",
     "display_name": "Jaya Ekadashi",
     "emoji": "🌿",
     "description": "The Ekadashi of spiritual victory and liberation from ghostly forms",
@@ -5584,6 +5614,7 @@
   },
   {
     "slug": "jaya-ekadashi",
+    "citation": "Hari Bhakti Vilasa, Ekadashi rule for Vaishnavas (Dashami before dawn). Proposed reading, not checked by a pandit.",
     "variant_key": "vaishnava_vidhava",
     "display_name": "Jaya Ekadashi (Vaishnava)",
     "emoji": "🌿",
@@ -5619,6 +5650,7 @@
   },
   {
     "slug": "varuthini-ekadashi",
+    "citation": "Dharmasindhu, Ekadashi decision for householders (Smarta). Proposed reading, not checked by a pandit.",
     "display_name": "Varuthini Ekadashi",
     "emoji": "🌿",
     "description": "The Ekadashi granting divine protection and immense merit",
@@ -5667,6 +5699,7 @@
   },
   {
     "slug": "varuthini-ekadashi",
+    "citation": "Hari Bhakti Vilasa, Ekadashi rule for Vaishnavas (Dashami before dawn). Proposed reading, not checked by a pandit.",
     "variant_key": "vaishnava_vidhava",
     "display_name": "Varuthini Ekadashi (Vaishnava)",
     "emoji": "🌿",
@@ -5702,6 +5735,7 @@
   },
   {
     "slug": "mohini-ekadashi",
+    "citation": "Dharmasindhu, Ekadashi decision for householders (Smarta). Proposed reading, not checked by a pandit.",
     "display_name": "Mohini Ekadashi",
     "emoji": "🌿",
     "description": "The Ekadashi commemorating Lord Vishnu Mohini avatar destroying worldly illusion",
@@ -5750,6 +5784,7 @@
   },
   {
     "slug": "mohini-ekadashi",
+    "citation": "Hari Bhakti Vilasa, Ekadashi rule for Vaishnavas (Dashami before dawn). Proposed reading, not checked by a pandit.",
     "variant_key": "vaishnava_vidhava",
     "display_name": "Mohini Ekadashi (Vaishnava)",
     "emoji": "🌿",
@@ -5785,6 +5820,7 @@
   },
   {
     "slug": "indira-ekadashi",
+    "citation": "Dharmasindhu, Ekadashi decision for householders (Smarta). Proposed reading, not checked by a pandit.",
     "display_name": "Indira Ekadashi",
     "emoji": "🌿",
     "description": "The Ekadashi of ancestral liberation observed during Pitru Paksha",
@@ -5833,6 +5869,7 @@
   },
   {
     "slug": "indira-ekadashi",
+    "citation": "Hari Bhakti Vilasa, Ekadashi rule for Vaishnavas (Dashami before dawn). Proposed reading, not checked by a pandit.",
     "variant_key": "vaishnava_vidhava",
     "display_name": "Indira Ekadashi (Vaishnava)",
     "emoji": "🌿",
@@ -5868,6 +5905,7 @@
   },
   {
     "slug": "papankusha-ekadashi",
+    "citation": "Dharmasindhu, Ekadashi decision for householders (Smarta). Proposed reading, not checked by a pandit.",
     "display_name": "Papankusha Ekadashi",
     "emoji": "🌿",
     "description": "The Ekadashi that acts as a goad to rein in accumulated sins",
@@ -5916,6 +5954,7 @@
   },
   {
     "slug": "papankusha-ekadashi",
+    "citation": "Hari Bhakti Vilasa, Ekadashi rule for Vaishnavas (Dashami before dawn). Proposed reading, not checked by a pandit.",
     "variant_key": "vaishnava_vidhava",
     "display_name": "Papankusha Ekadashi (Vaishnava)",
     "emoji": "🌿",
