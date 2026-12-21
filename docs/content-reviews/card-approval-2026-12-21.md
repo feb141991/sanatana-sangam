@@ -1,0 +1,116 @@
+# Card text for dated observances that had none: approval, 21 December 2026
+
+**Status:** all 74 cards approved in chat by the founder, group by group. Placed in `festival-content.json` on
+2026-12-21. Not released, not merged.
+**Reviewer:** the founder (Council Reviewer), 2026-12-21, in chat: "Approve group A", "Approve group B",
+"Approve group C", "Approve group D", "Approve group E", "Approve group F", "Approve group G", "Approve group H".
+One reviewer; no other council member has seen the texts. No Buddhist reader has seen the Buddha avatar card.
+**What the approval covers:** the wording of each card. It is not a check of the sources' pages.
+**Text of record:** `packages/dharma-rules/src/festivals/festival-content.json`.
+**Hindi:** names only, marked pending. No other Hindi or Punjabi text is written. No mantra is placed.
+
+## Sources and how they were read
+
+Dharmasindhu (typed Sanskrit on TransLiteral), Narada Purana (Sanskrit Wikisource) and, for the eight
+Mahadvadashis, Hari Bhakti Vilasa (machine-read scan on archive.org). Each card was read against its cited pages
+and corrected, and the 67 links opened on 21 December. None was checked against a printed edition. The pages are
+paraphrased, not quoted. The rights status of the Hari Bhakti Vilasa edition has not been checked.
+
+One line is not from a book and says so on the card: Shoonaya's advice, on the two eclipse cards, for people who
+are pregnant or unwell.
+
+## Date rules that differ from the approved text (to settle before release)
+
+The cards were approved on the first three; the rule file was not changed here.
+
+| Rule | Difference |
+|---|---|
+| `ashtaka-shraddha` | The card gives three Ashtakas (after the Pausha, Magha and Phalguna full moons); the rule dates one |
+| `ganesh-jayanti` | The card says midday; the rule uses the evening, and its description names the evening vow |
+| `patrika-puja` | The rule's description says nine leaves; the passage read does not say how many |
+| `vaikuntha-chaturdashi` | The rule's description puts Vishnu and Shiva before dawn; Dharmasindhu puts only Shiva at dawn |
+| `ganga-dashahara` | Dharmasindhu keeps it in an extra Jyeshtha; the rule keeps the regular month |
+| `vamana-jayanti` | When only Ekadashi has the Shravana star the text keeps the vow then; the rule returns Dvadashi |
+| `upakarma-rigveda` | The text also allows the same three choices in Bhadrapada's bright half; the rule does not |
+
+## Placed
+
+Every card has name, tagline and significance. The third column lists the other fields placed; a field not listed
+stays withheld.
+
+| No. | Card | Key | Also placed | Sources |
+|---|---|---|---|---|
+| 1 | Matsya Jayanti | `matsya-jayanti` | rituals | Dharmasindhu, Narada Purana, Purva Bhaga |
+| 2 | Parashurama Jayanti | `parashurama-jayanti` | rituals | Dharmasindhu |
+| 3 | Kurma Jayanti | `kurma-jayanti` | rituals | Dharmasindhu |
+| 4 | Kalki Jayanti | `kalki-jayanti` | rituals | Dharmasindhu |
+| 5 | Varaha Jayanti | `varaha-jayanti` | rituals | Dharmasindhu |
+| 6 | Vamana Jayanti | `vamana-jayanti` | rituals, pujaItems | Dharmasindhu, Narada Purana, Purva Bhaga |
+| 7 | Buddha Avatar Jayanti (Ashwin) | `buddha-avatar-jayanti` | rituals | Dharmasindhu |
+| 8 | Damanotsava | `damanotsava` | rituals, pujaItems | Dharmasindhu |
+| 9 | Ananga Trayodashi | `ananga-trayodashi` | rituals, pujaItems | Dharmasindhu, Narada Purana, Purva Bhaga |
+| 10 | Ganga Dashahara | `ganga-dashahara` | rituals, pujaItems | Dharmasindhu, Narada Purana, Purva Bhaga |
+| 11 | Rambha Tritiya | `rambha-tritiya` | rituals | Dharmasindhu, Narada Purana, Purva Bhaga |
+| 12 | Vishnu Pavitraropana | `vishnu-pavitraropana` | rituals, pujaItems | Dharmasindhu |
+| 13 | Shiva Pavitraropana | `shiva-pavitraropana` | rituals, pujaItems | Dharmasindhu, Narada Purana, Purva Bhaga |
+| 14 | Rigveda Upakarma | `upakarma-rigveda` | rituals | Dharmasindhu, Narada Purana, Purva Bhaga |
+| 15 | Yajurveda Upakarma | `upakarma-yajurveda` | rituals, pujaItems | Dharmasindhu, Narada Purana, Purva Bhaga |
+| 16 | Rishi Panchami | `rishi-panchami` | rituals, pujaItems | Dharmasindhu, Narada Purana, Purva Bhaga |
+| 17 | Surya Shashthi | `surya-shashthi` | rituals, pujaItems | Dharmasindhu |
+| 18 | Shravana Dvadashi | `shravana-dvadashi` | rituals, pujaItems | Dharmasindhu |
+| 19 | Kapila Shashthi | `kapila-shashthi` | rituals, pujaItems | Dharmasindhu, Narada Purana, Purva Bhaga |
+| 20 | Pratipada Shraddha (Pitru Paksha begins) | `pratipada-shraddha` | rituals, donts | Dharmasindhu |
+| 21 | Dvitiya Shraddha | `dvitiya-shraddha` | rituals, donts | Dharmasindhu |
+| 22 | Tritiya Shraddha | `tritiya-shraddha` | rituals, donts | Dharmasindhu |
+| 23 | Chaturthi Shraddha | `chaturthi-shraddha` | rituals, donts | Dharmasindhu |
+| 24 | Panchami Shraddha | `panchami-shraddha` | rituals, donts | Dharmasindhu |
+| 25 | Shashthi Shraddha | `shashthi-shraddha` | rituals, donts | Dharmasindhu |
+| 26 | Saptami Shraddha | `saptami-shraddha` | rituals, donts | Dharmasindhu |
+| 27 | Ashtami Shraddha | `ashtami-shraddha` | rituals, donts | Dharmasindhu |
+| 28 | Navami Shraddha | `navami-shraddha` | rituals, donts | Dharmasindhu |
+| 29 | Dashami Shraddha | `dashami-shraddha` | rituals, donts | Dharmasindhu |
+| 30 | Ekadashi Shraddha | `ekadashi-shraddha` | rituals, donts | Dharmasindhu |
+| 31 | Dvadashi Shraddha | `dvadashi-shraddha` | rituals, donts | Dharmasindhu |
+| 32 | Trayodashi Shraddha | `trayodashi-shraddha` | rituals, donts | Dharmasindhu |
+| 33 | Chaturdashi Shraddha | `chaturdashi-shraddha` | rituals, donts | Dharmasindhu |
+| 34 | Dauhitra Shraddha | `dauhitra-shraddha` | rituals | Dharmasindhu |
+| 35 | Lalita Panchami | `lalita-panchami` | rituals, pujaItems | Dharmasindhu, Narada Purana, Purva Bhaga |
+| 36 | Saraswati Avahan | `saraswati-avahan` | rituals, pujaItems | Dharmasindhu |
+| 37 | Saraswati Puja | `saraswati-puja` | rituals, pujaItems | Dharmasindhu |
+| 38 | Saraswati Balidan | `saraswati-balidan` | rituals | Dharmasindhu |
+| 39 | Saraswati Visarjan | `saraswati-visarjan` | rituals | Dharmasindhu |
+| 40 | Patrika Puja | `patrika-puja` | rituals | Dharmasindhu |
+| 41 | Sharad Purnima (Kojagara) | `sharad-purnima` | rituals, pujaItems | Dharmasindhu, Narada Purana, Purva Bhaga |
+| 42 | Vasu Baras (Govatsa Dvadashi) | `govatsa-dvadashi` | rituals, donts, pujaItems | Dharmasindhu, Narada Purana, Purva Bhaga |
+| 43 | Amla Navami (Akshaya Navami) | `amla-navami` | rituals, pujaItems | Dharmasindhu, Narada Purana, Purva Bhaga |
+| 44 | Vaikuntha Chaturdashi | `vaikuntha-chaturdashi` | rituals, pujaItems | Dharmasindhu, Narada Purana, Purva Bhaga |
+| 45 | Bhishma Panchaka begins | `bhishma-panchaka` | rituals | Dharmasindhu |
+| 46 | Chaturmasya ends | `chaturmasya-ends` | rituals | Dharmasindhu |
+| 47 | Kalabhairava Jayanti (Kalashtami) | `kalashtami` | rituals | Dharmasindhu, Narada Purana, Purva Bhaga |
+| 48 | Champa Shashthi | `champa-shashthi` | rituals, pujaItems | Dharmasindhu, Narada Purana, Purva Bhaga |
+| 49 | Datta Jayanti | `datta-jayanti` | rituals | Dharmasindhu |
+| 50 | Ashtaka Shraddha | `ashtaka-shraddha` | rituals, donts | Dharmasindhu, Narada Purana, Purva Bhaga |
+| 51 | Ganesh Jayanti (Magha) | `ganesh-jayanti` | rituals, pujaItems | Dharmasindhu |
+| 52 | Ratha Saptami | `ratha-saptami` | rituals, pujaItems | Dharmasindhu, Narada Purana, Purva Bhaga |
+| 53 | Bhishmashtami | `bhishmashtami` | rituals | Dharmasindhu, Narada Purana, Purva Bhaga |
+| 54 | Mesha Sankranti | `mesha-sankranti` | rituals | Dharmasindhu |
+| 55 | Vrishabha Sankranti | `vrishabha-sankranti` | rituals | Dharmasindhu |
+| 56 | Mithuna Sankranti | `mithuna-sankranti` | rituals | Dharmasindhu |
+| 57 | Karka Sankranti | `karka-sankranti` | rituals | Dharmasindhu |
+| 58 | Simha Sankranti | `simha-sankranti` | rituals | Dharmasindhu |
+| 59 | Kanya Sankranti | `kanya-sankranti` | rituals | Dharmasindhu |
+| 60 | Tula Sankranti | `tula-sankranti` | rituals | Dharmasindhu |
+| 61 | Vrishchika Sankranti | `vrishchika-sankranti` | rituals | Dharmasindhu |
+| 62 | Dhanu Sankranti | `dhanu-sankranti` | rituals | Dharmasindhu |
+| 63 | Kumbha Sankranti | `kumbha-sankranti` | rituals | Dharmasindhu |
+| 64 | Meena Sankranti | `meena-sankranti` | rituals | Dharmasindhu |
+| 65 | Chandra Grahan (lunar eclipse) | `chandra-grahan` | rituals, dos, donts, pujaItems | Dharmasindhu |
+| 66 | Surya Grahan (solar eclipse) | `surya-grahan` | rituals, dos, donts, pujaItems | Dharmasindhu |
+| 67 | Unmilani Mahadvadashi (Vaishnava) | `unmilani-mahadvadashi` | rituals, pujaItems | Hari Bhakti Vilasa |
+| 68 | Vanjuli Mahadvadashi (Vaishnava) | `vanjuli-mahadvadashi` | rituals, pujaItems | Hari Bhakti Vilasa |
+| 69 | Trisprisha Mahadvadashi (Vaishnava) | `trisprisha-mahadvadashi` | rituals, pujaItems | Hari Bhakti Vilasa |
+| 70 | Pakshavardhini Mahadvadashi (Vaishnava) | `pakshavardhini-mahadvadashi` | rituals, pujaItems | Hari Bhakti Vilasa |
+| 71 | Jaya Mahadvadashi (Vaishnava) | `jaya-mahadvadashi` | rituals, pujaItems | Hari Bhakti Vilasa |
+| 72 | Vijaya Mahadvadashi (Vaishnava) | `vijaya-mahadvadashi` | rituals, pujaItems | Hari Bhakti Vilasa |
+| 73 | Jayanti Mahadvadashi (Vaishnava) | `jayanti-mahadvadashi` | rituals, pujaItems | Hari Bhakti Vilasa |
+| 74 | Papanashini Mahadvadashi (Vaishnava) | `papanashini-mahadvadashi` | rituals, pujaItems | Hari Bhakti Vilasa |

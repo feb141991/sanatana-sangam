@@ -4,6 +4,8 @@ import festivalContent from '../../../packages/dharma-rules/src/festivals/festiv
 import { FESTIVAL_STORIES, getFestivalStory } from '../festival-stories';
 // Rules added 2026-12-15 from the books: no card and no story yet, and none may borrow another festival's.
 import datedWithoutCard from '../../../packages/dharma-rules/src/festivals/dated-without-card.json';
+// Carded 2026-12-21 with short sourced text. No story is written or reviewed for them; this list may only shrink.
+import cardedWithoutStory from '../../../packages/dharma-rules/src/festivals/carded-without-story.json';
 
 describe('festival story coverage and claim boundaries', () => {
   it('resolves launch-included stories and keeps source-pending narratives withheld', () => {
@@ -20,7 +22,7 @@ describe('festival story coverage and claim boundaries', () => {
     }
     const missing = rules
       .filter((rule) => rule.launch_status === 'included')
-      .filter((rule) => !pendingStorySlugs.has(rule.slug) && !noStorySlugs.has(rule.slug) && !datedWithoutCard.includes(rule.slug))
+      .filter((rule) => !pendingStorySlugs.has(rule.slug) && !noStorySlugs.has(rule.slug) && !(datedWithoutCard as string[]).includes(rule.slug) && !cardedWithoutStory.includes(rule.slug))
       .filter((rule) => !getFestivalStory(rule.slug, rule.display_name))
       .map((rule) => rule.slug);
 
