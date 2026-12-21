@@ -285,13 +285,13 @@ which was previously blocked on this fork, not on missing sources.
 
 ### 3.2 Current Samvat implementation (2026-12-21)
 
-The website (`src/lib/panchang.ts`, rule in `src/lib/calendar/era-year.ts`) turns the Vikram Samvat year on Chaitra
-Shukla Pratipada as Dharmasindhu gives it: the Pratipada at the place's sunrise, the earlier day when neither or both
-sunrises hold it, and the added Chaitra's Pratipada when there is one (2029: 16 March at Ujjain).
+The engine (`vikramSamvatYear` in `packages/panchang-engine/src/index.ts`, 0.2.7; the website calls it) turns the
+Vikram Samvat year on Chaitra Shukla Pratipada as Dharmasindhu gives it: the Pratipada at the place's sunrise, the
+earlier day when neither or both sunrises hold it, and the added Chaitra's Pratipada when there is one (2029: 16 March
+at Ujjain).
 
-⚠ Still open: `packages/panchang-engine/src/index.ts` (`calculatePanchang`, `vikram_north`) turns it at the new moon
-instant instead, which is a calendar day early in 15 of the 22 years 2024-2045 at Ujjain. The Gujarati Kartika
-reckoning exists there as `vikram_gujarat` but no screen asks for it.
+⚠ Still open: the Gujarati Kartika reckoning exists as `vikram_gujarat` but no screen asks for it, and it still turns at
+the new moon instant.
 
 ---
 

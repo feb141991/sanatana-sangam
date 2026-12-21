@@ -591,5 +591,8 @@ Rules:
 - The website's Vikram Samvat turns on Chaitra Shukla Pratipada at the sunrise of the place on screen (Dharmasindhu;
   the earlier day when no sunrise or both hold it; in a year with an added Chaitra, from the added month, though Gudi
   Padwa stays in the regular one). Not checked by a pandit. Until 2026-12-21 it turned on 1 April.
-- Not closed: `packages/panchang-engine` (which Native computes with) turns the year at the new moon, not on that day
-  (a day early in 15 of the 22 years 2024-2045 at Ujjain), and neither side shows Gujarat's Kartika reckoning.
+- The rule lives once, in the engine (`vikramSamvatYear`, engine 0.2.7), and the website calls it. Native gets it only
+  with a re-packed engine. Before 0.2.7 the engine turned the year at the new moon, a day early in 15 of the 22 years
+  2024-2045 at Ujjain.
+- Not closed: neither side shows Gujarat's Kartika reckoning, and the engine's `vikram_gujarat` still turns at the new
+  moon (no screen asks for it).

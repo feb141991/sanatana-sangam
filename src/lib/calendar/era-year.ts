@@ -2,18 +2,13 @@
  * era-year.ts
  *
  * The year shown beside a tradition's calendar. Each one turns on that tradition's own new year, not on 1 January.
- * Null means no source settles the year for that day, and none is shown.
+ * Null means no source settles the year for that day, and none is shown. The Vikram Samvat is not here: the panchang
+ * engine works it out (vikramSamvatYear), so that the website and the app turn it on the same day.
  *
  * Days are civil dates (YYYY-MM-DD) at the place whose calendar is on screen. Free of rules.json and node:fs so that
  * client components can import it.
  */
-import {
-  computeAstronomy,
-  findNewMoonAfter,
-  getLunarMonth,
-  getSunriseForDateStr,
-  REFERENCE_LOCATION_UJJAIN,
-} from '@sangam/panchang-engine';
+import { getLunarMonth, getSunriseForDateStr, REFERENCE_LOCATION_UJJAIN } from '@sangam/panchang-engine';
 import nanakshahiNewYears from '../../../docs/sources/nanakshahi-new-years.json';
 
 /** The civil date of an instant in a timezone; without one, in the timezone the code is running in. */
@@ -24,62 +19,6 @@ export function civilDateOf(instant: Date, timezone?: string): string {
     day: '2-digit',
     ...(timezone ? { timeZone: timezone } : {}),
   }).format(instant);
-}
-
-// ─── Vikram Samvat ───────────────────────────────────────────────────────────
-// The year begins on Chaitra Shukla Pratipada.
-//   Dharmasindhu, second pariccheda, the Chaitra tithi decisions: the Pratipada at sunrise is taken; when it is at both
-//   sunrises, or at neither, the earlier day. When Chaitra is an added month, the new year's name is taken into the
-//   sankalpa from that month's Pratipada; Navaratri and its observances (and so the Gudi Padwa date) wait for the
-//   regular month. https://www.transliteral.org/pages/z80421204850/view
-//   Read by an AI assistant; not checked by a pandit.
-// The sunrise is that of the place whose calendar is on screen. Gujarat counts the same era from Kartika Shukla
-// Pratipada, after Diwali, so from Chaitra until then its year is one less (docs/calendar-profiles.md §3); this is the
-// Chaitra reckoning only.
-const YEARS_AHEAD_BEFORE_NEW_YEAR = 56;
-const YEARS_AHEAD_FROM_NEW_YEAR = 57;
-const CHAITRA = 0;
-const ONE_DAY_MS = 86_400_000;
-const chaitraNewMoons = new Map<number, Date>();
-
-type Place = { lat: number; lon: number; tz: string };
-
-/** The new moon that opens a Gregorian year's first Chaitra: the added month when there is one. */
-function chaitraNewMoon(gregorianYear: number): Date {
-  const known = chaitraNewMoons.get(gregorianYear);
-  if (known) return known;
-
-  let newMoon = findNewMoonAfter(new Date(Date.UTC(gregorianYear, 1, 25)));
-  for (let lunation = 0; newMoon && lunation < 3; lunation += 1) {
-    const dayLater = new Date(newMoon.getTime() + ONE_DAY_MS);
-    const month = getLunarMonth(dayLater, 'amanta');
-    if (month.ok && month.monthIndex === CHAITRA) {
-      chaitraNewMoons.set(gregorianYear, newMoon);
-      return newMoon;
-    }
-    newMoon = findNewMoonAfter(dayLater);
-  }
-  throw new Error(`No Chaitra new moon found for ${gregorianYear}`);
-}
-
-/** The civil day at a place on which the Chaitra Shukla Pratipada of a Gregorian year begins the new year. */
-function chaitraPratipada(gregorianYear: number, place: Place): string {
-  const newMoon = chaitraNewMoon(gregorianYear);
-  const day = civilDateOf(newMoon, place.tz);
-  if (getSunriseForDateStr(day, place).sunrise > newMoon) return day;
-
-  // Amavasya still ran at that sunrise. The next day is taken if Pratipada is still running at its sunrise; if
-  // neither sunrise has it, the earlier day stays.
-  const next = new Date(Date.parse(`${day}T00:00:00Z`) + ONE_DAY_MS).toISOString().slice(0, 10);
-  return computeAstronomy(getSunriseForDateStr(next, place).sunrise).elongation < 12 ? next : day;
-}
-
-export function vikramSamvatYear(civilDate: string, place: Place): number {
-  const gregorianYear = Number(civilDate.slice(0, 4));
-  const month = Number(civilDate.slice(5, 7));
-  // Chaitra Shukla Pratipada always falls in March or April.
-  const begun = month > 4 || (month >= 3 && civilDate >= chaitraPratipada(gregorianYear, place));
-  return gregorianYear + (begun ? YEARS_AHEAD_FROM_NEW_YEAR : YEARS_AHEAD_BEFORE_NEW_YEAR);
 }
 
 // ─── Nanakshahi ──────────────────────────────────────────────────────────────

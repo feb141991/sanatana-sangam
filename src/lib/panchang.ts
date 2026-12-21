@@ -11,9 +11,9 @@ import {
   type CivilDate,
   type PanchangTrustMeta,
   PANCHANG_TRUST_META,
+  vikramSamvatYear,
 } from '@sangam/panchang-engine';
 import { getCachedPanchang, setCachedPanchang } from '@/lib/panchang/precomputed-grid';
-import { civilDateOf, vikramSamvatYear } from '@/lib/calendar/era-year';
 
 // Re-exported, not redeclared -- was previously duplicated verbatim in both
 // this file and packages/panchang-engine/src/index.ts, with no single
@@ -486,12 +486,9 @@ export function calculatePanchang(
   const masaIndex = (Math.floor(astro.sunSidereal / 30) + 11) % 12;
   const masaName = MASA_NAMES[masaIndex];
 
-  // The Vikram Samvat turns on Chaitra Shukla Pratipada at this place (the rule and its source: era-year.ts).
-  const samvatYear = vikramSamvatYear(civilDateOf(date, timezone), {
-    lat,
-    lon,
-    tz: timezone ?? Intl.DateTimeFormat().resolvedOptions().timeZone,
-  });
+  // The Vikram Samvat turns on Chaitra Shukla Pratipada at this place; the engine holds the rule and its source.
+  const civil = utcOffsetHours !== undefined ? civilDateAtOffset(date, utcOffsetHours) : civilDateOnMachineClock(date);
+  const samvatYear = vikramSamvatYear(civil, lat, lon, timezone);
   const samvatName = SAMVAT_NAMES[(samvatYear - 1) % 60] ?? '';
 
   const result: PanchangData = {
