@@ -80,6 +80,10 @@ all files named `sgpc-nanakshahi-<samvat>-sidebar.json`, derives coverage from
 the file, and selects an edition by date. Adding a future edition is therefore
 a data-only change.
 
+Also add the day after the new edition ends to
+`docs/sources/nanakshahi-new-years.json`. It is the next 1 Chet, and the website
+shows the Nanakshahi year from that list; `era-year.test.ts` fails until it is there.
+
 Run the existing checks:
 
 ```bash
@@ -108,4 +112,5 @@ when the latest loaded edition ends more than 60 days from today's date.
 - [ ] Review sheet inspected by a named human.
 - [ ] `read_by_human` stamp added only after explicit confirmation.
 - [ ] Edition JSON registered and tests pass.
+- [ ] Next 1 Chet added to `nanakshahi-new-years.json`.
 - [ ] Admin edition reminder reports `ok`.

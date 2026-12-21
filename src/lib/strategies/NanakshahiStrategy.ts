@@ -1,5 +1,6 @@
 import { calculatePanchang } from '@/lib/panchang';
 import { CalendarStrategy, type TraditionPanchang } from './CalendarStrategy';
+import { civilDateOf, nanakshahiYear } from '@/lib/calendar/era-year';
 
 export class NanakshahiStrategy implements CalendarStrategy {
   name = 'Nanakshahi Calendar';
@@ -8,8 +9,8 @@ export class NanakshahiStrategy implements CalendarStrategy {
     const p = calculatePanchang(date, lat, lon, timezone);
     return {
       ...p,
-      // Nanakshahi year starts in 1469 AD (Birth of Guru Nanak)
-      samvatYear: date.getFullYear() - 1468,
+      // Turns on 1 Chet, not 1 January. 0 means no printed calendar settles the year, and none is shown.
+      samvatYear: nanakshahiYear(civilDateOf(date, timezone)) ?? 0,
       eraName: 'Nanakshahi',
     };
   }

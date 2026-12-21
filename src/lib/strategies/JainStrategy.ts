@@ -1,5 +1,6 @@
 import { calculatePanchang } from '@/lib/panchang';
 import { CalendarStrategy, type TraditionPanchang } from './CalendarStrategy';
+import { civilDateOf, viraNirvanaYear } from '@/lib/calendar/era-year';
 
 export class JainStrategy implements CalendarStrategy {
   name = 'Vira Samvat';
@@ -8,7 +9,8 @@ export class JainStrategy implements CalendarStrategy {
     const p = calculatePanchang(date, lat, lon, timezone);
     return {
       ...p,
-      samvatYear: date.getFullYear() + 527,
+      // Turns at Kartika Shukla 1, not 1 January.
+      samvatYear: viraNirvanaYear(civilDateOf(date, timezone)) ?? 0,
       eraName: 'V.N.S.',
     };
   }

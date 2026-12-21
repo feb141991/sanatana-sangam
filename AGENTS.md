@@ -578,3 +578,14 @@ Rules:
   only stated sampradaya was Shaiva). Founder decisions the same day: plain Vaishnava gets the Vaishnava method (migration 20261209100000
   adds the row) and the unused `kannada_telugu_amanta` calendar profile is removed. Guards: `request-profile.test.ts` (5 tests proven red
   against the old lookup) and `tradition-profile-lookup.test.ts`. Not verified against the deployed API or on a device.
+
+## An Era Year Turns on Its Own New Year (2026-12-21)
+
+- The year beside a tradition's calendar comes from `src/lib/calendar/era-year.ts`, never from a fixed offset added to
+  the Gregorian year. Nanakshahi turns on 1 Chet as SGPC prints it (`docs/sources/nanakshahi-new-years.json`); Vira
+  Nirvana Samvat on the day of Kartika Shukla 1 that the calendar gives Jain New Year. No Buddhist Era year is shown:
+  countries count it differently and no reckoning has been chosen. A day no source settles shows no year (0), never a
+  calculated or guessed one.
+- Origin: found 2026-12-21. The three strategies added -1468, +527 and +544 all year, so on 5 January 2027 the Sikh page
+  would have said 559 while 558 was running. Guards: `era-year.test.ts` and `PanchangDetail.era.test.ts`.
+- Not closed: the Vikram Samvat on the website still turns on 1 April (`src/lib/panchang.ts`).
