@@ -1,0 +1,20 @@
+{
+  "about": "1 Chet of each Nanakshahi year, as SGPC's printed calendar gives it. SGPC's months follow the sangrand (Sawan of Samvat 558 has 32 days), so 1 Chet is not taken to be a fixed Gregorian date and is never calculated. The website shows the year from this list (src/lib/calendar/era-year.ts). When a new edition is loaded, add the day after it ends: era-year.test.ts fails until that is done.",
+  "new_years": [
+    {
+      "samvat": 557,
+      "from": "2025-03-14",
+      "source": "SGPC calendar for Samvat 557 runs 14 March 2025 to 13 March 2026: sgpc-nanakshahi-558.manifest.md, section '557 characterization provenance'."
+    },
+    {
+      "samvat": 558,
+      "from": "2026-03-14",
+      "source": "SGPC calendar for Samvat 558 (https://sgpc.net/storage/2026/03/Calender_2026-1.pdf) prints the start of Samvat 558 on 1 Chet; read into sgpc-nanakshahi-558-sidebar.json."
+    },
+    {
+      "samvat": 559,
+      "from": "2027-03-14",
+      "source": "The day after the SGPC calendar for Samvat 558 ends (30 Phagun, 13 March 2027)."
+    }
+  ]
+}
