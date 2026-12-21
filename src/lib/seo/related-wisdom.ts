@@ -73,7 +73,7 @@ export function getRelatedWisdomForVrat(slug: string): RelatedWisdomPayload {
       );
       aiPrompts.push(
         'What is Harivasara in Ekadashi Parana timing?',
-        'Why are grains avoided on Ekadashi according to Ayurveda?',
+        'Why does the Padma Purana say grains are avoided on Ekadashi?',
         'What is the spiritual significance of Mokshada vs Mohini Ekadashi?'
       );
       break;
