@@ -612,8 +612,14 @@ Rules:
   passage or for the whole file. A file that records nothing is `restricted_or_pending`: the chat and Pathshala explain
   treat it as study material awaiting a source check, never as approved canon. No code, index builder or index file
   may fill in `public_domain` or `rights_cleared` by default (section 3).
-- Recording rights for a source is what lifts the label: add the status, with its translator and source, to the source
-  file, then remove the source from the list in `src/lib/ai/retrieval-rights.test.ts`.
+- Recording rights for a source is what lifts the label: add the status to the source file, with its translator and
+  source, or with a `rights_basis` saying who decided and on what. `src/lib/ai/retrieval-rights.test.ts` fails if an
+  indexed passage has no recorded status.
+- Founder decision 2026-12-22: the twelve sources below are approved (`rights_cleared`) because the original works are
+  public domain. Their English names no translator and nobody has checked it against the originals. Not covered by that
+  decision: wording that is someone's copyrighted translation. Dhammapada 1.5, 2.1 and 3.10 followed Acharya
+  Buddharakkhita's ((c) 1985 Buddhist Publication Society) and now quote Max Muller's public-domain one. Before adding
+  or approving English wording, compare it with the translations in print: old originals do not make new English free.
 - Origin: 2026-12-22. Twelve source files recorded nothing (Buddhist, Jain, Kabir, Kashmir Shaivism, Dasam Granth,
   three Tamil, Shanti Parva) and both the search and the index builder defaulted to `public_domain`, so the chat quoted
   them as "source-backed scriptural passages". A status note had said they were withheld. Guard:

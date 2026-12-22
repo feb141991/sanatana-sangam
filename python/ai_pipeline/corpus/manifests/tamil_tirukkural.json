@@ -1,6 +1,8 @@
 {
   "corpus_id": "tamil_tirukkural",
   "doc_id": "tirukkural_1",
+  "rights_status": "rights_cleared",
+  "rights_basis": "Approved by the founder on 2026-12-22: the original work is in the public domain. The English wording names no translator. The line matches a published prose rendering of Kural 1 that a search attributes to G. U. Pope.",
   "title": "Tirukkural",
   "source_name": "Tiruvalluvar",
   "language": "ta",

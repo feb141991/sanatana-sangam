@@ -31,19 +31,6 @@ function recordedInSourceFiles(): Map<string, string> {
   return recorded;
 }
 
-/** Sources whose files record nothing about rights (22 December 2026). Recording a source takes it off this list. */
-const UNRECORDED = [
-  'buddhist_dhamma',
-  'jain_dharma',
-  'mahabharata_shanti',
-  'sant_kabir',
-  'shaiva_kashmir',
-  'sikh_dasam_granth',
-  'tamil_prabandham',
-  'tamil_tirukkural',
-  'tamil_tiruvachakam',
-];
-
 /** Search key -> index file name. */
 const CORPORA: Record<string, string> = {
   pathshala_gita: 'gita',
@@ -73,20 +60,36 @@ describe('a source with no recorded rights is never presented as approved', () =
   afterAll(() => temporary.forEach((dir) => fs.rmSync(dir, { recursive: true, force: true })));
 
   it('labels every search source by what its source files record', async () => {
-    const pending: string[] = [];
+    const recorded = recordedInSourceFiles();
     for (const [corpus, index] of Object.entries(CORPORA)) {
       queryVector.current = indexDocuments(`${index}_index_dense.json`)[0].vector;
       const { documents } = await PramanaRetrieverSelector.select(corpus).retrieve({ text: 'zzqx' });
       expect(documents.length, corpus).toBeGreaterThan(0);
-      const statuses = new Set(documents.map((doc) => doc.metadata?.rightsStatus));
-      if (statuses.has(PENDING)) {
-        expect([...statuses], corpus).toEqual([PENDING]);
-        pending.push(corpus);
-      } else {
-        for (const status of statuses) expect(['public_domain', 'rights_cleared'], corpus).toContain(status);
+      for (const doc of documents) expect(doc.metadata?.rightsStatus, `${corpus} ${doc.id}`).toBe(recorded.get(doc.id!) ?? PENDING);
+    }
+  });
+
+  it('has a recorded status for every indexed passage', () => {
+    const recorded = recordedInSourceFiles();
+    const held = fs.readdirSync(CORPUS_DIR)
+      .filter((name) => name.endsWith('_index_dense.json'))
+      .flatMap((file) => indexDocuments(file).map((doc) => doc.id))
+      .filter((id) => (recorded.get(id) ?? PENDING) === PENDING);
+    expect(held).toEqual([]);
+  });
+
+  it('serves the public-domain wording for the three Dhammapada verses that followed a copyrighted one', () => {
+    const openings: Record<string, string> = {
+      'buddhist_dhamma_1.5': 'For hatred does not cease by hatred',
+      'buddhist_dhamma_2.1': 'Earnestness is the path of immortality',
+      'buddhist_dhamma_3.10': 'Whatever a hater may do to a hater',
+    };
+    for (const file of ['buddhist_dhamma_index_dense.json', 'buddhist_dhamma_index.json']) {
+      const documents = indexDocuments(file) as (IndexDocument & { text: string })[];
+      for (const [id, opening] of Object.entries(openings)) {
+        expect(documents.find((doc) => doc.id === id)?.text, `${file} ${id}`).toContain(opening);
       }
     }
-    expect(pending.sort()).toEqual(UNRECORDED);
   });
 
   it('keeps no index that claims rights its source file does not record', () => {
@@ -125,14 +128,16 @@ describe('a source with no recorded rights is never presented as approved', () =
     expect((await byId('1.1', manifests as never))['silent_1.1']).toBe(PENDING);
   });
 
-  it('tells the chat to treat such passages as unverified, and leaves recorded sources as they were', async () => {
+  it('presents recorded sources to the chat as source-backed', async () => {
     const ask = async (message: string, tradition: string, index: string) => {
       queryVector.current = indexDocuments(`${index}_index_dense.json`)[0].vector;
       const grounding = await retrieveDharmaChatGrounding({ message, tradition });
       return grounding.groundingPromptText?.split('\n')[0];
     };
+    expect(await ask('What did the Buddha teach about hatred?', 'buddhist', 'buddhist_dhamma'))
+      .toBe('=== SOURCE-BACKED SCRIPTURAL PASSAGES (PRAMANA GROUNDING) ===');
     expect(await ask('What does Jain scripture teach about ahimsa?', 'jain', 'jain_dharma'))
-      .toBe('=== SOURCE-AUDIT-PENDING STUDY MATERIAL ===');
+      .toBe('=== SOURCE-BACKED SCRIPTURAL PASSAGES (PRAMANA GROUNDING) ===');
     expect(await ask('What does the Bhagavad Gita teach about duty?', 'hindu', 'gita'))
       .toBe('=== SOURCE-BACKED SCRIPTURAL PASSAGES (PRAMANA GROUNDING) ===');
   });

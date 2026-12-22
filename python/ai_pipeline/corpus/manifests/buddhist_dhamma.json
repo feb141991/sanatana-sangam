@@ -1,5 +1,7 @@
 {
   "doc_id": "buddhist_dhamma",
+  "rights_status": "rights_cleared",
+  "rights_basis": "Approved by the founder on 2026-12-22: the original work is in the public domain. The English wording names no translator. Compared with Max Muller (public domain) and Acharya Buddharakkhita: a rewrite sharing phrases with both. Verses 1.5, 2.1 and 3.10 followed Buddharakkhita's copyrighted wording closely, so they now quote Muller.",
   "name": "Buddhist Dhamma Texts (Dhammapada)",
   "tradition": "Buddhism",
   "language": "en",
@@ -26,8 +28,11 @@
     },
     {
       "ref": "1.5",
+      "rights_status": "public_domain",
+      "source_name": "The Dhammapada, translated by F. Max Muller (Sacred Books of the East, vol. 10, 1881)",
+      "source_url": "https://www.gutenberg.org/files/2017/2017-h/2017-h.htm",
       "sanskrit": "Na hi verena verani sammantidha kudacanam",
-      "text": "Hatred is never appeased by hatred in this world. By non-hatred alone is hatred appeased. This is a law eternal."
+      "text": "For hatred does not cease by hatred at any time: hatred ceases by love, this is an old rule."
     },
     {
       "ref": "1.6",
@@ -106,8 +111,11 @@
     },
     {
       "ref": "2.1",
+      "rights_status": "public_domain",
+      "source_name": "The Dhammapada, translated by F. Max Muller (Sacred Books of the East, vol. 10, 1881)",
+      "source_url": "https://www.gutenberg.org/files/2017/2017-h/2017-h.htm",
       "sanskrit": "Appamado amatapadam pamado maccuno padam",
-      "text": "Heedfulness is the path to the Deathless; heedlessness is the path to death. The heedful do not die; the heedless are as if dead already."
+      "text": "Earnestness is the path of immortality (Nirvana), thoughtlessness the path of death. Those who are in earnest do not die, those who are thoughtless are as if dead already."
     },
     {
       "ref": "2.2",
@@ -211,8 +219,11 @@
     },
     {
       "ref": "3.10",
+      "rights_status": "public_domain",
+      "source_name": "The Dhammapada, translated by F. Max Muller (Sacred Books of the East, vol. 10, 1881)",
+      "source_url": "https://www.gutenberg.org/files/2017/2017-h/2017-h.htm",
       "sanskrit": "Diso disam yan ta kayira veri va pana verinam",
-      "text": "Whatever an enemy may do to an enemy, or a hater to a hater, an ill-directed mind does greater harm to oneself."
+      "text": "Whatever a hater may do to a hater, or an enemy to an enemy, a wrongly-directed mind will do us greater mischief."
     },
     {
       "ref": "3.11",
