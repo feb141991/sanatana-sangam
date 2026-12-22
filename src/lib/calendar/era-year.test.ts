@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { calculatePanchang } from '@/lib/panchang';
 import { CalendarFactory } from '@/lib/strategies/CalendarFactory';
 import { nanakshahiYear, viraNirvanaYear } from './era-year';
 import { SGPC_EDITIONS } from './sgpc-edition-registry';
@@ -84,5 +85,55 @@ describe('the Vira Nirvana year turns at Kartika Shukla 1', () => {
 describe('the Buddhist page shows no year until a reckoning is chosen', () => {
   it.each(['2026-01-01', '2026-05-31', '2027-01-05'])('%s has no year', (date) => {
     expect(shown('buddhist_lunar', date)).toBe(0);
+  });
+});
+
+// The expected days were found by scanning sunrises day by day, apart from the code under test.
+describe('the Vikram Samvat year turns on Chaitra Shukla Pratipada', () => {
+  const ujjain = { lat: 23.1765, lon: 75.7885, tz: IST, offset: '+05:30' };
+  const london = { lat: 51.5074, lon: -0.1278, tz: 'Europe/London', offset: '+01:00' };
+  const auckland = { lat: -36.8485, lon: 174.7633, tz: 'Pacific/Auckland', offset: '+12:00' };
+
+  /** The year the city pages, the embed, the text version and "Panchang today" print. */
+  function samvat(civilDate: string, place = ujjain, clock = '12:00'): number {
+    const instant = new Date(`${civilDate}T${clock}:00${place.offset}`);
+    return calculatePanchang(instant, place.lat, place.lon, place.tz).samvatYear;
+  }
+
+  it.each([
+    ['2027-01-05', 2083],
+    ['2027-04-06', 2083],
+    ['2027-04-07', 2084],
+    ['2028-03-26', 2084],
+    ['2028-03-27', 2085],
+    ['2030-04-02', 2086],
+    ['2030-04-03', 2087],
+  ])('%s is %i', (date, year) => {
+    expect(samvat(date)).toBe(year);
+  });
+
+  it('takes the earlier day when no sunrise holds the Pratipada (2026)', () => {
+    expect(samvat('2026-03-18')).toBe(2082);
+    expect(samvat('2026-03-19')).toBe(2083);
+  });
+
+  it('turns in the added Chaitra of 2029, a month before the regular one', () => {
+    expect(samvat('2029-03-15')).toBe(2085);
+    expect(samvat('2029-03-16')).toBe(2086);
+    expect(samvat('2029-04-14')).toBe(2086);
+  });
+
+  it('turns on the day at the place, not at the moment of the new moon', () => {
+    // 2028: the new moon is past, but that day's sunrise was still in the old month.
+    expect(samvat('2028-03-26', ujjain, '20:00')).toBe(2084);
+    expect(samvat('2028-03-26', london)).toBe(2085);
+    expect(samvat('2027-04-07', auckland)).toBe(2083);
+    expect(samvat('2027-04-08', auckland)).toBe(2084);
+    expect(samvat('2027-04-07', ujjain, '00:30')).toBe(2084);
+  });
+
+  it('does not turn again at the Gujarati new year in Kartika', () => {
+    expect(samvat('2026-11-09')).toBe(2083);
+    expect(samvat('2026-11-10')).toBe(2083);
   });
 });

@@ -18,7 +18,7 @@ Bhadrapada, about pages 69 to 76 of the print read. Two independent scans on arc
 | Death on Purnima | Not on Purnima, because Purnima is not in the dark fortnight. One who died on Purnima or on Chaturdashi has the Mahalaya on Dvadashi, Amavasya or another such tithi. The scans appear to have dropped the word "not" in the first sentence; the reason given ("because it is not in the dark fortnight") and the conclusion are both clear. |
 | Purnima's own rite | Bhadrapada Purnima has a separate shraddha (Praushthapadi) for the ancestors **above** the great-grandfather. It is not the rite for a person who died on Purnima. |
 | Chaturdashi | Kept for a death by weapon, poison, fire, water and the like, **whatever tithi the death was on**: a one-person (Ekoddishta) rite on the fortnight's Chaturdashi, after which the family's Mahalaya is still done on another tithi. Deaths by rite-sanctioned fire or water are excepted; battle and fasting unto death are included. Anyone else who died on Chaturdashi: Dvadashi or Amavasya. |
-| Married women (Avidhava Navami) | A rite on Navami for women who died before their husbands (or were cremated with them): mother, stepmother, wife, and women of the father's or mother's family without a son of their own, such as a sister, daughter or aunt. Not done for them after the husband has died. The text does not say plainly that it replaces the Mahalaya on the death tithi. |
+| Married women (Avidhava Navami) | A rite on Navami for women who died before their husbands (or were cremated with them): mother, stepmother, wife, and women of the father's or mother's family without a son of their own, such as a sister, daughter or aunt. Not done for them after the husband has died. |
 | Yearly shraddha inside the fortnight | Do the yearly shraddha on the death tithi and the single Mahalaya on **another** tithi. No tithi is named. Amavasya is among the days it says carry no prohibition. |
 | Sannyasi | Dvadashi, by the afternoon. |
 | First year after a parent's death | The Mahalaya is optional. |
@@ -40,17 +40,28 @@ Code: `src/lib/kul-pitru-paksha.ts`, the family snapshot, `PATCH /api/native/kul
 remembrance reminder. The reminder uses the existing family remembrance preference only, is sent to a Hindu or unset
 profile, and shares the one-per-day family reminder.
 
-## What the book does not settle (for the pandit)
+## The six open points, settled from the books (22 December 2026)
 
-1. Dvadashi or Amavasya, where both are allowed (Purnima, Chaturdashi). The app takes Amavasya.
-2. Which tithi is the "other tithi" when the yearly shraddha takes the death tithi. The app takes Amavasya.
-3. Whether the Navami rite for a married woman replaces the Mahalaya on the death tithi or is done as well.
-4. A death in a bright fortnight: the text speaks of the death tithi without naming a fortnight. Matching by number is
-   the usual practice and is what the app does.
-5. Many families keep a "Purnima Shraddha" on Bhadrapada Purnima for a death on Purnima. That differs from the reading
-   above. Such a family can choose Purnima.
-6. Ties, where the afternoon has the tithi on two days alike: the Dharmasindhu's default is the earlier day; Madhava
-   differs. The app takes the earlier and says on screen that families differ.
+The founder asked for these to be settled from the text. Read again from the same Dharmasindhu scans, and from the
+Nirnayasindhu: the Sanskrit print `in.ernet.dli.2015.405839` (1901, printed pages 116 to 125) and the Hindi edition
+`NirnayaSindhuHindi` (Jwalaprasad Mishra, part 1, pages 213 to 239). OCR, no pandit check, still `proposed`.
+
+| Point | What the books say | What the app does |
+|---|---|---|
+| Dvadashi or Amavasya (death on Purnima or Chaturdashi) | Dharmasindhu: "Dvadashi, Amavasya and such". Nirnayasindhu (p. 116): Amavasya, Bharani, Dvadashi and the middle of the fortnight carry no restriction of tithi or weekday. Neither ranks Dvadashi against Amavasya. | Amavasya by default (our choice between two permitted days, not the book's preference). The note names both; a guardian may choose Dvadashi. |
+| The "other tithi" when the yearly shraddha takes the death tithi | Not named. Amavasya is among the unrestricted days. | Amavasya, and the note now says the book only says "another tithi". |
+| Navami for a married woman: instead, or as well | Both books give her Navami as a rite of its own, also performed by a son whose father is alive. For that son it is the only one: the Nirnayasindhu (p. 118) keeps Kaundinya's rule that a man whose father is alive does not perform the fortnight's shraddha, unless the father has renounced or is outcast (it also offers that the rule covers only optional rites). Neither book says Navami is added to a rite on her own death tithi. | A note: "Navami instead, while he is living". The app does not know marital history, so the guardian chooses it. |
+| A death in the bright fortnight | Nirnayasindhu (p. 116) quotes: whatever tithi of whatever month the death had, that tithi is honoured in the ancestors' fortnight. It adds that the source of the quotation needs checking. The Dharmasindhu's reason for moving only Purnima (it is outside the dark fortnight) reads the same way. | The same-named tithi. No change. |
+| Purnima shraddha for a death on Purnima | Neither book. Bhadrapada Purnima's rite is for the ancestors above the great-grandfather; a death on Purnima takes a permitted day of the fortnight. | Default unchanged. The note now says who the Purnima day is for. |
+| The tithi on two afternoons alike | Dharmasindhu, Parvana tithi, naming the single Mahalaya: the day with more of the tithi; equal, both or neither, the **earlier**. It then reports Madhava, who takes the later unless the next tithi shrinks. The first is the book's own rule. | The earlier (already so; `annual-shraddha.ts`, guarded). The note now says the book takes the earlier. |
+
+No date changed: the engine already followed each reading. What changed is wording that said more than the book does.
+
+## One thing the books do differently from the app (product question, not decided)
+
+The book's single Mahalaya is **one** rite for all the ancestors, on a day chosen mainly by the father's death tithi,
+and a son whose father is alive does not perform it. The app shows a day for each relative, which is what the founder
+approved and what many families keep. Nothing was changed for this.
 
 ## Checked
 

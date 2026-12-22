@@ -244,21 +244,11 @@ const DATED_CARDS_REVIEWED_FIELDS: Record<string, string[]> = {
   'vrishchika-sankranti': ['name', 'tagline', 'significance', 'rituals'],
 };
 
-// Hindi approved by the founder on 22 December ("Approve 1 to 10"), recorded in DATED_CARDS_REVIEW_REF. The Hindi was
-// drafted by Antigravity and checked against the English by program and by Claude; the founder read and approved it.
-// Every other card keeps its Hindi marked pending, so it is not shown.
-const HINDI_APPROVED_22_DEC = [
-  'matsya-jayanti',
-  'parashurama-jayanti',
-  'kurma-jayanti',
-  'kalki-jayanti',
-  'varaha-jayanti',
-  'vamana-jayanti',
-  'buddha-avatar-jayanti',
-  'damanotsava',
-  'ananga-trayodashi',
-  'ganga-dashahara',
-];
+// Hindi approved by the founder on 22 December ("Approve 1 to 10", "Approve 11 to 20", then "approve all pending 54 now"
+// for cards 21 to 74), recorded in DATED_CARDS_REVIEW_REF. The Hindi was drafted by Antigravity and checked against the
+// English by program and by Claude; the founder approved it. It covers every one of the 74 dated cards. Any other
+// card keeps its Hindi marked pending, so it is not shown.
+const HINDI_APPROVED_22_DEC = Object.keys(DATED_CARDS_REVIEWED_FIELDS);
 
 const reviewRefFor = (key: string) =>
   DATED_CARDS_REVIEWED_FIELDS[key]
@@ -567,10 +557,13 @@ describe('Single-Day Festival Content — Sourced Provenance & Zero Fabrication'
     expect(textOf('datta-jayanti')).not.toMatch(/three[- ]headed|three heads/i);
   });
 
-  it('8. the 22 December Hindi covers exactly cards 1 to 10, line for line, in the words the founder chose', () => {
+  it('8. the 22 December Hindi covers all 74 dated cards, line for line, in the words the founder chose', () => {
     const byKey = new Map(festivalContentJson.festivals.map((f) => [f.definitionKey, f]));
     const record = readFileSync(fileURLToPath(new URL(`../../../../../${DATED_CARDS_REVIEW_REF}`, import.meta.url)), 'utf8');
-    expect(record, 'the approval record must hold the founder\'s words').toContain('Approve 1 to 10');
+    expect(HINDI_APPROVED_22_DEC.length).toBe(74);
+    for (const words of ['Approve 1 to 10', 'Approve 11 to 20', 'approve all pending 54 now']) {
+      expect(record, 'the approval record must hold the founder\'s words').toContain(words);
+    }
     const digits = (t: string) => t.replace(/[०-९]/g, (d) => String('०१२३४५६७८९'.indexOf(d))).match(/\d+/g) ?? [];
 
     for (const key of HINDI_APPROVED_22_DEC) {
@@ -597,7 +590,23 @@ describe('Single-Day Festival Content — Sourced Provenance & Zero Fabrication'
     expect(ganga.value.hi).toContain('अनुचित कर्मों');
     expect(ganga.value.hi).not.toContain('पाप');
 
-    // Nothing outside the ten cards shows Hindi yet: every other card's Hindi is marked pending.
+    // Wording the founder settled on 22 December, so one Hindi word stays one Hindi word on every card: a sankalpa is
+    // taken, not "declared"; the afternoon part of a day is "दोपहर बाद के भाग", not "दोपहर बाद में"; kusha is कुश, sandals are जूते.
+    for (const key of HINDI_APPROVED_22_DEC) {
+      const text = JSON.stringify(byKey.get(key));
+      for (const old of ['घोषित संकल्प', 'दोपहर बाद में', 'कुशा', 'खड़ाऊँ', 'मैथुन', '(बलि)']) {
+        expect(text, `${key} uses the replaced word ${old}`).not.toContain(old);
+      }
+    }
+
+    // पाप ("sin") stays only where the English says sin (Kalabhairava) and in the existing name पापनाशिनी; where the
+    // English says "wrongs" it is अनुचित कर्म, the founder's choice.
+    for (const key of HINDI_APPROVED_22_DEC) {
+      if (key === 'kalashtami' || key === 'papanashini-mahadvadashi') continue;
+      expect(JSON.stringify(byKey.get(key)), `${key} uses पाप where the English says wrongs`).not.toContain('पाप');
+    }
+
+    // Nothing outside the 74 dated cards shows Hindi yet: every other card's Hindi is marked pending.
     for (const card of festivalContentJson.festivals) {
       if (HINDI_APPROVED_22_DEC.includes(card.definitionKey)) continue;
       for (const [fieldName, field] of Object.entries(card)) {
