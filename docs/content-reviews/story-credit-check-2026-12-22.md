@@ -92,7 +92,7 @@ Only this website file was checked. Its one reader found in the code is the reti
 | 44 | Losar (Tibetan New Year) | Kāraṇḍavyūha Sūtra 1.4 (ed. P.L. Vaidya, Buddhist Sanskrit Texts No. 17, p. 297) | A Tibetan New Year greeting and a blessing are joined to the mantra; only the mantra can come from the sutra. |
 | 52 | Jagannath Rath Yatra | Śrī Jagannāthāṣṭakam 1 (Adi Shankaracharya, Sri Vani Vilas ed.) | The third line is not in the hymn. Verse 1 has “ramā-śambhu-brahmā…” there. |
 | 59 | Onam | Śrīmad Bhāgavatam 8.22.2 | The last word is changed: the Bhagavata reads “nijam”, the story has “alpakam”. |
-| 78 | Devshayani Ekadashi | Bhaviṣyottara Purāṇa, Hariśayana Vrata 28.19 | First line is in Bhavishya Uttara ch. 70; the second line differs there. |
+| 78 | Devshayani Ekadashi | Bhaviṣyottara Purāṇa, Hariśayana Vrata 28.19 | First line is in Bhavishya Uttara ch. 70; the second line differs there. Fixed the same day: now Padma Uttara 64.15. |
 | 86 | Shattila Ekadashi | Padma Purāṇa, Uttara Khaṇḍa, Ṣaṭtilā Ekādaśī Māhātmya 44.18 | First half is Padma Uttara Khanda 42.21; the second half differs. |
 | 87 | Jaya Ekadashi | Padma Purāṇa, Uttara Khaṇḍa, Jayā Ekādaśī Māhātmya 45.16 | First half is Padma Uttara Khanda 43.4; the second half is not there. |
 

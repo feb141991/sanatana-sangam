@@ -391,7 +391,9 @@ describe('Single-Day Festival Content — Sourced Provenance & Zero Fabrication'
       const isEkadashi = f.definitionKey.includes('ekadashi');
       if (isEkadashi) {
         expect(f.mantra.translation.status, `${f.definitionKey} mantra should be council reviewed`).toBe('council_reviewed_editorial');
-        expect(f.mantra.translation.sourceRefs.length, `${f.definitionKey} mantra missing source refs`).toBeGreaterThan(0);
+        // Which verse may carry a book credit is pinned in src/lib/__tests__/card-verse-credits.test.ts:
+        // on 2026-12-22 no shown verse was in the chapter it was credited to.
+        expect(Array.isArray(f.mantra.translation.sourceRefs), `${f.definitionKey} mantra source refs`).toBe(true);
         expect(f.mantra.translation.reviewRef, `${f.definitionKey} mantra missing reviewRef`).toBe('docs/content-reviews/ekadashi-series-2026-v1.md');
       } else {
         expect(f.mantra.translation.status, `${f.definitionKey} mantra must remain withheld`).toBe('pending_source');

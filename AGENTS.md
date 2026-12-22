@@ -609,6 +609,11 @@ Rules:
   Gurbani as written, the story crediting Guru Granth Sahib Ang 652; the Har Krishan line was credited to Bhai Gurdas,
   who died before that Guru was born; the Bandhi Chhor line said Vaar 24 and is in Vaar 26. All sat under a header saying
   every story had been verified and ratified. Guard: `withdrawn-gurbani-line.test.ts`.
+- Card verses, checked the same day: none of the 25 shown on the Ekadashi cards was in the Padma Purana chapter it was
+  credited to, and one ended with words not found anywhere searched. A story source being right says nothing about the
+  verse beside it. The credits were removed, Devshayani's verse was set to the book's own (Uttara Khanda 64.15) and
+  translations were cut back to what the Sanskrit says. Guard: `card-verse-credits.test.ts`; record:
+  `docs/content-reviews/card-verse-check-2026-12-22.md`.
 - Not closed: only the Sikh credits listed in `docs/content-reviews/mantra-check-2026-12-22.md` were checked. The Hindu,
   Jain and Buddhist story credits, the two Dasam Granth page numbers, the Rehat Maryada citation and the Sri Gur Sobha
   couplet were not.

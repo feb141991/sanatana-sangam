@@ -1639,9 +1639,9 @@ export const FESTIVAL_STORIES: FestivalStory[] = [
       "Chanting the sacred Harisayana stotram and maintaining peaceful contemplation throughout the day"
     ],
     "shloka": {
-      "text": "सुप्ते त्वयि जगन्नाथ जगत्सुप्तं भवेदिदम्।\nविबुद्धे त्वयि बुद्धं च प्रसन्नो मे भवाच्युत॥",
-      "translation": "When You sleep, O Lord of the Universe, this entire cosmos enters slumber; when You awaken, the entire world awakens. Be gracious unto me, O Achyuta!",
-      "source": "Bhaviṣyottara Purāṇa, Hariśayana Vrata 28.19"
+      "text": "सुप्ते त्वयि जगन्नाथे जगत्सुप्तं भवेदिदम्।\nविबुद्धे त्वयि बुध्येत जगत्सर्वं चराचरम्॥",
+      "translation": "When You, the Lord of the Universe, are asleep, this world is asleep. When You awaken, the whole world, all that moves and all that does not, awakens.",
+      "source": "Padma Purāṇa, Uttara Khaṇḍa 64.15"
     },
     "practice": "Initiate four-month vows of dietary simplicity, maintain contemplative quietude, and meditate on Lord Vishnu in Yoga Nidra."
   },

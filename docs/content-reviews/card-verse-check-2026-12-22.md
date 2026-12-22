@@ -1,6 +1,6 @@
 # The verses on the approved festival cards (2026-12-22)
 
-Checked the 25 card verses that are shown (translation `council_reviewed_editorial` in `festival-content.json`, `origin/main` f0b20b5). All 25 are Ekadashi cards. **Nothing was changed.** This is a source check by an AI assistant, not a pandit’s or council’s review.
+Checked the 25 card verses that are shown (translation `council_reviewed_editorial` in `festival-content.json`, `origin/main` f0b20b5). All 25 are Ekadashi cards. The findings below describe the cards **before** the fix at the end of this file. This is a source check by an AI assistant, not a pandit’s or council’s review.
 
 ## What was found
 
@@ -56,3 +56,17 @@ Checked the 25 card verses that are shown (translation `council_reviewed_editori
 | mohini-ekadashi | 51 | 49 | “Om namo bhagavate vāsudevāya” (taught in Bhagavata 4.8), with or without a second salutation. |
 | indira-ekadashi | 60 | 58 | “Om namo bhagavate vāsudevāya” (taught in Bhagavata 4.8), with or without a second salutation. |
 | papankusha-ekadashi | 61 | 59 | Short salutation to a name of Vishnu. No other source sought. |
+
+## Changed the same day (local, not released)
+
+At the founder’s direction (“Fix the verses”). Wording not yet read by him or by a pandit.
+
+| Card | Before | After |
+|---|---|---|
+| All 25 | Verse credited to a Padma Purana chapter | No credit on the verse (Devshayani excepted) |
+| devshayani-ekadashi (card and story) | “सुप्ते त्वयि जगन्नाथ … विबुद्धे त्वयि बुद्धं च प्रसन्नो मे भवाच्युत॥” | “सुप्ते त्वयि जगन्नाथे जगत्सुप्तं भवेदिदम्। विबुद्धे त्वयि बुध्येत जगत्सर्वं चराचरम्॥”, credited Padma Uttara 64.15 |
+| devutthana-ekadashi | “…; awaken and bring light to the three worlds!” | Sentence removed, English and Hindi |
+| nirjala-ekadashi | “…inspire and illuminate our intellect.” | “…inspire us.”, English and Hindi |
+| rama-ekadashi | “…, the supreme embodiments of grace, prosperity, and divine consciousness.” | “Om, salutations to Sri Lakshmi-Narayana.” |
+
+Left as they are: Shravana Putrada says “child” where the Sanskrit says son; Devutthana’s verse still stops before its last line; Devutthana’s story has a different verse with a Skanda Purana credit that was not found (story check, row 79); the “Padma Purana” line at the foot of the website pages is the source credit for the page’s text, not for the verse; chapter numbers on that text are two higher than the linked copy.
