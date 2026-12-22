@@ -3,7 +3,8 @@ import { createClient } from '@supabase/supabase-js';
 import { sendPushNotification } from '@/lib/push-server';
 import { buildNotificationSafetyResponse, getNotificationSafetyState } from '@/lib/notification-safety';
 import { canSendInLocalWindow, getLocalDateIso, resolveTimeZone } from '@/lib/sacred-time';
-import { getPanchangTimes, getTithiReminder, isInWindow } from '@/lib/panchang';
+import { getPanchangTimes, isInWindow } from '@/lib/panchang';
+import { unscheduledTithiReminder } from '@/lib/tithi-day-names';
 import { getAshramaNudgeSuffix, type LifeStage } from '@/lib/ashrama';
 import { getRoutinePipelineMode } from '@/lib/notification-candidate-pipeline-mode';
 import { produceMorningNityaCandidate } from '@/lib/nitya-candidate-producer';
@@ -232,7 +233,7 @@ export async function GET(request: Request) {
         const lat   = (u as any).latitude  as number | null;
         const lon   = (u as any).longitude as number | null;
         const times = getPanchangTimes(now, lat, lon, tz);
-        const tithiReminder = getTithiReminder(times.tithiIndex, tradition);
+        const tithiReminder = unscheduledTithiReminder(times.tithiIndex, tradition);
         if (tithiReminder) {
           tithiSuffix = ` Today is ${times.tithi} — ${tithiReminder.body}`;
         } else {

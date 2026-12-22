@@ -5,7 +5,8 @@ import { sendPushNotification } from '@/lib/push-server';
 import { buildNotificationSafetyResponse, getNotificationSafetyState } from '@/lib/notification-safety';
 import { canSendInLocalWindow, getLocalDateIso, resolveTimeZone } from '@/lib/sacred-time';
 import { OCCURRENCE_BACKED_TITHI_INDICES } from '@/lib/observance-notification-source';
-import { getPanchangTimes, getTithiReminder, isInWindow } from '@/lib/panchang';
+import { getPanchangTimes, isInWindow } from '@/lib/panchang';
+import { unscheduledTithiReminder } from '@/lib/tithi-day-names';
 
 // ─── Tithi Reminder Cron ──────────────────────────────────────────────────────
 // Schedule: 2 AM UTC + 8 AM UTC daily (catches 7 AM IST and ~9 AM for Europe).
@@ -133,8 +134,9 @@ export async function GET(request: Request) {
       // tithi:* and observance:* keys cannot dedupe each other.
       if (OCCURRENCE_BACKED_TITHI_INDICES.has(times.tithiIndex)) continue;
 
-      // Only send on special tithis
-      const reminder = getTithiReminder(times.tithiIndex, tradition);
+      // Only a day the calendar does not date may be named from the tithi. With Masik Shivaratri no
+      // longer named from the morning's tithi, nothing passes both checks until such a day is added.
+      const reminder = unscheduledTithiReminder(times.tithiIndex, tradition);
       if (!reminder) continue;
 
       // Skip if user is in their Rahu Kalam right now

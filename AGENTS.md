@@ -490,6 +490,22 @@ Rules:
 - Origin: on 2026-10-30 (23:30-23:34 UTC) a Supabase stall made `home-summary` answer 503 for every user, and at 23:36:04 UTC a separate session for a deleted account (profile insert failing `profiles_id_fkey`) was answered with the same retryable 503, so the app retried it forever. The Shloka screen, which read only `sacredText` from `home-summary`, hung with it. Guards: `src/lib/auth-profile.test.ts`, the deleted-account cases in `home-summary.test.ts`, `progress-summary.test.ts`, `api-auth-routes.test.ts` and `shloka/today/today.test.ts` (each mutation-checked: matching any `23503`, never reporting `user_deleted`, or answering 401 for a stall makes one fail).
 - Not verified: a deleted account's device actually reaching the sign-in screen. Reading `@supabase/auth-js` 2.110.0 shows a non-retryable refresh failure removes the session and emits `SIGNED_OUT`; that has not been observed on a device.
 
+## A Day Is Named From the Calendar, Not From the Tithi of One Hour (2026-12-22)
+
+- "Pradosh Today", "Ekadashi Today" and the like come from `observance_occurrences`. Never name a day, or send a message
+  about one, from `tithiIndex` at noon, at 05:00 or at send time: each has its own day rule (evening for Pradosh, night for
+  Shivaratri). Home and the reminders go through `src/lib/tithi-day-names.ts`.
+- Sikh, Buddhist and Jain days with no calendar rows are still named from the tithi, each in its own tradition's words
+  only. Everyone else, including a profile with no tradition, hears of a day only when the calendar holds it. A gap in the
+  calendar therefore shows as nothing; fix the gap.
+- Masik Shivaratri has no calendar rows, so it is not named or sent. Add rows by a book rule before bringing it back.
+- Origin: 2026-12-22. Home said "Pradosh Today" because Trayodashi still ran at noon; the calendar had the 21st. In 2027
+  at Ujjain the noon rule names Pradosh on 8 wrong days of 25, and the 08:00 rule sends Masik Shivaratri on 9 of 13 days
+  with no Chaturdashi at the coming midnight. Sikh users were also sent "Worship Ganesha today". Guard:
+  `src/lib/__tests__/tithi-day-names.test.ts` (4 request tests proven red with the fix reverted). Not verified on a device
+  or in production.
+- Not covered: the retired web screens still call `getTodaySpiritualPulses` directly.
+
 ## Retired Notification Types (2026-11-10)
 - A notification type that is retired is refused at delivery (`RETIRED_NOTIFICATION_TYPES` in `src/lib/notification-delivery-policy.ts`, reason `notification_type_retired`), not only stopped at its producer. Removing a producer leaves rows already queued, and a retirement that waits for the queue to empty, or for a data fix, is not a retirement.
 - The daily digest (`daily_digest`) is retired. It sent AI-written "facts" about deities and tithis, which no council had reviewed and which carried no source, to every account with no setting to turn it off. It must not return without sourced, reviewed content and a preference that is off by default. `src/lib/content-generation-invariants.test.ts` fails if a digest cron, route, catalogue entry or any source naming the type reappears.

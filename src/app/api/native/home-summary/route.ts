@@ -40,6 +40,7 @@ import { settleOptionalSection } from '@/lib/optional-section';
 import { HOME_PROFILE_COLUMNS, readHomeProfile } from '@/lib/home-profile-read';
 import { filterFinalCalendarOccurrences } from '@/lib/calendar/regional-calendar-provenance';
 import { localTimeToUtc } from '@/lib/observance-timing';
+import { unscheduledHomePulse } from '@/lib/tithi-day-names';
 
 export const runtime = 'nodejs';
 
@@ -979,7 +980,8 @@ export async function GET(request: NextRequest) {
       // already tomorrow at UTC+12 and later once the day is read in the person's timezone.
       const noonAtPlace = localTimeToUtc(today, '12:00', timezone) ?? new Date(`${today}T12:00:00Z`);
       const panchang = calculatePanchang(noonAtPlace, latitude, longitude, timezone);
-      return getTodaySpiritualPulses(panchang.tithiIndex, tradition, noonAtPlace, timezone)[0] ?? null;
+      // A day the calendar dates is named only from the calendar's rows, never from this tithi.
+      return unscheduledHomePulse(getTodaySpiritualPulses(panchang.tithiIndex, tradition, noonAtPlace, timezone), tradition);
     } catch {
       return null;
     }
