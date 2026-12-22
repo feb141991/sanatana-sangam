@@ -16,12 +16,13 @@ export async function generateMetadata({
   const episode = getKanuStoryEpisode(episodeId);
 
   if (!episode) {
-    return { title: 'Kanu Story App' };
+    return { title: 'Kanu: A Bhagavad Gita Story Journey | Shoonaya' };
   }
 
   return {
-    title: `${episode.title.en} | Kanu Story App`,
+    title: `${episode.title.en} | Kanu Gita Story | Shoonaya`,
     description: episode.summary.en,
+    alternates: { canonical: `/gita-story/${encodeURIComponent(episode.id)}` },
   };
 }
 
