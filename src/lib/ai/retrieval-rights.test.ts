@@ -78,16 +78,17 @@ describe('a source with no recorded rights is never presented as approved', () =
     expect(held).toEqual([]);
   });
 
-  it('serves the public-domain wording for the three Dhammapada verses that followed a copyrighted one', () => {
-    const openings: Record<string, string> = {
-      'buddhist_dhamma_1.5': 'For hatred does not cease by hatred',
-      'buddhist_dhamma_2.1': 'Earnestness is the path of immortality',
-      'buddhist_dhamma_3.10': 'Whatever a hater may do to a hater',
-    };
+  it('serves the public-domain wording in every Dhammapada passage that records it', () => {
+    const manifest = JSON.parse(fs.readFileSync(path.join(CORPUS_DIR, 'manifests/buddhist_dhamma.json'), 'utf-8'));
+    const quoted = (manifest.content as { ref: string; text: string; source_name?: string }[])
+      .filter((passage) => passage.source_name?.includes('Muller'));
+    // These followed a copyrighted modern translation closely. None may go back to it unnoticed.
+    expect(quoted).toHaveLength(35);
     for (const file of ['buddhist_dhamma_index_dense.json', 'buddhist_dhamma_index.json']) {
       const documents = indexDocuments(file) as (IndexDocument & { text: string })[];
-      for (const [id, opening] of Object.entries(openings)) {
-        expect(documents.find((doc) => doc.id === id)?.text, `${file} ${id}`).toContain(opening);
+      for (const passage of quoted) {
+        expect(documents.find((doc) => doc.id === `buddhist_dhamma_${passage.ref}`)?.text, `${file} ${passage.ref}`)
+          .toBe(passage.text);
       }
     }
   });

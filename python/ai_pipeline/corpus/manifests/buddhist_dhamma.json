@@ -1,20 +1,26 @@
 {
   "doc_id": "buddhist_dhamma",
   "rights_status": "rights_cleared",
-  "rights_basis": "Approved by the founder on 2026-12-22: the original work is in the public domain. The English wording names no translator. Compared with Max Muller (public domain) and Acharya Buddharakkhita: a rewrite sharing phrases with both. Verses 1.5, 2.1 and 3.10 followed Buddharakkhita's copyrighted wording closely, so they now quote Muller.",
+  "rights_basis": "Approved by the founder on 2026-12-22: the original work is in the public domain. The English wording names no translator. Compared with Max Muller (public domain) and Acharya Buddharakkhita: a rewrite sharing phrases with both. 35 passages followed Buddharakkhita's copyrighted wording closely, so they now quote Muller.",
   "name": "Buddhist Dhamma Texts (Dhammapada)",
   "tradition": "Buddhism",
   "language": "en",
   "content": [
     {
       "ref": "1.1",
+      "rights_status": "public_domain",
+      "source_name": "The Dhammapada, translated by F. Max Muller (Sacred Books of the East, vol. 10, 1881)",
+      "source_url": "https://www.gutenberg.org/files/2017/2017-h/2017-h.htm",
       "sanskrit": "Manopubbangama dhamma mano-settha manomaya",
-      "text": "Mind precedes all mental states. Mind is their chief; they are mind-made. If one speaks or acts with an impure mind, suffering follows him even as the wheel follows the hoof of the ox."
+      "text": "All that we are is the result of what we have thought: it is founded on our thoughts, it is made up of our thoughts. If a man speaks or acts with an evil thought, pain follows him, as the wheel follows the foot of the ox that draws the carriage."
     },
     {
       "ref": "1.2",
+      "rights_status": "public_domain",
+      "source_name": "The Dhammapada, translated by F. Max Muller (Sacred Books of the East, vol. 10, 1881)",
+      "source_url": "https://www.gutenberg.org/files/2017/2017-h/2017-h.htm",
       "sanskrit": "Manopubbangama dhamma mano-settha manomaya",
-      "text": "Mind precedes all mental states. Mind is their chief; they are mind-made. If one speaks or acts with a pure mind, happiness follows him like his shadow that never leaves him."
+      "text": "All that we are is the result of what we have thought: it is founded on our thoughts, it is made up of our thoughts. If a man speaks or acts with a pure thought, happiness follows him, like a shadow that never leaves him."
     },
     {
       "ref": "1.3",
@@ -23,8 +29,11 @@
     },
     {
       "ref": "1.4",
+      "rights_status": "public_domain",
+      "source_name": "The Dhammapada, translated by F. Max Muller (Sacred Books of the East, vol. 10, 1881)",
+      "source_url": "https://www.gutenberg.org/files/2017/2017-h/2017-h.htm",
       "sanskrit": "Akkocchi mam avadhi mam ajini mam ahasi me",
-      "text": "'He abused me, he struck me, he defeated me, he robbed me'—in those who do not harbor such thoughts, hatred is appeased."
+      "text": "\"He abused me, he beat me, he defeated me, he robbed me,\"—in those who do not harbour such thoughts hatred will cease."
     },
     {
       "ref": "1.5",
@@ -51,8 +60,11 @@
     },
     {
       "ref": "1.9",
+      "rights_status": "public_domain",
+      "source_name": "The Dhammapada, translated by F. Max Muller (Sacred Books of the East, vol. 10, 1881)",
+      "source_url": "https://www.gutenberg.org/files/2017/2017-h/2017-h.htm",
       "sanskrit": "Anikkasavo kasavam yo vattam paridahissati",
-      "text": "Whoever, not free from defilements, devoid of self-control and truth, should don the yellow robe—he is not worthy of the yellow robe."
+      "text": "He who wishes to put on the yellow dress without having cleansed himself from sin, who disregards temperance and truth, is unworthy of the yellow dress."
     },
     {
       "ref": "1.10",
@@ -71,13 +83,19 @@
     },
     {
       "ref": "1.13",
+      "rights_status": "public_domain",
+      "source_name": "The Dhammapada, translated by F. Max Muller (Sacred Books of the East, vol. 10, 1881)",
+      "source_url": "https://www.gutenberg.org/files/2017/2017-h/2017-h.htm",
       "sanskrit": "Yatha agaram ducchannam vutthi samativijjhati",
-      "text": "As rain penetrates an ill-thatched house, so lust penetrates an undeveloped mind."
+      "text": "As rain breaks through an ill-thatched house, passion will break through an unreflecting mind."
     },
     {
       "ref": "1.14",
+      "rights_status": "public_domain",
+      "source_name": "The Dhammapada, translated by F. Max Muller (Sacred Books of the East, vol. 10, 1881)",
+      "source_url": "https://www.gutenberg.org/files/2017/2017-h/2017-h.htm",
       "sanskrit": "Yatha agaram succhannam vutthi na samativijjhati",
-      "text": "As rain does not penetrate a well-thatched house, so lust does not penetrate a well-developed mind."
+      "text": "As rain does not break through a well-thatched house, passion will not break through a well-reflecting mind."
     },
     {
       "ref": "1.15",
@@ -101,8 +119,11 @@
     },
     {
       "ref": "1.19",
+      "rights_status": "public_domain",
+      "source_name": "The Dhammapada, translated by F. Max Muller (Sacred Books of the East, vol. 10, 1881)",
+      "source_url": "https://www.gutenberg.org/files/2017/2017-h/2017-h.htm",
       "sanskrit": "Bahumpi ce samhitam bhasamano na takkaro hoti naro pamatto",
-      "text": "Though he recites many sacred texts, if he does not act accordingly, that heedless man is like a cowherd counting others' cows; he has no share in the blessings of the monastic life."
+      "text": "The thoughtless man, even if he can recite a large portion (of the law), but is not a doer of it, has no share in the priesthood, but is like a cowherd counting the cows of others."
     },
     {
       "ref": "1.20",
@@ -129,13 +150,19 @@
     },
     {
       "ref": "2.4",
+      "rights_status": "public_domain",
+      "source_name": "The Dhammapada, translated by F. Max Muller (Sacred Books of the East, vol. 10, 1881)",
+      "source_url": "https://www.gutenberg.org/files/2017/2017-h/2017-h.htm",
       "sanskrit": "Utthanavato satimato sucikammassa nisammakarino",
-      "text": "The glory of him who is energetic, mindful, pure in deed, considerate, self-controlled, living according to the law, and heedful, increases steadily."
+      "text": "If an earnest person has roused himself, if he is not forgetful, if his deeds are pure, if he acts with consideration, if he restrains himself, and lives according to law,—then his glory will increase."
     },
     {
       "ref": "2.5",
+      "rights_status": "public_domain",
+      "source_name": "The Dhammapada, translated by F. Max Muller (Sacred Books of the East, vol. 10, 1881)",
+      "source_url": "https://www.gutenberg.org/files/2017/2017-h/2017-h.htm",
       "sanskrit": "Utthanenappamadena samyamena damena ca",
-      "text": "By effort, earnestness, discipline, and self-control, let the wise man make for himself an island which no flood can overwhelm."
+      "text": "By rousing himself, by earnestness, by restraint and control, the wise man may make for himself an island which no flood can overwhelm."
     },
     {
       "ref": "2.6",
@@ -154,8 +181,11 @@
     },
     {
       "ref": "2.9",
+      "rights_status": "public_domain",
+      "source_name": "The Dhammapada, translated by F. Max Muller (Sacred Books of the East, vol. 10, 1881)",
+      "source_url": "https://www.gutenberg.org/files/2017/2017-h/2017-h.htm",
       "sanskrit": "Appamatto pamattesu suttesu bahujagaro",
-      "text": "Heedful among the heedless, awake among the sleeping, the wise man advances like a swift horse leaving a weak hack behind."
+      "text": "Earnest among the thoughtless, awake among the sleepers, the wise man advances like a racer, leaving behind the hack."
     },
     {
       "ref": "2.10",
@@ -164,13 +194,19 @@
     },
     {
       "ref": "2.11",
+      "rights_status": "public_domain",
+      "source_name": "The Dhammapada, translated by F. Max Muller (Sacred Books of the East, vol. 10, 1881)",
+      "source_url": "https://www.gutenberg.org/files/2017/2017-h/2017-h.htm",
       "sanskrit": "Appamadarato bhikkhu pamade bhayadassiva",
-      "text": "A monk who delights in heedfulness and looks with fear on heedlessness moves about like a burning fire, consuming all fetters, great and small."
+      "text": "A Bhikshu (mendicant) who delights in earnestness, who looks with fear on thoughtlessness, moves about like fire, burning all his fetters, small or large."
     },
     {
       "ref": "2.12",
+      "rights_status": "public_domain",
+      "source_name": "The Dhammapada, translated by F. Max Muller (Sacred Books of the East, vol. 10, 1881)",
+      "source_url": "https://www.gutenberg.org/files/2017/2017-h/2017-h.htm",
       "sanskrit": "Appamadarato bhikkhu pamade bhayadassiva",
-      "text": "A monk who delights in heedfulness and looks with fear on heedlessness is not liable to fall away; he is close to Nibbana."
+      "text": "A Bhikshu (mendicant) who delights in reflection, who looks with fear on thoughtlessness, cannot fall away (from his perfect state)—he is close upon Nirvana."
     },
     {
       "ref": "3.1",
@@ -189,8 +225,11 @@
     },
     {
       "ref": "3.4",
+      "rights_status": "public_domain",
+      "source_name": "The Dhammapada, translated by F. Max Muller (Sacred Books of the East, vol. 10, 1881)",
+      "source_url": "https://www.gutenberg.org/files/2017/2017-h/2017-h.htm",
       "sanskrit": "Sududdasam sunipunam yatthakamanipatino",
-      "text": "Let the wise man guard his mind, which is very difficult to perceive, extremely subtle, and wandering wherever it wishes. A guarded mind brings happiness."
+      "text": "Let the wise man guard his thoughts, for they are difficult to perceive, very artful, and they rush wherever they list: thoughts well guarded bring happiness."
     },
     {
       "ref": "3.5",
@@ -227,8 +266,11 @@
     },
     {
       "ref": "3.11",
+      "rights_status": "public_domain",
+      "source_name": "The Dhammapada, translated by F. Max Muller (Sacred Books of the East, vol. 10, 1881)",
+      "source_url": "https://www.gutenberg.org/files/2017/2017-h/2017-h.htm",
       "sanskrit": "Na ta mata pita kayira anne va pi ca nataka",
-      "text": "Neither mother, nor father, nor any other relative can do so much good as a well-directed mind."
+      "text": "Not a mother, not a father will do so much, nor any other relative; a well-directed mind will do us greater service."
     },
     {
       "ref": "4.1",
@@ -277,8 +319,11 @@
     },
     {
       "ref": "4.10",
+      "rights_status": "public_domain",
+      "source_name": "The Dhammapada, translated by F. Max Muller (Sacred Books of the East, vol. 10, 1881)",
+      "source_url": "https://www.gutenberg.org/files/2017/2017-h/2017-h.htm",
       "sanskrit": "Yathapi puppharasimha kayira malagune bahu",
-      "text": "As from a heap of flowers many garlands can be made, so many good deeds should be done by one born a mortal."
+      "text": "As many kinds of wreaths can be made from a heap of flowers, so many good things may be achieved by a mortal when once he is born."
     },
     {
       "ref": "4.11",
@@ -292,8 +337,11 @@
     },
     {
       "ref": "4.13",
+      "rights_status": "public_domain",
+      "source_name": "The Dhammapada, translated by F. Max Muller (Sacred Books of the East, vol. 10, 1881)",
+      "source_url": "https://www.gutenberg.org/files/2017/2017-h/2017-h.htm",
       "sanskrit": "Appamatto ayam gandho yoyam tagaracandanam",
-      "text": "Of little account is the fragrance of tagara and sandalwood, but the fragrance of the virtuous rises up to the gods as the supreme scent."
+      "text": "Mean is the scent that comes from Tagara and sandal-wood;—the perfume of those who possess virtue rises up to the gods as the highest."
     },
     {
       "ref": "4.14",
@@ -312,8 +360,11 @@
     },
     {
       "ref": "5.1",
+      "rights_status": "public_domain",
+      "source_name": "The Dhammapada, translated by F. Max Muller (Sacred Books of the East, vol. 10, 1881)",
+      "source_url": "https://www.gutenberg.org/files/2017/2017-h/2017-h.htm",
       "sanskrit": "Digha jagarato ratti digham santassa yojanam",
-      "text": "Long is the night to the wakeful; long is the league to the weary. Long is samsara to fools who do not know the sublime Law."
+      "text": "Long is the night to him who is awake; long is a mile to him who is tired; long is life to the foolish who do not know the true law."
     },
     {
       "ref": "5.2",
@@ -327,8 +378,11 @@
     },
     {
       "ref": "5.4",
+      "rights_status": "public_domain",
+      "source_name": "The Dhammapada, translated by F. Max Muller (Sacred Books of the East, vol. 10, 1881)",
+      "source_url": "https://www.gutenberg.org/files/2017/2017-h/2017-h.htm",
       "sanskrit": "Yo balo manyati balyam pandito vapi tena so",
-      "text": "The fool who knows his foolishness is wise to that extent. But the fool who thinks himself wise is indeed called a fool."
+      "text": "The fool who knows his foolishness, is wise at least so far. But a fool who thinks himself wise, he is called a fool indeed."
     },
     {
       "ref": "5.5",
@@ -352,8 +406,11 @@
     },
     {
       "ref": "5.9",
+      "rights_status": "public_domain",
+      "source_name": "The Dhammapada, translated by F. Max Muller (Sacred Books of the East, vol. 10, 1881)",
+      "source_url": "https://www.gutenberg.org/files/2017/2017-h/2017-h.htm",
       "sanskrit": "Tanca kammam katam sadhu yam katva nanutappati",
-      "text": "That deed is well done which, when done, causes no regret, and the fruit of which one reaps with joy and delight."
+      "text": "No, that deed is well done of which a man does not repent, and the reward of which he receives gladly and cheerfully."
     },
     {
       "ref": "5.10",
@@ -362,8 +419,11 @@
     },
     {
       "ref": "5.11",
+      "rights_status": "public_domain",
+      "source_name": "The Dhammapada, translated by F. Max Muller (Sacred Books of the East, vol. 10, 1881)",
+      "source_url": "https://www.gutenberg.org/files/2017/2017-h/2017-h.htm",
       "sanskrit": "Mase mase kusaggena balo bhunjetha bhojanam",
-      "text": "Month after month the fool may eat his food with the tip of a blade of kusa grass; yet he is not worth a sixteenth part of those who have valued the Dhamma."
+      "text": "Let a fool month after month eat his food (like an ascetic) with the tip of a blade of Kusa grass, yet he is not worth the sixteenth particle of those who have well weighed the law."
     },
     {
       "ref": "5.12",
@@ -377,13 +437,19 @@
     },
     {
       "ref": "5.14",
+      "rights_status": "public_domain",
+      "source_name": "The Dhammapada, translated by F. Max Muller (Sacred Books of the East, vol. 10, 1881)",
+      "source_url": "https://www.gutenberg.org/files/2017/2017-h/2017-h.htm",
       "sanskrit": "Asantam bhavanamiccheyya purekkharan ca bhikkhusu",
-      "text": "The fool desires false reputation, precedence among monks, authority in monasteries, and honor among other families."
+      "text": "Let the fool wish for a false reputation, for precedence among the Bhikshus, for lordship in the convents, for worship among other people!"
     },
     {
       "ref": "5.15",
+      "rights_status": "public_domain",
+      "source_name": "The Dhammapada, translated by F. Max Muller (Sacred Books of the East, vol. 10, 1881)",
+      "source_url": "https://www.gutenberg.org/files/2017/2017-h/2017-h.htm",
       "sanskrit": "Mamevamannu manassantu gihi pabbajita ubho",
-      "text": "'Let both laymen and monks think that this was done by me; let them refer to me in all decisions'—such is the desire of the fool, and his pride and ambition increase."
+      "text": "\"May both the layman and he who has left the world think that this is done by me; may they be subject to me in everything which is to be done or is not to be done,\" thus is the mind of the fool, and his desire and pride increase."
     },
     {
       "ref": "5.16",
@@ -412,13 +478,19 @@
     },
     {
       "ref": "6.5",
+      "rights_status": "public_domain",
+      "source_name": "The Dhammapada, translated by F. Max Muller (Sacred Books of the East, vol. 10, 1881)",
+      "source_url": "https://www.gutenberg.org/files/2017/2017-h/2017-h.htm",
       "sanskrit": "Udakan hi nayanti nettika usukara namayanti tejanam",
-      "text": "Irrigators lead the water; fletchers bend the arrow; carpenters shape the wood; wise people discipline themselves."
+      "text": "Well-makers lead the water (wherever they like); fletchers bend the arrow; carpenters bend a log of wood; wise people fashion themselves."
     },
     {
       "ref": "6.6",
+      "rights_status": "public_domain",
+      "source_name": "The Dhammapada, translated by F. Max Muller (Sacred Books of the East, vol. 10, 1881)",
+      "source_url": "https://www.gutenberg.org/files/2017/2017-h/2017-h.htm",
       "sanskrit": "Sela yatha ekaghano vatena na samirati",
-      "text": "As a solid rock is not shaken by the wind, so wise people are not moved by praise or blame."
+      "text": "As a solid rock is not shaken by the wind, wise people falter not amidst blame and praise."
     },
     {
       "ref": "6.7",
@@ -432,18 +504,27 @@
     },
     {
       "ref": "6.9",
+      "rights_status": "public_domain",
+      "source_name": "The Dhammapada, translated by F. Max Muller (Sacred Books of the East, vol. 10, 1881)",
+      "source_url": "https://www.gutenberg.org/files/2017/2017-h/2017-h.htm",
       "sanskrit": "Na attahetu na parahetu na puttamiche na dhanam na rastam",
-      "text": "Neither for one's own sake nor for the sake of another should one desire a son, wealth, or power. One should not desire one's own success by unjust means. Such a person is indeed virtuous, wise, and righteous."
+      "text": "If, whether for his own sake, or for the sake of others, a man wishes neither for a son, nor for wealth, nor for lordship, and if he does not wish for his own success by unfair means, then he is good, wise, and virtuous."
     },
     {
       "ref": "6.10",
+      "rights_status": "public_domain",
+      "source_name": "The Dhammapada, translated by F. Max Muller (Sacred Books of the East, vol. 10, 1881)",
+      "source_url": "https://www.gutenberg.org/files/2017/2017-h/2017-h.htm",
       "sanskrit": "Appaka te manussesu ye jana paragamino",
-      "text": "Few are those among men who cross over to the other shore. The rest of mankind only run up and down this side of the bank."
+      "text": "Few are there among men who arrive at the other shore (become Arhats); the other people here run up and down the shore."
     },
     {
       "ref": "6.11",
+      "rights_status": "public_domain",
+      "source_name": "The Dhammapada, translated by F. Max Muller (Sacred Books of the East, vol. 10, 1881)",
+      "source_url": "https://www.gutenberg.org/files/2017/2017-h/2017-h.htm",
       "sanskrit": "Ye ca kho sammadakkhate dhamme dhammanuvattino",
-      "text": "But those who live according to the Dhamma, when the Dhamma has been well-taught, will cross over the dominion of Death, which is difficult to cross."
+      "text": "But those who, when the law has been well preached to them, follow the law, will pass across the dominion of death, however difficult to overcome."
     },
     {
       "ref": "6.12",
@@ -472,8 +553,11 @@
     },
     {
       "ref": "7.3",
+      "rights_status": "public_domain",
+      "source_name": "The Dhammapada, translated by F. Max Muller (Sacred Books of the East, vol. 10, 1881)",
+      "source_url": "https://www.gutenberg.org/files/2017/2017-h/2017-h.htm",
       "sanskrit": "Yesang sannicayo natthi ye parinnatabhojana",
-      "text": "Those who do not accumulate, who reflect well on their food, whose pasture is empty and unconditioned freedom (Nibbana)—their path is difficult to track, like that of birds in the air."
+      "text": "Men who have no riches, who live on recognised food, who have perceived void and unconditioned freedom (Nirvana), their path is difficult to understand, like that of birds in the air."
     },
     {
       "ref": "7.4",
@@ -507,13 +591,19 @@
     },
     {
       "ref": "7.10",
+      "rights_status": "public_domain",
+      "source_name": "The Dhammapada, translated by F. Max Muller (Sacred Books of the East, vol. 10, 1881)",
+      "source_url": "https://www.gutenberg.org/files/2017/2017-h/2017-h.htm",
       "sanskrit": "Ramaneyyani aranyani yattha na ramati jano",
-      "text": "Delightful are the forests where the worldly find no pleasure. There the passionless will find delight, for they seek no sensual pleasures."
+      "text": "Forests are delightful; where the world finds no delight, there the passionless will find delight, for they look not for pleasures."
     },
     {
       "ref": "8.1",
+      "rights_status": "public_domain",
+      "source_name": "The Dhammapada, translated by F. Max Muller (Sacred Books of the East, vol. 10, 1881)",
+      "source_url": "https://www.gutenberg.org/files/2017/2017-h/2017-h.htm",
       "sanskrit": "Sahassampi ce vaca anatthapadasanhita",
-      "text": "Though one should speak a thousand words that are useless, one useful word is better, hearing which one attains peace."
+      "text": "Even though a speech be a thousand (of words), but made up of senseless words, one word of sense is better, which if a man hears, he becomes quiet."
     },
     {
       "ref": "8.2",
@@ -527,13 +617,19 @@
     },
     {
       "ref": "8.4",
+      "rights_status": "public_domain",
+      "source_name": "The Dhammapada, translated by F. Max Muller (Sacred Books of the East, vol. 10, 1881)",
+      "source_url": "https://www.gutenberg.org/files/2017/2017-h/2017-h.htm",
       "sanskrit": "Yo sahassang sahassena sangame manuse jine",
-      "text": "Though one should conquer in battle a thousand times a thousand men, yet he who conquers himself is indeed the greatest conqueror."
+      "text": "If one man conquer in battle a thousand times thousand men, and if another conquer himself, he is the greatest of conquerors."
     },
     {
       "ref": "8.5",
+      "rights_status": "public_domain",
+      "source_name": "The Dhammapada, translated by F. Max Muller (Sacred Books of the East, vol. 10, 1881)",
+      "source_url": "https://www.gutenberg.org/files/2017/2017-h/2017-h.htm",
       "sanskrit": "Atta have jitam seyyo ya cayam itara paja",
-      "text": "Self-conquest is indeed far better than the conquest of others. Neither a god, nor a gandhabba, nor Mara can defeat the victory of a man who has conquered himself."
+      "text": "One's own self conquered is better than all other people; not even a god, a Gandharva, not Mara with Brahman could change into defeat the victory of a man who has vanquished himself, and always lives under restraint."
     },
     {
       "ref": "8.6",
