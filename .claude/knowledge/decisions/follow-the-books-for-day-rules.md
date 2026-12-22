@@ -22,6 +22,9 @@ Added 20 December: a family's Pitru Paksha day follows the same reading (founder
 Where the book allows two other days, the app takes Amavasya and lets the family choose; it does not ask how a person
 died. Record: `docs/content-reviews/pitru-paksha-family-day-2026-12-17.md`.
 
+Added 22 December: the founder asked for the six points left open to be settled from the text. They are (same record);
+where the books allow two days with no preference, the app's default is called the app's, never the book's.
+
 ## Why
 
 The founder is the pandit and the named approver, and had been asked the same kind of question several times (sunrise,

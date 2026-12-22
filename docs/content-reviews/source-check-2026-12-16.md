@@ -130,3 +130,9 @@ The three open points of `docs/KUTUMB_DEATH_TITHI_PLAN.md` (death on Purnima, de
 the married-woman Navami rite) were read and the feature built: `pitru-paksha-family-day-2026-12-17.md`. Still proposed,
 not pandit-read.
 
+## Added 22 December: the six open points of the family's day
+
+Settled from the Dharmasindhu and the Nirnayasindhu (Sanskrit 1901 print and the Hindi edition), from OCR, not checked
+by a pandit: the table in `pitru-paksha-family-day-2026-12-17.md`. No date changed. The app's notes were corrected
+where they gave the book a preference it does not state.
+
