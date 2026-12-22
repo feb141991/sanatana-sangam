@@ -46,3 +46,22 @@ export function isSameFastAlreadyListed(fast: ListedDay, all: readonly ListedDay
   }
   return false;
 }
+
+/** The plain repeating entries. A list shows one only where no named day stands for it. */
+const PLAIN_ENTRIES = new Set(['ekadashi', 'vinayaka-chaturthi']);
+
+/**
+ * For lists people read. The database still holds older plain entries on days that now carry the named one, and the
+ * writer never removes them; a plain entry is left out only while the named day is in the same list, so a date whose
+ * named day is held back still says "Ekadashi". `date` is null for an entry with no confirmed date, which neither
+ * stands for a fast nor is removed. Pass rows for one location.
+ */
+export function withoutRepeatedFasts<T>(rows: readonly T[], read: (row: T) => { slug: string; date: string | null }): T[] {
+  const days = rows.map(read);
+  const named = days.flatMap(({ slug, date }) => (date && !PLAIN_ENTRIES.has(slug) ? [{ slug, date }] : []));
+  return rows.filter((_row, index) => {
+    const { slug, date } = days[index];
+    return !(date && PLAIN_ENTRIES.has(slug) && isSameFastAlreadyListed({ slug, date, recurring: true }, named));
+  });
+}
+

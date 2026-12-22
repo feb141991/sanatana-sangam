@@ -254,6 +254,11 @@ function customAlternatives(row: any): ClientObservanceResult['alternatives'] {
     }));
 }
 
+/** "Nirjala Ekadashi (Vaishnava)": added only to what is sent out, never to the stored definition. */
+function nameTheReading(item: ClientObservanceResult, reading: 'Smarta' | 'Vaishnava') {
+  if (!item.display_name.includes(`(${reading})`)) item.display_name = `${item.display_name} (${reading})`;
+}
+
 export function formatOccurrencesToResults(
   occurrencesRaw: any[],
   queueItemsRaw: any[],
@@ -572,6 +577,8 @@ export function formatOccurrencesToResults(
     const slug = groupKey.slice(0, groupKey.lastIndexOf('@')).split('|')[0];
     if (list.length === 1) {
       list[0].isPrimary = true;
+      // The Vaishnava day is stored only where it differs, so it says so even when listed alone.
+      if (VAISHNAVA_DAY_SLUGS.has(slug) && list[0].variantKey === 'vaishnava_vidhava') nameTheReading(list[0], 'Vaishnava');
       continue;
     }
 
@@ -653,6 +660,15 @@ export function formatOccurrencesToResults(
             monthLabel: null,
             note: (other.status === 'unresolved' || other.status === 'under_review') ? 'Under Review' : null,
           }));
+        }
+
+        // Two days under one name: each says whose it is.
+        if (VAISHNAVA_DAY_SLUGS.has(slug) && new Set(list.map(item => item.civilDate).filter(Boolean)).size > 1) {
+          for (const item of list) {
+            const variant = variantOf(item);
+            if (variant === 'vaishnava_vidhava') nameTheReading(item, 'Vaishnava');
+            else if (variant === 'smarta') nameTheReading(item, 'Smarta');
+          }
         }
       } else {
         const candidateDatesByItem = new Map(
