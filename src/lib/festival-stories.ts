@@ -850,8 +850,8 @@ export const FESTIVAL_STORIES: FestivalStory[] = [
     "shloka": {
       "text": "अप्पमादो अमतपदं, पमादो मच्चुनो पदं। अप्पमत्ता न मीयन्ति, ये पमत्ता यथा मता॥",
       "transliteration": "Appamādo amatapadaṃ, pamādo maccuno padaṃ. Appamattā na mīyanti, ye pamattā yathā matā.",
-      "translation": "Heedfulness is the path to the Deathless; heedlessness is the path to death. The heedful do not die; the heedless are like the dead already.",
-      "source": "Dhammapada 21 (Appamādavagga, PTS ed.)"
+      "translation": "Earnestness is the path of immortality (Nirvana), thoughtlessness the path of death. Those who are in earnest do not die, those who are thoughtless are as if dead already.",
+      "source": "Dhammapada 21 (Appamādavagga, PTS ed.); English: F. Max Müller"
     },
     "practice": "Choose one wholesome discipline to adopt for the next month: it could be twenty minutes of daily meditation, abstaining from complaining, or reading one discourse daily. Commit to it steadily without breaking."
   },

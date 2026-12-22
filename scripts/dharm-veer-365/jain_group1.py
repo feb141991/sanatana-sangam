@@ -1016,7 +1016,7 @@ JAIN_GROUP_1 = [
         "trial": "Transforming violent geopolitical conflict into peaceful reconciliation through the pure spiritual radiation of non-violence.",
         "trialLocal": "बिना एक भी तीर चलाए शत्रु सेनाओं के अहंकार को शांत कर उन्हें क्षमा और धर्म का अनुयायी बनाना उनकी आध्यात्मिक शक्ति थी।",
         "trialPa": "ਬਿਨਾਂ ਤਲਵਾਰ ਚਲਾਏ ਦੁਸ਼ਮਣਾਂ ਦੇ ਕ੍ਰੋਧ ਨੂੰ ਸ਼ਾਂਤ ਕਰਕੇ ਸ਼ਰਨ ਵਿੱਚ ਲਿਆਉਣਾ ਉਹਨਾਂ ਦਾ ਆਤਮਿਕ ਚਮਤਕਾਰ ਸੀ।",
-        "teaching": "Hatred is never appeased by hatred in this world; by love and spiritual humility alone is hatred extinguished.",
+        "teaching": "For hatred does not cease by hatred at any time: hatred ceases by love, this is an old rule.",
         "teachingLocal": "वैर से कभी वैर शांत नहीं होता; प्रेम और विनम्रता ही शत्रुता को समूल नष्ट कर सकते हैं।",
         "teachingPa": "ਵੈਰ ਨਾਲ ਕਦੇ ਵੈਰ ਨਹੀਂ ਮਿਟਦਾ; ਪ੍ਰੇਮ ਅਤੇ ਨਿਮਰਤਾ ਹੀ ਵੈਰੀ ਨੂੰ ਮਿੱਤਰ ਬਣਾਉਂਦੇ ਹਨ।",
         "moral": "Supreme spiritual humility (Namrata) possesses greater power to disarm aggression than all the armies of the world.",

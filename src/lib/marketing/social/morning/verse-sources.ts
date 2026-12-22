@@ -144,7 +144,7 @@ export function describeProblems(assessment: CorpusAssessment): string {
  * Sourced classical and traditional translations are credited per tradition:
  *   - Gita: Annie Besant (public domain, Wikisource 1905)
  *   - Japji Sahib: Dr. Sant Singh Khalsa (standard traditional Gurbani translation)
- *   - Dhammapada: Classical Pali Canon translation (public domain / Pali Text Society)
+ *   - Dhammapada: F. Max Muller (public domain, 1881), only where the entry names them
  *   - Namokar Mantra: Universal traditional Jain Agamic prayer translation
  * Any unverified entry without attribution remains null so unsupported text is withheld.
  */
@@ -157,7 +157,7 @@ export function translationCreditFor(entry: CorpusEntry): string | null {
     return "Translation: Sant Singh Khalsa (traditional)";
   }
   if (tags.includes("dhammapada") || entry.id.startsWith("dhp-")) {
-    return "Translation: Classical (public domain)";
+    return (entry.attribution ?? "").includes("F. Max Müller") ? "Translation: F. Max Müller (public domain)" : null;
   }
   if (tags.includes("namokar") || tags.includes("navkar") || entry.id.startsWith("namokar-")) {
     return "Translation: Traditional Agamic";

@@ -107,9 +107,10 @@ describe("translationCreditFor: a translation is shown only when the corpus can 
     expect(translationCreditFor(good({ id: "japji-pauri-1", tags: ["japji", "gurbani"] }))).toBe(
       "Translation: Sant Singh Khalsa (traditional)"
     );
-    expect(translationCreditFor(good({ id: "dhp-1-1", tags: ["dhammapada"] }))).toBe(
-      "Translation: Classical (public domain)"
+    expect(translationCreditFor(good({ id: "dhp-1-1", tags: ["dhammapada"], attribution: "F. Max Müller translation (1881)" }))).toBe(
+      "Translation: F. Max Müller (public domain)"
     );
+    expect(translationCreditFor(good({ id: "dhp-1-1", tags: ["dhammapada"] }))).toBeNull();
     expect(translationCreditFor(good({ id: "namokar-full", tags: ["namokar"] }))).toBe(
       "Translation: Traditional Agamic"
     );

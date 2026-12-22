@@ -50,6 +50,11 @@ Before changing files, follow `SHOONAYA_WORKFLOW.md` and `SHOONAYA_RULES.md`.
   filled with generic prose.
 - Tradition-specific claims must carry applicable tradition, sampradaya,
   region and source metadata.
+- A public-domain original does not make a modern English translation of it free.
+  Quote scripture English verbatim from a translation whose rights allow it and name
+  the translator. Origin: on 2026-12-22 Dhammapada English was found following
+  Buddharakkhita's (c) 1985 translation. Guard:
+  `src/lib/__tests__/dhammapada-translations.test.ts`.
 
 ### 4. Database and Auth Safety
 - Derive user identity server-side; never trust a request-body user ID.
