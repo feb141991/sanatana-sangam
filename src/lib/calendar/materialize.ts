@@ -10,6 +10,7 @@ import {
 import { type LocationInput } from '@sangam/panchang-engine';
 import { CANONICAL_RULES } from './rules';
 import { regionalCalendarProvenanceFor } from './regional-calendar-provenance';
+import { isSameFastAlreadyListed } from './same-fast';
 
 
 type MaterializeOccurrenceRow = {
@@ -1870,8 +1871,6 @@ export async function materializeOccurrencesForYears({
       const calculated = collapseFestivalMirrorNameCollisionsForEvaluatorOutput(evaluatorResolved, definitionMetaBySlug);
       summary[year].calculated = calculated.length;
 
-      const namedDates = new Set(calculated.filter(o => !o.recurring).map(o => o.date));
-
       const toInsert: any[] = [];
       const toUpdate: Array<{ id: string; patch: Record<string, unknown> }> = [];
       // The engine's COMPLETE intended set for this year, captured before any
@@ -1916,7 +1915,7 @@ export async function materializeOccurrencesForYears({
         const variant = occ.variant_key || 'legacy-default';
 
         if (occ.recurring) {
-          if (namedDates.has(occ.date)) {
+          if (isSameFastAlreadyListed(occ, calculated)) {
             summary[year].suppressedOverlap += 1;
             continue;
           }
@@ -1997,7 +1996,7 @@ export async function materializeOccurrencesForYears({
         if (processedThisYear.has(dedupKey)) continue;
         // Counted HERE, after policy suppression and dedup but before the
         // existing-row check. Those three `continue`s are not the same kind of
-        // thing: a named-date collision and a duplicate are decisions that this
+        // thing: a fast already listed by name and a duplicate are decisions that this
         // row should NOT be persisted, while an existing row is one that already
         // is. Counting before all three made `expected` include rows the policy
         // deliberately drops -- 8 in 2026, 6 in 2027, 7 in 2028 -- so those
@@ -2181,8 +2180,6 @@ export async function materializeOccurrencesForYears({
       const calculated = calculateObservancesForYear(year);
       summary[year].calculated = calculated.length;
 
-      const namedDates = new Set(calculated.filter(o => !o.recurring).map(o => o.date));
-
       const toInsert: any[] = [];
       const toUpdate: Array<{ id: string; patch: Record<string, unknown> }> = [];
       // The engine's COMPLETE intended set for this year, captured before any
@@ -2210,7 +2207,7 @@ export async function materializeOccurrencesForYears({
         }
 
         if (occ.recurring) {
-          if (namedDates.has(occ.date)) {
+          if (isSameFastAlreadyListed(occ, calculated)) {
             summary[year].suppressedOverlap += 1;
             continue;
           }
@@ -2219,7 +2216,7 @@ export async function materializeOccurrencesForYears({
           processedThisYear.add(recurKey);
         // Counted HERE, after policy suppression and dedup but before the
         // existing-row check. Those three `continue`s are not the same kind of
-        // thing: a named-date collision and a duplicate are decisions that this
+        // thing: a fast already listed by name and a duplicate are decisions that this
         // row should NOT be persisted, while an existing row is one that already
         // is. Counting before all three made `expected` include rows the policy
         // deliberately drops -- 8 in 2026, 6 in 2027, 7 in 2028 -- so those
