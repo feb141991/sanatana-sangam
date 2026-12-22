@@ -7,11 +7,12 @@ export const DHAMMAPADA_ENTRIES: LibraryEntry[] = [
     source: 'Dhammapada 1',
     original: 'मनोपुब्बङ्गमा धम्मा मनोसेट्ठा मनोमया।\nमनसा चे पदुट्ठेन भासति वा करोति वा।\nततो नं दुक्खमन्वेति चक्कंव वहतो पदं॥',
     transliteration: 'Manopubbaṅgamā dhammā manoseṭṭhā manomayā; manasā ce paduṭṭhena bhāsati vā karoti vā; tato naṁ dukkhamanveti cakkaṁva vahato padaṁ.',
-    meaning: 'Mind precedes all mental states. Mind is their chief; they are all mind-wrought. If with an impure mind a person speaks or acts, suffering follows him like the wheel follows the foot of the ox.',
+    meaning: 'All that we are is the result of what we have thought: it is founded on our thoughts, it is made up of our thoughts. If a man speaks or acts with an evil thought, pain follows him, as the wheel follows the foot of the ox that draws the carriage.',
     tradition: 'buddhist',
     category: 'dhammapada',
     tags: ['dhammapada', 'twin-verses'],
-    attribution: 'The Buddha (Dhammapada 1)'
+    attribution: 'The Buddha (Dhammapada 1); F. Max Müller translation (1881)',
+    sourceUrl: 'https://www.gutenberg.org/ebooks/2017'
   },
   {
     id: 'dhp-1-2',
@@ -19,11 +20,12 @@ export const DHAMMAPADA_ENTRIES: LibraryEntry[] = [
     source: 'Dhammapada 2',
     original: 'मनोपुब्बङ्गमा धम्मा मनोसेट्ठा मनोमया।\nमनसा चे पसन्नेन भासति वा करोति वा।\nततो नं सुखमन्वेति छायाव अनपायिनी॥',
     transliteration: 'Manopubbaṅgamā dhammā manoseṭṭhā manomayā; manasā ce pasannena bhāsati vā karoti vā; tato naṁ sukhamanveti chāyāva anapāyinī.',
-    meaning: 'Mind precedes all mental states. Mind is their chief; they are all mind-wrought. If with a pure mind a person speaks or acts, happiness follows him like his never-departing shadow.',
+    meaning: 'All that we are is the result of what we have thought: it is founded on our thoughts, it is made up of our thoughts. If a man speaks or acts with a pure thought, happiness follows him, like a shadow that never leaves him.',
     tradition: 'buddhist',
     category: 'dhammapada',
     tags: ['dhammapada', 'twin-verses'],
-    attribution: 'The Buddha (Dhammapada 2)'
+    attribution: 'The Buddha (Dhammapada 2); F. Max Müller translation (1881)',
+    sourceUrl: 'https://www.gutenberg.org/ebooks/2017'
   },
   {
     id: 'dhp-1-3',
@@ -55,11 +57,12 @@ export const DHAMMAPADA_ENTRIES: LibraryEntry[] = [
     source: 'Dhammapada 5',
     original: 'न हि वेरेन वेरानि सम्मन्तीध कुदाचनं।\nअवेरेन च सम्मन्ति एस धम्मो सनन्तनो॥',
     transliteration: 'Na hi verena verāni sammantīdha kudācanaṁ; averena ca sammanti esa dhammo sanantano.',
-    meaning: 'Hatred is never appeased by hatred in this world. By love alone is hatred appeased. This is an eternal law.',
+    meaning: 'For hatred does not cease by hatred at any time: hatred ceases by love, this is an old rule.',
     tradition: 'buddhist',
     category: 'dhammapada',
     tags: ['dhammapada', 'twin-verses'],
-    attribution: 'The Buddha (Dhammapada 5)'
+    attribution: 'The Buddha (Dhammapada 5); F. Max Müller translation (1881)',
+    sourceUrl: 'https://www.gutenberg.org/ebooks/2017'
   },
   {
     id: 'dhp-1-6',
@@ -2191,11 +2194,12 @@ export const DHAMMAPADA_ENTRIES: LibraryEntry[] = [
     source: 'Dhammapada 183',
     original: 'सब्बपापस्स अकरणं कुसलस्स उपसम्पदा।\nसचित्तपरियोदपनं एतं बुद्धान सासनं॥',
     transliteration: 'Sabbapāpassa akaraṇaṁ kusalassa upasampadā; sacittapariyodapanaṁ etaṁ buddhāna sāsanaṁ.',
-    meaning: 'To avoid all evil, to cultivate what is wholesome, and to purify one’s mind—this is the teaching of all the Buddhas.',
+    meaning: 'Not to commit any sin, to do good, and to purify one\'s mind, that is the teaching of (all) the Awakened.',
     tradition: 'buddhist',
     category: 'dhammapada',
     tags: ['dhammapada', 'awakened'],
-    attribution: 'The Buddha (Dhammapada 183)'
+    attribution: 'The Buddha (Dhammapada 183); F. Max Müller translation (1881)',
+    sourceUrl: 'https://www.gutenberg.org/ebooks/2017'
   },
   {
     id: 'dhp-14-8',

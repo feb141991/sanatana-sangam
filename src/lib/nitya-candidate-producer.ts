@@ -1,7 +1,8 @@
 import type { NotificationCandidateInsert } from '@/types/database';
 import { localTimeToUtc } from './observance-timing';
 import { isHourInQuietWindow, resolveTimeZone } from './sacred-time';
-import { getPanchangTimes, getTithiReminder, isInWindow } from './panchang';
+import { getPanchangTimes, isInWindow } from './panchang';
+import { unscheduledTithiReminder } from './tithi-day-names';
 import { getAshramaNudgeSuffix, type LifeStage, type GenderContext } from './ashrama';
 
 export type NityaSlot = 'morning' | 'madhyahn' | 'sandhya';
@@ -161,7 +162,7 @@ export function produceMorningNityaCandidate(
     const lat = devotee.latitude ?? null;
     const lon = devotee.longitude ?? null;
     const times = getPanchangTimes(options?.now ?? scheduledForDate, lat, lon, timezone);
-    const tithiReminder = getTithiReminder(times.tithiIndex, tradition);
+    const tithiReminder = unscheduledTithiReminder(times.tithiIndex, tradition);
     if (tithiReminder) {
       tithiSuffix = ` Today is ${times.tithi} — ${tithiReminder.body}`;
     } else {

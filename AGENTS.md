@@ -50,6 +50,11 @@ Before changing files, follow `SHOONAYA_WORKFLOW.md` and `SHOONAYA_RULES.md`.
   filled with generic prose.
 - Tradition-specific claims must carry applicable tradition, sampradaya,
   region and source metadata.
+- A public-domain original does not make a modern English translation of it free.
+  Quote scripture English verbatim from a translation whose rights allow it and name
+  the translator. Origin: on 2026-12-22 Dhammapada English was found following
+  Buddharakkhita's (c) 1985 translation. Guard:
+  `src/lib/__tests__/dhammapada-translations.test.ts`.
 
 ### 4. Database and Auth Safety
 - Derive user identity server-side; never trust a request-body user ID.
@@ -490,6 +495,22 @@ Rules:
 - Origin: on 2026-10-30 (23:30-23:34 UTC) a Supabase stall made `home-summary` answer 503 for every user, and at 23:36:04 UTC a separate session for a deleted account (profile insert failing `profiles_id_fkey`) was answered with the same retryable 503, so the app retried it forever. The Shloka screen, which read only `sacredText` from `home-summary`, hung with it. Guards: `src/lib/auth-profile.test.ts`, the deleted-account cases in `home-summary.test.ts`, `progress-summary.test.ts`, `api-auth-routes.test.ts` and `shloka/today/today.test.ts` (each mutation-checked: matching any `23503`, never reporting `user_deleted`, or answering 401 for a stall makes one fail).
 - Not verified: a deleted account's device actually reaching the sign-in screen. Reading `@supabase/auth-js` 2.110.0 shows a non-retryable refresh failure removes the session and emits `SIGNED_OUT`; that has not been observed on a device.
 
+## A Day Is Named From the Calendar, Not From the Tithi of One Hour (2026-12-22)
+
+- "Pradosh Today", "Ekadashi Today" and the like come from `observance_occurrences`. Never name a day, or send a message
+  about one, from `tithiIndex` at noon, at 05:00 or at send time: each has its own day rule (evening for Pradosh, night for
+  Shivaratri). Home and the reminders go through `src/lib/tithi-day-names.ts`.
+- Sikh, Buddhist and Jain days with no calendar rows are still named from the tithi, each in its own tradition's words
+  only. Everyone else, including a profile with no tradition, hears of a day only when the calendar holds it. A gap in the
+  calendar therefore shows as nothing; fix the gap.
+- Masik Shivaratri has no calendar rows, so it is not named or sent. Add rows by a book rule before bringing it back.
+- Origin: 2026-12-22. Home said "Pradosh Today" because Trayodashi still ran at noon; the calendar had the 21st. In 2027
+  at Ujjain the noon rule names Pradosh on 8 wrong days of 25, and the 08:00 rule sends Masik Shivaratri on 9 of 13 days
+  with no Chaturdashi at the coming midnight. Sikh users were also sent "Worship Ganesha today". Guard:
+  `src/lib/__tests__/tithi-day-names.test.ts` (4 request tests proven red with the fix reverted). Not verified on a device
+  or in production.
+- Not covered: the retired web screens still call `getTodaySpiritualPulses` directly.
+
 ## Retired Notification Types (2026-11-10)
 - A notification type that is retired is refused at delivery (`RETIRED_NOTIFICATION_TYPES` in `src/lib/notification-delivery-policy.ts`, reason `notification_type_retired`), not only stopped at its producer. Removing a producer leaves rows already queued, and a retirement that waits for the queue to empty, or for a data fix, is not a retirement.
 - The daily digest (`daily_digest`) is retired. It sent AI-written "facts" about deities and tithis, which no council had reviewed and which carried no source, to every account with no setting to turn it off. It must not return without sourced, reviewed content and a preference that is off by default. `src/lib/content-generation-invariants.test.ts` fails if a digest cron, route, catalogue entry or any source naming the type reappears.
@@ -617,3 +638,26 @@ Rules:
 - Not closed: only the Sikh credits listed in `docs/content-reviews/mantra-check-2026-12-22.md` were checked. The Hindu,
   Jain and Buddhist story credits, the two Dasam Granth page numbers, the Rehat Maryada citation and the Sri Gur Sobha
   couplet were not.
+
+## A Source With No Recorded Rights Is Unverified (2026-12-22)
+
+- A passage's rights status comes from the source file it was taken from (`python/ai_pipeline/corpus/manifests`), per
+  passage or for the whole file. A file that records nothing is `restricted_or_pending`: the chat and Pathshala explain
+  treat it as study material awaiting a source check, never as approved canon. No code, index builder or index file
+  may fill in `public_domain` or `rights_cleared` by default (section 3).
+- Recording rights for a source is what lifts the label: add the status to the source file, with its translator and
+  source, or with a `rights_basis` saying who decided and on what. `src/lib/ai/retrieval-rights.test.ts` fails if an
+  indexed passage has no recorded status.
+- Founder decision 2026-12-22: the twelve sources below are approved (`rights_cleared`) because the original works are
+  public domain. Their English names no translator and nobody has checked it against the originals. Not covered by that
+  decision: wording that is someone's copyrighted translation. 35 of the 109 Dhammapada passages followed Acharya
+  Buddharakkhita's ((c) 1985 Buddhist Publication Society) closely and now quote Max Muller's public-domain one. Before
+  adding or approving English wording, compare it with the translations in print, verse by verse and by overlap, not by
+  one exact phrase: old originals do not make new English free. The first pass here looked for identical five-word
+  runs and found 3 of the 35.
+- Origin: 2026-12-22. Twelve source files recorded nothing (Buddhist, Jain, Kabir, Kashmir Shaivism, Dasam Granth,
+  three Tamil, Shanti Parva) and both the search and the index builder defaulted to `public_domain`, so the chat quoted
+  them as "source-backed scriptural passages". A status note had said they were withheld. Guard:
+  `src/lib/ai/retrieval-rights.test.ts`.
+- Not covered: whether each of the other sources' recorded status is correct, the Dharm Veer source (already unverified
+  by default), and the archive.org finder for Dharm Veer drafts, which labels by publication year for a human reviewer.

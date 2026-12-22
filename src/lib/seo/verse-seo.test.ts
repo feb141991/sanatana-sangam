@@ -27,7 +27,8 @@ describe('verse pages in the sitemap', () => {
     const byId = new Map(ALL_LIBRARY_ENTRIES.map((e) => [e.id, e]));
     for (const id of ids) expect(hasNamedPublicDomainTranslation(byId.get(id)!), id).toBe(true);
     // 2026-12-11: Besant Gita 701, Growse Ramcharitmanas 60, Hume Upanishads 13, Griffith/Müller Vedas 35.
-    expect(ids.length).toBe(809);
+    // 2026-12-22: plus 9 Dhammapada verses whose English is now Müller's and names him.
+    expect(ids.length).toBe(818);
   });
 
   it('leaves out verses with no recorded translator', () => {

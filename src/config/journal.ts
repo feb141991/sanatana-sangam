@@ -579,8 +579,8 @@ const journalEssays: JournalEssay[] = [
           "Many people believe their outrage is righteous, justified, and productive. Yet chronic outrage rarely produces constructive societal transformation. Instead, it exhausts the endocrine system, impairs rational judgment, and leaves the seeker emotionally depleted and cynical."
         ],
         "quote": {
-          "text": "Hatred is never appeased by hatred in this world. By love alone is hatred appeased. This is an eternal law.",
-          "source": "Dhammapada, Verse 5",
+          "text": "For hatred does not cease by hatred at any time: hatred ceases by love, this is an old rule.",
+          "source": "Dhammapada, Verse 5 (tr. F. Max Müller)",
           "context": "Classical canonical verse spoken by the Buddha"
         }
       },

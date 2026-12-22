@@ -2,7 +2,8 @@ import { NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
 import { getNextLocalHourUtc, resolveTimeZone } from '@/lib/sacred-time';
 import { enqueueNotificationSchedule } from '@/lib/notification-schedule-queue';
-import { getPanchangTimes, getTithiReminder } from '@/lib/panchang';
+import { getPanchangTimes } from '@/lib/panchang';
+import { unscheduledTithiReminder } from '@/lib/tithi-day-names';
 import { getTraditionMeta } from '@/lib/tradition-config';
 import { getRoutinePipelineMode } from '@/lib/notification-candidate-pipeline-mode';
 import { produceShlokaCandidate, SHLOKA_REMINDER_LOCAL_HOUR } from '@/lib/shloka-candidate-producer';
@@ -171,7 +172,7 @@ export async function GET(request: Request) {
         const lat   = (u as any).latitude  as number | null;
         const lon   = (u as any).longitude as number | null;
         const times = getPanchangTimes(sendAt, lat, lon, timeZone);
-        const tithiReminder = getTithiReminder(times.tithiIndex, tradition);
+        const tithiReminder = unscheduledTithiReminder(times.tithiIndex, tradition);
         if (tithiReminder) {
           tithiSuffix = ` Today is ${times.tithi} — ${tithiReminder.emoji} an especially powerful evening for your reading.`;
         }
