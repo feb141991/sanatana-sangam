@@ -605,3 +605,18 @@ Rules:
 - Origin: found 2026-12-21. The three strategies added -1468, +527 and +544 all year, so on 5 January 2027 the Sikh page
   would have said 559 while 558 was running. Guards: `era-year.test.ts` and `PanchangDetail.era.test.ts`.
 - Not closed: the Vikram Samvat on the website still turns on 1 April (`src/lib/panchang.ts`).
+
+## A Source With No Recorded Rights Is Unverified (2026-12-22)
+
+- A passage's rights status comes from the source file it was taken from (`python/ai_pipeline/corpus/manifests`), per
+  passage or for the whole file. A file that records nothing is `restricted_or_pending`: the chat and Pathshala explain
+  treat it as study material awaiting a source check, never as approved canon. No code, index builder or index file
+  may fill in `public_domain` or `rights_cleared` by default (section 3).
+- Recording rights for a source is what lifts the label: add the status, with its translator and source, to the source
+  file, then remove the source from the list in `src/lib/ai/retrieval-rights.test.ts`.
+- Origin: 2026-12-22. Twelve source files recorded nothing (Buddhist, Jain, Kabir, Kashmir Shaivism, Dasam Granth,
+  three Tamil, Shanti Parva) and both the search and the index builder defaulted to `public_domain`, so the chat quoted
+  them as "source-backed scriptural passages". A status note had said they were withheld. Guard:
+  `src/lib/ai/retrieval-rights.test.ts`.
+- Not covered: whether each of the other sources' recorded status is correct, the Dharm Veer source (already unverified
+  by default), and the archive.org finder for Dharm Veer drafts, which labels by publication year for a human reviewer.

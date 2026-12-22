@@ -71,6 +71,47 @@ function isDharamVeerIndexData(value: unknown): value is DharamVeerIndexData {
   );
 }
 
+const MANIFESTS_DIR = path.join(process.cwd(), 'python/ai_pipeline/corpus/manifests');
+
+/** The label of a passage whose source file records nothing about rights. It is never assumed to be public domain. */
+const UNRECORDED_RIGHTS_STATUS = 'restricted_or_pending';
+
+const recordedRightsByDir = new Map<string, Map<string, string>>();
+
+/** Passage id -> the rights status its source file records, for the passage or for the whole file. */
+function readRecordedRights(manifestsDir: string): Map<string, string> {
+  const recorded = new Map<string, string>();
+  if (!fs.existsSync(manifestsDir)) return recorded;
+  for (const file of fs.readdirSync(manifestsDir).filter((name) => name.endsWith('.json'))) {
+    let manifest: any;
+    try {
+      manifest = JSON.parse(fs.readFileSync(path.join(manifestsDir, file), 'utf-8'));
+    } catch {
+      continue; // an unreadable source leaves its passages unverified
+    }
+    if (!Array.isArray(manifest?.content)) continue;
+    const docId = manifest.doc_id ?? file.replace(/\.json$/, '');
+    for (const item of manifest.content) {
+      const status = item.rights_status || manifest.rights_status;
+      if (status) recorded.set(`${docId}_${item.ref}`, status);
+    }
+  }
+  return recorded;
+}
+
+/**
+ * The rights status of an indexed passage, taken from the source file it came from. The copy a search
+ * index carries is not read: the index builder used to write 'public_domain' for sources that recorded nothing.
+ */
+function recordedRightsStatus(passageId: string, manifestsDir: string = MANIFESTS_DIR): string {
+  let recorded = recordedRightsByDir.get(manifestsDir);
+  if (!recorded) {
+    recorded = readRecordedRights(manifestsDir);
+    recordedRightsByDir.set(manifestsDir, recorded);
+  }
+  return recorded.get(passageId) ?? UNRECORDED_RIGHTS_STATUS;
+}
+
 export interface PramanaManifestRetrieverOptions {
   prefix: string;
   manifestsDir?: string;
@@ -92,7 +133,7 @@ export class PramanaManifestRetriever implements PramanaRetriever<RetrievalChunk
   private manifestCache: Map<string, any> = new Map();
 
   constructor(options: PramanaManifestRetrieverOptions) {
-    this.manifestsDir = options.manifestsDir || path.join(process.cwd(), 'python/ai_pipeline/corpus/manifests');
+    this.manifestsDir = options.manifestsDir || MANIFESTS_DIR;
     this.prefix = options.prefix;
     this.sourceName = options.sourceName || 'Scripture';
     this.sourceClass = options.sourceClass || 'scripture';
@@ -123,6 +164,11 @@ export class PramanaManifestRetriever implements PramanaRetriever<RetrievalChunk
     } catch {
       return null;
     }
+  }
+
+  /** The recorded rights status of a passage that a search index returned for this source. */
+  rightsStatusOf(passageId: string): string {
+    return recordedRightsStatus(passageId, this.manifestsDir);
   }
 
   private parseReferenceSegments(queryText: string): string[] | null {
@@ -273,7 +319,7 @@ export class PramanaManifestRetriever implements PramanaRetriever<RetrievalChunk
           // (source_class: 'curated_lesson', rights_status: 'rights_cleared') without either
           // one inheriting the other's rights claim. See PATHSHALA_SOURCE_POLICY.md.
           const itemSourceClass = v.source_class || manifestSourceClass;
-          const itemRightsStatus = v.rights_status || manifest.rights_status || 'public_domain';
+          const itemRightsStatus = v.rights_status || manifest.rights_status || UNRECORDED_RIGHTS_STATUS;
           const itemSourceName = v.source_name || manifest.source_name || this.sourceName;
           const textContent = [
             v.sanskrit ? `Sanskrit: ${v.sanskrit}` : v.original ? `${origLabel}: ${v.original}` : '',
@@ -521,7 +567,7 @@ export class PramanaGitaEmbeddingRetriever implements PramanaRetriever<Retrieval
           tradition: 'Sanatana Dharma',
           sourceName: 'Bhagavad Gita',
           sourceClass: 'scripture',
-          rightsStatus: 'public_domain'
+          rightsStatus: recordedRightsStatus(doc.id)
         }
       };
     });
@@ -719,7 +765,7 @@ export class PramanaUpanishadsEmbeddingRetriever implements PramanaRetriever<Ret
           tradition: 'Sanatana Dharma',
           sourceName: 'Upanishads',
           sourceClass: 'scripture',
-          rightsStatus: 'public_domain'
+          rightsStatus: recordedRightsStatus(doc.id)
         }
       };
     });
@@ -958,7 +1004,7 @@ export class PramanaDenseEmbeddingRetriever implements PramanaRetriever<Retrieva
           tradition: doc.tradition || this.tradition,
           sourceName: doc.source_name || this.sourceName,
           sourceClass: doc.source_class || this.sourceClass,
-          rightsStatus: doc.rights_status || 'public_domain'
+          rightsStatus: this.fallbackRetriever.rightsStatusOf(doc.id)
         }
       };
     });
@@ -1176,7 +1222,7 @@ export class PramanaGurbaniEmbeddingRetriever implements PramanaRetriever<Retrie
           tradition: 'Sikhi',
           sourceName: 'Sri Guru Granth Sahib Ji',
           sourceClass: 'scripture',
-          rightsStatus: 'public_domain'
+          rightsStatus: recordedRightsStatus(doc.id)
         }
       };
     });
@@ -1342,7 +1388,7 @@ export class PramanaGenericEmbeddingRetriever implements PramanaRetriever<Retrie
           tradition: this.tradition,
           sourceName: doc.source_name || index.metadata?.source_name || this.sourceName,
           sourceClass: doc.source_class || index.metadata?.source_class || 'scripture',
-          rightsStatus: doc.rights_status || index.metadata?.rights_status || 'public_domain'
+          rightsStatus: recordedRightsStatus(doc.id)
         }
       };
     });
