@@ -25,7 +25,7 @@ Only this website file was checked. Its one reader found in the code is the reti
 
 ## One card the app shows carries the same verse as row 78
 
-`devshayani-ekadashi` in `festival-content.json` is marked `council_reviewed_editorial` and prints the row 78 verse, credited to Padma Purana, Uttara Khanda, adhyaya 55. The verse is not in chapter 55 (or 53) of the copy read. Its first line is in Uttara Khanda 64 and Bhavishya Uttara 70; the second line was not found as printed. Not changed. The other 24 approved card verses have not been checked against their sources by this check or the mantra check.
+`devshayani-ekadashi` in `festival-content.json` is marked `council_reviewed_editorial` and prints the row 78 verse, credited to Padma Purana, Uttara Khanda, adhyaya 55. The verse is not in chapter 55 (or 53) of the copy read. Its first line is in Uttara Khanda 64 and Bhavishya Uttara 70; the second line was not found as printed. Not changed. All 25 approved card verses were checked afterwards: `card-verse-check-2026-12-22.md`.
 
 26 cards held as `pending_source` also share a line with rows above; the app already hides their verses.
 
