@@ -52,7 +52,7 @@ async function fetchYouTubeJson(url: string): Promise<unknown> {
 }
 
 type YouTubeVideoItem = {
-  snippet?: { channelId?: string; liveBroadcastContent?: string };
+  snippet?: { title?: string; channelTitle?: string; channelId?: string; liveBroadcastContent?: string };
   status?: { privacyStatus?: string; embeddable?: boolean };
   liveStreamingDetails?: { actualStartTime?: string; actualEndTime?: string };
 };
@@ -71,18 +71,6 @@ function isRecord(v: unknown): v is Record<string, unknown> {
 }
 
 export async function fetchYouTubeVideoMeta(videoId: string, apiKey?: string): Promise<VideoValidationMeta> {
-  // oEmbed gives us title + author without an API key.
-  // When no API key is available we cannot verify privacy/embeddability — caller must
-  // treat the result as partial and note it cannot claim full precision.
-  const oembedRaw = await fetchYouTubeJson(
-    `https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=${videoId}&format=json`,
-  );
-  const oembed = isRecord(oembedRaw) ? (oembedRaw as YouTubeOEmbedResponse) : {};
-  const meta: VideoValidationMeta = {
-    title: typeof oembed.title === 'string' ? oembed.title : undefined,
-    author: typeof oembed.author_name === 'string' ? oembed.author_name : undefined,
-  };
-
   if (apiKey) {
     const raw = await fetchYouTubeJson(
       `https://www.googleapis.com/youtube/v3/videos?part=snippet,status,liveStreamingDetails&id=${videoId}&key=${apiKey}`,
@@ -107,15 +95,27 @@ export async function fetchYouTubeVideoMeta(videoId: string, apiKey?: string): P
       throw new Error('Video is not embeddable — it cannot be shown in the app player');
     }
 
-    meta.channelId = item.snippet.channelId;
-    meta.liveBroadcastContent = item.snippet.liveBroadcastContent;
-    meta.privacyStatus = privacy;
-    meta.embeddable = item.status?.embeddable;
-    meta.actualStartTime = item.liveStreamingDetails?.actualStartTime;
-    meta.actualEndTime = item.liveStreamingDetails?.actualEndTime;
+    return {
+      title: typeof item.snippet.title === 'string' ? item.snippet.title : undefined,
+      author: typeof item.snippet.channelTitle === 'string' ? item.snippet.channelTitle : undefined,
+      channelId: item.snippet.channelId,
+      liveBroadcastContent: item.snippet.liveBroadcastContent,
+      privacyStatus: privacy,
+      embeddable: item.status?.embeddable,
+      actualStartTime: item.liveStreamingDetails?.actualStartTime,
+      actualEndTime: item.liveStreamingDetails?.actualEndTime,
+    };
   }
 
-  return meta;
+  // oEmbed fallback gives us title + author when no YouTube Data API key is configured.
+  const oembedRaw = await fetchYouTubeJson(
+    `https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=${videoId}&format=json`,
+  );
+  const oembed = isRecord(oembedRaw) ? (oembedRaw as YouTubeOEmbedResponse) : {};
+  return {
+    title: typeof oembed.title === 'string' ? oembed.title : undefined,
+    author: typeof oembed.author_name === 'string' ? oembed.author_name : undefined,
+  };
 }
 
 export async function fetchYouTubeChannelTitle(channelId: string, apiKey: string): Promise<string> {

@@ -1,8 +1,10 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   createTimedFetch,
+  formatSupabaseModuleSummary,
   isDatabaseOutageMessage,
   probeSupabaseAuthHealth,
+  probeSupabaseModules,
 } from './supabase-timed-fetch';
 
 describe('supabase-timed-fetch', () => {
@@ -57,5 +59,32 @@ describe('supabase-timed-fetch', () => {
       vi.fn().mockResolvedValue(new Response('{"version":"v2"}', { status: 200 })),
     );
     expect(ok).toEqual({ ok: true, status: 200 });
+  });
+
+  it('probes all 5 Supabase modules and formats a readable diagnostic matrix', async () => {
+    process.env.NEXT_PUBLIC_SUPABASE_URL = 'https://example.supabase.co';
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY = 'anon-key';
+
+    const mockFetch = vi.fn(async (input: RequestInfo | URL) => {
+      const url = String(input);
+      if (url.includes('/rest/v1/')) throw Object.assign(new Error('timed out'), { name: 'TimeoutError' });
+      if (url.includes('/auth/v1/health')) throw Object.assign(new Error('timed out'), { name: 'TimeoutError' });
+      if (url.includes('/storage/v1/bucket')) return new Response('db down', { status: 500 });
+      if (url.includes('/realtime/v1/')) return new Response('unauthorized', { status: 401 });
+      return new Response('not found', { status: 404 });
+    });
+
+    const modules = await probeSupabaseModules(1000, mockFetch as unknown as typeof fetch);
+    expect(modules).toHaveLength(5);
+    expect(modules.find((m) => m.module === 'rest')?.reachable).toBe(false);
+    expect(modules.find((m) => m.module === 'storage')?.healthy).toBe(false);
+    expect(modules.find((m) => m.module === 'realtime')?.healthy).toBe(true);
+    expect(modules.find((m) => m.module === 'functions')?.healthy).toBe(true);
+
+    const summary = formatSupabaseModuleSummary(modules);
+    expect(summary).toContain('❌ *REST/Postgres*:');
+    expect(summary).toContain('⚠️ *Storage*: HTTP 500');
+    expect(summary).toContain('✅ *Realtime*: HTTP 401');
+    expect(summary).toContain('✅ *Edge Functions*: HTTP 404');
   });
 });

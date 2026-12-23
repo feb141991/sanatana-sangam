@@ -71,3 +71,118 @@ export async function probeSupabaseAuthHealth(
     };
   }
 }
+
+export type SupabaseModuleStatus = {
+  module: 'rest' | 'auth' | 'storage' | 'realtime' | 'functions';
+  label: string;
+  reachable: boolean;
+  healthy: boolean;
+  status?: number;
+  latencyMs: number;
+  cfRay?: string | null;
+  error?: string;
+};
+
+/**
+ * Probes all 5 Supabase runtime planes in parallel when an outage occurs so Slack P0
+ * alerts immediately show whether Postgres/PostgREST, Auth, Storage, Realtime, or Edge
+ * Functions is down vs. returning 5xx vs. reachable.
+ */
+export async function probeSupabaseModules(
+  timeoutMs: number = 4000,
+  baseFetch: typeof fetch = fetch,
+): Promise<SupabaseModuleStatus[]> {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim().replace(/\/+$/, '');
+  const apiKey = (
+    process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PUBLIC_ANON_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+  )?.trim();
+
+  if (!url || !apiKey) return [];
+
+  const headers: Record<string, string> = {
+    apikey: apiKey,
+    Authorization: `Bearer ${apiKey}`,
+  };
+
+  const targets: Array<{
+    module: SupabaseModuleStatus['module'];
+    label: string;
+    endpoint: string;
+    isHealthy: (status: number) => boolean;
+  }> = [
+    {
+      module: 'rest',
+      label: 'REST/Postgres',
+      endpoint: `${url}/rest/v1/`,
+      isHealthy: (s) => s >= 200 && s < 400,
+    },
+    {
+      module: 'auth',
+      label: 'Auth (GoTrue)',
+      endpoint: `${url}/auth/v1/health`,
+      isHealthy: (s) => s >= 200 && s < 300,
+    },
+    {
+      module: 'storage',
+      label: 'Storage',
+      endpoint: `${url}/storage/v1/bucket`,
+      isHealthy: (s) => s >= 200 && s < 500,
+    },
+    {
+      module: 'realtime',
+      label: 'Realtime',
+      endpoint: `${url}/realtime/v1/api/tenants/realtime/health`,
+      isHealthy: (s) => s >= 200 && s < 500,
+    },
+    {
+      module: 'functions',
+      label: 'Edge Functions',
+      endpoint: `${url}/functions/v1/_health`,
+      isHealthy: (s) => s >= 200 && s < 500,
+    },
+  ];
+
+  return Promise.all(
+    targets.map(async (target): Promise<SupabaseModuleStatus> => {
+      const t0 = Date.now();
+      try {
+        const res = await baseFetch(target.endpoint, {
+          method: 'GET',
+          headers,
+          signal: AbortSignal.timeout(timeoutMs),
+        });
+        return {
+          module: target.module,
+          label: target.label,
+          reachable: true,
+          healthy: target.isHealthy(res.status),
+          status: res.status,
+          latencyMs: Date.now() - t0,
+          cfRay: res.headers.get('cf-ray'),
+        };
+      } catch (err) {
+        return {
+          module: target.module,
+          label: target.label,
+          reachable: false,
+          healthy: false,
+          latencyMs: Date.now() - t0,
+          error: err instanceof Error ? `${err.name}: ${err.message}` : String(err),
+        };
+      }
+    }),
+  );
+}
+
+export function formatSupabaseModuleSummary(results: SupabaseModuleStatus[]): string {
+  if (results.length === 0) return '';
+  return results
+    .map((r) => {
+      const icon = r.healthy ? '✅' : r.reachable ? '⚠️' : '❌';
+      const detail = r.reachable
+        ? `HTTP ${r.status} (${r.latencyMs}ms)`
+        : `${r.error || 'Unreachable'} (${r.latencyMs}ms)`;
+      return `${icon} *${r.label}*: ${detail}`;
+    })
+    .join('\n');
+}
