@@ -253,3 +253,20 @@ describe("middleware: stealth admin gate", () => {
   });
 });
 
+
+describe("made-up festival, city and tradition addresses", () => {
+  const rewriteTarget = async (path: string) =>
+    (await middleware(new NextRequest(`https://www.shoonaya.com${path}`))).headers.get("x-middleware-rewrite");
+
+  it("is answered by the not-found page, which sends a real 404", async () => {
+    for (const path of ["/festivals/not-a-festival/delhi", "/festivals/diwali/atlantis", "/traditions/not-real"]) {
+      expect(await rewriteTarget(path), path).toBe("https://www.shoonaya.com/_unknown-page");
+    }
+  });
+
+  it("leaves real addresses alone", async () => {
+    for (const path of ["/festivals", "/festivals/diwali", "/festivals/diwali/delhi", "/traditions/sikh"]) {
+      expect(await rewriteTarget(path), path).toBeNull();
+    }
+  });
+});

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createServerClient, type CookieOptions } from "@supabase/ssr";
 import { verifyAdminToken, ADMIN_COOKIE } from "@/lib/admin-auth";
+import { isUnknownPublicPath } from "@/lib/seo/festival-routes";
 
 // ─── Preview / Coming-Soon Gate ───────────────────────────────────────────────
 //
@@ -234,6 +235,10 @@ async function getMiddlewareUserWithTimeout(
 
 async function middlewareHandler(req: NextRequest, requestId: string) {
   const { pathname } = req.nextUrl;
+  // A made-up festival, city or tradition: render the not-found page with a real 404.
+  if (isUnknownPublicPath(pathname)) {
+    return NextResponse.rewrite(new URL("/_unknown-page", req.url));
+  }
   const envPreviewKey = process.env.PREVIEW_KEY ?? "";
   // Forwarded as a REQUEST header (not just set on the response below) so
   // the route handler that actually runs next -- e.g. getApiUser in

@@ -47,8 +47,10 @@ describe("journal links to the rest of the site", () => {
   it("lets a festival city page find its essays", () => {
     expect(getEssaySlugsForFestival("diwali")).toEqual([
       "diwali-lakshmi-puja-sthira-lagna-and-dhanteras-astronomy",
+      "diwali-2027-dates-dhanteras-lakshmi-puja-bhai-dooj",
     ]);
-    expect(getEssaySlugsForFestival("holi")).toEqual([]);
+    expect(getEssaySlugsForFestival("holi")).toEqual(["2027-hindu-sikh-jain-festival-calendar-verified-dates"]);
+    expect(getEssaySlugsForFestival("raksha-bandhan")).toEqual([]);
     expect(getEssaySlugsForFestival("chhath-puja")).toEqual([
       "chhath-puja-austere-tapasya-and-solar-biophysics",
       "surya-arghya-the-sacred-science-of-offering-water-to-the-sun",

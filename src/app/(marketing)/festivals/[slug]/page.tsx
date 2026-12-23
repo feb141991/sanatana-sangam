@@ -1,12 +1,11 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import festivalRulesJson from '../../../../../packages/dharma-rules/src/festivals/rules.json';
 import { MAJOR_FESTIVAL_SLUGS_FOR_SEO, TOP_DIASPORA_CITIES } from '@/lib/seo/festival-seo-pages';
-import {
-  getCachedPublishedFestivalDate,
-  resolveFestivalSeoCity,
-} from '@/lib/seo/festival-city-facts';
+import { getUpcomingFestivals } from '@/lib/seo/festival-city-facts';
+import { resolveFestivalName, resolveFestivalSeoCity } from '@/lib/seo/festival-routes';
+import { guidesForFestival } from '@/config/guides-2027';
+import { Guide2027Links } from '@/components/marketing/Guide2027Links';
 import { formatFestivalDate } from '@/lib/seo/festival-city-faq';
 import { festivalCityAbout } from '@/lib/seo/festival-city-copy';
 import { BreadcrumbJsonLd } from '@/components/seo/JsonLd';
@@ -15,23 +14,8 @@ import { fitDocumentTitle, trimMetaDescription } from '@/lib/seo/geo-extractors'
 
 export const revalidate = 86400;
 
-interface RuleRecord {
-  slug: string;
-  display_name: string;
-}
-
 interface Props {
   params: Promise<{ slug: string }>;
-}
-
-function resolveFestivalName(slug: string): string | null {
-  const rules = festivalRulesJson as unknown as RuleRecord[];
-  const rule = rules.find((r) => r.slug === slug);
-  if (rule) return rule.display_name;
-  if (MAJOR_FESTIVAL_SLUGS_FOR_SEO.includes(slug)) {
-    return slug.replace(/-/g, ' ');
-  }
-  return null;
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -39,7 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const festName = resolveFestivalName(slug);
   if (!festName) notFound();
 
-  const year = new Date().getFullYear();
+  const { year } = (await getUpcomingFestivals([slug]))[slug];
   const title = fitDocumentTitle(`${festName} ${year} Dates & Timings by City`);
   const description = trimMetaDescription(
     `Compare ${festName} ${year} local sunrise, lunar month, and puja windows across London, New York, Toronto, Sydney, Delhi, Mumbai, and more.`,
@@ -68,9 +52,8 @@ export default async function FestivalCityHubPage({ params }: Props) {
   const festName = resolveFestivalName(slug);
   if (!festName) notFound();
 
-  const year = new Date().getFullYear();
+  const { year, date: publishedDate } = (await getUpcomingFestivals([slug]))[slug];
   const canonicalUrl = `https://www.shoonaya.com/festivals/${slug}`;
-  const publishedDate = await getCachedPublishedFestivalDate(slug, year);
   const formattedDate = publishedDate ? formatFestivalDate(publishedDate) : null;
   const about = festivalCityAbout(slug);
 
@@ -88,9 +71,13 @@ export default async function FestivalCityHubPage({ params }: Props) {
         <h1 className="text-2xl sm:text-3xl font-serif font-bold text-[#c5a059]">
           {festName} {year} Timings by City
         </h1>
-        {formattedDate && (
+        {formattedDate ? (
           <p className="mt-3 inline-flex items-center rounded-lg border border-[#c5a059]/35 bg-[#c5a059]/10 px-3 py-1.5 text-sm font-medium text-[#f7f2ea]">
             Published date (Ujjain reference): <strong className="ml-1.5 text-[#c5a059]">{formattedDate}</strong>
+          </p>
+        ) : (
+          <p className="mt-3 text-sm text-[#c5a059]">
+            Shoonaya has not published a date for {festName} in {year}.
           </p>
         )}
         <p className="mt-3 text-sm sm:text-base text-[#f7f2ea]/80 max-w-3xl">
@@ -127,6 +114,8 @@ export default async function FestivalCityHubPage({ params }: Props) {
           );
         })}
       </section>
+
+      <Guide2027Links guides={guidesForFestival(slug)} />
     </div>
   );
 }

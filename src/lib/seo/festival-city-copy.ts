@@ -61,13 +61,25 @@ export function buildFestivalCityCopy(input: FestivalCityCopyInput): FestivalCit
         `The sunrise and sunset shown are for ${cityName} today, in local time (${timezone}).`,
       ];
 
+  // A year with nothing published must not be described as having a date.
+  const undated = `Shoonaya has not published a date for ${festivalName} in ${year}.`;
+  const undatedSummary = `${undated} Sunrise and sunset in ${cityName} today.`;
+
   return {
-    metaTitle: `${festivalName} ${year} in ${cityName}: Date & Sunrise | Shoonaya`,
-    metaDescription: `${festivalName} ${year}: Shoonaya's published date (Ujjain reference) with local sunrise and sunset in ${cityName}.`,
-    jsonLdDescription: `Shoonaya's published date for ${festivalName} ${year} (Ujjain reference) with local sunrise and sunset in ${cityName}.`,
-    heroBadge: `Ujjain reference date · ${cityName} sunrise`,
+    metaTitle: dated
+      ? `${festivalName} ${year} in ${cityName}: Date & Sunrise | Shoonaya`
+      : `${festivalName} ${year} in ${cityName} | Shoonaya`,
+    metaDescription: dated
+      ? `${festivalName} ${year}: Shoonaya's published date (Ujjain reference) with local sunrise and sunset in ${cityName}.`
+      : undatedSummary,
+    jsonLdDescription: dated
+      ? `Shoonaya's published date for ${festivalName} ${year} (Ujjain reference) with local sunrise and sunset in ${cityName}.`
+      : undatedSummary,
+    heroBadge: dated ? `Ujjain reference date · ${cityName} sunrise` : `${cityName} sunrise`,
     h1: `${festivalName} ${year} in ${cityName}`,
-    heroLine: `Shoonaya's published date for ${festivalName}, with sunrise and sunset in ${cityName}.`,
+    heroLine: dated
+      ? `Shoonaya's published date for ${festivalName}, with sunrise and sunset in ${cityName}.`
+      : undated,
     ctaLabel: 'Get the Shoonaya app',
     overview,
     timingNote: dated

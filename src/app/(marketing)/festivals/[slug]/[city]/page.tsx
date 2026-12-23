@@ -6,12 +6,12 @@ import { findJournalEssay } from '@/config/journal';
 import { getEssaySlugsForFestival } from '@/config/journal-site-links';
 import { AppStoreBadges } from '@/components/marketing/AppStoreBadges';
 import { BreadcrumbJsonLd, FestivalCityPageJsonLd } from '@/components/seo/JsonLd';
-import festivalRulesJson from '../../../../../../packages/dharma-rules/src/festivals/rules.json';
 import {
   formatCityCoordinates,
   getFestivalCityFacts,
-  resolveFestivalSeoCity,
+  getUpcomingFestivals,
 } from '@/lib/seo/festival-city-facts';
+import { resolveFestivalName, resolveFestivalSeoCity } from '@/lib/seo/festival-routes';
 import { buildFestivalCityFaq, festivalCityFaqJsonLd } from '@/lib/seo/festival-city-faq';
 import { buildFestivalCityCopy, festivalCityAbout } from '@/lib/seo/festival-city-copy';
 import { fitDocumentTitle } from '@/lib/seo/geo-extractors';
@@ -21,11 +21,6 @@ export const revalidate = 86400;
 type FestivalCityPageProps = {
   params: Promise<{ slug: string; city: string }>;
 };
-
-interface RuleRecord {
-  slug: string;
-  display_name: string;
-}
 
 function Fact({ label, value }: { label: string; value: string }): JSX.Element {
   return (
@@ -44,19 +39,18 @@ export async function generateMetadata({
   if (!resolvedCity) notFound();
   const capitalizedCity = resolvedCity.name;
 
-  const rules = festivalRulesJson as unknown as RuleRecord[];
-  const rule = rules.find((r) => r.slug === slug);
-  const festName = rule ? rule.display_name : slug.replace(/-/g, ' ');
+  const festName = resolveFestivalName(slug);
+  if (!festName) notFound();
 
-  const year = new Date().getFullYear();
+  const { year, date } = (await getUpcomingFestivals([slug]))[slug];
   const copy = buildFestivalCityCopy({
-    festivalName: festName, cityName: capitalizedCity, year, festivalDate: null, timezone: resolvedCity.tz,
+    festivalName: festName, cityName: capitalizedCity, year, festivalDate: date, timezone: resolvedCity.tz,
   });
   const shortCity = capitalizedCity.replace(/\s*\([^)]*\)/g, '').trim() || capitalizedCity;
   const compactWithDate = `${festName} ${year} in ${shortCity}: Date & Sunrise`;
   const compactInCity = `${festName} ${year} in ${shortCity}`;
   const title =
-    fitDocumentTitle(compactWithDate).length <= 60
+    date && fitDocumentTitle(compactWithDate).length <= 60
       ? fitDocumentTitle(compactWithDate)
       : fitDocumentTitle(compactInCity).length <= 60
         ? fitDocumentTitle(compactInCity)
@@ -89,12 +83,10 @@ export default async function FestivalCityPage({ params }: FestivalCityPageProps
   const resolvedCity = resolveFestivalSeoCity(city);
   if (!resolvedCity) notFound();
   const capitalizedCity = resolvedCity.name;
-  const year = new Date().getFullYear();
+  const festivalName = resolveFestivalName(slug);
+  if (!festivalName) notFound();
 
-  const rules = festivalRulesJson as unknown as RuleRecord[];
-  const rule = rules.find((r) => r.slug === slug);
-  if (!rule && slug.length < 3) notFound();
-
+  const { year } = (await getUpcomingFestivals([slug]))[slug];
   const facts = await getFestivalCityFacts(slug, city, year);
   if (!facts) notFound();
 
@@ -102,7 +94,6 @@ export default async function FestivalCityPage({ params }: FestivalCityPageProps
     .map((essaySlug) => findJournalEssay(essaySlug))
     .filter((essay) => essay !== undefined);
 
-  const festivalName = rule ? rule.display_name : slug.replace(/-/g, ' ');
   const copy = buildFestivalCityCopy({
     festivalName, cityName: capitalizedCity, year, festivalDate: facts.festivalDate, timezone: facts.city.tz,
   });

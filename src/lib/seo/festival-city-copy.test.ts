@@ -24,6 +24,15 @@ describe('festival city page copy', () => {
     expect(allText(copy)).not.toMatch(UNSUPPORTED);
   });
 
+  it('does not say a date is published in the title or summaries of an undated year', () => {
+    const copy = buildFestivalCityCopy({ ...input, year: 2027, festivalDate: null });
+    for (const text of [copy.metaTitle, copy.metaDescription, copy.jsonLdDescription, copy.heroLine, copy.heroBadge]) {
+      expect(text).not.toMatch(/published date|reference date|Date & Sunrise/i);
+    }
+    expect(copy.metaDescription).toContain('has not published a date for Diwali in 2027');
+    expect(buildFestivalCityCopy(input).metaTitle).toBe('Diwali 2026 in Toronto (GTA): Date & Sunrise | Shoonaya');
+  });
+
   it('gives no date and labels the timings as today when none is published', () => {
     const copy = buildFestivalCityCopy({ ...input, festivalDate: null });
     expect(allText(copy)).not.toMatch(/\d{1,2} (January|February|March|April|May|June|July|August|September|October|November|December) 20\d\d/);

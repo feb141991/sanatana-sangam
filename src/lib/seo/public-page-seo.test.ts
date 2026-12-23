@@ -8,7 +8,7 @@ import sitemap from '@/app/sitemap';
 import { FaqClient } from '@/app/(marketing)/faq/FaqClient';
 import { SitemapClient } from '@/app/(marketing)/sitemap/SitemapClient';
 import { metadata as helpMetadata } from '@/app/(marketing)/help/page';
-import { metadata as festivalsMetadata } from '@/app/(marketing)/festivals/page';
+import { generateMetadata as festivalsMetadata } from '@/app/(marketing)/festivals/page';
 import { metadata as guidelinesMetadata } from '@/app/guidelines/layout';
 import { metadata as dataDeletionMetadata } from '@/app/data-deletion/page';
 import { metadata as pricingMetadata } from '@/app/pricing/page';
@@ -123,8 +123,8 @@ describe('individual pages', () => {
     expect(trimmed).not.toContain('determin…');
   });
 
-  it('/festivals, /guidelines, and /data-deletion each declare their own self-canonical URL', () => {
-    expect(festivalsMetadata.alternates?.canonical).toBe('https://www.shoonaya.com/festivals');
+  it('/festivals, /guidelines, and /data-deletion each declare their own self-canonical URL', async () => {
+    expect((await festivalsMetadata()).alternates?.canonical).toBe('https://www.shoonaya.com/festivals');
     expect(guidelinesMetadata.alternates?.canonical).toBe('https://www.shoonaya.com/guidelines');
     expect(dataDeletionMetadata.alternates?.canonical).toBe('https://www.shoonaya.com/data-deletion');
   });
