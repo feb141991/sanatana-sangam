@@ -315,7 +315,7 @@ export async function processEmailOutboxBatch(
     p_limit: limit,
     p_lease_seconds: 120,
   });
-  if (error) throw new Error(`email_outbox_claim_failed:${error.code ?? 'unknown'}`);
+  if (error) throw new Error(`email_outbox_claim_failed:${error.code || 'unknown'}`);
   const rows = (data ?? []) as EmailOutboxRow[];
   const counts = { claimed: rows.length, sent: 0, suppressed: 0, retried: 0, dead: 0, failed: 0 };
 

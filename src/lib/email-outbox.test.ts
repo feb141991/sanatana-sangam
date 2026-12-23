@@ -214,3 +214,17 @@ describe('email outbox delivery', () => {
     log.mockRestore();
   });
 });
+
+describe('a failed claim', () => {
+  beforeEach(() => {
+    adminMock.rpc.mockReset();
+  });
+
+  // A dropped connection comes back with an empty code, which left the alert with nothing after the colon.
+  it('always names a code in the thrown message', async () => {
+    adminMock.rpc.mockResolvedValue({ data: null, error: { code: '', message: 'fetch failed' } });
+    await expect(processEmailOutboxBatch(adminMock as never, 'worker-1', 20)).rejects.toThrow('email_outbox_claim_failed:unknown');
+    adminMock.rpc.mockResolvedValue({ data: null, error: { code: '57014', message: 'timeout' } });
+    await expect(processEmailOutboxBatch(adminMock as never, 'worker-1', 20)).rejects.toThrow('email_outbox_claim_failed:57014');
+  });
+});
