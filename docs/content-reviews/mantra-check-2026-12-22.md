@@ -1,7 +1,8 @@
 # Held festival mantras checked against sources, 2026-12-22
 
 All 71 distinct mantras that are held on festival cards (`pending_source`, no source recorded on any of them),
-compared with a source. **Nothing was approved or published.** After reading this, the founder asked for the Lohri
+compared with a source. **Nothing was approved or published** by this check. On 2026-12-23 the founder approved the 33
+that match (`card-approval-2026-12-23.md`). After reading this, the founder asked for the Lohri
 lines and the wrong Sikh credits to be fixed ("Fix them", 2026-12-22); no other card was changed.
 
 What this is not: no pandit, granthi, monk or Jain scholar has checked any of it, and the Hindi and English

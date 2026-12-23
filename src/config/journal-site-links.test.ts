@@ -42,7 +42,7 @@ describe("journal links to the rest of the site", () => {
     expect(isPublicPage("/vrat/no-such-vrat")).toBe(false);
     // Not "/festival/diwali": Diwali's card was approved on 2026-12-15, so that page exists now.
     expect(isPublicPage("/festival/no-such-festival")).toBe(false);
-    expect(isPublicPage("/festival/onam")).toBe(false); // held: no book, card text withheld
+    expect(isPublicPage("/festival/shani-jayanti")).toBe(false); // held: no book, card text withheld
     expect(isPublicPage("/no-such-page")).toBe(false);
   });
 

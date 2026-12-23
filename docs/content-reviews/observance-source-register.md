@@ -120,12 +120,12 @@ A text is credited for what the day is. No page is recorded for which date it fa
 | Jain Diwali (Nirvana Ladnun) (`jain-diwali-nirvana-ladnun`) | jain | not recorded | Card: Kalpa Sutra (tr. Hermann Jacobi), |
 | Jain New Year (Pratipada) (`jain-new-year-pratipada`) | jain | not recorded | Card: Kalpa Sutra (tr. Hermann Jacobi), |
 | Mahavir Jayanti (`mahavir-jayanti`) | jain | founder approved | Card: Kalpa Sutra, Lives of the Ginas & Akaranga Sutra (tr. Hermann Jacobi), Kalpa Sutra §§ 95, 108–122 (pp.… |
-| Paryushana Day 2 (`paryushana-day-2`) | jain | not recorded | Card: Kalpa Sutra (tr. Hermann Jacobi), |
-| Paryushana Day 3 (`paryushana-day-3`) | jain | not recorded | Card: Kalpa Sutra (tr. Hermann Jacobi), |
+| Paryushana Day 2 (`paryushana-day-2`) | jain | not recorded | Card: Compendium of Jainism, JAINA Education Committee, page 245-246, read 2026-12-22 |
+| Paryushana Day 3 (`paryushana-day-3`) | jain | not recorded | Card: Compendium of Jainism, JAINA Education Committee, page 245-246, read 2026-12-22 |
 | Paryushana Day 4 (`paryushana-day-4`) | jain | not recorded | Card: Margaret Stevenson, The Heart of Jainism, |
-| Paryushana Day 5 (`paryushana-day-5`) | jain | not recorded | Card: Kalpa Sutra (tr. Hermann Jacobi), |
-| Paryushana Day 6 (`paryushana-day-6`) | jain | not recorded | Card: Kalpa Sutra (tr. Hermann Jacobi), |
-| Paryushana Day 7 (`paryushana-day-7`) | jain | not recorded | Card: Kalpa Sutra (tr. Hermann Jacobi), |
+| Paryushana Day 5 (`paryushana-day-5`) | jain | not recorded | Card: Compendium of Jainism, JAINA Education Committee, page 245-246, read 2026-12-22 |
+| Paryushana Day 6 (`paryushana-day-6`) | jain | not recorded | Card: Compendium of Jainism, JAINA Education Committee, page 245-246, read 2026-12-22 |
+| Paryushana Day 7 (`paryushana-day-7`) | jain | not recorded | Card: Compendium of Jainism, JAINA Education Committee, page 245-246, read 2026-12-22 |
 | Paryushana Parva begins (`paryushana-parva-begins`) | jain | not recorded | Card: Kalpa Sutra, Rules for Yatis (Samachari) (tr. Hermann Jacobi), §§ 1–9, pp. 296–297 |
 | Samvatsari (Paryushana ends) (`samvatsari-paryushana-ends`) | jain | not recorded | Card: Kalpa Sutra, Rules for Yatis (Samachari) (tr. Hermann Jacobi), §§ 58–59, p. 309 |
 | Baisakhi (`baisakhi`) | sikh | not recorded | Card: M. A. Macauliffe, The Sikh Religion: Its Gurus, Sacred Writings and Authors, vol. V, pp. 90–96 (1699 Va… |
