@@ -46,7 +46,7 @@ export const navratri2027Essay: JournalEssay = {
       ],
       paragraphs: [
         "Twice a year at the junctions of spring and autumn, Navratri invites nine nights of devotion, fasting, and recitation of the Devi Mahatmya (Durga Saptashati). In 2027, Chaitra Navratri opens on Wednesday, 7 April, and Sharad Navratri opens on Thursday, 30 September.",
-        "According to the Dharmasindhu, Kalash installation (Ghatasthapana) belongs to the first four hours or so after sunrise on Shukla Pratipada, avoiding Chitra Nakshatra and Vaidhriti Yoga where possible, or to Abhijit Muhurta around local solar noon if the morning cannot be used. Always check Shoonaya's Panchang for local Ashtami and Navami tithi boundaries.",
+        "According to the Dharmasindhu, Kalash installation (Ghatasthapana) is done in the first four hours or so after sunrise on Shukla Pratipada. Chitra Nakshatra and Vaidhriti Yoga are avoided where possible. If the morning cannot be used, it is done in Abhijit Muhurta, around local noon. Always check Shoonaya's Panchang for local Ashtami and Navami tithi boundaries.",
       ],
       quote: {
         text: "सर्वमङ्गलमाङ्गल्ये शिवे सर्वार्थसाधिके । शरण्ये त्र्यम्बके गौरि नारायणि नमोऽस्तु ते ॥",

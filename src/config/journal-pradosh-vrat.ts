@@ -24,9 +24,9 @@ export const pradoshVratEssay: JournalEssay = {
   authorBio: "Written and edited by the Shoonaya team from the sources listed with this essay. It is not the work of a single named scholar.",
   publishedDate: "November 2026",
   emblem: "/relics/shiva-damaru.png",
-  excerpt: "Did you know that worshiping during the 96 minutes surrounding sunset on Trayodashi carries unique karmic-clearing potency? We explore the astronomy of Pradosha Kaal and the power of Shani Pradosham.",
+  excerpt: "Pradosh Vrat is kept around sunset on Trayodashi, the thirteenth tithi. We explain how that window is worked out and what Shani Pradosham is.",
   keyTakeaways: [
-    "The Exact Pradosh Window: In classical Jyotisha and the Skanda Purana, Pradosha is not the entire day; it is strictly the Sandhya Kaal (twilight) spanning 2 Ghatikas (roughly 48 minutes) before sunset to 2 Ghatikas after sunset—a total 96-minute energetic envelope.",
+    "The Pradosh Window: The Skanda Purana calls the evening of the thirteenth tithi Pradosha. Shoonaya marks it as 48 minutes before sunset to 48 minutes after. The Dharmasindhu counts it differently: three muhurtas (about 2 hours 24 minutes) after sunset.",
     "The Trayodashi Alignment: Pradosh Vrat occurs twice each lunar month, on the 13th tithi (Trayodashi) of both the waxing (Shukla) and waning (Krishna) fortnights. If Trayodashi prevails during sunset, that civil day is designated for Pradosh Puja.",
     "The Weekday Planetary Archetypes: Each weekday imparts a distinct planetary remedy to the Pradosham. Shani Pradosham (Saturday) is venerated as the supreme remedy for Saturnine distress, chronic debt, and past-life karma, while Bhauma Pradosham (Tuesday) dissolves debts and litigation.",
     "The Ananda Tandava Dance: Classical Puranas record that during this precise twilight gate, Lord Shiva performs the ecstatic dance of cosmic bliss (Ananda Tandava) on Mount Kailash while all Devas and Rishis play instruments, neutralizing the world's accumulated negativity.",
@@ -37,16 +37,16 @@ export const pradoshVratEssay: JournalEssay = {
       heading: "The Threshold of Dusk: Where Sound Resolves into Stillness",
       paragraphs: [
         "In traditional Vedic timekeeping, the junctions between cosmic states (Sandhyas) possess extraordinary energetic sensitivity. The morning twilight (Pratah Sandhya), the solar zenith at noon (Madhyahna Sandhya), and the evening dusk (Sayam Sandhya) are moments when the veil between external sensory perception and internal spiritual consciousness grows remarkably thin.",
-        "Among all evening junctions, none holds a more revered status in Shaivism than Pradosha—the twilight period of Trayodashi (the thirteenth lunar day). Celebrated twice a month, Pradosh Vrat is an ancient discipline observed by householders, ascetics, and kings alike to dissolve deep-seated karmic burdens and mental agitation.",
+        "Among all evening junctions, none holds a more revered status in Shaivism than Pradosha—the twilight period of Trayodashi (the thirteenth lunar day). Pradosh Vrat comes twice a month. People keep it to honour Shiva and to quiet the mind.",
         "Yet many devotees observe the fast without understanding its exact astronomical mechanics: why is the evening worship considered the sole heart of the vrat, and why does the weekday on which it falls drastically alter its spiritual remedy?"
       ]
     },
     {
       heading: "The Astronomical Geometry of Pradosha Kaal",
       paragraphs: [
-        "In the Skanda Purana, the term 'Pradosha' literally signifies the period that dispels the darkness or fault (Dosha) of the departing day. Astronomically, it is defined with mathematical rigor:",
-        "Pradosha comprises two Ghatikas (approximately 48 minutes) preceding the moment the upper limb of the solar disc disappears below the western horizon, and two Ghatikas following sunset. Together, these four Ghatikas form a 96-minute celestial portal.",
-        "Under the liturgical rules of the Nirnaya Sindhu, the entire determination of Pradosh Vrat depends on whether Trayodashi tithi intersects this 96-minute sunset window. Even if Trayodashi begins early in the morning, if it expires before sunset, that day is NOT Pradosh; the observance belongs to the day whose sunset catches the Trayodashi tithi."
+        "The Skanda Purana (Brahmottara Khanda 6.5) says that the evening of the thirteenth tithi is called Pradosha. It does not give a length in minutes. Different books and almanacs measure it in different ways:",
+        "Shoonaya marks two Ghatikas (about 48 minutes) before sunset and two after, 96 minutes in all. The Dharmasindhu counts three muhurtas after sunset, which is about 2 hours 24 minutes when day and night are equal.",
+        "The Dharmasindhu places Pradosh Vrat on the day when Trayodashi reaches Pradosha. If Trayodashi reaches it equally on two days, or on neither, the later day is kept. So if Trayodashi begins in the morning but ends before sunset, and the next evening does not have it either, the rule still gives an answer."
       ],
       quote: {
         text: "On the thirteenth tithi, the evening is called Pradosha. Mahadeva is to be worshipped then.",
@@ -65,7 +65,7 @@ export const pradoshVratEssay: JournalEssay = {
       heading: "The Seven Planetary Pradoshams: Choosing Your Remedy",
       paragraphs: [
         "In traditional Vedic astrology (Jyotisha), the day of the week (Vara) on which Trayodashi lands gives the fast its name and the blessing devotees ask for. These are matters of faith, not medical, legal or financial advice:",
-        "1. Shani Pradosh (Saturday): Revering Shiva on Saturday is the sovereign remedy for severe Saturn (Shani) transits, including Sade Sati, Kantaka Shani, and Ashtama Shani. Devotees pray for release from poverty and deep-seated fears.",
+        "1. Shani Pradosh (Saturday): Many people worship Shiva on this day for relief during hard Saturn (Shani) periods, such as Sade Sati. Devotees pray for release from poverty and deep-seated fears.",
         "2. Bhauma / Mangal Pradosh (Tuesday): Governed by Mars (Mangala). It is famously known as Rina Vimochana Pradosh—the fast kept by those who pray to be free of debts, legal entanglements and property disputes.",
         "3. Soma Pradosh (Monday): Governed by the Moon (Chandra). It is kept for a calm mind and harmony in the home.",
         "4. Budha Pradosh (Wednesday): Governed by Mercury (Budha). It is kept for learning and clear speech, often by students and their parents.",
@@ -95,8 +95,8 @@ export const pradoshVratEssay: JournalEssay = {
   },
   citations: [
     {
-      text: "Definition of the 2-Ghatika pre- and post-sunset Sandhya window for Pradosha.",
-      reference: "Skanda Purana, Brahma Khanda, Brahmottara Khanda, Chapter 6; Kamalakara Bhatta, Nirnaya Sindhu, Pariccheda 2."
+      text: "Pradosha as the evening of the thirteenth tithi, and which day to keep.",
+      reference: "Skanda Purana, Brahma Khanda, Brahmottara Khanda, Chapter 6; Kashinatha Upadhyaya, Dharmasindhu, Pariccheda 1 (Trayodashi)."
     },
     {
       text: "The celestial Ananda Tandava dance on Mount Kailash during Trayodashi dusk.",

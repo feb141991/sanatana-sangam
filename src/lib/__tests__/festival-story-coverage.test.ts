@@ -36,14 +36,16 @@ describe('festival story coverage and claim boundaries', () => {
   });
 
   it('requires story citation structure without claiming that structure proves authenticity', () => {
-    // Stories with no verse. Lohri's was withdrawn on 2026-12-22 (not in Gurbani as written), and the Ekadashi verses
-    // the same day (not found in the chapter credited). This list may only shrink.
+    // Stories with no verse: none was found in a passage somebody has read (Lohri's was withdrawn on 2026-12-22, the
+    // others on 2026-12-23, when the Ekadashi stories got verses from their own chapters). This list may only shrink.
     expect(FESTIVAL_STORIES.filter((story) => !story.shloka).map((story) => story.slug)).toEqual([
-      'Lohri', 'Vaikunta Ekadashi', 'Nirjala Ekadashi', 'Parivartini Ekadashi', 'Amalaki Ekadashi', 'Yogini Ekadashi',
-      'Utpanna Ekadashi', 'Saphala Ekadashi', 'Pausha Putrada Ekadashi', 'Jaya Ekadashi', 'Vijaya Ekadashi',
-      'Papmochani Ekadashi', 'Kamada Ekadashi', 'Varuthini Ekadashi', 'Mohini Ekadashi', 'Apara Ekadashi',
-      'Kamika Ekadashi', 'Shravana Putrada Ekadashi', 'Aja Ekadashi', 'Indira Ekadashi', 'Papankusha Ekadashi',
-      'Rama Ekadashi',
+      'Lohri',
+      'Sahibzade Shaheedi Diwas',
+      'Paryushana Parva begins',
+      'Jain New Year (Pratipada)',
+      'Jain Diwali (Mahavira Nirvana)',
+      'Kartik Purnima (Jain)',
+      'Vaikunta Ekadashi',
     ]);
     for (const story of FESTIVAL_STORIES) {
       if (!story.shloka) continue;
@@ -60,11 +62,31 @@ describe('festival story coverage and claim boundaries', () => {
       .map((story) => `${story.slug}: ${story.shloka!.source}`)
       .sort();
     expect(credited).toEqual([
-      // Read in the copy the card links to (docs/content-reviews/story-credit-check-2026-12-22.md, row 78).
+      // Each was opened at the chapter and verse named (docs/content-reviews/story-credit-check-2026-12-22.md).
+      'Aja Ekadashi: Padma Purāṇa, Uttara Khaṇḍa 56.14',
+      'Amalaki Ekadashi: Padma Purāṇa, Uttara Khaṇḍa 45.3',
+      'Apara Ekadashi: Padma Purāṇa, Uttara Khaṇḍa 50.19–20',
       'Devshayani Ekadashi: Padma Purāṇa, Uttara Khaṇḍa 64.15',
       'Devutthana Ekadashi: Śrī Veṅkaṭeśa Suprabhātam 2',
       'Ekadashi: Agni Purāṇa 187.2',
+      'Indira Ekadashi: Padma Purāṇa, Uttara Khaṇḍa 58.2',
+      'Jaya Ekadashi: Padma Purāṇa, Uttara Khaṇḍa 43.4',
+      'Kamada Ekadashi: Padma Purāṇa, Uttara Khaṇḍa 47.29',
+      'Kamika Ekadashi: Padma Purāṇa, Uttara Khaṇḍa 54.14',
+      'Mohini Ekadashi: Padma Purāṇa, Uttara Khaṇḍa 49.7',
+      'Nirjala Ekadashi: Padma Purāṇa, Uttara Khaṇḍa 51.61–62',
+      'Papankusha Ekadashi: Padma Purāṇa, Uttara Khaṇḍa 59.3',
+      'Papmochani Ekadashi: Padma Purāṇa, Uttara Khaṇḍa 46.40',
+      'Parivartini Ekadashi: Padma Purāṇa, Uttara Khaṇḍa 57.5 (the book calls this day Padma)',
+      'Pausha Putrada Ekadashi: Padma Purāṇa, Uttara Khaṇḍa 41.4',
+      'Rama Ekadashi: Padma Purāṇa, Uttara Khaṇḍa 60.53',
+      'Saphala Ekadashi: Padma Purāṇa, Uttara Khaṇḍa 40.48',
       'Shattila Ekadashi: Padma Purāṇa, Uttara Khaṇḍa 42.21–22',
+      'Shravana Putrada Ekadashi: Padma Purāṇa, Uttara Khaṇḍa 55.32',
+      'Utpanna Ekadashi: Padma Purāṇa, Uttara Khaṇḍa 38.104',
+      'Varuthini Ekadashi: Padma Purāṇa, Uttara Khaṇḍa 48.2',
+      'Vijaya Ekadashi: Padma Purāṇa, Uttara Khaṇḍa 44.4',
+      'Yogini Ekadashi: Padma Purāṇa, Uttara Khaṇḍa 52.4',
     ]);
   });
 });

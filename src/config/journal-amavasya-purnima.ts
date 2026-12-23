@@ -26,7 +26,7 @@ export const amavasyaPurnimaEssay: JournalEssay = {
   emblem: "/relics/siddhashila-moon.png",
   excerpt: "Do emotions really swing on full and new moon days? We look at what research has found, the ancestral gate of Amavasya, and the glory of Purnima.",
   keyTakeaways: [
-    "Chandrama Manaso Jatah: In the Rigveda's Purusha Sukta, the Moon is declared to be born from the cosmic mind. In Vedic psychology and astrology, Chandra rules Manas (the emotional, instinctual mind).",
+    "Chandrama Manaso Jatah: In the Rigveda's Purusha Sukta, the Moon is declared to be born from the cosmic mind. In Jyotisha, the Moon (Chandra) rules Manas, the feeling mind.",
     "Spring Tides: On both Amavasya (Sun-Moon conjunction at 0°) and Purnima (Sun-Moon opposition at 180°), gravitational forces align to produce maximum ocean tides (Spring Tides) -- a real, well-understood astronomical fact. What is not established: that this tiny gravitational difference has any measurable effect on human neurotransmitters or blood volume. The oldest and largest body of research on a 'lunar effect' on human behavior and mood found essentially no reliable correlation (see citations).",
     "Amavasya (The Inward Void): The complete absence of reflected sunlight draws the vital breath downward (Apana Vayu). It is the sacred domain of the ancestors (Pitruloka); celebratory social events are paused, while ancestral Tarpan and deep internal meditation flourish.",
     "Purnima (The Luminous Expansion): The full reflection of solar light draws the vital prana upward (Prana Vayu), expanding latent emotional states. It is the premier day for Sri Satyanarayan Puja, sacred river bathing, and devotional chanting.",

@@ -53,7 +53,7 @@ export const brahmaMuhurtaEssay: JournalEssay = {
       paragraphs: [
         "Ayurvedic and Dharmic texts treat Brahma Muhurta not only as a good moment for prayer, but as part of an ordinary healthy daily routine.",
         "In the Ashtanga Hridaya, the definitive Ayurvedic treatise compiled by Vagbhata, the chapter on daily regimen (Dinacharya) opens with an unambiguous verse: 'Brahme muhurte uttisthet svastho raksartham ayushah'—A healthy person, desiring to protect and preserve their lifespan, should rise during Brahma Muhurta. Notice that longevity (Ayush) and health (Svasthya) are the stated goals, even before ritual worship is mentioned.",
-        "The Manu Smriti (Chapter 4, Verse 92) reinforces this: 'Brahme muhurte budhyeta dharmarthau chanuchintayet'—Let him awaken in Brahma Muhurta and contemplate the principles of Dharma (righteous living) and Artha (purposeful livelihood), the bodily effort they cost, and the true meaning of the Veda. Many who keep the hour find that the mind, not yet touched by the day's worries, sees more clearly."
+        "The Manu Smriti (Chapter 4, Verse 92) reinforces this: 'Brahme muhurte budhyeta dharmarthau chanuchintayet'—Let him wake in Brahma Muhurta and think about Dharma (right living) and Artha (livelihood), the bodily effort they cost, and the true meaning of the Veda. Many who keep the hour find that the mind, not yet touched by the day's worries, sees more clearly."
       ],
       quote: {
         text: "ब्राह्मे मुहूर्ते उत्तिष्ठेत् स्वस्थो रक्षार्थमायुषः ।",
@@ -74,7 +74,7 @@ export const brahmaMuhurtaEssay: JournalEssay = {
       paragraphs: [
         "Because calculating the 14th Muhurta requires daily ephemeris tracking, latitude corrections, and seasonal solar horizon geometry, few individuals have the time to perform daily trigonometry before going to sleep.",
         "This is precisely why we built the automated Brahma Muhurta engine into the Shoonaya Sacred Calendar. By taking your exact device coordinates anywhere on Earth, the Shoonaya App dynamically calculates today's 14th Muhurta and provides a gentle, silent-wake chime at the exact commencement of your local Brahma Muhurta.",
-        "Instead of a fixed alarm that is right for only part of the year, the app follows your local sunrise, so you can move gently into japa, meditation, or quiet reading."
+        "A fixed alarm is right for only part of the year. The app follows your local sunrise instead, so you can start japa, meditation or quiet reading at the right time."
       ]
     }
   ],

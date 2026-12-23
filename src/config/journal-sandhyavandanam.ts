@@ -26,9 +26,9 @@ export const sandhyavandanamEssay: JournalEssay = {
   emblem: "/relics/shankha-conch.png",
   excerpt: "Why do the texts place Sandhyavandanam before every other daily rite? We explore the astronomy of the three junctions (Trisandhya), the Gayatri sequence, and the fifteen minutes that hold a day together.",
   keyTakeaways: [
-    "The Primary Vedic Injunction (Nitya Karma): In classical Dharmashastra, Sandhyavandanam is not an optional spiritual bonus; it is the non-negotiable daily foundation. The Garuda Purana (1.50.21–22) says that one who neglects it is unfit for every other rite, and Manu Smriti (4.94) says that the rishis gained long life, wisdom, fame and spiritual radiance through long Sandhya worship.",
+    "The Primary Vedic Injunction (Nitya Karma): In Dharmashastra, Sandhyavandanam is a daily duty, not an extra. The Garuda Purana (1.50.21–22) says that one who neglects it is unfit for every other rite. Manu Smriti (4.94) says that the rishis gained long life, wisdom, fame and spiritual radiance through long Sandhya worship.",
     "The Trisandhya Windows: The practice is anchored to the three astronomical transitions (Sandhis) of the solar day: Pratah Sandhya (commenced before sunrise while stars still twinkle), Madhyahna Sandhya (at exact solar noon zenith), and Sayam Sandhya (commenced before sunset and concluded as stars emerge).",
-    "The Fivefold Liturgical Architecture: The practice joins five actions: Achamana (ritual sipping of water), Pranayama (regulated breath), Marjana (sensory lustration), Surya Arghya (solar tribute), and Gayatri Japa (silent contemplation of the supreme light).",
+    "The Fivefold Liturgical Architecture: The practice joins five actions: Achamana (ritual sipping of water), Pranayama (regulated breath), Marjana (sprinkling water), Surya Arghya (water offered to the Sun), and Gayatri Japa (silent repetition of the Gayatri).",
     "The Silent Gayatri (Manasika): Manu Smriti (2.85) ranks silent, mental repetition highest, at a thousand times the worth of a ritual sacrifice.",
     "Universal Access for Modern Seekers: While classical orthodox initiation requires the sacred thread (Upanayana), the essential heart of Sandhyavandanam—sitting quietly at dawn and dusk, harmonizing the breath, and contemplating the divine solar light—is an eternal, universal science accessible to every human soul."
   ],
@@ -51,16 +51,17 @@ export const sandhyavandanamEssay: JournalEssay = {
         "3. Sayam Sandhya (The Dusk Junction): The transition where daylight dissolves into the nocturnal shadow. Evening Sandhya must be initiated while the solar disc is still partially visible above the western horizon and concluded as the first evening stars appear. This washes away the psychological residue and interpersonal friction accumulated during the working day, anchoring the mind in peace before sleep."
       ],
       quote: {
-        text: "Let him stand during the morning twilight repeating the sacred Gayatri until the sun appears; and in the evening, let him sit until the stars arise.",
-        source: "Manu Smriti, Chapter 2, Verse 101"
+        text: "Let him stand during the morning twilight, muttering the Savitri until the sun appears, but (let him recite it), seated, in the evening until the constellations can be seen distinctly.",
+        source: "Manu Smriti, Chapter 2, Verse 101",
+        context: "Translated by Georg Bühler. Savitri is the Gayatri mantra"
       }
     },
     {
       heading: "The Five Movements of the Sacred Liturgy",
       paragraphs: [
         "Far from being an empty ritual, Sandhyavandanam is a carefully ordered sequence:",
-        "1. Achamana & Pranayama: The ritual begins by sipping three tiny palmfuls of pure water consecrated with the divine names (Achyuta, Ananta, Govinda), followed by controlled rhythmic breath retention (Pranayama) using the Gayatri Mantra. The breath slows, and attention gathers around the mantra.",
-        "2. Marjana & Indriya Sparsha: Water is gently sprinkled over the crown of the head and the sensory apertures (eyes, ears, nostrils, arms, navel) while chanting the Rigvedic 'Apo Hishta' verses, which ask the waters for strength and well-being.",
+        "1. Achamana & Pranayama: It begins with three small sips of water, taken with the names Achyuta, Ananta and Govinda. Then comes Pranayama, slow and steady breathing with the Gayatri Mantra. The breath slows, and attention gathers around the mantra.",
+        "2. Marjana & Indriya Sparsha: Water is sprinkled on the head, eyes, ears, nose, arms and navel. The Rigvedic 'Apo Hishta' verses are chanted, which ask the waters for strength and well-being.",
         "3. Aghamarshana: The practitioner draws water into the right palm, visualizes the dark karmic residues and mental sins of the day leaving the body through the breath, and casts the water forcefully to the ground on the left, symbolically casting off psychic guilt.",
         "4. Surya Arghya: Three consecrated offerings of water are poured toward the sun, honoring the celestial life-giver and destroying the subtle forces of lethargy.",
         "5. Gayatri Japa & Upasthana: Seated in silent composure, the practitioner repeats the 24-syllable Gayatri Mantra—the crown jewel of the Vedas—either 108, 28, or 10 times. The practice culminates in Upasthana, standing tall to offer heartfelt salutations to the cardinal directions and the eternal cosmic guardians."

@@ -46,7 +46,7 @@ export const mahaShivaratri2027Essay: JournalEssay = {
         { label: "Haridwar Kumbh 2027", value: "Amrit Snan", note: "Har Ki Pauri, Haridwar" },
       ],
       paragraphs: [
-        "In 2027, Maha Shivaratri falls on Saturday, 6 March, uniting the great nocturnal vigil of Shiva with a confirmed Amrit Snan day at Haridwar Kumbh 2027. Under Nirnaya Sindhu rules, the festival is fixed on the night when Krishna Chaturdashi prevails during Nishita Kaal rather than at sunrise.",
+        "In 2027, Maha Shivaratri falls on Saturday, 6 March, uniting the great nocturnal vigil of Shiva with a confirmed Amrit Snan day at Haridwar Kumbh 2027. By the rule in the Dharmasindhu, the festival falls on the night when Krishna Chaturdashi prevails during Nishita Kaal rather than at sunrise.",
         "Nishita Kaal is the eighth of fifteen nocturnal muhurtas, centered at the exact midpoint between local sunset and sunrise. Because sunset and sunrise vary by latitude and longitude, check Shoonaya's Panchang for your city's exact midnight window.",
       ],
       quote: {
@@ -92,9 +92,9 @@ export const mahaShivaratri2027Essay: JournalEssay = {
         "Government of Uttarakhand, https://haridwarkumbh.uk.gov.in/snan-and-events (recorded in packages/dharma-rules/src/melas/mela-schedule.json, read 14 November 2026).",
     },
     {
-      text: "Shiva Purana & Nirnaya Sindhu",
+      text: "Shiva Purana & Dharmasindhu",
       reference:
-        "Shiva Purana, Vidyeshvara Samhita, Chapter 9; Kamalakara Bhatta, Nirnaya Sindhu, Pariccheda 2.",
+        "Shiva Purana, Vidyeshvara Samhita, Chapter 9; Kashinatha Upadhyaya, Dharmasindhu, Pariccheda 2 (Shivaratri).",
     },
   ],
   relatedSlugs: [

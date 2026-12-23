@@ -51,14 +51,14 @@ export const homeMandirVastuEssay: JournalEssay = {
       ],
       quote: {
         text: "The shrine of the gods should be in the north-east, and the kitchen in the south-east.",
-        source: "Varahamihira, Brihat Samhita (Vastu Vidya chapter)"
+        source: "Varahamihira, Brihat Samhita, Chapter 52 (Vastu Vidya), Verse 116"
       }
     },
     {
       heading: "The Geometry of the Altar: Height, Materials, and Murti Size",
       paragraphs: [
         "A frequent error in modern homes is purchasing a tiny wooden temple and placing it directly on the floor in a corner, or placing murtis on a towering shelf where they cannot be comfortably beheld.",
-        "In the Manasara Shilpa Shastra, the vertical axis of worship is defined by the human heart: When the practitioner is seated cross-legged (in Sukhasana or Padmasana) upon an asana, the lotus feet of the consecrated deities should sit level with the devotee's Anahata (heart) chakra. Looking slightly forward and down into the eyes of the deity is easier on the neck than craning upward, and helps the gaze and the mind stay still.",
+        "In the Manasara Shilpa Shastra, the vertical axis of worship is defined by the human heart: when you sit cross-legged on an asana, the feet of the deities should be about level with your heart. Looking slightly forward and down into the eyes of the deity is easier on the neck than craning upward, and helps the gaze and the mind stay still.",
         "Regarding materials: solid wood (such as teak, sheesham, or sandalwood), unpolished marble, or brass are optimal natural conductors of subtle prana. Synthetic resins, engineered particle boards with toxic adhesives, and plastic altars should be strictly avoided.",
         "Furthermore, the Shastras give a crucial injunction regarding murti dimensions: idols kept in a household shrine should not exceed the length of the span of one's hand (roughly 6 to 9 inches / 12 Angulas). Large murtis require continuous, uncompromising Agamic daily rituals (continuous Abhisheka, formal Naivedyam, wakefulness and sleep routines) which, if neglected by busy householders, incur spiritual fault. Small, loving murtis generate peaceful, gentle household blessings."
       ]

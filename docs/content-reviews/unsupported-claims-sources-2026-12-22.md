@@ -103,9 +103,38 @@ found and is removed.
 "Sources verified" is no longer sent to AI agents. The internal `sourcesVerified` flag is still true on every essay: it is the
 switch that lets an essay be published, not a finding.
 
-## Seen and not changed
+## Seen and not changed on 2026-12-22 (all three were taken up on 2026-12-23, section 7)
 
 - Rules in the essays' prose, and citations under them, credited to the Nirnayasindhu, Hari Bhakti Vilasa and others without
   the passage being read (for example Karwa Chauth under cloud).
 - Some unchanged quotes from well-known translations that were not compared word for word.
 - Verses in the non-Ekadashi festival stories that the story-credit check could not find.
+
+## 7. Second pass, 2026-12-23: rules, quotations and story verses
+
+Status: proposed, not reviewed by a pandit, or by a Sikh, Jain or Buddhist reader. Translations marked "Shoonaya's
+translation" are ours.
+
+**Rules credited to digests.** Read in the Dharmasindhu (Kashinatha Upadhyaya; a rough machine scan, so spellings were
+restored by hand): Parana within Dwadashi, after Harivasara, and on Trayodashi when no Dwadashi is left (Pariccheda 1);
+Pradosha as three muhurtas after sunset, later day when both or neither evening has Trayodashi (1); Sankashta Chaturthi at
+moonrise (1); Siddhivinayaka at midday, earlier day when both or neither has it (2); Janmashtami and Shivaratri at Nishita,
+the eighth muhurta of the night (2); the Chaturmasya vow (2); Ardhodaya, one new moon named Pausha or Magha (2); when Tulsi
+is not picked (3). The Nirnaya Sindhu and Hari Bhakti Vilasa 7, 8, 12, 13, 15 and 17 were not read, so rules are no longer
+credited to them. Not found anywhere: a rule for a clouded moon on Karwa Chauth, a 96-minute Pradosha, or a passage about
+devotees living abroad.
+
+**Quotations.** Compared word for word: Sujato (MN 44, MN 118, SN 56.11, Metta Sutta), Bühler (Manu 2.101), Müller
+(Dhammapada 183), Griffith, Besant (Gita 17.8). Six of these had been reworded and now carry the translator's words.
+Not compared, because the scan would not open: Jacobi, Acaranga I.4.1.1 (`mahavir-ahimsa`).
+
+**Quotations put back.** Of the 19 places emptied on 2026-12-22, 12 now carry a passage that was opened: Maitreya Upanishad
+2.1, Tattvartha Sutra 1.6, Gita 6.45, Surya Siddhanta 14.13, Dharmasindhu 1 (twice) and 2, Bhagavata 10.3.8, Narada Purana
+1.113.47, Ishana Samhita as quoted in the Shabdakalpadruma, Manu 3.278, Skanda Purana 2.4.9.74. The other seven stay empty:
+Rahu Kaal (two) and Bhaktamara because nothing was found, Makar Sankranti because the essay was replaced, and Brahma Muhurta,
+Home Mandir and the second Tithi place because the essay already prints the passage that would fit, or none was found.
+
+**Story verses.** 20 Ekadashi stories carry a verse from their own chapter of the Padma Purana. Fifteen other stories got a
+verse that was found; the rest had their credit or wording corrected. Seven carry none: Lohri, Sahibzade Shaheedi Diwas,
+Paryushana begins, Jain New Year, Jain Diwali, Kartik Purnima (Jain), Vaikunta Ekadashi. The Jagannath Ashtakam's third line
+is left out and marked, because the printed line was not in the hymn and no source for the right one would open.

@@ -26,10 +26,10 @@ export const ekadashiParanaEssay: JournalEssay = {
   emblem: "/relics/tulsi-leaf.png",
   excerpt: "Did you know that breaking your Ekadashi fast 10 minutes too early or during Harivasara goes against the rules of the vrat? We detail the exact astronomical rules of Parana and why diaspora calendars diverge.",
   keyTakeaways: [
-    "The Parana Mandate: According to Hari Bhakti Vilasa and Padma Purana, completing the Ekadashi fast (Parana) within the precise astronomical window on Dwadashi is equally important as the fast itself.",
+    "Why the ending matters: The Dharmasindhu says the fast must be broken within Dwadashi, the twelfth tithi. It calls letting Dwadashi pass a great fault.",
     "The Three Golden Rules: (1) Parana must occur after local civil sunrise; (2) It must occur while Dwadashi tithi is still active; (3) It must strictly avoid Harivasara (the first 25% of Dwadashi tithi).",
     "The Harivasara Prohibition: The Dharmasindhu says that the first quarter of Dwadashi, called Harivasara, must pass before the fast is broken.",
-    "The Dawn Dilemma (Kshaya and Vriddhi): The Dharmasindhu covers both cases. If no Dwadashi remains after sunrise, the fast is broken on Trayodashi. If Dwadashi runs past midday, most authorities it cites say to break the fast within the first three muhurtas of the morning.",
+    "The Dawn Dilemma (Kshaya and Vriddhi): The Dharmasindhu covers both cases. If no Dwadashi remains after sunrise, the fast is broken on Trayodashi. If Dwadashi runs past midday, many authorities say to break the fast within the first three muhurtas of the morning.",
     "Diaspora Calendar Divergence: Because tithis are astronomical angles relative to local horizon sunrise, the Ekadashi fasting day and Parana window in New York, London, or Sydney frequently fall on different civil dates than in India."
   ],
   sections: [
@@ -37,8 +37,8 @@ export const ekadashiParanaEssay: JournalEssay = {
       heading: "The Overlooked Climax: Why Parana Dictates the Vrat",
       paragraphs: [
         "In the spiritual life of a Vaishnava or devout Hindu, Ekadashi—the eleventh lunar day of each fortnight—is universally observed through fasting, prayer, and nocturnal wakefulness. Millions of devotees renounce grains, water, or cooked foods for twenty-four hours in devotion to Lord Vishnu.",
-        "Yet in the classical Shastras, the greatest spiritual jeopardy occurs not during the fast itself, but at the moment of its conclusion: Parana (the ritual breaking of the fast). The Hari Bhakti Vilasa, the definitive encyclopedic manual of Vaishnava rituals authored by Sanatana Goswami, devotes extensive chapters to the exacting conditions under which a fast may be concluded.",
-        "If a devotee observes the strictest Nirjala (waterless) fast on Ekadashi but breaks it fifteen minutes before sunrise on Dwadashi, or ten minutes after Dwadashi tithi terminates, the rule has been broken. The Dharmasindhu calls letting Dwadashi pass a great fault (Mahadosha), and says the fast is to be broken within it. Parana is not merely an ordinary breakfast; it is a precision astronomical ritual."
+        "The rules for ending the fast are as careful as the rules for keeping it. The ending is called Parana. The Dharmasindhu, a digest of ritual rules by Kashinatha Upadhyaya, sets out when it may be done.",
+        "Suppose someone keeps the strict Nirjala (waterless) fast. If they eat fifteen minutes before sunrise on Dwadashi, or ten minutes after Dwadashi ends, the rule has been broken. The Dharmasindhu calls letting Dwadashi pass a great fault (Mahadosha), and says the fast is to be broken within it. Parana is not merely an ordinary breakfast; it is a precision astronomical ritual."
       ]
     },
     {
@@ -47,17 +47,27 @@ export const ekadashiParanaEssay: JournalEssay = {
         "To break the fast correctly, the devotee must navigate the intersection of three distinct cosmic and terrestrial boundaries:",
         "1. Suryodaya (After Sunrise): Parana cannot occur during the darkness of the night preceding Dwadashi. It must occur strictly after the local astronomical sunrise has illuminated the Earth. Even if Dwadashi tithi is rapidly expiring at 5:30 AM, if the Sun has not breached the local horizon, one cannot eat.",
         "2. Dwadashi Vyapti (Within Dwadashi): The fast must be broken while the 12th lunar day (Dwadashi) is still reigning. If Dwadashi concludes and Trayodashi (the 13th tithi) begins, the Parana window has officially expired.",
-        "3. Harivasara Varjanam (Avoidance of Harivasara): This is the most frequently violated rule in modern households. Harivasara represents the first quarter (the first 25% or 15 Ghatikas) of Dwadashi tithi. In the Skanda Purana and Padma Purana, this initial quadrant of Dwadashi belongs mystically to Hari (Vishnu) and carries the energetic potency of Ekadashi. Breaking fast during Harivasara is considered tantamount to eating grains on Ekadashi itself."
+        "3. Harivasara Varjanam (Avoiding Harivasara): Harivasara is the first quarter of Dwadashi. The Dharmasindhu says that when Dwadashi is long, this quarter should pass before the fast is broken."
       ],
+      quote: {
+        text: "Because letting Dwadashi pass is a great fault, the fast should be broken within Dwadashi.",
+        source: "Dharmasindhu, Pariccheda 1",
+        context: "Shoonaya's translation from the Sanskrit"
+      },
     },
     {
       heading: "Navigating Irregular Astronomical Scenarios",
       paragraphs: [
-        "Because the lunar orbit is elliptical and planetary velocities vary continuously, tithis do not conform to tidy 24-hour civil schedules. This produces complex calendar edge-cases that classical authorities like the Nirnaya Sindhu and Dharma Sindhu systematically resolve:",
-        "Scenario A: Dwadashi Ends Before Sunrise (Tithi Kshaya). If Dwadashi tithi terminates at 4:30 AM and sunrise is at 6:15 AM, Dwadashi is already gone when the sun rises. The Shastric mandate is unequivocal: do not break the fast before sunrise. Wait until local sunrise occurs, perform morning oblations (Sandhyavandanam or morning puja), and break the fast immediately following sunrise.",
-        "Scenario B: Dwadashi Extends Across Two Days (Tithi Vriddhi). If Dwadashi is prolonged and covers the entire following day, the Parana window is long and relaxed, but must still take place within the first third of the day (Pratahkaala) after Harivasara has completely elapsed.",
+        "The Moon does not move at a steady speed, so tithis do not fit neatly into 24-hour days. This produces unusual cases. The Dharmasindhu gives an answer for most of them:",
+        "Scenario A: Dwadashi Ends Before Sunrise (Tithi Kshaya). If Dwadashi tithi terminates at 4:30 AM and sunrise is at 6:15 AM, Dwadashi is already gone when the sun rises. The Dharmasindhu says that when not even a moment of Dwadashi is left, the fast is broken on Trayodashi. In practice, wait for sunrise, do your morning prayers, and then eat.",
+        "Scenario B: Dwadashi Extends Across Two Days (Tithi Vriddhi). If Dwadashi covers the whole of the next day, there is plenty of time. The fast should still be broken in the first three muhurtas of the morning, once Harivasara has passed. The Dharmasindhu gives this as the view of many authorities, and notes that some choose the afternoon.",
         "Scenario C: Harivasara Overlaps Sunrise. If Dwadashi begins late and its first quadrant (Harivasara) lasts until 8:45 AM, the devotee must wait until 8:46 AM to break the fast, even though sunrise occurred at 6:30 AM."
       ],
+      quote: {
+        text: "When Dwadashi is long, the fast should be broken after its first quarter, called Harivasara, has passed.",
+        source: "Dharmasindhu, Pariccheda 1",
+        context: "Shoonaya's translation from the Sanskrit"
+      },
     },
     {
       heading: "Why Diaspora Ekadashi Dates Diverge from Indian Dates",
@@ -89,16 +99,12 @@ export const ekadashiParanaEssay: JournalEssay = {
   },
   citations: [
     {
-      text: "Rules governing Dwadashi Parana, Harivasara prohibition, and penalty of improper fast-breaking.",
-      reference: "Sanatana Goswami, Hari Bhakti Vilasa, Vilasa 12 and 13 (Ekadashi-Dwadashi Prakarana)."
+      text: "When to break the fast: within Dwadashi, after Harivasara, and what to do when no Dwadashi is left.",
+      reference: "Kashinatha Upadhyaya, Dharmasindhu, Pariccheda 1 (Ekadashi and Parana)."
     },
     {
       text: "Spiritual fruits and cosmic mechanics of Ekadashi fasting and Dwadashi Parana.",
       reference: "Padma Purana, Uttara Khanda, Chapters on Ekadashi Mahatmya."
-    },
-    {
-      text: "Resolution of irregular tithi boundaries (Kshaya, Vriddhi, and Arunodaya Viddha) across regional horizons.",
-      reference: "Kamalakara Bhatta, Nirnaya Sindhu, Pariccheda 2 (Kala Prakarana); Kasinatha Upadhyaya, Dharma Sindhu."
     },
     {
       text: "Positional astronomical determination of lunar-solar elongation and local civil sunrise.",

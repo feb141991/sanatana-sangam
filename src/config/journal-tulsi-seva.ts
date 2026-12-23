@@ -27,7 +27,7 @@ export const tulsiSevaEssay: JournalEssay = {
   excerpt: "Did you know that plucking Tulsi leaves on a Sunday or after dusk is considered a spiritual transgression? We explore the rules for picking Tulsi, and what research can and cannot say about it.",
   keyTakeaways: [
     "The Beloved of Vishnu (Haripriya): In Vaishnava and Pauranic theology, Tulsi (Ocimum sanctum) is not merely a botanical specimen; she is an exalted goddess (Vrinda Devi) whose presence transforms any domestic dwelling into a sanctified temple.",
-    "The Non-Plucking Days: The Padma Purana and Hari Bhakti Vilasa strictly forbid plucking Tulsi leaves on Sundays (Ravivara), Tuesdays (Bhaumavara), Ekadashi, Dwadashi, Sankranti days, and during solar or lunar eclipses.",
+    "The Non-Plucking Days: The Dharmasindhu lists days on which Tulsi is not picked, among them Sunday, Tuesday, Friday, Dwadashi and Sankranti. It also says not to pick at night or at the two twilights. Many families add Ekadashi and eclipses.",
     "The Nocturnal Sanctuary: Tulsi must never be touched or harvested after sunset (Sandhya) or in the dark. At dusk, the sacred plant enters a state of deep meditative communion with Lord Narayana.",
     "The Permission Prayer: Before harvesting leaves for deity worship, the practitioner must gently wash their hands and recite the sacred Shastric shloka requesting permission, plucking only mature leaves with the soft pads of the fingers without using fingernails or breaking branches.",
     "Documented Phytochemistry: Laboratory studies on Holy Basil's essential oil have measured antimicrobial and insect-repellent compounds, including eugenol, caryophyllene, and rosmarinic acid -- real, published findings about the extracted oil, distinct from any claim about a living plant purifying room air."
@@ -46,7 +46,7 @@ export const tulsiSevaEssay: JournalEssay = {
       paragraphs: [
         "In the Padma Purana (Uttara Khanda), the spiritual identity of Tulsi is revealed through the pastime of Vrinda Devi, whose unmatched purity and devotion earned the eternal covenant of Lord Vishnu.",
         "The Lord declared that He would never accept any cooked offering (Naivedyam or Bhog), no matter how opulent or rare, unless accompanied by a fresh Tulsi leaf: 'Without Tulsi, I do not accept gold, jewels, garments, or sweet foods; but with a single leaf of Tulsi offered in love, I become indebted to the devotee.'",
-        "Even when Shaligrama stones (the fossilized ammonite manifestations of Vishnu from the Gandaki River) are worshiped, Tulsi is their inseparable consort. A praise of Tulsi quoted in the Sanskrit dictionary Shabdakalpadruma says that the wind carrying her scent purifies the ten directions and every kind of living being."
+        "Tulsi is also offered with Shaligrama stones, the fossil ammonites from the Gandaki River that are worshipped as Vishnu. A praise of Tulsi quoted in the Sanskrit dictionary Shabdakalpadruma says that the wind carrying her scent purifies the ten directions and every kind of living being."
       ],
       quote: {
         text: "The house in which a grove of Tulsi stands, O King, is itself a place of pilgrimage; the servants of Yama do not come there.",
@@ -56,9 +56,9 @@ export const tulsiSevaEssay: JournalEssay = {
     {
       heading: "The Strict Shastric Prohibitions on Plucking",
       paragraphs: [
-        "Because Tulsi is revered as a sentient spiritual personality, harvesting her leaves is governed by strict etiquette codified by Sanatana Goswami in the Hari Bhakti Vilasa and Kamalakara Bhatta in the Nirnaya Sindhu.",
-        "Devotees must strictly observe the days on which plucking Tulsi is prohibited:",
-        "1. Sundays (Ravivara): Sunday belongs to the Sun (Surya); the Dharmasindhu lists it among the days on which Tulsi is not picked.\n2. Ekadashi & Dwadashi: Because Tulsi Devi herself observes the rigorous fast on Ekadashi in love for the Lord, and celebrates with Him on Dwadashi, disturbing her on these days is forbidden.\n3. Tuesdays and Fridays: The Dharmasindhu names both days.\n4. Sankranti and Eclipses: During solar transitions (Sankranti) and solar/lunar eclipses (Grahana), when the subtle atmosphere is agitated, the plant must remain untouched.\n5. Post-Sunset Darkness: Under no circumstances should Tulsi be plucked after the sun has set. The Dharmasindhu rules out night and twilight, and the verse it gives says that those who pick her at the forbidden times 'cut the head of Hari'.",
+        "Tulsi is honoured as a living goddess, so her leaves are picked with care. The Dharmasindhu gives rules for this, and families add their own.",
+        "These are the days on which Tulsi is commonly not picked:",
+        "1. Sundays (Ravivara): Sunday belongs to the Sun (Surya); the Dharmasindhu lists it among the days on which Tulsi is not picked.\n2. Ekadashi & Dwadashi: The Dharmasindhu names Dwadashi. Many Vaishnava families also leave her alone on Ekadashi, and say that Tulsi Devi keeps the fast herself.\n3. Tuesdays and Fridays: The Dharmasindhu names both days.\n4. Sankranti and Eclipses: During solar transitions (Sankranti) and solar/lunar eclipses (Grahana), when the subtle atmosphere is agitated, the plant must remain untouched.\n5. Post-Sunset Darkness: Under no circumstances should Tulsi be plucked after the sun has set. The Dharmasindhu rules out night and twilight, and the verse it gives says that those who pick her at the forbidden times 'cut the head of Hari'.",
         "What happens if Tulsi is required for an Ekadashi or Sunday offering? The customary answer is simple: pick the leaves the day before. Unlike ordinary flowers, Tulsi leaves are held not to become Basi (stale), so leaves picked earlier may still be offered."
       ]
     },
@@ -101,8 +101,8 @@ export const tulsiSevaEssay: JournalEssay = {
       reference: "Padma Purana, Uttara Khanda, Chapter 105, Verse 9."
     },
     {
-      text: "Strict prohibitions on plucking Tulsi on Sundays, Ekadashi, Dwadashi, and post-sunset hours.",
-      reference: "Sanatana Goswami, Hari Bhakti Vilasa, Vilasa 7 and 8; Skanda Purana, Vaishnava Khanda."
+      text: "Days and hours on which Tulsi is not picked.",
+      reference: "Kashinatha Upadhyaya, Dharmasindhu, Pariccheda 3 (when to pick Tulsi); Hari Bhakti Vilasa, Vilasa 2, Verse 172 (Dwadashi)."
     },
     {
       text: "The Sanskrit permission mantra for gathering Tulsi leaves for Vishnu puja.",
@@ -116,10 +116,6 @@ export const tulsiSevaEssay: JournalEssay = {
       text: "A review of 24 studies of Tulsi in people, which calls for further studies.",
       reference: "Jamshidi N, Cohen MM. The Clinical Efficacy and Safety of Tulsi in Humans: A Systematic Review of the Literature. Evidence-Based Complementary and Alternative Medicine. 2017;2017:9217567."
     },
-    {
-      text: "Days and hours on which Tulsi is not picked.",
-      reference: "Kashinatha Upadhyaya, Dharmasindhu."
-    }
   ],
   relatedSlugs: [
     "the-complete-ekadashi-parana-guide-shastric-rules-and-timing",

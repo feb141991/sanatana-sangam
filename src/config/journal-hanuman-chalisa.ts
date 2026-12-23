@@ -47,7 +47,7 @@ export const hanumanChalisaEssay: JournalEssay = {
         "In Sanskrit and Prakrit metric theory (Chhanda Shastra), the rhythm of poetic chanting is measured not in syllables, but in Matras (morae or units of acoustic duration). A short vowel (Laghu) equals one matra; a long vowel (Guru) equals two matras.",
         "The Hanuman Chalisa is composed in the classical Chaupai meter of Awadhi. Each Chaupai consists of four rhythmic feet (Padas), with each half-verse containing precisely sixteen Matras, culminating in a balanced rhyming couplet (Tuk).",
         "This sixteen-beat rhythm is not decorative: it makes the hymn easy to remember, easy to recite together, and steadying to say aloud. At an unhurried pace, it also tends to slow the breath.",
-        "Slow recitation has been studied. When 23 healthy adults said the rosary prayer or a yoga mantra at about six breaths a minute, their cardiovascular rhythms and the reflex that steadies blood pressure both strengthened (Bernardi et al., 2001). The Chalisa was not part of that study, and your own pace may differ. The tradition's own word for what the hymn gives is Abhaya, fearlessness."
+        "Slow recitation has been studied. When 23 healthy adults said the rosary prayer or a yoga mantra at about six breaths a minute, the slow rhythms of the heart and the reflex that steadies blood pressure both grew stronger (Bernardi et al., 2001). The Chalisa was not part of that study, and your own pace may differ. The tradition's own word for what the hymn gives is Abhaya, fearlessness."
       ],
       quote: {
         text: "Having cleansed the mirror of my heart with the dust of the holy Guru's lotus feet, I narrate the pure glory of Raghuvara, which bestows the four fruits of human existence.",
@@ -63,8 +63,9 @@ export const hanumanChalisaEssay: JournalEssay = {
         "Furthermore, because Hanuman is the son of the Wind God (Pavana-putra) and possesses absolute mastery over Prana, he effortlessly subdues Rahu—the planetary node of smoke, illusion, addiction, and panic. Where the name of Hanuman is chanted, Rahu's spectral illusions simply dissolve into thin air."
       ],
       quote: {
-        text: "Ghosts and evil spirits dare not approach the one who utters the name of Mahavira; all disease vanishes and all suffering is severed by the constant repetition of your sacred name.",
-        source: "Hanuman Chalisa, Chaupais 24 and 25"
+        text: "Ghosts and evil spirits do not come near when the name of Mahavira is spoken. Disease is destroyed and all pain is taken away by repeating the name of brave Hanuman without a break.",
+        source: "Hanuman Chalisa, Chaupais 24 and 25",
+        context: "Shoonaya's translation from the Awadhi. A statement of faith, not medical advice"
       }
     },
     {

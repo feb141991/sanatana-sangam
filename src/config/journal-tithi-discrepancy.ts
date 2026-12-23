@@ -31,7 +31,7 @@ export const tithiDiscrepancyEssay: JournalEssay = {
     "The Udaya Tithi Principle (Surya Siddhanta): A civil day assumes the spiritual character of the tithi touching the local horizon at the exact instant of solar sunrise (Surya Udaya).",
     "The Longitude Time-Lag: When a tithi begins at 8:30 AM IST, it is 10:00 PM the previous night in New York. New York's sunrise hours later encounters a completely different astronomical phase than India's sunrise.",
     "The Nocturnal Moonrise Exception: Vrats such as Karwa Chauth, Sankashti Chaturthi, and Janmashtami are governed by Chandrodaya Vyapini or Nishita Kaal, not sunrise. Following Indian calendar dates abroad risks breaking fast during the wrong lunar phase.",
-    "Canonical Shastric Authority: Both the Dharma Sindhu and Nirnaya Sindhu explicitly mandate calculating observances based on the local geographic horizon, establishing that ancestral home-country calendars are uncanonical when transplanted abroad."
+    "What the texts do and do not say: The digests tie a tithi to local events such as sunrise, midday and moonrise. We have not found a passage in them about devotees living abroad. Working from your own sunrise and moonrise applies the same rule where you live."
   ],
   sections: [
     {
@@ -39,7 +39,7 @@ export const tithiDiscrepancyEssay: JournalEssay = {
       paragraphs: [
         "Every year as the autumn festival season arrives, a familiar confusion sweeps through Indian diaspora households in New Jersey, London, Toronto, and the San Francisco Bay Area. A family receives WhatsApp messages from relatives in Mumbai celebrating Karwa Chauth or Ekadashi on a Thursday, while their local temple in Queens or Wembley announces the observance for Wednesday. Meanwhile, another regional temple twenty miles away announces Friday.",
         "To the modern layperson, this appears as an administrative failing, an ideological rift between priests, or an inability to agree on simple calendar math. Many devotees attempt to resolve the dispute by simply following the 'India date'—reasoning that Bharat is the sacred source of the tradition, and therefore Indian standard dates must take spiritual precedence.",
-        "However, classical Vedic positional astronomy (Siddhanta Jyotisha) and canonical Dharmic jurisprudence (Dharma Shastra) reveal the exact opposite: mechanically transplanting an Indian civil date to London or New York is not an act of traditional piety; it is an astronomical violation of the Shastras. Sacred time in Sanatan Dharma has never been pegged to a universal wall-clock or a central national timezone. It is an organic, local relationship between the observer's horizon, the solar dawn, and the lunar rays."
+        "However, both the astronomy and the ritual digests point the other way: the rules are tied to sunrise, midday and moonrise, and those come at different moments in London and New York. Sacred time in Sanatan Dharma has never been pegged to a universal wall-clock or a central national timezone. It is an organic, local relationship between the observer's horizon, the solar dawn, and the lunar rays."
       ]
     },
     {
@@ -58,17 +58,22 @@ export const tithiDiscrepancyEssay: JournalEssay = {
       heading: "The Shastric Mandate: Why Sunrise (Udaya Tithi) Governs the Day",
       paragraphs: [
         "If a tithi is instantaneous across the cosmos, why do festival dates diverge? The answer lies in the fundamental ancient rule: the Udaya Tithi (sunrise-prevailing tithi) principle.",
-        "According to the Nirnaya Sindhu and Dharma Sindhu, humans cannot observe rituals in fractions of hours disconnected from their daily waking rhythm. The Vedic civil day begins strictly at sunrise (Surya Udaya). The ritual identity of that entire day—whether it is dedicated to Vishnu for Ekadashi or Shiva for Pradosha—is determined by whichever tithi is actively prevailing on the eastern horizon at the moment the solar disc touches the horizon.",
+        "In the Hindu calendar the day begins at sunrise, and it usually takes its name from the tithi present at that moment. Ekadashi goes by this rule. Some observances look at another hour instead: Pradosh at evening, Shivaratri at midnight, Ganesh Chaturthi at midday.",
         "Consider this concrete example: Suppose the auspicious Ekadashi tithi begins at 08:30 AM Indian Standard Time (IST) on a Thursday. In India, sunrise occurred at 06:15 AM that morning. Because Dashami was still active at sunrise, Thursday in India is counted as Dashami; Ekadashi will prevail at sunrise on Friday, making Friday the fasting day in India.",
         "Now observe New York (EST), which is 9 hours and 30 minutes behind IST. When it was 08:30 AM Thursday in India, it was 11:00 PM Wednesday night in New York. Sunrise in New York does not occur until 07:00 AM Thursday morning (EST). By the time the Sun rises in New York, Ekadashi has already been active for eight hours! Therefore, sunrise in New York catches Ekadashi, making Thursday the correct canonical Ekadashi fast day in New York, while India fasts on Friday."
-      ]
+      ],
+      quote: {
+        text: "The tithi, the karana, marriage, shaving and all rites, and the times for vows, fasts and journeys, are taken from the lunar reckoning.",
+        source: "Surya Siddhanta, Chapter 14, Verse 13",
+        context: "Shoonaya's translation from the Sanskrit"
+      }
     },
     {
       heading: "The Nocturnal Fasts: Why Moonrise Governs Karwa Chauth and Sankashti",
       paragraphs: [
         "While daytime festivals (such as Rama Navami, Janmashtami, and Ekadashi) predominantly follow sunrise rules, nocturnal vrats introduce an additional layer of astronomical specificity. Fasts such as Karwa Chauth, Sankashti Chaturthi, and Ahoi Ashtami are governed by the principle of Chandrodaya Vyapini—the tithi that is active during local moonrise.",
         "On Karwa Chauth, married women fast throughout the day and break the fast only after offering Arghya to the rising Moon. The Shastras specify that the fourth lunar day (Krishna Paksha Chaturthi) must be present when the Moon rises above the observer's horizon.",
-        "Because the Moon's rising time changes by approximately 50 minutes each day and depends heavily on the observer's geographic latitude and longitude, the Moon in London or Chicago will rise at a completely different universal moment than in Delhi. If a diaspora devotee blindly adopts an Indian calendar date, the Chaturthi tithi may have already elapsed before the moon rises in North America, resulting in the fast being broken during Panchami—an explicit shastric flaw."
+        "The Moon rises about 50 minutes later each day, and the time also depends on where you are. So the Moon rises in London or Chicago at a very different moment than in Delhi. If you follow the Indian date in North America, Chaturthi may be over before your moon rises. The fast would then be broken during Panchami instead."
       ],
     },
     {
@@ -84,7 +89,7 @@ export const tithiDiscrepancyEssay: JournalEssay = {
     {
       heading: "A Canonical Protocol for Temple Committees and Diaspora Families",
       paragraphs: [
-        "To bring peace and clarity to diaspora congregations, Shoonaya suggests four canonical guidelines established by the classical acharyas for community leaders:",
+        "To bring peace and clarity to diaspora congregations, Shoonaya suggests four guidelines for community leaders:",
         "1. Never import a civil date from an Indian newspaper or calendar. Use a verified algorithmic ephemeris (such as the Swiss Ephemeris or Sangam Panchang Engine) configured to your specific temple coordinates.",
         "2. Distinguish Udaya-Vyapini from Pradosha and Chandrodaya observances. A morning puja follows local dawn; an evening puja follows local sunset; a moon sighting follows local moonrise.",
         "3. Publish the underlying calculation alongside the announcement. Transparently stating 'Sunrise: 06:44 AM EST, Tithi at Sunrise: Shukla Dashami until 09:12 AM' builds trust and dispels rumors of priestly discord.",
@@ -114,12 +119,8 @@ export const tithiDiscrepancyEssay: JournalEssay = {
       reference: "Ebenezer Burgess & William Dwight Whitney, Motilal Banarsidass Publishers, Delhi"
     },
     {
-      text: "Nirnaya Sindhu (Vratadhikara Section)",
-      reference: "Mahamahopadhyaya Shri Kamalakara Bhatta, Chowkhamba Sanskrit Series Office, Varanasi"
-    },
-    {
-      text: "Dharmasindhu (Tithi Nirnaya Section)",
-      reference: "Kashinatha Upadhyaya, Kashi Sanskrit Grantha Mala, Varanasi"
+      text: "Dharmasindhu (which hour decides the day for each observance)",
+      reference: "Kashinatha Upadhyaya, Dharmasindhu, Paricchedas 1 and 2"
     },
     {
       text: "The Indian Ephemeris and Nautical Almanac",

@@ -5595,7 +5595,7 @@ Tradition: Sanatan Dharma | Author: Shoonaya Editorial (Panchang & Muhurta Desk)
 ### Key Takeaways
 - Abhijit is the 8th of 15 equal diurnal Muhurtas between local sunrise and sunset (approximately 24 minutes before and after local solar noon).
 - Local solar noon shifts by longitude, timezone offset, and season, so Abhijit Muhurta rarely equals a fixed 11:36 AM–12:24 PM wall-clock window.
-- Tradition celebrates Abhijit Muhurta for neutralizing minor timing flaws. The Muhurta Chintamani lists it among the Muhurtas to avoid on Wednesdays (Budhavara / Saumya-vara).
+- By tradition, Abhijit Muhurta makes up for small faults in timing. The Muhurta Chintamani says to avoid it on Wednesdays.
 
 ### Practice Guidance: Observing Abhijit Muhurta Mindfully
 - Check your city's local Abhijit Muhurta window in Shoonaya's Panchang rather than relying on a fixed 12:00 PM clock estimate.
@@ -5606,7 +5606,6 @@ Tradition: Sanatan Dharma | Author: Shoonaya Editorial (Panchang & Muhurta Desk)
 ### Primary Scriptural & Archival Citations
 - Daivajna Rama (Rama Daivajna), Muhurta Chintamani, Vivaha Prakarana, Verse 54.: "Muhurta Chintamani: Abhijit among the Muhurtas avoided on Wednesday"
 - Surya Siddhanta & Siddhanta Shiromani (Bhaskaracharya II), Kala-mana sections.: "Division of Dinamaana (Daytime) into Fifteen Muhurtas"
-- Kashinatha Upadhyaya, Dharmasindhu; Kamalakara Bhatta, Nirnaya Sindhu.: "Dharmasindhu & Nirnaya Sindhu: Daily Muhurta and Sandhya Observance Rules"
 
 ## Aditya Hridayam: Valmiki Ramayana's Hymn of Inner Fortitude
 
@@ -5677,7 +5676,7 @@ Tradition: Sanatan Dharma | Author: Shoonaya Editorial (Panchang & Regional Trad
 
 ### Primary Scriptural & Archival Citations
 - Positional Astronomy Centre, India Meteorological Department; Council of Scientific and Industrial Research, Government of India (Amanta and Purnimanta conventions).: "Rashtriya Panchang & Report of the Calendar Reform Committee (1955)"
-- Kamalakara Bhatta, Nirnaya Sindhu; Kashinatha Upadhyaya, Dharmasindhu.: "Nirnaya Sindhu & Dharmasindhu: Masa-Nirnaya (Amanta vs Purnimanta Usage)"
+- Kashinatha Upadhyaya, Dharmasindhu, Pariccheda 2 (Ardhodaya).: "Dharmasindhu: one new moon named by both month systems (Pausha in one, Magha in the other)"
 - Translated by Rev. Ebenezer Burgess, Motilal Banarsidass Publishers.: "Surya Siddhanta: Lunar Months and Synodic Fortnights"
 
 ## Amavasya vs. Purnima: Navigating Ancestral Silence vs. Luminous Expansion
@@ -5689,7 +5688,7 @@ Tradition: Sanatan Dharma | Author: Shoonaya Editorial (Shoonaya editorial team)
 > The Two Poles of the Lunar Cycle, What Research Says About the Moon and the Mind, and the Observances of New and Full Moon Days.
 
 ### Key Takeaways
-- Chandrama Manaso Jatah: In the Rigveda's Purusha Sukta, the Moon is declared to be born from the cosmic mind. In Vedic psychology and astrology, Chandra rules Manas (the emotional, instinctual mind).
+- Chandrama Manaso Jatah: In the Rigveda's Purusha Sukta, the Moon is declared to be born from the cosmic mind. In Jyotisha, the Moon (Chandra) rules Manas, the feeling mind.
 - Spring Tides: On both Amavasya (Sun-Moon conjunction at 0°) and Purnima (Sun-Moon opposition at 180°), gravitational forces align to produce maximum ocean tides (Spring Tides) -- a real, well-understood astronomical fact. What is not established: that this tiny gravitational difference has any measurable effect on human neurotransmitters or blood volume. The oldest and largest body of research on a 'lunar effect' on human behavior and mood found essentially no reliable correlation (see citations).
 - Amavasya (The Inward Void): The complete absence of reflected sunlight draws the vital breath downward (Apana Vayu). It is the sacred domain of the ancestors (Pitruloka); celebratory social events are paused, while ancestral Tarpan and deep internal meditation flourish.
 - Purnima (The Luminous Expansion): The full reflection of solar light draws the vital prana upward (Prana Vayu), expanding latent emotional states. It is the premier day for Sri Satyanarayan Puja, sacred river bathing, and devotional chanting.
@@ -5898,7 +5897,7 @@ Tradition: Sanatan Dharma | Author: Shoonaya Editorial (Panchang & Vrata Desk)
 ### Primary Scriptural & Archival Citations
 - Published dates for Devshayani Ekadashi (14 Jul), Guru Purnima (18 Jul), and Devutthana Ekadashi (10 Nov 2027) (read 28 November 2026).: "Shoonaya 2027 Verified Observance Register (observance_occurrences)"
 - Padma Purana, Uttara Khanda (Devashayani Ekadashi narrative); Skanda Purana, Chaturmasya Mahatmya.: "Padma Purana & Skanda Purana (Chaturmasya Mahatmya)"
-- Kasinatha Upadhyaya, Dharma Sindhu, Chaturmasya Prakarana.: "Dharma Sindhu (Chaturmasya Vrata Rules)"
+- Kashinatha Upadhyaya, Dharmasindhu, Pariccheda 2.: "Dharmasindhu (when the Chaturmasya vow is taken)"
 - Classical teaching on moderation in diet, action, and rest.: "Bhagavad Gita, Chapter 6, Verse 17"
 
 ## Chhath Puja: Four Days of Surya Arghya, Tapasya, and Chhathi Maiya
@@ -5963,7 +5962,7 @@ Tradition: Sanatan Dharma | Author: Shoonaya Editorial (Shoonaya editorial team)
 ### Key Takeaways
 - The Food-Mind Continuum: In the Chandogya Upanishad, Sage Uddalaka teaches that food is not merely calories or fuel: the coarsest part becomes waste, the middle part becomes physical flesh, but the subtlest, energetic essence of food becomes the human mind (Manas).
 - The Three Gunas of Food: The Bhagavad Gita (17.7–10) sorts food by the kind of person who is drawn to it: Sattvic (juicy, rich, lasting and pleasing to the heart, said to increase life, vitality, strength, health, happiness and delight), Rajasic (too bitter, sour, salty, hot, pungent, dry or burning, said to bring pain, grief and illness), and Tamasic (stale, tasteless, foul-smelling, left over and impure).
-- Langhana Param Aushadham: 'In fever and in diarrhoea, fasting is the supreme medicine' is a saying of Ayurveda quoted in the Mitakshara (on Yajnavalkya Smriti 3.219). The Charaka Samhita counts fasting (Upavasa) among the ten ways of Langhana, the therapy that brings lightness to the body, and prescribes it for particular illnesses, not as a cure for everything.
+- Langhana Param Aushadham: 'In fever and in diarrhoea, fasting is the supreme medicine' is a saying of Ayurveda quoted in the Mitakshara (on Yajnavalkya Smriti 3.219). The Charaka Samhita counts fasting (Upavasa) among the ten ways of Langhana, the therapy that makes the body light. It is for particular illnesses, not a cure for everything.
 - The Tiers of Fasting (Vrata): Traditional practice distinguishes three intensities of fasting, chosen by what a person's health allows: Nirjala (complete waterless fasting for deep spiritual austerity), Jalahar (no solid food, only water, herbal infusions or coconut water), and Phalahar (seasonal fruits, dairy, and ancient pseudograins like buckwheat and amaranth for daily householder functionality).
 - Spiritual Fasting vs. Neurotic Starvation: In Sanatan Dharma, fasting (Upavasa) literally means 'dwelling close to the Divine.' It is undertaken with an attitude of joyous self-mastery and prayer, never out of body-shaming, self-hatred, or fanatical asceticism.
 
@@ -6004,7 +6003,7 @@ Tradition: Sanatan Dharma | Author: Shoonaya Editorial (Shoonaya editorial team)
 - Bahi Khata / Ledger Puja: Place your account books, laptops, pens, and investment ledgers before the altar, inscribing the sacred mantra 'Shubh Labh' and 'Sri' with vermilion paste to bless the coming economic year.
 
 ### Primary Scriptural & Archival Citations
-- Kamalakara Bhatta, Nirnaya Sindhu, Pariccheda 2 (Kartika Amavasya Prakarana).: "The requirement of Sthira Lagna (Taurus) for permanent wealth invocation on Deepavali."
+- Skanda Purana, Vaishnava Khanda, Kartikamasa Mahatmya, Chapter 9.: "Lakshmi worshipped at Pradosha on the new moon of Diwali."
 - Sage Parashara, Brihat Parashara Hora Shastra, Chapter 4 (Rashi Svarupa).: "Astrological characteristics of Movable, Fixed, and Dual signs in horary and electional astrology."
 - Srimad Bhagavatam, Canto 8, Chapter 8; Vishnu Purana, Book 1, Chapter 9.: "Appearance of Lord Dhanvantari with the vessel of divine nectar during Dhanatrayodashi."
 - Skanda Purana, Vaishnava Khanda, Kartika Mahatmya; Vratraj.: "The Yamadeepdaan ritual facing south to avert untimely death (Apamrityu)."
@@ -6134,9 +6133,9 @@ Tradition: Sanatan Dharma | Author: Shoonaya Editorial (Shoonaya editorial team)
 
 ### Key Takeaways
 - The Madhyahna Kaal Mandate: Unlike most Vedic deities whose worship is conducted at dawn or twilight, Lord Ganesha was manifested by Mother Parvati at the exact noon hour. His Prana Pratishtha must be conducted during Madhyahna Kaal (the middle one-third of the daylight span).
-- Madhyahna Vyapini Rule: Under the Nirnaya Sindhu and Dharma Sindhu, Ganesh Chaturthi is observed on the civil day when Bhadrapada Shukla Chaturthi tithi prevails during solar midday, not merely at sunrise.
+- Madhyahna Vyapini Rule: By the rule in the Dharmasindhu, Ganesh Chaturthi is kept on the day when Bhadrapada Shukla Chaturthi is present at midday, not just at sunrise.
 - The Chandra Darshan Taboo: Viewing the moon on the night of Bhadrapada Shukla Chaturthi is avoided. The Dharmasindhu says that it brings the fault of false accusation (Mithya Kalank).
-- The Syamantaka Precedent: The Srimad Bhagavatam (Canto 10, Chapter 56) tells how even Bhagavan Sri Krishna was falsely accused over the Syamantaka jewel. Popular tradition adds that he had seen the reflection of the Chaturthi moon in a bowl of milk.
+- The Syamantaka Precedent: The Srimad Bhagavatam (Canto 10, Chapter 56) tells how even Sri Krishna was wrongly blamed over the Syamantaka jewel. Popular tradition adds that he had seen the reflection of the Chaturthi moon in a bowl of milk.
 - The Remedy: If the moon is sighted by accident, the Dharmasindhu gives a verse to recite, 'Simhah prasenam avadhit…'. Many families also read the story of the Syamantaka jewel (Srimad Bhagavatam, Canto 10, Chapter 56).
 - Ecological Shastra: The Dharmasindhu calls for an image made of clay or the like. A clay idol dissolves back into the water upon Visarjan (immersion), Prithvi resolving into Jala.
 
@@ -6148,7 +6147,7 @@ Tradition: Sanatan Dharma | Author: Shoonaya Editorial (Shoonaya editorial team)
 - Avoid Moon Sighting at Night: Keep window blinds drawn during evening moonrise; if accidentally sighted, immediately recite the sacred Syamantaka mantra three times with a contrite and humble heart.
 
 ### Primary Scriptural & Archival Citations
-- Kamalakara Bhatta, Nirnaya Sindhu, Pariccheda 2.: "The requirement of Madhyahna Kaal for Ganesha Prana Pratishtha and tithi vyapti rules."
+- Kashinatha Upadhyaya, Dharmasindhu, Pariccheda 2 (Bhadrapada).: "The Siddhivinayaka vow is kept on the day whose midday Chaturthi covers."
 - Brahma Vaivarta Purana, Ganesha Khanda; Mudgala Purana.: "The curse of Chandra Darshan on Bhadrapada Shukla Chaturthi and the legend of Chandra's vanity."
 - Srimad Bhagavatam, Canto 10, Chapter 56; Vishnu Purana, Book 4, Chapter 13.: "Sri Krishna's entanglement with the Syamantaka jewel and the redemption from false accusation."
 - Kashinatha Upadhyaya, Dharmasindhu, Pariccheda 2 (Ganesha Chaturthi).: "An image of clay or the like, worship with 21 blades of Durva, and the verse recited after sighting the moon."
@@ -6365,7 +6364,7 @@ Tradition: Sanatan Dharma | Author: Shoonaya Editorial (Shoonaya editorial team)
 - Topocentric Moonrise vs. Geocentric Tables: The Moon's proximity to Earth creates substantial parallax. Local elevation, horizon obstruction, and atmospheric refraction can alter visible moonrise by 10 to 18 minutes compared to flat-earth calculations.
 - The Diaspora Timezone Divide: Because Chaturthi begins and terminates at an instantaneous universal cosmic time, the lunar rise in London or San Francisco may encounter a completely different tithi phase than sunrise in India.
 - The Sargi Window: Pre-dawn nourishment must be concluded strictly prior to local Brahma Muhurta and astronomical dawn (Usha Kaal), not arbitrarily at 5:00 AM.
-- Canonical Resolution for Overcast Skies: If heavy fog, smog, or cloud cover obscures the lunar disc, the Nirnaya Sindhu explicitly provides a canonical procedure: calculate the astronomical moonrise time, perform Arghya facing the eastern celestial quadrant, and conclude the vrata.
+- When Clouds Hide the Moon: Many families wait until the calculated moonrise time for their city has passed, then offer Arghya toward the moon. We have not found this in a classical text. It is family custom.
 
 ### Practice Guidance: The 5-Step Classical Karwa Chauth Observance
 - Sargi (Pre-Dawn Nourishment): Partake of your blessed Sargi meal prepared by elders strictly before local Brahma Muhurta commences (at least 90 minutes before local sunrise).
@@ -6375,7 +6374,7 @@ Tradition: Sanatan Dharma | Author: Shoonaya Editorial (Shoonaya editorial team)
 - Chandrodaya Arghya & Fast Conclusion: At the verified local moonrise time, view the Moon through the sieve, offer three libations of water (Arghya) while reciting 'Om Somaya Namaha', view your spouse through the sieve, accept water and sweets from their hands, and touch the feet of family elders for blessings.
 
 ### Primary Scriptural & Archival Citations
-- Kamalakara Bhatta, Nirnaya Sindhu, Pariccheda 2 (Kartika Krishna Chaturthi Nirnaya).: "Chandrodaya Vyapini requirement for Karwa Chauth and resolution of conflicting tithi overlap."
+- Kashinatha Upadhyaya, Dharmasindhu, Pariccheda 1 (Sankashta Chaturthi); Narada Purana, Part 1, Chapter 113, Verses 43–49.: "The dark-half fourth tithi taken at moonrise, and the karaka vow of Kartika."
 - Surya Siddhanta, Spashtadhikara and Chandragrahana Adhikara.: "Topocentric lunar horizon transit algorithms, parallax correction, and atmospheric refraction geometry."
 - Skanda Purana, Nagarakhanda.: "Pauranic origins of Karwa Chauth, Queen Veeravati's tapasya, and the protection of marital dharma."
 
@@ -6554,7 +6553,7 @@ Tradition: Sanatan Dharma | Author: Shoonaya Editorial (Festival & Muhurta Desk)
 ### Primary Scriptural & Archival Citations
 - Maha Shivaratri 2027 published date (Saturday, 6 March 2027, read 28 November 2026).: "Shoonaya 2027 Verified Observance Register (observance_occurrences)"
 - Government of Uttarakhand, https://haridwarkumbh.uk.gov.in/snan-and-events (recorded in packages/dharma-rules/src/melas/mela-schedule.json, read 14 November 2026).: "Haridwar Kumbh 2027 Official Bathing Schedule"
-- Shiva Purana, Vidyeshvara Samhita, Chapter 9; Kamalakara Bhatta, Nirnaya Sindhu, Pariccheda 2.: "Shiva Purana & Nirnaya Sindhu"
+- Shiva Purana, Vidyeshvara Samhita, Chapter 9; Kashinatha Upadhyaya, Dharmasindhu, Pariccheda 2 (Shivaratri).: "Shiva Purana & Dharmasindhu"
 
 ## Maha Shivratri: The Sacred Science of Nishita Kaal & the Four-Pahar Nocturnal Geometry
 
@@ -6580,7 +6579,7 @@ Tradition: Sanatan Dharma | Author: Shoonaya Editorial (Shoonaya editorial team)
 
 ### Primary Scriptural & Archival Citations
 - Shiva Purana, Vidyeshvara Samhita, Chapter 9; Koti Rudra Samhita, Chapter 37.: "Lingodbhava appearance at midnight and the covenant of Phalguna Krishna Chaturdashi."
-- Kamalakara Bhatta, Nirnaya Sindhu, Pariccheda 2 (Maha Shivratri Nirnaya).: "Nishita Kaal mathematical definition and calendar selection rules based on nocturnal Chaturdashi vyapti."
+- Kashinatha Upadhyaya, Dharmasindhu, Pariccheda 2 (Shivaratri).: "Nishita Kaal mathematical definition and calendar selection rules based on nocturnal Chaturdashi vyapti."
 - Linga Purana, Purva Bhaga, Chapter 85 (Shivaratri Vrata Mahatmya).: "The four nocturnal watches (Prahars) and the specific Panchamrita oblations prescribed for each."
 - Bilvashtakam, Padma Purana and Skanda Purana.: "The metaphysical and energetic symbolism of the trifoliate Bilva leaf."
 
@@ -6638,7 +6637,7 @@ Tradition: Sanatan Dharma | Author: Shoonaya Editorial (Shoonaya editorial team)
 
 ### Primary Scriptural & Archival Citations
 - Shiva Purana, Vidyeshvara Samhita, Chapter 25 (Rudraksha Mahatmya).: "The liturgical virtues and rules of Rudraksha beads in Shaiva sadhana."
-- Sanatana Goswami, Hari Bhakti Vilasa, Vilasa 17 (Japa Prakarana); Brihatkalottara (on not crossing the Meru).: "The rules governing Tulsi malas, non-crossing of the Meru bead, and finger postures."
+- Brihatkalottara (on not crossing the Meru).: "On not crossing the Meru bead."
 - Manu Smriti, Adhyaya 2, Verses 85–87.: "The three acoustic tiers of Japa: Vachika, Upamshu, and Manasika."
 - Bernardi L, Sleight P, Bandinelli G, et al. Effect of rosary prayer and yoga mantras on autonomic cardiovascular rhythms: comparative study. BMJ. 2001;323(7327):1446-1449.: "Reciting a rhythmic mantra or prayer slows breathing to about six breaths per minute and measurably increases heart-rate variability and baroreflex sensitivity (a real, specific finding -- not a claim about Rudraksha itself)."
 
@@ -7016,7 +7015,7 @@ Tradition: Sanatan Dharma | Author: Shoonaya Editorial (Shoonaya editorial team)
 
 ### Key Takeaways
 - The Astronomical Gateway: Pitru Paksha (the Fortnight of the Ancestors) occurs when the Sun transits into the sidereal constellation of Kanya (Virgo) during the dark half of Ashvina. The Dharmasindhu says that at this time Yama releases the ancestors, who go to their descendants.
-- The Kutapa Kaal Mandate: Ancestral Shradh must never be performed at dawn, dusk, or night. It must take place strictly during Kutapa Kaal (the 8th Muhurta of the day, roughly 11:36 AM to 12:24 PM) and Rohina Kaal, the part of the day the tradition sets aside for the ancestors.
+- The Kutapa Kaal Mandate: Shradh is not done at dawn, dusk or night. It is done in Kutapa Kaal, the 8th Muhurta of the day (roughly 11:36 AM to 12:24 PM), and Rohina Kaal, which follows it.
 - The Triad of Oblation (Water, Sesame, Kusha): Pure water acts as the vibrational carrier wave; black sesame seeds (Kala Til), ruled by Yama and Saturn, satisfy the subtle etheric hunger of departed souls; and Kusha grass (Pavitram) worn on the ring finger shields the practitioner's vital prana from psychic drainage.
 - The Pancha Bali (Five Sacrificial Shares): Before concluding the Shradh meal, portions must be offered to five living representatives of cosmic ecology: the cow (Gau), the dog (Shvan), the crow (Kaka—the traditional messenger between worlds), the devas, and the ants (Pipilika).
 - Sarvapitri Amavasya: The final new moon day of the fortnight serves as a universal clearinghouse for all departed souls whose death dates are unknown, forgotten, or lost to history.
@@ -7030,7 +7029,7 @@ Tradition: Sanatan Dharma | Author: Shoonaya Editorial (Shoonaya editorial team)
 
 ### Primary Scriptural & Archival Citations
 - Brahmanda and Markandeya Puranas, quoted in Kamalakara Bhatta, Nirnaya Sindhu (Mahalaya).: "The metaphysical mechanics of Pitru Paksha during the Sun's transit in Kanya Rashi."
-- Manu Smriti, Adhyaya 3, Verses 234–235 and 280; Kamalakara Bhatta, Nirnaya Sindhu, Pariccheda 3.: "The mandatory timing of Kutapa Kaal and the prohibition of morning and evening Shradh."
+- Manu Smriti, Adhyaya 3, Verses 234–235, 278 and 280.: "The mandatory timing of Kutapa Kaal and the prohibition of morning and evening Shradh."
 - Matsya Purana, Chapters 16–22; Vishnu Purana, Book 3, Chapter 15.: "The subtle functions of black sesame seeds (Kala Til), Kusha grass, and water oblations."
 - Kasinatha Upadhyaya, Dharma Sindhu, Mahalaya Shradha Prakarana.: "The Pancha Bali protocol and universal satiation on Sarvapitri / Mahalaya Amavasya."
 
@@ -7080,7 +7079,7 @@ Tradition: Sanatan Dharma | Author: Shoonaya Editorial (Panchang & Vrata Desk)
 
 ### Primary Scriptural & Archival Citations
 - 21 verified Pradosh Vrat dates published for 2027 (read 28 November 2026).: "Shoonaya 2027 Verified Observance Register (observance_occurrences)"
-- Skanda Purana, Brahma Khanda, Brahmottara Khanda, Chapter 6; Kamalakara Bhatta, Nirnaya Sindhu, Pariccheda 2.: "Skanda Purana & Nirnaya Sindhu (Pradosha Kaal Definition)"
+- Skanda Purana, Brahma Khanda, Brahmottara Khanda, Chapter 6; Kashinatha Upadhyaya, Dharmasindhu, Pariccheda 1 (Trayodashi).: "Skanda Purana & Dharmasindhu (what Pradosha is)"
 - Vishvanatha Daivajna, Vratraj, Pradosha Vrata Vidhi Prakarana.: "Vratraj (Weekday Pradosha Classifications)"
 
 ## Pradosh Vrat: The Sacred Twilight Window for Dissolving Accumulated Karma
@@ -7092,7 +7091,7 @@ Tradition: Sanatan Dharma | Author: Shoonaya Editorial (Shoonaya editorial team)
 > What the Sandhya Kaal on Trayodashi Is, What Each Weekday's Pradosham Is Kept For, and Shiva's Cosmic Dance.
 
 ### Key Takeaways
-- The Exact Pradosh Window: In classical Jyotisha and the Skanda Purana, Pradosha is not the entire day; it is strictly the Sandhya Kaal (twilight) spanning 2 Ghatikas (roughly 48 minutes) before sunset to 2 Ghatikas after sunset—a total 96-minute energetic envelope.
+- The Pradosh Window: The Skanda Purana calls the evening of the thirteenth tithi Pradosha. Shoonaya marks it as 48 minutes before sunset to 48 minutes after. The Dharmasindhu counts it differently: three muhurtas (about 2 hours 24 minutes) after sunset.
 - The Trayodashi Alignment: Pradosh Vrat occurs twice each lunar month, on the 13th tithi (Trayodashi) of both the waxing (Shukla) and waning (Krishna) fortnights. If Trayodashi prevails during sunset, that civil day is designated for Pradosh Puja.
 - The Weekday Planetary Archetypes: Each weekday imparts a distinct planetary remedy to the Pradosham. Shani Pradosham (Saturday) is venerated as the supreme remedy for Saturnine distress, chronic debt, and past-life karma, while Bhauma Pradosham (Tuesday) dissolves debts and litigation.
 - The Ananda Tandava Dance: Classical Puranas record that during this precise twilight gate, Lord Shiva performs the ecstatic dance of cosmic bliss (Ananda Tandava) on Mount Kailash while all Devas and Rishis play instruments, neutralizing the world's accumulated negativity.
@@ -7106,7 +7105,7 @@ Tradition: Sanatan Dharma | Author: Shoonaya Editorial (Shoonaya editorial team)
 - Deepa Daan & Light Prasada: Light a pure ghee or sesame oil diya, perform the evening camphor Aarti, distribute sacred prasada, and conclude your fast with light Sattvic food.
 
 ### Primary Scriptural & Archival Citations
-- Skanda Purana, Brahma Khanda, Brahmottara Khanda, Chapter 6; Kamalakara Bhatta, Nirnaya Sindhu, Pariccheda 2.: "Definition of the 2-Ghatika pre- and post-sunset Sandhya window for Pradosha."
+- Skanda Purana, Brahma Khanda, Brahmottara Khanda, Chapter 6; Kashinatha Upadhyaya, Dharmasindhu, Pariccheda 1 (Trayodashi).: "Pradosha as the evening of the thirteenth tithi, and which day to keep."
 - Shiva Purana, Rudra Samhita; Suta Samhita, Pradosha Mahatmya.: "The celestial Ananda Tandava dance on Mount Kailash during Trayodashi dusk."
 - Kamika Agama, Purva Bhaga, Pradosha Vidhi Patala.: "The symbolism and liturgy of Nandi worship during Pradosh Kaal."
 
@@ -7192,9 +7191,9 @@ Tradition: Sanatan Dharma | Author: Shoonaya Editorial (Shoonaya editorial team)
 > Why the Three Daily Junctions of Light (Dawn, Noon, Dusk) Are Kept with Water, Breath, and Gayatri Japa.
 
 ### Key Takeaways
-- The Primary Vedic Injunction (Nitya Karma): In classical Dharmashastra, Sandhyavandanam is not an optional spiritual bonus; it is the non-negotiable daily foundation. The Garuda Purana (1.50.21–22) says that one who neglects it is unfit for every other rite, and Manu Smriti (4.94) says that the rishis gained long life, wisdom, fame and spiritual radiance through long Sandhya worship.
+- The Primary Vedic Injunction (Nitya Karma): In Dharmashastra, Sandhyavandanam is a daily duty, not an extra. The Garuda Purana (1.50.21–22) says that one who neglects it is unfit for every other rite. Manu Smriti (4.94) says that the rishis gained long life, wisdom, fame and spiritual radiance through long Sandhya worship.
 - The Trisandhya Windows: The practice is anchored to the three astronomical transitions (Sandhis) of the solar day: Pratah Sandhya (commenced before sunrise while stars still twinkle), Madhyahna Sandhya (at exact solar noon zenith), and Sayam Sandhya (commenced before sunset and concluded as stars emerge).
-- The Fivefold Liturgical Architecture: The practice joins five actions: Achamana (ritual sipping of water), Pranayama (regulated breath), Marjana (sensory lustration), Surya Arghya (solar tribute), and Gayatri Japa (silent contemplation of the supreme light).
+- The Fivefold Liturgical Architecture: The practice joins five actions: Achamana (ritual sipping of water), Pranayama (regulated breath), Marjana (sprinkling water), Surya Arghya (water offered to the Sun), and Gayatri Japa (silent repetition of the Gayatri).
 - The Silent Gayatri (Manasika): Manu Smriti (2.85) ranks silent, mental repetition highest, at a thousand times the worth of a ritual sacrifice.
 - Universal Access for Modern Seekers: While classical orthodox initiation requires the sacred thread (Upanayana), the essential heart of Sandhyavandanam—sitting quietly at dawn and dusk, harmonizing the breath, and contemplating the divine solar light—is an eternal, universal science accessible to every human soul.
 
@@ -7255,8 +7254,7 @@ Tradition: Sanatan Dharma | Author: Shoonaya Editorial (Vedic Liturgy & Traditio
 
 ### Primary Scriptural & Archival Citations
 - Shukla Yajurveda (Vajasaneyi Madhyandina Samhita), Adhyaya 34, Verses 1–6.: "Shiva Sankalpa Sukta (Mantras 1–6)"
-- Kashinatha Upadhyaya, Dharmasindhu, Pariccheda 1–2, Kashi Sanskrit Series.: "Dharmasindhu: Sankalpa Vidhi & Desha-Kala Kirtanam"
-- Mahamahopadhyaya Kamalakara Bhatta, Nirnaya Sindhu, Chowkhamba Sanskrit Series.: "Nirnaya Sindhu: Vrata and Puja Sankalpa Guidelines"
+- Kashinatha Upadhyaya, Dharmasindhu, Paricchedas 1 and 2.: "Dharmasindhu: naming the place and time in the Sankalpa"
 
 ## Sapta Nadi: Why India's Seven Sacred Rivers Are Invoked Daily
 
@@ -7432,7 +7430,7 @@ Tradition: Sanatan Dharma | Author: Shoonaya Editorial (Shoonaya editorial team)
 > Why the Appearance of the Supreme Lord Frequently Spans Two Consecutive Dates, the Midnight Nishita Kaal Alignment, and the Rare Glory of Jayanti Yoga.
 
 ### Key Takeaways
-- The Dual Calendar Reality: Janmashtami regularly spans two consecutive civil days because the Smarta tradition (governed by general Vedic Smriti) and the Vaishnava tradition (governed by Sampradaya Agamas like Hari Bhakti Vilasa) apply fundamentally different astronomical criteria.
+- The Dual Calendar Reality: Janmashtami often falls on two days in a row, because two traditions use different rules. Smartas follow digests such as the Dharmasindhu. Vaishnavas follow the manuals of their own sampradaya.
 - The Smarta Rule (Nishita Vyapini): Smartas celebrate on the night when the 8th lunar day (Krishna Ashtami) is active at the midnight hour (Nishita Kaal), regardless of whether Saptami tithi was present at that morning's sunrise.
 - The Vaishnava Injunction (Saptami-Viddha Avoidance): Vaishnavas strictly reject any Ashtami that is contaminated (Viddha) by touching Saptami at sunrise or during pre-dawn Arunodaya. They defer the observance to the following day when Ashtami is pure (Shuddha) or aligned with Rohini Nakshatra.
 - The Sacred Jayanti Yoga: When the eighth tithi, the asterism of Rohini, the midnight hour, and a Monday or Wednesday coincide, it forms the supreme cosmic configuration known as Jayanti Yoga, celebrated across all traditions simultaneously.
@@ -7446,8 +7444,8 @@ Tradition: Sanatan Dharma | Author: Shoonaya Editorial (Shoonaya editorial team)
 - Parana: Smartas conclude the fast after midnight moonrise and puja with sanctified Charanamrita and light phalahar, while strict Vaishnavas maintain the fast until the following morning's sunrise after completing the Navami morning puja.
 
 ### Primary Scriptural & Archival Citations
-- Kamalakara Bhatta, Nirnaya Sindhu, Pariccheda 2 (Bhadrapada Krishna Ashtami Nirnaya).: "The Smarta calculation rules for Nishita Vyapini Ashtami and midnight birth worship."
-- Sanatana Goswami, Hari Bhakti Vilasa, Vilasa 15 (Janmashtami Prakarana).: "The Vaishnava injunction against Saptami-Viddha Ashtami and the prioritization of Rohini Nakshatra."
+- Kashinatha Upadhyaya, Dharmasindhu, Pariccheda 2 (Janmashtami).: "The Smarta calculation rules for Nishita Vyapini Ashtami and midnight birth worship."
+- Practice of the Vaishnava sampradayas. The Hari Bhakti Vilasa is the manual usually named; its Janmashtami chapter has not yet been read for this essay.: "The Vaishnava injunction against Saptami-Viddha Ashtami and the prioritization of Rohini Nakshatra."
 - Srimad Bhagavatam, Canto 10, Chapter 3 (Birth of Lord Krishna).: "The scriptural narrative of Sri Krishna's divine advent in the prison house of Mathura."
 - Bhavishya Purana, Uttara Parva; Agni Purana, Chapter 183.: "The definition and supreme spiritual merits of Jayanti Yoga."
 
@@ -7680,10 +7678,10 @@ Tradition: Sanatan Dharma | Author: Shoonaya Editorial (Shoonaya editorial team)
 > Why Breaking the Fast is More Astronomically Rigorous Than the Fast Itself: Navigating Dwadashi, Harivasara, and Sunrise Across 40 Cities.
 
 ### Key Takeaways
-- The Parana Mandate: According to Hari Bhakti Vilasa and Padma Purana, completing the Ekadashi fast (Parana) within the precise astronomical window on Dwadashi is equally important as the fast itself.
+- Why the ending matters: The Dharmasindhu says the fast must be broken within Dwadashi, the twelfth tithi. It calls letting Dwadashi pass a great fault.
 - The Three Golden Rules: (1) Parana must occur after local civil sunrise; (2) It must occur while Dwadashi tithi is still active; (3) It must strictly avoid Harivasara (the first 25% of Dwadashi tithi).
 - The Harivasara Prohibition: The Dharmasindhu says that the first quarter of Dwadashi, called Harivasara, must pass before the fast is broken.
-- The Dawn Dilemma (Kshaya and Vriddhi): The Dharmasindhu covers both cases. If no Dwadashi remains after sunrise, the fast is broken on Trayodashi. If Dwadashi runs past midday, most authorities it cites say to break the fast within the first three muhurtas of the morning.
+- The Dawn Dilemma (Kshaya and Vriddhi): The Dharmasindhu covers both cases. If no Dwadashi remains after sunrise, the fast is broken on Trayodashi. If Dwadashi runs past midday, many authorities say to break the fast within the first three muhurtas of the morning.
 - Diaspora Calendar Divergence: Because tithis are astronomical angles relative to local horizon sunrise, the Ekadashi fasting day and Parana window in New York, London, or Sydney frequently fall on different civil dates than in India.
 
 ### Practice Guidance: The 5-Step Classical Parana Sequence
@@ -7694,9 +7692,8 @@ Tradition: Sanatan Dharma | Author: Shoonaya Editorial (Shoonaya editorial team)
 - Break the fast by first taking Charanamrita (sanctified water from the Lord's lotus feet) with a sacred Tulsi leaf, followed by light Sattvic prasada such as fruit, boiled milk, or gentle rice-dal khichdi.
 
 ### Primary Scriptural & Archival Citations
-- Sanatana Goswami, Hari Bhakti Vilasa, Vilasa 12 and 13 (Ekadashi-Dwadashi Prakarana).: "Rules governing Dwadashi Parana, Harivasara prohibition, and penalty of improper fast-breaking."
+- Kashinatha Upadhyaya, Dharmasindhu, Pariccheda 1 (Ekadashi and Parana).: "When to break the fast: within Dwadashi, after Harivasara, and what to do when no Dwadashi is left."
 - Padma Purana, Uttara Khanda, Chapters on Ekadashi Mahatmya.: "Spiritual fruits and cosmic mechanics of Ekadashi fasting and Dwadashi Parana."
-- Kamalakara Bhatta, Nirnaya Sindhu, Pariccheda 2 (Kala Prakarana); Kasinatha Upadhyaya, Dharma Sindhu.: "Resolution of irregular tithi boundaries (Kshaya, Vriddhi, and Arunodaya Viddha) across regional horizons."
 - Surya Siddhanta, Spashtadhikara (Calculation of True Planetary Longitudes).: "Positional astronomical determination of lunar-solar elongation and local civil sunrise."
 
 ## The Ethics of Daan: Sattvic Giving Without Pride
@@ -7833,7 +7830,7 @@ Tradition: Sanatan Dharma | Author: Shoonaya Editorial (Shoonaya editorial team)
 - The Udaya Tithi Principle (Surya Siddhanta): A civil day assumes the spiritual character of the tithi touching the local horizon at the exact instant of solar sunrise (Surya Udaya).
 - The Longitude Time-Lag: When a tithi begins at 8:30 AM IST, it is 10:00 PM the previous night in New York. New York's sunrise hours later encounters a completely different astronomical phase than India's sunrise.
 - The Nocturnal Moonrise Exception: Vrats such as Karwa Chauth, Sankashti Chaturthi, and Janmashtami are governed by Chandrodaya Vyapini or Nishita Kaal, not sunrise. Following Indian calendar dates abroad risks breaking fast during the wrong lunar phase.
-- Canonical Shastric Authority: Both the Dharma Sindhu and Nirnaya Sindhu explicitly mandate calculating observances based on the local geographic horizon, establishing that ancestral home-country calendars are uncanonical when transplanted abroad.
+- What the texts do and do not say: The digests tie a tithi to local events such as sunrise, midday and moonrise. We have not found a passage in them about devotees living abroad. Working from your own sunrise and moonrise applies the same rule where you live.
 
 ### Practice Guidance: How to Verify Your Local Observance Day
 - Identify the Governing Kaala: Check whether the festival is sunrise-dependent (e.g., Ekadashi, Ram Navami) or moonrise/evening-dependent (e.g., Karwa Chauth, Shivratri).
@@ -7843,8 +7840,7 @@ Tradition: Sanatan Dharma | Author: Shoonaya Editorial (Shoonaya editorial team)
 
 ### Primary Scriptural & Archival Citations
 - Ebenezer Burgess & William Dwight Whitney, Motilal Banarsidass Publishers, Delhi: "Surya Siddhanta: A Text-Book of Hindu Astronomy"
-- Mahamahopadhyaya Shri Kamalakara Bhatta, Chowkhamba Sanskrit Series Office, Varanasi: "Nirnaya Sindhu (Vratadhikara Section)"
-- Kashinatha Upadhyaya, Kashi Sanskrit Grantha Mala, Varanasi: "Dharmasindhu (Tithi Nirnaya Section)"
+- Kashinatha Upadhyaya, Dharmasindhu, Paricchedas 1 and 2: "Dharmasindhu (which hour decides the day for each observance)"
 - Positional Astronomy Centre, India Meteorological Department, Ministry of Earth Sciences, New Delhi: "The Indian Ephemeris and Nautical Almanac"
 
 ## The Hanuman Chalisa: Meaning, Poetic Meter, and Astrological Protection
@@ -7961,7 +7957,7 @@ Tradition: Sanatan Dharma | Author: Shoonaya Editorial (Shoonaya editorial team)
 
 ### Key Takeaways
 - The Beloved of Vishnu (Haripriya): In Vaishnava and Pauranic theology, Tulsi (Ocimum sanctum) is not merely a botanical specimen; she is an exalted goddess (Vrinda Devi) whose presence transforms any domestic dwelling into a sanctified temple.
-- The Non-Plucking Days: The Padma Purana and Hari Bhakti Vilasa strictly forbid plucking Tulsi leaves on Sundays (Ravivara), Tuesdays (Bhaumavara), Ekadashi, Dwadashi, Sankranti days, and during solar or lunar eclipses.
+- The Non-Plucking Days: The Dharmasindhu lists days on which Tulsi is not picked, among them Sunday, Tuesday, Friday, Dwadashi and Sankranti. It also says not to pick at night or at the two twilights. Many families add Ekadashi and eclipses.
 - The Nocturnal Sanctuary: Tulsi must never be touched or harvested after sunset (Sandhya) or in the dark. At dusk, the sacred plant enters a state of deep meditative communion with Lord Narayana.
 - The Permission Prayer: Before harvesting leaves for deity worship, the practitioner must gently wash their hands and recite the sacred Shastric shloka requesting permission, plucking only mature leaves with the soft pads of the fingers without using fingernails or breaking branches.
 - Documented Phytochemistry: Laboratory studies on Holy Basil's essential oil have measured antimicrobial and insect-repellent compounds, including eugenol, caryophyllene, and rosmarinic acid -- real, published findings about the extracted oil, distinct from any claim about a living plant purifying room air.
@@ -7975,11 +7971,10 @@ Tradition: Sanatan Dharma | Author: Shoonaya Editorial (Shoonaya editorial team)
 
 ### Primary Scriptural & Archival Citations
 - Padma Purana, Uttara Khanda, Chapter 105, Verse 9.: "A house with a grove of Tulsi is itself a place of pilgrimage."
-- Sanatana Goswami, Hari Bhakti Vilasa, Vilasa 7 and 8; Skanda Purana, Vaishnava Khanda.: "Strict prohibitions on plucking Tulsi on Sundays, Ekadashi, Dwadashi, and post-sunset hours."
+- Kashinatha Upadhyaya, Dharmasindhu, Pariccheda 3 (when to pick Tulsi); Hari Bhakti Vilasa, Vilasa 2, Verse 172 (Dwadashi).: "Days and hours on which Tulsi is not picked."
 - Brahmavaivarta Purana, Prakriti Khanda, as quoted in the Shabdakalpadruma.: "The Sanskrit permission mantra for gathering Tulsi leaves for Vishnu puja."
 - Cohen MM. Tulsi - Ocimum sanctum: A herb for all reasons. Journal of Ayurveda and Integrative Medicine. 2014;5(4):251.: "Tulsi in Ayurveda and in modern research: an overview."
 - Jamshidi N, Cohen MM. The Clinical Efficacy and Safety of Tulsi in Humans: A Systematic Review of the Literature. Evidence-Based Complementary and Alternative Medicine. 2017;2017:9217567.: "A review of 24 studies of Tulsi in people, which calls for further studies."
-- Kashinatha Upadhyaya, Dharmasindhu.: "Days and hours on which Tulsi is not picked."
 
 ## Understanding Karma: The Mechanics of Sanchita, Prarabdha, and Kriyamana
 

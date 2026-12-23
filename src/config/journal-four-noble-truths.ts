@@ -58,8 +58,9 @@ export const fourNobleTruthsEssay: JournalEssay = {
         ],
       },
       quote: {
-        text: "Bhikkhus, these two extremes should not be followed by one who has gone forth... Avoiding both extremes, the Tathagata has awakened to the Middle Way, giving vision and knowledge, leading to peace and Nibbana.",
+        text: "Avoiding these two extremes, the Realized One understood the middle way of practice, which gives vision and knowledge, and leads to peace, direct knowledge, awakening, and extinguishment.",
         source: "Samyutta Nikaya 56.11 (Dhammacakkappavattana Sutta)",
+        context: "Translated by Bhikkhu Sujato, SuttaCentral",
       },
     },
     {

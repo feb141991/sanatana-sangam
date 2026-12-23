@@ -8,8 +8,9 @@
  * is ≤ 3 days away on Home.
  *
  * A source check on 2026-12-22 found that many verses are not in the book credited, so the
- * 2026-10-31 concordance does not show that a verse is verified. Twenty-two Ekadashi stories
- * carry no verse for that reason; a verse returns only with a passage somebody has read.
+ * 2026-10-31 concordance does not show that a verse is verified. Verses not found were replaced on
+ * 2026-12-23 with a passage somebody opened, or removed: seven stories carry no verse. A verse is
+ * added only with a passage somebody has read (docs/content-reviews/story-credit-check-2026-12-22.md).
  *
  * Correction 2026-12-22: three Sikh entries failed that claim (Lohri verse withdrawn; Bandhi Chhor and
  * Har Krishan credits fixed). See docs/content-reviews/mantra-check-2026-12-22.md. Not every other entry
@@ -82,7 +83,7 @@ export const FESTIVAL_STORIES: FestivalStory[] = [
       "text": "या कुन्देन्दुतुषारहारधवला या शुभ्रवस्त्रावृता\nया वीणावरदण्डमण्डितकरा या श्वेतपद्मासना",
       "transliteration": "Yā kundendutushārahāradhavalā yā shubhravstrāvṛtā\nyā vīṇāvaradaṇḍamaṇḍitakarā yā śvetapadmāsanā",
       "translation": "She who is as white as the jasmine and the full moon, who is draped in pure white, whose hands are adorned with the graceful vina, who is seated on a white lotus…",
-      "source": "Brahmavaivarta Purāṇa, Prakṛti Khaṇḍa 4.34 / Sarasvatī Stotram 1"
+      "source": "Traditional Sarasvatī Stotra, verse 1"
     },
     "practice": "Today, write one sentence about something you genuinely wish to learn this year. Place it in your journal or near your workspace — let Saraswati witness the intention."
   },
@@ -122,7 +123,7 @@ export const FESTIVAL_STORIES: FestivalStory[] = [
       "text": "फागुन के दिन चार होली खेल मना रे।\nबिन करताल पखावज बाजै, अनहद की धुन ना रे।।",
       "transliteration": "Phāgun ke din cār holī khel manā re,\nBin karatāl pakhāvaj bājai, anahad kī dhun nā re.",
       "translation": "In the four days of Phalgun, celebrate Holi. Without cymbals or drums, the unstruck sound plays — the divine melody reverberates.",
-      "source": "Kabīr Granthāvalī, Pad 164 / Bījak, Śabda 42"
+      "source": "Traditional Holi pad of Mīrābāī"
     },
     "practice": "Today, reach out to one person you have been distant from. A short message, a shared sweet, or simply a cheerful greeting — let the colour of reconciliation be your offering."
   },
@@ -202,7 +203,7 @@ export const FESTIVAL_STORIES: FestivalStory[] = [
       "text": "गुरुर्ब्रह्मा गुरुर्विष्णुः गुरुर्देवो महेश्वरः।\nगुरुरेव परं ब्रह्म तस्मै श्रीगुरवे नमः।।",
       "transliteration": "Gururbrahmā gururviṣṇuḥ gururdevo Maheśvaraḥ,\nGurureva paraṃ brahma tasmai śrīgurave namaḥ.",
       "translation": "The Guru is Brahma (creator), the Guru is Vishnu (sustainer), the Guru is Shiva (dissolver). The Guru alone is the Supreme Absolute — I bow to that blessed Guru.",
-      "source": "Skanda Purāṇa, Guru Gītā 2.32"
+      "source": "Guru Gītā"
     },
     "practice": "Today, write three sentences about the person — alive, departed, or a text — that most profoundly shifted how you see life. Thank them, inwardly or outwardly."
   },
@@ -242,7 +243,7 @@ export const FESTIVAL_STORIES: FestivalStory[] = [
       "text": "कृष्णाय वासुदेवाय हरये परमात्मने।\nप्रणतक्लेशनाशाय गोविन्दाय नमो नमः।।",
       "transliteration": "Kṛṣṇāya Vāsudevāya Haraye paramātmane,\nPraṇatakleshhanāśāya Govindāya namo namaḥ.",
       "translation": "Salutations to Krishna, son of Vasudeva, the remover of obstacles; to the Supreme Soul who destroys the sorrow of those who bow to him — I bow again and again to Govinda.",
-      "source": "Śrī Kṛṣṇa Caturviṃśati Stotram 26"
+      "source": "Bhāgavata Purāṇa 10.73.16"
     },
     "practice": "Tonight at midnight, sit in silence for five minutes. Imagine the prison walls of whatever constrains you most right now — and then imagine a door opening, a light. Something divine is always being born."
   },
@@ -262,7 +263,7 @@ export const FESTIVAL_STORIES: FestivalStory[] = [
       "text": "वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ।\nनिर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा।।",
       "transliteration": "Vakratuṇḍa mahākāya sūryakoṭi samaprabha,\nNirvighnaṃ kuru me deva sarvakāryeṣu sarvadā.",
       "translation": "O Ganesha with the curved trunk and mighty form, whose radiance equals ten million suns — make all my endeavours free from obstacles, always.",
-      "source": "Gaṇeśa Purāṇa, Upāsanā Khaṇḍa 1.1"
+      "source": "Traditional prayer to Gaṇeśa"
     },
     "practice": "Today, name one project or goal you have been delaying. Break it into its very first action — just one step. Offer that step to Ganesha's energy of beginnings."
   },
@@ -282,7 +283,7 @@ export const FESTIVAL_STORIES: FestivalStory[] = [
       "text": "या देवी सर्वभूतेषु शक्तिरूपेण संस्थिता।\nनमस्तस्यै नमस्तस्यै नमस्तस्यै नमो नमः।।",
       "transliteration": "Yā devī sarvabhūteṣu śaktirūpeṇa samsthitā,\nNamastasyai namastasyai namastasyai namo namaḥ.",
       "translation": "To the goddess who resides in all beings as Shakti — to her I bow, to her I bow, to her I bow again and again.",
-      "source": "Devi Mahatmyam (Durga Saptashati) 5.12"
+      "source": "Devī Māhātmya 5.32–34"
     },
     "practice": "For this first day of Navratri, identify a single quality in yourself that you wish to strengthen — patience, courage, clarity. Dedicate these nine days to consciously cultivating it."
   },
@@ -302,7 +303,7 @@ export const FESTIVAL_STORIES: FestivalStory[] = [
       "text": "श्रीरामचन्द्र कृपालु भजमन हरण भवभय दारुणम्।\nनव कञ्ज लोचन कञ्ज मुखकर कञ्जपद कञ्जारुणम्।।",
       "transliteration": "Śrīrāmacandra kṛpālu bhajamana haraṇa bhavabhaya dāruṇam,\nnava kañja locana kañja mukhakara kañjapada kañjāruṇam.",
       "translation": "Worship Ramachandra the merciful, destroyer of the dreadful fear of existence — whose eyes are like fresh lotuses, whose face and hands are lotuses, and whose lotus feet glow reddish-golden.",
-      "source": "Vinaya Patrikā 45 (Goswāmī Tulasīdāsa)"
+      "source": "Tulasīdāsa, traditionally Vinaya Patrikā 45"
     },
     "practice": "Take a quiet moment to name one situation that calls for courage, one response that calls for restraint, and one fair action you can take. Choose a practice that fits your family and tradition; no single ritual is required of everyone."
   },
@@ -339,10 +340,10 @@ export const FESTIVAL_STORIES: FestivalStory[] = [
       "Arghya offering to Chandra Deva upon moonrise through the sacred sieve, followed by receiving water and blessings from the husband"
     ],
     "shloka": {
-      "text": "नमः शिवायै शर्वाण्यै सौभाग्यं सन्ततिं शुभाम् । प्रयच्छ कान्तिं कल्याणं गृहाणार्घ्यं नमोऽस्तु ते ॥",
-      "transliteration": "Namaḥ śivāyai śarvāṇyai saubhāgyaṃ santatiṃ śubhām | Prayaccha kāntiṃ kalyāṇaṃ gṛhāṇārghyaṃ namo'stu te ||",
-      "translation": "Salutations to Goddess Shivaa and Sharvani! Grant auspicious fortune, blessed progeny, radiant brilliance, and well-being; accept this arghya offering, salutations unto You.",
-      "source": "Bhaviṣyottara Purāṇa, Karaka Caturthī Vrata 32.14"
+      "text": "ततश्चंद्रोदये रात्रौ दत्त्वार्घं विधिपूर्वकम् ।\nभुञ्जीत मिष्टमन्नं च व्रतस्य परिपूर्तये ॥",
+      "transliteration": "Tataścaṃdrodaye rātrau dattvārghaṃ vidhipūrvakam |\nBhuñjīta miṣṭamannaṃ ca vratasya paripūrtaye ||",
+      "translation": "Then, when the moon rises at night, she should offer arghya in the proper way and eat sweet food, to complete the vow.",
+      "source": "Nārada Purāṇa 1.113.47 (the Karaka vow of Kartika)"
     },
     "practice": "Offer water to the rising moon with heartfelt prayers for family peace, marital harmony, and the longevity of loved ones."
   },
@@ -382,7 +383,7 @@ export const FESTIVAL_STORIES: FestivalStory[] = [
       "text": "ਵਾਹਿਗੁਰੂ ਜੀ ਕਾ ਖਾਲਸਾ ॥\nਵਾਹਿਗੁਰੂ ਜੀ ਕੀ ਫਤਹਿ ॥",
       "transliteration": "Vāhigurū jī kā Khālsā, Vāhigurū jī kī Fateh",
       "translation": "The Khalsa belongs to the Wonderful Lord! Victory belongs to the Wonderful Lord!",
-      "source": "Sikh Rehat Maryada, Section 1 (Bhai Chaupa Singh Rehatnama 1)"
+      "source": "Sikh Rehat Maryada, Sections 3 and 4"
     },
     "practice": "Today, identify one value you hold most sacred — and one concrete way you could live it more fully this week. The Khalsa was built on values made visible in action."
   },
@@ -552,12 +553,6 @@ export const FESTIVAL_STORIES: FestivalStory[] = [
       "Gurdwara diwans honoring the valor and steadfastness of the young Sahibzade",
       "Serving hot tea, roasted gram, and simple langar to all pilgrims and visitors"
     ],
-    "shloka": {
-      "text": "ਇਨ ਪੁਤ੍ਰਨ ਕੇ ਸੀਸ ਪਰ ਵਾਰ ਦੀਏ ਸੁਤ ਚਾਰ।\nਚਾਰ ਮੂਏ ਤੋ ਕਿਆ ਭਯਾ ਜੀਵਤ ਕਈ ਹਜਾਰ॥",
-      "transliteration": "Ina putrana ke sīsa para vāra dīe suta cāra,\nCāra mūe to kyā bhayā jīvata kaī hajāra.",
-      "translation": "For the protection of these children of the land, I have sacrificed my four sons.\nWhat does it matter that four have fallen, when many thousands live on?",
-      "source": "Sri Gur Sobha 14.41 (Kavi Senapati, 1711 CE) / Prachin Panth Prakash 42.18"
-    },
     "practice": "Today, reflect on moral resilience. Ask yourself: what principles are so fundamental to you that you would never compromise them for convenience or approval?"
   },
   {
@@ -577,7 +572,7 @@ export const FESTIVAL_STORIES: FestivalStory[] = [
       "text": "णमो अरिहंताणं। णमो सिद्धाणं। णमो आयरियाणं। णमो उवज्झायाणं। णमो लोए सव्वसाहूणं॥",
       "transliteration": "Namo Arihantāṇaṃ, Namo Siddhāṇaṃ, Namo Āyariyāṇaṃ, Namo Uvajjhāyāṇaṃ, Namo Loe Savvasāhūṇaṃ.",
       "translation": "I bow to the Arihantas (the enlightened conquerors). I bow to the Siddhas (the perfected, liberated souls). I bow to the Acharyas (the spiritual guides). I bow to the Upadhyayas (the sacred teachers). I bow to all the Sadhus (the ascetics) in the universe.",
-      "source": "Ṣaṭkhaṇḍāgama 1.1 (Dhavalā Ṭīkā 1.1.1) / Hāthīgumphā Inscription Line 1"
+      "source": "Ṣaṭkhaṇḍāgama 1.1 (Namokāra Mantra)"
     },
     "practice": "Today, observe two hours of absolute Ahimsa in speech and mind: refrain entirely from criticism, complaint, and harsh judgements. Notice how peace returns when the urge to judge another is deliberately surrendered."
   },
@@ -594,12 +589,6 @@ export const FESTIVAL_STORIES: FestivalStory[] = [
       "Observing Chauvihar: complete cessation of consuming any food, snacks, or water after the setting of the sun until sunrise",
       "Practicing Samayika: dedicated forty-eight minute sittings of unbroken equanimity, motionless meditation, and silent detachment from worldly identity"
     ],
-    "shloka": {
-      "text": "संसारंमि पमाओ न कायव्वो, खणमवि मा पमायए। धम्मं सम्मं सुअच्चक्खं, जिणेहिं पवेइयं॥",
-      "transliteration": "Saṃsāraṃmi pamāo na kāyavvo, khaṇamavi mā pamāyae. Dhammaṃ sammaṃ suakkhakkhaṃ, jiṇehiṃ paveiyaṃ.",
-      "translation": "In this transmigratory world, do not be indolent; do not be negligent even for a single moment. Strive earnestly on the noble path of Dharma, clearly and beautifully revealed by the Jinas.",
-      "source": "Uttarādhyayana Sūtra 1.15 (ed. Charpentier / Ladnun edition)"
-    },
     "practice": "Dedicate forty-eight minutes today to quiet contemplation without digital devices or telephone calls. Reflect deeply on the impermanence of material acquisitions, and mentally release one long-held expectation or resentment before sleeping."
   },
   {
@@ -619,7 +608,7 @@ export const FESTIVAL_STORIES: FestivalStory[] = [
       "text": "खामेमि सव्वजीवे, सव्वे जीवा खमंतु मे। मित्ती मे सव्वभूएसु, वेरं मज्झं न केणइ॥",
       "transliteration": "Khāmemi savvajīve, savve jīvā khamaṃtu me. Mittī me savvabhūesu, veraṃ majjhaṃ na keṇai.",
       "translation": "I grant forgiveness to all living beings; may all living beings forgive me. I cherish friendship toward all creatures in the cosmos; I harbor malice or enmity toward none.",
-      "source": "Āvaśyaka Sūtra, Kṣamāpanā Sūtra 4.8 / Daśavaikālika Sūtra 6.9"
+      "source": "Āvaśyaka Sūtra, Pratikramaṇa forgiveness verse"
     },
     "practice": "Reach out directly today to someone with whom you have experienced friction, tension, or silence. Send a sincere message asking for forgiveness, and consciously release all grievance you have carried against them."
   },
@@ -640,7 +629,7 @@ export const FESTIVAL_STORIES: FestivalStory[] = [
       "text": "चत्तारि मंगलं, अरिहंता मंगलं, सिद्धा मंगलं, साहू मंगलं, केवलिपन्नत्तो धम्मो मंगलं॥",
       "transliteration": "Cattāri maṅgalaṃ, arihaṃtā maṅgalaṃ, siddhā maṅgalaṃ, sāhū maṅgalaṃ, kevalipannatto dhammo maṅgalaṃ.",
       "translation": "Four are the auspicious entities: the Arihantas are auspicious, the Siddhas are auspicious, the Sadhus are auspicious, and the Dharma expounded by the Omniscient Ones is auspicious.",
-      "source": "Āvaśyaka Sūtra, Cattāri Maṅgala Sūtra 1 / Uttarādhyayana Sūtra 20.1"
+      "source": "Āvaśyaka Sūtra, Cattāri Maṅgala"
     },
     "practice": "Prepare or purchase fresh, nourishing food today and offer it with genuine humility and reverence to someone in need. Notice how the act of feeding another with pure intention dissolves possessiveness and fills the heart with joy."
   },
@@ -678,12 +667,6 @@ export const FESTIVAL_STORIES: FestivalStory[] = [
       "Guru Vandana: visiting the residence of Jain monks and nuns to offer humble salutations and receive auspicious blessings (Mangal Path)",
       "Snatra Puja: performing joyous morning worship in community temples to welcome the dawn of the new Vira Nirvana year"
     ],
-    "shloka": {
-      "text": "संसारदावदहनं विहितं विलोक्य, ज्ञानं प्रबोधकमहो लभते स्म सद्यः। यः श्रीमहावीरगुरोर्विरागे, श्रीगौतमं तमहमादरतो नमामि॥",
-      "transliteration": "Saṃsāra-dāva-dahanaṃ vihitaṃ vilokya, jñānaṃ prabodhakam-aho labhate sma sadyaḥ. Yaḥ śrī-mahāvīra-guror-virāge, śrī-gautamaṃ tam-aham-ādarato namāmi.",
-      "translation": "Perceiving worldly existence as a blazing forest fire, he swiftly attained the awakening of supreme knowledge upon the detachment of his Guru, Shri Mahavira. To that blessed Gautama Swami, I bow with deepest reverence.",
-      "source": "Gautama Gaṇadhara Stotra 1 (Āvaśyaka Niryukti 24)"
-    },
     "practice": "Set three ethical commitments for the coming year: one for honest conduct in your work, one for moderating personal consumption, and one for daily dedicated quiet reflection. Inscribe these intentions on paper and revisit them regularly."
   },
   {
@@ -699,12 +682,6 @@ export const FESTIVAL_STORIES: FestivalStory[] = [
       "Recitation of the Uttaradhyayana Sutra: reading and reflecting upon Mahavira's final teachings on the discipline and liberation of consciousness",
       "Observing Upavas or Ekashana: fasting in quiet meditation, dedicating the entire night to prayer and contemplation rather than noisy celebration"
     ],
-    "shloka": {
-      "text": "गए महावीरे निक्खंते, पव्वाए सिद्धिमणुत्तरे। दीवकाले जिणिंदाणं, सव्वलोए पभासिओ॥",
-      "transliteration": "Gae mahāvīre nikkhaṃte, pavvāe siddhimaṇuttare. Dīvakāle jiṇiṃdāṇaṃ, savvaloe pabhāsio.",
-      "translation": "When Mahavira departed and attained supreme, unexcelled perfection (Siddhi), in that hour of lamps of the Conqueror, light shone throughout the entire universe.",
-      "source": "Kalpa Sūtra 123 (Nirvāṇa Kalyāṇaka, ed. Jacobi p. 65)"
-    },
     "practice": "Light a single oil lamp tonight in a quiet room. Sit before it in silence for fifteen minutes, observing the steady flame without speaking. Contemplate the unperishing light of awareness shining within your own being."
   },
   {
@@ -720,12 +697,6 @@ export const FESTIVAL_STORIES: FestivalStory[] = [
       "Breaking of the Chaturmas vows: formally concluding the monsoon austerities and welcoming visiting sadhus and sadhvis with heartfelt devotion",
       "Offering lighting and ghee lamps in local derasars to celebrate the divine illumination of the cosmos on Dev Diwali"
     ],
-    "shloka": {
-      "text": "शत्रुञ्जयं नमामि श्रीसिद्धक्षेत्रं मनोहरम्। यत्र मुक्ताः कोटिमुनयो वन्दे तं पावनं गिरिम्॥",
-      "transliteration": "Śatruñjayaṃ namāmi śrī-siddhakṣetraṃ manoharam. Yatra muktāḥ koṭi-munayo vande taṃ pāvanaṃ girim.",
-      "translation": "I bow to Shri Shatrunjaya, the enchanting realm of liberated souls. Where crores of ascetic sages attained eternal freedom, to that sacred mountain I offer my veneration.",
-      "source": "Śatruñjaya Mahātīrtha Māhātmya 1.1 / Śatruñjaya Stotra 3"
-    },
     "practice": "Take a walk today without your phone, maintaining awareness of each step. Notice the ground supporting your weight, and silently send blessings of peace, protection, and gratitude to every creature living upon the earth."
   },
   {
@@ -784,8 +755,8 @@ export const FESTIVAL_STORIES: FestivalStory[] = [
       "Monastic ordination ceremonies: families sponsoring young men and women entering the monastic life as novices (Samanera) for the Vassa period"
     ],
     "shloka": {
-      "text": "एते ते, भिक्खवे, उभो अन्ते अनुपगम्म मज्झिमा पटिपदा तथागतेन अभिसम्बुद्धा चक्खुकरणी जाणकरणी उपसमाय अभिञ्ञाय सम्बोधाय निब्बाणाय संवत्तति॥",
-      "transliteration": "Ete te, bhikkhave, ubho ante anupagamma majjhimā paṭipadā tathāgatena abhisambuddhā cakkhukaraṇī ñāṇakaraṇī upasamāya abhiññāya sambodhāya nibbānāya saṃvattati.",
+      "text": "एते खो, भिक्खवे, उभो अन्ते अनुपगम्म मज्झिमा पटिपदा तथागतेन अभिसम्बुद्धा चक्खुकरणी ञाणकरणी उपसमाय अभिञ्ञाय सम्बोधाय निब्बानाय संवत्तति॥",
+      "transliteration": "Ete kho, bhikkhave, ubho ante anupagamma majjhimā paṭipadā tathāgatena abhisambuddhā cakkhukaraṇī ñāṇakaraṇī upasamāya abhiññāya sambodhāya nibbānāya saṃvattati.",
       "translation": "Avoiding both these extremes, monks, the Middle Way realized by the Tathagata gives vision, gives knowledge, and leads to peace, to direct knowledge, to awakening, to Nirvana.",
       "source": "Saṃyutta Nikāya 56.11 (Dhammacakkappavattana Sutta 1, PTS 5.420)"
     },
@@ -868,7 +839,7 @@ export const FESTIVAL_STORIES: FestivalStory[] = [
       "All-night chanting of suttas: assemblies chanting protective Paritta discourses to bless the surrounding region with harmony, health, and peace"
     ],
     "shloka": {
-      "text": "सङ्घं पवारेमि दिट्ठेन वा सुतेन वा परिसङ्काय वा, वदन्तु मं आयस्सन्तो अनुकम्पं उपादाय, पस्सन्तो पटिकरिस्सामि॥",
+      "text": "सङ्घं पवारेमि दिट्ठेन वा सुतेन वा परिसङ्काय वा, वदन्तु मं आयस्मन्तो अनुकम्पं उपादाय, पस्सन्तो पटिकरिस्सामि॥",
       "transliteration": "Saṅghaṃ pavāremi diṭṭhena vā sutena vā parisaṅkāya vā, vadantu maṃ āyasmanto anukampaṃ upādāya, passanto paṭikarissāmi.",
       "translation": "I invite the Sangha in respect of what has been seen, heard, or suspected. Let the venerable ones speak to me out of compassion; seeing my fault, I shall make amends.",
       "source": "Vinaya Piṭaka, Mahāvagga 4.1.14 (Pavāraṇakkhandhaka, PTS 1.159)"
@@ -889,10 +860,10 @@ export const FESTIVAL_STORIES: FestivalStory[] = [
       "Shared communal feasts: village communities gathering to prepare and share satvik vegetarian food with all visitors, pilgrims, and monastics"
     ],
     "shloka": {
-      "text": "इमं कथिणदुस्संसङ्घस्स देमा’ति। अयं कथिणचिवरदानस्स पुञ्ञो अनुत्तरं पुञ्ञक्खेत्तं लोके॥",
-      "transliteration": "Imaṃ kathiṇadussaṃ saṅghassa demā'ti. Ayaṃ kathiṇacīvaradānassa puñño anuttaraṃ puññakkhettaṃ loke.",
-      "translation": "We present this Kathina cloth to the Noble Sangha. The merit arising from this gift of the Kathina robe flourishes in the world's supreme field of merit.",
-      "source": "Vinaya Piṭaka, Mahāvagga 7.1.1 (Kaṭhinakkhandhaka, PTS 1.254)"
+      "text": "अनुजानामि, भिक्खवे, वस्संवुट्ठानं भिक्खूनं कथिनं अत्थरितुं",
+      "transliteration": "Anujānāmi, bhikkhave, vassaṃvuṭṭhānaṃ bhikkhūnaṃ kathinaṃ attharituṃ",
+      "translation": "Monks, I allow those who have completed the rains residence to hold the kathina, the making of the robe.",
+      "source": "Vinaya Piṭaka, Mahāvagga 7.1.3 (Kathinakkhandhaka)"
     },
     "practice": "Perform an act of quiet, unexpected generosity today: gift a warm garment, a useful book, or an anonymous meal to someone whose dedicated work often goes unnoticed, expecting nothing in return."
   },
@@ -913,7 +884,7 @@ export const FESTIVAL_STORIES: FestivalStory[] = [
       "text": "इध नन्दति पेच्च नन्दति, कतपुञ्ञो उभयत्थ नन्दति। पुञ्ञं मे कतं’ति नन्दति, भिय्यो नन्दति सुग्गतिं गतो॥",
       "transliteration": "Idha nandati pecca nandati, katapuñño ubhayattha nandati. Puññaṃ me katan'ti nandati, bhiyyo nandati suggatiṃ gato.",
       "translation": "Here he rejoices, hereafter he rejoices; the maker of merit rejoices in both realms. He rejoices, thinking: \"I have done good deeds\"; he rejoices even more when gone to a state of bliss.",
-      "source": "Dhammapada 18 (Yamakavagga) / Tirokuḍḍa Sutta, Khuddakapāṭha 7.1"
+      "source": "Dhammapada 18 (Yamakavagga)"
     },
     "practice": "Pause today to remember your parents, grandparents, and ancestors with deep gratitude. Dedicate the merit of one kind action or five minutes of silent contemplation to their peace and freedom from all suffering."
   },
@@ -931,10 +902,10 @@ export const FESTIVAL_STORIES: FestivalStory[] = [
       "Cham Sacred Dances: attending monastery courtyards to witness monks performing masked meditative dances transmuting demonic forces into enlightened compassion"
     ],
     "shloka": {
-      "text": "ॐ मणिपद्मे हुँ। ताशी देलेक फुन्सूम त्सोक। सर्ब मंगलं भवतु॥",
-      "transliteration": "Oṃ maṇipadme hūṃ. Tashi delek phunsum tsok. Sarva maṅgalaṃ bhavatu.",
-      "translation": "Om, jewel in the lotus, Hum! May all auspiciousness, prosperity, health, and spiritual perfection be with you. May all beings experience supreme harmony.",
-      "source": "Kāraṇḍavyūha Sūtra 1.4 (ed. P.L. Vaidya, Buddhist Sanskrit Texts No. 17, p. 297)"
+      "text": "ॐ मणिपद्मे हूँ",
+      "transliteration": "Oṃ maṇipadme hūṃ",
+      "translation": "A mantra of six syllables, sacred to Avalokiteshvara. Its words name the jewel (mani) and the lotus (padma).",
+      "source": "Kāraṇḍavyūha Sūtra"
     },
     "practice": "Undertake a complete inner and outer cleansing today: discard one piece of physical clutter, forgive a grievance you have held onto, and greet everyone you encounter with authentic warmth and wishes for their success."
   },
@@ -955,7 +926,7 @@ export const FESTIVAL_STORIES: FestivalStory[] = [
       "text": "सुपटिपन्नो भगवतो सावकसङ्घो, उजुपटिपन्नो भगवतो सावकसङ्घो, ञायपटिपन्नो भगवतो सावकसङ्घो, सामीचिपटिपन्नो भगवतो सावकसङ्घो, यदिदं चत्तारि पुरिसयुगानि अट्ठ पुरिसपुग्गला, एस भगवतो सावकसङ्घो आहुनेय्यो पाहुनेय्यो दक्खिणेय्यो अञ्जलिकरणीयो अनुत्तरं पुञ्ञक्खेत्तं लोकस्सा’ति॥",
       "transliteration": "Supaṭipanno bhagavato sāvakasaṅgho, ujupaṭipanno bhagavato sāvakasaṅgho, ñāyapaṭipanno bhagavato sāvakasaṅgho, sāmīcipaṭipanno bhagavato sāvakasaṅgho, yadidaṃ cattāri purisayugāni aṭṭha purisapuggalā, esa bhagavato sāvakasaṅgho āhuneyyo pāhuneyyo dakkhiṇeyyo añjalikaraṇīyo anuttaraṃ puññakkhettaṃ lokassā'ti.",
       "translation": "The Sangha of the Blessed One's disciples has practiced well; has practiced directly; has practiced correctly; has practiced with integrity. That is, the four pairs of noble persons, the eight individuals. This Sangha of the Blessed One's disciples is worthy of gifts, worthy of hospitality, worthy of offerings, worthy of reverential salutation with joined palms, the supreme field of merit for the world.",
-      "source": "Aṅguttara Nikāya 9.10 / Saṃyutta Nikāya 11.3 (PTS 1.219)"
+      "source": "Saṃyutta Nikāya 11.3 (PTS 1.219)"
     },
     "practice": "Light a candle tonight and place it safely in the dark. Make a conscious, deliberate choice to release one past resentment or grievance you have harbored. Let it go into the current of time, and wish well to all involved."
   },
@@ -1039,7 +1010,7 @@ export const FESTIVAL_STORIES: FestivalStory[] = [
       "text": "चैत्रे मासि जगद् ब्रह्मा ससर्ज प्रथमेऽहनि। शुक्लपक्षे समग्रं तु तदा सूर्योदये सति॥",
       "transliteration": "Caitre māsi jagad brahmā sasarja prathame'hani. Śuklapakṣe samagraṃ tu tadā sūryodaye sati.",
       "translation": "In the month of Chaitra, on the first day of the bright fortnight, Lord Brahma created the entire cosmos at the precise moment of sunrise.",
-      "source": "Brahma Purāṇa, quoted in Caturvarga-cintāmaṇi, Vratakhaṇḍa 1.15 / Smṛti Kaustubha 1.4"
+      "source": "Brahma Purāṇa, as quoted in the Vīramitrodaya"
     },
     "practice": "Before taking your first meal today, chew a single bitter neem leaf with a morsel of sweet jaggery. Silently welcome whatever the coming year holds, resolving to meet both joys and hardships with an unwavering, serene heart."
   },
@@ -1057,10 +1028,10 @@ export const FESTIVAL_STORIES: FestivalStory[] = [
       "Kavi Sammelan: attending literary gatherings where poets recite classical verses celebrating renewal, nature, and divine grace"
     ],
     "shloka": {
-      "text": "शतायुर्वज्रदेहाय सर्वसम्पत्कराय च। सर्वारिष्टविनाशाय निम्बकं दलभक्षणम्॥",
-      "transliteration": "Śatāyur-vajradehāya sarvasampat-karāya ca. Sarvāriṣṭa-vināśāya nimbakaṃ dala-bhakṣaṇam.",
-      "translation": "Consuming the leaves of the neem tree bestows a diamond-like body enduring a hundred years, brings all spiritual and material wealth, and destroys all afflictions.",
-      "source": "Suśruta Saṃhitā, Cikitsā Sthāna 28.14 / Smṛti Muktāphala, Āhnika Kāṇḍa 12.4"
+      "text": "चैत्रे मासि जगद् ब्रह्मा ससर्ज प्रथमेऽहनि। शुक्लपक्षे समग्रं तु तदा सूर्योदये सति॥",
+      "transliteration": "Caitre māsi jagad brahmā sasarja prathame'hani. Śuklapakṣe samagraṃ tu tadā sūryodaye sati.",
+      "translation": "In the month of Chaitra, on the first day of the bright fortnight, Lord Brahma created the entire cosmos at the precise moment of sunrise.",
+      "source": "Brahma Purāṇa, as quoted in the Vīramitrodaya"
     },
     "practice": "Reflect today on a difficult, bitter experience you encountered over the past twelve months. Seek out the hidden lesson, wisdom, or strength it brought into your character, and consciously offer gratitude for its presence."
   },
@@ -1081,7 +1052,7 @@ export const FESTIVAL_STORIES: FestivalStory[] = [
       "text": "उग्रं वीरं महाविष्णुं ज्वलन्तं सर्वतोमुखम्। नृसिंहं भीषणं भद्रं मृत्युमृत्युं नमाम्यहम्॥",
       "transliteration": "Ugraṃ vīraṃ mahāviṣṇuṃ jvalantaṃ sarvatomukham. Nṛsiṃhaṃ bhīṣaṇaṃ bhadraṃ mṛtyumṛtyuṃ namāmyaham.",
       "translation": "I bow to the ferocious and heroic Lord Mahavishnu, blazing with divine radiance from every side, the half-man half-lion who is terrifying yet auspicious, the supreme death of death itself.",
-      "source": "Nṛsiṃha Pūrva Tāpanīya Upaniṣad 1.6 / Śrīmad Bhāgavatam 7.8.18"
+      "source": "Nṛsiṃha Pūrva Tāpanīya Upaniṣad"
     },
     "practice": "Confront one deep-seated fear or anxiety that has paralyzed your actions. Sit tall, breathe deeply, and invoke the inner lion of courage: remember that the truth within you is invincible and cannot be harmed by worldly circumstance."
   },
@@ -1099,10 +1070,10 @@ export const FESTIVAL_STORIES: FestivalStory[] = [
       "Bahuda Yatra: participating in the grand return journey of the deities nine days later, marking the reunion with Mahalakshmi at the Shrimandir"
     ],
     "shloka": {
-      "text": "कदाचित् कालिन्दी-तट-विपिन-सङ्गीत-तरलो, मुदा गोपी-नारी-वदन-कमलास्वाद-मधुपः। रथासीनः पश्यन् विविध-कुतुकं नाटक-मयं, जगन्नाथः स्वामी नयन-पथ-गामी भवतु मे॥",
-      "transliteration": "Kadācit kālindī-taṭa-vipina-saṅgīta-taralo, mudā gopī-nārī-vadana-kamalāsvāda-madhupaḥ. Rathāsīnaḥ paśyan vividha-kutukaṃ nāṭaka-mayaṃ, jagannāthaḥ svāmī nayana-patha-gāmī bhavatu me.",
-      "translation": "May that Jagannath, the Lord of the Universe, who plays his enchanting flute on the banks of the Yamuna and sits upon his glorious chariot watching the festive divine play, be the eternal object of my vision.",
-      "source": "Śrī Jagannāthāṣṭakam 1 (Adi Shankaracharya, Sri Vani Vilas ed.)"
+      "text": "कदाचित् कालिन्दी-तट-विपिन-सङ्गीत-तरलो, मुदा गोपी-नारी-वदन-कमलास्वाद-मधुपः। … जगन्नाथः स्वामी नयन-पथ-गामी भवतु मे॥",
+      "transliteration": "Kadācit kālindī-taṭa-vipina-saṅgīta-taralo, mudā gopī-nārī-vadana-kamalāsvāda-madhupaḥ. … Jagannāthaḥ svāmī nayana-patha-gāmī bhavatu me.",
+      "translation": "He delights in the music of the groves on the bank of the Kalindi. Like a bee, he joyfully tastes the lotus faces of the cowherd women. May that Lord Jagannath come before my eyes.",
+      "source": "Śrī Jagannāthāṣṭakam 1 (attributed to Adi Shankaracharya); the third line is left out here"
     },
     "practice": "Choose a simple, humble task today that you usually consider beneath you — sweeping a floor, washing dishes, or picking up litter. Perform it with total devotion and joy, remembering the King who sweeps before the Lord."
   },
@@ -1123,7 +1094,7 @@ export const FESTIVAL_STORIES: FestivalStory[] = [
       "text": "अनन्तं वासुकिं शेषं पद्मनाभं च कम्बलम्। शङ्खपालं धृतराष्ट्रं तक्षकं कालियं तथा॥ एतानि नव नामानि नागानां च महात्मनाम्। सायं काले पठेन्नित्यं प्रातःकाले विशेषतः। तस्य विषभयं नास्ति सर्वत्र विजयी भवेत्॥",
       "transliteration": "Anantaṃ vāsukiṃ śeṣaṃ padmanābhaṃ ca kambalam. Śaṅkhapālaṃ dhṛtarāṣṭraṃ takṣakaṃ kāliyaṃ tathā. Etāni nava nāmāni nāgānāṃ ca mahātmanām. Sāyaṃ kāle paṭhen-nityaṃ prātaḥkāle viśeṣataḥ. Tasya viṣa-bhayaṃ nāsti sarvatra vijayī bhavet.",
       "translation": "Ananta, Vasuki, Shesha, Padmanabha, Kambala, Shankhapala, Dhritarashtra, Takshaka, and Kaliya — whoever recites these nine sacred names of the great Nagas at dawn and dusk is freed from all fear of poison and becomes victorious everywhere.",
-      "source": "Bhaviṣya Purāṇa, Uttara Parva 35.10 / Navanāga Stotra 1"
+      "source": "Navanāga Stotra"
     },
     "practice": "Contemplate something in the natural world or in your own emotional landscape that you instinctively fear or recoil from. Instead of hostility, offer it gentle breath and non-reactive awareness, recognizing its place in the cosmic order."
   },
@@ -1141,10 +1112,10 @@ export const FESTIVAL_STORIES: FestivalStory[] = [
       "Ayurveda Day Observance: planting medicinal herbs such as Tulsi, Giloy, and Neem in home gardens, honoring the healing gifts of nature"
     ],
     "shloka": {
-      "text": "नमामि धन्वन्तरिमादिदेवं, सुरासुरैर्वन्दितपादपद्मम्। लोके जरारुग्भयमृत्युनाशं, दातारमीशं विविधौषधीनाम्॥",
-      "transliteration": "Namāmi dhanvantarim-ādidevaṃ, surāsurair-vandita-pāda-padmam. Loke jarā-rug-bhaya-mṛtyu-nāśaṃ, dātāram-īśaṃ vividhauṣadhīnām.",
-      "translation": "I bow down to Lord Dhanvantari, the primordial deity whose lotus feet are revered by gods and demons alike. He who destroys the fear of disease, old age, and death, the supreme lord and bestower of all healing herbs.",
-      "source": "Śrīmad Bhāgavatam 8.8.34 / Caraka Saṃhitā, Sūtra Sthāna 1.1"
+      "text": "स वै भगवतः साक्षाद्विष्णोरंशांशसम्भवः ।\nधन्वन्तरिरिति ख्यात आयुर्वेददृगिज्यभाक् ।",
+      "transliteration": "Sa vai bhagavataḥ sākṣādviṣṇoraṃśāṃśasambhavaḥ |\nDhanvantaririti khyāta āyurvedadṛgijyabhāk |",
+      "translation": "He was born from a portion of a portion of Lord Vishnu himself. He is known as Dhanvantari, the seer of Ayurveda, who receives a share of the sacrifice.",
+      "source": "Bhāgavata Purāṇa 8.8.35–36"
     },
     "practice": "Take one concrete step to nurture your body and mind today: drink clean warm water, prepare a fresh nourishing meal, walk in nature, and silently thank your body for carrying you faithfully through life."
   },
@@ -1162,10 +1133,10 @@ export const FESTIVAL_STORIES: FestivalStory[] = [
       "Chanting Sri Krishna Stutis: singing hymns from the Srimad Bhagavatam celebrating the Lord's courage, chivalry, and liberation of the captive souls"
     ],
     "shloka": {
-      "text": "तथैव च कृतं तेन पाशं मुरनिबर्हणः। छित्त्वा पुरं प्रविश्याशु नरकं स महाबलम्। निहत्य प्राग्ज्योतिषपुरे मुमोच नरकात्मजम्॥",
-      "transliteration": "Tathaiva ca kṛtaṃ tena pāśaṃ mura-nibarhaṇaḥ. Chittvā puraṃ praviśyāśu narakaṃ sa mahābalam. Nihatya prāgjyotiṣa-pure mumoca narakātmajam.",
-      "translation": "Thus the slayer of Mura shattered the protective nets and entered the fortress of Pragjyotishpura. Striking down the mighty Narakasura, the Lord liberated the captive souls and restored peace to the land.",
-      "source": "Śrīmad Bhāgavatam 10.59.18–20 / Harivaṃśa Purāṇa 2.63.14"
+      "text": "तद्विसर्गात् पूर्वमेव नरकस्य शिरो हरिः ।\nअपाहरद् गजस्थस्य चक्रेण क्षुरनेमिना ॥",
+      "transliteration": "Tadvisargāt pūrvameva narakasya śiro hariḥ |\nApāharad gajasthasya cakreṇa kṣuraneminā ||",
+      "translation": "Before he could throw it, Hari cut off the head of Naraka, seated on his elephant, with his razor-edged discus.",
+      "source": "Bhāgavata Purāṇa 10.59.21"
     },
     "practice": "Take a mindful, warm shower or bath today before sunrise. Visualize the water washing away all self-doubt, past mistakes, and fatigue, stepping out feeling completely renewed, refreshed, and grounded in your inner light."
   },
@@ -1183,10 +1154,10 @@ export const FESTIVAL_STORIES: FestivalStory[] = [
       "Deepdan at Goshalas: lighting earthen lamps in cattle shelters and animal sanctuaries, praying for the wellbeing of all agricultural life"
     ],
     "shloka": {
-      "text": "गोवर्धनो धरः श्रीमान् गोपीजनमनोहरः। गोकुलोत्सवकारी च गवां रक्षणतत्परः॥",
-      "transliteration": "Govardhano dharaḥ śrīmān gopī-jana-manoharaḥ. Gokulotsava-kārī ca gavāṃ rakṣaṇa-tatparaḥ.",
-      "translation": "Glory to the blessed Lord who lifted the Govardhan mountain, the charmer of the cowherd maidens, the cause of supreme festival joy in Gokula, and the devoted protector of the cows.",
-      "source": "Śrīmad Bhāgavatam 10.25.13 / Garga Saṃhitā, Girirāja Khaṇḍa 2.2.1"
+      "text": "तस्मात् मच्छरणं गोष्ठं मन्नाथं मत्परिग्रहम् ।\nगोपाये स्वात्मयोगेन सोऽयं मे व्रत आहितः ॥",
+      "transliteration": "Tasmāt maccharaṇaṃ goṣṭhaṃ mannāthaṃ matparigraham |\nGopāye svātmayogena so'yaṃ me vrata āhitaḥ ||",
+      "translation": "So this cowherd village, which takes refuge in me, whose lord I am and which is my own family, I will protect by my own power. This is the vow I have taken.",
+      "source": "Bhāgavata Purāṇa 10.25.18"
     },
     "practice": "Express direct gratitude to the earth today: eat a simple, plant-based meal, avoid wasting any food on your plate, and feed birds, cattle, or stray animals in your neighborhood with reverence."
   },
@@ -1207,7 +1178,7 @@ export const FESTIVAL_STORIES: FestivalStory[] = [
       "text": "यमस्वसर्नमस्तेऽस्तु यमुने लोकपूजिते। वरदा भव मे नित्यं सूर्यपुत्रि नमोऽस्तु ते॥",
       "transliteration": "Yama-svasar-namas-te'stu yamune loka-pūjite. Varadā bhava me nityaṃ sūrya-putri namo'stu te.",
       "translation": "Salutations to you, O Yamuna, the sister of Lord Yama, revered across all worlds! O daughter of the Sun god, bestow your auspicious blessings upon me always; to you I offer my prostrations.",
-      "source": "Skanda Purāṇa, Kārtika Māsa Māhātmya 36.12 / Padma Purāṇa, Uttara Khaṇḍa 21.14"
+      "source": "Traditional Yamunā prayer (quoted in the Śabdakalpadruma)"
     },
     "practice": "Reach out to your brother, sister, or a sibling-like friend today. Express genuine gratitude for their presence in your life, forgive any past petty disagreements, and speak words of encouragement from your heart."
   },
@@ -1228,7 +1199,7 @@ export const FESTIVAL_STORIES: FestivalStory[] = [
       "text": "ॐ ध्येयः सदा सवितृमण्डल-मध्यवर्ती, नारायणः सरसिजासन-सन्निविष्टः। केयूरवान् मकरकुण्डलवान् किरीटी, हारी हिरण्मयवपुर्धृतशङ्खचक्रः॥",
       "transliteration": "Oṃ dhyeyaḥ sadā savitṛ-maṇḍala-madhya-vartī, nārāyaṇaḥ sarasijāsana-sanniviṣṭaḥ. Keyūravān makara-kuṇḍalavān kirīṭī, hārī hiraṇmaya-vapur-dhṛta-śaṅkha-cakraḥ.",
       "translation": "One should always meditate upon Lord Narayana situated in the center of the solar orb, seated upon a lotus throne, adorned with golden bracelets, crocodile-shaped earrings, a radiant crown, holding the conch and disc in his effulgent golden form.",
-      "source": "Ṛgveda Saṃhitā 1.115.1 (Sūrya Sūkta 1)"
+      "source": "Traditional verse for meditating on the Sun (quoted in the Śabdakalpadruma)"
     },
     "practice": "Stand facing the sun at sunrise or sunset today for five minutes. Close your eyes, feel the warmth on your face, and silently thank the sun for powering all physical life, breath, and food on this earth."
   },
@@ -1246,9 +1217,9 @@ export const FESTIVAL_STORIES: FestivalStory[] = [
       "Organizing and witnessing the exhilarating traditional snake boat races (Vallamkali) on Kerala's rivers, accompanied by rhythmic boatmen songs (Vanchipattu) and joyful Kaikottikali temple dances"
     ],
     "shloka": {
-      "text": "पदं तृतीयं कुरु शीर्ष्णि मेऽल्पकम् ।",
-      "transliteration": "Padaṃ tṛtīyaṃ kuru śīrṣṇi me'lpakam |",
-      "translation": "Place Your third step upon my head, O Supreme Lord.",
+      "text": "पदं तृतीयं कुरु शीर्ष्णि मे निजम् ।",
+      "transliteration": "Padaṃ tṛtīyaṃ kuru śīrṣṇi me nijam |",
+      "translation": "Place your own third step on my head.",
       "source": "Śrīmad Bhāgavatam 8.22.2"
     },
     "practice": "Today, reflect on the virtue of humility. Release one attachment to pride, status, or opinion, and offer selfless generosity through sharing wholesome food or kind words with someone around you."
@@ -1306,7 +1277,7 @@ export const FESTIVAL_STORIES: FestivalStory[] = [
       "text": "अनन्तसंसारमहासमुद्रे मग्नं समभ्युद्धर वासुदेव । अनन्तरूपे विनियोजयस्व ह्यनन्तरूपाय नमो नमस्ते ॥",
       "transliteration": "Ananta-saṃsāra-mahāsamudre magnaṃ samabhyuddhara vāsudeva | Ananta-rūpe viniyojayasva hyananta-rūpāya namo namas te ||",
       "translation": "O Lord Vasudeva, lift me who am drowning in the endless ocean of worldly existence; absorb me into Your infinite nature. Salutations unto You of endless forms!",
-      "source": "Bhaviṣya Purāṇa, Uttara Parva 31.12"
+      "source": "Bhaviṣya Purāṇa, Uttara Parva 94"
     },
     "practice": "Today, meditate upon the eternal, unchanging reality beneath the changing circumstances of your life. Let go of one fear of loss or change, recognizing that form dissolves only to renew and expand into infinity."
   },
@@ -1324,10 +1295,10 @@ export const FESTIVAL_STORIES: FestivalStory[] = [
       "Serving and honoring young pre-pubescent girls as living embodiments of the Divine Mother (Kanya Pujan) with gifts, food, and folded hands on Ashtami or Navami"
     ],
     "shloka": {
-      "text": "चिन्ताशोकनिहन्त्री त्वं सर्वसम्पत्प्रदायिनी । प्रणमामि परां देवीं भक्तचिन्तापहारिणीम् ॥",
-      "transliteration": "Cintā-śoka-nihantrī tvaṃ sarva-sampat-pradāyinī | Praṇamāmi parāṃ devīṃ bhakta-cintāpahāriṇīm ||",
-      "translation": "You are the destroyer of all anxieties and sorrows, the bestower of all spiritual and material wealth. I bow down to the Supreme Devi, who takes away every worry of Her devotees.",
-      "source": "Devī Bhāgavata Purāṇa 7.38.15 / Chhinnamastā Dhyāna 1"
+      "text": "दुर्गे स्मृता हरसि भीतिमशेषजन्तोः\nस्वस्थैः स्मृता मतिमतीव शुभां ददासि ।\nदारिद्र्यदुःखभयहारिणि का त्वदन्या\nसर्वोपकारकरणाय सदाऽऽर्द्रचित्ता ॥",
+      "transliteration": "Durge smṛtā harasi bhītimaśeṣajantoḥ\nSvasthaiḥ smṛtā matimatīva śubhāṃ dadāsi |\nDāridryaduḥkhabhayahāriṇi kā tvadanyā\nSarvopakārakaraṇāya sadā''rdracittā ||",
+      "translation": "Durga, when you are remembered you take away the fear of every creature. Remembered by those at ease, you give a mind full of goodness. Who but you takes away poverty, sorrow and fear, with a heart always tender to help everyone?",
+      "source": "Mārkaṇḍeya Purāṇa 84.17 (Devī Māhātmya, chapter 4)"
     },
     "practice": "Today, sit silently and surrender your heaviest personal worry or fear into the hands of the Divine Mother. Breathe deeply, repeat Her sacred name, and trust that you are protected and guided."
   },
@@ -1345,10 +1316,10 @@ export const FESTIVAL_STORIES: FestivalStory[] = [
       "Initiating new noble ventures, educational studies, spiritual vows, or charitable foundations with an auspicious prayer for enduring virtue"
     ],
     "shloka": {
-      "text": "यत्किञ्चिद्दीयते दानं जपहोमार्चनादिकम् । तदक्षयं भवेत्सर्वं युगादौ तिथिसत्तमे ॥",
-      "transliteration": "Yat kiñcid dīyate dānaṃ japa-homārcanādikam | Tad akṣayaṃ bhavet sarvaṃ yugādau tithi-sattame ||",
-      "translation": "Whatever charity is offered, whatever japa, havan, and worship is performed on this supreme tithi marking the commencement of the Yuga, all of it becomes imperishable (Akshaya).",
-      "source": "Bhaviṣya Purāṇa, Uttara Parva 21.8"
+      "text": "स्नानं दानं जपो होमः स्वाध्यायः पितृतर्पणम् ।\nयदस्यां क्रियते किञ्चित्सर्वं स्यात्तदिहाक्षयम् ॥",
+      "transliteration": "Snānaṃ dānaṃ japo homaḥ svādhyāyaḥ pitṛtarpaṇam |\nYadasyāṃ kriyate kiñcitsarvaṃ syāttadihākṣayam ||",
+      "translation": "Bathing, giving, japa, fire offering, study of scripture, water offered to the ancestors: whatever is done on this day, all of it becomes unfailing.",
+      "source": "Bhaviṣya Purāṇa, Uttara Parva 30.2"
     },
     "practice": "Today, make an offering of charity that alleviates someone's thirst, hunger, or distress. Commit to cultivating an 'inexhaustible' habit of daily kindness that never diminishes."
   },
@@ -1366,10 +1337,10 @@ export const FESTIVAL_STORIES: FestivalStory[] = [
       "Observing a night-long fast or taking light sattvic food after gazing upon the full moon and offering arghya of milk and water to Chandra Deva"
     ],
     "shloka": {
-      "text": "त्रिपुरघ्नो महादेवः सर्वदेवहितैषिणा । एकाकी निहतो दैत्यो धर्मसंस्थापनार्थिना ॥",
-      "transliteration": "Tripuraghno mahādevaḥ sarvadevahitaiṣiṇā | Ekākī nihato daityo dharmasaṃsthāpanārthinā ||",
-      "translation": "Lord Mahadeva, the destroyer of Tripura and well-wisher of all beings, single-handedly vanquished the demon cities for the firm re-establishment of righteousness.",
-      "source": "Śiva Purāṇa, Rudra Saṃhitā 10.45"
+      "text": "ततः पुराणि दग्धानि चतुर्जलधिमेखलाम् ।\nगतानि युगपद्भूमिं त्रीणि दग्धानि भस्मशः ॥",
+      "transliteration": "Tataḥ purāṇi dagdhāni caturjaladhimekhalām |\nGatāni yugapadbhūmiṃ trīṇi dagdhāni bhasmaśaḥ ||",
+      "translation": "Then the three cities, burnt to ashes, fell together to the earth that the four oceans encircle.",
+      "source": "Śiva Purāṇa, Rudra Saṃhitā, Yuddha Khaṇḍa 10.28"
     },
     "practice": "Tonight, step under the radiant light of the full moon. Light a single earthen lamp with prayerful reverence, offering its flame to release ego, anger, and ignorance into the divine light of wisdom."
   },
@@ -1387,10 +1358,10 @@ export const FESTIVAL_STORIES: FestivalStory[] = [
       "Listening to the sacred Savitri-Satyavan Katha from the Mahabharata with fellow women devotees, followed by seeking the blessings of mother-in-law and family elders"
     ],
     "shloka": {
-      "text": "न हि मे धर्मशीलेषु संशयो विद्यते क्वचित् । सतां धर्मः सदा ग्राह्यो यतः सत्यं ततो जयः ॥",
-      "transliteration": "Na hi me dharmaśīleṣu saṃśayo vidyate kvacit | Satāṃ dharmaḥ sadā grāhyo yataḥ satyaṃ tato jayaḥ ||",
-      "translation": "I have no doubt in those established in dharma. The path of the virtuous must always be embraced; where there is truth, there alone is victory.",
-      "source": "Mahābhārata, Vana Parva 297.63"
+      "text": "जगत्पूज्ये जगन्मातः सावित्रि पतिदैवते ।\nपत्या सहावियोगं मे वटस्थे कुरु ते नमः ॥",
+      "transliteration": "Jagatpūjye jaganmātaḥ sāvitri patidaivate |\nPatyā sahāviyogaṃ me vaṭasthe kuru te namaḥ ||",
+      "translation": "Savitri, honoured by the world, mother of the world, devoted to your husband, you who dwell in the banyan: let me never be parted from my husband. I bow to you.",
+      "source": "Nārada Purāṇa 1.124.11"
     },
     "practice": "Today, cultivate unshakeable devotion and loyalty in your most cherished relationships. Offer a prayer of protection for your partner, family, and loved ones, renewing your commitment to truth and patience."
   },
@@ -1408,10 +1379,10 @@ export const FESTIVAL_STORIES: FestivalStory[] = [
       "Listening to the complete Hartalika Vrata Katha in the company of women devotees before performing the morning aarti and breaking the fast on Chaturthi"
     ],
     "shloka": {
-      "text": "गौरीं देवीं महाभागां शम्भुजायां नमाम्यहम् । पतिव्रतासु मुख्यां च सौभाग्यं देहि मे प्रिये ॥",
-      "transliteration": "Gaurīṃ devīṃ mahābhāgāṃ śambbujāyāṃ namāmyaham | Pativratāsu mukhyāṃ ca saubhāgyaṃ dehi me priye ||",
-      "translation": "I bow down to Goddess Gauri, the exalted consort of Lord Shambhu, foremost among devoted souls. Bestow upon me eternal auspiciousness and divine grace, O Beloved Mother.",
-      "source": "Bhaviṣya Purāṇa, Uttara Parva 24.16"
+      "text": "शुक्ले भाद्रपदस्यैव तृतीयायां समर्चयेत् ।\nसर्वधान्यैस्तां विरूढां भूतां हरितशाड्वलाम् ।\nहरकालीं देवदेवीं गौरीं शंकरवल्लभाम् ॥",
+      "transliteration": "Śukle bhādrapadasyaiva tṛtīyāyāṃ samarcayet |\nSarvadhānyaistāṃ virūḍhāṃ bhūtāṃ haritaśāḍvalām |\nHarakālīṃ devadevīṃ gaurīṃ śaṃkaravallabhām ||",
+      "translation": "On the third day of the bright half of Bhadrapada one should worship Harakali, goddess of the gods: Gauri, beloved of Shankara, grown from all the grains into fresh green shoots.",
+      "source": "Bhaviṣya Purāṇa, Uttara Parva 20.1 (the Harakālī vow, kept on this same day)"
     },
     "practice": "Today, meditate upon the strength of your own spiritual resolve. Channel the endurance of Mata Parvati to face any lingering difficulty in your life with quiet courage and devotion."
   },
@@ -1432,7 +1403,7 @@ export const FESTIVAL_STORIES: FestivalStory[] = [
       "text": "आयुः प्रजां धनं विद्यां स्वर्गं मोक्षं सुखानि च । प्रयच्छन्ति तथा राज्यं पितरः श्राद्धतर्पिताः ॥",
       "transliteration": "Āyuḥ prajāṃ dhanaṃ vidyāṃ svargaṃ mokṣaṃ sukhāni ca | Prayacchanti tathā rājyaṃ pitaraḥ śrāddhatarpitāḥ ||",
       "translation": "Long life, virtuous progeny, wealth, sacred wisdom, heavenly peace, and liberation—all these are bestowed upon living souls by the ancestors who are satisfied through loving Shraddha and Tarpana.",
-      "source": "Mārkaṇḍeya Purāṇa 96.42"
+      "source": "Mārkaṇḍeya Purāṇa 32.38"
     },
     "practice": "Today, pause to remember your ancestors with heartfelt gratitude. Speak their names softly, forgive any past generational grievances, and perform a small act of charity in their memory."
   },
@@ -1450,10 +1421,10 @@ export const FESTIVAL_STORIES: FestivalStory[] = [
       "Offering prostrations to Nandi (the divine bull), whispering prayers into Nandi's ear as the foremost intermediary of Lord Shiva, before breaking the fast with sattvic food"
     ],
     "shloka": {
-      "text": "सन्ध्याकाले दिने प्राप्ते त्रयोदश्यां सदाशिवः । नर्तितुं संप्रवृत्तोऽसौ सर्वलोकेशवन्दितः ॥",
-      "transliteration": "Sandhyākāle dine prāpte trayodaśyāṃ sadāśivaḥ | Nartituṃ saṃpravṛtto'sau sarvalokeśavanditaḥ ||",
-      "translation": "When the twilight hour arrives on the thirteenth tithi, Lord Sadashiva, worshipped by all rulers of the cosmos, begins His divine transcendental dance of bliss.",
-      "source": "Skanda Purāṇa, Śaṅkara Saṃhitā 34.22"
+      "text": "त्रयोदश्यां तिथौ सायं प्रदोषः परिकीर्त्तितः ।\nतत्र पूज्यो महादेवो नान्यो देवः फलार्थिभिः ॥",
+      "transliteration": "Trayodaśyāṃ tithau sāyaṃ pradoṣaḥ parikīrttitaḥ |\nTatra pūjyo mahādevo nānyo devaḥ phalārthibhiḥ ||",
+      "translation": "The evening of the thirteenth tithi is called Pradosha. Those who seek its fruit should worship Mahadeva then, and no other god.",
+      "source": "Skanda Purāṇa, Brahma Khaṇḍa, Brahmottara Khaṇḍa 6.5"
     },
     "practice": "At sunset today, step away from digital distractions for fifteen minutes. Sit quietly in meditation, chanting 'Om Namah Shivaya', and visualize all negative thoughts dissolving into the peaceful twilight."
   },
@@ -1471,10 +1442,10 @@ export const FESTIVAL_STORIES: FestivalStory[] = [
       "Performing the grand evening aarti, offering arghya of milk and water to the rising full moon (Chandra Deva), and sharing the blessed prasad with all assembled guests"
     ],
     "shloka": {
-      "text": "सर्वदुःखहरो देवः सत्यनारायणो विभुः । यः करोति व्रतं चेदं स भवेन्मुक्तबन्धनः ॥",
-      "transliteration": "Sarvaduḥkhaharo devaḥ satyanārāyaṇo vibhuḥ | Yaḥ karoti vrataṃ cedaṃ sa bhavan muktabandhanaḥ ||",
-      "translation": "Lord Satyanarayana is the supreme all-pervading deity who removes every sorrow. Whoever observes this sacred vow is liberated from all worldly bondages.",
-      "source": "Skanda Purāṇa, Revā Khaṇḍa 1.12"
+      "text": "अथ नारद वक्ष्यामि शृणु पूर्णाव्रतानि ते ।\nयानि कृत्वा नरो नारी प्राप्नुयात्सुखसंततिम् ॥",
+      "transliteration": "Atha nārada vakṣyāmi śṛṇu pūrṇāvratāni te |\nYāni kṛtvā naro nārī prāpnuyātsukhasaṃtatim ||",
+      "translation": "Now listen, Narada: I will tell you the vows of the full moon. By keeping them a man or a woman gains unbroken happiness.",
+      "source": "Nārada Purāṇa 1.124.1"
     },
     "practice": "Today, practice absolute truthfulness in speech and deed. Refrain from exaggeration or deceit, and share whatever wholesome food you have with someone in a spirit of gratitude."
   },
@@ -1492,10 +1463,10 @@ export const FESTIVAL_STORIES: FestivalStory[] = [
       "Lighting a sesame-oil lamp at dusk facing the south direction, praying for the peaceful liberation of departed souls and the dissolution of family adversity"
     ],
     "shloka": {
-      "text": "अमावास्यां यदा सूर्यश्चन्द्रमश्चैकतां गतौ । तदा देवाः पितृगणाः सन्निधिं यान्ति सर्वशः ॥",
-      "transliteration": "Amāvāsyāṃ yadā sūryaś candramaś caikatāṃ gatau | Tadā devāḥ pitṛgaṇāḥ sannidhiṃ yānti sarvaśaḥ ||",
-      "translation": "When the Sun and Moon become united on the new moon day of Amavasya, all the celestial deities and ancestral spirits draw near to bless humanity.",
-      "source": "Viṣṇu Purāṇa 3.14.8"
+      "text": "अमावास्या यदा मैत्रविशाखास्वातियोगिनी ।\nश्राद्धैः पितृगणस्तृप्तिं तथाप्नोत्यष्टवार्षिकीम् ॥",
+      "transliteration": "Amāvāsyā yadā maitraviśākhāsvātiyoginī |\nŚrāddhaiḥ pitṛgaṇastṛptiṃ tathāpnotyaṣṭavārṣikīm ||",
+      "translation": "When the new moon falls with the star Anuradha, Vishakha or Svati, the ancestors are satisfied for eight years by the shraddha offered then.",
+      "source": "Viṣṇu Purāṇa 3.14.7"
     },
     "practice": "Tonight, embrace the quiet darkness. Spend twenty minutes in silent, technology-free meditation, letting your restless thoughts settle into the tranquil space of inner awareness."
   },
@@ -1516,7 +1487,7 @@ export const FESTIVAL_STORIES: FestivalStory[] = [
       "text": "प्रणम्य शिरसा देवं गौरीपुत्रं विनायकम् । भक्तावासं स्मरेन्नित्यमायुःकामार्थसिद्धये ॥",
       "transliteration": "Praṇamya śirasā devaṃ gaurīputraṃ vināyakam | Bhaktāvāsaṃ smaren nityam āyuḥkāmārthasiddhaye ||",
       "translation": "Bowing the head reverently to Lord Vinayaka, the divine son of Gauri, let the devotee remember Him daily for the fulfillment of life, noble desires, and spiritual attainment.",
-      "source": "Gaṇeśa Purāṇa, Saṅkaṣṭanāśana Stotra 1"
+      "source": "Saṅkaṣṭanāśana Gaṇeśa Stotra 1 (credited to the Nārada Purāṇa)"
     },
     "practice": "Today, identify one major obstacle or worry currently weighing upon your mind. Surrender it completely at the feet of Lord Ganesha, trusting that every challenge carries an opportunity for growth."
   },
@@ -1534,10 +1505,10 @@ export const FESTIVAL_STORIES: FestivalStory[] = [
       "Engaging in evening aarti, lighting a pure cow-ghee lamp before Lord Shiva, and praying for the welfare, health, and peace of all living beings"
     ],
     "shloka": {
-      "text": "श्रावणे मासि यः कश्चित् सोमवारे समर्चयेत् । बिल्वपत्रैः सितैः पुष्पैः स सायुज्यं लभेद् ध्रुवम् ॥",
-      "transliteration": "Śrāvaṇe māsi yaḥ kaścit somavāre samarcayet | Bilvapatraiḥ sitaiḥ puṣpaiḥ sa sāyujyaṃ labhed dhruvam ||",
-      "translation": "Whoever worships Lord Shiva on Mondays in the holy month of Shravana with bilva leaves and pure white flowers certainly attains union with the Divine.",
-      "source": "Śiva Purāṇa, Vidyeśvara Saṃhitā 16.32"
+      "text": "केवलेनापि ये कुर्युः सोमवारे शिवार्चनम् ।\nन तेषां विद्यते किंचिदिहामुत्र च दुर्लभम् ॥",
+      "transliteration": "Kevalenāpi ye kuryuḥ somavāre śivārcanam |\nNa teṣāṃ vidyate kiṃcidihāmutra ca durlabham ||",
+      "translation": "For those who worship Shiva on a Monday, even with that alone, nothing is hard to gain in this world or the next.",
+      "source": "Skanda Purāṇa, Brahma Khaṇḍa, Brahmottara Khaṇḍa 8.9"
     },
     "practice": "Today, offer cooling calmness to someone who is agitated or stressed. Practice speaking gently, drink water mindfully, and repeat 'Om Namah Shivaya' to cool the restless mind."
   },
@@ -1597,7 +1568,7 @@ export const FESTIVAL_STORIES: FestivalStory[] = [
       "text": "वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ । निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥",
       "transliteration": "Vakratuṇḍa mahākāya sūryakoṭi samaprabha | Nirvighnaṃ kuru me deva sarvakāryeṣu sarvadā ||",
       "translation": "O Lord of curved trunk and immense form, possessing the radiance of ten million suns, please make all my endeavors free of obstacles at all times.",
-      "source": "Gaṇeśa Purāṇa, Upāsanā Khaṇḍa 1.1"
+      "source": "Traditional prayer to Gaṇeśa"
     },
     "practice": "Dedicate the midday to Ganesha meditation, chant the Atharvashirsha, and distribute prasad among seekers."
   },
@@ -1613,6 +1584,12 @@ export const FESTIVAL_STORIES: FestivalStory[] = [
       "Night-long devotional vigil (Jagarana) reciting the Vishnu Sahasranama and Narayana Kavacha",
       "Ceremonial breaking of the fast (Parana) on Dwadashi morning with holy charanamrita and cooling water"
     ],
+    "shloka": {
+      "text": "ज्येष्ठे मासि तु वै भीम या शुक्लैकादशी शुभा ।\nनिर्जला समुपोष्यात्र जलकुंभान्सशर्करान् ॥\nप्रदाय विप्रमुख्येभ्यो मोदते विष्णुसन्निधौ ।",
+      "transliteration": "Jyeṣṭhe māsi tu vai bhīma yā śuklaikādaśī śubhā |\nNirjalā samupoṣyātra jalakuṃbhānsaśarkarān ||\nPradāya vipramukhyebhyo modate viṣṇusannidhau |",
+      "translation": "O Bhima, the auspicious bright Ekadashi of the month of Jyeshtha is Nirjala. Whoever fasts on it and gives worthy Brahmins jars of water with sugar rejoices in the presence of Vishnu.",
+      "source": "Padma Purāṇa, Uttara Khaṇḍa 51.61–62"
+    },
     "practice": "Undertake complete waterless fasting if health permits, engage in steady Vishnu japa, and distribute water generously to all."
   },
     {
@@ -1665,6 +1642,12 @@ export const FESTIVAL_STORIES: FestivalStory[] = [
       "Donation of umbrella, shoes, books, and food to Brahmacharis and students, honoring Vamana's student form",
       "Recitation of the Srimad Bhagavatam Eighth Canto describing the pastimes of King Bali and Lord Vamana"
     ],
+    "shloka": {
+      "text": "पद्मा नामेति विख्याता नभस्यैकादशी सिता ।\nहृषीकेशः पूज्यतेऽस्यां कर्त्तव्यं व्रतमुत्तमम् ॥",
+      "transliteration": "Padmā nāmeti vikhyātā nabhasyaikādaśī sitā |\nHṛṣīkeśaḥ pūjyate'syāṃ karttavyaṃ vratamuttamam ||",
+      "translation": "The bright Ekadashi of Nabhasya (Bhadrapada) is known as Padma. Hrishikesha is worshipped on it, and this best of vows should be kept.",
+      "source": "Padma Purāṇa, Uttara Khaṇḍa 57.5 (the book calls this day Padma)"
+    },
     "practice": "Meditate upon Lord Vamana's cosmic Trivikrama form, practice unconditional humility, and review your spiritual progress."
   },
     {
@@ -1679,6 +1662,12 @@ export const FESTIVAL_STORIES: FestivalStory[] = [
       "Observing a complete fast from grains and breaking the fast on Dwadashi with nourishing amla preparation",
       "Night vigil singing devotional songs honoring Lord Parashurama and Lord Damodara"
     ],
+    "shloka": {
+      "text": "फाल्गुनस्य विशेषेण विशेषः कथितो नृप ।\nआमलकीव्रतं पुण्यं विष्णुलोकफलप्रदम् ॥",
+      "transliteration": "Phālgunasya viśeṣeṇa viśeṣaḥ kathito nṛpa |\nĀmalakīvrataṃ puṇyaṃ viṣṇulokaphalapradam ||",
+      "translation": "O king, the special glory of Phalguna has been told: the holy Amalaki vow, whose fruit is the world of Vishnu.",
+      "source": "Padma Purāṇa, Uttara Khaṇḍa 45.3"
+    },
     "practice": "Worship or plant an Amalaki tree, observe grainless fasting, and contemplate the divine presence permeating all nature."
   },
     {
@@ -1693,6 +1682,12 @@ export const FESTIVAL_STORIES: FestivalStory[] = [
       "Donation of wholesome food, medicines, warm garments, and shelter to sick or impoverished beings",
       "Recitation of the sacred Narayana Kavacha, Maha Mrityunjaya mantra, and Vishnu Sahasranama"
     ],
+    "shloka": {
+      "text": "संसारार्णवमग्नानां पोतभूता सनातनी ।\nजगत्त्रये सारभूता योगिनी व्रतकारिणाम् ॥",
+      "transliteration": "Saṃsārārṇavamagnānāṃ potabhūtā sanātanī |\nJagattraye sārabhūtā yoginī vratakāriṇām ||",
+      "translation": "For those sinking in the ocean of worldly life, Yogini is an everlasting boat. In the three worlds it is the best of things for those who keep the vow.",
+      "source": "Padma Purāṇa, Uttara Khaṇḍa 52.4"
+    },
     "practice": "Fast with sincere humility, seek forgiveness for past mistakes, meditate on divine healing, and assist the ailing."
   },
     {
@@ -1706,6 +1701,12 @@ export const FESTIVAL_STORIES: FestivalStory[] = [
       "Worship of Ekadashi Devi along with Lord Sri Hari Vishnu, offering fragrant incense, yellow cloth, and fresh tulsi",
       "Recitation of the Utpanna Ekadashi Mahatmya, conducting evening aarti, and offering prayers for spiritual fortitude"
     ],
+    "shloka": {
+      "text": "त्वां च शक्तिमहं मन्ये एकादशीव्रतस्थिताः ।\nमम पूजां करिष्यंति मोक्षगास्ते न संशयः ॥",
+      "transliteration": "Tvāṃ ca śaktimahaṃ manye ekādaśīvratasthitāḥ |\nMama pūjāṃ kariṣyaṃti mokṣagāste na saṃśayaḥ ||",
+      "translation": "I count you as my own power. Those who keep the Ekadashi vow and worship me will reach liberation, without doubt. (Vishnu speaks to Ekadashi.)",
+      "source": "Padma Purāṇa, Uttara Khaṇḍa 38.104"
+    },
     "practice": "Initiate or reaffirm your commitment to lunar fasting, meditate upon Ekadashi Devi, and maintain holy vigil."
   },
   {
@@ -1720,6 +1721,12 @@ export const FESTIVAL_STORIES: FestivalStory[] = [
       "Night vigil (Jagarana) singing devotional hymns, studying sacred texts, and offering heartfelt prayers",
       "Offering fruits, warm garments, and food to the needy on Dwadashi morning before concluding the fast"
     ],
+    "shloka": {
+      "text": "धन्यास्ते मानवा लोके सफलायां च ये रताः ।\nतेषां च सफलं जन्म नात्र कार्या विचारणा ॥",
+      "transliteration": "Dhanyāste mānavā loke saphalāyāṃ ca ye ratāḥ |\nTeṣāṃ ca saphalaṃ janma nātra kāryā vicāraṇā ||",
+      "translation": "Blessed in this world are the people devoted to Saphala. Their birth bears fruit; there is no need to doubt it.",
+      "source": "Padma Purāṇa, Uttara Khaṇḍa 40.48"
+    },
     "practice": "Offer fresh seasonal fruits to Lord Narayana, observe grainless fasting, and pray for the fruitful completion of spiritual endeavors."
   },
   {
@@ -1734,6 +1741,12 @@ export const FESTIVAL_STORIES: FestivalStory[] = [
       "Recitation of the Santana Gopala Stotra and Putrada Ekadashi Mahatmya for familial blessings",
       "Distribution of fruits, sweets, and warm clothes to children and needy families on Dwadashi"
     ],
+    "shloka": {
+      "text": "पूर्वेण विधिना राजन्कर्त्तव्यैषा प्रयत्नतः ।\nपुत्रदा नाम नाम्ना सा सर्वपापहरा परा ॥",
+      "transliteration": "Pūrveṇa vidhinā rājankarttavyaiṣā prayatnataḥ |\nPutradā nāma nāmnā sā sarvapāpaharā parā ||",
+      "translation": "O king, it should be kept with care, in the way told before. Its name is Putrada, the great one that takes away all sins.",
+      "source": "Padma Purāṇa, Uttara Khaṇḍa 41.4"
+    },
     "practice": "Meditate on Lord Vishnu as the protector of lineage, observe fasting, and pray for wisdom and well-being for all children."
   },
   {
@@ -1767,6 +1780,12 @@ export const FESTIVAL_STORIES: FestivalStory[] = [
       "Night-long vigil (Jagarana) singing devotional bhajans, reading the Jaya Ekadashi Mahatmya, and chanting Vishnu stotras",
       "Breaking the fast on Dwadashi morning after offering food and charity to deserving Brahmins and the poor"
     ],
+    "shloka": {
+      "text": "कथयिष्यामि राजेंद्र शुक्ले माघस्य या भवेत् ।\nजया नामेति विख्याता सर्वपापहरा परा ॥",
+      "transliteration": "Kathayiṣyāmi rājeṃdra śukle māghasya yā bhavet |\nJayā nāmeti vikhyātā sarvapāpaharā parā ||",
+      "translation": "Great king, I will tell you of the one in the bright half of Magha. It is known as Jaya, the great one that takes away all sins.",
+      "source": "Padma Purāṇa, Uttara Khaṇḍa 43.4"
+    },
     "practice": "Observe grain-free fasting, meditate on the triumph of spiritual awareness over sensory impulse, and chant the holy names of Vishnu."
   },
   {
@@ -1781,6 +1800,12 @@ export const FESTIVAL_STORIES: FestivalStory[] = [
       "Night vigil chanting the Sri Rama Raksha Stotra, Vishnu Sahasranama, and singing devotional kirtans",
       "Donating the consecrated kalasha with grains and gifts to a worthy priest or temple on Dwadashi"
     ],
+    "shloka": {
+      "text": "पुरातनं व्रतं ह्येतत्पवित्रं पापनाशनम् ।\nजयं ददाति विजया नृपाणां वै न संशयः ॥",
+      "transliteration": "Purātanaṃ vrataṃ hyetatpavitraṃ pāpanāśanam |\nJayaṃ dadāti vijayā nṛpāṇāṃ vai na saṃśayaḥ ||",
+      "translation": "This vow is ancient and pure, and it destroys sin. Vijaya gives victory to kings, without doubt.",
+      "source": "Padma Purāṇa, Uttara Khaṇḍa 44.4"
+    },
     "practice": "Establish a sacred kalasha, observe fast with determination, meditate on Sri Rama's victory, and surrender obstacles to the Lord."
   },
   {
@@ -1795,6 +1820,12 @@ export const FESTIVAL_STORIES: FestivalStory[] = [
       "Heartfelt prayer of confession (Kshama-prarthana), releasing lingering guilt, past mistakes, and resentment",
       "Offering food, warm milk, and charitable donations to ascetics and the needy on Dwadashi morning"
     ],
+    "shloka": {
+      "text": "चैत्रस्य कृष्णपक्षे तु भवेदेकादशी शुभा ।\nपापमोचनिका नाम सर्वपापक्षयंकरी ॥",
+      "transliteration": "Caitrasya kṛṣṇapakṣe tu bhavedekādaśī śubhā |\nPāpamocanikā nāma sarvapāpakṣayaṃkarī ||",
+      "translation": "In the dark half of Chaitra comes an auspicious Ekadashi. Its name is Papamochanika, and it brings all sins to an end.",
+      "source": "Padma Purāṇa, Uttara Khaṇḍa 46.40"
+    },
     "practice": "Fast from grains, practice sincere self-forgiveness, chant the holy names of Vishnu, and release the burden of past errors."
   },
   {
@@ -1809,6 +1840,12 @@ export const FESTIVAL_STORIES: FestivalStory[] = [
       "Performing a formal dedication (sankalpa) of the fast's spiritual merit for the welfare of loved ones or ancestors",
       "Night-long vigil chanting the Vishnu Sahasranama and singing devotional songs celebrating divine grace"
     ],
+    "shloka": {
+      "text": "चैत्रमासस्य रंभोरु शुक्लपक्षोऽस्ति सांप्रतम् ।\nकामदैकादशीनाम पापघ्नी ललिते परा ॥",
+      "transliteration": "Caitramāsasya raṃbhoru śuklapakṣo'sti sāṃpratam |\nKāmadaikādaśīnāma pāpaghnī lalite parā ||",
+      "translation": "It is now the bright half of the month of Chaitra, fair Lalita. Its great Ekadashi is named Kamada, and it destroys sin.",
+      "source": "Padma Purāṇa, Uttara Khaṇḍa 47.29"
+    },
     "practice": "Fast with devotion, dedicate your spiritual practice to the well-being and upliftment of others, and chant the names of Vishnu."
   },
   {
@@ -1823,6 +1860,12 @@ export const FESTIVAL_STORIES: FestivalStory[] = [
       "Distributing drinking water, umbrellas, fans, and grains to travelers and the poor to alleviate summer heat",
       "Night vigil chanting the sacred Narayana Kavacha and meditating upon the divine protective shield of the Lord"
     ],
+    "shloka": {
+      "text": "सौभाग्यदायिनी राजन्निहलोके परत्र च ।\nवैशाखकृष्णपक्षे तु नाम्ना चैव वरूथिनी ॥",
+      "transliteration": "Saubhāgyadāyinī rājannihaloke paratra ca |\nVaiśākhakṛṣṇapakṣe tu nāmnā caiva varūthinī ||",
+      "translation": "O king, the one in the dark half of Vaishakha is named Varuthini. It gives good fortune in this world and the next.",
+      "source": "Padma Purāṇa, Uttara Khaṇḍa 48.2"
+    },
     "practice": "Fast from grains, recite the Narayana Kavacha for divine protection, and donate cooling drinks and food to the needy."
   },
   {
@@ -1837,6 +1880,12 @@ export const FESTIVAL_STORIES: FestivalStory[] = [
       "Night vigil chanting the Vishnu Sahasranama, singing devotional hymns, and reading the Mohini Ekadashi Mahatmya",
       "Offering food, water, and sweet sherbets to pilgrims and the underprivileged on Dwadashi morning"
     ],
+    "shloka": {
+      "text": "वैशाखस्य सिते पक्षे राम चैकादशी भवेत् ।\nमोहिनी नाम सा प्रोक्ता सर्वपापहरा परा ॥",
+      "transliteration": "Vaiśākhasya site pakṣe rāma caikādaśī bhavet |\nMohinī nāma sā proktā sarvapāpaharā parā ||",
+      "translation": "O Rama, in the bright half of Vaishakha there is an Ekadashi. It is called Mohini, the great one that takes away all sins.",
+      "source": "Padma Purāṇa, Uttara Khaṇḍa 49.7"
+    },
     "practice": "Fast from grains, contemplate the transcendent beauty of Lord Vishnu, and release worldly addictions through devotional surrender."
   },
   {
@@ -1851,6 +1900,12 @@ export const FESTIVAL_STORIES: FestivalStory[] = [
       "Performing tarpana and dedicating the fast's spiritual merit for the peace and liberation of departed souls",
       "Donating seasonal fruits, grains, and dakshina to deserving scholars and needy families on Dwadashi"
     ],
+    "shloka": {
+      "text": "अपरां समुपोष्यैव पूजयित्वा त्रिविक्रमम् ।\nसर्वपापविनिर्मुक्तो विष्णुलोके महीयते ॥",
+      "transliteration": "Aparāṃ samupoṣyaiva pūjayitvā trivikramam |\nSarvapāpavinirmukto viṣṇuloke mahīyate ||",
+      "translation": "Whoever fasts on Apara and worships Trivikrama is freed from all sins and honoured in the world of Vishnu.",
+      "source": "Padma Purāṇa, Uttara Khaṇḍa 50.19–20"
+    },
     "practice": "Fast from grains, meditate on the boundless mercy of Lord Vishnu, and dedicate prayers to the elevation of suffering souls."
   },
   {
@@ -1865,6 +1920,12 @@ export const FESTIVAL_STORIES: FestivalStory[] = [
       "Strict fasting from grains, pulses, and beans throughout Shravana Krishna Ekadashi",
       "Night vigil chanting the Vishnu Sahasranama, Hari Stotra, and reading the Kamika Ekadashi Mahatmya"
     ],
+    "shloka": {
+      "text": "ये संसारार्णवे मग्नाः पापपंकसमाकुले ।\nतेषामुद्धरणार्थाय कामिकाव्रतमुत्तमम् ॥",
+      "transliteration": "Ye saṃsārārṇave magnāḥ pāpapaṃkasamākule |\nTeṣāmuddharaṇārthāya kāmikāvratamuttamam ||",
+      "translation": "For those sunk in the ocean of worldly life, thick with the mud of sin, the Kamika vow is the best way to be lifted out.",
+      "source": "Padma Purāṇa, Uttara Khaṇḍa 54.14"
+    },
     "practice": "Offer fresh Tulsi leaves to Lord Vishnu with devotion, observe grainless fasting, and pray for purification from past errors."
   },
   {
@@ -1879,6 +1940,12 @@ export const FESTIVAL_STORIES: FestivalStory[] = [
       "Performing Pavitraropana by offering sanctified cotton threads or garlands to the deity of Lord Vishnu",
       "Distributing milk, fruits, and financial support to children, pregnant mothers, and the needy on Dwadashi"
     ],
+    "shloka": {
+      "text": "श्रावणे शुक्लपक्षे तु पुत्रदा नाम विश्रुता ।\nएकादशी वांच्छितदा कुरुध्वं तद्व्रतं जनाः ॥",
+      "transliteration": "Śrāvaṇe śuklapakṣe tu putradā nāma viśrutā |\nEkādaśī vāṃcchitadā kurudhvaṃ tadvrataṃ janāḥ ||",
+      "translation": "In the bright half of Shravana is the Ekadashi known as Putrada, which gives what is wished for. Keep that vow, O people.",
+      "source": "Padma Purāṇa, Uttara Khaṇḍa 55.32"
+    },
     "practice": "Observe fast from grains, offer water and support to living beings, and pray for the welfare and wisdom of the next generation."
   },
   {
@@ -1893,6 +1960,12 @@ export const FESTIVAL_STORIES: FestivalStory[] = [
       "Night vigil chanting the holy names of Vishnu, reciting the Vishnu Sahasranama, and studying sacred texts",
       "Offering food, water, and charitable assistance to the distressed and underprivileged on Dwadashi morning"
     ],
+    "shloka": {
+      "text": "मासि भाद्रपदे राजन्कृष्णपक्षेति शोभना ।\nएकादशी समायाता अजा नामेति पुण्यदा ॥",
+      "transliteration": "Māsi bhādrapade rājankṛṣṇapakṣeti śobhanā |\nEkādaśī samāyātā ajā nāmeti puṇyadā ||",
+      "translation": "O king, in the dark half of the month of Bhadrapada a beautiful Ekadashi has come. Its name is Aja, and it gives merit.",
+      "source": "Padma Purāṇa, Uttara Khaṇḍa 56.14"
+    },
     "practice": "Fast from grains, practice unwavering adherence to truth in all dealings, and meditate upon Lord Hrishikesha."
   },
   {
@@ -1907,6 +1980,12 @@ export const FESTIVAL_STORIES: FestivalStory[] = [
       "Worship of Lord Shaligrama and Lord Vishnu with fresh tulsi leaves, yellow cloth, and fragrant incense",
       "Feeding cows, crows, Brahmins, and the needy with wholesome food offerings on Dwadashi morning"
     ],
+    "shloka": {
+      "text": "आश्विने कृष्णपक्षे तु इंदिरा नाम नामतः ।\nतस्या व्रतप्रभावेन महापापं प्रणश्यति ॥",
+      "transliteration": "Āśvine kṛṣṇapakṣe tu iṃdirā nāma nāmataḥ |\nTasyā vrataprabhāvena mahāpāpaṃ praṇaśyati ||",
+      "translation": "In the dark half of Ashvina is the one named Indira. By the power of its vow even great sin is destroyed.",
+      "source": "Padma Purāṇa, Uttara Khaṇḍa 58.2"
+    },
     "practice": "Fast from grains, perform ancestral offerings with devotion, and dedicate your spiritual merit to the elevation of your forefathers."
   },
   {
@@ -1921,6 +2000,12 @@ export const FESTIVAL_STORIES: FestivalStory[] = [
       "Night-long vigil (Jagarana) reciting the Vishnu Sahasranama and meditating on sensory self-mastery",
       "Donating grains, clothes, and financial charity to deserving seekers and the impoverished on Dwadashi"
     ],
+    "shloka": {
+      "text": "पापांकुशेति विख्याता सर्वपापहरा परा ।\nपद्मनाभाभिधानं मां पूजयेत्तत्र मानवः ॥",
+      "transliteration": "Pāpāṃkuśeti vikhyātā sarvapāpaharā parā |\nPadmanābhābhidhānaṃ māṃ pūjayettatra mānavaḥ ||",
+      "translation": "It is known as Papankusha, the great one that takes away all sins. On it a person should worship me under the name Padmanabha.",
+      "source": "Padma Purāṇa, Uttara Khaṇḍa 59.3"
+    },
     "practice": "Fast from grains, practice mindful self-restraint over sensory impulses, and meditate on Lord Padmanabha."
   },
   {
@@ -1935,6 +2020,12 @@ export const FESTIVAL_STORIES: FestivalStory[] = [
       "Night vigil chanting the Sri Suktam, Lakshmi Ashtakam, and Vishnu Sahasranama in preparation for Diwali",
       "Offering sweets, fruits, and financial charity to underprivileged families and temples on Dwadashi"
     ],
+    "shloka": {
+      "text": "धेनुः श्वेता यथा कृष्णा उभयोः सदृशं पयः ।\nतथैव तुल्यफलदं स्मृतमेकादशीद्वयम् ॥",
+      "transliteration": "Dhenuḥ śvetā yathā kṛṣṇā ubhayoḥ sadṛśaṃ payaḥ |\nTathaiva tulyaphaladaṃ smṛtamekādaśīdvayam ||",
+      "translation": "A white cow and a black cow give the same milk. In the same way, the two Ekadashis of the month are held to give equal fruit.",
+      "source": "Padma Purāṇa, Uttara Khaṇḍa 60.53"
+    },
     "practice": "Fast from grains, worship Lord Damodara and Mahalakshmi, light evening ghee lamps, and chant the sacred names of Rama and Vishnu."
   }
 ];

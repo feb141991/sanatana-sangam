@@ -38,14 +38,14 @@ export const mantraJapaMalaEssay: JournalEssay = {
       paragraphs: [
         "In every major contemplative tradition of the East, spiritual practitioners hold a string of beads in their right hand, moving quietly through cycles of prayer. In Sanatan Dharma, this practice is known as Japa—the continuous, loving repetition of a sacred acoustic name or formula (Mantra).",
         "Yet modern seekers often view the Japa mala as nothing more than a rudimentary counting tool, akin to a mechanical clicker. In classical Mantrashastra and the Agamas, however, a consecrated mala is an extraordinarily sensitive energetic battery.",
-        "With every rotation, the beads absorb the practitioner's prana, emotional devotion, and acoustic vibration. Handled correctly according to Shastric etiquette, the mala becomes a powerful spiritual talisman that instantly calms the mind the moment it touches the fingers."
+        "A mala used every day becomes a companion in prayer, so it is treated with care. For many people, just holding a familiar mala helps the mind settle."
       ]
     },
     {
       heading: "The Materia Sacra: Tulsi, Rudraksha, and Crystal",
       paragraphs: [
         "A common point of confusion among modern meditators is whether the material of the beads actually matters. Can one chant Shiva mantras on a Tulsi mala, or Krishna mantras on a Rudraksha mala?",
-        "The classical texts (such as the Shiva Purana and Hari Bhakti Vilasa) provide unambiguous guidance based on the subtle energetic qualities of each material:",
+        "Different traditions prefer different beads. The Shiva Purana praises Rudraksha. The other pairings below are what the traditions commonly keep:",
         "1. Tulsi Mala (Sacred Basil Wood): Tulsi is the beloved consort of Lord Narayana. Her wood is light, aromatic, and cooling, naturally reducing excess Pitta dosha. It is strictly prescribed for all Vaishnava mantras: the Hare Krishna Mahamantra, the Ashtakshara Mantra ('Om Namo Narayanaya'), the Dwadashakshara Mantra ('Om Namo Bhagavate Vasudevaya'), and the Rama Mantra. Chanting Vishnu mantras on Tulsi invokes tenderness, spiritual devotion, and deep inner peace.",
         "2. Rudraksha Mala (Tears of Shiva): Botanically derived from the seed of the Elaeocarpus ganitrus tree, Rudraksha is revered in the Shiva Purana and classical Ayurveda for its cooling, grounding influence on the agitated mind (Vata dosha), naturally steadying the breath and calming the senses during deep meditation. It is the mandatory vehicle for Shaiva, Shakta, and Smarta mantras: the Panchakshari ('Om Namah Shivaya'), the Mahamrityunjaya, the Navarna Chandi Mantra, and Bhairava mantras. Rudraksha cultivates laser-like concentration, fearlessness, and fiery spiritual willpower (Tapas). (This is a devotional and Ayurvedic understanding of the seed's influence on the mind, not a medical claim about blood pressure or heart rhythm -- a cardiovascular condition calls for a physician.)",
         "3. Spatika (Quartz Crystal) and Kamal Gatta (Lotus Seed): Spatika crystal promotes absolute mental clarity and is sacred to Goddess Saraswati and Gayatri Japa, while black lotus seeds (Kamal Gatta) are employed specifically for Mahalakshmi abundance liturgies."
@@ -61,7 +61,7 @@ export const mantraJapaMalaEssay: JournalEssay = {
         "Every classical mala contains exactly 108 counting beads, anchored by a single larger, crowning bead known as the Meru, Sumeru, or Guru bead.",
         "Many explanations are offered for the number 108. A popular modern one is astronomical: the average distance between the Earth and the Sun is roughly 108 times the Sun's diameter, and the distance between the Earth and the Moon is roughly 108 times the Moon's diameter. It is a pleasing match, not a documented origin of the number.",
         "When the practitioner chants, they begin at the first bead adjacent to the Meru and move forward. When the 108th bead is completed, the Meru bead is reached again. The Brihatkalottara states the rule: 'Meru na langhayet mantri', one who practises mantra should not cross the Meru, for crossing it brings fault.",
-        "The Meru represents the crown chakra (Sahasrara), the transcendent supreme reality, and the lineage of the spiritual Guru. To cross over it is to step over the Guru. Instead, upon reaching the 108th bead, the practitioner pauses in reverent gratitude, flips the mala with their fingers, and chants the subsequent round in reverse order, keeping the spiritual current contained and intensified within."
+        "The Meru represents the crown chakra (Sahasrara), the transcendent supreme reality, and the lineage of the spiritual Guru. To cross over it is to step over the Guru. Instead, at the 108th bead, pause in thanks, turn the mala around with your fingers, and chant the next round in the other direction."
       ],
       quote: {
         text: "One who practises mantra should not cross the Meru; by crossing it, one incurs fault.",
@@ -102,8 +102,8 @@ export const mantraJapaMalaEssay: JournalEssay = {
       reference: "Shiva Purana, Vidyeshvara Samhita, Chapter 25 (Rudraksha Mahatmya)."
     },
     {
-      text: "The rules governing Tulsi malas, non-crossing of the Meru bead, and finger postures.",
-      reference: "Sanatana Goswami, Hari Bhakti Vilasa, Vilasa 17 (Japa Prakarana); Brihatkalottara (on not crossing the Meru)."
+      text: "On not crossing the Meru bead.",
+      reference: "Brihatkalottara (on not crossing the Meru)."
     },
     {
       text: "The three acoustic tiers of Japa: Vachika, Upamshu, and Manasika.",

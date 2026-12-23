@@ -70,6 +70,19 @@ describe('the journal does not state unsupported body claims or cite papers that
     expect(quotes.filter((line) => wrong.test(line))).toEqual([]);
   });
 
+  it('a day rule is not credited to a digest chapter nobody has read', () => {
+    // 2026-12-23: these essays credited the Nirnaya Sindhu, or Hari Bhakti Vilasa 7, 8, 12, 13, 15 and 17, with rules that
+    // were never opened there. The rules were read in the Dharmasindhu and are credited to it.
+    const unread = /Kamalakara Bhatta, Nirnaya Sindhu, Pariccheda|Hari Bhakti Vilasa, Vilasa (7|8|12|13|15|17)\b|canonical rules of the Nirnaya/;
+    expect(essays.filter((essay) => unread.test(shown(essay))).map((essay) => essay.slug)).toEqual([]);
+  });
+
+  it('no quotation was printed under a translator who did not write it', () => {
+    const reworded =
+      /two extremes should not be followed by one who has gone forth\.\.\.|aggregate of virtue; Right Effort|these are the five vows|repeating the sacred Gayatri until the sun appears|dare not approach the one who utters/;
+    expect(essays.filter((essay) => reworded.test(shown(essay))).map((essay) => essay.slug)).toEqual([]);
+  });
+
   it("a verse credited to Burgess is in Burgess's words", () => {
     const known = [
       'Time is the destroyer of the worlds; another Time has for its nature to bring to pass.',

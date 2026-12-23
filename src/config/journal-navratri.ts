@@ -54,7 +54,7 @@ export const navratriEssay: JournalEssay = {
       paragraphs: [
         "Because planetary positions are dynamic, astronomical scenarios frequently arise where Chitra Nakshatra or Vaidhriti Yoga blankets the entire morning of Pratipada tithi, or where Pratipada begins only late in the forenoon.",
         "When such calendar conflicts occur, panic often ensues among devotees. The Dharmasindhu gives a simple answer: Abhijit Muhurta.",
-        "Abhijit Muhurta is the eighth Muhurta of the day, occurring precisely at the center of the daytime span (approximately 24 minutes before and 24 minutes after local astronomical noon). Named after Abhijit (the constellation of undisputed victory), this solar window is blessed with the grace of Lord Vishnu. The Dharmasindhu names it as the time for Ghatasthapana when the morning cannot be used."
+        "Abhijit Muhurta is the eighth Muhurta of the day. It sits in the middle of the daytime, from about 24 minutes before local noon to 24 minutes after. Named after Abhijit (the constellation of undisputed victory), this solar window is blessed with the grace of Lord Vishnu. The Dharmasindhu names it as the time for Ghatasthapana when the morning cannot be used."
       ]
     },
     {

@@ -73,7 +73,7 @@ export const chaturmasya2027Essay: JournalEssay = {
     {
       heading: "Traditional Four-Month Niyamas",
       paragraphs: [
-        "Across Smriti digests such as the Dharma Sindhu and Puranic Chaturmasya Mahatmyas, householders traditionally adopt one modest, sustainable discipline—whether daily mantra japa, temple seva, or seasonal dietary simplicity—while postponing grand worldly celebrations until Devutthana Ekadashi.",
+        "The Dharmasindhu describes how the vow is taken: after breaking the Ekadashi fast, on the evening of Dwadashi, or, in another view, on Ekadashi itself. It says that Shaivas and others may keep it too. Many families today choose one steady practice, such as daily japa, temple seva or simpler food. They leave weddings and other large celebrations until Devutthana Ekadashi.",
       ],
       table: {
         caption: "Classical monthly observance pattern during Chaturmasya",
@@ -114,8 +114,8 @@ export const chaturmasya2027Essay: JournalEssay = {
         "Padma Purana, Uttara Khanda (Devashayani Ekadashi narrative); Skanda Purana, Chaturmasya Mahatmya.",
     },
     {
-      text: "Dharma Sindhu (Chaturmasya Vrata Rules)",
-      reference: "Kasinatha Upadhyaya, Dharma Sindhu, Chaturmasya Prakarana.",
+      text: "Dharmasindhu (when the Chaturmasya vow is taken)",
+      reference: "Kashinatha Upadhyaya, Dharmasindhu, Pariccheda 2.",
     },
     {
       text: "Bhagavad Gita, Chapter 6, Verse 17",

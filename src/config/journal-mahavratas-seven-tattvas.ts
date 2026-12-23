@@ -61,8 +61,9 @@ export const mahavratasTattvasEssay: JournalEssay = {
         ],
       },
       quote: {
-        text: "Desisting from injury, falsehood, stealing, unchastity, and attachment from worldly objects—these are the five vows.",
+        text: "To turn away from injury, falsehood, stealing, unchastity and attachment to possessions is a vow.",
         source: "Tattvartha Sutra 7.1 (Acharya Umaswati)",
+        context: "Shoonaya's translation from the Sanskrit",
       },
     },
     {

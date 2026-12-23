@@ -33,7 +33,7 @@ export const abhijitMuhurtaEssay: JournalEssay = {
   keyTakeaways: [
     "Abhijit is the 8th of 15 equal diurnal Muhurtas between local sunrise and sunset (approximately 24 minutes before and after local solar noon).",
     "Local solar noon shifts by longitude, timezone offset, and season, so Abhijit Muhurta rarely equals a fixed 11:36 AM–12:24 PM wall-clock window.",
-    "Tradition celebrates Abhijit Muhurta for neutralizing minor timing flaws. The Muhurta Chintamani lists it among the Muhurtas to avoid on Wednesdays (Budhavara / Saumya-vara).",
+    "By tradition, Abhijit Muhurta makes up for small faults in timing. The Muhurta Chintamani says to avoid it on Wednesdays.",
   ],
   sections: [
     {
@@ -90,10 +90,6 @@ export const abhijitMuhurtaEssay: JournalEssay = {
     {
       text: "Division of Dinamaana (Daytime) into Fifteen Muhurtas",
       reference: "Surya Siddhanta & Siddhanta Shiromani (Bhaskaracharya II), Kala-mana sections.",
-    },
-    {
-      text: "Dharmasindhu & Nirnaya Sindhu: Daily Muhurta and Sandhya Observance Rules",
-      reference: "Kashinatha Upadhyaya, Dharmasindhu; Kamalakara Bhatta, Nirnaya Sindhu.",
     },
   ],
   relatedSlugs: [

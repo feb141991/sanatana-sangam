@@ -56,9 +56,14 @@ export const diwaliLakshmiPujaEssay: JournalEssay = {
       paragraphs: [
         "A truly auspicious Diwali muhurta requires the simultaneous convergence of three independent astronomical criteria:",
         "First, Kartika Krishna Amavasya (the new moon tithi) must be actively reigning. Amavasya represents the absolute stillness of the lunar mind—the complete absence of moonlight that allows the inner spiritual flame (Atma Jyoti) to shine unimpeded.",
-        "Second, the ritual must take place during Pradosh Kaal (the 96-minute twilight window following local sunset), when day merges into night and the energetic atmosphere is exceptionally receptive.",
+        "Second, the puja takes place during Pradosh Kaal, the evening window when day turns into night.",
         "Third, traditional practitioners synchronize this window with an auspicious Choghadiya segment—predominantly Shubh (auspicious), Labh (gainful), or Amrit (immortal). If Vrishabha Lagna, Pradosh Kaal, and a favorable Choghadiya overlap on Amavasya, that thirty-to-forty-minute window is considered the golden pinnacle of the annual economic calendar."
-      ]
+      ],
+      quote: {
+        text: "Then, at the time of Pradosha, one should worship the auspicious Indira (Lakshmi), and make a clean pavilion for her with cloths of many kinds.",
+        source: "Skanda Purana, Vaishnava Khanda, Kartikamasa Mahatmya, Chapter 9, Verse 74",
+        context: "Shoonaya's translation from the Sanskrit"
+      }
     },
     {
       heading: "Dhanteras and Yamadeepdaan: The Healing Foundations",
@@ -94,8 +99,8 @@ export const diwaliLakshmiPujaEssay: JournalEssay = {
   },
   citations: [
     {
-      text: "The requirement of Sthira Lagna (Taurus) for permanent wealth invocation on Deepavali.",
-      reference: "Kamalakara Bhatta, Nirnaya Sindhu, Pariccheda 2 (Kartika Amavasya Prakarana)."
+      text: "Lakshmi worshipped at Pradosha on the new moon of Diwali.",
+      reference: "Skanda Purana, Vaishnava Khanda, Kartikamasa Mahatmya, Chapter 9."
     },
     {
       text: "Astrological characteristics of Movable, Fixed, and Dual signs in horary and electional astrology.",

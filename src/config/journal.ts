@@ -198,8 +198,8 @@ const journalEssays: JournalEssay[] = [
       {
         "heading": "The Threshold of Noise: Entering the Sacred Enclosure",
         "paragraphs": [
-          "Modern life is loud. Between the low rumble of traffic and the chime of notifications, we are rarely out of reach of noise, and it is hard to pray while part of us is still listening for the next interruption. Temple architects, known as the Sthapatis, gave the visitor something we now have to look for: a gradual walk away from all that.",
-          "When one enters a great temple complex such as the Brihadisvara Temple in Thanjavur or the Meenakshi Sundareswarar Temple in Madurai, one immediately notices the enclosure walls known as Prakaras. As a visitor passes through the towering Gopuram and crosses each courtyard in turn, the bustle of the bazaar falls further behind.",
+          "Modern life is loud. With traffic outside and phones that keep chiming, we are rarely away from noise. It is hard to pray while part of us is still listening for the next interruption. Temple architects, known as the Sthapatis, gave the visitor something we now have to look for: a gradual walk away from all that.",
+          "At a great temple, such as the Brihadisvara in Thanjavur or the Meenakshi Sundareswarar in Madurai, the first thing you notice is the enclosure walls, called Prakaras. As a visitor passes through the towering Gopuram and crosses each courtyard in turn, the bustle of the bazaar falls further behind.",
           "By the time the seeker reaches the Ardha Mandapa, the street is hard to hear. The air is often cooler, the light has dimmed to the glow of oil lamps, and the body, without being told to, begins to slow down."
         ]
       },
@@ -209,12 +209,17 @@ const journalEssays: JournalEssay[] = [
           "At the center of the temple lies the Garbhagriha, literally the womb-chamber. To step up to its threshold is to face a space unlike any ordinary modern room: small, almost without windows, and enclosed by thick walls of stone.",
           "Hard stone reflects sound instead of soaking it up, so a chant spoken in such a chamber seems to come from every side at once. We have not found measurements showing that the builders planned a particular acoustic effect, and we do not claim one. What any visitor can notice is that a low voice carries there, and that a loud one feels out of place.",
           "When the temple bell (Ghanta) is struck, its bronze rings on long after the blow, and the ear follows the sound as it thins out. When it ends, the silence that remains does not feel empty. It feels full."
-        ]
+        ],
+        "quote": {
+          "text": "The body is said to be a temple, and the living soul in it is Shiva alone.",
+          "source": "Maitreya Upanishad, Chapter 2, Verse 1",
+          "context": "Shoonaya's translation from the Sanskrit"
+        }
       },
       {
         "heading": "Pradakshina: Walking Around the Centre",
         "paragraphs": [
-          "Silence in the temple tradition is not forced; it is walked into. The practice of Pradakshina, or circumambulating the sanctum in a clockwise direction, is a bridge between worldly agitation and meditative stillness.",
+          "Silence in the temple tradition is not forced; it is walked into. Pradakshina, walking clockwise around the sanctum, helps a busy mind grow quiet.",
           "As the seeker walks slowly around the massive stone walls, the right shoulder turned inward toward the center, the breath tends to settle into the pace of the walk. The feel of bare feet on stone, warm at midday or cool at dawn, brings a wandering mind back to where it is.",
           "The deliberate turns around the cardinal directions disorient the calculating, future-oriented intellect. In the dim ambulatory passageways behind the sanctum, where daylight barely penetrates, the seeker is stripped of the visual stimuli that dominate daily life. The mind ceases its habitual scanning for novelty and is gently compelled toward internal contemplation."
         ]
@@ -553,7 +558,7 @@ const journalEssays: JournalEssay[] = [
       {
         "heading": "The Monetization of Human Outrage",
         "paragraphs": [
-          "We live in an attention economy that makes money from our reactions, and anger is one of the easiest to provoke. Modern social platforms are algorithmically optimized to reward grievance, polarization, and performative contempt. When we open our news feeds, we often meet material that is there because it provokes us.",
+          "We live in an attention economy that makes money from our reactions, and anger is one of the easiest to provoke. Social platforms often reward anger, division and public scorn. When we open our news feeds, we often meet material that is there because it provokes us.",
           "In early Buddhist psychology (Abhidhamma), the emotion of aversion is known as Dosa. Dosa is defined as a toxic mental factor characterized by burning, agitation, and the urge to strike out or reject. Crucially, the Buddha noted that Dosa always harms the person harboring it first. In the famous imagery of the Visuddhimagga, holding onto anger is like picking up a burning coal with bare hands to throw at another: your own skin is charred before the coal ever reaches its target.",
           "Many people believe their outrage is righteous, justified, and productive. Yet chronic outrage rarely produces constructive societal transformation. Instead, it clouds our judgment and leaves the seeker emotionally depleted and cynical."
         ],
@@ -575,7 +580,7 @@ const journalEssays: JournalEssay[] = [
       {
         "heading": "The Rigorous Protocol of Metta Bhavana",
         "paragraphs": [
-          "Contrary to popular modern portrayals, Metta Bhavana (the cultivation of loving-kindness) is not vague wishful thinking. In classical monastic training, it is a systematic, rigorous protocol with clearly defined progressive stages. It has also been studied in a modest way: in a 2013 experiment, a short course of compassion training increased people's altruistic giving (Weng et al.).",
+          "Metta Bhavana, the practice of loving-kindness, is not vague wishful thinking. In monastic training it is taught step by step, in clear stages. It has also been studied in a modest way: in a 2013 experiment, a short course of compassion training increased people's altruistic giving (Weng et al.).",
           "The meditation begins with oneself. This is not out of narcissism, but from deep psychological realism: one cannot pour water from an empty jug. If you harbor subconscious self-hatred or unexamined shame, any love you project onto others will be tinged with manipulation or expectation.",
           "Once warmth and goodwill are established within one's own chest, the beam of attention expands to a respected benefactor (someone for whom gratitude arises effortlessly), then to a dear friend, then to a neutral person (a stranger, a delivery driver, someone toward whom you have no strong feelings).",
           "Only when stability is achieved across these easier categories does the practitioner turn toward the difficult person (someone who has criticized, wronged, or provoked you). The practice does not require condoning their harmful actions; it involves wishing that they may be free from the greed, anger, and delusion that drove those actions."
@@ -760,7 +765,12 @@ const journalEssays: JournalEssay[] = [
           "Anekantavada was not merely an abstract metaphysical theory; it was operationalized through a rigorous linguistic method known as Syadavada: the doctrine of conditional predication.",
           "The particle 'Syat' in Sanskrit translates roughly to 'in some respect,' 'from a certain standpoint,' or 'conditionally.' The Jain logicians established the Saptabhangi, a seven-fold formula of assertion: 1. Syat asti (in some respect, it is); 2. Syat nasti (in some respect, it is not); 3. Syat asti nasti cha (in some respect, it both is and is not); 4. Syat avyaktavyam (in some respect, it is inexpressible); and three further permutations.",
           "When applied to everyday speech, Syadavada is a profound spiritual discipline. It forbids the careless assertion of sweeping absolutes. Before claiming 'This political system is evil' or 'This person is selfish,' the practitioner pauses and qualifies: 'From the standpoint of recent economic policy, this system has caused distress; yet from the standpoint of social cohesion, it provided stability.' This linguistic precision cools the heat of rage and opens space for mutual understanding."
-        ]
+        ],
+        "quote": {
+          "text": "Understanding comes through the means of knowledge (pramana) and through points of view (naya).",
+          "source": "Tattvartha Sutra, Chapter 1, Sutra 6",
+          "context": "Shoonaya's translation from the Sanskrit"
+        }
       },
       {
         "heading": "Intellectual Ahimsa: Non-Violence of the Mind",
@@ -837,7 +847,12 @@ const journalEssays: JournalEssay[] = [
           "A traditional Gyan Chaupar board is structured around seventy-two distinct squares arranged in nine horizontal tiers of eight cells each. These tiers represent the cosmological ladder of Vedic philosophy, ascending from the lowest netherworlds (Patala) through the physical Earth (Bhu Loka), the subtle astral realms (Bhuvar and Svar Lokas), to the supreme abode of absolute liberation (Vaikuntha or Moksha) at square sixty-eight.",
           "Each square is inscribed not with an arbitrary number, but with a specific psychological state, moral virtue, or spiritual obstacle. As the player rolls the cowrie shells (representing karmic momentum), their counter lands on squares representing actual daily experiences: illusion (Maya), greed (Lobha), jealousy (Masan), charity (Daan), truth (Satya), discernment (Viveka), and devotion (Bhakti).",
           "The game forces the player to witness the laws of cause and effect in real time. One does not climb by clever maneuvering or tactical aggression; one ascends through the spontaneous grace of virtue. Landing on square seventeen, Compassion (Daya), carries the player directly up the ladder to square thirty-nine, the realm of the celestial guardians (Deva Loka)."
-        ]
+        ],
+        "quote": {
+          "text": "The yogi who strives with effort, cleansed of wrong and perfected through many births, then reaches the highest goal.",
+          "source": "Bhagavad Gita, Chapter 6, Verse 45",
+          "context": "Shoonaya's translation from the Sanskrit"
+        }
       },
       {
         "heading": "The Venom of the Great Serpents",

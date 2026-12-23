@@ -104,9 +104,9 @@ export const pradosh2027Essay: JournalEssay = {
       reference: "21 verified Pradosh Vrat dates published for 2027 (read 28 November 2026).",
     },
     {
-      text: "Skanda Purana & Nirnaya Sindhu (Pradosha Kaal Definition)",
+      text: "Skanda Purana & Dharmasindhu (what Pradosha is)",
       reference:
-        "Skanda Purana, Brahma Khanda, Brahmottara Khanda, Chapter 6; Kamalakara Bhatta, Nirnaya Sindhu, Pariccheda 2.",
+        "Skanda Purana, Brahma Khanda, Brahmottara Khanda, Chapter 6; Kashinatha Upadhyaya, Dharmasindhu, Pariccheda 1 (Trayodashi).",
     },
     {
       text: "Vratraj (Weekday Pradosha Classifications)",

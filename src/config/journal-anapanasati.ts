@@ -49,9 +49,9 @@ export const anapanasatiEssay: JournalEssay = {
         "Delivered to an assembly of monks on a full-moon evening in Savatthi, the discourse moves gracefully from gross physical sensation to subtle emotional tone, clarity of consciousness, and direct observation of impermanence and release.",
       ],
       quote: {
-        text: "Mindfully he breathes in, mindfully he breathes out. Breathing in long, he understands: 'I breathe in long'; or breathing out long, he understands: 'I breathe out long.'",
+        text: "Just mindful, they breathe in. Mindful, they breathe out. Breathing in heavily they know: ‘I’m breathing in heavily.’ Breathing out heavily they know: ‘I’m breathing out heavily.’",
         source: "Ānāpānasati Sutta, Majjhima Nikāya 118",
-        context: "Translated by Bhikkhu Ñāṇamoli & Bhikkhu Bodhi, The Middle Length Discourses of the Buddha",
+        context: "Translated by Bhikkhu Sujato, SuttaCentral",
       },
     },
     {
