@@ -133,6 +133,7 @@ try {
     if (rule.launch_status !== 'included') continue;
     if (!LUNAR_FAMILIES.has(rule.rule_family)) continue;
     if (evaluatorCoveredSlugs.has(rule.slug)) continue;
+    if (rule.book_rule) continue; // dated by its book rule (engine.ts), never by the legacy attribute
     if (!rule.corrected_lunar_masa_name) {
       console.error(
         `❌ "${rule.slug}" (rule_family: ${rule.rule_family}) is launch_status: 'included' ` +

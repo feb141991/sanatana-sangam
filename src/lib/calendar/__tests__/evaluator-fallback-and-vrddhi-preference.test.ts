@@ -52,26 +52,31 @@ describe('2028 at Ujjain on the production evaluator path', () => {
   let rows: ReturnType<typeof calculateOccurrencesWithEvaluator>;
   beforeAll(() => { rows = calculateOccurrencesWithEvaluator(2028); }, 600_000);
 
-  // Founder rulings 2026-11-26/27 (not council ratified), on the same 2028 run.
-  it('2028 tie-break rulings: Vasant Panchami 31 Jan, Hartalika Teej 22 Aug, Sankashti 8 Aug, Ekadashi moved off Dashami dawn', () => {
+  // Since 2026-12-15 the founder's ruling is that the books decide: Vasant Panchami, Dhanteras, Ekadashi and (second
+  // pass, same day) Hartalika Teej take their day from Dharmasindhu (book_day). Sankashti still uses the 2026-11-26/27 ruling.
+  // Hartalika 2028: Tritiya runs 08:44 on 22 Aug to 05:10 on 23 Aug, before that sunrise, so the later day holds none and
+  // the text takes the earlier. The date is the one the 2026-11-26 kshaya ruling gave; only the evaluator's own
+  // 'kshaya_previous_day' tag is gone, because the book rule no longer goes through that fallback.
+  it('2028: Vasant Panchami 31 Jan, Hartalika Teej 22 Aug, Sankashti 8 Aug, Smarta and Vaishnava Ekadashi', () => {
     const on = (slug: string) => rows.resolved.filter(r => r.slug === slug);
     expect(on('vasant-panchami').map(r => r.date)).toEqual(['2028-01-31']);
-    expect(on('vasant-panchami')[0].diagnostics).toContain('tie_break_first');
     expect(on('hartalika-teej').map(r => r.date)).toEqual(['2028-08-22']);
-    expect(on('hartalika-teej')[0].diagnostics).toContain('kshaya_previous_day');
+    expect(on('hartalika-teej')[0].diagnostics).not.toContain('kshaya_previous_day');
     expect(on('sankashti-chaturthi').map(r => r.date)).toContain('2028-08-08');
     expect(on('sankashti-chaturthi').map(r => r.date)).not.toContain('2028-08-09');
-    const eka = on('ekadashi').map(r => r.date);
-    expect(eka).toContain('2028-08-17');
-    expect(eka).not.toContain('2028-08-16');
-    expect(on('aja-ekadashi').map(r => r.date)).toEqual(['2028-08-17']);
+    // Dashami touches dawn on 16 August: Smartas keep that day, Vaishnavas the next (Hari Bhakti Vilasa).
+    for (const slug of ['ekadashi', 'aja-ekadashi']) {
+      const august = on(slug).filter(r => r.date === '2028-08-16' || r.date === '2028-08-17');
+      expect(august.map(r => [r.date, r.variant_key === 'vaishnava_vidhava']).sort()).toEqual([
+        ['2028-08-16', false], ['2028-08-17', true],
+      ]);
+    }
     expect(rows.unresolved.filter(u => ['vasant-panchami', 'hartalika-teej', 'sankashti-chaturthi', 'ekadashi'].includes(u.slug))).toEqual([]);
   });
 
-  it('Dhanteras is 16 Oct by the sunrise fallback (Trayodashi starts 3 minutes after Day 1 pradosha ends)', () => {
+  it('Dhanteras is 15 Oct, the evening Trayodashi (Dharmasindhu)', () => {
     const dhanteras = rows.resolved.filter(r => r.slug === 'dhanteras');
-    expect(dhanteras.map(r => r.date)).toEqual(['2028-10-16']);
-    expect(dhanteras[0].diagnostics).toContain('fallback_conditions');
+    expect(dhanteras.map(r => r.date)).toEqual(['2028-10-15']);
     expect(rows.unresolved.some(u => u.slug === 'dhanteras')).toBe(false);
   });
 

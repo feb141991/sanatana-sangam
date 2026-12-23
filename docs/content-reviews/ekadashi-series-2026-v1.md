@@ -92,3 +92,17 @@ Unsupported claims removed; no new religious claim added.
 
 Guard: `src/lib/__tests__/festival-unsupported-science.test.ts`.
 Not changed and not verified: the story's statement, credited to the Padma Purana, that Papa-Purusha takes shelter in food grains on Ekadashi.
+
+## Amendment, 2026-12-22 (the card verses)
+
+Direction from the founder in chat (“Fix the verses”), after the check in `card-verse-check-2026-12-22.md`. The new wording below has not yet been read by him, and no pandit has checked it.
+
+- All 25 shown verses: the Padma Purana chapter credit on the verse is removed. None of them is in the chapter it named. The verses stay.
+- `devshayani-ekadashi`, card and story: the verse is now Padma Purana, Uttara Khanda 64.15 as the linked copy reads it, credited there. The story had credited Bhavishyottara Purana 28.19.
+- `devutthana-ekadashi` translations: the added sentence about lighting the three worlds is removed.
+- `nirjala-ekadashi` translations: “our intellect”, which the Sanskrit does not say, is removed.
+- `rama-ekadashi` English: the added description of Lakshmi-Narayana is removed.
+
+The chapter numbers in the table above, and on the story and ritual text of the same cards, are two higher than the linked copy. They are not changed here.
+
+Guard: `src/lib/__tests__/card-verse-credits.test.ts`.

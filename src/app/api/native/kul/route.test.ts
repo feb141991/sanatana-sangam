@@ -16,6 +16,8 @@ import { POST as postFamilyMember } from "./family/route";
 
 type DbResult = { data: unknown; error: Error | null };
 type FakeQuery = {
+  not: (column: string, operator: string, value: unknown) => FakeQuery;
+  gt: (column: string, value: string) => FakeQuery;
   select: (columns?: string) => FakeQuery;
   eq: (column: string, value: string | boolean) => FakeQuery;
   in: (column: string, value: string[]) => FakeQuery;
@@ -74,6 +76,12 @@ function createSupabase(
         },
         or(value) {
           filters.push({ table, value });
+          return query;
+        },
+        not() {
+          return query;
+        },
+        gt() {
           return query;
         },
         maybeSingle: async () => result,
@@ -278,6 +286,87 @@ describe("/api/native/kul", () => {
     } finally {
       vi.useRealTimers();
     }
+  });
+
+  it("dates each saved lunar date by the rule on its row", async () => {
+    // Chaitra Shukla Dashami 2027 at Ujjain: the afternoon has it on 15 April, sunrise on the 16th.
+    const event = (id: string, tithi_resolution: "sunrise" | "afternoon") => ({
+      id, title: id, event_type: "death_anniversary", event_date: "2027-04-15", recurring: true, description: null, member_id: null,
+      date_system: "tithi", masa: 1, paksha: "shukla", tithi: 10, month_system: "amanta", masa_is_adhika: false, tithi_resolution,
+    });
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2027-04-01T06:00:00.000Z"));
+    try {
+      const { supabase } = createSupabase({
+        profiles: [{ data: { kul_id: "kul-1" }, error: null }, { data: [], error: null }],
+        kul_members: [{ data: { kul_id: "kul-1", role: "guardian" }, error: null }, { data: [], error: null }],
+        kuls: [{ data: { id: "kul-1", name: "Sharma Family", calendar_latitude: 23.1765, calendar_longitude: 75.7885, calendar_reference_label: "Ujjain reference", calendar_timezone: "Asia/Kolkata", calendar_month_system: "amanta" }, error: null }],
+        kul_events: [{ data: [event("by-afternoon", "afternoon"), event("by-sunrise", "sunrise")], error: null }],
+      });
+      getApiUser.mockResolvedValue({ user: { id: "user-1" }, error: null, supabase });
+
+      const response = await GET(request("https://shoonaya.com/api/native/kul"));
+
+      expect(response.status).toBe(200);
+      const json = await response.json() as { events: Array<Record<string, unknown>> };
+      expect(json.events.map((row) => [row.id, row.tithi_resolution, row.resolved_civil_date])).toEqual([
+        ["by-afternoon", "afternoon", "2027-04-15"],
+        ["by-sunrise", "sunrise", "2027-04-16"],
+      ]);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  // A lunar death anniversary on Chaitra Shukla Shashthi, seen on 1 September 2027 at Ujjain.
+  async function familySnapshot(viewer: { tradition: string | null }, choices: DbResult) {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2027-09-01T06:00:00.000Z"));
+    try {
+      const { supabase } = createSupabase({
+        profiles: [{ data: { kul_id: "kul-1" }, error: null }, { data: [{ id: "user-1", ...viewer }], error: null }],
+        kul_members: [{ data: { kul_id: "kul-1", role: "guardian" }, error: null }, { data: [], error: null }],
+        kuls: [{ data: { id: "kul-1", name: "Sharma Family", calendar_latitude: 23.1765, calendar_longitude: 75.7885, calendar_reference_label: "Ujjain reference", calendar_timezone: "Asia/Kolkata", calendar_month_system: "amanta" }, error: null }],
+        kul_events: [{ data: [{
+          id: "death", title: "Dadaji", event_type: "death_anniversary", event_date: "2027-04-12", recurring: true,
+          description: null, member_id: null, date_system: "tithi", masa: 1, paksha: "shukla", tithi: 6,
+          month_system: "amanta", masa_is_adhika: false, tithi_resolution: "afternoon",
+        }], error: null }, choices],
+      });
+      getApiUser.mockResolvedValue({ user: { id: "user-1" }, error: null, supabase });
+      const response = await GET(request("https://shoonaya.com/api/native/kul"));
+      const json = await response.json() as { events: Array<Record<string, unknown>> };
+      return { status: response.status, event: json.events?.[0] };
+    } finally {
+      vi.useRealTimers();
+    }
+  }
+
+  it("shows a Hindu or unset viewer the family's Pitru Paksha day", async () => {
+    for (const tradition of ["hindu", null]) {
+      const { event } = await familySnapshot({ tradition }, { data: [], error: null });
+      expect(event.pitru_paksha).toMatchObject({ date: "2027-09-21", day: 6, reason: "same_tithi", chosen_day: null });
+    }
+  });
+
+  it("leaves it out for another tradition", async () => {
+    for (const tradition of ["sikh", "jain", "buddhist"]) {
+      const { status, event } = await familySnapshot({ tradition }, { data: [], error: null });
+      expect(status).toBe(200);
+      expect(event).not.toHaveProperty("pitru_paksha");
+    }
+  });
+
+  it("uses the day the family chose", async () => {
+    const { event } = await familySnapshot({ tradition: "hindu" }, { data: [{ id: "death", pitru_paksha_day: 9 }], error: null });
+    expect(event.pitru_paksha).toMatchObject({ date: "2027-09-24", day: 9, chosen_day: 9, book_day: 6, reason: "family_choice" });
+  });
+
+  it("shows the book day while the column does not exist, and fails rather than guess when the choice cannot be read", async () => {
+    const missing = await familySnapshot({ tradition: "hindu" }, { data: null, error: Object.assign(new Error("column"), { code: "42703" }) });
+    expect(missing.event.pitru_paksha).toMatchObject({ day: 6, chosen_day: null });
+    const failed = await familySnapshot({ tradition: "hindu" }, { data: null, error: Object.assign(new Error("timeout"), { code: "57014" }) });
+    expect(failed.status).toBe(503);
   });
 
   it("creates a circle through the authenticated RPC with a cryptographically generated invite code", async () => {

@@ -30,6 +30,11 @@ describe('the year on "Panchang today"', () => {
     expect(eraRow('jain', '2027-01-05T12:00:00+05:30')).toBe('2553 V.N.S.');
   });
 
+  it('turns the Vikram Samvat on Chaitra Shukla Pratipada, 7 April in 2027', () => {
+    expect(eraRow('hindu', '2027-04-06T12:00:00+05:30')).toBe('2083 Vikram Samvat');
+    expect(eraRow('hindu', '2027-04-07T12:00:00+05:30')).toBe('2084 Vikram Samvat');
+  });
+
   it('shows no era row where no year is settled', () => {
     expect(eraRow('buddhist', '2027-01-05T12:00:00+05:30')).toBeNull();
     expect(eraRow('sikh', '2028-03-20T12:00:00+05:30')).toBeNull();

@@ -32,11 +32,8 @@ test('Holi is explicitly Holika Dahan and Rangwali Holi is a separate deferred r
     skipped_tithi: 'first_qualifying_date',
     tie_break: 'first_qualifying_date',
   });
-  // Approved 2026-11-11: Purnima at pradosha with no Bhadra, Bhadra-puccha fallback (puccha length proposed, 72 minutes).
-  assert.deepEqual(holika.evaluator_conditions, [
-    { type: 'lunar_month', value: 'Phalguna', monthSystem: 'amanta' },
-    { type: 'holika_dahan', pucchaMinutes: 72 },
-  ]);
+  // Since 2026-12-15 the day comes from Dharmasindhu (pradosha, with its own Bhadra cases).
+  assert.equal(holika.book_rule?.id, 'holika_dahan');
   assert.equal(rangwali.display_name, 'Rangwali Holi');
   assert.equal(rangwali.launch_status, 'deferred');
   // Rangwali Holi is the civil day after Holika Dahan (convention relation, ae394bb), not an independent tithi rule.

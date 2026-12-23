@@ -2,13 +2,13 @@
  * era-year.ts
  *
  * The year shown beside a tradition's calendar. Each one turns on that tradition's own new year, not on 1 January.
- * Null means no source settles the year for that day, and none is shown.
+ * Null means no source settles the year for that day, and none is shown. The Vikram Samvat is not here: the panchang
+ * engine works it out (vikramSamvatYear), so that the website and the app turn it on the same day.
  *
  * Days are civil dates (YYYY-MM-DD) at the place whose calendar is on screen. Free of rules.json and node:fs so that
  * client components can import it.
  */
-import { getLunarMonth, getSunriseForDateStr } from '@sangam/panchang-engine';
-import { REFERENCE_LOCATION_UJJAIN } from '@/lib/panchang';
+import { getLunarMonth, getSunriseForDateStr, REFERENCE_LOCATION_UJJAIN } from '@sangam/panchang-engine';
 import nanakshahiNewYears from '../../../docs/sources/nanakshahi-new-years.json';
 
 /** The civil date of an instant in a timezone; without one, in the timezone the code is running in. */

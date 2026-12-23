@@ -283,12 +283,15 @@ ruling (it ratifies the status quo). This unblocks Sikh sourcing against SGPC
 as a Tier-1 authority (`docs/sources/candidate-sources-sikh-buddhist-jain.md`),
 which was previously blocked on this fork, not on missing sources.
 
-### 3.2 ⚠ Current Samvat implementation
+### 3.2 Current Samvat implementation (2026-12-21)
 
-`packages/panchang-engine/src/index.ts:431-434` rolls the Vikram Samvat year on a
-hardcoded **1 April**, with the code's own comment admitting "±14 days". Replace
-with the profile's true new-year rule (Chaitra Śukla Pratipadā or Kārtika Śukla
-Pratipadā), which becomes available once §1 is implemented.
+The engine (`vikramSamvatYear` in `packages/panchang-engine/src/index.ts`, 0.2.7; the website calls it) turns the
+Vikram Samvat year on Chaitra Shukla Pratipada as Dharmasindhu gives it: the Pratipada at the place's sunrise, the
+earlier day when neither or both sunrises hold it, and the added Chaitra's Pratipada when there is one (2029: 16 March
+at Ujjain).
+
+⚠ Still open: the Gujarati Kartika reckoning exists as `vikram_gujarat` but no screen asks for it, and it still turns at
+the new moon instant.
 
 ---
 

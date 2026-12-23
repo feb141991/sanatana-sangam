@@ -7,6 +7,9 @@ import {
 
 import {
   getKulLocalDate,
+  kulTithiRequestKey,
+  kulTithiRuleFor,
+  kulTithiUnresolvedMessage,
   resolveKulRecurringGregorianDate,
   resolveNextKulTithiDates,
   validateKulCalendarTimezone,
@@ -24,6 +27,7 @@ describe("Native KUL calendar resolution", () => {
     if (!month.ok) return;
     const tithiIndex = Math.floor(computeAstronomy(sunrise).elongation / 12) + 1;
     const request: KulTithiRequest = {
+      rule: "sunrise",
       masa: month.monthIndex + 1,
       paksha: tithiIndex <= 15 ? "shukla" : "krishna",
       tithi: ((tithiIndex - 1) % 15) + 1,
@@ -49,13 +53,57 @@ describe("Native KUL calendar resolution", () => {
 
   it("labels the fifteenth tithi according to its paksha", () => {
     const requests: KulTithiRequest[] = [
-      { masa: 7, paksha: "shukla", tithi: 15, monthSystem: "amanta", masaIsAdhika: false },
-      { masa: 7, paksha: "krishna", tithi: 15, monthSystem: "amanta", masaIsAdhika: false },
+      { rule: "sunrise", masa: 7, paksha: "shukla", tithi: 15, monthSystem: "amanta", masaIsAdhika: false },
+      { rule: "afternoon", masa: 7, paksha: "krishna", tithi: 15, monthSystem: "amanta", masaIsAdhika: false },
     ];
     const resolved = resolveNextKulTithiDates(requests, "2026-10-03", ujjain);
     expect([...resolved.values()].map((value) => value.tithiLabel)).toEqual([
       "Ashwin Shukla Purnima",
       "Ashwin Krishna Amavasya",
     ]);
+  });
+});
+
+// A death anniversary is the yearly shraddha, which the Dharmasindhu (proposed reading) keeps on the day whose
+// afternoon has the tithi. Every other family date still follows the tithi at sunrise.
+describe("which rule a family date follows", () => {
+  const from = "2026-12-16";
+  const ask = (rule: "sunrise" | "afternoon", masa: number, paksha: "shukla" | "krishna", tithi: number, extra: Partial<KulTithiRequest> = {}): KulTithiRequest =>
+    ({ rule, masa, paksha, tithi, monthSystem: "amanta", masaIsAdhika: false, ...extra });
+  const dateOf = (request: KulTithiRequest, start = from) =>
+    resolveNextKulTithiDates([request], start, ujjain).get(kulTithiRequestKey(request))?.civilDate;
+
+  it("gives death anniversaries the afternoon rule and everything else sunrise", () => {
+    expect(kulTithiRuleFor("death_anniversary")).toBe("afternoon");
+    for (const type of ["birthday", "anniversary", "puja", "satsang", "custom"]) expect(kulTithiRuleFor(type), type).toBe("sunrise");
+  });
+
+  it("dates a death anniversary on a tithi that no sunrise carries", () => {
+    // Bhadrapada Krishna Shashthi 2027 begins after one sunrise and ends before the next.
+    expect(dateOf(ask("sunrise", 6, "krishna", 6))).toBeNull();
+    expect(dateOf(ask("afternoon", 6, "krishna", 6))).toBe("2027-09-21");
+  });
+
+  it("answers the same tithi by each rule, each with its own date", () => {
+    const both = [ask("sunrise", 1, "shukla", 10), ask("afternoon", 1, "shukla", 10)];
+    const resolved = resolveNextKulTithiDates(both, from, ujjain);
+    expect(both.map((request) => resolved.get(kulTithiRequestKey(request))?.civilDate)).toEqual(["2027-04-16", "2027-04-15"]);
+  });
+
+  it("keeps a death in an added month in the regular month of a year without one, and in the added month when there is one", () => {
+    const added = ask("afternoon", 3, "shukla", 5, { masaIsAdhika: true });
+    expect(dateOf(added)).toBe(dateOf(ask("afternoon", 3, "shukla", 5)));
+    expect(dateOf(added, "2026-05-01")).toBe("2026-05-20");
+  });
+
+  it("names the cause when no date comes, without blaming the family calendar", () => {
+    const adhika = ask("sunrise", 3, "shukla", 5, { masaIsAdhika: true });
+    expect(dateOf(adhika)).toBeNull();
+    expect(kulTithiUnresolvedMessage(adhika)).toContain("Adhika month");
+    expect(kulTithiUnresolvedMessage(ask("sunrise", 6, "krishna", 6))).toContain("No sunrise falls on this tithi");
+    for (const request of [adhika, ask("sunrise", 6, "krishna", 6), ask("afternoon", 6, "krishna", 6)]) {
+      // None of these messages points the person at their location or calendar reference.
+      expect(kulTithiUnresolvedMessage(request)).not.toMatch(/location|reference/i);
+    }
   });
 });

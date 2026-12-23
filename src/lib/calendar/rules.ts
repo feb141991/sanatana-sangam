@@ -1,6 +1,6 @@
 export * from './variant-qualifier';
 import rulesJson from '../../../packages/dharma-rules/src/festivals/rules.json';
-import type { RuleCondition } from '@sangam/dharma-rules';
+import type { BookRule, RuleCondition } from '@sangam/dharma-rules';
 
 export interface DisputedVariant {
   variant_key: string;
@@ -31,6 +31,8 @@ export interface SubObservance {
   kind?: 'major' | 'vrat' | 'regional';
   launch_status?: 'included' | 'deferred';
   citation?: string;
+  /** Day rule read from the books. When present it decides this sub-observance's civil date. */
+  book_rule?: BookRule;
   /** Optional tithi-at-ritual-window rule that selects this sub-observance's civil date. */
   date_selection?: {
     period: 'aparahna' | 'madhyahna' | 'pradosha' | 'nishita' | 'arunodaya' | 'sunrise';
@@ -101,6 +103,10 @@ export interface ObservanceRule {
   /** Explicit profile applicability metadata; descriptive unless profile_scope is engine_enforced. */
   calendar_profiles?: string[];
   profile_scope?: 'descriptive' | 'engine_enforced';
+  /** Day rule read from the books (dharma-rules/conditions/book-days.ts). When present it decides the date. */
+  book_rule?: BookRule;
+  /** A relative day that stays on its parent's calculated date although the parent now follows a book rule. */
+  parent_reading?: 'calculated';
   /** Canonical conditions consumed by the condition-based evaluator. */
   evaluator_conditions?: RuleCondition[];
   /** Used only when no day satisfies evaluator_conditions; exactly one qualifying day is required. */
@@ -111,6 +117,17 @@ export interface ObservanceRule {
   evaluator_tie_break?: 'first_qualifying_day' | 'last_qualifying_day';
   /** If the selected day also satisfies these, the observance moves to the next civil day (Ekadashi: Dashami at Arunodaya). */
   evaluator_viddha_shift_conditions?: RuleCondition[];
+  /**
+   * A second day some families keep, shown beside the observance when it differs. It never becomes a second
+   * occurrence row: two rows would read as a tradition dispute and put the observance under review.
+   */
+  evaluator_alternative_date?: {
+    label: string;
+    note: string;
+    conditions: RuleCondition[];
+    fallback_conditions?: RuleCondition[];
+    tie_break?: 'first_qualifying_day' | 'last_qualifying_day';
+  };
   /** previous_day: a tithi present at no sunrise (kshaya) is observed on the civil day it runs in. */
   evaluator_kshaya_day?: 'previous_day';
   relation?: {
@@ -128,7 +145,7 @@ export interface ObservanceRule {
     paksha: 'shukla' | 'krishna' | 'both';
     lunar_month: string;
     month_system: 'amanta' | 'purnimanta';
-    period: 'sunrise' | 'purvahna' | 'madhyahna' | 'aparahna' | 'pradosha' | 'nishita' | 'arunodaya' | 'moonrise';
+    period: 'sunrise' | 'purvahna' | 'madhyahna' | 'aparahna' | 'pradosha' | 'nishita' | 'arunodaya' | 'moonrise' | 'sunset_vedha' | 'night_moonrise';
     mode: 'at' | 'touches' | 'prevails' | 'majority';
     skipped_tithi: 'previous_day' | 'following_day' | 'first_qualifying_date';
     tie_break: 'first_qualifying_date' | 'last_qualifying_date' | 'human_review';

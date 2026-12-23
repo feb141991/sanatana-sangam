@@ -4,6 +4,7 @@ import { sendPushNotification } from '@/lib/push-server';
 import { buildNotificationSafetyResponse, getNotificationSafetyState } from '@/lib/notification-safety';
 import { canSendInLocalWindow, getLocalDateIso, resolveTimeZone } from '@/lib/sacred-time';
 import { getPitruPakshaDay, getPitruPakshaBannerCopy } from '@/lib/pitru-paksha';
+import { withAfternoonMahalaya } from '@/lib/pitru-paksha-shraddha';
 import { REFERENCE_LOCATION_UJJAIN } from '@/lib/panchang';
 import { getCandidateTypePipelineMode, isCandidateResolverGloballyEnabled } from '@/lib/notification-candidate-pipeline-mode';
 
@@ -12,6 +13,9 @@ import { getCandidateTypePipelineMode, isCandidateResolverGloballyEnabled } from
 //
 // Fires every morning at 3 AM UTC. During the astronomically derived local
 // Pitru Paksha window, sends ancestor-remembrance notifications to Hindu users.
+// The days are counted by sunrise; the day marked Mahalaya Amavasya is the one
+// whose afternoon has Amavasya (Dharmasindhu), which can be the day before the
+// window's last sunrise day. The text never names a tithi (see getPitruPakshaBannerCopy).
 //
 // notification_key "pitru-paksha:<date>" prevents duplicate sends per day.
 // ─────────────────────────────────────────────────────────────────────────────
@@ -81,7 +85,9 @@ export async function GET(request: Request) {
 
       const localDate = getLocalDateIso(now, tz);
       const eventDate = getLocalDateIso(now, location.tz);
-      const pitruInfo = getPitruPakshaDay(eventDate, location);
+      // The day count follows the sunrise window; the Mahalaya mark follows the book's afternoon rule.
+      const windowDay = getPitruPakshaDay(eventDate, location);
+      const pitruInfo = windowDay ? withAfternoonMahalaya(windowDay, location) : null;
       return pitruInfo ? [{ user, localDate, eventDate, pitruInfo }] : [];
     });
 

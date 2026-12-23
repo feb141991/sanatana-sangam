@@ -9,7 +9,9 @@ import {
   resolveNextKulTithiDates,
   validateKulCalendarTimezone,
   type KulTithiRequest,
+  type KulTithiRule,
 } from './native-kul-tithi';
+import { observesPitruPaksha, resolveFamilyPitruPakshaDay } from './kul-pitru-paksha';
 
 const DEFAULT_REMINDER_TIME = '09:00';
 const LOCAL_TIME_RE = /^(0[8-9]|1\d|2[01]):[0-5]\d$/;
@@ -23,6 +25,8 @@ export type FamilyRemembranceProfile = {
   family_remembrance_opt_in_generation: number;
   notification_quiet_hours_start: number | null;
   notification_quiet_hours_end: number | null;
+  /** Read only to decide whether the Pitru Paksha day applies; absent means the person has not said. */
+  tradition?: string | null;
 };
 
 export type FamilyRemembranceMembership = { id: string; user_id: string; kul_id: string };
@@ -48,7 +52,11 @@ export type FamilyRemembranceEvent = {
   tithi: number | null;
   month_system: 'amanta' | 'purnimanta' | null;
   masa_is_adhika: boolean;
+  /** The rule the row was saved under; its date is found the same way it was found then. */
+  tithi_resolution: KulTithiRule;
   member_remembrance_generation: number;
+  /** The Pitru Paksha day the family chose for this relative; absent means the day the book gives. */
+  pitru_paksha_day?: number | null;
 };
 
 function languageFor(value: string | null): 'en' | 'hi' | 'pa' {
@@ -71,12 +79,22 @@ const COPY = {
   },
 } as const;
 
+// The Pitru Paksha day, when no yearly date falls with it. Punjabi has no reviewed text for it, so English is sent.
+// The family dates are on the Kutumb screen's Home section; "family" is its family tree.
+const FAMILY_DATES_PATH = '/kul?section=home';
+
+const PITRU_BODY = {
+  en: 'Today is your family’s Pitru Paksha day to remember someone dear. Open your KUL family dates and confirm with your tradition.',
+  hi: 'आज पितृ पक्ष में आपके परिवार का स्मरण-दिन है। KUL में परिवार की तिथियाँ देखें और अपनी परंपरा से पुष्टि करें।',
+} as const;
+
 function eventTithiRequest(event: FamilyRemembranceEvent): KulTithiRequest | null {
   if (
     event.date_system !== 'tithi' || event.masa === null || event.paksha === null ||
     event.tithi === null || event.month_system === null
   ) return null;
   return {
+    rule: event.tithi_resolution,
     masa: event.masa,
     paksha: event.paksha,
     tithi: event.tithi,
@@ -122,8 +140,10 @@ function planLocalReminder(
 
 /**
  * Builds at most one privacy-safe reminder per user and local date. Each event
- * is resolved against its own KUL reference; tithis use the existing sunrise
- * calculation and are never described as a ritual muhurta.
+ * is resolved against its own KUL reference; a tithi date uses the rule its row
+ * was saved under (afternoon or sunrise) and is never described as a ritual muhurta.
+ * A lunar death anniversary also has the family's Pitru Paksha day, for a Hindu
+ * or unset profile, under the same opt-in and the same one-per-day grouping.
  */
 export function buildFamilyRemembranceCandidates(input: {
   profiles: FamilyRemembranceProfile[];
@@ -132,6 +152,8 @@ export function buildFamilyRemembranceCandidates(input: {
   events: FamilyRemembranceEvent[];
   deceasedMemberIds: Set<string>;
   now: Date;
+  /** False when the families' chosen days could not be read: no Pitru Paksha reminder is planned from a guess. */
+  pitruChoicesRead?: boolean;
 }): { candidates: NotificationCandidateInsert[]; unresolvedCount: number; skippedScheduleCount: number } {
   const calendarById = new Map(input.calendars.map((calendar) => [calendar.id, calendar]));
   const eventById = new Map(input.events.map((event) => [event.id, event]));
@@ -144,6 +166,7 @@ export function buildFamilyRemembranceCandidates(input: {
   }
 
   const occurrenceByEventId = new Map<string, string>();
+  const pitruByEventId = new Map<string, { date: string; day: number }>();
   let unresolvedCount = 0;
   for (const [kulId, events] of eligibleEventsByKul) {
     const calendar = calendarById.get(kulId);
@@ -171,6 +194,14 @@ export function buildFamilyRemembranceCandidates(input: {
           const date = resolved.get(kulTithiRequestKey(request))?.civilDate;
           if (date) occurrenceByEventId.set(event.id, date);
           else unresolvedCount += 1;
+          if (input.pitruChoicesRead === false) continue;
+          const pitru = resolveFamilyPitruPakshaDay(
+            request,
+            event.pitru_paksha_day,
+            today,
+            { lat: calendar.calendar_latitude!, lon: calendar.calendar_longitude!, tz: timezone },
+          );
+          if (pitru) pitruByEventId.set(event.id, { date: pitru.date, day: pitru.day });
         }
       } catch {
         // A single invalid location must not suppress other KULs. No candidate
@@ -188,7 +219,7 @@ export function buildFamilyRemembranceCandidates(input: {
 
   const profileById = new Map(
     input.profiles
-      .filter((profile) => profile.wants_family_remembrance_reminders !== false)
+      .filter((profile) => profile.wants_family_remembrance_reminders === true)
       .map((profile) => [profile.id, profile]),
   );
   const grouped = new Map<string, {
@@ -201,16 +232,25 @@ export function buildFamilyRemembranceCandidates(input: {
     kulIds: string[];
     memberIds: string[];
     membershipIds: string[];
-      familyDates: string[];
-    }>();
+    familyDates: string[];
+    annualEventIds: string[];
+    pitruEventIds: string[];
+  }>();
 
   let skippedScheduleCount = 0;
   for (const membership of input.memberships) {
     const profile = profileById.get(membership.user_id);
     if (!profile) continue;
     const events = eligibleEventsByKul.get(membership.kul_id) ?? [];
-    for (const event of events) {
-      const date = occurrenceByEventId.get(event.id);
+    const occurrences = events.flatMap((event) => [
+      { event, kind: 'annual' as const, date: occurrenceByEventId.get(event.id) },
+      {
+        event,
+        kind: 'pitru' as const,
+        date: observesPitruPaksha(profile.tradition) ? pitruByEventId.get(event.id)?.date : undefined,
+      },
+    ]);
+    for (const { event, kind, date } of occurrences) {
       if (!date) continue;
       const plan = planLocalReminder(date, profile, input.now);
       if (!plan) {
@@ -229,18 +269,23 @@ export function buildFamilyRemembranceCandidates(input: {
         memberIds: [],
         membershipIds: [],
         familyDates: [],
+        annualEventIds: [],
+        pitruEventIds: [],
       };
       current.eventIds.push(event.id);
       current.kulIds.push(membership.kul_id);
       current.memberIds.push(event.member_id);
       current.membershipIds.push(membership.id);
       current.familyDates.push(date);
+      (kind === 'annual' ? current.annualEventIds : current.pitruEventIds).push(event.id);
       grouped.set(key, current);
     }
   }
 
-  const candidates = [...grouped.values()].flatMap(({ profile, date, scheduledFor, expiresAt, timezone, eventIds, kulIds, memberIds, membershipIds, familyDates }) => {
+  const candidates = [...grouped.values()].flatMap(({ profile, date, scheduledFor, expiresAt, timezone, eventIds, kulIds, memberIds, membershipIds, familyDates, annualEventIds, pitruEventIds }) => {
     const uniqueEventIds = [...new Set(eventIds)].sort();
+    const uniqueAnnualIds = [...new Set(annualEventIds)].sort();
+    const uniquePitruIds = [...new Set(pitruEventIds)].sort();
     const uniqueKulIds = [...new Set(kulIds)].sort();
     const uniqueMemberIds = [...new Set(memberIds)].sort();
     const uniqueMembershipIds = [...new Set(membershipIds)].sort();
@@ -277,15 +322,14 @@ export function buildFamilyRemembranceCandidates(input: {
         .filter((membership) => membership.user_id === profile.id)
         .map((membership) => [membership.kul_id, membership]),
     );
-    const eventSources = uniqueEventIds.flatMap((id) => {
+    const sourceFor = (id: string, occurrenceDate: string | undefined) => {
       const event = eventById.get(id);
       const membership = event ? membershipByKul.get(event.kul_id) : null;
       const calendar = event ? calendarById.get(event.kul_id) : null;
-      const occurrenceDate = occurrenceByEventId.get(id);
-      if (!event || !membership || !calendar || !occurrenceDate) return [];
-      return [{
-          event_id: event.id,
-          event_generation: event.remembrance_generation,
+      if (!event || !membership || !calendar || !occurrenceDate) return null;
+      return {
+        event_id: event.id,
+        event_generation: event.remembrance_generation,
         event_type: 'death_anniversary',
         kul_id: event.kul_id,
         member_id: event.member_id,
@@ -307,8 +351,17 @@ export function buildFamilyRemembranceCandidates(input: {
           month_system: calendar.calendar_month_system,
           generation: calendar.remembrance_generation,
         },
-      }];
-    });
+      };
+    };
+    // A yearly date's source keeps the shape it always had, so reminders already planned keep their fingerprint.
+    const eventSources = [
+      ...uniqueAnnualIds.flatMap((id) => sourceFor(id, occurrenceByEventId.get(id)) ?? []),
+      ...uniquePitruIds.flatMap((id) => {
+        const pitru = pitruByEventId.get(id);
+        const source = sourceFor(id, pitru?.date);
+        return pitru && source ? [{ ...source, pitru_paksha_day: pitru.day }] : [];
+      }),
+    ];
     if (eventSources.length === 0) return [];
     const fingerprint = createHash('sha256').update(JSON.stringify({
       eventIds: uniqueEventIds,
@@ -325,8 +378,12 @@ export function buildFamilyRemembranceCandidates(input: {
       quietHoursStart: profile.notification_quiet_hours_start,
       quietHoursEnd: profile.notification_quiet_hours_end,
     })).digest('hex').slice(0, 24);
-    const language = languageFor(profile.app_language);
-    const copy = COPY[language];
+    const pitruOnly = uniqueAnnualIds.length === 0;
+    const spoken = languageFor(profile.app_language);
+    const language = pitruOnly && spoken === 'pa' ? 'en' : spoken;
+    const copy = pitruOnly && language !== 'pa'
+      ? { title: COPY[language].title, body: PITRU_BODY[language] }
+      : COPY[language];
     return [{
       user_id: profile.id,
       event_type: 'family_remembrance',
@@ -339,7 +396,7 @@ export function buildFamilyRemembranceCandidates(input: {
       priority: 30,
       title: copy.title,
       body: copy.body,
-      action_url: '/kul?section=family',
+      action_url: FAMILY_DATES_PATH,
       language,
       timezone,
       tradition: null,
@@ -347,7 +404,7 @@ export function buildFamilyRemembranceCandidates(input: {
       source_status: 'user_provided',
       source_refs: {},
       metadata: {
-        action_url: '/kul?section=family',
+        action_url: FAMILY_DATES_PATH,
         profile_generation: profile.family_remembrance_opt_in_generation,
         reminder_time: profile.family_remembrance_time ?? DEFAULT_REMINDER_TIME,
         quiet_hours_start: profile.notification_quiet_hours_start,
@@ -360,7 +417,7 @@ export function buildFamilyRemembranceCandidates(input: {
         family_calendar_dates: [...new Set(familyDates)].sort(),
         local_date: date,
         timezone,
-        reminder_kind: 'annual_family_remembrance',
+        reminder_kind: pitruOnly ? 'pitru_paksha_family_remembrance' : 'annual_family_remembrance',
         copy_is_private: true,
       },
     }];

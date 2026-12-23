@@ -3,6 +3,7 @@ import sitemap from '@/app/sitemap';
 import { calculateObservancesForYearCorrected } from '@/lib/calendar/engine';
 import { lunarMonthLabel } from '@/lib/calendar/lunar-month-label';
 import rules from '@sangam/dharma-rules/src/festivals/rules.json';
+import { computeAstronomy } from '../../../packages/panchang-engine/src/core/astronomy';
 import { MAJOR_FESTIVAL_SLUGS_FOR_SEO, TOP_DIASPORA_CITIES } from './festival-seo-pages';
 import {
   computeFestivalCityFacts,
@@ -38,7 +39,7 @@ describe('festival city facts', () => {
 });
 
 describe('lunar month on festival city pages', () => {
-  type MonthRule = { slug: string; corrected_lunar_masa_name?: string | null; corrected_month_system?: string | null };
+  type MonthRule = { slug: string; corrected_lunar_masa_name?: string | null; corrected_month_system?: string | null; book_rule?: { id: string } };
   const years = [2026, 2027];
 
   // The slugs and cities are the ones the sitemap publishes, not a second list.
@@ -78,16 +79,21 @@ describe('lunar month on festival city pages', () => {
         if (!date || !rule?.corrected_lunar_masa_name) continue;
         const text = lunarMonthLabel(localCivilNoon(date, resolveFestivalSeoCity(city)!.tz))?.text ?? '';
         const system = rule.corrected_month_system === 'purnimanta' ? 'Purnimanta' : 'Amanta';
-        const expected = text.includes(' / ')
-          ? `${rule.corrected_lunar_masa_name} (${system})`
-          : rule.corrected_lunar_masa_name;
+        // When Pratipada holds no sunrise, Navratri starts on the Amavasya day (Dharmasindhu). Where the city's
+        // noon still falls before the new moon, its own lunar month is the previous one.
+        const previous = ({ Chaitra: 'Phalguna', Ashwin: 'Bhadrapada' } as Record<string, string>)[rule.corrected_lunar_masa_name];
+        const amavasyaAtNoon = rule.book_rule?.id === 'navratri_start'
+          && computeAstronomy(localCivilNoon(date, resolveFestivalSeoCity(city)!.tz)).elongation >= 348;
+        const month = amavasyaAtNoon && previous ? previous : rule.corrected_lunar_masa_name;
+        const expected = text.includes(' / ') ? `${month} (${system})` : month;
         expect(text.split(' / '), `${slug} ${city} ${date}`).toContain(expected);
         checked += 1;
       }
     }
     // 21 festivals have both a rule month and an engine date (18 prior Hindu rules plus 3 Sikh/Buddhist/Jain rules
-    // added 2026-12-11: vesak-buddha-purnima, asalha-puja, mahavir-jayanti): a skip must not pass quietly.
-    expect(checked).toBe(21 * TOP_DIASPORA_CITIES.length * years.length);
+    // added 2026-12-11: vesak-buddha-purnima, asalha-puja, mahavir-jayanti), plus guru-purnima, computed since
+    // 2026-12-15: a skip must not pass quietly.
+    expect(checked).toBe(22 * TOP_DIASPORA_CITIES.length * years.length);
   });
 
   it('shows no lunar month when there is no festival date to take it from', () => {
@@ -117,12 +123,12 @@ describe('published festival date on city pages', () => {
     ...extra,
   });
 
-  it('uses the published 2026 Diwali date, not the engine\'s', () => {
-    // Production on 2026-11-26: published 8 Nov; the page computed 9 Nov.
+  it('uses the published date, not the engine\'s, when the two differ', () => {
+    // The engine gives 8 Nov 2026 (Dharmasindhu); a published row saying otherwise still wins on the page.
     const engine = calculateObservancesForYearCorrected(2026, FESTIVAL_DATE_LOCATION).find((o) => o.slug === 'diwali')?.date;
-    expect(engine).toBe('2026-11-09');
-    const rows = [row('2026-11-08', { is_primary_variant: true }), row('2026-11-08'), row('2026-11-08', { computed_timezone: 'Asia/Calcutta' })];
-    expect(selectPublishedFestivalDate(rows, 'diwali', 2026)).toBe('2026-11-08');
+    expect(engine).toBe('2026-11-08');
+    const rows = [row('2026-11-09', { is_primary_variant: true }), row('2026-11-09'), row('2026-11-09', { computed_timezone: 'Asia/Calcutta' })];
+    expect(selectPublishedFestivalDate(rows, 'diwali', 2026)).toBe('2026-11-09');
   });
 
   it('prefers the primary variant and otherwise needs every row to agree', () => {

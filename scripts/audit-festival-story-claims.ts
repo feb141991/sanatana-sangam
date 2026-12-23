@@ -9,9 +9,8 @@ const structurallyIncomplete = FESTIVAL_STORIES.filter((story) =>
   !story.origin.trim() ||
   !story.significance.trim() ||
   story.rituals.length === 0 ||
-  !story.shloka.text.trim() ||
-  !story.shloka.translation.trim() ||
-  !story.shloka.source.trim()
+  (story.shloka !== undefined &&
+    (!story.shloka.text.trim() || !story.shloka.translation.trim() || !story.shloka.source.trim()))
 ).map((story) => story.slug);
 
 const outsideAdvertisedWordRange = FESTIVAL_STORIES.map((story) => ({
@@ -20,17 +19,15 @@ const outsideAdvertisedWordRange = FESTIVAL_STORIES.map((story) => ({
 })).filter(({ words }) => words < 480 || words > 580);
 
 const attributionOnlySources = FESTIVAL_STORIES
-  .filter((story) => !/\d/u.test(story.shloka.source))
-  .map((story) => ({ slug: story.slug, source: story.shloka.source }));
+  .filter((story) => story.shloka !== undefined && !/\d/u.test(story.shloka.source))
+  .map((story) => ({ slug: story.slug, source: story.shloka?.source }));
 
 // Unresolved classification tags or placeholder provenance labels
 const placeholderSources = FESTIVAL_STORIES
   .filter((story) =>
-    story.shloka.source.includes('Tier') ||
-    story.shloka.source.includes('Canonical Source') ||
-    story.shloka.source.includes('Canonical Liturgy')
+    ['Tier', 'Canonical Source', 'Canonical Liturgy'].some((label) => story.shloka?.source.includes(label))
   )
-  .map((story) => ({ slug: story.slug, source: story.shloka.source }));
+  .map((story) => ({ slug: story.slug, source: story.shloka?.source }));
 
 // Radha Ashtami is calendar-visible while its narrative remains pending
 // source review. Keep that gate closed rather than invent story content.

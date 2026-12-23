@@ -11,6 +11,7 @@ import {
   type FamilyRemembranceMembership,
   type FamilyRemembranceProfile,
 } from '@/lib/kul-family-remembrance-candidate';
+import { readPitruPakshaChoices } from '@/lib/kul-pitru-paksha';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -93,7 +94,7 @@ async function readOptedInProfiles(supabase: SupabaseClient): Promise<FamilyReme
   let lastId: string | null = null;
   for (;;) {
     let query = supabase.from('profiles')
-      .select('id, timezone, app_language, wants_family_remembrance_reminders, family_remembrance_time, family_remembrance_opt_in_generation, notification_quiet_hours_start, notification_quiet_hours_end')
+      .select('id, timezone, app_language, wants_family_remembrance_reminders, family_remembrance_time, family_remembrance_opt_in_generation, notification_quiet_hours_start, notification_quiet_hours_end, tradition')
       .eq('wants_family_remembrance_reminders', true)
       .or('is_deleting.is.null,is_deleting.eq.false')
       .order('id', { ascending: true })
@@ -153,7 +154,7 @@ export async function GET(request: Request) {
         supabase, 'kuls', 'id, remembrance_generation, calendar_latitude, calendar_longitude, calendar_timezone, calendar_reference_label, calendar_month_system', 'id', kulIds,
       ),
       readRowsForIds<FamilyRemembranceEvent>(
-        supabase, 'kul_events', 'id, remembrance_generation, kul_id, member_id, event_date, recurring, date_system, masa, paksha, tithi, month_system, masa_is_adhika', 'kul_id', kulIds,
+        supabase, 'kul_events', 'id, remembrance_generation, kul_id, member_id, event_date, recurring, date_system, masa, paksha, tithi, month_system, masa_is_adhika, tithi_resolution', 'kul_id', kulIds,
         { equals: [['event_type', 'death_anniversary'], ['recurring', true]], notNull: 'member_id' },
       ),
       readRowsForIds<{ id: string; kul_id: string; remembrance_generation: number }>(
@@ -165,8 +166,14 @@ export async function GET(request: Request) {
     const memberGenerationByKulAndId = new Map(
       deceasedRows.map((member) => [`${member.kul_id}:${member.id}`, member.remembrance_generation]),
     );
+    // A failed read is not "nothing chosen": yearly reminders still go out, the Pitru Paksha ones wait for the next run.
+    const pitruChoices = await readPitruPakshaChoices(supabase, kulIds).catch((error: unknown) => {
+      console.error('[kul-family-remembrance] Pitru Paksha choices unread:', error instanceof Error ? error.message : 'unknown');
+      return null;
+    });
     const eventsWithMemberGeneration = eventRows.map((event) => ({
       ...event,
+      pitru_paksha_day: pitruChoices?.get(event.id) ?? null,
       member_remembrance_generation: memberGenerationByKulAndId.get(`${event.kul_id}:${event.member_id}`) ?? 0,
     }));
     const built = buildFamilyRemembranceCandidates({
@@ -176,6 +183,7 @@ export async function GET(request: Request) {
       events: eventsWithMemberGeneration,
       deceasedMemberIds: new Set(deceasedRows.map((member) => `${member.kul_id}:${member.id}`)),
       now: new Date(),
+      pitruChoicesRead: pitruChoices !== null,
     });
     const candidates: NotificationCandidateInsert[] = built.candidates;
     const existingKeys = await readExistingCandidateKeys(supabase, candidates);

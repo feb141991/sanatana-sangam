@@ -45,6 +45,13 @@ vi.mock('@/lib/calendar/occurrence-reader', () => ({
   attachMaterialisationBatches: async (rows: unknown[]) => rows,
 }));
 
+// No real observance is entered by hand since 2026-12-15, so the route's entry and approval path is tested with a
+// stand-in slug.
+vi.mock('@/lib/calendar/external-curation', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@/lib/calendar/external-curation')>()),
+  isExternallyCuratedSlug: (slug: string) => slug === 'guru-purnima',
+}));
+
 import { GET, POST } from './route';
 
 function request(url: string, body?: unknown) {

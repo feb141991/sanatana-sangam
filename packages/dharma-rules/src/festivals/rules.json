@@ -12,7 +12,10 @@
     "solar_day": 14,
     "launch_status": "included",
     "sankranti_rashi_index": 9,
-    "ratification_note": "D37 fix, 2026-08-17: was solar_fixed with a hand-maintained Gregorian date (solar_fixed 1/14), a stand-in for a real solar-transit computation that drifts by precession over centuries. Migrated to solar_sankranti (target rashi: Makara (Capricorn)), which computes the actual sun-transit instant via findSankrantisBetween and takes its IST civil date. Verified byte-identical to the prior hardcoded date for 2024-2035 except where the prior hardcoded value was itself already known-stale for a shift year (see docs/CALENDAR_ENGINE_ASSESSMENT.md D37)."
+    "ratification_note": "D37 fix, 2026-08-17: was solar_fixed with a hand-maintained Gregorian date (solar_fixed 1/14), a stand-in for a real solar-transit computation that drifts by precession over centuries. Migrated to solar_sankranti (target rashi: Makara (Capricorn)), which computes the actual sun-transit instant via findSankrantisBetween and takes its IST civil date. Verified byte-identical to the prior hardcoded date for 2024-2035 except where the prior hardcoded value was itself already known-stale for a shift year (see docs/CALENDAR_ENGINE_ASSESSMENT.md D37).",
+    "book_rule": {
+      "id": "makar_sankranti"
+    }
   },
   {
     "slug": "vasant-panchami",
@@ -27,26 +30,15 @@
     "corrected_lunar_masa_name": "Magha",
     "corrected_month_system": "amanta",
     "adhika_policy": "nija",
+    "book_rule": {
+      "id": "vasant_panchami",
+      "month": "Magha",
+      "tithis": [
+        5
+      ]
+    },
     "lunar_tithi_index": 5,
     "corrected_allow_skipped_tithi": true,
-    "evaluator_conditions": [
-      {
-        "type": "lunar_month",
-        "value": "Magha",
-        "monthSystem": "amanta"
-      },
-      {
-        "type": "paksha",
-        "value": "shukla"
-      },
-      {
-        "type": "tithi_presence",
-        "tithi": 5,
-        "period": "purvahna",
-        "mode": "touches"
-      }
-    ],
-    "evaluator_tie_break": "first_qualifying_day",
     "launch_status": "included",
     "ratification_note": "Founder ruling 2026-11-26: when Magha Shukla Panchami touches the Purvahna of two days, the first day is taken; the second day is used only when Panchami begins after the first day's Purvahna. The engine's Purvahna is the first two fifths of daytime; for picking the first touched day this gives the same answer as the second fifth alone, because a tithi that touches either begins before the end of the second fifth. Founder cited Jyotishdham, Amar Ujala, ModernAstro, ISKCON Desire Tree and NDTV India; those sources were not read in this change. This ruling is not council ratified. Earlier: Approved by Pt. Prince Sharma 2026-11-19. Promoted from deferred to launch_status: included with verified calendar engine calculation.",
     "date_assignment": {
@@ -82,28 +74,18 @@
     "corrected_lunar_masa_name": "Magha",
     "corrected_month_system": "amanta",
     "adhika_policy": "nija",
+    "book_rule": {
+      "id": "shivaratri",
+      "month": "Magha",
+      "tithis": [
+        29
+      ]
+    },
     "lunar_tithi_index": 28,
     "corrected_allow_skipped_tithi": true,
     "launch_status": "included",
     "ratification_note": "Official-source-backed, PENDING COUNCIL RATIFICATION -- not fully settled. corrected_month_system set from a real Tier 1 citation (Rashtriya Panchang, Positional Astronomy Centre/IMD; see docs/sources/rashtriya-panchang-saka-1948.manifest.md), not from a Tier 2 traditional text or a council decision, so per source-governance.md this is a strong indication rather than a ruling. Also unproven across calendar_profiles: the engine applies corrected_month_system globally, but this rule declares amanta, aligning with the 7 of 13 profiles that declare their OWN convention as amanta (gujarati_amanta, kannada_amanta, kannada_telugu_amanta, marathi_amanta, odia, telugu_amanta, global_sanatan) -- while the 2 purnimanta-declaring profiles (north_indian_purnimanta, nepali_bikram) are in tension with this amanta setting. Validated against the canonical/default reference materialisation only.",
     "citation": "Rashtriya Panchang, Saka 1948 (2026-27 A.D.), Positional Astronomy Centre / India Meteorological Department (Govt. of India), English edition, p.8 (index #81), p.112-113 (daily) -- Maha Shivaratri (mainstream/S.India reading) listed at 2027-03-06",
-    "evaluator_conditions": [
-      {
-        "type": "lunar_month",
-        "value": "Magha",
-        "monthSystem": "amanta"
-      },
-      {
-        "type": "paksha",
-        "value": "krishna"
-      },
-      {
-        "type": "tithi_presence",
-        "tithi": 14,
-        "period": "nishita",
-        "mode": "prevails"
-      }
-    ],
     "date_assignment": {
       "status": "proposed",
       "basis": "lunar_tithi",
@@ -138,6 +120,13 @@
     "corrected_lunar_masa_name": "Phalguna",
     "corrected_month_system": "amanta",
     "adhika_policy": "nija",
+    "book_rule": {
+      "id": "holika_dahan",
+      "month": "Phalguna",
+      "tithis": [
+        15
+      ]
+    },
     "lunar_tithi_index": 15,
     "corrected_allow_skipped_tithi": true,
     "date_assignment": {
@@ -153,17 +142,6 @@
       "tie_break": "first_qualifying_date"
     },
     "launch_status": "included",
-    "evaluator_conditions": [
-      {
-        "type": "lunar_month",
-        "value": "Phalguna",
-        "monthSystem": "amanta"
-      },
-      {
-        "type": "holika_dahan",
-        "pucchaMinutes": 72
-      }
-    ],
     "ratification_note": "approved by Pt Prince Sharma 2026-11-11; not council ratified. Holika Dahan = Phalguna Purnima at pradosha with no Bhadra (Vishti). If Bhadra covers the pradosha, the Bhadra-puccha (tail) applies, or the time after Bhadra while Purnima still runs; the engine uses the puccha (the Dahan date is the local civil date of that instant, which can be the pre-dawn after the Purnima evening). The puccha LENGTH (72 minutes = 3 ghatikas) is a PROPOSED parameter until confirmed. Source provenance: Official-source-backed, PENDING COUNCIL RATIFICATION -- not fully settled. Rule targets tithi 15 (Phalguna Purnima = Holika Dahan night). Corrected engine independently computes 2027-03-22, matching Rashtriya Panchang 1948 SE (Principal Festivals table, entry #85, 'Holikadahana') exactly -- NOT the separately-listed 'Holi' color-day entry (#86, 2027-03-23, a different tithi). See docs/sources/rashtriya-panchang-saka-1948.manifest.md batch 2.",
     "calendar_profiles": [
       "legacy-ujjain",
@@ -201,6 +179,13 @@
     "corrected_lunar_masa_name": "Chaitra",
     "corrected_month_system": "amanta",
     "adhika_policy": "nija",
+    "book_rule": {
+      "id": "sunrise_first",
+      "month": "Chaitra",
+      "tithis": [
+        1
+      ]
+    },
     "lunar_tithi_index": 1,
     "allow_skipped_tithi": true,
     "launch_status": "included",
@@ -238,6 +223,13 @@
     "corrected_lunar_masa_name": "Chaitra",
     "corrected_month_system": "amanta",
     "adhika_policy": "nija",
+    "book_rule": {
+      "id": "navratri_start",
+      "month": "Chaitra",
+      "tithis": [
+        1
+      ]
+    },
     "lunar_tithi_index": 1,
     "allow_skipped_tithi": true,
     "route_kind": "vrat",
@@ -411,6 +403,13 @@
     "corrected_lunar_masa_name": "Chaitra",
     "corrected_month_system": "amanta",
     "adhika_policy": "nija",
+    "book_rule": {
+      "id": "sunrise_first",
+      "month": "Chaitra",
+      "tithis": [
+        1
+      ]
+    },
     "lunar_tithi_index": 1,
     "allow_skipped_tithi": true,
     "launch_status": "included",
@@ -448,6 +447,13 @@
     "corrected_lunar_masa_name": "Chaitra",
     "corrected_month_system": "amanta",
     "adhika_policy": "nija",
+    "book_rule": {
+      "id": "ram_navami",
+      "month": "Chaitra",
+      "tithis": [
+        9
+      ]
+    },
     "lunar_tithi_index": 9,
     "allow_skipped_tithi": true,
     "launch_status": "included",
@@ -477,7 +483,7 @@
     "slug": "hanuman-jayanti",
     "display_name": "Hanuman Jayanti",
     "emoji": "🙏",
-    "description": "Celebration of the birth of Lord Hanuman",
+    "description": "Celebration of the birth of Lord Hanuman. Some texts (Ananda Ramayana) place the birth on Chaitra Ekadashi.",
     "kind": "major",
     "tradition": "hindu",
     "rule_family": "lunar_tithi",
@@ -502,13 +508,20 @@
       "tie_break": "first_qualifying_date"
     },
     "window_source": {
-      "tier": 6,
-      "source_name": "UNSOURCED — authority record pending",
-      "location_in_source": "not yet identified",
+      "tier": 2,
+      "source_name": "Dharmasindhu",
+      "location_in_source": "Full-moon section: the later day, for the Chaitra Purnima of Hanuman Jayanti",
       "read_by_human": false,
-      "status": "unsourced"
+      "status": "proposed"
     },
-    "ratification_note": "Approved by Pt. Prince Sharma 2026-11-19. Promoted from deferred to launch_status: included with verified calendar engine calculation."
+    "ratification_note": "2026-12-15: founder accepted keeping Chaitra Purnima, the later sunrise day when two have it. Ananda Ramayana (Sara Kanda 13.162-163) gives Ekadashi for the birth; it is shown as a note, not as the date. Earlier: Approved by Pt. Prince Sharma 2026-11-19. Promoted from deferred to launch_status: included with verified calendar engine calculation.",
+    "book_rule": {
+      "id": "later_sunrise",
+      "month": "Chaitra",
+      "tithis": [
+        15
+      ]
+    }
   },
   {
     "slug": "akshaya-tritiya",
@@ -545,7 +558,7 @@
     "evaluator_tie_break": "first_qualifying_day",
     "evaluator_kshaya_day": "previous_day",
     "launch_status": "included",
-    "ratification_note": "Founder ruling 2026-11-26: Akshaya Tritiya is the civil day with Shukla Tritiya at sunrise (Udaya). When Tritiya is present at two sunrises, the first of them is taken, as this rule's date_assignment tie_break already stated. When Tritiya is present at no sunrise (it begins after one sunrise and ends before the next), the civil day in which it runs is taken (founder decision 2026-11-27). Founder cited Jyotishdham, Amar Ujala, ModernAstro, ISKCON Desire Tree and NDTV India; those sources were not read in this change. This ruling is not council ratified. Earlier: Approved by Pt. Prince Sharma 2026-11-19. Promoted from deferred to launch_status: included with verified calendar engine calculation.",
+    "ratification_note": "2026-12-15: the festival day is the Tritiya in the first half of the day; on two such days the later if it holds over three muhurtas, else the earlier. The passage's second test concerns only the shraddha time. Founder accepted this reading. Earlier: Founder ruling 2026-11-26: Akshaya Tritiya is the civil day with Shukla Tritiya at sunrise (Udaya). When Tritiya is present at two sunrises, the first of them is taken, as this rule's date_assignment tie_break already stated. When Tritiya is present at no sunrise (it begins after one sunrise and ends before the next), the civil day in which it runs is taken (founder decision 2026-11-27). Founder cited Jyotishdham, Amar Ujala, ModernAstro, ISKCON Desire Tree and NDTV India; those sources were not read in this change. This ruling is not council ratified. Earlier: Approved by Pt. Prince Sharma 2026-11-19. Promoted from deferred to launch_status: included with verified calendar engine calculation.",
     "date_assignment": {
       "status": "founder_approved",
       "basis": "lunar_tithi",
@@ -559,11 +572,18 @@
       "tie_break": "first_qualifying_date"
     },
     "window_source": {
-      "tier": 6,
-      "source_name": "UNSOURCED — authority record pending",
-      "location_in_source": "not yet identified",
+      "tier": 2,
+      "source_name": "Dharmasindhu",
+      "location_in_source": "Vaishakha, Akshaya Tritiya (first half of the day)",
       "read_by_human": false,
-      "status": "unsourced"
+      "status": "proposed"
+    },
+    "book_rule": {
+      "id": "akshaya_tritiya",
+      "month": "Vaishakha",
+      "tithis": [
+        3
+      ]
     }
   },
   {
@@ -580,6 +600,13 @@
     "corrected_lunar_masa_name": "Vaishakha",
     "corrected_month_system": "amanta",
     "adhika_policy": "nija",
+    "book_rule": {
+      "id": "sunset_second",
+      "month": "Vaishakha",
+      "tithis": [
+        14
+      ]
+    },
     "lunar_tithi_index": 14,
     "corrected_allow_skipped_tithi": true,
     "evaluator_conditions": [
@@ -636,9 +663,29 @@
     "adhika_policy": "nija",
     "lunar_tithi_index": 30,
     "corrected_allow_skipped_tithi": true,
-    "launch_status": "deferred",
-    "derivability": "externally_curated",
-    "derivability_note": "Annual date must be entered by an authority in the admin calendar workflow; the astronomical engine must not compute or publish a date."
+    "launch_status": "included",
+    "corrected_skipped_tithi_policy": "previous_day",
+    "corrected_vrddhi_day": "second_sunrise",
+    "ratification_note": "Added to the calculation 2026-12-13 at the founder's request (it was entered by hand before). Custom date: no text names the occasion. The tithi (Vaishakha Amavasya, amanta; Jyeshtha in north Indian naming) is custom; the day follows Dharmasindhu's general new-moon rule, the later of two. Not council ratified.",
+    "date_assignment": {
+      "status": "proposed",
+      "basis": "lunar_tithi",
+      "tithi": 15,
+      "paksha": "krishna",
+      "lunar_month": "Jyeshtha",
+      "month_system": "purnimanta",
+      "period": "sunrise",
+      "mode": "at",
+      "skipped_tithi": "previous_day",
+      "tie_break": "last_qualifying_date"
+    },
+    "window_source": {
+      "tier": 6,
+      "source_name": "UNSOURCED — custom date, no text names the occasion",
+      "location_in_source": "not yet identified",
+      "read_by_human": false,
+      "status": "unsourced"
+    }
   },
   {
     "slug": "vat-savitri-amavasya",
@@ -657,9 +704,22 @@
     "route_kind": "vrat",
     "route_slug": "vat-savitri",
     "corrected_allow_skipped_tithi": true,
-    "launch_status": "deferred",
-    "derivability": "externally_curated",
-    "derivability_note": "Annual date must be entered by an authority in the admin calendar workflow; the astronomical engine must not compute or publish a date."
+    "launch_status": "included",
+    "book_rule": {
+      "id": "savitri",
+      "month": "Vaishakha",
+      "tithis": [
+        30
+      ]
+    },
+    "window_source": {
+      "tier": 2,
+      "source_name": "Dharmasindhu",
+      "location_in_source": "Vata Savitri vrata; Nirnayasindhu says the Purnima ruling also covers Amavasya",
+      "read_by_human": false,
+      "status": "proposed"
+    },
+    "ratification_note": "2026-12-15: The new-moon form (Jyeshtha by the Purnimanta count), by the same rule as the Purnima form. Founder asked for the book rule to be applied; the reading itself is not yet checked by a pandit."
   },
   {
     "slug": "vat-savitri-purnima",
@@ -678,9 +738,22 @@
     "route_kind": "vrat",
     "route_slug": "vat-savitri-purnima",
     "corrected_allow_skipped_tithi": true,
-    "launch_status": "deferred",
-    "derivability": "externally_curated",
-    "derivability_note": "Annual date must be entered by an authority in the admin calendar workflow; the astronomical engine must not compute or publish a date."
+    "launch_status": "included",
+    "book_rule": {
+      "id": "savitri",
+      "month": "Jyeshtha",
+      "tithis": [
+        15
+      ]
+    },
+    "window_source": {
+      "tier": 2,
+      "source_name": "Dharmasindhu",
+      "location_in_source": "Jyeshtha Purnima, Vata Savitri vrata",
+      "read_by_human": false,
+      "status": "proposed"
+    },
+    "ratification_note": "2026-12-15: The Chaturdashi-joined day if Purnima has over three muhurtas before sunset, else the later. Founder asked for the book rule to be applied; the reading itself is not yet checked by a pandit."
   },
   {
     "slug": "jagannath-rath-yatra",
@@ -697,9 +770,22 @@
     "adhika_policy": "nija",
     "lunar_tithi_index": 2,
     "corrected_allow_skipped_tithi": true,
-    "launch_status": "deferred",
-    "derivability": "externally_curated",
-    "derivability_note": "Annual date must be entered by an authority in the admin calendar workflow; the astronomical engine must not compute or publish a date."
+    "launch_status": "included",
+    "book_rule": {
+      "id": "rath_yatra",
+      "month": "Ashadha",
+      "tithis": [
+        2
+      ]
+    },
+    "window_source": {
+      "tier": 2,
+      "source_name": "Dharmasindhu",
+      "location_in_source": "Ashadha Shukla Dvitiya, Ratha utsava",
+      "read_by_human": false,
+      "status": "proposed"
+    },
+    "ratification_note": "2026-12-15: Ashadha Shukla Dvitiya with Pushya, else the tithi alone. Founder asked for the book rule to be applied; the reading itself is not yet checked by a pandit."
   },
   {
     "slug": "gupt-navratri-ashadha-begins",
@@ -718,7 +804,7 @@
     "allow_skipped_tithi": true,
     "route_kind": "vrat",
     "route_slug": "gupt-navratri",
-    "launch_status": "deferred",
+    "launch_status": "included",
     "span_tithis": [
       1,
       2,
@@ -796,9 +882,21 @@
         "launch_status": "deferred"
       }
     ],
-    "ratification_note": "[2026-09-08] Converted from a single-day lunar_tithi anchor to a lunar_tithi_span with 9 daily sub_observances (structural scaffolding only). devi_form / Mahavidya assignment per day is DELIBERATELY LEFT UNSET here -- unlike Sharad/Chaitra Navratri (a single, universally-agreed Navadurga sequence), Gupt Navratri association with the 10 Mahavidyas over 9 days is genuinely disputed/sampradaya-dependent (some traditions merge two Mahavidyas on one day, others read the sequence differently) -- assigning one reading here without a sourced ratification would violate the no-unaudited-tradition-claims rule. Each sub_observance kept launch_status=deferred pending a sourcing pass. The base date anchor itself (tithi 1) also has no citation/ratification_note yet -- unlike chaitra-navratri-begins, this is unsourced at the day-1 level too, not just the sub-day level.",
-    "derivability": "externally_curated",
-    "derivability_note": "Annual date must be entered by an authority in the admin calendar workflow; the astronomical engine must not compute or publish a date."
+    "ratification_note": "2026-12-15: First day by the same sunrise rule as the other Navratris. Founder asked for the book rule to be applied; the reading itself is not yet checked by a pandit. Earlier: [2026-09-08] Converted from a single-day lunar_tithi anchor to a lunar_tithi_span with 9 daily sub_observances (structural scaffolding only). devi_form / Mahavidya assignment per day is DELIBERATELY LEFT UNSET here -- unlike Sharad/Chaitra Navratri (a single, universally-agreed Navadurga sequence), Gupt Navratri association with the 10 Mahavidyas over 9 days is genuinely disputed/sampradaya-dependent (some traditions merge two Mahavidyas on one day, others read the sequence differently) -- assigning one reading here without a sourced ratification would violate the no-unaudited-tradition-claims rule. Each sub_observance kept launch_status=deferred pending a sourcing pass. The base date anchor itself (tithi 1) also has no citation/ratification_note yet -- unlike chaitra-navratri-begins, this is unsourced at the day-1 level too, not just the sub-day level.",
+    "book_rule": {
+      "id": "navratri_start",
+      "month": "Ashadha",
+      "tithis": [
+        1
+      ]
+    },
+    "window_source": {
+      "tier": 2,
+      "source_name": "Devi Bhagavata Purana",
+      "location_in_source": "Navaratra in the four months (3.24.21)",
+      "read_by_human": false,
+      "status": "proposed"
+    }
   },
   {
     "slug": "guru-purnima",
@@ -818,9 +916,21 @@
     "route_slug": "purnima",
     "corrected_allow_skipped_tithi": true,
     "launch_status": "included",
-    "ratification_note": "Council ratified 2026-08-10. Ashadha Purnima. CONFIRMED and reproduced for all three years: 2026-07-29, 2027-07-18, 2028-07-06. The 2028 ruling independently confirms the Ashadha correction -- had the month still been Shravana, 2028 would have fallen in August.",
-    "derivability": "externally_curated",
-    "derivability_note": "Annual date must be entered by an authority in the admin calendar workflow; the astronomical engine must not compute or publish a date."
+    "ratification_note": "2026-12-15: The Purnima that reaches the third muhurta after sunrise, else the Chaturdashi-joined day. Founder asked for the book rule to be applied; the reading itself is not yet checked by a pandit. Earlier: Council ratified 2026-08-10. Ashadha Purnima. CONFIRMED and reproduced for all three years: 2026-07-29, 2027-07-18, 2028-07-06. The 2028 ruling independently confirms the Ashadha correction -- had the month still been Shravana, 2028 would have fallen in August.",
+    "book_rule": {
+      "id": "vyasa_purnima",
+      "month": "Ashadha",
+      "tithis": [
+        15
+      ]
+    },
+    "window_source": {
+      "tier": 2,
+      "source_name": "Dharmasindhu",
+      "location_in_source": "Ashadha Purnima (Vyasa puja) with the full-moon section",
+      "read_by_human": false,
+      "status": "proposed"
+    }
   },
   {
     "slug": "nag-panchami",
@@ -839,9 +949,22 @@
     "lunar_tithi_index": 5,
     "prefer_last_match": true,
     "corrected_allow_skipped_tithi": true,
-    "launch_status": "deferred",
-    "derivability": "externally_curated",
-    "derivability_note": "Annual date must be entered by an authority in the admin calendar workflow; the astronomical engine must not compute or publish a date."
+    "launch_status": "included",
+    "book_rule": {
+      "id": "naga_panchami",
+      "month": "Shravana",
+      "tithis": [
+        5
+      ]
+    },
+    "window_source": {
+      "tier": 2,
+      "source_name": "Dharmasindhu",
+      "location_in_source": "Shravana Shukla Panchami",
+      "read_by_human": false,
+      "status": "proposed"
+    },
+    "ratification_note": "2026-12-15: The sunrise day with three muhurtas of Panchami, with the cases for a shorter one. Founder asked for the book rule to be applied; the reading itself is not yet checked by a pandit."
   },
   {
     "slug": "raksha-bandhan",
@@ -858,6 +981,13 @@
     "corrected_lunar_masa_name": "Shravana",
     "corrected_month_system": "amanta",
     "adhika_policy": "nija",
+    "book_rule": {
+      "id": "raksha_bandhan",
+      "month": "Shravana",
+      "tithis": [
+        15
+      ]
+    },
     "lunar_tithi_index": 15,
     "corrected_allow_skipped_tithi": true,
     "evaluator_conditions": [
@@ -914,29 +1044,19 @@
     "corrected_month_system": "amanta",
     "corrected_prefer_last_match": false,
     "adhika_policy": "nija",
+    "book_rule": {
+      "id": "janmashtami_smarta",
+      "month": "Shravana",
+      "tithis": [
+        23
+      ]
+    },
     "lunar_tithi_index": 23,
     "prefer_last_match": true,
     "corrected_allow_skipped_tithi": true,
     "launch_status": "included",
     "ratification_note": "RESOLVED 2026-08-17. Council ruled 2027-08-24 (Smarta); the raw sunrise-sampled engine gave 08-25 and Drik Panchang agreed with the raw engine, not the ruling -- exactly the sunrise-vs-nishitha sampling gap this rule's own EVALUATOR_RULES condition (tithi_presence tithi:8, period:'nishita', mode:'touches') exists to fix. Directly verified with USE_CONDITION_EVALUATOR's real logic (bypassing the disputed-year publish gate to let it run): the nishitha-touches condition qualifies exactly 2027-08-24, matching the council ruling precisely. 2027 removed from disputed_years. 2026 (09-04) remains council-confirmed and reproduces. The Vaishnava variant's own sunrise+rohini condition has NOT been separately re-verified and remains disputed for 2027 -- see that row.",
     "disputed_years": [],
-    "evaluator_conditions": [
-      {
-        "type": "lunar_month",
-        "value": "Shravana",
-        "monthSystem": "amanta"
-      },
-      {
-        "type": "paksha",
-        "value": "krishna"
-      },
-      {
-        "type": "tithi_presence",
-        "tithi": 8,
-        "period": "nishita",
-        "mode": "touches"
-      }
-    ],
     "date_assignment": {
       "status": "proposed",
       "basis": "lunar_tithi",
@@ -1018,6 +1138,13 @@
     "corrected_lunar_masa_name": "Bhadrapada",
     "corrected_month_system": "amanta",
     "adhika_policy": "nija",
+    "book_rule": {
+      "id": "vinayaka",
+      "month": "Bhadrapada",
+      "tithis": [
+        4
+      ]
+    },
     "lunar_tithi_index": 4,
     "corrected_allow_skipped_tithi": true,
     "launch_status": "included",
@@ -1060,6 +1187,13 @@
     "corrected_lunar_masa_name": "Bhadrapada",
     "corrected_month_system": "amanta",
     "adhika_policy": "nija",
+    "book_rule": {
+      "id": "later_sunrise",
+      "month": "Bhadrapada",
+      "tithis": [
+        8
+      ]
+    },
     "lunar_tithi_index": 8,
     "corrected_allow_skipped_tithi": true,
     "launch_status": "included",
@@ -1286,6 +1420,13 @@
     "corrected_lunar_masa_name": "Bhadrapada",
     "corrected_month_system": "amanta",
     "adhika_policy": "nija",
+    "book_rule": {
+      "id": "anant_chaturdashi",
+      "month": "Bhadrapada",
+      "tithis": [
+        14
+      ]
+    },
     "lunar_tithi_index": 14,
     "corrected_allow_skipped_tithi": true,
     "evaluator_conditions": [
@@ -1338,13 +1479,11 @@
     "tradition": "hindu",
     "rule_family": "nakshatra_based",
     "verification_type": "nakshatra_based",
-    "lunar_masa_name": "Ashadha",
-    "corrected_lunar_masa_name": "Shravana",
-    "corrected_month_system": "amanta",
-    "adhika_policy": "nija",
+    "solar_month_profile": "malayalam",
+    "solar_month_target_rashi": 4,
     "nakshatra_name": "Shravana",
     "launch_status": "included",
-    "ratification_note": "Approved by Pt. Prince Sharma 2026-11-19. Promoted from deferred to launch_status: included with verified calendar calculation."
+    "ratification_note": "[2026-12-13] Rule changed at the founder's request: Onam is the Thiruvonam (Shravana) star in the Malayalam solar month Chingam, the later one when the month has it twice, not a lunar month. The earlier approval below was for the lunar calculation and does not cover this one. No text names a day rule; the rule follows Kerala custom. The new dates are not compared with a Kerala panchangam and are not council ratified. Earlier: Approved by Pt. Prince Sharma 2026-11-19. Promoted from deferred to launch_status: included with verified calendar calculation."
   },
   {
     "slug": "hartalika-teej",
@@ -1359,6 +1498,13 @@
     "corrected_lunar_masa_name": "Bhadrapada",
     "corrected_month_system": "amanta",
     "adhika_policy": "nija",
+    "book_rule": {
+      "id": "later_sunrise",
+      "month": "Bhadrapada",
+      "tithis": [
+        3
+      ]
+    },
     "lunar_tithi_index": 3,
     "route_kind": "vrat",
     "route_slug": "hartalika-teej",
@@ -1416,29 +1562,19 @@
     "corrected_lunar_masa_name": "Bhadrapada",
     "corrected_month_system": "amanta",
     "adhika_policy": "nija",
+    "book_rule": {
+      "id": "sarva_pitru",
+      "month": "Bhadrapada",
+      "tithis": [
+        30
+      ]
+    },
     "lunar_tithi_index": 30,
     "corrected_allow_skipped_tithi": true,
-    "evaluator_conditions": [
-      {
-        "type": "lunar_month",
-        "value": "Bhadrapada",
-        "monthSystem": "amanta"
-      },
-      {
-        "type": "paksha",
-        "value": "krishna"
-      },
-      {
-        "type": "tithi_presence",
-        "tithi": 15,
-        "period": "aparahna",
-        "mode": "touches"
-      }
-    ],
     "route_kind": "vrat",
     "route_slug": "amavasya",
-    "launch_status": "deferred",
-    "ratification_note": "Approved by Pt. Prince Sharma 2026-11-19. Promoted from deferred to launch_status: included with verified calendar engine calculation.",
+    "launch_status": "included",
+    "ratification_note": "2026-12-15: switched on at the founder's request; the day rule is the book's aparahna rule. Earlier: Approved by Pt. Prince Sharma 2026-11-19. Promoted from deferred to launch_status: included with verified calendar engine calculation.",
     "date_assignment": {
       "status": "founder_approved",
       "basis": "lunar_tithi",
@@ -1452,11 +1588,11 @@
       "tie_break": "first_qualifying_date"
     },
     "window_source": {
-      "tier": 6,
-      "source_name": "UNSOURCED — authority record pending",
-      "location_in_source": "not yet identified",
+      "tier": 2,
+      "source_name": "Dharmasindhu",
+      "location_in_source": "Mahalaya: the aparahna rule for Amavasya shraddha",
       "read_by_human": false,
-      "status": "unsourced"
+      "status": "proposed"
     }
   },
   {
@@ -1472,6 +1608,13 @@
     "corrected_lunar_masa_name": "Ashwin",
     "corrected_month_system": "amanta",
     "adhika_policy": "nija",
+    "book_rule": {
+      "id": "navratri_start",
+      "month": "Ashwin",
+      "tithis": [
+        1
+      ]
+    },
     "span_tithis": [
       1,
       2,
@@ -1566,7 +1709,14 @@
         ],
         "kind": "major",
         "launch_status": "included",
-        "citation": "Rashtriya Panchang Saka 1948, Ashwin Shukla Ashtami"
+        "citation": "Rashtriya Panchang Saka 1948, Ashwin Shukla Ashtami",
+        "book_rule": {
+          "id": "durga_ashtami",
+          "month": "Ashwin",
+          "tithis": [
+            8
+          ]
+        }
       },
       {
         "tithi": 9,
@@ -1580,7 +1730,14 @@
         ],
         "kind": "major",
         "launch_status": "included",
-        "citation": "Rashtriya Panchang Saka 1948, Ashwin Shukla Navami"
+        "citation": "Rashtriya Panchang Saka 1948, Ashwin Shukla Navami",
+        "book_rule": {
+          "id": "maha_navami",
+          "month": "Ashwin",
+          "tithis": [
+            9
+          ]
+        }
       },
       {
         "tithi": 10,
@@ -1598,6 +1755,13 @@
         "date_selection": {
           "period": "aparahna",
           "mode": "prevails"
+        },
+        "book_rule": {
+          "id": "vijaya_dashami",
+          "month": "Ashwin",
+          "tithis": [
+            10
+          ]
         }
       }
     ],
@@ -1685,6 +1849,13 @@
     "corrected_lunar_masa_name": "Kartika",
     "corrected_month_system": "purnimanta",
     "adhika_policy": "nija",
+    "book_rule": {
+      "id": "moonrise_tithi",
+      "month": "Ashwin",
+      "tithis": [
+        19
+      ]
+    },
     "lunar_tithi_index": 19,
     "route_kind": "vrat",
     "route_slug": "karva-chauth",
@@ -1730,21 +1901,20 @@
     }
   },
   {
-    "slug": "dhanteras",
-    "display_name": "Dhanteras",
-    "emoji": "💰",
-    "description": "First day of Diwali festival — worship of Goddess Lakshmi",
-    "kind": "major",
+    "slug": "ahoi-ashtami",
+    "display_name": "Ahoi Ashtami",
+    "emoji": "🌟",
+    "description": "Vrat kept by custom on Ashwin Krishna Ashtami (Kartik in north Indian month naming).",
+    "kind": "vrat",
     "tradition": "hindu",
     "rule_family": "lunar_tithi",
     "verification_type": "lunar_tithi",
-    "corrected_lunar_masa_name": "Kartika",
-    "corrected_month_system": "purnimanta",
+    "corrected_lunar_masa_name": "Ashwin",
+    "corrected_month_system": "amanta",
     "adhika_policy": "nija",
-    "corrected_lunar_tithi_index": 28,
-    "corrected_prefer_last_match": false,
-    "launch_status": "included",
-    "ratification_note": "Fallback founder-approved 2026-11-26 (not council ratified): when Ashwin Krishna Trayodashi touches the pradosha of neither day (it begins after Day 1's pradosha and ends before Day 2's), the date is the day Trayodashi is present at sunrise (Day 2), never Day 1, whose pradosha is still Dwadashi; Yama Deepdaan then falls in the Naraka Chaturdashi evening. The founder cited Nirnayasindhu, Dharmasindhu and the Rashtriya Panchang for this; none was read in this change. The primary rule (Trayodashi touching pradosha) is unchanged. Same day the founder chose this tithi rule over the earlier proposed Diwali-minus-2 offset (relation removed): the offset gave the ruled-out Day 1 in 2028 and 2029, and the same dates as the tithi rule in 2026, 2027 and 2030. Kartika purnimanta Krishna Trayodashi (index 28) = Ashwin amanta, mirroring naraka-chaturdashi.",
+    "lunar_tithi_index": 23,
+    "corrected_allow_skipped_tithi": true,
+    "corrected_skipped_tithi_policy": "previous_day",
     "evaluator_conditions": [
       {
         "type": "lunar_month",
@@ -1757,9 +1927,9 @@
       },
       {
         "type": "tithi_presence",
-        "tithi": 13,
-        "period": "pradosha",
-        "mode": "touches"
+        "tithi": 8,
+        "period": "night_moonrise",
+        "mode": "at"
       }
     ],
     "evaluator_fallback_conditions": [
@@ -1774,11 +1944,97 @@
       },
       {
         "type": "tithi_presence",
-        "tithi": 13,
+        "tithi": 8,
         "period": "sunrise",
         "mode": "at"
       }
     ],
+    "evaluator_tie_break": "last_qualifying_day",
+    "evaluator_alternative_date": {
+      "label": "Family custom",
+      "note": "If your family ends the fast on seeing the stars",
+      "conditions": [
+        {
+          "type": "lunar_month",
+          "value": "Ashwin",
+          "monthSystem": "amanta"
+        },
+        {
+          "type": "paksha",
+          "value": "krishna"
+        },
+        {
+          "type": "tithi_presence",
+          "tithi": 8,
+          "period": "sunset_vedha",
+          "mode": "at"
+        }
+      ],
+      "fallback_conditions": [
+        {
+          "type": "lunar_month",
+          "value": "Ashwin",
+          "monthSystem": "amanta"
+        },
+        {
+          "type": "paksha",
+          "value": "krishna"
+        },
+        {
+          "type": "tithi_presence",
+          "tithi": 8,
+          "period": "sunrise",
+          "mode": "at"
+        }
+      ],
+      "tie_break": "first_qualifying_day"
+    },
+    "launch_status": "included",
+    "citation": "Narada Purana, Purva Bhaga 117.78-80: a vrat called Karaka on the dark Ashtami of Kartika (month counted from the dark half), with worship of Uma and Shambhu and arghya at moonrise, for a son. The text does not use the name Ahoi; identifying the two rests on the same tithi and purpose.",
+    "ratification_note": "Added 2026-12-13 at the founder's request. The vrat and its purpose have a textual basis (see citation); the name Ahoi and its customs do not. Day (founder decision 2026-12-13): the night whose moonrise has Ashtami, from Dharmasindhu's general rule (take the tithi present when the rite is done) and the moonrise offering in that text; on two such nights the later, as Dharmasindhu's dark-Ashtami rule gives. No text states a day rule for this vrat by name. The alternative date is the dark-Ashtami evening rule, for families who end the fast on the stars. Not council ratified.",
+    "date_assignment": {
+      "status": "proposed",
+      "basis": "lunar_tithi",
+      "tithi": 8,
+      "paksha": "krishna",
+      "lunar_month": "Ashwin",
+      "month_system": "amanta",
+      "period": "night_moonrise",
+      "mode": "at",
+      "skipped_tithi": "previous_day",
+      "tie_break": "last_qualifying_date"
+    },
+    "window_source": {
+      "tier": 6,
+      "source_name": "UNSOURCED — no text read gives the day rule for this Ashtami",
+      "location_in_source": "not yet identified",
+      "read_by_human": false,
+      "status": "unsourced"
+    }
+  },
+  {
+    "slug": "dhanteras",
+    "display_name": "Dhanteras",
+    "emoji": "💰",
+    "description": "First day of Diwali festival — worship of Goddess Lakshmi",
+    "kind": "major",
+    "tradition": "hindu",
+    "rule_family": "lunar_tithi",
+    "verification_type": "lunar_tithi",
+    "corrected_lunar_masa_name": "Kartika",
+    "corrected_month_system": "purnimanta",
+    "adhika_policy": "nija",
+    "book_rule": {
+      "id": "evening_tithi",
+      "month": "Ashwin",
+      "tithis": [
+        28
+      ]
+    },
+    "corrected_lunar_tithi_index": 28,
+    "corrected_prefer_last_match": false,
+    "launch_status": "included",
+    "ratification_note": "Fallback founder-approved 2026-11-26 (not council ratified): when Ashwin Krishna Trayodashi touches the pradosha of neither day (it begins after Day 1's pradosha and ends before Day 2's), the date is the day Trayodashi is present at sunrise (Day 2), never Day 1, whose pradosha is still Dwadashi; Yama Deepdaan then falls in the Naraka Chaturdashi evening. The founder cited Nirnayasindhu, Dharmasindhu and the Rashtriya Panchang for this; none was read in this change. The primary rule (Trayodashi touching pradosha) is unchanged. Same day the founder chose this tithi rule over the earlier proposed Diwali-minus-2 offset (relation removed): the offset gave the ruled-out Day 1 in 2028 and 2029, and the same dates as the tithi rule in 2026, 2027 and 2030. Kartika purnimanta Krishna Trayodashi (index 28) = Ashwin amanta, mirroring naraka-chaturdashi.",
     "date_assignment": {
       "status": "founder_approved",
       "basis": "lunar_tithi",
@@ -1812,29 +2068,19 @@
     "corrected_lunar_masa_name": "Kartika",
     "corrected_month_system": "purnimanta",
     "adhika_policy": "nija",
+    "book_rule": {
+      "id": "lakshmi_puja",
+      "month": "Ashwin",
+      "tithis": [
+        30
+      ]
+    },
     "lunar_tithi_index": 29,
     "corrected_lunar_tithi_index": 30,
     "corrected_allow_skipped_tithi": true,
     "launch_status": "included",
     "citation": "Rashtriya Panchang, Saka 1948 (2026-27 A.D.), Positional Astronomy Centre / India Meteorological Department (Govt. of India), English edition, p.7 (index #55), p.81 (daily) -- Dipavali listed at 2026-11-08",
     "ratification_note": "Official-source-backed, PENDING COUNCIL RATIFICATION -- not fully settled. corrected_month_system set from a real Tier 1 citation (Rashtriya Panchang, Positional Astronomy Centre/IMD; see docs/sources/rashtriya-panchang-saka-1948.manifest.md), not from a Tier 2 traditional text or a council decision, so per source-governance.md this is a strong indication rather than a ruling. Also unproven across calendar_profiles: the engine applies corrected_month_system globally, but 7 of 13 profiles (gujarati_amanta, kannada_amanta, kannada_telugu_amanta, marathi_amanta, odia, telugu_amanta, global_sanatan) declare their OWN convention as amanta -- in tension with this purnimanta setting -- while only 2 (north_indian_purnimanta, nepali_bikram) align. Validated against the canonical/default reference materialisation only. D36 follow-up (2026-08-18): corrected_lunar_tithi_index now set explicitly to 30 (Amavasya) instead of relying on the unset-field fallback to the raw lunar_tithi_index (29, Chaturdashi-at-sunrise proxy). This is a clarity fix, not a behavior fix -- diwali is fully covered by materialize.ts's EVALUATOR_RULES (tithi 15 krishna-paksha, pradosha-touches) on the production calculateObservancesForYear path, which re-evaluates the real condition across a +/-35-day window seeded from (not dictated by) the baseline masa-engine date, so the baseline's tithi index was already never the final answer. Verified: diwali 2026 (11-08) and 2027 (10-29) unchanged after this edit.",
-    "evaluator_conditions": [
-      {
-        "type": "lunar_month",
-        "value": "Ashwin",
-        "monthSystem": "amanta"
-      },
-      {
-        "type": "paksha",
-        "value": "krishna"
-      },
-      {
-        "type": "tithi_presence",
-        "tithi": 15,
-        "period": "pradosha",
-        "mode": "touches"
-      }
-    ],
     "date_assignment": {
       "status": "proposed",
       "basis": "lunar_tithi",
@@ -1867,28 +2113,18 @@
     "corrected_lunar_masa_name": "Kartika",
     "corrected_month_system": "purnimanta",
     "adhika_policy": "nija",
+    "book_rule": {
+      "id": "naraka_chaturdashi",
+      "month": "Ashwin",
+      "tithis": [
+        29
+      ]
+    },
     "corrected_lunar_tithi_index": 29,
     "corrected_prefer_last_match": false,
     "launch_status": "included",
     "citation": "Rashtriya Panchang, Saka 1948 (2026-27 A.D.), Positional Astronomy Centre / India Meteorological Department (Govt. of India), English edition, p.7 (index #55) — 'Naraka Chaturdasi (Purvarunodaya)' listed at 2026-11-08",
     "ratification_note": "Council ratified 2026-08-23 by Prince Sharma (founder/product owner). Naraka Chaturdashi is assigned to the local civil date on which Krishna Chaturdashi prevails throughout the full Purvarunodaya/Arunodaya window, modelled as local sunrise minus 96 minutes through sunrise. Rashtriya Panchang Saka 1948 Index #55 lists 'Naraka Chaturdasi (Purvarunodaya)' at 2026-11-08 on the Ujjain/India reference basis; the evaluator reproduces that date. Location-qualified results may differ: under this ratified rule Bedford resolves to 2026-11-07. Month system is Kartika/purnimanta, corresponding to Ashwin/amanta for Krishna paksha under the documented conversion law. This approval covers the day-assignment rule; it does not make Ujjain a silent fallback for local users.",
-    "evaluator_conditions": [
-      {
-        "type": "lunar_month",
-        "value": "Ashwin",
-        "monthSystem": "amanta"
-      },
-      {
-        "type": "paksha",
-        "value": "krishna"
-      },
-      {
-        "type": "tithi_presence",
-        "tithi": 14,
-        "period": "arunodaya",
-        "mode": "prevails"
-      }
-    ],
     "date_assignment": {
       "status": "proposed",
       "basis": "lunar_tithi",
@@ -1960,6 +2196,13 @@
     "corrected_lunar_masa_name": "Kartika",
     "corrected_month_system": "amanta",
     "adhika_policy": "nija",
+    "book_rule": {
+      "id": "bhai_dooj",
+      "month": "Kartika",
+      "tithis": [
+        2
+      ]
+    },
     "lunar_tithi_index": 2,
     "allow_skipped_tithi": true,
     "corrected_allow_skipped_tithi": true,
@@ -1998,25 +2241,15 @@
     "corrected_lunar_masa_name": "Kartika",
     "corrected_month_system": "amanta",
     "adhika_policy": "nija",
+    "book_rule": {
+      "id": "saptami_shashthi",
+      "month": "Kartika",
+      "tithis": [
+        6
+      ]
+    },
     "lunar_tithi_index": 6,
     "corrected_allow_skipped_tithi": true,
-    "evaluator_conditions": [
-      {
-        "type": "lunar_month",
-        "value": "Kartika",
-        "monthSystem": "amanta"
-      },
-      {
-        "type": "paksha",
-        "value": "shukla"
-      },
-      {
-        "type": "tithi_presence",
-        "tithi": 6,
-        "period": "sayahna",
-        "mode": "touches"
-      }
-    ],
     "route_kind": "festival",
     "route_slug": "chhath-puja",
     "launch_status": "included",
@@ -2116,25 +2349,15 @@
     "corrected_lunar_masa_name": "Kartika",
     "corrected_month_system": "amanta",
     "adhika_policy": "nija",
+    "book_rule": {
+      "id": "full_day_else_later",
+      "month": "Kartika",
+      "tithis": [
+        15
+      ]
+    },
     "lunar_tithi_index": 15,
     "corrected_allow_skipped_tithi": true,
-    "evaluator_conditions": [
-      {
-        "type": "lunar_month",
-        "value": "Kartika",
-        "monthSystem": "amanta"
-      },
-      {
-        "type": "paksha",
-        "value": "shukla"
-      },
-      {
-        "type": "tithi_presence",
-        "tithi": 15,
-        "period": "pradosha",
-        "mode": "touches"
-      }
-    ],
     "route_kind": "vrat",
     "route_slug": "purnima",
     "launch_status": "included",
@@ -2174,9 +2397,29 @@
     "adhika_policy": "nija",
     "lunar_tithi_index": 5,
     "corrected_allow_skipped_tithi": true,
-    "launch_status": "deferred",
-    "derivability": "externally_curated",
-    "derivability_note": "Annual date must be entered by an authority in the admin calendar workflow; the astronomical engine must not compute or publish a date."
+    "launch_status": "included",
+    "corrected_skipped_tithi_policy": "previous_day",
+    "citation": "Mithila Varsha Kritya (Rudradhara, enlarged by Jagaddhara Jha; ed. Shashinath Jha), Vivaha Panchami: the Margashirsha Shukla Panchami holding at sunrise. Which editorial layer the line comes from is not established.",
+    "ratification_note": "Added to the calculation 2026-12-13 at the founder's request (it was entered by hand before). Not council ratified. Dharmasindhu does not name the festival and its general Panchami rule would take the day before in 7 of the years 2027-2036; this follows the book that names it.",
+    "date_assignment": {
+      "status": "proposed",
+      "basis": "lunar_tithi",
+      "tithi": 5,
+      "paksha": "shukla",
+      "lunar_month": "Margashirsha",
+      "month_system": "amanta",
+      "period": "sunrise",
+      "mode": "at",
+      "skipped_tithi": "previous_day",
+      "tie_break": "first_qualifying_date"
+    },
+    "window_source": {
+      "tier": 6,
+      "source_name": "UNSOURCED — Mithila Varsha Kritya is cited but no person has read the page",
+      "location_in_source": "not yet identified",
+      "read_by_human": false,
+      "status": "unsourced"
+    }
   },
   {
     "slug": "gita-jayanti",
@@ -2191,6 +2434,13 @@
     "corrected_lunar_masa_name": "Margashirsha",
     "corrected_month_system": "amanta",
     "adhika_policy": "nija",
+    "book_rule": {
+      "id": "ekadashi_smarta",
+      "month": "Margashirsha",
+      "tithis": [
+        11
+      ]
+    },
     "lunar_tithi_index": 11,
     "corrected_allow_skipped_tithi": true,
     "launch_status": "included",
@@ -2243,6 +2493,13 @@
     "corrected_lunar_masa_name": "Margashirsha",
     "corrected_month_system": "amanta",
     "adhika_policy": "nija",
+    "book_rule": {
+      "id": "ekadashi_vaishnava",
+      "month": "Margashirsha",
+      "tithis": [
+        11
+      ]
+    },
     "corrected_vrddhi_day": "second_sunrise",
     "corrected_arunodaya_viddha": "next_day",
     "lunar_tithi_index": 11,
@@ -2289,6 +2546,7 @@
   },
   {
     "slug": "kamada-ekadashi",
+    "citation": "Dharmasindhu, Ekadashi decision for householders (Smarta). Proposed reading, not checked by a pandit.",
     "display_name": "Kamada Ekadashi",
     "emoji": "🌿",
     "description": "First Ekadashi of the Hindu New Year — fulfills all pure desires",
@@ -2299,6 +2557,13 @@
     "corrected_lunar_masa_name": "Chaitra",
     "corrected_month_system": "amanta",
     "adhika_policy": "nija",
+    "book_rule": {
+      "id": "ekadashi_smarta",
+      "month": "Chaitra",
+      "tithis": [
+        11
+      ]
+    },
     "corrected_vrddhi_day": "second_sunrise",
     "corrected_arunodaya_viddha": "next_day",
     "lunar_tithi_index": 11,
@@ -2329,7 +2594,44 @@
     "occurrence_policy": "per_lunar_cycle"
   },
   {
+    "slug": "kamada-ekadashi",
+    "citation": "Hari Bhakti Vilasa, Ekadashi rule for Vaishnavas (Dashami before dawn). Proposed reading, not checked by a pandit.",
+    "variant_key": "vaishnava_vidhava",
+    "display_name": "Kamada Ekadashi (Vaishnava)",
+    "emoji": "🌿",
+    "description": "First Ekadashi of the Hindu New Year — fulfills all pure desires",
+    "kind": "vrat",
+    "tradition": "hindu",
+    "rule_family": "lunar_tithi",
+    "verification_type": "lunar_tithi",
+    "corrected_lunar_masa_name": "Chaitra",
+    "corrected_month_system": "amanta",
+    "adhika_policy": "nija",
+    "lunar_tithi_index": 11,
+    "corrected_allow_skipped_tithi": true,
+    "occurrence_policy": "per_lunar_cycle",
+    "route_kind": "vrat",
+    "route_slug": "kamada-ekadashi",
+    "launch_status": "included",
+    "book_rule": {
+      "id": "ekadashi_vaishnava_distinct",
+      "month": "Chaitra",
+      "tithis": [
+        11
+      ]
+    },
+    "ratification_note": "Hari Bhakti Vilasa day, listed only where it differs from the Smarta day (founder instruction 2026-12-15: follow the books). Not pandit reviewed.",
+    "window_source": {
+      "tier": 6,
+      "source_name": "UNSOURCED — authority record pending",
+      "location_in_source": "not yet identified",
+      "read_by_human": false,
+      "status": "unsourced"
+    }
+  },
+  {
     "slug": "nirjala-ekadashi",
+    "citation": "Dharmasindhu, Ekadashi decision for householders (Smarta). Proposed reading, not checked by a pandit.",
     "display_name": "Nirjala Ekadashi",
     "emoji": "🌿",
     "description": "Waterless fast granting the merit of all 24 Ekadashis",
@@ -2340,6 +2642,13 @@
     "corrected_lunar_masa_name": "Jyeshtha",
     "corrected_month_system": "amanta",
     "adhika_policy": "nija",
+    "book_rule": {
+      "id": "ekadashi_smarta",
+      "month": "Jyeshtha",
+      "tithis": [
+        11
+      ]
+    },
     "corrected_vrddhi_day": "second_sunrise",
     "corrected_arunodaya_viddha": "next_day",
     "lunar_tithi_index": 11,
@@ -2370,7 +2679,44 @@
     "occurrence_policy": "per_lunar_cycle"
   },
   {
+    "slug": "nirjala-ekadashi",
+    "citation": "Hari Bhakti Vilasa, Ekadashi rule for Vaishnavas (Dashami before dawn). Proposed reading, not checked by a pandit.",
+    "variant_key": "vaishnava_vidhava",
+    "display_name": "Nirjala Ekadashi (Vaishnava)",
+    "emoji": "🌿",
+    "description": "Waterless fast granting the merit of all 24 Ekadashis",
+    "kind": "vrat",
+    "tradition": "hindu",
+    "rule_family": "lunar_tithi",
+    "verification_type": "lunar_tithi",
+    "corrected_lunar_masa_name": "Jyeshtha",
+    "corrected_month_system": "amanta",
+    "adhika_policy": "nija",
+    "lunar_tithi_index": 11,
+    "corrected_allow_skipped_tithi": true,
+    "occurrence_policy": "per_lunar_cycle",
+    "route_kind": "vrat",
+    "route_slug": "nirjala-ekadashi",
+    "launch_status": "included",
+    "book_rule": {
+      "id": "ekadashi_vaishnava_distinct",
+      "month": "Jyeshtha",
+      "tithis": [
+        11
+      ]
+    },
+    "ratification_note": "Hari Bhakti Vilasa day, listed only where it differs from the Smarta day (founder instruction 2026-12-15: follow the books). Not pandit reviewed.",
+    "window_source": {
+      "tier": 6,
+      "source_name": "UNSOURCED — authority record pending",
+      "location_in_source": "not yet identified",
+      "read_by_human": false,
+      "status": "unsourced"
+    }
+  },
+  {
     "slug": "devshayani-ekadashi",
+    "citation": "Dharmasindhu, Ekadashi decision for householders (Smarta). Proposed reading, not checked by a pandit.",
     "display_name": "Devshayani Ekadashi",
     "emoji": "🌿",
     "description": "Beginning of Lord Vishnu's four-month cosmic slumber (Chaturmas)",
@@ -2381,6 +2727,13 @@
     "corrected_lunar_masa_name": "Ashadha",
     "corrected_month_system": "amanta",
     "adhika_policy": "nija",
+    "book_rule": {
+      "id": "ekadashi_smarta",
+      "month": "Ashadha",
+      "tithis": [
+        11
+      ]
+    },
     "corrected_vrddhi_day": "second_sunrise",
     "corrected_arunodaya_viddha": "next_day",
     "lunar_tithi_index": 11,
@@ -2411,7 +2764,44 @@
     "occurrence_policy": "per_lunar_cycle"
   },
   {
+    "slug": "devshayani-ekadashi",
+    "citation": "Hari Bhakti Vilasa, Ekadashi rule for Vaishnavas (Dashami before dawn). Proposed reading, not checked by a pandit.",
+    "variant_key": "vaishnava_vidhava",
+    "display_name": "Devshayani Ekadashi (Vaishnava)",
+    "emoji": "🌿",
+    "description": "Beginning of Lord Vishnu's four-month cosmic slumber (Chaturmas)",
+    "kind": "vrat",
+    "tradition": "hindu",
+    "rule_family": "lunar_tithi",
+    "verification_type": "lunar_tithi",
+    "corrected_lunar_masa_name": "Ashadha",
+    "corrected_month_system": "amanta",
+    "adhika_policy": "nija",
+    "lunar_tithi_index": 11,
+    "corrected_allow_skipped_tithi": true,
+    "occurrence_policy": "per_lunar_cycle",
+    "route_kind": "vrat",
+    "route_slug": "devshayani-ekadashi",
+    "launch_status": "included",
+    "book_rule": {
+      "id": "ekadashi_vaishnava_distinct",
+      "month": "Ashadha",
+      "tithis": [
+        11
+      ]
+    },
+    "ratification_note": "Hari Bhakti Vilasa day, listed only where it differs from the Smarta day (founder instruction 2026-12-15: follow the books). Not pandit reviewed.",
+    "window_source": {
+      "tier": 6,
+      "source_name": "UNSOURCED — authority record pending",
+      "location_in_source": "not yet identified",
+      "read_by_human": false,
+      "status": "unsourced"
+    }
+  },
+  {
     "slug": "shravana-putrada-ekadashi",
+    "citation": "Dharmasindhu, Ekadashi decision for householders (Smarta). Proposed reading, not checked by a pandit.",
     "display_name": "Putrada Ekadashi (Shravana)",
     "emoji": "🌿",
     "description": "Shravana Ekadashi for progeny, family lineage, and prosperity",
@@ -2422,6 +2812,13 @@
     "corrected_lunar_masa_name": "Shravana",
     "corrected_month_system": "amanta",
     "adhika_policy": "nija",
+    "book_rule": {
+      "id": "ekadashi_smarta",
+      "month": "Shravana",
+      "tithis": [
+        11
+      ]
+    },
     "corrected_vrddhi_day": "second_sunrise",
     "corrected_arunodaya_viddha": "next_day",
     "lunar_tithi_index": 11,
@@ -2452,7 +2849,44 @@
     "occurrence_policy": "per_lunar_cycle"
   },
   {
+    "slug": "shravana-putrada-ekadashi",
+    "citation": "Hari Bhakti Vilasa, Ekadashi rule for Vaishnavas (Dashami before dawn). Proposed reading, not checked by a pandit.",
+    "variant_key": "vaishnava_vidhava",
+    "display_name": "Putrada Ekadashi (Shravana) (Vaishnava)",
+    "emoji": "🌿",
+    "description": "Shravana Ekadashi for progeny, family lineage, and prosperity",
+    "kind": "vrat",
+    "tradition": "hindu",
+    "rule_family": "lunar_tithi",
+    "verification_type": "lunar_tithi",
+    "corrected_lunar_masa_name": "Shravana",
+    "corrected_month_system": "amanta",
+    "adhika_policy": "nija",
+    "lunar_tithi_index": 11,
+    "corrected_allow_skipped_tithi": true,
+    "occurrence_policy": "per_lunar_cycle",
+    "route_kind": "vrat",
+    "route_slug": "shravana-putrada-ekadashi",
+    "launch_status": "included",
+    "book_rule": {
+      "id": "ekadashi_vaishnava_distinct",
+      "month": "Shravana",
+      "tithis": [
+        11
+      ]
+    },
+    "ratification_note": "Hari Bhakti Vilasa day, listed only where it differs from the Smarta day (founder instruction 2026-12-15: follow the books). Not pandit reviewed.",
+    "window_source": {
+      "tier": 6,
+      "source_name": "UNSOURCED — authority record pending",
+      "location_in_source": "not yet identified",
+      "read_by_human": false,
+      "status": "unsourced"
+    }
+  },
+  {
     "slug": "parivartini-ekadashi",
+    "citation": "Dharmasindhu, Ekadashi decision for householders (Smarta). Proposed reading, not checked by a pandit.",
     "display_name": "Parivartini Ekadashi",
     "emoji": "🌿",
     "description": "The day Lord Vishnu turns upon His side during Chaturmas slumber",
@@ -2463,6 +2897,13 @@
     "corrected_lunar_masa_name": "Bhadrapada",
     "corrected_month_system": "amanta",
     "adhika_policy": "nija",
+    "book_rule": {
+      "id": "ekadashi_smarta",
+      "month": "Bhadrapada",
+      "tithis": [
+        11
+      ]
+    },
     "corrected_vrddhi_day": "second_sunrise",
     "corrected_arunodaya_viddha": "next_day",
     "lunar_tithi_index": 11,
@@ -2493,7 +2934,44 @@
     "occurrence_policy": "per_lunar_cycle"
   },
   {
+    "slug": "parivartini-ekadashi",
+    "citation": "Hari Bhakti Vilasa, Ekadashi rule for Vaishnavas (Dashami before dawn). Proposed reading, not checked by a pandit.",
+    "variant_key": "vaishnava_vidhava",
+    "display_name": "Parivartini Ekadashi (Vaishnava)",
+    "emoji": "🌿",
+    "description": "The day Lord Vishnu turns upon His side during Chaturmas slumber",
+    "kind": "vrat",
+    "tradition": "hindu",
+    "rule_family": "lunar_tithi",
+    "verification_type": "lunar_tithi",
+    "corrected_lunar_masa_name": "Bhadrapada",
+    "corrected_month_system": "amanta",
+    "adhika_policy": "nija",
+    "lunar_tithi_index": 11,
+    "corrected_allow_skipped_tithi": true,
+    "occurrence_policy": "per_lunar_cycle",
+    "route_kind": "vrat",
+    "route_slug": "parivartini-ekadashi",
+    "launch_status": "included",
+    "book_rule": {
+      "id": "ekadashi_vaishnava_distinct",
+      "month": "Bhadrapada",
+      "tithis": [
+        11
+      ]
+    },
+    "ratification_note": "Hari Bhakti Vilasa day, listed only where it differs from the Smarta day (founder instruction 2026-12-15: follow the books). Not pandit reviewed.",
+    "window_source": {
+      "tier": 6,
+      "source_name": "UNSOURCED — authority record pending",
+      "location_in_source": "not yet identified",
+      "read_by_human": false,
+      "status": "unsourced"
+    }
+  },
+  {
     "slug": "devutthana-ekadashi",
+    "citation": "Dharmasindhu, Ekadashi decision for householders (Smarta). Proposed reading, not checked by a pandit.",
     "display_name": "Devutthana Ekadashi",
     "emoji": "🌿",
     "description": "Awakening of Lord Vishnu from cosmic sleep, marking the end of Chaturmas",
@@ -2504,6 +2982,13 @@
     "corrected_lunar_masa_name": "Kartika",
     "corrected_month_system": "amanta",
     "adhika_policy": "nija",
+    "book_rule": {
+      "id": "ekadashi_smarta",
+      "month": "Kartika",
+      "tithis": [
+        11
+      ]
+    },
     "corrected_vrddhi_day": "second_sunrise",
     "corrected_arunodaya_viddha": "next_day",
     "lunar_tithi_index": 11,
@@ -2535,7 +3020,44 @@
     "occurrence_policy": "per_lunar_cycle"
   },
   {
+    "slug": "devutthana-ekadashi",
+    "citation": "Hari Bhakti Vilasa, Ekadashi rule for Vaishnavas (Dashami before dawn). Proposed reading, not checked by a pandit.",
+    "variant_key": "vaishnava_vidhava",
+    "display_name": "Devutthana Ekadashi (Vaishnava)",
+    "emoji": "🌿",
+    "description": "Awakening of Lord Vishnu from cosmic sleep, marking the end of Chaturmas",
+    "kind": "vrat",
+    "tradition": "hindu",
+    "rule_family": "lunar_tithi",
+    "verification_type": "lunar_tithi",
+    "corrected_lunar_masa_name": "Kartika",
+    "corrected_month_system": "amanta",
+    "adhika_policy": "nija",
+    "lunar_tithi_index": 11,
+    "corrected_allow_skipped_tithi": true,
+    "occurrence_policy": "per_lunar_cycle",
+    "route_kind": "vrat",
+    "route_slug": "devutthana-ekadashi",
+    "launch_status": "included",
+    "book_rule": {
+      "id": "ekadashi_vaishnava_distinct",
+      "month": "Kartika",
+      "tithis": [
+        11
+      ]
+    },
+    "ratification_note": "Hari Bhakti Vilasa day, listed only where it differs from the Smarta day (founder instruction 2026-12-15: follow the books). Not pandit reviewed.",
+    "window_source": {
+      "tier": 6,
+      "source_name": "UNSOURCED — authority record pending",
+      "location_in_source": "not yet identified",
+      "read_by_human": false,
+      "status": "unsourced"
+    }
+  },
+  {
     "slug": "amalaki-ekadashi",
+    "citation": "Dharmasindhu, Ekadashi decision for householders (Smarta). Proposed reading, not checked by a pandit.",
     "display_name": "Amalaki Ekadashi",
     "emoji": "🌳",
     "description": "Celebration of the sacred Amla tree as the abode of Lord Vishnu",
@@ -2546,6 +3068,13 @@
     "corrected_lunar_masa_name": "Phalguna",
     "corrected_month_system": "amanta",
     "adhika_policy": "nija",
+    "book_rule": {
+      "id": "ekadashi_smarta",
+      "month": "Phalguna",
+      "tithis": [
+        11
+      ]
+    },
     "corrected_vrddhi_day": "second_sunrise",
     "corrected_arunodaya_viddha": "next_day",
     "lunar_tithi_index": 11,
@@ -2576,7 +3105,44 @@
     "occurrence_policy": "per_lunar_cycle"
   },
   {
+    "slug": "amalaki-ekadashi",
+    "citation": "Hari Bhakti Vilasa, Ekadashi rule for Vaishnavas (Dashami before dawn). Proposed reading, not checked by a pandit.",
+    "variant_key": "vaishnava_vidhava",
+    "display_name": "Amalaki Ekadashi (Vaishnava)",
+    "emoji": "🌳",
+    "description": "Celebration of the sacred Amla tree as the abode of Lord Vishnu",
+    "kind": "vrat",
+    "tradition": "hindu",
+    "rule_family": "lunar_tithi",
+    "verification_type": "lunar_tithi",
+    "corrected_lunar_masa_name": "Phalguna",
+    "corrected_month_system": "amanta",
+    "adhika_policy": "nija",
+    "lunar_tithi_index": 11,
+    "corrected_allow_skipped_tithi": true,
+    "occurrence_policy": "per_lunar_cycle",
+    "route_kind": "vrat",
+    "route_slug": "amalaki-ekadashi",
+    "launch_status": "included",
+    "book_rule": {
+      "id": "ekadashi_vaishnava_distinct",
+      "month": "Phalguna",
+      "tithis": [
+        11
+      ]
+    },
+    "ratification_note": "Hari Bhakti Vilasa day, listed only where it differs from the Smarta day (founder instruction 2026-12-15: follow the books). Not pandit reviewed.",
+    "window_source": {
+      "tier": 6,
+      "source_name": "UNSOURCED — authority record pending",
+      "location_in_source": "not yet identified",
+      "read_by_human": false,
+      "status": "unsourced"
+    }
+  },
+  {
     "slug": "papmochani-ekadashi",
+    "citation": "Dharmasindhu, Ekadashi decision for householders (Smarta). Proposed reading, not checked by a pandit.",
     "display_name": "Papmochani Ekadashi",
     "emoji": "🌿",
     "description": "The Ekadashi that liberates from accumulated sins",
@@ -2587,6 +3153,13 @@
     "corrected_lunar_masa_name": "Chaitra",
     "corrected_month_system": "purnimanta",
     "adhika_policy": "nija",
+    "book_rule": {
+      "id": "ekadashi_smarta",
+      "month": "Phalguna",
+      "tithis": [
+        26
+      ]
+    },
     "corrected_vrddhi_day": "second_sunrise",
     "corrected_arunodaya_viddha": "next_day",
     "lunar_tithi_index": 26,
@@ -2617,6 +3190,42 @@
     "occurrence_policy": "per_lunar_cycle"
   },
   {
+    "slug": "papmochani-ekadashi",
+    "citation": "Hari Bhakti Vilasa, Ekadashi rule for Vaishnavas (Dashami before dawn). Proposed reading, not checked by a pandit.",
+    "variant_key": "vaishnava_vidhava",
+    "display_name": "Papmochani Ekadashi (Vaishnava)",
+    "emoji": "🌿",
+    "description": "The Ekadashi that liberates from accumulated sins",
+    "kind": "vrat",
+    "tradition": "hindu",
+    "rule_family": "lunar_tithi",
+    "verification_type": "lunar_tithi",
+    "corrected_lunar_masa_name": "Chaitra",
+    "corrected_month_system": "purnimanta",
+    "adhika_policy": "nija",
+    "lunar_tithi_index": 26,
+    "corrected_allow_skipped_tithi": true,
+    "occurrence_policy": "per_lunar_cycle",
+    "route_kind": "vrat",
+    "route_slug": "papmochani-ekadashi",
+    "launch_status": "included",
+    "book_rule": {
+      "id": "ekadashi_vaishnava_distinct",
+      "month": "Phalguna",
+      "tithis": [
+        26
+      ]
+    },
+    "ratification_note": "Hari Bhakti Vilasa day, listed only where it differs from the Smarta day (founder instruction 2026-12-15: follow the books). Not pandit reviewed.",
+    "window_source": {
+      "tier": 6,
+      "source_name": "UNSOURCED — authority record pending",
+      "location_in_source": "not yet identified",
+      "read_by_human": false,
+      "status": "unsourced"
+    }
+  },
+  {
     "slug": "apara-ekadashi",
     "display_name": "Apara Ekadashi",
     "emoji": "🌿",
@@ -2628,6 +3237,13 @@
     "corrected_lunar_masa_name": "Jyeshtha",
     "corrected_month_system": "purnimanta",
     "adhika_policy": "nija",
+    "book_rule": {
+      "id": "ekadashi_smarta",
+      "month": "Vaishakha",
+      "tithis": [
+        26
+      ]
+    },
     "corrected_vrddhi_day": "second_sunrise",
     "corrected_arunodaya_viddha": "next_day",
     "lunar_tithi_index": 26,
@@ -2659,6 +3275,42 @@
     "occurrence_policy": "per_lunar_cycle"
   },
   {
+    "slug": "apara-ekadashi",
+    "citation": "Hari Bhakti Vilasa, Ekadashi rule for Vaishnavas (Dashami before dawn). Proposed reading, not checked by a pandit.",
+    "variant_key": "vaishnava_vidhava",
+    "display_name": "Apara Ekadashi (Vaishnava)",
+    "emoji": "🌿",
+    "description": "The Ekadashi granting limitless spiritual merit",
+    "kind": "vrat",
+    "tradition": "hindu",
+    "rule_family": "lunar_tithi",
+    "verification_type": "lunar_tithi",
+    "corrected_lunar_masa_name": "Jyeshtha",
+    "corrected_month_system": "purnimanta",
+    "adhika_policy": "nija",
+    "lunar_tithi_index": 26,
+    "corrected_allow_skipped_tithi": true,
+    "occurrence_policy": "per_lunar_cycle",
+    "route_kind": "vrat",
+    "route_slug": "apara-ekadashi",
+    "launch_status": "included",
+    "book_rule": {
+      "id": "ekadashi_vaishnava_distinct",
+      "month": "Vaishakha",
+      "tithis": [
+        26
+      ]
+    },
+    "ratification_note": "Hari Bhakti Vilasa day, listed only where it differs from the Smarta day (founder instruction 2026-12-15: follow the books). Not pandit reviewed.",
+    "window_source": {
+      "tier": 6,
+      "source_name": "UNSOURCED — authority record pending",
+      "location_in_source": "not yet identified",
+      "read_by_human": false,
+      "status": "unsourced"
+    }
+  },
+  {
     "slug": "kamika-ekadashi",
     "display_name": "Kamika Ekadashi",
     "emoji": "🌿",
@@ -2670,6 +3322,13 @@
     "corrected_lunar_masa_name": "Shravana",
     "corrected_month_system": "purnimanta",
     "adhika_policy": "nija",
+    "book_rule": {
+      "id": "ekadashi_smarta",
+      "month": "Ashadha",
+      "tithis": [
+        26
+      ]
+    },
     "corrected_vrddhi_day": "second_sunrise",
     "corrected_arunodaya_viddha": "next_day",
     "lunar_tithi_index": 26,
@@ -2701,6 +3360,42 @@
     "occurrence_policy": "per_lunar_cycle"
   },
   {
+    "slug": "kamika-ekadashi",
+    "citation": "Hari Bhakti Vilasa, Ekadashi rule for Vaishnavas (Dashami before dawn). Proposed reading, not checked by a pandit.",
+    "variant_key": "vaishnava_vidhava",
+    "display_name": "Kamika Ekadashi (Vaishnava)",
+    "emoji": "🌿",
+    "description": "The Ekadashi that grants all desires and removes fear",
+    "kind": "vrat",
+    "tradition": "hindu",
+    "rule_family": "lunar_tithi",
+    "verification_type": "lunar_tithi",
+    "corrected_lunar_masa_name": "Shravana",
+    "corrected_month_system": "purnimanta",
+    "adhika_policy": "nija",
+    "lunar_tithi_index": 26,
+    "corrected_allow_skipped_tithi": true,
+    "occurrence_policy": "per_lunar_cycle",
+    "route_kind": "vrat",
+    "route_slug": "kamika-ekadashi",
+    "launch_status": "included",
+    "book_rule": {
+      "id": "ekadashi_vaishnava_distinct",
+      "month": "Ashadha",
+      "tithis": [
+        26
+      ]
+    },
+    "ratification_note": "Hari Bhakti Vilasa day, listed only where it differs from the Smarta day (founder instruction 2026-12-15: follow the books). Not pandit reviewed.",
+    "window_source": {
+      "tier": 6,
+      "source_name": "UNSOURCED — authority record pending",
+      "location_in_source": "not yet identified",
+      "read_by_human": false,
+      "status": "unsourced"
+    }
+  },
+  {
     "slug": "aja-ekadashi",
     "display_name": "Aja Ekadashi",
     "emoji": "🌿",
@@ -2712,6 +3407,13 @@
     "corrected_lunar_masa_name": "Bhadrapada",
     "corrected_month_system": "purnimanta",
     "adhika_policy": "nija",
+    "book_rule": {
+      "id": "ekadashi_smarta",
+      "month": "Shravana",
+      "tithis": [
+        26
+      ]
+    },
     "corrected_vrddhi_day": "second_sunrise",
     "corrected_arunodaya_viddha": "next_day",
     "lunar_tithi_index": 26,
@@ -2743,6 +3445,42 @@
     "occurrence_policy": "per_lunar_cycle"
   },
   {
+    "slug": "aja-ekadashi",
+    "citation": "Hari Bhakti Vilasa, Ekadashi rule for Vaishnavas (Dashami before dawn). Proposed reading, not checked by a pandit.",
+    "variant_key": "vaishnava_vidhava",
+    "display_name": "Aja Ekadashi (Vaishnava)",
+    "emoji": "🌿",
+    "description": "The Ekadashi that destroys sins and restores lost glory",
+    "kind": "vrat",
+    "tradition": "hindu",
+    "rule_family": "lunar_tithi",
+    "verification_type": "lunar_tithi",
+    "corrected_lunar_masa_name": "Bhadrapada",
+    "corrected_month_system": "purnimanta",
+    "adhika_policy": "nija",
+    "lunar_tithi_index": 26,
+    "corrected_allow_skipped_tithi": true,
+    "occurrence_policy": "per_lunar_cycle",
+    "route_kind": "vrat",
+    "route_slug": "aja-ekadashi",
+    "launch_status": "included",
+    "book_rule": {
+      "id": "ekadashi_vaishnava_distinct",
+      "month": "Shravana",
+      "tithis": [
+        26
+      ]
+    },
+    "ratification_note": "Hari Bhakti Vilasa day, listed only where it differs from the Smarta day (founder instruction 2026-12-15: follow the books). Not pandit reviewed.",
+    "window_source": {
+      "tier": 6,
+      "source_name": "UNSOURCED — authority record pending",
+      "location_in_source": "not yet identified",
+      "read_by_human": false,
+      "status": "unsourced"
+    }
+  },
+  {
     "slug": "rama-ekadashi",
     "display_name": "Rama Ekadashi",
     "emoji": "🌿",
@@ -2754,6 +3492,13 @@
     "corrected_lunar_masa_name": "Kartika",
     "corrected_month_system": "purnimanta",
     "adhika_policy": "nija",
+    "book_rule": {
+      "id": "ekadashi_smarta",
+      "month": "Ashwin",
+      "tithis": [
+        26
+      ]
+    },
     "corrected_vrddhi_day": "second_sunrise",
     "corrected_arunodaya_viddha": "next_day",
     "lunar_tithi_index": 26,
@@ -2785,6 +3530,42 @@
     "occurrence_policy": "per_lunar_cycle"
   },
   {
+    "slug": "rama-ekadashi",
+    "citation": "Hari Bhakti Vilasa, Ekadashi rule for Vaishnavas (Dashami before dawn). Proposed reading, not checked by a pandit.",
+    "variant_key": "vaishnava_vidhava",
+    "display_name": "Rama Ekadashi (Vaishnava)",
+    "emoji": "🌿",
+    "description": "The Ekadashi named after Goddess Lakshmi granting prosperity",
+    "kind": "vrat",
+    "tradition": "hindu",
+    "rule_family": "lunar_tithi",
+    "verification_type": "lunar_tithi",
+    "corrected_lunar_masa_name": "Kartika",
+    "corrected_month_system": "purnimanta",
+    "adhika_policy": "nija",
+    "lunar_tithi_index": 26,
+    "corrected_allow_skipped_tithi": true,
+    "occurrence_policy": "per_lunar_cycle",
+    "route_kind": "vrat",
+    "route_slug": "rama-ekadashi",
+    "launch_status": "included",
+    "book_rule": {
+      "id": "ekadashi_vaishnava_distinct",
+      "month": "Ashwin",
+      "tithis": [
+        26
+      ]
+    },
+    "ratification_note": "Hari Bhakti Vilasa day, listed only where it differs from the Smarta day (founder instruction 2026-12-15: follow the books). Not pandit reviewed.",
+    "window_source": {
+      "tier": 6,
+      "source_name": "UNSOURCED — authority record pending",
+      "location_in_source": "not yet identified",
+      "read_by_human": false,
+      "status": "unsourced"
+    }
+  },
+  {
     "slug": "utpanna-ekadashi",
     "display_name": "Utpanna Ekadashi",
     "emoji": "🌿",
@@ -2796,6 +3577,13 @@
     "corrected_lunar_masa_name": "Margashirsha",
     "corrected_month_system": "purnimanta",
     "adhika_policy": "nija",
+    "book_rule": {
+      "id": "ekadashi_smarta",
+      "month": "Kartika",
+      "tithis": [
+        26
+      ]
+    },
     "corrected_vrddhi_day": "second_sunrise",
     "corrected_arunodaya_viddha": "next_day",
     "lunar_tithi_index": 26,
@@ -2827,6 +3615,42 @@
     "occurrence_policy": "per_lunar_cycle"
   },
   {
+    "slug": "utpanna-ekadashi",
+    "citation": "Hari Bhakti Vilasa, Ekadashi rule for Vaishnavas (Dashami before dawn). Proposed reading, not checked by a pandit.",
+    "variant_key": "vaishnava_vidhava",
+    "display_name": "Utpanna Ekadashi (Vaishnava)",
+    "emoji": "🌿",
+    "description": "The Ekadashi commemorating the birth of Goddess Ekadashi",
+    "kind": "vrat",
+    "tradition": "hindu",
+    "rule_family": "lunar_tithi",
+    "verification_type": "lunar_tithi",
+    "corrected_lunar_masa_name": "Margashirsha",
+    "corrected_month_system": "purnimanta",
+    "adhika_policy": "nija",
+    "lunar_tithi_index": 26,
+    "corrected_allow_skipped_tithi": true,
+    "occurrence_policy": "per_lunar_cycle",
+    "route_kind": "vrat",
+    "route_slug": "utpanna-ekadashi",
+    "launch_status": "included",
+    "book_rule": {
+      "id": "ekadashi_vaishnava_distinct",
+      "month": "Kartika",
+      "tithis": [
+        26
+      ]
+    },
+    "ratification_note": "Hari Bhakti Vilasa day, listed only where it differs from the Smarta day (founder instruction 2026-12-15: follow the books). Not pandit reviewed.",
+    "window_source": {
+      "tier": 6,
+      "source_name": "UNSOURCED — authority record pending",
+      "location_in_source": "not yet identified",
+      "read_by_human": false,
+      "status": "unsourced"
+    }
+  },
+  {
     "slug": "saphala-ekadashi",
     "display_name": "Saphala Ekadashi",
     "emoji": "🌿",
@@ -2838,6 +3662,13 @@
     "corrected_lunar_masa_name": "Pausha",
     "corrected_month_system": "purnimanta",
     "adhika_policy": "nija",
+    "book_rule": {
+      "id": "ekadashi_smarta",
+      "month": "Margashirsha",
+      "tithis": [
+        26
+      ]
+    },
     "corrected_vrddhi_day": "second_sunrise",
     "corrected_arunodaya_viddha": "next_day",
     "lunar_tithi_index": 26,
@@ -2869,6 +3700,42 @@
     "occurrence_policy": "per_lunar_cycle"
   },
   {
+    "slug": "saphala-ekadashi",
+    "citation": "Hari Bhakti Vilasa, Ekadashi rule for Vaishnavas (Dashami before dawn). Proposed reading, not checked by a pandit.",
+    "variant_key": "vaishnava_vidhava",
+    "display_name": "Saphala Ekadashi (Vaishnava)",
+    "emoji": "🌿",
+    "description": "The Ekadashi that makes all endeavors successful",
+    "kind": "vrat",
+    "tradition": "hindu",
+    "rule_family": "lunar_tithi",
+    "verification_type": "lunar_tithi",
+    "corrected_lunar_masa_name": "Pausha",
+    "corrected_month_system": "purnimanta",
+    "adhika_policy": "nija",
+    "lunar_tithi_index": 26,
+    "corrected_allow_skipped_tithi": true,
+    "occurrence_policy": "per_lunar_cycle",
+    "route_kind": "vrat",
+    "route_slug": "saphala-ekadashi",
+    "launch_status": "included",
+    "book_rule": {
+      "id": "ekadashi_vaishnava_distinct",
+      "month": "Margashirsha",
+      "tithis": [
+        26
+      ]
+    },
+    "ratification_note": "Hari Bhakti Vilasa day, listed only where it differs from the Smarta day (founder instruction 2026-12-15: follow the books). Not pandit reviewed.",
+    "window_source": {
+      "tier": 6,
+      "source_name": "UNSOURCED — authority record pending",
+      "location_in_source": "not yet identified",
+      "read_by_human": false,
+      "status": "unsourced"
+    }
+  },
+  {
     "slug": "vijaya-ekadashi",
     "display_name": "Vijaya Ekadashi",
     "emoji": "🌿",
@@ -2880,6 +3747,13 @@
     "corrected_lunar_masa_name": "Phalguna",
     "corrected_month_system": "purnimanta",
     "adhika_policy": "nija",
+    "book_rule": {
+      "id": "ekadashi_smarta",
+      "month": "Magha",
+      "tithis": [
+        26
+      ]
+    },
     "corrected_vrddhi_day": "second_sunrise",
     "corrected_arunodaya_viddha": "next_day",
     "lunar_tithi_index": 26,
@@ -2912,6 +3786,42 @@
     "occurrence_policy": "per_lunar_cycle"
   },
   {
+    "slug": "vijaya-ekadashi",
+    "citation": "Hari Bhakti Vilasa, Ekadashi rule for Vaishnavas (Dashami before dawn). Proposed reading, not checked by a pandit.",
+    "variant_key": "vaishnava_vidhava",
+    "display_name": "Vijaya Ekadashi (Vaishnava)",
+    "emoji": "🌿",
+    "description": "The Ekadashi of absolute victory in all endeavors",
+    "kind": "vrat",
+    "tradition": "hindu",
+    "rule_family": "lunar_tithi",
+    "verification_type": "lunar_tithi",
+    "corrected_lunar_masa_name": "Phalguna",
+    "corrected_month_system": "purnimanta",
+    "adhika_policy": "nija",
+    "lunar_tithi_index": 26,
+    "corrected_allow_skipped_tithi": true,
+    "occurrence_policy": "per_lunar_cycle",
+    "route_kind": "vrat",
+    "route_slug": "vijaya-ekadashi",
+    "launch_status": "included",
+    "book_rule": {
+      "id": "ekadashi_vaishnava_distinct",
+      "month": "Magha",
+      "tithis": [
+        26
+      ]
+    },
+    "ratification_note": "Hari Bhakti Vilasa day, listed only where it differs from the Smarta day (founder instruction 2026-12-15: follow the books). Not pandit reviewed.",
+    "window_source": {
+      "tier": 6,
+      "source_name": "UNSOURCED — authority record pending",
+      "location_in_source": "not yet identified",
+      "read_by_human": false,
+      "status": "unsourced"
+    }
+  },
+  {
     "slug": "gupt-navratri-magha-begins",
     "display_name": "Magha Gupt Navratri begins",
     "emoji": "🪔",
@@ -2928,7 +3838,7 @@
     "allow_skipped_tithi": true,
     "route_kind": "vrat",
     "route_slug": "gupt-navratri",
-    "launch_status": "deferred",
+    "launch_status": "included",
     "span_tithis": [
       1,
       2,
@@ -3006,9 +3916,21 @@
         "launch_status": "deferred"
       }
     ],
-    "ratification_note": "[2026-09-08] Converted from a single-day lunar_tithi anchor to a lunar_tithi_span with 9 daily sub_observances (structural scaffolding only). devi_form / Mahavidya assignment per day is DELIBERATELY LEFT UNSET here -- unlike Sharad/Chaitra Navratri (a single, universally-agreed Navadurga sequence), Gupt Navratri association with the 10 Mahavidyas over 9 days is genuinely disputed/sampradaya-dependent (some traditions merge two Mahavidyas on one day, others read the sequence differently) -- assigning one reading here without a sourced ratification would violate the no-unaudited-tradition-claims rule. Each sub_observance kept launch_status=deferred pending a sourcing pass. The base date anchor itself (tithi 1) also has no citation/ratification_note yet -- unlike chaitra-navratri-begins, this is unsourced at the day-1 level too, not just the sub-day level.",
-    "derivability": "externally_curated",
-    "derivability_note": "Annual date must be entered by an authority in the admin calendar workflow; the astronomical engine must not compute or publish a date."
+    "ratification_note": "2026-12-15: First day by the same sunrise rule as the other Navratris. Founder asked for the book rule to be applied; the reading itself is not yet checked by a pandit. Earlier: [2026-09-08] Converted from a single-day lunar_tithi anchor to a lunar_tithi_span with 9 daily sub_observances (structural scaffolding only). devi_form / Mahavidya assignment per day is DELIBERATELY LEFT UNSET here -- unlike Sharad/Chaitra Navratri (a single, universally-agreed Navadurga sequence), Gupt Navratri association with the 10 Mahavidyas over 9 days is genuinely disputed/sampradaya-dependent (some traditions merge two Mahavidyas on one day, others read the sequence differently) -- assigning one reading here without a sourced ratification would violate the no-unaudited-tradition-claims rule. Each sub_observance kept launch_status=deferred pending a sourcing pass. The base date anchor itself (tithi 1) also has no citation/ratification_note yet -- unlike chaitra-navratri-begins, this is unsourced at the day-1 level too, not just the sub-day level.",
+    "book_rule": {
+      "id": "navratri_start",
+      "month": "Magha",
+      "tithis": [
+        1
+      ]
+    },
+    "window_source": {
+      "tier": 2,
+      "source_name": "Devi Bhagavata Purana",
+      "location_in_source": "Navaratra in the four months (3.24.21)",
+      "read_by_human": false,
+      "status": "proposed"
+    }
   },
   {
     "slug": "guru-gobind-singh-gurpurab",
@@ -3041,7 +3963,8 @@
       "parent_slug": "makar-sankranti",
       "offset_days": -1,
       "status": "proposed"
-    }
+    },
+    "parent_reading": "calculated"
   },
   {
     "slug": "guru-ravidas-jayanti",
@@ -3972,10 +4895,18 @@
       "offset_days": 0,
       "status": "proposed"
     },
-    "ratification_note": "Approved by Pt. Prince Sharma 2026-11-19. Promoted from deferred to launch_status: included with verified calendar engine calculation."
+    "ratification_note": "Approved by Pt. Prince Sharma 2026-11-19. Promoted from deferred to launch_status: included with verified calendar engine calculation. Keeps the earlier evening-of-Purnima reading: the Hindu book rule adopted for Kartik Purnima on 2026-12-15 is not applied to the Jain day.",
+    "book_rule": {
+      "id": "evening_tithi",
+      "month": "Kartika",
+      "tithis": [
+        15
+      ]
+    }
   },
   {
     "slug": "ekadashi",
+    "citation": "Dharmasindhu, Ekadashi decision for householders (Smarta). Proposed reading, not checked by a pandit.",
     "display_name": "Ekadashi",
     "emoji": "🌙",
     "description": "Fortnightly Ekadashi vrat — the 11th tithi of both the waxing and waning moon, a day of fasting for Vishnu.",
@@ -3988,28 +4919,18 @@
       26
     ],
     "adhika_policy": "both",
+    "book_rule": {
+      "id": "ekadashi_smarta",
+      "tithis": [
+        11,
+        26
+      ]
+    },
     "allow_skipped_tithi": true,
     "route_kind": "vrat",
     "route_slug": "ekadashi",
     "launch_status": "included",
     "ratification_note": "Founder ruling 2026-11-26: when Ekadashi is present at two consecutive sunrises, the second day is taken. If Dashami is present at Arunodaya (the 96 minutes, 4 ghatikas, before sunrise) of that day, the fast moves to the next civil day; the calendar has one Ekadashi date, not separate Smarta and Vaishnava dates. Mahadwadashi and parana are not modelled. Founder cited Jyotishdham, Amar Ujala, ModernAstro, ISKCON Desire Tree and NDTV India; those sources were not read in this change. This ruling is not council ratified.",
-    "evaluator_conditions": [
-      {
-        "type": "tithi_presence",
-        "tithi": 11,
-        "period": "sunrise",
-        "mode": "at"
-      }
-    ],
-    "evaluator_tie_break": "last_qualifying_day",
-    "evaluator_viddha_shift_conditions": [
-      {
-        "type": "tithi_presence",
-        "tithi": 10,
-        "period": "arunodaya",
-        "mode": "touches"
-      }
-    ],
     "date_assignment": {
       "status": "proposed",
       "basis": "lunar_tithi",
@@ -4022,6 +4943,42 @@
       "skipped_tithi": "first_qualifying_date",
       "tie_break": "last_qualifying_date"
     },
+    "window_source": {
+      "tier": 6,
+      "source_name": "UNSOURCED — authority record pending",
+      "location_in_source": "not yet identified",
+      "read_by_human": false,
+      "status": "unsourced"
+    }
+  },
+  {
+    "slug": "ekadashi",
+    "citation": "Hari Bhakti Vilasa, Ekadashi rule for Vaishnavas (Dashami before dawn). Proposed reading, not checked by a pandit.",
+    "variant_key": "vaishnava_vidhava",
+    "display_name": "Ekadashi (Vaishnava)",
+    "emoji": "🌙",
+    "description": "Fortnightly Ekadashi vrat — the 11th tithi of both the waxing and waning moon, a day of fasting for Vishnu.",
+    "kind": "vrat",
+    "tradition": "hindu",
+    "rule_family": "lunar_tithi_recurring",
+    "verification_type": "lunar_tithi",
+    "adhika_policy": "both",
+    "recurring_tithi_indices": [
+      11,
+      26
+    ],
+    "allow_skipped_tithi": true,
+    "route_kind": "vrat",
+    "route_slug": "ekadashi",
+    "launch_status": "included",
+    "book_rule": {
+      "id": "ekadashi_vaishnava_distinct",
+      "tithis": [
+        11,
+        26
+      ]
+    },
+    "ratification_note": "Hari Bhakti Vilasa day, listed only where it differs from the Smarta day (founder instruction 2026-12-15: follow the books). Not pandit reviewed.",
     "window_source": {
       "tier": 6,
       "source_name": "UNSOURCED — authority record pending",
@@ -4047,14 +5004,6 @@
     "route_kind": "vrat",
     "route_slug": "pradosh",
     "launch_status": "included",
-    "evaluator_conditions": [
-      {
-        "type": "tithi_presence",
-        "tithi": 13,
-        "period": "pradosha",
-        "mode": "touches"
-      }
-    ],
     "date_assignment": {
       "status": "proposed",
       "basis": "lunar_tithi",
@@ -4073,6 +5022,13 @@
       "location_in_source": "not yet identified",
       "read_by_human": false,
       "status": "unsourced"
+    },
+    "book_rule": {
+      "id": "pradosh",
+      "tithis": [
+        13,
+        28
+      ]
     }
   },
   {
@@ -4091,18 +5047,6 @@
     "route_kind": "vrat",
     "route_slug": "purnima",
     "launch_status": "included",
-    "evaluator_conditions": [
-      {
-        "type": "paksha",
-        "value": "shukla"
-      },
-      {
-        "type": "tithi_presence",
-        "tithi": 15,
-        "period": "madhyahna",
-        "mode": "touches"
-      }
-    ],
     "date_assignment": {
       "status": "proposed",
       "basis": "lunar_tithi",
@@ -4121,6 +5065,12 @@
       "location_in_source": "not yet identified",
       "read_by_human": false,
       "status": "unsourced"
+    },
+    "book_rule": {
+      "id": "full_day_else_later",
+      "tithis": [
+        15
+      ]
     }
   },
   {
@@ -4139,18 +5089,6 @@
     "route_kind": "vrat",
     "route_slug": "amavasya",
     "launch_status": "included",
-    "evaluator_conditions": [
-      {
-        "type": "paksha",
-        "value": "krishna"
-      },
-      {
-        "type": "tithi_presence",
-        "tithi": 15,
-        "period": "sunrise",
-        "mode": "at"
-      }
-    ],
     "date_assignment": {
       "status": "proposed",
       "basis": "lunar_tithi",
@@ -4169,6 +5107,12 @@
       "location_in_source": "not yet identified",
       "read_by_human": false,
       "status": "unsourced"
+    },
+    "book_rule": {
+      "id": "full_day_else_later",
+      "tithis": [
+        30
+      ]
     }
   },
   {
@@ -4182,18 +5126,6 @@
     "verification_type": "lunar_tithi",
     "recurring_tithi_indices": [
       4
-    ],
-    "evaluator_conditions": [
-      {
-        "type": "paksha",
-        "value": "shukla"
-      },
-      {
-        "type": "tithi_presence",
-        "tithi": 4,
-        "period": "madhyahna",
-        "mode": "touches"
-      }
     ],
     "allow_skipped_tithi": true,
     "route_kind": "vrat",
@@ -4218,7 +5150,13 @@
       "read_by_human": false,
       "status": "unsourced"
     },
-    "ratification_note": "Approved by Pt. Prince Sharma 2026-11-19. Promoted from deferred to launch_status: included with verified calendar engine calculation."
+    "ratification_note": "Approved by Pt. Prince Sharma 2026-11-19. Promoted from deferred to launch_status: included with verified calendar engine calculation.",
+    "book_rule": {
+      "id": "vinayaka",
+      "tithis": [
+        4
+      ]
+    }
   },
   {
     "slug": "sankashti-chaturthi",
@@ -4336,6 +5274,13 @@
     "corrected_lunar_masa_name": "Ashadha",
     "corrected_month_system": "purnimanta",
     "adhika_policy": "nija",
+    "book_rule": {
+      "id": "ekadashi_smarta",
+      "month": "Jyeshtha",
+      "tithis": [
+        26
+      ]
+    },
     "lunar_tithi_index": 26,
     "route_kind": "vrat",
     "route_slug": "yogini-ekadashi",
@@ -4395,28 +5340,18 @@
     "corrected_lunar_masa_name": "Ashadha",
     "corrected_month_system": "purnimanta",
     "adhika_policy": "nija",
+    "book_rule": {
+      "id": "ekadashi_vaishnava",
+      "month": "Jyeshtha",
+      "tithis": [
+        26
+      ]
+    },
     "lunar_tithi_index": 26,
     "route_kind": "vrat",
     "route_slug": "yogini-ekadashi",
     "corrected_skipped_tithi_policy": "following_day",
     "corrected_prefer_last_match": true,
-    "evaluator_conditions": [
-      {
-        "type": "lunar_month",
-        "value": "Ashadha",
-        "monthSystem": "purnimanta"
-      },
-      {
-        "type": "paksha",
-        "value": "krishna"
-      },
-      {
-        "type": "tithi_presence",
-        "tithi": 11,
-        "period": "arunodaya",
-        "mode": "prevails"
-      }
-    ],
     "launch_status": "included",
     "citation": "Rashtriya Panchang, Saka 1948 (2026-27 A.D.), Positional Astronomy Centre / India Meteorological Department (Govt. of India), English edition, printed p.30 (PDF file page 50) -- lists 'Yogini Ekadasi (Vaishnava & Vidhava)' at 2026-07-11.",
     "ratification_note": "Council decision batch 0 approved only the 2026-07-11 Vaishnava/Vidhava Ujjain, north_indian_purnimanta fixture, effective 2026-08-14. Promoted to launch_status: included by Pt. Prince Sharma (reference founder:pt-prince-20261031; docs/content-reviews/ekadashi-series-2026-v1.md). 2026 remains disputed and guarded by disputed_years [2026].",
@@ -4460,6 +5395,7 @@
   },
   {
     "slug": "pausha-putrada-ekadashi",
+    "citation": "Dharmasindhu, Ekadashi decision for householders (Smarta). Proposed reading, not checked by a pandit.",
     "display_name": "Putrada Ekadashi (Pausha)",
     "emoji": "🌿",
     "description": "Pausha Ekadashi for progeny, family lineage, and prosperity",
@@ -4470,6 +5406,13 @@
     "corrected_lunar_masa_name": "Pausha",
     "corrected_month_system": "amanta",
     "adhika_policy": "nija",
+    "book_rule": {
+      "id": "ekadashi_smarta",
+      "month": "Pausha",
+      "tithis": [
+        11
+      ]
+    },
     "corrected_vrddhi_day": "second_sunrise",
     "corrected_arunodaya_viddha": "next_day",
     "lunar_tithi_index": 11,
@@ -4500,7 +5443,44 @@
     "occurrence_policy": "per_lunar_cycle"
   },
   {
+    "slug": "pausha-putrada-ekadashi",
+    "citation": "Hari Bhakti Vilasa, Ekadashi rule for Vaishnavas (Dashami before dawn). Proposed reading, not checked by a pandit.",
+    "variant_key": "vaishnava_vidhava",
+    "display_name": "Putrada Ekadashi (Pausha) (Vaishnava)",
+    "emoji": "🌿",
+    "description": "Pausha Ekadashi for progeny, family lineage, and prosperity",
+    "kind": "vrat",
+    "tradition": "hindu",
+    "rule_family": "lunar_tithi",
+    "verification_type": "lunar_tithi",
+    "corrected_lunar_masa_name": "Pausha",
+    "corrected_month_system": "amanta",
+    "adhika_policy": "nija",
+    "lunar_tithi_index": 11,
+    "corrected_allow_skipped_tithi": true,
+    "occurrence_policy": "per_lunar_cycle",
+    "route_kind": "vrat",
+    "route_slug": "pausha-putrada-ekadashi",
+    "launch_status": "included",
+    "book_rule": {
+      "id": "ekadashi_vaishnava_distinct",
+      "month": "Pausha",
+      "tithis": [
+        11
+      ]
+    },
+    "ratification_note": "Hari Bhakti Vilasa day, listed only where it differs from the Smarta day (founder instruction 2026-12-15: follow the books). Not pandit reviewed.",
+    "window_source": {
+      "tier": 6,
+      "source_name": "UNSOURCED — authority record pending",
+      "location_in_source": "not yet identified",
+      "read_by_human": false,
+      "status": "unsourced"
+    }
+  },
+  {
     "slug": "shattila-ekadashi",
+    "citation": "Dharmasindhu, Ekadashi decision for householders (Smarta). Proposed reading, not checked by a pandit.",
     "display_name": "Shattila Ekadashi",
     "emoji": "🌿",
     "description": "The Ekadashi of six-fold sesame offerings purifying past sins",
@@ -4511,6 +5491,13 @@
     "corrected_lunar_masa_name": "Magha",
     "corrected_month_system": "purnimanta",
     "adhika_policy": "nija",
+    "book_rule": {
+      "id": "ekadashi_smarta",
+      "month": "Pausha",
+      "tithis": [
+        26
+      ]
+    },
     "corrected_vrddhi_day": "second_sunrise",
     "corrected_arunodaya_viddha": "next_day",
     "lunar_tithi_index": 26,
@@ -4541,7 +5528,44 @@
     "occurrence_policy": "per_lunar_cycle"
   },
   {
+    "slug": "shattila-ekadashi",
+    "citation": "Hari Bhakti Vilasa, Ekadashi rule for Vaishnavas (Dashami before dawn). Proposed reading, not checked by a pandit.",
+    "variant_key": "vaishnava_vidhava",
+    "display_name": "Shattila Ekadashi (Vaishnava)",
+    "emoji": "🌿",
+    "description": "The Ekadashi of six-fold sesame offerings purifying past sins",
+    "kind": "vrat",
+    "tradition": "hindu",
+    "rule_family": "lunar_tithi",
+    "verification_type": "lunar_tithi",
+    "corrected_lunar_masa_name": "Magha",
+    "corrected_month_system": "purnimanta",
+    "adhika_policy": "nija",
+    "lunar_tithi_index": 26,
+    "corrected_allow_skipped_tithi": true,
+    "occurrence_policy": "per_lunar_cycle",
+    "route_kind": "vrat",
+    "route_slug": "shattila-ekadashi",
+    "launch_status": "included",
+    "book_rule": {
+      "id": "ekadashi_vaishnava_distinct",
+      "month": "Pausha",
+      "tithis": [
+        26
+      ]
+    },
+    "ratification_note": "Hari Bhakti Vilasa day, listed only where it differs from the Smarta day (founder instruction 2026-12-15: follow the books). Not pandit reviewed.",
+    "window_source": {
+      "tier": 6,
+      "source_name": "UNSOURCED — authority record pending",
+      "location_in_source": "not yet identified",
+      "read_by_human": false,
+      "status": "unsourced"
+    }
+  },
+  {
     "slug": "jaya-ekadashi",
+    "citation": "Dharmasindhu, Ekadashi decision for householders (Smarta). Proposed reading, not checked by a pandit.",
     "display_name": "Jaya Ekadashi",
     "emoji": "🌿",
     "description": "The Ekadashi of spiritual victory and liberation from ghostly forms",
@@ -4552,6 +5576,13 @@
     "corrected_lunar_masa_name": "Magha",
     "corrected_month_system": "amanta",
     "adhika_policy": "nija",
+    "book_rule": {
+      "id": "ekadashi_smarta",
+      "month": "Magha",
+      "tithis": [
+        11
+      ]
+    },
     "corrected_vrddhi_day": "second_sunrise",
     "corrected_arunodaya_viddha": "next_day",
     "lunar_tithi_index": 11,
@@ -4582,7 +5613,44 @@
     "occurrence_policy": "per_lunar_cycle"
   },
   {
+    "slug": "jaya-ekadashi",
+    "citation": "Hari Bhakti Vilasa, Ekadashi rule for Vaishnavas (Dashami before dawn). Proposed reading, not checked by a pandit.",
+    "variant_key": "vaishnava_vidhava",
+    "display_name": "Jaya Ekadashi (Vaishnava)",
+    "emoji": "🌿",
+    "description": "The Ekadashi of spiritual victory and liberation from ghostly forms",
+    "kind": "vrat",
+    "tradition": "hindu",
+    "rule_family": "lunar_tithi",
+    "verification_type": "lunar_tithi",
+    "corrected_lunar_masa_name": "Magha",
+    "corrected_month_system": "amanta",
+    "adhika_policy": "nija",
+    "lunar_tithi_index": 11,
+    "corrected_allow_skipped_tithi": true,
+    "occurrence_policy": "per_lunar_cycle",
+    "route_kind": "vrat",
+    "route_slug": "jaya-ekadashi",
+    "launch_status": "included",
+    "book_rule": {
+      "id": "ekadashi_vaishnava_distinct",
+      "month": "Magha",
+      "tithis": [
+        11
+      ]
+    },
+    "ratification_note": "Hari Bhakti Vilasa day, listed only where it differs from the Smarta day (founder instruction 2026-12-15: follow the books). Not pandit reviewed.",
+    "window_source": {
+      "tier": 6,
+      "source_name": "UNSOURCED — authority record pending",
+      "location_in_source": "not yet identified",
+      "read_by_human": false,
+      "status": "unsourced"
+    }
+  },
+  {
     "slug": "varuthini-ekadashi",
+    "citation": "Dharmasindhu, Ekadashi decision for householders (Smarta). Proposed reading, not checked by a pandit.",
     "display_name": "Varuthini Ekadashi",
     "emoji": "🌿",
     "description": "The Ekadashi granting divine protection and immense merit",
@@ -4593,6 +5661,13 @@
     "corrected_lunar_masa_name": "Vaishakha",
     "corrected_month_system": "purnimanta",
     "adhika_policy": "nija",
+    "book_rule": {
+      "id": "ekadashi_smarta",
+      "month": "Chaitra",
+      "tithis": [
+        26
+      ]
+    },
     "corrected_vrddhi_day": "second_sunrise",
     "corrected_arunodaya_viddha": "next_day",
     "lunar_tithi_index": 26,
@@ -4623,7 +5698,44 @@
     "occurrence_policy": "per_lunar_cycle"
   },
   {
+    "slug": "varuthini-ekadashi",
+    "citation": "Hari Bhakti Vilasa, Ekadashi rule for Vaishnavas (Dashami before dawn). Proposed reading, not checked by a pandit.",
+    "variant_key": "vaishnava_vidhava",
+    "display_name": "Varuthini Ekadashi (Vaishnava)",
+    "emoji": "🌿",
+    "description": "The Ekadashi granting divine protection and immense merit",
+    "kind": "vrat",
+    "tradition": "hindu",
+    "rule_family": "lunar_tithi",
+    "verification_type": "lunar_tithi",
+    "corrected_lunar_masa_name": "Vaishakha",
+    "corrected_month_system": "purnimanta",
+    "adhika_policy": "nija",
+    "lunar_tithi_index": 26,
+    "corrected_allow_skipped_tithi": true,
+    "occurrence_policy": "per_lunar_cycle",
+    "route_kind": "vrat",
+    "route_slug": "varuthini-ekadashi",
+    "launch_status": "included",
+    "book_rule": {
+      "id": "ekadashi_vaishnava_distinct",
+      "month": "Chaitra",
+      "tithis": [
+        26
+      ]
+    },
+    "ratification_note": "Hari Bhakti Vilasa day, listed only where it differs from the Smarta day (founder instruction 2026-12-15: follow the books). Not pandit reviewed.",
+    "window_source": {
+      "tier": 6,
+      "source_name": "UNSOURCED — authority record pending",
+      "location_in_source": "not yet identified",
+      "read_by_human": false,
+      "status": "unsourced"
+    }
+  },
+  {
     "slug": "mohini-ekadashi",
+    "citation": "Dharmasindhu, Ekadashi decision for householders (Smarta). Proposed reading, not checked by a pandit.",
     "display_name": "Mohini Ekadashi",
     "emoji": "🌿",
     "description": "The Ekadashi commemorating Lord Vishnu Mohini avatar destroying worldly illusion",
@@ -4634,6 +5746,13 @@
     "corrected_lunar_masa_name": "Vaishakha",
     "corrected_month_system": "amanta",
     "adhika_policy": "nija",
+    "book_rule": {
+      "id": "ekadashi_smarta",
+      "month": "Vaishakha",
+      "tithis": [
+        11
+      ]
+    },
     "corrected_vrddhi_day": "second_sunrise",
     "corrected_arunodaya_viddha": "next_day",
     "lunar_tithi_index": 11,
@@ -4664,7 +5783,44 @@
     "occurrence_policy": "per_lunar_cycle"
   },
   {
+    "slug": "mohini-ekadashi",
+    "citation": "Hari Bhakti Vilasa, Ekadashi rule for Vaishnavas (Dashami before dawn). Proposed reading, not checked by a pandit.",
+    "variant_key": "vaishnava_vidhava",
+    "display_name": "Mohini Ekadashi (Vaishnava)",
+    "emoji": "🌿",
+    "description": "The Ekadashi commemorating Lord Vishnu Mohini avatar destroying worldly illusion",
+    "kind": "vrat",
+    "tradition": "hindu",
+    "rule_family": "lunar_tithi",
+    "verification_type": "lunar_tithi",
+    "corrected_lunar_masa_name": "Vaishakha",
+    "corrected_month_system": "amanta",
+    "adhika_policy": "nija",
+    "lunar_tithi_index": 11,
+    "corrected_allow_skipped_tithi": true,
+    "occurrence_policy": "per_lunar_cycle",
+    "route_kind": "vrat",
+    "route_slug": "mohini-ekadashi",
+    "launch_status": "included",
+    "book_rule": {
+      "id": "ekadashi_vaishnava_distinct",
+      "month": "Vaishakha",
+      "tithis": [
+        11
+      ]
+    },
+    "ratification_note": "Hari Bhakti Vilasa day, listed only where it differs from the Smarta day (founder instruction 2026-12-15: follow the books). Not pandit reviewed.",
+    "window_source": {
+      "tier": 6,
+      "source_name": "UNSOURCED — authority record pending",
+      "location_in_source": "not yet identified",
+      "read_by_human": false,
+      "status": "unsourced"
+    }
+  },
+  {
     "slug": "indira-ekadashi",
+    "citation": "Dharmasindhu, Ekadashi decision for householders (Smarta). Proposed reading, not checked by a pandit.",
     "display_name": "Indira Ekadashi",
     "emoji": "🌿",
     "description": "The Ekadashi of ancestral liberation observed during Pitru Paksha",
@@ -4675,6 +5831,13 @@
     "corrected_lunar_masa_name": "Ashwin",
     "corrected_month_system": "purnimanta",
     "adhika_policy": "nija",
+    "book_rule": {
+      "id": "ekadashi_smarta",
+      "month": "Bhadrapada",
+      "tithis": [
+        26
+      ]
+    },
     "corrected_vrddhi_day": "second_sunrise",
     "corrected_arunodaya_viddha": "next_day",
     "lunar_tithi_index": 26,
@@ -4705,7 +5868,44 @@
     "occurrence_policy": "per_lunar_cycle"
   },
   {
+    "slug": "indira-ekadashi",
+    "citation": "Hari Bhakti Vilasa, Ekadashi rule for Vaishnavas (Dashami before dawn). Proposed reading, not checked by a pandit.",
+    "variant_key": "vaishnava_vidhava",
+    "display_name": "Indira Ekadashi (Vaishnava)",
+    "emoji": "🌿",
+    "description": "The Ekadashi of ancestral liberation observed during Pitru Paksha",
+    "kind": "vrat",
+    "tradition": "hindu",
+    "rule_family": "lunar_tithi",
+    "verification_type": "lunar_tithi",
+    "corrected_lunar_masa_name": "Ashwin",
+    "corrected_month_system": "purnimanta",
+    "adhika_policy": "nija",
+    "lunar_tithi_index": 26,
+    "corrected_allow_skipped_tithi": true,
+    "occurrence_policy": "per_lunar_cycle",
+    "route_kind": "vrat",
+    "route_slug": "indira-ekadashi",
+    "launch_status": "included",
+    "book_rule": {
+      "id": "ekadashi_vaishnava_distinct",
+      "month": "Bhadrapada",
+      "tithis": [
+        26
+      ]
+    },
+    "ratification_note": "Hari Bhakti Vilasa day, listed only where it differs from the Smarta day (founder instruction 2026-12-15: follow the books). Not pandit reviewed.",
+    "window_source": {
+      "tier": 6,
+      "source_name": "UNSOURCED — authority record pending",
+      "location_in_source": "not yet identified",
+      "read_by_human": false,
+      "status": "unsourced"
+    }
+  },
+  {
     "slug": "papankusha-ekadashi",
+    "citation": "Dharmasindhu, Ekadashi decision for householders (Smarta). Proposed reading, not checked by a pandit.",
     "display_name": "Papankusha Ekadashi",
     "emoji": "🌿",
     "description": "The Ekadashi that acts as a goad to rein in accumulated sins",
@@ -4716,6 +5916,13 @@
     "corrected_lunar_masa_name": "Ashwin",
     "corrected_month_system": "amanta",
     "adhika_policy": "nija",
+    "book_rule": {
+      "id": "ekadashi_smarta",
+      "month": "Ashwin",
+      "tithis": [
+        11
+      ]
+    },
     "corrected_vrddhi_day": "second_sunrise",
     "corrected_arunodaya_viddha": "next_day",
     "lunar_tithi_index": 11,
@@ -4744,6 +5951,42 @@
       "status": "unsourced"
     },
     "occurrence_policy": "per_lunar_cycle"
+  },
+  {
+    "slug": "papankusha-ekadashi",
+    "citation": "Hari Bhakti Vilasa, Ekadashi rule for Vaishnavas (Dashami before dawn). Proposed reading, not checked by a pandit.",
+    "variant_key": "vaishnava_vidhava",
+    "display_name": "Papankusha Ekadashi (Vaishnava)",
+    "emoji": "🌿",
+    "description": "The Ekadashi that acts as a goad to rein in accumulated sins",
+    "kind": "vrat",
+    "tradition": "hindu",
+    "rule_family": "lunar_tithi",
+    "verification_type": "lunar_tithi",
+    "corrected_lunar_masa_name": "Ashwin",
+    "corrected_month_system": "amanta",
+    "adhika_policy": "nija",
+    "lunar_tithi_index": 11,
+    "corrected_allow_skipped_tithi": true,
+    "occurrence_policy": "per_lunar_cycle",
+    "route_kind": "vrat",
+    "route_slug": "papankusha-ekadashi",
+    "launch_status": "included",
+    "book_rule": {
+      "id": "ekadashi_vaishnava_distinct",
+      "month": "Ashwin",
+      "tithis": [
+        11
+      ]
+    },
+    "ratification_note": "Hari Bhakti Vilasa day, listed only where it differs from the Smarta day (founder instruction 2026-12-15: follow the books). Not pandit reviewed.",
+    "window_source": {
+      "tier": 6,
+      "source_name": "UNSOURCED — authority record pending",
+      "location_in_source": "not yet identified",
+      "read_by_human": false,
+      "status": "unsourced"
+    }
   },
   {
     "slug": "rangwali-holi",
@@ -4785,6 +6028,13 @@
       "location_in_source": "not yet identified",
       "read_by_human": false,
       "status": "unsourced"
+    },
+    "book_rule": {
+      "id": "spring_pratipada",
+      "month": "Phalguna",
+      "tithis": [
+        16
+      ]
     }
   },
   {
@@ -4832,6 +6082,13 @@
     "corrected_month_system": "amanta",
     "lunar_tithi_index": 11,
     "adhika_policy": "nija",
+    "book_rule": {
+      "id": "ekadashi_smarta",
+      "month": "Margashirsha",
+      "tithis": [
+        11
+      ]
+    },
     "occurrence_policy": "per_lunar_cycle",
     "launch_status": "deferred",
     "citation": "https://www.iskconbangalore.org/blog/the-glories-of-mokshada-ekadashi/"
@@ -4845,13 +6102,2343 @@
     "tradition": "hindu",
     "rule_family": "lunar_tithi_recurring",
     "verification_type": "lunar_tithi",
-    "recurring_tithi_indices": [11],
+    "recurring_tithi_indices": [
+      11
+    ],
     "adhika_policy": "both",
     "sunrise_solar_rashi": 8,
-    "calendar_profiles": ["tamil_solar", "telugu_amanta"],
+    "calendar_profiles": [
+      "tamil_solar",
+      "telugu_amanta"
+    ],
     "profile_scope": "descriptive",
     "launch_status": "deferred",
     "citation": "https://ebooks.tirumala.org/downloads/utsavas_of_lord_sri_venkateswara.pdf (printed p. 68, section 16)",
     "ratification_note": "Candidate only. Validate temple-specific Shuddha and solar-month boundary policies before activation."
+  },
+  {
+    "slug": "matsya-jayanti",
+    "display_name": "Matsya Jayanti",
+    "emoji": "🐟",
+    "description": "The fish avatar's day: Chaitra Shukla Tritiya, in the afternoon. Other texts give other months and tithis by sect.",
+    "kind": "regional",
+    "tradition": "hindu",
+    "rule_family": "lunar_tithi",
+    "verification_type": "lunar_tithi",
+    "corrected_lunar_masa_name": "Chaitra",
+    "corrected_month_system": "amanta",
+    "adhika_policy": "nija",
+    "lunar_tithi_index": 3,
+    "corrected_allow_skipped_tithi": true,
+    "occurrence_policy": "per_lunar_cycle",
+    "book_rule": {
+      "id": "tithi_window",
+      "month": "Chaitra",
+      "tithis": [
+        3
+      ],
+      "window": "afternoon",
+      "both": "earlier",
+      "neither": "later"
+    },
+    "launch_status": "included",
+    "ratification_note": "2026-12-15: added at the founder's request. Tritiya in the afternoon; on two days the earlier, on neither the later. My reading of the text; not checked by a pandit, not council ratified, and no card text is written.",
+    "window_source": {
+      "tier": 2,
+      "source_name": "Dharmasindhu",
+      "location_in_source": "Dashavatara jayantis",
+      "read_by_human": false,
+      "status": "proposed"
+    }
+  },
+  {
+    "slug": "damanotsava",
+    "display_name": "Damanotsava",
+    "emoji": "🌿",
+    "description": "Offering of the damana leaf to Vishnu on Chaitra Shukla Dvadashi.",
+    "kind": "regional",
+    "tradition": "hindu",
+    "rule_family": "lunar_tithi",
+    "verification_type": "lunar_tithi",
+    "corrected_lunar_masa_name": "Chaitra",
+    "corrected_month_system": "amanta",
+    "adhika_policy": "nija",
+    "lunar_tithi_index": 12,
+    "corrected_allow_skipped_tithi": true,
+    "occurrence_policy": "per_lunar_cycle",
+    "book_rule": {
+      "id": "ekadashi_parana",
+      "month": "Chaitra",
+      "tithis": [
+        11
+      ]
+    },
+    "launch_status": "included",
+    "ratification_note": "2026-12-15: added at the founder's request. The day the Ekadashi fast is broken. My reading of the text; not checked by a pandit, not council ratified, and no card text is written.",
+    "window_source": {
+      "tier": 2,
+      "source_name": "Dharmasindhu",
+      "location_in_source": "Chaitra, damana offering",
+      "read_by_human": false,
+      "status": "proposed"
+    }
+  },
+  {
+    "slug": "ananga-trayodashi",
+    "display_name": "Ananga Trayodashi",
+    "emoji": "🌸",
+    "description": "Worship of Ananga on Chaitra Shukla Trayodashi.",
+    "kind": "regional",
+    "tradition": "hindu",
+    "rule_family": "lunar_tithi",
+    "verification_type": "lunar_tithi",
+    "corrected_lunar_masa_name": "Chaitra",
+    "corrected_month_system": "amanta",
+    "adhika_policy": "nija",
+    "lunar_tithi_index": 13,
+    "corrected_allow_skipped_tithi": true,
+    "occurrence_policy": "per_lunar_cycle",
+    "book_rule": {
+      "id": "purva_viddha",
+      "month": "Chaitra",
+      "tithis": [
+        13
+      ]
+    },
+    "launch_status": "included",
+    "ratification_note": "2026-12-15: added at the founder's request. The earlier day under the purva-viddha test, else the later. My reading of the text; not checked by a pandit, not council ratified, and no card text is written.",
+    "window_source": {
+      "tier": 2,
+      "source_name": "Dharmasindhu",
+      "location_in_source": "Chaitra Shukla Trayodashi",
+      "read_by_human": false,
+      "status": "proposed"
+    }
+  },
+  {
+    "slug": "parashurama-jayanti",
+    "display_name": "Parashurama Jayanti",
+    "emoji": "🪓",
+    "description": "Vaishakha Shukla Tritiya, in the first watch of the night.",
+    "kind": "regional",
+    "tradition": "hindu",
+    "rule_family": "lunar_tithi",
+    "verification_type": "lunar_tithi",
+    "corrected_lunar_masa_name": "Vaishakha",
+    "corrected_month_system": "amanta",
+    "adhika_policy": "nija",
+    "lunar_tithi_index": 3,
+    "corrected_allow_skipped_tithi": true,
+    "occurrence_policy": "per_lunar_cycle",
+    "book_rule": {
+      "id": "tithi_window",
+      "month": "Vaishakha",
+      "tithis": [
+        3
+      ],
+      "window": "first_watch",
+      "both": "later",
+      "neither": "later"
+    },
+    "launch_status": "included",
+    "ratification_note": "2026-12-15: added at the founder's request. Tritiya in the first quarter of the night; on two or neither the later. My reading of the text; not checked by a pandit, not council ratified, and no card text is written.",
+    "window_source": {
+      "tier": 2,
+      "source_name": "Dharmasindhu",
+      "location_in_source": "Vaishakha, Parashurama Jayanti",
+      "read_by_human": false,
+      "status": "proposed"
+    }
+  },
+  {
+    "slug": "kurma-jayanti",
+    "display_name": "Kurma Jayanti",
+    "emoji": "🐢",
+    "description": "The tortoise avatar's day: Vaishakha Purnima, toward evening. Other texts give other months and tithis by sect.",
+    "kind": "regional",
+    "tradition": "hindu",
+    "rule_family": "lunar_tithi",
+    "verification_type": "lunar_tithi",
+    "corrected_lunar_masa_name": "Vaishakha",
+    "corrected_month_system": "amanta",
+    "adhika_policy": "nija",
+    "lunar_tithi_index": 15,
+    "corrected_allow_skipped_tithi": true,
+    "occurrence_policy": "per_lunar_cycle",
+    "book_rule": {
+      "id": "tithi_window",
+      "month": "Vaishakha",
+      "tithis": [
+        15
+      ],
+      "window": "evening",
+      "both": "earlier",
+      "neither": "later"
+    },
+    "launch_status": "included",
+    "ratification_note": "2026-12-15: added at the founder's request. Purnima in the last fifth of the day; on two days the earlier, on neither the later. My reading of the text; not checked by a pandit, not council ratified, and no card text is written.",
+    "window_source": {
+      "tier": 2,
+      "source_name": "Dharmasindhu",
+      "location_in_source": "Dashavatara jayantis",
+      "read_by_human": false,
+      "status": "proposed"
+    }
+  },
+  {
+    "slug": "ganga-dashahara",
+    "display_name": "Ganga Dashahara",
+    "emoji": "🌊",
+    "description": "Jyeshtha Shukla Dashami, a day of bathing and giving.",
+    "kind": "regional",
+    "tradition": "hindu",
+    "rule_family": "lunar_tithi",
+    "verification_type": "lunar_tithi",
+    "corrected_lunar_masa_name": "Jyeshtha",
+    "corrected_month_system": "amanta",
+    "adhika_policy": "nija",
+    "lunar_tithi_index": 10,
+    "corrected_allow_skipped_tithi": true,
+    "occurrence_policy": "per_lunar_cycle",
+    "book_rule": {
+      "id": "ganga_dashahara",
+      "month": "Jyeshtha",
+      "tithis": [
+        10
+      ]
+    },
+    "launch_status": "included",
+    "ratification_note": "2026-12-15: added at the founder's request. The forenoon holding more of the listed yogas. My reading of the text; not checked by a pandit, not council ratified, and no card text is written.",
+    "window_source": {
+      "tier": 2,
+      "source_name": "Dharmasindhu",
+      "location_in_source": "Jyeshtha, Dashahara",
+      "read_by_human": false,
+      "status": "proposed"
+    }
+  },
+  {
+    "slug": "rambha-tritiya",
+    "display_name": "Rambha Tritiya",
+    "emoji": "🌺",
+    "description": "Rambha vrata on Jyeshtha Shukla Tritiya.",
+    "kind": "vrat",
+    "tradition": "hindu",
+    "rule_family": "lunar_tithi",
+    "verification_type": "lunar_tithi",
+    "corrected_lunar_masa_name": "Jyeshtha",
+    "corrected_month_system": "amanta",
+    "adhika_policy": "nija",
+    "lunar_tithi_index": 3,
+    "corrected_allow_skipped_tithi": true,
+    "occurrence_policy": "per_lunar_cycle",
+    "book_rule": {
+      "id": "purva_viddha",
+      "month": "Jyeshtha",
+      "tithis": [
+        3
+      ]
+    },
+    "launch_status": "included",
+    "ratification_note": "2026-12-15: added at the founder's request. The earlier day under the purva-viddha test, else the later. My reading of the text; not checked by a pandit, not council ratified, and no card text is written.",
+    "window_source": {
+      "tier": 2,
+      "source_name": "Dharmasindhu",
+      "location_in_source": "Jyeshtha, Rambha vrata",
+      "read_by_human": false,
+      "status": "proposed"
+    }
+  },
+  {
+    "slug": "vishnu-pavitraropana",
+    "display_name": "Vishnu Pavitraropana",
+    "emoji": "🧵",
+    "description": "Offering of the sacred thread to Vishnu, Shravana Shukla Dvadashi.",
+    "kind": "regional",
+    "tradition": "hindu",
+    "rule_family": "lunar_tithi",
+    "verification_type": "lunar_tithi",
+    "corrected_lunar_masa_name": "Shravana",
+    "corrected_month_system": "amanta",
+    "adhika_policy": "nija",
+    "lunar_tithi_index": 12,
+    "corrected_allow_skipped_tithi": true,
+    "occurrence_policy": "per_lunar_cycle",
+    "book_rule": {
+      "id": "ekadashi_parana",
+      "month": "Shravana",
+      "tithis": [
+        11
+      ]
+    },
+    "launch_status": "included",
+    "ratification_note": "2026-12-15: added at the founder's request. The day the Ekadashi fast is broken. My reading of the text; not checked by a pandit, not council ratified, and no card text is written.",
+    "window_source": {
+      "tier": 2,
+      "source_name": "Dharmasindhu",
+      "location_in_source": "Shravana, Pavitraropana",
+      "read_by_human": false,
+      "status": "proposed"
+    }
+  },
+  {
+    "slug": "shiva-pavitraropana",
+    "display_name": "Shiva Pavitraropana",
+    "emoji": "🧵",
+    "description": "Offering of the sacred thread to Shiva, Shravana Shukla Chaturdashi.",
+    "kind": "regional",
+    "tradition": "hindu",
+    "rule_family": "lunar_tithi",
+    "verification_type": "lunar_tithi",
+    "corrected_lunar_masa_name": "Shravana",
+    "corrected_month_system": "amanta",
+    "adhika_policy": "nija",
+    "lunar_tithi_index": 14,
+    "corrected_allow_skipped_tithi": true,
+    "occurrence_policy": "per_lunar_cycle",
+    "book_rule": {
+      "id": "first_daytime",
+      "month": "Shravana",
+      "tithis": [
+        14
+      ]
+    },
+    "launch_status": "included",
+    "ratification_note": "2026-12-15: added at the founder's request. The first day that has Chaturdashi in daytime. My reading of the text; not checked by a pandit, not council ratified, and no card text is written.",
+    "window_source": {
+      "tier": 2,
+      "source_name": "Dharmasindhu",
+      "location_in_source": "Shravana, Pavitraropana",
+      "read_by_human": false,
+      "status": "proposed"
+    }
+  },
+  {
+    "slug": "upakarma-rigveda",
+    "display_name": "Rigveda Upakarma",
+    "emoji": "📿",
+    "description": "For Rigvedis: the Shravana-star day in the bright half of Shravana. No date is shown where the text rules the day out.",
+    "kind": "regional",
+    "tradition": "hindu",
+    "rule_family": "lunar_tithi",
+    "verification_type": "lunar_tithi",
+    "corrected_lunar_masa_name": "Shravana",
+    "corrected_month_system": "amanta",
+    "adhika_policy": "nija",
+    "lunar_tithi_index": 1,
+    "corrected_allow_skipped_tithi": true,
+    "occurrence_policy": "per_lunar_cycle",
+    "book_rule": {
+      "id": "upakarma_rig",
+      "month": "Shravana",
+      "tithis": [
+        1
+      ]
+    },
+    "launch_status": "included",
+    "ratification_note": "2026-12-15: added at the founder's request. The Shravana-star day, with the text's fallback; dropped on an eclipse or Sankranti day. My reading of the text; not checked by a pandit, not council ratified, and no card text is written.",
+    "window_source": {
+      "tier": 2,
+      "source_name": "Dharmasindhu",
+      "location_in_source": "Upakarma of the Rigvedis",
+      "read_by_human": false,
+      "status": "proposed"
+    }
+  },
+  {
+    "slug": "upakarma-yajurveda",
+    "display_name": "Yajurveda Upakarma",
+    "emoji": "📿",
+    "description": "For Yajurvedis: Shravana Purnima. Branches differ in some years; no date is shown where the text rules the day out.",
+    "kind": "regional",
+    "tradition": "hindu",
+    "rule_family": "lunar_tithi",
+    "verification_type": "lunar_tithi",
+    "corrected_lunar_masa_name": "Shravana",
+    "corrected_month_system": "amanta",
+    "adhika_policy": "nija",
+    "lunar_tithi_index": 15,
+    "corrected_allow_skipped_tithi": true,
+    "occurrence_policy": "per_lunar_cycle",
+    "book_rule": {
+      "id": "upakarma_yajur",
+      "month": "Shravana",
+      "tithis": [
+        15
+      ]
+    },
+    "launch_status": "included",
+    "ratification_note": "2026-12-15: added at the founder's request. Purnima by the text's cases for Yajurvedis other than Taittiriya; dropped on an eclipse or Sankranti day. My reading of the text; not checked by a pandit, not council ratified, and no card text is written.",
+    "window_source": {
+      "tier": 2,
+      "source_name": "Dharmasindhu",
+      "location_in_source": "Upakarma of the Yajurvedis",
+      "read_by_human": false,
+      "status": "proposed"
+    }
+  },
+  {
+    "slug": "kalki-jayanti",
+    "display_name": "Kalki Jayanti",
+    "emoji": "🐎",
+    "description": "Shravana Shukla Shashthi, toward evening. Other texts give other months and tithis by sect.",
+    "kind": "regional",
+    "tradition": "hindu",
+    "rule_family": "lunar_tithi",
+    "verification_type": "lunar_tithi",
+    "corrected_lunar_masa_name": "Shravana",
+    "corrected_month_system": "amanta",
+    "adhika_policy": "nija",
+    "lunar_tithi_index": 6,
+    "corrected_allow_skipped_tithi": true,
+    "occurrence_policy": "per_lunar_cycle",
+    "book_rule": {
+      "id": "tithi_window",
+      "month": "Shravana",
+      "tithis": [
+        6
+      ],
+      "window": "evening",
+      "both": "earlier",
+      "neither": "later"
+    },
+    "launch_status": "included",
+    "ratification_note": "2026-12-15: added at the founder's request. Shashthi in the last fifth of the day; on two days the earlier, on neither the later. My reading of the text; not checked by a pandit, not council ratified, and no card text is written.",
+    "window_source": {
+      "tier": 2,
+      "source_name": "Dharmasindhu",
+      "location_in_source": "Dashavatara jayantis",
+      "read_by_human": false,
+      "status": "proposed"
+    }
+  },
+  {
+    "slug": "varaha-jayanti",
+    "display_name": "Varaha Jayanti",
+    "emoji": "🐗",
+    "description": "The boar avatar's day: Bhadrapada Shukla Tritiya, in the afternoon. Other texts give other months and tithis by sect.",
+    "kind": "regional",
+    "tradition": "hindu",
+    "rule_family": "lunar_tithi",
+    "verification_type": "lunar_tithi",
+    "corrected_lunar_masa_name": "Bhadrapada",
+    "corrected_month_system": "amanta",
+    "adhika_policy": "nija",
+    "lunar_tithi_index": 3,
+    "corrected_allow_skipped_tithi": true,
+    "occurrence_policy": "per_lunar_cycle",
+    "book_rule": {
+      "id": "tithi_window",
+      "month": "Bhadrapada",
+      "tithis": [
+        3
+      ],
+      "window": "afternoon",
+      "both": "earlier",
+      "neither": "later"
+    },
+    "launch_status": "included",
+    "ratification_note": "2026-12-15: added at the founder's request. Tritiya in the afternoon; on two days the earlier, on neither the later. My reading of the text; not checked by a pandit, not council ratified, and no card text is written.",
+    "window_source": {
+      "tier": 2,
+      "source_name": "Dharmasindhu",
+      "location_in_source": "Dashavatara jayantis",
+      "read_by_human": false,
+      "status": "proposed"
+    }
+  },
+  {
+    "slug": "rishi-panchami",
+    "display_name": "Rishi Panchami",
+    "emoji": "🙏",
+    "description": "Vrat honouring the seven sages on Bhadrapada Shukla Panchami.",
+    "kind": "vrat",
+    "tradition": "hindu",
+    "rule_family": "lunar_tithi",
+    "verification_type": "lunar_tithi",
+    "corrected_lunar_masa_name": "Bhadrapada",
+    "corrected_month_system": "amanta",
+    "adhika_policy": "nija",
+    "lunar_tithi_index": 5,
+    "corrected_allow_skipped_tithi": true,
+    "occurrence_policy": "per_lunar_cycle",
+    "book_rule": {
+      "id": "tithi_window",
+      "month": "Bhadrapada",
+      "tithis": [
+        5
+      ],
+      "window": "midday",
+      "both": "earlier",
+      "neither": "earlier"
+    },
+    "launch_status": "included",
+    "ratification_note": "2026-12-15: added at the founder's request. Panchami at midday; on two or neither the earlier. My reading of the text; not checked by a pandit, not council ratified, and no card text is written.",
+    "window_source": {
+      "tier": 2,
+      "source_name": "Dharmasindhu",
+      "location_in_source": "Bhadrapada, Rishi Panchami",
+      "read_by_human": false,
+      "status": "proposed"
+    }
+  },
+  {
+    "slug": "surya-shashthi",
+    "display_name": "Surya Shashthi",
+    "emoji": "☀️",
+    "description": "Bhadrapada Shukla Shashthi joined with Saptami. Some years have no such day.",
+    "kind": "vrat",
+    "tradition": "hindu",
+    "rule_family": "lunar_tithi",
+    "verification_type": "lunar_tithi",
+    "corrected_lunar_masa_name": "Bhadrapada",
+    "corrected_month_system": "amanta",
+    "adhika_policy": "nija",
+    "lunar_tithi_index": 6,
+    "corrected_allow_skipped_tithi": true,
+    "occurrence_policy": "per_lunar_cycle",
+    "book_rule": {
+      "id": "surya_shashthi",
+      "month": "Bhadrapada",
+      "tithis": [
+        6
+      ]
+    },
+    "launch_status": "included",
+    "ratification_note": "2026-12-15: added at the founder's request. Only a day with Shashthi joined to Saptami; otherwise none. My reading of the text; not checked by a pandit, not council ratified, and no card text is written.",
+    "window_source": {
+      "tier": 2,
+      "source_name": "Dharmasindhu",
+      "location_in_source": "Bhadrapada Shukla Shashthi",
+      "read_by_human": false,
+      "status": "proposed"
+    }
+  },
+  {
+    "slug": "shravana-dvadashi",
+    "display_name": "Shravana Dvadashi",
+    "emoji": "🌙",
+    "description": "Fast on the Bhadrapada Dvadashi that has the Shravana star. Some years have none.",
+    "kind": "vrat",
+    "tradition": "hindu",
+    "rule_family": "lunar_tithi",
+    "verification_type": "lunar_tithi",
+    "corrected_lunar_masa_name": "Bhadrapada",
+    "corrected_month_system": "amanta",
+    "adhika_policy": "nija",
+    "lunar_tithi_index": 12,
+    "corrected_allow_skipped_tithi": true,
+    "occurrence_policy": "per_lunar_cycle",
+    "book_rule": {
+      "id": "shravana_dvadashi",
+      "month": "Bhadrapada",
+      "tithis": [
+        12
+      ]
+    },
+    "launch_status": "included",
+    "ratification_note": "2026-12-15: added at the founder's request. Dvadashi with Shravana, or the Ekadashi with the star; with neither, no day. My reading of the text; not checked by a pandit, not council ratified, and no card text is written.",
+    "window_source": {
+      "tier": 2,
+      "source_name": "Dharmasindhu",
+      "location_in_source": "Bhadrapada, Shravana Dvadashi vrata",
+      "read_by_human": false,
+      "status": "proposed"
+    }
+  },
+  {
+    "slug": "vamana-jayanti",
+    "display_name": "Vamana Jayanti",
+    "emoji": "☂️",
+    "description": "The dwarf avatar's day: Bhadrapada Shukla Dvadashi at midday, with the Shravana star.",
+    "kind": "regional",
+    "tradition": "hindu",
+    "rule_family": "lunar_tithi",
+    "verification_type": "lunar_tithi",
+    "corrected_lunar_masa_name": "Bhadrapada",
+    "corrected_month_system": "amanta",
+    "adhika_policy": "nija",
+    "lunar_tithi_index": 12,
+    "corrected_allow_skipped_tithi": true,
+    "occurrence_policy": "per_lunar_cycle",
+    "book_rule": {
+      "id": "vamana",
+      "month": "Bhadrapada",
+      "tithis": [
+        12
+      ]
+    },
+    "launch_status": "included",
+    "ratification_note": "2026-12-15: added at the founder's request. Midday Dvadashi with Shravana; without the star the day is marked provisional. My reading of the text; not checked by a pandit, not council ratified, and no card text is written.",
+    "window_source": {
+      "tier": 2,
+      "source_name": "Dharmasindhu",
+      "location_in_source": "Bhadrapada, Vamana Jayanti",
+      "read_by_human": false,
+      "status": "proposed"
+    }
+  },
+  {
+    "slug": "kapila-shashthi",
+    "display_name": "Kapila Shashthi",
+    "emoji": "🐄",
+    "description": "A rare coincidence on Bhadrapada Krishna Shashthi: Tuesday, the Rohini star and Vyatipata together.",
+    "kind": "regional",
+    "tradition": "hindu",
+    "rule_family": "lunar_tithi",
+    "verification_type": "lunar_tithi",
+    "corrected_lunar_masa_name": "Bhadrapada",
+    "corrected_month_system": "amanta",
+    "adhika_policy": "nija",
+    "lunar_tithi_index": 21,
+    "corrected_allow_skipped_tithi": true,
+    "occurrence_policy": "per_lunar_cycle",
+    "book_rule": {
+      "id": "kapila_shashthi",
+      "month": "Bhadrapada",
+      "tithis": [
+        21
+      ]
+    },
+    "launch_status": "included",
+    "ratification_note": "2026-12-15: added at the founder's request. Only when all of them meet. My reading of the text; not checked by a pandit, not council ratified, and no card text is written.",
+    "window_source": {
+      "tier": 2,
+      "source_name": "Dharmasindhu",
+      "location_in_source": "Kapila Shashthi",
+      "read_by_human": false,
+      "status": "proposed"
+    }
+  },
+  {
+    "slug": "pratipada-shraddha",
+    "display_name": "Pratipada Shraddha (Pitru Paksha begins)",
+    "emoji": "🪔",
+    "description": "Pitru Paksha shraddha of the Pratipada tithi: the day whose afternoon has it.",
+    "kind": "vrat",
+    "tradition": "hindu",
+    "rule_family": "lunar_tithi",
+    "verification_type": "lunar_tithi",
+    "corrected_lunar_masa_name": "Bhadrapada",
+    "corrected_month_system": "amanta",
+    "adhika_policy": "nija",
+    "lunar_tithi_index": 16,
+    "corrected_allow_skipped_tithi": true,
+    "occurrence_policy": "per_lunar_cycle",
+    "book_rule": {
+      "id": "shraddha",
+      "month": "Bhadrapada",
+      "tithis": [
+        16
+      ]
+    },
+    "launch_status": "included",
+    "ratification_note": "2026-12-15: added at the founder's request. The afternoon rule of the new-moon shraddha. My reading of the text; not checked by a pandit, not council ratified, and no card text is written.",
+    "window_source": {
+      "tier": 2,
+      "source_name": "Dharmasindhu",
+      "location_in_source": "Mahalaya paksha, the aparahna rule",
+      "read_by_human": false,
+      "status": "proposed"
+    }
+  },
+  {
+    "slug": "dvitiya-shraddha",
+    "display_name": "Dvitiya Shraddha",
+    "emoji": "🪔",
+    "description": "Pitru Paksha shraddha of the Dvitiya tithi: the day whose afternoon has it.",
+    "kind": "vrat",
+    "tradition": "hindu",
+    "rule_family": "lunar_tithi",
+    "verification_type": "lunar_tithi",
+    "corrected_lunar_masa_name": "Bhadrapada",
+    "corrected_month_system": "amanta",
+    "adhika_policy": "nija",
+    "lunar_tithi_index": 17,
+    "corrected_allow_skipped_tithi": true,
+    "occurrence_policy": "per_lunar_cycle",
+    "book_rule": {
+      "id": "shraddha",
+      "month": "Bhadrapada",
+      "tithis": [
+        17
+      ]
+    },
+    "launch_status": "included",
+    "ratification_note": "2026-12-15: added at the founder's request. The afternoon rule of the new-moon shraddha. My reading of the text; not checked by a pandit, not council ratified, and no card text is written.",
+    "window_source": {
+      "tier": 2,
+      "source_name": "Dharmasindhu",
+      "location_in_source": "Mahalaya paksha, the aparahna rule",
+      "read_by_human": false,
+      "status": "proposed"
+    }
+  },
+  {
+    "slug": "tritiya-shraddha",
+    "display_name": "Tritiya Shraddha",
+    "emoji": "🪔",
+    "description": "Pitru Paksha shraddha of the Tritiya tithi: the day whose afternoon has it.",
+    "kind": "vrat",
+    "tradition": "hindu",
+    "rule_family": "lunar_tithi",
+    "verification_type": "lunar_tithi",
+    "corrected_lunar_masa_name": "Bhadrapada",
+    "corrected_month_system": "amanta",
+    "adhika_policy": "nija",
+    "lunar_tithi_index": 18,
+    "corrected_allow_skipped_tithi": true,
+    "occurrence_policy": "per_lunar_cycle",
+    "book_rule": {
+      "id": "shraddha",
+      "month": "Bhadrapada",
+      "tithis": [
+        18
+      ]
+    },
+    "launch_status": "included",
+    "ratification_note": "2026-12-15: added at the founder's request. The afternoon rule of the new-moon shraddha. My reading of the text; not checked by a pandit, not council ratified, and no card text is written.",
+    "window_source": {
+      "tier": 2,
+      "source_name": "Dharmasindhu",
+      "location_in_source": "Mahalaya paksha, the aparahna rule",
+      "read_by_human": false,
+      "status": "proposed"
+    }
+  },
+  {
+    "slug": "chaturthi-shraddha",
+    "display_name": "Chaturthi Shraddha",
+    "emoji": "🪔",
+    "description": "Pitru Paksha shraddha of the Chaturthi tithi: the day whose afternoon has it.",
+    "kind": "vrat",
+    "tradition": "hindu",
+    "rule_family": "lunar_tithi",
+    "verification_type": "lunar_tithi",
+    "corrected_lunar_masa_name": "Bhadrapada",
+    "corrected_month_system": "amanta",
+    "adhika_policy": "nija",
+    "lunar_tithi_index": 19,
+    "corrected_allow_skipped_tithi": true,
+    "occurrence_policy": "per_lunar_cycle",
+    "book_rule": {
+      "id": "shraddha",
+      "month": "Bhadrapada",
+      "tithis": [
+        19
+      ]
+    },
+    "launch_status": "included",
+    "ratification_note": "2026-12-15: added at the founder's request. The afternoon rule of the new-moon shraddha. My reading of the text; not checked by a pandit, not council ratified, and no card text is written.",
+    "window_source": {
+      "tier": 2,
+      "source_name": "Dharmasindhu",
+      "location_in_source": "Mahalaya paksha, the aparahna rule",
+      "read_by_human": false,
+      "status": "proposed"
+    }
+  },
+  {
+    "slug": "panchami-shraddha",
+    "display_name": "Panchami Shraddha",
+    "emoji": "🪔",
+    "description": "Pitru Paksha shraddha of the Panchami tithi: the day whose afternoon has it.",
+    "kind": "vrat",
+    "tradition": "hindu",
+    "rule_family": "lunar_tithi",
+    "verification_type": "lunar_tithi",
+    "corrected_lunar_masa_name": "Bhadrapada",
+    "corrected_month_system": "amanta",
+    "adhika_policy": "nija",
+    "lunar_tithi_index": 20,
+    "corrected_allow_skipped_tithi": true,
+    "occurrence_policy": "per_lunar_cycle",
+    "book_rule": {
+      "id": "shraddha",
+      "month": "Bhadrapada",
+      "tithis": [
+        20
+      ]
+    },
+    "launch_status": "included",
+    "ratification_note": "2026-12-15: added at the founder's request. The afternoon rule of the new-moon shraddha. My reading of the text; not checked by a pandit, not council ratified, and no card text is written.",
+    "window_source": {
+      "tier": 2,
+      "source_name": "Dharmasindhu",
+      "location_in_source": "Mahalaya paksha, the aparahna rule",
+      "read_by_human": false,
+      "status": "proposed"
+    }
+  },
+  {
+    "slug": "shashthi-shraddha",
+    "display_name": "Shashthi Shraddha",
+    "emoji": "🪔",
+    "description": "Pitru Paksha shraddha of the Shashthi tithi: the day whose afternoon has it.",
+    "kind": "vrat",
+    "tradition": "hindu",
+    "rule_family": "lunar_tithi",
+    "verification_type": "lunar_tithi",
+    "corrected_lunar_masa_name": "Bhadrapada",
+    "corrected_month_system": "amanta",
+    "adhika_policy": "nija",
+    "lunar_tithi_index": 21,
+    "corrected_allow_skipped_tithi": true,
+    "occurrence_policy": "per_lunar_cycle",
+    "book_rule": {
+      "id": "shraddha",
+      "month": "Bhadrapada",
+      "tithis": [
+        21
+      ]
+    },
+    "launch_status": "included",
+    "ratification_note": "2026-12-15: added at the founder's request. The afternoon rule of the new-moon shraddha. My reading of the text; not checked by a pandit, not council ratified, and no card text is written.",
+    "window_source": {
+      "tier": 2,
+      "source_name": "Dharmasindhu",
+      "location_in_source": "Mahalaya paksha, the aparahna rule",
+      "read_by_human": false,
+      "status": "proposed"
+    }
+  },
+  {
+    "slug": "saptami-shraddha",
+    "display_name": "Saptami Shraddha",
+    "emoji": "🪔",
+    "description": "Pitru Paksha shraddha of the Saptami tithi: the day whose afternoon has it.",
+    "kind": "vrat",
+    "tradition": "hindu",
+    "rule_family": "lunar_tithi",
+    "verification_type": "lunar_tithi",
+    "corrected_lunar_masa_name": "Bhadrapada",
+    "corrected_month_system": "amanta",
+    "adhika_policy": "nija",
+    "lunar_tithi_index": 22,
+    "corrected_allow_skipped_tithi": true,
+    "occurrence_policy": "per_lunar_cycle",
+    "book_rule": {
+      "id": "shraddha",
+      "month": "Bhadrapada",
+      "tithis": [
+        22
+      ]
+    },
+    "launch_status": "included",
+    "ratification_note": "2026-12-15: added at the founder's request. The afternoon rule of the new-moon shraddha. My reading of the text; not checked by a pandit, not council ratified, and no card text is written.",
+    "window_source": {
+      "tier": 2,
+      "source_name": "Dharmasindhu",
+      "location_in_source": "Mahalaya paksha, the aparahna rule",
+      "read_by_human": false,
+      "status": "proposed"
+    }
+  },
+  {
+    "slug": "ashtami-shraddha",
+    "display_name": "Ashtami Shraddha",
+    "emoji": "🪔",
+    "description": "Pitru Paksha shraddha of the Ashtami tithi: the day whose afternoon has it.",
+    "kind": "vrat",
+    "tradition": "hindu",
+    "rule_family": "lunar_tithi",
+    "verification_type": "lunar_tithi",
+    "corrected_lunar_masa_name": "Bhadrapada",
+    "corrected_month_system": "amanta",
+    "adhika_policy": "nija",
+    "lunar_tithi_index": 23,
+    "corrected_allow_skipped_tithi": true,
+    "occurrence_policy": "per_lunar_cycle",
+    "book_rule": {
+      "id": "shraddha",
+      "month": "Bhadrapada",
+      "tithis": [
+        23
+      ]
+    },
+    "launch_status": "included",
+    "ratification_note": "2026-12-15: added at the founder's request. The afternoon rule of the new-moon shraddha. My reading of the text; not checked by a pandit, not council ratified, and no card text is written.",
+    "window_source": {
+      "tier": 2,
+      "source_name": "Dharmasindhu",
+      "location_in_source": "Mahalaya paksha, the aparahna rule",
+      "read_by_human": false,
+      "status": "proposed"
+    }
+  },
+  {
+    "slug": "navami-shraddha",
+    "display_name": "Navami Shraddha",
+    "emoji": "🪔",
+    "description": "Pitru Paksha shraddha of the Navami tithi: the day whose afternoon has it.",
+    "kind": "vrat",
+    "tradition": "hindu",
+    "rule_family": "lunar_tithi",
+    "verification_type": "lunar_tithi",
+    "corrected_lunar_masa_name": "Bhadrapada",
+    "corrected_month_system": "amanta",
+    "adhika_policy": "nija",
+    "lunar_tithi_index": 24,
+    "corrected_allow_skipped_tithi": true,
+    "occurrence_policy": "per_lunar_cycle",
+    "book_rule": {
+      "id": "shraddha",
+      "month": "Bhadrapada",
+      "tithis": [
+        24
+      ]
+    },
+    "launch_status": "included",
+    "ratification_note": "2026-12-15: added at the founder's request. The afternoon rule of the new-moon shraddha. My reading of the text; not checked by a pandit, not council ratified, and no card text is written.",
+    "window_source": {
+      "tier": 2,
+      "source_name": "Dharmasindhu",
+      "location_in_source": "Mahalaya paksha, the aparahna rule",
+      "read_by_human": false,
+      "status": "proposed"
+    }
+  },
+  {
+    "slug": "dashami-shraddha",
+    "display_name": "Dashami Shraddha",
+    "emoji": "🪔",
+    "description": "Pitru Paksha shraddha of the Dashami tithi: the day whose afternoon has it.",
+    "kind": "vrat",
+    "tradition": "hindu",
+    "rule_family": "lunar_tithi",
+    "verification_type": "lunar_tithi",
+    "corrected_lunar_masa_name": "Bhadrapada",
+    "corrected_month_system": "amanta",
+    "adhika_policy": "nija",
+    "lunar_tithi_index": 25,
+    "corrected_allow_skipped_tithi": true,
+    "occurrence_policy": "per_lunar_cycle",
+    "book_rule": {
+      "id": "shraddha",
+      "month": "Bhadrapada",
+      "tithis": [
+        25
+      ]
+    },
+    "launch_status": "included",
+    "ratification_note": "2026-12-15: added at the founder's request. The afternoon rule of the new-moon shraddha. My reading of the text; not checked by a pandit, not council ratified, and no card text is written.",
+    "window_source": {
+      "tier": 2,
+      "source_name": "Dharmasindhu",
+      "location_in_source": "Mahalaya paksha, the aparahna rule",
+      "read_by_human": false,
+      "status": "proposed"
+    }
+  },
+  {
+    "slug": "ekadashi-shraddha",
+    "display_name": "Ekadashi Shraddha",
+    "emoji": "🪔",
+    "description": "Pitru Paksha shraddha of the Ekadashi tithi: the day whose afternoon has it.",
+    "kind": "vrat",
+    "tradition": "hindu",
+    "rule_family": "lunar_tithi",
+    "verification_type": "lunar_tithi",
+    "corrected_lunar_masa_name": "Bhadrapada",
+    "corrected_month_system": "amanta",
+    "adhika_policy": "nija",
+    "lunar_tithi_index": 26,
+    "corrected_allow_skipped_tithi": true,
+    "occurrence_policy": "per_lunar_cycle",
+    "book_rule": {
+      "id": "shraddha",
+      "month": "Bhadrapada",
+      "tithis": [
+        26
+      ]
+    },
+    "launch_status": "included",
+    "ratification_note": "2026-12-15: added at the founder's request. The afternoon rule of the new-moon shraddha. My reading of the text; not checked by a pandit, not council ratified, and no card text is written.",
+    "window_source": {
+      "tier": 2,
+      "source_name": "Dharmasindhu",
+      "location_in_source": "Mahalaya paksha, the aparahna rule",
+      "read_by_human": false,
+      "status": "proposed"
+    }
+  },
+  {
+    "slug": "dvadashi-shraddha",
+    "display_name": "Dvadashi Shraddha",
+    "emoji": "🪔",
+    "description": "Pitru Paksha shraddha of the Dvadashi tithi: the day whose afternoon has it.",
+    "kind": "vrat",
+    "tradition": "hindu",
+    "rule_family": "lunar_tithi",
+    "verification_type": "lunar_tithi",
+    "corrected_lunar_masa_name": "Bhadrapada",
+    "corrected_month_system": "amanta",
+    "adhika_policy": "nija",
+    "lunar_tithi_index": 27,
+    "corrected_allow_skipped_tithi": true,
+    "occurrence_policy": "per_lunar_cycle",
+    "book_rule": {
+      "id": "shraddha",
+      "month": "Bhadrapada",
+      "tithis": [
+        27
+      ]
+    },
+    "launch_status": "included",
+    "ratification_note": "2026-12-15: added at the founder's request. The afternoon rule of the new-moon shraddha. My reading of the text; not checked by a pandit, not council ratified, and no card text is written.",
+    "window_source": {
+      "tier": 2,
+      "source_name": "Dharmasindhu",
+      "location_in_source": "Mahalaya paksha, the aparahna rule",
+      "read_by_human": false,
+      "status": "proposed"
+    }
+  },
+  {
+    "slug": "trayodashi-shraddha",
+    "display_name": "Trayodashi Shraddha",
+    "emoji": "🪔",
+    "description": "Pitru Paksha shraddha of the Trayodashi tithi: the day whose afternoon has it.",
+    "kind": "vrat",
+    "tradition": "hindu",
+    "rule_family": "lunar_tithi",
+    "verification_type": "lunar_tithi",
+    "corrected_lunar_masa_name": "Bhadrapada",
+    "corrected_month_system": "amanta",
+    "adhika_policy": "nija",
+    "lunar_tithi_index": 28,
+    "corrected_allow_skipped_tithi": true,
+    "occurrence_policy": "per_lunar_cycle",
+    "book_rule": {
+      "id": "shraddha",
+      "month": "Bhadrapada",
+      "tithis": [
+        28
+      ]
+    },
+    "launch_status": "included",
+    "ratification_note": "2026-12-15: added at the founder's request. The afternoon rule of the new-moon shraddha. My reading of the text; not checked by a pandit, not council ratified, and no card text is written.",
+    "window_source": {
+      "tier": 2,
+      "source_name": "Dharmasindhu",
+      "location_in_source": "Mahalaya paksha, the aparahna rule",
+      "read_by_human": false,
+      "status": "proposed"
+    }
+  },
+  {
+    "slug": "chaturdashi-shraddha",
+    "display_name": "Chaturdashi Shraddha",
+    "emoji": "🪔",
+    "description": "Pitru Paksha shraddha of the Chaturdashi tithi: the day whose afternoon has it.",
+    "kind": "vrat",
+    "tradition": "hindu",
+    "rule_family": "lunar_tithi",
+    "verification_type": "lunar_tithi",
+    "corrected_lunar_masa_name": "Bhadrapada",
+    "corrected_month_system": "amanta",
+    "adhika_policy": "nija",
+    "lunar_tithi_index": 29,
+    "corrected_allow_skipped_tithi": true,
+    "occurrence_policy": "per_lunar_cycle",
+    "book_rule": {
+      "id": "shraddha",
+      "month": "Bhadrapada",
+      "tithis": [
+        29
+      ]
+    },
+    "launch_status": "included",
+    "ratification_note": "2026-12-15: added at the founder's request. The afternoon rule of the new-moon shraddha. My reading of the text; not checked by a pandit, not council ratified, and no card text is written.",
+    "window_source": {
+      "tier": 2,
+      "source_name": "Dharmasindhu",
+      "location_in_source": "Mahalaya paksha, the aparahna rule",
+      "read_by_human": false,
+      "status": "proposed"
+    }
+  },
+  {
+    "slug": "dauhitra-shraddha",
+    "display_name": "Dauhitra Shraddha",
+    "emoji": "🪔",
+    "description": "Shraddha for a maternal grandfather on Ashwin Shukla Pratipada.",
+    "kind": "vrat",
+    "tradition": "hindu",
+    "rule_family": "lunar_tithi",
+    "verification_type": "lunar_tithi",
+    "corrected_lunar_masa_name": "Ashwin",
+    "corrected_month_system": "amanta",
+    "adhika_policy": "nija",
+    "lunar_tithi_index": 1,
+    "corrected_allow_skipped_tithi": true,
+    "occurrence_policy": "per_lunar_cycle",
+    "book_rule": {
+      "id": "shraddha",
+      "month": "Ashwin",
+      "tithis": [
+        1
+      ]
+    },
+    "launch_status": "included",
+    "ratification_note": "2026-12-15: added at the founder's request. The afternoon rule. My reading of the text; not checked by a pandit, not council ratified, and no card text is written.",
+    "window_source": {
+      "tier": 2,
+      "source_name": "Dharmasindhu",
+      "location_in_source": "Ashwin Shukla Pratipada",
+      "read_by_human": false,
+      "status": "proposed"
+    }
+  },
+  {
+    "slug": "lalita-panchami",
+    "display_name": "Lalita Panchami",
+    "emoji": "🌸",
+    "description": "Lalita vrata on Ashwin Shukla Panchami.",
+    "kind": "vrat",
+    "tradition": "hindu",
+    "rule_family": "lunar_tithi",
+    "verification_type": "lunar_tithi",
+    "corrected_lunar_masa_name": "Ashwin",
+    "corrected_month_system": "amanta",
+    "adhika_policy": "nija",
+    "lunar_tithi_index": 5,
+    "corrected_allow_skipped_tithi": true,
+    "occurrence_policy": "per_lunar_cycle",
+    "book_rule": {
+      "id": "tithi_window",
+      "month": "Ashwin",
+      "tithis": [
+        5
+      ],
+      "window": "afternoon",
+      "both": "earlier",
+      "neither": "none"
+    },
+    "launch_status": "included",
+    "ratification_note": "2026-12-15: added at the founder's request. Panchami in the afternoon; on two days the earlier. My reading of the text; not checked by a pandit, not council ratified, and no card text is written.",
+    "window_source": {
+      "tier": 2,
+      "source_name": "Dharmasindhu",
+      "location_in_source": "Ashwin, Lalita vrata",
+      "read_by_human": false,
+      "status": "proposed"
+    }
+  },
+  {
+    "slug": "saraswati-avahan",
+    "display_name": "Saraswati Avahan",
+    "emoji": "📖",
+    "description": "Invocation of Saraswati in Navratri, on the Mula star.",
+    "kind": "regional",
+    "tradition": "hindu",
+    "rule_family": "lunar_tithi",
+    "verification_type": "lunar_tithi",
+    "corrected_lunar_masa_name": "Ashwin",
+    "corrected_month_system": "amanta",
+    "adhika_policy": "nija",
+    "lunar_tithi_index": 1,
+    "corrected_allow_skipped_tithi": true,
+    "occurrence_policy": "per_lunar_cycle",
+    "book_rule": {
+      "id": "saraswati",
+      "month": "Ashwin",
+      "tithis": [
+        1
+      ],
+      "step": "avahan"
+    },
+    "launch_status": "included",
+    "ratification_note": "2026-12-15: added at the founder's request. First quarter of Mula over three muhurtas of a day, else the following day that still has Mula. My reading of the text; not checked by a pandit, not council ratified, and no card text is written.",
+    "window_source": {
+      "tier": 2,
+      "source_name": "Dharmasindhu",
+      "location_in_source": "Navaratra, Saraswati puja",
+      "read_by_human": false,
+      "status": "proposed"
+    }
+  },
+  {
+    "slug": "saraswati-puja",
+    "display_name": "Saraswati Puja",
+    "emoji": "📖",
+    "description": "Worship of Saraswati in Navratri, on the Purvashadha star.",
+    "kind": "regional",
+    "tradition": "hindu",
+    "rule_family": "lunar_tithi",
+    "verification_type": "lunar_tithi",
+    "corrected_lunar_masa_name": "Ashwin",
+    "corrected_month_system": "amanta",
+    "adhika_policy": "nija",
+    "lunar_tithi_index": 1,
+    "corrected_allow_skipped_tithi": true,
+    "occurrence_policy": "per_lunar_cycle",
+    "book_rule": {
+      "id": "saraswati",
+      "month": "Ashwin",
+      "tithis": [
+        1
+      ],
+      "step": "puja"
+    },
+    "launch_status": "included",
+    "ratification_note": "2026-12-15: added at the founder's request. The day holding most of Purvashadha in daytime. My reading of the text; not checked by a pandit, not council ratified, and no card text is written.",
+    "window_source": {
+      "tier": 2,
+      "source_name": "Dharmasindhu",
+      "location_in_source": "Navaratra, Saraswati puja",
+      "read_by_human": false,
+      "status": "proposed"
+    }
+  },
+  {
+    "slug": "saraswati-balidan",
+    "display_name": "Saraswati Balidan",
+    "emoji": "📖",
+    "description": "Offering to Saraswati in Navratri, on the Uttarashadha star.",
+    "kind": "regional",
+    "tradition": "hindu",
+    "rule_family": "lunar_tithi",
+    "verification_type": "lunar_tithi",
+    "corrected_lunar_masa_name": "Ashwin",
+    "corrected_month_system": "amanta",
+    "adhika_policy": "nija",
+    "lunar_tithi_index": 1,
+    "corrected_allow_skipped_tithi": true,
+    "occurrence_policy": "per_lunar_cycle",
+    "book_rule": {
+      "id": "saraswati",
+      "month": "Ashwin",
+      "tithis": [
+        1
+      ],
+      "step": "balidan"
+    },
+    "launch_status": "included",
+    "ratification_note": "2026-12-15: added at the founder's request. The day holding most of Uttarashadha in daytime. My reading of the text; not checked by a pandit, not council ratified, and no card text is written.",
+    "window_source": {
+      "tier": 2,
+      "source_name": "Dharmasindhu",
+      "location_in_source": "Navaratra, Saraswati puja",
+      "read_by_human": false,
+      "status": "proposed"
+    }
+  },
+  {
+    "slug": "saraswati-visarjan",
+    "display_name": "Saraswati Visarjan",
+    "emoji": "📖",
+    "description": "Farewell to Saraswati, on the first quarter of the Shravana star.",
+    "kind": "regional",
+    "tradition": "hindu",
+    "rule_family": "lunar_tithi",
+    "verification_type": "lunar_tithi",
+    "corrected_lunar_masa_name": "Ashwin",
+    "corrected_month_system": "amanta",
+    "adhika_policy": "nija",
+    "lunar_tithi_index": 1,
+    "corrected_allow_skipped_tithi": true,
+    "occurrence_policy": "per_lunar_cycle",
+    "book_rule": {
+      "id": "saraswati",
+      "month": "Ashwin",
+      "tithis": [
+        1
+      ],
+      "step": "visarjan"
+    },
+    "launch_status": "included",
+    "ratification_note": "2026-12-15: added at the founder's request. The first quarter of Shravana; some years have none. My reading of the text; not checked by a pandit, not council ratified, and no card text is written.",
+    "window_source": {
+      "tier": 2,
+      "source_name": "Dharmasindhu",
+      "location_in_source": "Navaratra, Saraswati puja",
+      "read_by_human": false,
+      "status": "proposed"
+    }
+  },
+  {
+    "slug": "patrika-puja",
+    "display_name": "Patrika Puja",
+    "emoji": "🌿",
+    "description": "Worship of the nine leaves on Ashwin Shukla Saptami of Navratri.",
+    "kind": "regional",
+    "tradition": "hindu",
+    "rule_family": "lunar_tithi",
+    "verification_type": "lunar_tithi",
+    "corrected_lunar_masa_name": "Ashwin",
+    "corrected_month_system": "amanta",
+    "adhika_policy": "nija",
+    "lunar_tithi_index": 7,
+    "corrected_allow_skipped_tithi": true,
+    "occurrence_policy": "per_lunar_cycle",
+    "book_rule": {
+      "id": "patrika",
+      "month": "Ashwin",
+      "tithis": [
+        7
+      ]
+    },
+    "launch_status": "included",
+    "ratification_note": "2026-12-15: added at the founder's request. Saptami for over a muhurta of daytime, else the earlier day. My reading of the text; not checked by a pandit, not council ratified, and no card text is written.",
+    "window_source": {
+      "tier": 2,
+      "source_name": "Dharmasindhu",
+      "location_in_source": "Navaratra, Patrika puja",
+      "read_by_human": false,
+      "status": "proposed"
+    }
+  },
+  {
+    "slug": "buddha-avatar-jayanti",
+    "display_name": "Buddha Avatar Jayanti (Ashwin)",
+    "emoji": "🪷",
+    "description": "Ashwin Shukla Dashami, toward evening. Other texts give other months and tithis by sect.",
+    "kind": "regional",
+    "tradition": "hindu",
+    "rule_family": "lunar_tithi",
+    "verification_type": "lunar_tithi",
+    "corrected_lunar_masa_name": "Ashwin",
+    "corrected_month_system": "amanta",
+    "adhika_policy": "nija",
+    "lunar_tithi_index": 10,
+    "corrected_allow_skipped_tithi": true,
+    "occurrence_policy": "per_lunar_cycle",
+    "book_rule": {
+      "id": "tithi_window",
+      "month": "Ashwin",
+      "tithis": [
+        10
+      ],
+      "window": "evening",
+      "both": "earlier",
+      "neither": "later"
+    },
+    "launch_status": "included",
+    "ratification_note": "2026-12-15: added at the founder's request. Dashami in the last fifth of the day; on two days the earlier, on neither the later. My reading of the text; not checked by a pandit, not council ratified, and no card text is written.",
+    "window_source": {
+      "tier": 2,
+      "source_name": "Dharmasindhu",
+      "location_in_source": "Dashavatara jayantis",
+      "read_by_human": false,
+      "status": "proposed"
+    }
+  },
+  {
+    "slug": "sharad-purnima",
+    "display_name": "Sharad Purnima (Kojagara)",
+    "emoji": "🌕",
+    "description": "Ashwin Purnima, kept awake with worship of Lakshmi at night.",
+    "kind": "major",
+    "tradition": "hindu",
+    "rule_family": "lunar_tithi",
+    "verification_type": "lunar_tithi",
+    "corrected_lunar_masa_name": "Ashwin",
+    "corrected_month_system": "amanta",
+    "adhika_policy": "nija",
+    "lunar_tithi_index": 15,
+    "corrected_allow_skipped_tithi": true,
+    "occurrence_policy": "per_lunar_cycle",
+    "book_rule": {
+      "id": "tithi_window",
+      "month": "Ashwin",
+      "tithis": [
+        15
+      ],
+      "window": "nishitha",
+      "both": "later",
+      "neither": "later"
+    },
+    "launch_status": "included",
+    "ratification_note": "2026-12-15: added at the founder's request. Purnima at midnight; on two or neither the later. The text reports another opinion for some years. My reading of the text; not checked by a pandit, not council ratified, and no card text is written.",
+    "window_source": {
+      "tier": 2,
+      "source_name": "Dharmasindhu",
+      "location_in_source": "Ashwin, Kojagara vrata",
+      "read_by_human": false,
+      "status": "proposed"
+    }
+  },
+  {
+    "slug": "govatsa-dvadashi",
+    "display_name": "Vasu Baras (Govatsa Dvadashi)",
+    "emoji": "🐄",
+    "description": "Worship of the cow with her calf on Ashwin Krishna Dvadashi.",
+    "kind": "regional",
+    "tradition": "hindu",
+    "rule_family": "lunar_tithi",
+    "verification_type": "lunar_tithi",
+    "corrected_lunar_masa_name": "Ashwin",
+    "corrected_month_system": "amanta",
+    "adhika_policy": "nija",
+    "lunar_tithi_index": 27,
+    "corrected_allow_skipped_tithi": true,
+    "occurrence_policy": "per_lunar_cycle",
+    "book_rule": {
+      "id": "tithi_window",
+      "month": "Ashwin",
+      "tithis": [
+        27
+      ],
+      "window": "pradosha",
+      "both": "earlier",
+      "neither": "later"
+    },
+    "launch_status": "included",
+    "ratification_note": "2026-12-15: added at the founder's request. Dvadashi in the evening; on two days the earlier, on neither the later. My reading of the text; not checked by a pandit, not council ratified, and no card text is written.",
+    "window_source": {
+      "tier": 2,
+      "source_name": "Dharmasindhu",
+      "location_in_source": "Govatsa Dvadashi",
+      "read_by_human": false,
+      "status": "proposed"
+    }
+  },
+  {
+    "slug": "amla-navami",
+    "display_name": "Amla Navami",
+    "emoji": "🌳",
+    "description": "Worship of the amla tree on Kartik Shukla Navami.",
+    "kind": "vrat",
+    "tradition": "hindu",
+    "rule_family": "lunar_tithi",
+    "verification_type": "lunar_tithi",
+    "corrected_lunar_masa_name": "Kartika",
+    "corrected_month_system": "amanta",
+    "adhika_policy": "nija",
+    "lunar_tithi_index": 9,
+    "corrected_allow_skipped_tithi": true,
+    "occurrence_policy": "per_lunar_cycle",
+    "book_rule": {
+      "id": "tithi_window",
+      "month": "Kartika",
+      "tithis": [
+        9
+      ],
+      "window": "forenoon",
+      "both": "earlier",
+      "neither": "earlier",
+      "tieSilent": true
+    },
+    "launch_status": "included",
+    "ratification_note": "2026-12-15: added at the founder's request. Navami in the first half of the day; on two the earlier (text silent). My reading of the text; not checked by a pandit, not council ratified, and no card text is written.",
+    "window_source": {
+      "tier": 2,
+      "source_name": "Dharmasindhu",
+      "location_in_source": "Kartika Shukla Navami",
+      "read_by_human": false,
+      "status": "proposed"
+    }
+  },
+  {
+    "slug": "vaikuntha-chaturdashi",
+    "display_name": "Vaikuntha Chaturdashi",
+    "emoji": "🪷",
+    "description": "Kartik Shukla Chaturdashi, worship of Vishnu and Shiva before dawn.",
+    "kind": "regional",
+    "tradition": "hindu",
+    "rule_family": "lunar_tithi",
+    "verification_type": "lunar_tithi",
+    "corrected_lunar_masa_name": "Kartika",
+    "corrected_month_system": "amanta",
+    "adhika_policy": "nija",
+    "lunar_tithi_index": 14,
+    "corrected_allow_skipped_tithi": true,
+    "occurrence_policy": "per_lunar_cycle",
+    "book_rule": {
+      "id": "tithi_window",
+      "month": "Kartika",
+      "tithis": [
+        14
+      ],
+      "window": "arunodaya",
+      "both": "later",
+      "neither": "earlier"
+    },
+    "launch_status": "included",
+    "ratification_note": "2026-12-15: added at the founder's request. Chaturdashi before dawn; on two days the later, on neither the earlier. My reading of the text; not checked by a pandit, not council ratified, and no card text is written.",
+    "window_source": {
+      "tier": 2,
+      "source_name": "Dharmasindhu",
+      "location_in_source": "Kartika, Vaikuntha Chaturdashi",
+      "read_by_human": false,
+      "status": "proposed"
+    }
+  },
+  {
+    "slug": "bhishma-panchaka",
+    "display_name": "Bhishma Panchaka begins",
+    "emoji": "🏹",
+    "description": "First day of the five-day Bhishma fast ending on Kartik Purnima.",
+    "kind": "vrat",
+    "tradition": "hindu",
+    "rule_family": "lunar_tithi",
+    "verification_type": "lunar_tithi",
+    "corrected_lunar_masa_name": "Kartika",
+    "corrected_month_system": "amanta",
+    "adhika_policy": "nija",
+    "lunar_tithi_index": 15,
+    "corrected_allow_skipped_tithi": true,
+    "occurrence_policy": "per_lunar_cycle",
+    "book_rule": {
+      "id": "bhishma_panchaka",
+      "month": "Kartika",
+      "tithis": [
+        15
+      ]
+    },
+    "launch_status": "included",
+    "ratification_note": "2026-12-15: added at the founder's request. The Prabodhini Ekadashi, or four days before Purnima. My reading of the text; not checked by a pandit, not council ratified, and no card text is written.",
+    "window_source": {
+      "tier": 2,
+      "source_name": "Dharmasindhu",
+      "location_in_source": "Kartika, Bhishma Panchaka",
+      "read_by_human": false,
+      "status": "proposed"
+    }
+  },
+  {
+    "slug": "chaturmasya-ends",
+    "display_name": "Chaturmasya ends",
+    "emoji": "🛕",
+    "description": "Completion of the four-month vows on Kartik Purnima.",
+    "kind": "vrat",
+    "tradition": "hindu",
+    "rule_family": "lunar_tithi",
+    "verification_type": "lunar_tithi",
+    "corrected_lunar_masa_name": "Kartika",
+    "corrected_month_system": "amanta",
+    "adhika_policy": "nija",
+    "lunar_tithi_index": 15,
+    "corrected_allow_skipped_tithi": true,
+    "occurrence_policy": "per_lunar_cycle",
+    "book_rule": {
+      "id": "full_day_else_later",
+      "month": "Kartika",
+      "tithis": [
+        15
+      ]
+    },
+    "launch_status": "included",
+    "ratification_note": "2026-12-15: added at the founder's request. Purnima over the whole day, else the later. My reading of the text; not checked by a pandit, not council ratified, and no card text is written.",
+    "window_source": {
+      "tier": 2,
+      "source_name": "Dharmasindhu",
+      "location_in_source": "Chaturmasya vrata samapti",
+      "read_by_human": false,
+      "status": "proposed"
+    }
+  },
+  {
+    "slug": "kalashtami",
+    "display_name": "Kalabhairava Jayanti (Kalashtami)",
+    "emoji": "🔱",
+    "description": "Kartik Krishna Ashtami (Margashirsha in north Indian month naming), worship of Kalabhairava.",
+    "kind": "vrat",
+    "tradition": "hindu",
+    "rule_family": "lunar_tithi",
+    "verification_type": "lunar_tithi",
+    "corrected_lunar_masa_name": "Kartika",
+    "corrected_month_system": "amanta",
+    "adhika_policy": "nija",
+    "lunar_tithi_index": 23,
+    "corrected_allow_skipped_tithi": true,
+    "occurrence_policy": "per_lunar_cycle",
+    "book_rule": {
+      "id": "tithi_window",
+      "month": "Kartika",
+      "tithis": [
+        23
+      ],
+      "window": "pradosha",
+      "both": "later",
+      "neither": "later"
+    },
+    "launch_status": "included",
+    "ratification_note": "2026-12-15: added at the founder's request. Ashtami in the evening. The text gives midday (Sindhu) and evening (Kaustubha) and leans to evening where they clash. My reading of the text; not checked by a pandit, not council ratified, and no card text is written.",
+    "window_source": {
+      "tier": 2,
+      "source_name": "Dharmasindhu",
+      "location_in_source": "Kartika Krishna Ashtami",
+      "read_by_human": false,
+      "status": "proposed"
+    }
+  },
+  {
+    "slug": "champa-shashthi",
+    "display_name": "Champa Shashthi",
+    "emoji": "🌼",
+    "description": "Margashirsha Shukla Shashthi.",
+    "kind": "regional",
+    "tradition": "hindu",
+    "rule_family": "lunar_tithi",
+    "verification_type": "lunar_tithi",
+    "corrected_lunar_masa_name": "Margashirsha",
+    "corrected_month_system": "amanta",
+    "adhika_policy": "nija",
+    "lunar_tithi_index": 6,
+    "corrected_allow_skipped_tithi": true,
+    "occurrence_policy": "per_lunar_cycle",
+    "book_rule": {
+      "id": "champa_shashthi",
+      "month": "Margashirsha",
+      "tithis": [
+        6
+      ]
+    },
+    "launch_status": "included",
+    "ratification_note": "2026-12-15: added at the founder's request. The day with more of the listed yogas, else the later. My reading of the text; not checked by a pandit, not council ratified, and no card text is written.",
+    "window_source": {
+      "tier": 2,
+      "source_name": "Dharmasindhu",
+      "location_in_source": "Margashirsha, Champa Shashthi",
+      "read_by_human": false,
+      "status": "proposed"
+    }
+  },
+  {
+    "slug": "datta-jayanti",
+    "display_name": "Datta Jayanti",
+    "emoji": "🙏",
+    "description": "Birth of Dattatreya on Margashirsha Purnima, in the evening.",
+    "kind": "regional",
+    "tradition": "hindu",
+    "rule_family": "lunar_tithi",
+    "verification_type": "lunar_tithi",
+    "corrected_lunar_masa_name": "Margashirsha",
+    "corrected_month_system": "amanta",
+    "adhika_policy": "nija",
+    "lunar_tithi_index": 15,
+    "corrected_allow_skipped_tithi": true,
+    "occurrence_policy": "per_lunar_cycle",
+    "book_rule": {
+      "id": "tithi_window",
+      "month": "Margashirsha",
+      "tithis": [
+        15
+      ],
+      "window": "pradosha",
+      "both": "earlier",
+      "neither": "later"
+    },
+    "launch_status": "included",
+    "ratification_note": "2026-12-15: added at the founder's request. Purnima in the evening; on two days the earlier, on neither the later. My reading of the text; not checked by a pandit, not council ratified, and no card text is written.",
+    "window_source": {
+      "tier": 2,
+      "source_name": "Dharmasindhu",
+      "location_in_source": "Margashirsha, Datta Jayanti",
+      "read_by_human": false,
+      "status": "proposed"
+    }
+  },
+  {
+    "slug": "ashtaka-shraddha",
+    "display_name": "Ashtaka Shraddha",
+    "emoji": "🪔",
+    "description": "Shraddha on the Krishna Ashtami of the Ashtaka season.",
+    "kind": "vrat",
+    "tradition": "hindu",
+    "rule_family": "lunar_tithi",
+    "verification_type": "lunar_tithi",
+    "corrected_lunar_masa_name": "Pausha",
+    "corrected_month_system": "amanta",
+    "adhika_policy": "nija",
+    "lunar_tithi_index": 23,
+    "corrected_allow_skipped_tithi": true,
+    "occurrence_policy": "per_lunar_cycle",
+    "book_rule": {
+      "id": "shraddha",
+      "month": "Pausha",
+      "tithis": [
+        23
+      ]
+    },
+    "launch_status": "included",
+    "ratification_note": "2026-12-15: added at the founder's request. The afternoon rule, in the book's month count (amanta Pausha). My reading of the text; not checked by a pandit, not council ratified, and no card text is written.",
+    "window_source": {
+      "tier": 2,
+      "source_name": "Dharmasindhu",
+      "location_in_source": "Ashtaka shraddha",
+      "read_by_human": false,
+      "status": "proposed"
+    }
+  },
+  {
+    "slug": "ganesh-jayanti",
+    "display_name": "Ganesh Jayanti (Magha)",
+    "emoji": "🐘",
+    "description": "Magha Shukla Chaturthi, the Dhundhiraja vrata, in the evening.",
+    "kind": "vrat",
+    "tradition": "hindu",
+    "rule_family": "lunar_tithi",
+    "verification_type": "lunar_tithi",
+    "corrected_lunar_masa_name": "Magha",
+    "corrected_month_system": "amanta",
+    "adhika_policy": "nija",
+    "lunar_tithi_index": 4,
+    "corrected_allow_skipped_tithi": true,
+    "occurrence_policy": "per_lunar_cycle",
+    "book_rule": {
+      "id": "tithi_window",
+      "month": "Magha",
+      "tithis": [
+        4
+      ],
+      "window": "pradosha",
+      "both": "earlier",
+      "neither": "later"
+    },
+    "launch_status": "included",
+    "ratification_note": "2026-12-15: added at the founder's request. Chaturthi in the evening; on two days the earlier, on neither the later. My reading of the text; not checked by a pandit, not council ratified, and no card text is written.",
+    "window_source": {
+      "tier": 2,
+      "source_name": "Dharmasindhu",
+      "location_in_source": "Magha, Dhundhiraja Chaturthi",
+      "read_by_human": false,
+      "status": "proposed"
+    }
+  },
+  {
+    "slug": "ratha-saptami",
+    "display_name": "Ratha Saptami",
+    "emoji": "☀️",
+    "description": "Magha Shukla Saptami, a bath before sunrise for the Sun.",
+    "kind": "regional",
+    "tradition": "hindu",
+    "rule_family": "lunar_tithi",
+    "verification_type": "lunar_tithi",
+    "corrected_lunar_masa_name": "Magha",
+    "corrected_month_system": "amanta",
+    "adhika_policy": "nija",
+    "lunar_tithi_index": 7,
+    "corrected_allow_skipped_tithi": true,
+    "occurrence_policy": "per_lunar_cycle",
+    "book_rule": {
+      "id": "tithi_window",
+      "month": "Magha",
+      "tithis": [
+        7
+      ],
+      "window": "arunodaya",
+      "both": "earlier",
+      "neither": "earlier"
+    },
+    "launch_status": "included",
+    "ratification_note": "2026-12-15: added at the founder's request. Saptami before dawn; on two or neither the earlier. My reading of the text; not checked by a pandit, not council ratified, and no card text is written.",
+    "window_source": {
+      "tier": 2,
+      "source_name": "Dharmasindhu",
+      "location_in_source": "Magha, Ratha Saptami",
+      "read_by_human": false,
+      "status": "proposed"
+    }
+  },
+  {
+    "slug": "bhishmashtami",
+    "display_name": "Bhishmashtami",
+    "emoji": "🏹",
+    "description": "Magha Shukla Ashtami, offerings of water for Bhishma.",
+    "kind": "regional",
+    "tradition": "hindu",
+    "rule_family": "lunar_tithi",
+    "verification_type": "lunar_tithi",
+    "corrected_lunar_masa_name": "Magha",
+    "corrected_month_system": "amanta",
+    "adhika_policy": "nija",
+    "lunar_tithi_index": 8,
+    "corrected_allow_skipped_tithi": true,
+    "occurrence_policy": "per_lunar_cycle",
+    "book_rule": {
+      "id": "tithi_window",
+      "month": "Magha",
+      "tithis": [
+        8
+      ],
+      "window": "midday",
+      "both": "earlier",
+      "neither": "earlier",
+      "tieSilent": true
+    },
+    "launch_status": "included",
+    "ratification_note": "2026-12-15: added at the founder's request. Ashtami at midday; on two the earlier (text silent). My reading of the text; not checked by a pandit, not council ratified, and no card text is written.",
+    "window_source": {
+      "tier": 2,
+      "source_name": "Dharmasindhu",
+      "location_in_source": "Magha, Bhishmashtami",
+      "read_by_human": false,
+      "status": "proposed"
+    }
+  },
+  {
+    "slug": "mesha-sankranti",
+    "display_name": "Mesha Sankranti",
+    "emoji": "🌞",
+    "description": "The Sun enters Mesha. The day is that of the auspicious time for bathing and giving.",
+    "kind": "regional",
+    "tradition": "hindu",
+    "rule_family": "solar_sankranti",
+    "verification_type": "solar_sankranti",
+    "sankranti_rashi_index": 0,
+    "book_rule": {
+      "id": "sankranti",
+      "rashi": 0
+    },
+    "launch_status": "included",
+    "ratification_note": "2026-12-15: added at the founder's request. By day, that day; at night, by the text's night rules. My reading of the text; not checked by a pandit, not council ratified, and no card text is written.",
+    "window_source": {
+      "tier": 2,
+      "source_name": "Dharmasindhu",
+      "location_in_source": "Sankranti punya kala",
+      "read_by_human": false,
+      "status": "proposed"
+    }
+  },
+  {
+    "slug": "vrishabha-sankranti",
+    "display_name": "Vrishabha Sankranti",
+    "emoji": "🌞",
+    "description": "The Sun enters Vrishabha. The day is that of the auspicious time for bathing and giving.",
+    "kind": "regional",
+    "tradition": "hindu",
+    "rule_family": "solar_sankranti",
+    "verification_type": "solar_sankranti",
+    "sankranti_rashi_index": 1,
+    "book_rule": {
+      "id": "sankranti",
+      "rashi": 1
+    },
+    "launch_status": "included",
+    "ratification_note": "2026-12-15: added at the founder's request. By day, that day; at night, by the text's night rules. My reading of the text; not checked by a pandit, not council ratified, and no card text is written.",
+    "window_source": {
+      "tier": 2,
+      "source_name": "Dharmasindhu",
+      "location_in_source": "Sankranti punya kala",
+      "read_by_human": false,
+      "status": "proposed"
+    }
+  },
+  {
+    "slug": "mithuna-sankranti",
+    "display_name": "Mithuna Sankranti",
+    "emoji": "🌞",
+    "description": "The Sun enters Mithuna. The day is that of the auspicious time for bathing and giving.",
+    "kind": "regional",
+    "tradition": "hindu",
+    "rule_family": "solar_sankranti",
+    "verification_type": "solar_sankranti",
+    "sankranti_rashi_index": 2,
+    "book_rule": {
+      "id": "sankranti",
+      "rashi": 2
+    },
+    "launch_status": "included",
+    "ratification_note": "2026-12-15: added at the founder's request. By day, that day; at night, by the text's night rules. My reading of the text; not checked by a pandit, not council ratified, and no card text is written.",
+    "window_source": {
+      "tier": 2,
+      "source_name": "Dharmasindhu",
+      "location_in_source": "Sankranti punya kala",
+      "read_by_human": false,
+      "status": "proposed"
+    }
+  },
+  {
+    "slug": "karka-sankranti",
+    "display_name": "Karka Sankranti",
+    "emoji": "🌞",
+    "description": "The Sun enters Karka. The day is that of the auspicious time for bathing and giving.",
+    "kind": "regional",
+    "tradition": "hindu",
+    "rule_family": "solar_sankranti",
+    "verification_type": "solar_sankranti",
+    "sankranti_rashi_index": 3,
+    "book_rule": {
+      "id": "sankranti",
+      "rashi": 3
+    },
+    "launch_status": "included",
+    "ratification_note": "2026-12-15: added at the founder's request. By day, that day; at night, by the text's night rules. My reading of the text; not checked by a pandit, not council ratified, and no card text is written.",
+    "window_source": {
+      "tier": 2,
+      "source_name": "Dharmasindhu",
+      "location_in_source": "Sankranti punya kala",
+      "read_by_human": false,
+      "status": "proposed"
+    }
+  },
+  {
+    "slug": "simha-sankranti",
+    "display_name": "Simha Sankranti",
+    "emoji": "🌞",
+    "description": "The Sun enters Simha. The day is that of the auspicious time for bathing and giving.",
+    "kind": "regional",
+    "tradition": "hindu",
+    "rule_family": "solar_sankranti",
+    "verification_type": "solar_sankranti",
+    "sankranti_rashi_index": 4,
+    "book_rule": {
+      "id": "sankranti",
+      "rashi": 4
+    },
+    "launch_status": "included",
+    "ratification_note": "2026-12-15: added at the founder's request. By day, that day; at night, by the text's night rules. My reading of the text; not checked by a pandit, not council ratified, and no card text is written.",
+    "window_source": {
+      "tier": 2,
+      "source_name": "Dharmasindhu",
+      "location_in_source": "Sankranti punya kala",
+      "read_by_human": false,
+      "status": "proposed"
+    }
+  },
+  {
+    "slug": "kanya-sankranti",
+    "display_name": "Kanya Sankranti",
+    "emoji": "🌞",
+    "description": "The Sun enters Kanya. The day is that of the auspicious time for bathing and giving.",
+    "kind": "regional",
+    "tradition": "hindu",
+    "rule_family": "solar_sankranti",
+    "verification_type": "solar_sankranti",
+    "sankranti_rashi_index": 5,
+    "book_rule": {
+      "id": "sankranti",
+      "rashi": 5
+    },
+    "launch_status": "included",
+    "ratification_note": "2026-12-15: added at the founder's request. By day, that day; at night, by the text's night rules. My reading of the text; not checked by a pandit, not council ratified, and no card text is written.",
+    "window_source": {
+      "tier": 2,
+      "source_name": "Dharmasindhu",
+      "location_in_source": "Sankranti punya kala",
+      "read_by_human": false,
+      "status": "proposed"
+    }
+  },
+  {
+    "slug": "tula-sankranti",
+    "display_name": "Tula Sankranti",
+    "emoji": "🌞",
+    "description": "The Sun enters Tula. The day is that of the auspicious time for bathing and giving.",
+    "kind": "regional",
+    "tradition": "hindu",
+    "rule_family": "solar_sankranti",
+    "verification_type": "solar_sankranti",
+    "sankranti_rashi_index": 6,
+    "book_rule": {
+      "id": "sankranti",
+      "rashi": 6
+    },
+    "launch_status": "included",
+    "ratification_note": "2026-12-15: added at the founder's request. By day, that day; at night, by the text's night rules. My reading of the text; not checked by a pandit, not council ratified, and no card text is written.",
+    "window_source": {
+      "tier": 2,
+      "source_name": "Dharmasindhu",
+      "location_in_source": "Sankranti punya kala",
+      "read_by_human": false,
+      "status": "proposed"
+    }
+  },
+  {
+    "slug": "vrishchika-sankranti",
+    "display_name": "Vrishchika Sankranti",
+    "emoji": "🌞",
+    "description": "The Sun enters Vrishchika. The day is that of the auspicious time for bathing and giving.",
+    "kind": "regional",
+    "tradition": "hindu",
+    "rule_family": "solar_sankranti",
+    "verification_type": "solar_sankranti",
+    "sankranti_rashi_index": 7,
+    "book_rule": {
+      "id": "sankranti",
+      "rashi": 7
+    },
+    "launch_status": "included",
+    "ratification_note": "2026-12-15: added at the founder's request. By day, that day; at night, by the text's night rules. My reading of the text; not checked by a pandit, not council ratified, and no card text is written.",
+    "window_source": {
+      "tier": 2,
+      "source_name": "Dharmasindhu",
+      "location_in_source": "Sankranti punya kala",
+      "read_by_human": false,
+      "status": "proposed"
+    }
+  },
+  {
+    "slug": "dhanu-sankranti",
+    "display_name": "Dhanu Sankranti",
+    "emoji": "🌞",
+    "description": "The Sun enters Dhanu. The day is that of the auspicious time for bathing and giving.",
+    "kind": "regional",
+    "tradition": "hindu",
+    "rule_family": "solar_sankranti",
+    "verification_type": "solar_sankranti",
+    "sankranti_rashi_index": 8,
+    "book_rule": {
+      "id": "sankranti",
+      "rashi": 8
+    },
+    "launch_status": "included",
+    "ratification_note": "2026-12-15: added at the founder's request. By day, that day; at night, by the text's night rules. My reading of the text; not checked by a pandit, not council ratified, and no card text is written.",
+    "window_source": {
+      "tier": 2,
+      "source_name": "Dharmasindhu",
+      "location_in_source": "Sankranti punya kala",
+      "read_by_human": false,
+      "status": "proposed"
+    }
+  },
+  {
+    "slug": "kumbha-sankranti",
+    "display_name": "Kumbha Sankranti",
+    "emoji": "🌞",
+    "description": "The Sun enters Kumbha. The day is that of the auspicious time for bathing and giving.",
+    "kind": "regional",
+    "tradition": "hindu",
+    "rule_family": "solar_sankranti",
+    "verification_type": "solar_sankranti",
+    "sankranti_rashi_index": 10,
+    "book_rule": {
+      "id": "sankranti",
+      "rashi": 10
+    },
+    "launch_status": "included",
+    "ratification_note": "2026-12-15: added at the founder's request. By day, that day; at night, by the text's night rules. My reading of the text; not checked by a pandit, not council ratified, and no card text is written.",
+    "window_source": {
+      "tier": 2,
+      "source_name": "Dharmasindhu",
+      "location_in_source": "Sankranti punya kala",
+      "read_by_human": false,
+      "status": "proposed"
+    }
+  },
+  {
+    "slug": "meena-sankranti",
+    "display_name": "Meena Sankranti",
+    "emoji": "🌞",
+    "description": "The Sun enters Meena. The day is that of the auspicious time for bathing and giving.",
+    "kind": "regional",
+    "tradition": "hindu",
+    "rule_family": "solar_sankranti",
+    "verification_type": "solar_sankranti",
+    "sankranti_rashi_index": 11,
+    "book_rule": {
+      "id": "sankranti",
+      "rashi": 11
+    },
+    "launch_status": "included",
+    "ratification_note": "2026-12-15: added at the founder's request. By day, that day; at night, by the text's night rules. My reading of the text; not checked by a pandit, not council ratified, and no card text is written.",
+    "window_source": {
+      "tier": 2,
+      "source_name": "Dharmasindhu",
+      "location_in_source": "Sankranti punya kala",
+      "read_by_human": false,
+      "status": "proposed"
+    }
+  },
+  {
+    "slug": "chandra-grahan",
+    "display_name": "Chandra Grahan (lunar eclipse)",
+    "emoji": "🌑",
+    "description": "A lunar eclipse visible from the reference city (Ujjain by default). Visibility differs elsewhere.",
+    "kind": "regional",
+    "tradition": "hindu",
+    "rule_family": "lunar_tithi_recurring",
+    "verification_type": "lunar_tithi",
+    "recurring_tithi_indices": [
+      15
+    ],
+    "adhika_policy": "both",
+    "book_rule": {
+      "id": "lunar_eclipse"
+    },
+    "launch_status": "included",
+    "ratification_note": "2026-12-15: added at the founder's request. Only an eclipse the eye can see from the place. My reading of the text; not checked by a pandit, not council ratified, and no card text is written.",
+    "window_source": {
+      "tier": 2,
+      "source_name": "Dharmasindhu",
+      "location_in_source": "Grahana",
+      "read_by_human": false,
+      "status": "proposed"
+    }
+  },
+  {
+    "slug": "surya-grahan",
+    "display_name": "Surya Grahan (solar eclipse)",
+    "emoji": "🌑",
+    "description": "A solar eclipse visible from the reference city (Ujjain by default). Visibility differs elsewhere.",
+    "kind": "regional",
+    "tradition": "hindu",
+    "rule_family": "lunar_tithi_recurring",
+    "verification_type": "lunar_tithi",
+    "recurring_tithi_indices": [
+      30
+    ],
+    "adhika_policy": "both",
+    "book_rule": {
+      "id": "solar_eclipse"
+    },
+    "launch_status": "included",
+    "ratification_note": "2026-12-15: added at the founder's request. Only an eclipse the eye can see from the place. My reading of the text; not checked by a pandit, not council ratified, and no card text is written.",
+    "window_source": {
+      "tier": 2,
+      "source_name": "Dharmasindhu",
+      "location_in_source": "Grahana",
+      "read_by_human": false,
+      "status": "proposed"
+    }
+  },
+  {
+    "slug": "unmilani-mahadvadashi",
+    "display_name": "Unmilani Mahadvadashi (Vaishnava)",
+    "emoji": "🌙",
+    "description": "Vaishnava fast day. Ekadashi at two sunrises and Dvadashi not: the fast is the second.",
+    "kind": "vrat",
+    "tradition": "hindu",
+    "rule_family": "lunar_tithi_recurring",
+    "verification_type": "lunar_tithi",
+    "recurring_tithi_indices": [
+      11,
+      26
+    ],
+    "adhika_policy": "both",
+    "book_rule": {
+      "id": "mahadvadashi",
+      "kind": "unmilani",
+      "tithis": [
+        11,
+        26
+      ],
+      "adhika": "both"
+    },
+    "launch_status": "included",
+    "ratification_note": "2026-12-15: added at the founder's request. Ekadashi at two sunrises and Dvadashi not: the fast is the second. My reading of the text; not checked by a pandit, not council ratified, and no card text is written.",
+    "window_source": {
+      "tier": 2,
+      "source_name": "Hari Bhakti Vilasa",
+      "location_in_source": "Mahadvadashi (the eight)",
+      "read_by_human": false,
+      "status": "proposed"
+    }
+  },
+  {
+    "slug": "vanjuli-mahadvadashi",
+    "display_name": "Vanjuli Mahadvadashi (Vaishnava)",
+    "emoji": "🌙",
+    "description": "Vaishnava fast day. Dvadashi at two sunrises and Ekadashi not: the fast is the first.",
+    "kind": "vrat",
+    "tradition": "hindu",
+    "rule_family": "lunar_tithi_recurring",
+    "verification_type": "lunar_tithi",
+    "recurring_tithi_indices": [
+      12,
+      27
+    ],
+    "adhika_policy": "both",
+    "book_rule": {
+      "id": "mahadvadashi",
+      "kind": "vyanjuli",
+      "tithis": [
+        12,
+        27
+      ],
+      "adhika": "both"
+    },
+    "launch_status": "included",
+    "ratification_note": "2026-12-15: added at the founder's request. Dvadashi at two sunrises and Ekadashi not: the fast is the first. My reading of the text; not checked by a pandit, not council ratified, and no card text is written.",
+    "window_source": {
+      "tier": 2,
+      "source_name": "Hari Bhakti Vilasa",
+      "location_in_source": "Mahadvadashi (the eight)",
+      "read_by_human": false,
+      "status": "proposed"
+    }
+  },
+  {
+    "slug": "trisprisha-mahadvadashi",
+    "display_name": "Trisprisha Mahadvadashi (Vaishnava)",
+    "emoji": "🌙",
+    "description": "Vaishnava fast day. Ekadashi, Dvadashi and Trayodashi in one day.",
+    "kind": "vrat",
+    "tradition": "hindu",
+    "rule_family": "lunar_tithi_recurring",
+    "verification_type": "lunar_tithi",
+    "recurring_tithi_indices": [
+      12,
+      27
+    ],
+    "adhika_policy": "both",
+    "book_rule": {
+      "id": "mahadvadashi",
+      "kind": "trisparsha",
+      "tithis": [
+        12,
+        27
+      ],
+      "adhika": "both"
+    },
+    "launch_status": "included",
+    "ratification_note": "2026-12-15: added at the founder's request. Ekadashi, Dvadashi and Trayodashi in one day. My reading of the text; not checked by a pandit, not council ratified, and no card text is written.",
+    "window_source": {
+      "tier": 2,
+      "source_name": "Hari Bhakti Vilasa",
+      "location_in_source": "Mahadvadashi (the eight)",
+      "read_by_human": false,
+      "status": "proposed"
+    }
+  },
+  {
+    "slug": "pakshavardhini-mahadvadashi",
+    "display_name": "Pakshavardhini Mahadvadashi (Vaishnava)",
+    "emoji": "🌙",
+    "description": "Vaishnava fast day. Purnima or Amavasya at two sunrises: the fast is that fortnight's Dvadashi.",
+    "kind": "vrat",
+    "tradition": "hindu",
+    "rule_family": "lunar_tithi_recurring",
+    "verification_type": "lunar_tithi",
+    "recurring_tithi_indices": [
+      15,
+      30
+    ],
+    "adhika_policy": "both",
+    "book_rule": {
+      "id": "mahadvadashi",
+      "kind": "pakshavardhini",
+      "tithis": [
+        15,
+        30
+      ],
+      "adhika": "both"
+    },
+    "launch_status": "included",
+    "ratification_note": "2026-12-15: added at the founder's request. Purnima or Amavasya at two sunrises: the fast is that fortnight's Dvadashi. My reading of the text; not checked by a pandit, not council ratified, and no card text is written.",
+    "window_source": {
+      "tier": 2,
+      "source_name": "Hari Bhakti Vilasa",
+      "location_in_source": "Mahadvadashi (the eight)",
+      "read_by_human": false,
+      "status": "proposed"
+    }
+  },
+  {
+    "slug": "jaya-mahadvadashi",
+    "display_name": "Jaya Mahadvadashi (Vaishnava)",
+    "emoji": "🌙",
+    "description": "Vaishnava fast day. Shukla Dvadashi with Punarvasu at sunrise.",
+    "kind": "vrat",
+    "tradition": "hindu",
+    "rule_family": "lunar_tithi_recurring",
+    "verification_type": "lunar_tithi",
+    "recurring_tithi_indices": [
+      12
+    ],
+    "adhika_policy": "both",
+    "book_rule": {
+      "id": "mahadvadashi",
+      "kind": "jaya",
+      "tithis": [
+        12
+      ],
+      "adhika": "both"
+    },
+    "launch_status": "included",
+    "ratification_note": "2026-12-15: added at the founder's request. Shukla Dvadashi with Punarvasu at sunrise. My reading of the text; not checked by a pandit, not council ratified, and no card text is written.",
+    "window_source": {
+      "tier": 2,
+      "source_name": "Hari Bhakti Vilasa",
+      "location_in_source": "Mahadvadashi (the eight)",
+      "read_by_human": false,
+      "status": "proposed"
+    }
+  },
+  {
+    "slug": "vijaya-mahadvadashi",
+    "display_name": "Vijaya Mahadvadashi (Vaishnava)",
+    "emoji": "🌙",
+    "description": "Vaishnava fast day. Shukla Dvadashi with Shravana at sunrise.",
+    "kind": "vrat",
+    "tradition": "hindu",
+    "rule_family": "lunar_tithi_recurring",
+    "verification_type": "lunar_tithi",
+    "recurring_tithi_indices": [
+      12
+    ],
+    "adhika_policy": "both",
+    "book_rule": {
+      "id": "mahadvadashi",
+      "kind": "vijaya",
+      "tithis": [
+        12
+      ],
+      "adhika": "both"
+    },
+    "launch_status": "included",
+    "ratification_note": "2026-12-15: added at the founder's request. Shukla Dvadashi with Shravana at sunrise. My reading of the text; not checked by a pandit, not council ratified, and no card text is written.",
+    "window_source": {
+      "tier": 2,
+      "source_name": "Hari Bhakti Vilasa",
+      "location_in_source": "Mahadvadashi (the eight)",
+      "read_by_human": false,
+      "status": "proposed"
+    }
+  },
+  {
+    "slug": "jayanti-mahadvadashi",
+    "display_name": "Jayanti Mahadvadashi (Vaishnava)",
+    "emoji": "🌙",
+    "description": "Vaishnava fast day. Shukla Dvadashi with Rohini at sunrise.",
+    "kind": "vrat",
+    "tradition": "hindu",
+    "rule_family": "lunar_tithi_recurring",
+    "verification_type": "lunar_tithi",
+    "recurring_tithi_indices": [
+      12
+    ],
+    "adhika_policy": "both",
+    "book_rule": {
+      "id": "mahadvadashi",
+      "kind": "jayanti",
+      "tithis": [
+        12
+      ],
+      "adhika": "both"
+    },
+    "launch_status": "included",
+    "ratification_note": "2026-12-15: added at the founder's request. Shukla Dvadashi with Rohini at sunrise. My reading of the text; not checked by a pandit, not council ratified, and no card text is written.",
+    "window_source": {
+      "tier": 2,
+      "source_name": "Hari Bhakti Vilasa",
+      "location_in_source": "Mahadvadashi (the eight)",
+      "read_by_human": false,
+      "status": "proposed"
+    }
+  },
+  {
+    "slug": "papanashini-mahadvadashi",
+    "display_name": "Papanashini Mahadvadashi (Vaishnava)",
+    "emoji": "🌙",
+    "description": "Vaishnava fast day. Shukla Dvadashi with Pushya at sunrise.",
+    "kind": "vrat",
+    "tradition": "hindu",
+    "rule_family": "lunar_tithi_recurring",
+    "verification_type": "lunar_tithi",
+    "recurring_tithi_indices": [
+      12
+    ],
+    "adhika_policy": "both",
+    "book_rule": {
+      "id": "mahadvadashi",
+      "kind": "papanashini",
+      "tithis": [
+        12
+      ],
+      "adhika": "both"
+    },
+    "launch_status": "included",
+    "ratification_note": "2026-12-15: added at the founder's request. Shukla Dvadashi with Pushya at sunrise. My reading of the text; not checked by a pandit, not council ratified, and no card text is written.",
+    "window_source": {
+      "tier": 2,
+      "source_name": "Hari Bhakti Vilasa",
+      "location_in_source": "Mahadvadashi (the eight)",
+      "read_by_human": false,
+      "status": "proposed"
+    }
   }
 ]

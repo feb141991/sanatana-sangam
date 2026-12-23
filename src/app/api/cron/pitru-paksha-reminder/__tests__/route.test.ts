@@ -216,6 +216,23 @@ describe('Pitru delivery ownership and consent', () => {
     }), expect.anything());
   });
 
+  it('announces Mahalaya Amavasya on the afternoon-rule day (29 Sep 2027), not on the window\'s last sunrise day (30 Sep)', async () => {
+    const { getLocalDateIso } = await import('@/lib/sacred-time');
+    const titleOn = async (date: string) => {
+      vi.mocked(getLocalDateIso).mockReturnValue(date);
+      mocks.mockNotificationsUpsert.mockReset();
+      mocks.mockNotificationsSelectResult = Promise.resolve({ data: [
+        { id: 'n', user_id: 'no-gps', notification_key: `pitru-paksha:${date}` },
+      ], error: null });
+      await GET(request());
+      return (mocks.mockNotificationsUpsert.mock.calls[0][0] as Array<{ title: string; body: string }>)[0];
+    };
+    expect((await titleOn('2027-09-29')).title).toBe('🪔 Mahalaya Amavasya');
+    const next = await titleOn('2027-09-30');
+    expect(next.title).toBe('☽ Pitru Paksha — Day 15');
+    expect(next.title).not.toContain('Mahalaya');
+  });
+
   it('keeps the full Ujjain calculation context for a London user without GPS', async () => {
     const { getLocalDateIso } = await import('@/lib/sacred-time');
     vi.mocked(getLocalDateIso).mockReturnValue('2026-09-27');

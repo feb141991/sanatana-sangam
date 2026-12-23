@@ -24,11 +24,19 @@ const RECURRING_SLUGS = new Set<string>(
     .map(r => r.slug)
 );
 
-const CITED_VARIANT_SLUGS = new Set<string>(
-  (rulesData as Array<{ slug: string; citation?: string }> )
-    .filter(r => !!r.citation)
+// Ekadashis with a separate Vaishnava day: their unqualified rows are the Smarta reading.
+const VAISHNAVA_DAY_SLUGS = new Set<string>(
+  (rulesData as Array<{ slug: string; book_rule?: { id: string } }>)
+    .filter(r => r.book_rule?.id === 'ekadashi_vaishnava_distinct')
     .map(r => r.slug)
 );
+
+const CITED_VARIANT_SLUGS = new Set<string>([
+  ...(rulesData as Array<{ slug: string; citation?: string }> )
+    .filter(r => !!r.citation)
+    .map(r => r.slug),
+  ...VAISHNAVA_DAY_SLUGS,
+]);
 
 /**
  * slug -> the rule's own corrected-masa fields, for month-label resolution
@@ -228,6 +236,24 @@ function resolveCalendarProfile<T>(
   return rows.filter(r => kept.has(r));
 }
 
+/**
+ * A second day some families keep (rules.json evaluator_alternative_date), stored as a reason on the row. It is
+ * listed beside the date, never as a row of its own.
+ */
+function customAlternatives(row: any): ClientObservanceResult['alternatives'] {
+  const reasons: any[] = Array.isArray(row.reasons) ? row.reasons : [];
+  return reasons
+    .filter(reason => reason?.code === 'alternative_date' && /^\d{4}-\d{2}-\d{2}$/.test(reason.details?.date ?? ''))
+    .map(reason => ({
+      variantKey: null,
+      profile: { calendar: row.calendar_profile || 'legacy-ujjain', tradition: reason.details.label ?? 'Family custom' },
+      civilDate: reason.details.date,
+      sourceRefs: [],
+      monthLabel: null,
+      note: reason.text ?? null,
+    }));
+}
+
 export function formatOccurrencesToResults(
   occurrencesRaw: any[],
   queueItemsRaw: any[],
@@ -353,11 +379,12 @@ export function formatOccurrencesToResults(
         ruleEngine: row.rule_version || '1.0.0',
         rule: '1.0.0',
       },
-      reasons: (row.reasons as any) || [],
+      // The custom alternative date is listed under `alternatives`, not as a calculation factor.
+      reasons: ((row.reasons as any) || []).filter((reason: any) => reason?.code !== 'alternative_date'),
       corrected_lunar_masa_name: RULE_MONTH_FIELDS_BY_SLUG.get(def.slug)?.corrected_lunar_masa_name ?? null,
       corrected_month_system: RULE_MONTH_FIELDS_BY_SLUG.get(def.slug)?.corrected_month_system ?? null,
       lunar_tithi_index: RULE_MONTH_FIELDS_BY_SLUG.get(def.slug)?.lunar_tithi_index ?? null,
-      alternatives: [],
+      alternatives: customAlternatives(row),
       confidence: 'high',
       diagnostics: diagnosticsList,
       sourceRefs: (row.source_refs as any) || [],
@@ -550,16 +577,21 @@ export function formatOccurrencesToResults(
 
     const isCitedDispute = CITED_VARIANT_SLUGS.has(slug);
 
+    const variantOf = (item: ClientObservanceResult) =>
+      VAISHNAVA_DAY_SLUGS.has(slug) && (!item.variantKey || item.variantKey === 'legacy-default' || item.variantKey === 'standard')
+        ? 'smarta'
+        : item.variantKey || item.profile.tradition;
+
     const itemsByVariantKey = new Map<string, ClientObservanceResult[]>();
     for (const item of list) {
-      const key = item.variantKey || item.profile.tradition || 'standard';
+      const key = variantOf(item) || 'standard';
       if (!itemsByVariantKey.has(key)) itemsByVariantKey.set(key, []);
       itemsByVariantKey.get(key)!.push(item);
     }
 
     if (isCitedDispute && itemsByVariantKey.size > 1) {
       const candidates: EkadashiVariantCandidate[] = list.map(item => ({
-        variantKey: item.variantKey || item.profile.tradition,
+        variantKey: variantOf(item),
         date: item.civilDate ?? item.date,
         displayName: item.display_name,
       }));
@@ -574,6 +606,7 @@ export function formatOccurrencesToResults(
 
       if (selResult.status === 'resolved' && selResult.selectedVariant) {
         let primaryIndex = list.findIndex(item =>
+          variantOf(item) === selResult.selectedVariant?.variantKey ||
           (item.variantKey && item.variantKey === selResult.selectedVariant?.variantKey) ||
           item.profile.tradition === selResult.selectedVariant?.variantKey ||
           (selResult.selectedVariant?.variantKey === 'vaishnava_vidhava' && (

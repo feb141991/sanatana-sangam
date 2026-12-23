@@ -13,11 +13,11 @@
     "calendar": "north_indian_purnimanta",
     "tradition": "smarta"
   },
-  "capturedAt": "2026-11-20T07:38:01.445Z",
+  "capturedAt": "2026-12-13T17:26:08.000Z",
   "engineVersion": "0.2.4",
   "ruleEngineVersion": "2.0.0",
   "captured": {
-    "civilDate": "2028-08-05",
+    "civilDate": "2028-09-01",
     "slug": "onam",
     "recurring": null
   },

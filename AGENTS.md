@@ -612,7 +612,35 @@ Rules:
   calculated or guessed one.
 - Origin: found 2026-12-21. The three strategies added -1468, +527 and +544 all year, so on 5 January 2027 the Sikh page
   would have said 559 while 558 was running. Guards: `era-year.test.ts` and `PanchangDetail.era.test.ts`.
-- Not closed: the Vikram Samvat on the website still turns on 1 April (`src/lib/panchang.ts`).
+- The website's Vikram Samvat turns on Chaitra Shukla Pratipada at the sunrise of the place on screen (Dharmasindhu;
+  the earlier day when no sunrise or both hold it; in a year with an added Chaitra, from the added month, though Gudi
+  Padwa stays in the regular one). Not checked by a pandit. Until 2026-12-21 it turned on 1 April.
+- The rule lives once, in the engine (`vikramSamvatYear`, engine 0.2.7), and the website calls it. Native gets it only
+  with a re-packed engine. Before 0.2.7 the engine turned the year at the new moon, a day early in 15 of the 22 years
+  2024-2045 at Ujjain.
+- Not closed: neither side shows Gujarat's Kartika reckoning, and the engine's `vikram_gujarat` still turns at the new
+  moon (no screen asks for it).
+
+## A Printed Source Credit Is Checked Against the Text (2026-12-22)
+
+- A verse is printed with a book, page or stanza credit only after that locator has been opened and the line read there
+  (Gurbani: the BaniDB database; other texts: a named edition). A credit that could not be checked says so. "Verified" or
+  "ratified" wording over a file or a list is not evidence for any line in it.
+- A line that cannot be found as written is withdrawn, not replaced from memory: a story may have no verse and a card no
+  mantra (section 3). The unpublished story drafts in `observance_story_translations` were copied from the card file, so
+  check them against this before publishing any.
+- Origin: 2026-12-22, checking the held festival mantras. The Lohri card and story printed two lines that are not in
+  Gurbani as written, the story crediting Guru Granth Sahib Ang 652; the Har Krishan line was credited to Bhai Gurdas,
+  who died before that Guru was born; the Bandhi Chhor line said Vaar 24 and is in Vaar 26. All sat under a header saying
+  every story had been verified and ratified. Guard: `withdrawn-gurbani-line.test.ts`.
+- Card verses, checked the same day: none of the 25 shown on the Ekadashi cards was in the Padma Purana chapter it was
+  credited to, and one ended with words not found anywhere searched. A story source being right says nothing about the
+  verse beside it. The credits were removed, Devshayani's verse was set to the book's own (Uttara Khanda 64.15) and
+  translations were cut back to what the Sanskrit says. Guard: `card-verse-credits.test.ts`; record:
+  `docs/content-reviews/card-verse-check-2026-12-22.md`.
+- Not closed: only the Sikh credits listed in `docs/content-reviews/mantra-check-2026-12-22.md` were checked. The Hindu,
+  Jain and Buddhist story credits, the two Dasam Granth page numbers, the Rehat Maryada citation and the Sri Gur Sobha
+  couplet were not.
 
 ## A Source With No Recorded Rights Is Unverified (2026-12-22)
 

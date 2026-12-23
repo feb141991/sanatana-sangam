@@ -21,6 +21,8 @@ export type PeriodType =
   | 'aparahna'
   | 'sayahna'
   | 'brahma_muhurta'
+  | 'sunset_vedha'
+  | 'night_moonrise'
   | 'abhijit'
   | 'arunodaya';
 
@@ -99,6 +101,93 @@ export interface RakshaBandhanCondition extends BaseCondition {
   pucchaMinutes?: number;
 }
 
+/** Day rules read from the books (see book-days.ts). */
+export type BookRuleId =
+  | 'navratri_start'
+  | 'ram_navami'
+  | 'vinayaka'
+  | 'bhai_dooj'
+  | 'janmashtami_smarta'
+  | 'maha_navami'
+  | 'vijaya_dashami'
+  | 'evening_tithi'
+  | 'naraka_chaturdashi'
+  | 'lakshmi_puja'
+  | 'full_day_else_later'
+  | 'vasant_panchami'
+  | 'holika_dahan'
+  | 'spring_pratipada'
+  | 'shivaratri'
+  | 'later_sunrise'
+  | 'saptami_shashthi'
+  | 'pradosh'
+  | 'sarva_pitru'
+  | 'ekadashi_smarta'
+  | 'ekadashi_vaishnava'
+  | 'ekadashi_vaishnava_distinct'
+  | 'makar_sankranti'
+  | 'tithi_window'
+  | 'purva_viddha'
+  | 'shraddha'
+  | 'ekadashi_parana'
+  | 'first_daytime'
+  | 'akshaya_tritiya'
+  | 'savitri'
+  | 'vyasa_purnima'
+  | 'naga_panchami'
+  | 'rath_yatra'
+  | 'vamana'
+  | 'ganga_dashahara'
+  | 'champa_shashthi'
+  | 'surya_shashthi'
+  | 'patrika'
+  | 'bhishma_panchaka'
+  | 'shravana_dvadashi'
+  | 'kapila_shashthi'
+  | 'saraswati'
+  | 'upakarma_rig'
+  | 'upakarma_yajur'
+  | 'mahadvadashi'
+  | 'sankranti'
+  | 'lunar_eclipse'
+  | 'solar_eclipse'
+  | 'sunrise_first'
+  | 'sunset_second'
+  | 'anant_chaturdashi'
+  | 'durga_ashtami'
+  | 'raksha_bandhan'
+  | 'moonrise_tithi';
+
+/** A part of the day a text names. See book-occasions.ts for the exact spans. */
+export type BookWindow = 'forenoon' | 'midday' | 'afternoon' | 'evening' | 'pradosha' | 'arunodaya' | 'first_watch' | 'nishitha';
+
+export interface BookRule {
+  id: BookRuleId;
+  /** Amanta lunar month. Omitted for monthly vrats and for the solar Sankranti. */
+  month?: string;
+  /** Tithi numbers 1..30 (Shukla Pratipada 1, Amavasya 30). */
+  tithis?: number[];
+  /** 'both' includes the extra (adhika) month when a month is named. */
+  adhika?: 'nija' | 'both';
+  /** tithi_window: the part of the day, and what the text does when two days, or neither, have the tithi there. */
+  window?: BookWindow;
+  both?: 'earlier' | 'later';
+  neither?: 'earlier' | 'later' | 'none';
+  /** tithi_window: the text does not say what to do on two days, so the choice is provisional. */
+  tieSilent?: boolean;
+  /** sankranti: the sign the Sun enters, 0 Mesha to 11 Meena. */
+  rashi?: number;
+  /** saraswati: which of the four days. */
+  step?: 'avahan' | 'puja' | 'balidan' | 'visarjan';
+  /** mahadvadashi: which of the eight. */
+  kind?: 'unmilani' | 'vyanjuli' | 'trisparsha' | 'pakshavardhini' | 'jaya' | 'vijaya' | 'jayanti' | 'papanashini';
+}
+
+export interface BookDayCondition extends BaseCondition {
+  type: 'book_day';
+  rule: BookRule;
+}
+
 export interface ViddhaCondition extends BaseCondition {
   type: 'viddha';
   piercedBy: number; // e.g. 10
@@ -121,6 +210,7 @@ export type RuleCondition =
   | KaranaPresenceCondition
   | HolikaDahanCondition
   | RakshaBandhanCondition
+  | BookDayCondition
   | ViddhaCondition
   | GenericCondition;
 

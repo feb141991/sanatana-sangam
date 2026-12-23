@@ -104,7 +104,7 @@ export {
 
 export { getUtcOffsetHours };
 
-export const PANCHANG_ENGINE_VERSION = '0.2.6';
+export const PANCHANG_ENGINE_VERSION = '0.2.7';
 
 export interface PanchangData {
   tithi: string;
@@ -581,6 +581,71 @@ export function findNewMoonForRashi(year: number, targetRashi: number): Date {
   throw new Error(`Failed to find new moon for rashi ${targetRashi} in year ${year}`);
 }
 
+// ─── Vikram Samvat ───────────────────────────────────────────────────────────
+const MEENA_RASHI = 11;
+const chaitraNewMoons = new Map<number, Date>();
+
+/**
+ * The new moon that opens a Gregorian year's first Chaitra: the first with the Sun in sidereal Meena. An added Chaitra
+ * begins that way too, so it is found first when there is one.
+ */
+function findChaitraNewMoon(gregorianYear: number): Date {
+  const known = chaitraNewMoons.get(gregorianYear);
+  if (known) return known;
+
+  let newMoon = findNewMoonAfter(new Date(Date.UTC(gregorianYear, 1, 25)));
+  for (let lunation = 0; newMoon && lunation < 3; lunation += 1) {
+    if (Math.floor(computeAstronomy(newMoon).sunSidereal / 30) === MEENA_RASHI) {
+      chaitraNewMoons.set(gregorianYear, newMoon);
+      return newMoon;
+    }
+    newMoon = findNewMoonAfter(new Date(newMoon.getTime() + 86_400_000));
+  }
+  throw new Error(`No Chaitra new moon found for ${gregorianYear}`);
+}
+
+/** Sunrise at a place on a civil date, found the way the panchang's own sunrise is. */
+function sunriseOnCivilDate(lat: number, lon: number, civil: CivilDate, timezone?: string): Date {
+  const utcNoon = Date.UTC(civil.year, civil.month - 1, civil.day, 12);
+  const offset = timezone ? getUtcOffsetHours(timezone, new Date(utcNoon)) : undefined;
+  const noonThere = offset === undefined
+    ? new Date(civil.year, civil.month - 1, civil.day, 12)
+    : new Date(utcNoon - offset * 3_600_000);
+  return getSunriseSunset(lat, lon, noonThere, offset).sunrise;
+}
+
+/** The civil date at a place on which a Gregorian year's Chaitra Shukla Pratipada begins the Vikram year. */
+function chaitraPratipadaDay(gregorianYear: number, lat: number, lon: number, timezone?: string): CivilDate {
+  const newMoon = findChaitraNewMoon(gregorianYear);
+  const day = timezone
+    ? civilDateAtOffset(newMoon, getUtcOffsetHours(timezone, newMoon))
+    : civilDateOnMachineClock(newMoon);
+  if (sunriseOnCivilDate(lat, lon, day, timezone) > newMoon) return day;
+
+  // Amavasya still ran at that sunrise. The next day is taken if Pratipada is still running at its sunrise; if
+  // neither sunrise has it, the earlier day stays.
+  const next = civilDateAtOffset(new Date(Date.UTC(day.year, day.month - 1, day.day + 1, 12)), 0);
+  return computeAstronomy(sunriseOnCivilDate(lat, lon, next, timezone)).elongation < 12 ? next : day;
+}
+
+/**
+ * The Vikram Samvat year on a civil date at a place. The year begins on Chaitra Shukla Pratipada:
+ *   Dharmasindhu, second pariccheda, the Chaitra tithi decisions: the Pratipada at sunrise is taken; when it is at both
+ *   sunrises, or at neither, the earlier day. When Chaitra is an added month, the new year's name is taken into the
+ *   sankalpa from that month's Pratipada; Navaratri and its observances wait for the regular month.
+ *   https://www.transliteral.org/pages/z80421204850/view
+ * Read by an AI assistant; not checked by a pandit. Gujarat counts from Kartika Shukla Pratipada instead.
+ * `timezone` is the place's IANA zone; without one the machine's clock names the days.
+ */
+export function vikramSamvatYear(day: CivilDate, lat: number, lon: number, timezone?: string): number {
+  // Chaitra Shukla Pratipada always falls in March or April.
+  if (day.month < 3) return day.year + 56;
+  if (day.month > 4) return day.year + 57;
+  const newYear = chaitraPratipadaDay(day.year, lat, lon, timezone);
+  const begun = Date.UTC(day.year, day.month - 1, day.day) >= Date.UTC(newYear.year, newYear.month - 1, newYear.day);
+  return day.year + (begun ? 57 : 56);
+}
+
 export function calculatePanchang(
   date: Date,
   lat: number,
@@ -684,10 +749,8 @@ export function calculatePanchang(
   let samvatName = '';
 
   if (era === 'vikram_north' || era === 'legacy-ujjain' as any || !era) {
-    // Vikram Samvat North rolls over at Chaitra Shukla Pratipada new moon (Sun in Mina). [S] pending ratification.
-    // Sourced from calendar-profiles.md §3.
-    const newYearDate = findNewMoonForRashi(gregYear, 11);
-    samvatYear = date >= newYearDate ? gregYear + 57 : gregYear + 56;
+    // The year begins on the day of Chaitra Shukla Pratipada at this place, not at the new moon.
+    samvatYear = vikramSamvatYear(civilDateForSunrise(date, utcOffsetHours), lat, lon, timezone);
     samvatName = SAMVAT_NAMES[(samvatYear - 1) % 60] ?? '';
   } else if (era === 'vikram_gujarat') {
     // Vikram Samvat Gujarat rolls over at Kartika Shukla Pratipada new moon (Sun in Tula). [S] pending ratification.

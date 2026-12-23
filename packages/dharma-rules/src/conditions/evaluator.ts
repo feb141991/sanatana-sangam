@@ -11,7 +11,7 @@ import {
 } from '../../../panchang-engine/src/index.js';
 import { getSunriseSunsetForCivilDate } from '../../../panchang-engine/src/core/astronomy.js';
 import { civilDateFromUtcFields } from '../../../panchang-engine/src/core/astronomy-adapter.js';
-import { getMoonRiseSet } from '../../../panchang-engine/src/core/moon-rise-set.js';
+import { findNextMoonrise, getMoonRiseSet } from '../../../panchang-engine/src/core/moon-rise-set.js';
 
 /**
  * `calculatePanchang`/`getLunarMonth` each run an astronomy bisection solver
@@ -65,7 +65,9 @@ import {
   KaranaPresenceCondition,
   HolikaDahanCondition,
   RakshaBandhanCondition,
+  BookDayCondition,
 } from './types.js';
+import { bookDayOn } from './book-days.js';
 
 
 export { CONDITION_EVALUATOR_VERSION };
@@ -225,6 +227,24 @@ function computePeriodWindow(
       start = sunset;
       end = new Date(sunset.getTime() + 72 * 60_000); // 3 ghatikas = 72 min
       break;
+    case 'sunset_vedha':
+      // Dharmasindhu's evening vedha: the instant 6 ghatis (144 minutes) before sunset. A tithi already
+      // running then holds the day ("purva-viddha"). Used with mode 'at'.
+      start = new Date(sunset.getTime() - 144 * 60_000);
+      end = start;
+      break;
+    case 'night_moonrise': {
+      // The moonrise of this day's night: after its sunset, before the next sunrise. 'moonrise' files a rise after
+      // midnight under the next civil date, which is wrong for a dark-fortnight Ashtami (moonrise near midnight).
+      const rise = findNextMoonrise(sunset, location.lat, location.lon);
+      if (!rise || rise.getTime() >= nextSunrise.getTime()) {
+        diagnostics.push('no_moonrise');
+        return null;
+      }
+      start = rise;
+      end = rise;
+      break;
+    }
     case 'sayahna':
       // Sayahna is the final fifth of the local daytime, ending at sunset.
       start = new Date(sunrise.getTime() + 4 * dayFifth);
@@ -934,6 +954,21 @@ export function evaluateCondition(
       reasons,
       diagnostics: window.diagnostics,
       astronomy: { nakshatraName: startPanchang.nakshatra },
+    };
+  }
+
+  if (condition.type === 'book_day') {
+    const { rule } = condition as BookDayCondition;
+    const day = bookDayOn(rule, civilDateStr, location);
+    return {
+      conditionType: condition.type,
+      satisfied: !!day,
+      reasons: [{
+        code: 'book_day_check',
+        text: day ? `${civilDateStr} is the day by the book rule '${rule.id}': ${day.note}.` : `${civilDateStr} is not a day of the book rule '${rule.id}'.`,
+        details: { rule: rule.id, note: day?.note ?? null, provisional: day?.provisional ?? false },
+      }],
+      diagnostics: day?.provisional ? ['book_day_provisional'] : [],
     };
   }
 

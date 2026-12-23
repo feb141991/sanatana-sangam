@@ -25,10 +25,13 @@ describe('exact Pitru conclusion publication approval',()=> {
     {verification_status:'not_checked'},{audit_status:'failed'},{source_provenance:{}},
     {source_refs:[]},{diagnostics:[]},{manual_date_override:'2026-10-10'},{manual_date_override:undefined},
     {final_date_source:'fallback'},
-  ])('does not override the deferred rule when %j changes',patch=> {
+  ])('is not the exact 2026 approval when %j changes',patch=> {
     const candidate={...row,...patch};
     expect(isApprovedPitruConclusion('mahalaya-amavasya',candidate)).toBe(false);
-    expect(filterWithheldJoinedRows([candidate])).toHaveLength(0);
+  });
+  // The rule has been computed from the books since 2026-12-15, so only the row's own publication status hides it.
+  it.each(['withheld_disputed','withheld_unresolved'])('keeps a %s stored row hidden',publication_status=> {
+    expect(filterWithheldJoinedRows([{...row,year:2027,publication_status}])).toHaveLength(0);
   });
   it('does not promote a different festival',()=>expect(isApprovedPitruConclusion('other',row)).toBe(false));
 });

@@ -1,16 +1,17 @@
 import { describe, expect, it } from 'vitest';
-import { calculateObservancesForYearCorrected, isPublishable } from '../engine';
+import { isPublishable } from '../engine';
 import { CANONICAL_RULES } from '../rules';
 import { EXTERNALLY_CURATED_SLUGS, allExternallyCuratedReadiness, UJJAIN_REFERENCE } from '../external-curation';
 
+const NOW_COMPUTED = [
+  'vat-savitri-amavasya', 'vat-savitri-purnima', 'nag-panchami', 'guru-purnima',
+  'gupt-navratri-ashadha-begins', 'gupt-navratri-magha-begins', 'jagannath-rath-yatra',
+];
+
 describe('externally curated annual observances', () => {
-  it('keeps the approved annual scope exact and reports card readiness', () => {
-    expect([...EXTERNALLY_CURATED_SLUGS]).toEqual([
-      'shani-jayanti', 'vat-savitri-amavasya', 'vat-savitri-purnima', 'nag-panchami',
-      'guru-purnima', 'vivah-panchami', 'gupt-navratri-ashadha-begins',
-      'gupt-navratri-magha-begins', 'jagannath-rath-yatra',
-    ]);
-    expect(allExternallyCuratedReadiness()).toHaveLength(9);
+  it('has nothing left to be entered by hand', () => {
+    expect([...EXTERNALLY_CURATED_SLUGS]).toEqual([]);
+    expect(allExternallyCuratedReadiness()).toEqual([]);
     expect(UJJAIN_REFERENCE).toMatchObject({
       calendar_profile: 'legacy-ujjain',
       variant_key: 'legacy-default',
@@ -18,18 +19,12 @@ describe('externally curated annual observances', () => {
     });
   });
 
-  it('does not publish a computed occurrence for an externally curated rule', () => {
-    for (const slug of EXTERNALLY_CURATED_SLUGS) {
+  it('computes the former hand-entered observances from a book day rule', () => {
+    for (const slug of NOW_COMPUTED) {
       const rule = CANONICAL_RULES.find((candidate) => candidate.slug === slug);
-      expect(rule, slug).toBeDefined();
-      expect(rule?.derivability).toBe('externally_curated');
-      expect(isPublishable(rule!)).toBe(false);
+      expect(rule?.book_rule, slug).toBeDefined();
+      expect(rule?.derivability, slug).toBeUndefined();
+      expect(isPublishable(rule!), slug).toBe(true);
     }
-    const computed = calculateObservancesForYearCorrected(2026, {
-      lat: UJJAIN_REFERENCE.computed_latitude,
-      lon: UJJAIN_REFERENCE.computed_longitude,
-      tz: UJJAIN_REFERENCE.computed_timezone,
-    });
-    expect(computed.some((row) => EXTERNALLY_CURATED_SLUGS.includes(row.slug as never))).toBe(false);
-  }, 120000);
+  });
 });
