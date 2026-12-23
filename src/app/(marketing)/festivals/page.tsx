@@ -1,42 +1,68 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import festivalRulesJson from '../../../../packages/dharma-rules/src/festivals/rules.json';
 import { MAJOR_FESTIVAL_SLUGS_FOR_SEO, TOP_DIASPORA_CITIES } from '@/lib/seo/festival-seo-pages';
-import { resolveFestivalSeoCity } from '@/lib/seo/festival-city-facts';
+import { getUpcomingFestivals } from '@/lib/seo/festival-city-facts';
+import { resolveFestivalName, resolveFestivalSeoCity } from '@/lib/seo/festival-routes';
+import { GUIDES_2027 } from '@/config/guides-2027';
+import { Guide2027Links } from '@/components/marketing/Guide2027Links';
 import { BreadcrumbJsonLd } from '@/components/seo/JsonLd';
 import { INDEXABLE_ROBOTS } from '@/lib/seo/robots-meta';
 
-interface RuleRecord {
-  slug: string;
-  display_name: string;
+export const revalidate = 86400;
+
+/** Each listed festival with its upcoming year; null when the published calendar cannot be read. */
+async function loadUpcoming() {
+  try {
+    return await getUpcomingFestivals(MAJOR_FESTIVAL_SLUGS_FOR_SEO);
+  } catch (error) {
+    // Name no year and no date rather than a wrong one (AGENTS.md section 18).
+    console.warn('Upcoming festival dates are unavailable for /festivals:', error);
+    return null;
+  }
 }
 
-const year = new Date().getFullYear();
+/** "2027", or "2026–2027" while some of this year's festivals are still to come. */
+function yearSpan(upcoming: Awaited<ReturnType<typeof loadUpcoming>>): string {
+  if (!upcoming) return '';
+  const years = [...new Set(Object.values(upcoming).map((festival) => festival.year))].sort();
+  return years.length > 1 ? `${years[0]}–${years[years.length - 1]}` : `${years[0]}`;
+}
 
-export const metadata: Metadata = {
-  title: `Hindu & Dharmic Festivals ${year} by City: Timings & Muhurta | Shoonaya`,
-  description: `Explore ${year} festival dates, local sunrise rules, and puja windows across 15 global cities including London, New York, Toronto, Sydney, Delhi, and Mumbai.`,
-  robots: INDEXABLE_ROBOTS,
-  openGraph: {
-    title: `Festivals ${year} by City | Shoonaya`,
-    description: `Localised ${year} festival timings and muhurta across 15 global cities.`,
-    url: 'https://www.shoonaya.com/festivals',
-    type: 'website',
-  },
-  alternates: {
-    canonical: 'https://www.shoonaya.com/festivals',
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const span = yearSpan(await loadUpcoming());
+  const years = span ? `${span} ` : '';
+  const title = `Hindu & Dharmic Festivals ${years}by City: Timings & Muhurta | Shoonaya`;
+  const description = `Upcoming ${years}festival dates, local sunrise rules, and puja windows across 15 global cities including London, New York, Toronto, Sydney, Delhi, and Mumbai.`;
+  return {
+    title,
+    description,
+    robots: INDEXABLE_ROBOTS,
+    openGraph: {
+      title: `Festivals ${years}by City | Shoonaya`,
+      description,
+      url: 'https://www.shoonaya.com/festivals',
+      type: 'website',
+    },
+    alternates: {
+      canonical: 'https://www.shoonaya.com/festivals',
+    },
+  };
+}
 
-export default function FestivalsCityDirectoryPage() {
-  const rules = festivalRulesJson as unknown as RuleRecord[];
-  const festivalItems = MAJOR_FESTIVAL_SLUGS_FOR_SEO.map((slug) => {
-    const rule = rules.find((r) => r.slug === slug);
-    return {
-      slug,
-      name: rule ? rule.display_name : slug.replace(/-/g, ' '),
-    };
-  });
+const formatCivilDate = (date: string) =>
+  new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })
+    .format(new Date(`${date}T00:00:00Z`));
+
+export default async function FestivalsCityDirectoryPage() {
+  const upcoming = await loadUpcoming();
+  const span = yearSpan(upcoming);
+  // Soonest first; festivals without a published date keep their order at the end.
+  const festivalItems = MAJOR_FESTIVAL_SLUGS_FOR_SEO.map((slug) => ({
+    slug,
+    name: resolveFestivalName(slug) ?? slug.replace(/-/g, ' '),
+    year: upcoming?.[slug]?.year,
+    date: upcoming?.[slug]?.date ?? null,
+  })).sort((a, b) => (a.date ?? '9999').localeCompare(b.date ?? '9999'));
 
   return (
     <div className="min-h-screen bg-[#0d0905] text-[#f7f2ea] px-4 py-10 max-w-5xl mx-auto">
@@ -49,7 +75,7 @@ export default function FestivalsCityDirectoryPage() {
 
       <header className="mb-8 border-b border-[#c5a059]/20 pb-6">
         <h1 className="text-2xl sm:text-3xl font-serif font-bold text-[#c5a059]">
-          Festivals {year} by City: Local Timings &amp; Muhurta
+          Festivals {span} by City: Local Timings &amp; Muhurta
         </h1>
         <p className="mt-2 text-sm sm:text-base text-[#f7f2ea]/80 max-w-3xl">
           Festival dates and puja windows depend on your local sunrise, sunset, and prevailing
@@ -66,14 +92,21 @@ export default function FestivalsCityDirectoryPage() {
             className="block rounded-xl border border-[#c5a059]/25 bg-[#16100a] p-4 hover:border-[#c5a059]/60 transition-colors"
           >
             <h2 className="font-serif text-base font-semibold text-[#f7f2ea]">
-              {fest.name} {year}
+              {fest.name} {fest.year}
             </h2>
+            {fest.date && (
+              <p className="mt-1 text-sm text-[#f7f2ea]/80">{formatCivilDate(fest.date)} (Ujjain)</p>
+            )}
             <p className="mt-1 text-xs text-[#c5a059]">
               View timings across {TOP_DIASPORA_CITIES.length} cities →
             </p>
           </Link>
         ))}
       </section>
+
+      <div className="mb-10">
+        <Guide2027Links guides={GUIDES_2027} />
+      </div>
 
       <section className="rounded-2xl border border-[#c5a059]/20 bg-[#16100a] p-5">
         <h2 className="text-lg font-serif font-semibold text-[#c5a059] mb-3">

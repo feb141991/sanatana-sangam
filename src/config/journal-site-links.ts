@@ -107,6 +107,25 @@ const ESSAY_SITE_TARGETS: Record<string, EssaySiteTargets> = {
   "rahu-kaal-and-choghadiya-astronomy-and-muhurta-science": { pages: [PANCHANG] },
   "the-sacred-science-of-brahma-muhurta-astronomy-and-awakening": { pages: [PANCHANG] },
   "sandhyavandanam-cosmic-science-of-trisandhya-and-solar-meditation": { pages: [PANCHANG] },
+  "2027-hindu-sikh-jain-festival-calendar-verified-dates": {
+    festivals: ["holi", "ganesh-chaturthi", "karva-chauth", "guru-purnima"],
+    pages: [PANCHANG],
+  },
+  "diwali-2027-dates-dhanteras-lakshmi-puja-bhai-dooj": { festivals: ["diwali", "dhanteras", "bandhi-chhor-divas"] },
+  "ekadashi-dates-2027-complete-calendar-and-parana": { festivals: ["nirjala-ekadashi"], vrats: ["ekadashi"] },
+  "purnima-and-amavasya-dates-2027-lunar-calendar": { vrats: ["purnima", "amavasya"] },
+  "pradosh-vrat-dates-2027-shani-and-som-pradosham": { vrats: ["pradosh"] },
+  "navratri-2027-dates-chaitra-and-sharad-sadhana": { festivals: ["navratri-begins", "chaitra-navratri-begins"] },
+  "maha-shivaratri-2027-date-nishita-kaal-kumbh-snan": { festivals: ["maha-shivaratri"], vrats: ["shivaratri"] },
+  "chaturmasya-2027-devshayani-to-devutthana-guide": { vrats: ["ekadashi"] },
+  "sikh-gurpurab-and-khalsa-calendar-2027": {
+    festivals: ["guru-nanak-gurpurab", "baisakhi", "bandhi-chhor-divas"],
+    pages: [SIKH_TRADITION],
+  },
+  "jain-sacred-calendar-2027-mahavir-jayanti-paryushana": {
+    festivals: ["mahavir-jayanti"],
+    pages: [JAIN_TRADITION],
+  },
   "kumbh-2027-haridwar-nashik-official-dates": {
     pages: [{ label: "Kumbh 2027 countdown and bathing days", href: "/kumbh-2027" }],
   },

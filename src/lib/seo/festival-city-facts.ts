@@ -1,4 +1,5 @@
-import { EMBED_POPULAR_CITIES, type EmbedCityPreset } from '@/lib/embed/cities';
+import type { EmbedCityPreset } from '@/lib/embed/cities';
+import { resolveFestivalSeoCity } from '@/lib/seo/festival-routes';
 import { calculatePanchang, REFERENCE_LOCATION_UJJAIN } from '@/lib/panchang';
 import { unstable_cache } from 'next/cache';
 import { createClient } from '@supabase/supabase-js';
@@ -8,6 +9,8 @@ import {
   filterEligibleMarketingObservances,
   type ObservanceJoinedRow,
 } from '@/lib/marketing/sources/published-observance';
+
+export { resolveFestivalSeoCity };
 
 export interface FestivalCityFacts {
   city: EmbedCityPreset;
@@ -24,17 +27,6 @@ export const FESTIVAL_DATE_LOCATION = {
   lon: REFERENCE_LOCATION_UJJAIN.lon,
   tz: REFERENCE_LOCATION_UJJAIN.tz,
 } as const;
-
-function normalizeCitySlug(value: string): string {
-  return decodeURIComponent(value).trim().toLowerCase().replace(/\s+/g, '-');
-}
-
-/** Resolve only curated city presets; never silently substitute Ujjain. */
-export function resolveFestivalSeoCity(value: string): EmbedCityPreset | null {
-  const slug = normalizeCitySlug(value);
-  if (slug === 'delhi') return EMBED_POPULAR_CITIES['new-delhi'];
-  return EMBED_POPULAR_CITIES[slug] ?? null;
-}
 
 /** The instant of 12:00 in the city, so "at local noon" means the city's noon and not 12:00 UTC. */
 export function localCivilNoon(date: string, timeZone: string): Date {
@@ -80,6 +72,17 @@ function definitionSlug(row: ObservanceJoinedRow): string | undefined {
   return def?.slug;
 }
 
+const effectiveDate = (row: PublishedOccurrenceRow) => row.manual_date_override ?? row.date;
+
+/** The rows that may speak for this festival: publishable, and on the Ujjain reference set. */
+function referenceRows(rows: readonly PublishedOccurrenceRow[], festivalSlug: string): PublishedOccurrenceRow[] {
+  return (filterEligibleMarketingObservances([...rows]) as PublishedOccurrenceRow[]).filter((row) =>
+    definitionSlug(row) === festivalSlug
+    && row.calendar_profile === PUBLISHED_REFERENCE_PROFILE
+    && PUBLISHED_REFERENCE_TIMEZONES.has(row.computed_timezone ?? '')
+    && isAtReferencePoint(row));
+}
+
 /**
  * The date Shoonaya has published for this festival on the Ujjain reference set, or null.
  *
@@ -93,13 +96,7 @@ export function selectPublishedFestivalDate(
   festivalSlug: string,
   year: number,
 ): string | null {
-  const candidates = (filterEligibleMarketingObservances([...rows]) as PublishedOccurrenceRow[]).filter((row) =>
-    definitionSlug(row) === festivalSlug
-    && row.calendar_profile === PUBLISHED_REFERENCE_PROFILE
-    && PUBLISHED_REFERENCE_TIMEZONES.has(row.computed_timezone ?? '')
-    && isAtReferencePoint(row));
-  const effectiveDate = (row: PublishedOccurrenceRow) => row.manual_date_override ?? row.date;
-  const inYear = candidates.filter((row) => effectiveDate(row)?.startsWith(`${year}-`));
+  const inYear = referenceRows(rows, festivalSlug).filter((row) => effectiveDate(row)?.startsWith(`${year}-`));
   const primary = inYear.filter((row) => row.is_primary_variant === true);
   const dates = new Set((primary.length ? primary : inYear).map(effectiveDate));
   return dates.size === 1 ? [...dates][0] : null;
@@ -129,7 +126,10 @@ const PUBLISHED_OCCURRENCE_COLUMNS = [
   'diagnostics',
 ].join(',');
 
-export async function fetchPublishedFestivalDate(festivalSlug: string, year: number): Promise<string | null> {
+const PAGE_SIZE = 1000;
+
+/** Published reference rows for these festivals between two civil dates, read in full. */
+async function fetchReferenceRows(slugs: readonly string[], from: string, to: string): Promise<PublishedOccurrenceRow[]> {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
   if (!url || !anonKey) throw new Error('Supabase is not configured for festival city pages.');
@@ -139,36 +139,107 @@ export async function fetchPublishedFestivalDate(festivalSlug: string, year: num
 
   // Two-step lookup avoids PostgREST INNER JOIN LATERAL scanning observance_occurrences
   // before filtering definition slug, allowing exact equality-first index narrowing.
-  const { data: defRow, error: defError } = await supabase
+  const { data: definitions, error: defError } = await supabase
     .from('observance_definitions')
     .select('id, slug, tradition, verification_type')
-    .eq('slug', festivalSlug)
-    .maybeSingle();
-  if (defError) throw new Error('Published festival dates are unavailable.');
-  if (!defRow) return null;
-
-  const { data, error } = await supabase
-    .from('observance_occurrences')
-    .select(PUBLISHED_OCCURRENCE_COLUMNS)
-    .eq('definition_id', defRow.id)
-    .eq('publication_status', 'published')
-    .eq('calendar_profile', PUBLISHED_REFERENCE_PROFILE)
-    .gte('computed_latitude', FESTIVAL_DATE_LOCATION.lat - COORDINATE_TOLERANCE)
-    .lte('computed_latitude', FESTIVAL_DATE_LOCATION.lat + COORDINATE_TOLERANCE)
-    .gte('computed_longitude', FESTIVAL_DATE_LOCATION.lon - COORDINATE_TOLERANCE)
-    .lte('computed_longitude', FESTIVAL_DATE_LOCATION.lon + COORDINATE_TOLERANCE)
-    .gte('date', `${year - 1}-12-01`)
-    .lte('date', `${year + 1}-01-31`)
-    .limit(500);
+    .in('slug', [...slugs]);
   // A failed read is not "no published date" (AGENTS.md section 18): throw, so nothing is cached.
-  if (error) throw new Error('Published festival dates are unavailable.');
+  if (defError) throw new Error('Published festival dates are unavailable.');
+  const byId = new Map((definitions ?? []).map((definition) => [definition.id, definition]));
+  if (byId.size === 0) return [];
 
-  const joinedRows = ((data ?? []) as unknown as Array<Record<string, unknown>>).map((row) => ({
-    ...row,
-    observance_definitions: defRow,
-  })) as unknown as PublishedOccurrenceRow[];
+  const rows: PublishedOccurrenceRow[] = [];
+  for (let start = 0; ; start += PAGE_SIZE) {
+    const { data, error } = await supabase
+      .from('observance_occurrences')
+      .select(`definition_id,${PUBLISHED_OCCURRENCE_COLUMNS}`)
+      .in('definition_id', [...byId.keys()])
+      .eq('publication_status', 'published')
+      .eq('calendar_profile', PUBLISHED_REFERENCE_PROFILE)
+      .gte('computed_latitude', FESTIVAL_DATE_LOCATION.lat - COORDINATE_TOLERANCE)
+      .lte('computed_latitude', FESTIVAL_DATE_LOCATION.lat + COORDINATE_TOLERANCE)
+      .gte('computed_longitude', FESTIVAL_DATE_LOCATION.lon - COORDINATE_TOLERANCE)
+      .lte('computed_longitude', FESTIVAL_DATE_LOCATION.lon + COORDINATE_TOLERANCE)
+      .gte('date', from)
+      .lte('date', to)
+      .order('date', { ascending: true })
+      .order('id', { ascending: true })
+      .range(start, start + PAGE_SIZE - 1);
+    if (error) throw new Error('Published festival dates are unavailable.');
 
-  return selectPublishedFestivalDate(joinedRows, festivalSlug, year);
+    const page = (data ?? []) as unknown as Array<Record<string, unknown> & { definition_id: string }>;
+    rows.push(...page.map((row) => ({
+      ...row,
+      observance_definitions: byId.get(row.definition_id),
+    }) as unknown as PublishedOccurrenceRow));
+    if (page.length < PAGE_SIZE) return rows;
+  }
+}
+
+export async function fetchPublishedFestivalDate(festivalSlug: string, year: number): Promise<string | null> {
+  const rows = await fetchReferenceRows([festivalSlug], `${year - 1}-12-01`, `${year + 1}-01-31`);
+  return selectPublishedFestivalDate(rows, festivalSlug, year);
+}
+
+/**
+ * The shortest gap between two yearly occurrences of one festival: a lunar year is 353 to 355 days and a
+ * year with a leap month is longer. So if next year's date is closer than this, this year's has passed.
+ */
+const SHORTEST_FESTIVAL_YEAR_DAYS = 353;
+
+export interface UpcomingFestival {
+  year: number;
+  /** Null when no date is published for that year. */
+  date: string | null;
+}
+
+/**
+ * The year a festival page should be about on `today` (a civil date at the reference point): this year
+ * until the festival has passed, then next year. It only picks among published dates and never derives
+ * one, so a year with nothing published is shown as such.
+ */
+export function selectUpcomingFestival(
+  rows: readonly PublishedOccurrenceRow[],
+  festivalSlug: string,
+  today: string,
+): UpcomingFestival {
+  const year = Number(today.slice(0, 4));
+  const current = selectPublishedFestivalDate(rows, festivalSlug, year);
+  const next = selectPublishedFestivalDate(rows, festivalSlug, year + 1);
+  if (current && current >= today) return { year, date: current };
+  if (current) return { year: year + 1, date: next };
+
+  // No single date for this year: move on only with evidence that it is over.
+  const daysToNext = next ? (Date.parse(next) - Date.parse(today)) / 86_400_000 : null;
+  const thisYear = referenceRows(rows, festivalSlug)
+    .map(effectiveDate)
+    .filter((date): date is string => !!date?.startsWith(`${year}-`));
+  const over = (daysToNext !== null && daysToNext < SHORTEST_FESTIVAL_YEAR_DAYS)
+    || (thisYear.length > 0 && thisYear.every((date) => date < today));
+  return over ? { year: year + 1, date: next } : { year, date: null };
+}
+
+/** The upcoming year and published date of each festival, as of `today` at the reference point. */
+export async function fetchUpcomingFestivals(
+  festivalSlugs: readonly string[],
+  today: string,
+): Promise<Record<string, UpcomingFestival>> {
+  const year = Number(today.slice(0, 4));
+  const rows = await fetchReferenceRows(festivalSlugs, `${year - 1}-12-01`, `${year + 2}-01-31`);
+  return Object.fromEntries(festivalSlugs.map((slug) => [slug, selectUpcomingFestival(rows, slug, today)]));
+}
+
+const getCachedUpcomingFestivals = unstable_cache(
+  async (slugList: string, today: string) => fetchUpcomingFestivals(slugList.split(','), today),
+  ['upcoming-festivals-v1'],
+  { revalidate: 86_400 },
+);
+
+export async function getUpcomingFestivals(
+  festivalSlugs: readonly string[],
+  now = new Date(),
+): Promise<Record<string, UpcomingFestival>> {
+  return getCachedUpcomingFestivals(festivalSlugs.join(','), currentCivilDate(FESTIVAL_DATE_LOCATION.tz, now));
 }
 
 export const getCachedPublishedFestivalDate = unstable_cache(
