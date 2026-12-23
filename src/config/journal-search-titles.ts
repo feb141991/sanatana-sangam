@@ -33,7 +33,6 @@ export const JOURNAL_SEARCH_TITLES: Readonly<Record<string, string>> = {
   "the-sacred-science-of-brahma-muhurta-astronomy-and-awakening": "Brahma Muhurta: Astronomy, Shastra and Waking Early",
   "the-complete-ekadashi-parana-guide-shastric-rules-and-timing": "Ekadashi Parana Guide: Rules, Timing & Time Zones",
   "karwa-chauth-moonrise-astronomy-and-global-cities": "Karwa Chauth Moonrise Around the World",
-  "makar-sankranti-astronomy-punya-kaal-and-uttarayana": "Makar Sankranti: Punya Kaal vs Civil Midnight",
   "maha-shivratri-nishita-kaal-and-four-pahar-puja": "Maha Shivratri: Nishita Kaal & the Four Pahars",
   "pradosh-vrat-twilight-window-and-shani-pradosham": "Pradosh Vrat: The Sacred Twilight Window",
   "rahu-kaal-and-choghadiya-astronomy-and-muhurta-science": "Rahu Kaal & Choghadiya: How Muhurtas Are Calculated",
