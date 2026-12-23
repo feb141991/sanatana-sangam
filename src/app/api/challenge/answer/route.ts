@@ -1,3 +1,4 @@
+import { SUPABASE_CRON_TIMEOUT_MS } from '@/lib/supabase-timeouts';
 import { NextRequest, NextResponse } from 'next/server';
 import { createServerSupabaseClient } from '@/lib/supabase-server';
 import { createAdminClient } from '@/lib/supabase-admin';
@@ -169,7 +170,7 @@ export async function POST(req: NextRequest) {
         await award(`monthly_challenge_complete_${pack.challenge_id}`, 50);
 
         // Award the "monthly_challenge_complete" badge
-        const { error: badgeError } = await (createAdminClient() as any).rpc('award_badge_if_earned', {
+        const { error: badgeError } = await (createAdminClient({ timeoutMs: SUPABASE_CRON_TIMEOUT_MS }) as any).rpc('award_badge_if_earned', {
           p_user_id: user.id,
           p_badge_slug: 'monthly_challenge_complete',
           p_context: { challenge_id: pack.challenge_id }

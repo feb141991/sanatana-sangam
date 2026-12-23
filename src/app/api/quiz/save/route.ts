@@ -1,3 +1,4 @@
+import { SUPABASE_CRON_TIMEOUT_MS } from '@/lib/supabase-timeouts';
 import { NextRequest, NextResponse } from 'next/server';
 import { getApiAuthFailureResponse, getApiUser } from '@/lib/api-auth';
 import { assertNotBanned } from '@/lib/api-guards';
@@ -111,7 +112,7 @@ export async function POST(req: NextRequest) {
 
     try {
       // Rewards are server-only: the person's own client cannot write them. The id comes from the verified session.
-      const rewards = createAdminClient() as any;
+      const rewards = createAdminClient({ timeoutMs: SUPABASE_CRON_TIMEOUT_MS }) as any;
       const { error: karmaError } = await rewards.rpc('increment_karma', { p_user_id: user.id, p_amount: totalKarma });
       if (karmaError) throw karmaError;
       // Record in karma ledger — fire and forget, non-blocking

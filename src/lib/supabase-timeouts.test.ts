@@ -194,7 +194,7 @@ describe('call sites that must carry a limit', () => {
     'src/app/api/native/festival-quiz/answer/route.ts',
   ];
   // Scheduled jobs: a longer limit. 60 s routes get CRON; routes that may run one long RPC get BATCH.
-  const CRON_FILES = ['src/app/api/cron/email-outbox/route.ts', 'src/app/api/cron/personalise/route.ts'];
+  const CRON_FILES = ['src/app/api/cron/personalise/route.ts'];
   const BATCH_FILES = [
     'src/app/api/cron/sync-live-darshans/route.ts',
     'src/app/api/cron/check-live-darshans/route.ts',
@@ -220,6 +220,13 @@ describe('call sites that must carry a limit', () => {
     const calls = callsIn(file);
     expect(calls.length).toBeGreaterThan(0);
     for (const args of calls) expect(args).toContain('timeoutMs: SUPABASE_CRON_TIMEOUT_MS');
+  });
+
+  // Set on the live site on 2026-12-12, after this file was first written: the outage alert has to fire well inside the route's 60 s.
+  it('email-outbox gives up after the 8 second health limit, so its outage alert can still be sent', () => {
+    const calls = callsIn('src/app/api/cron/email-outbox/route.ts');
+    expect(calls.length).toBeGreaterThan(0);
+    for (const args of calls) expect(args).toContain('timeoutMs: DEFAULT_SUPABASE_HEALTH_TIMEOUT_MS');
   });
 
   it.each(BATCH_FILES)('%s bounds every admin client with the batch limit', (file) => {

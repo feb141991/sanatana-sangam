@@ -1,3 +1,4 @@
+import { SUPABASE_CRON_TIMEOUT_MS } from '@/lib/supabase-timeouts';
 import { NextRequest, NextResponse } from 'next/server';
 import { getApiAuthFailureResponse, getApiUser } from '@/lib/api-auth';
 import { createAdminClient } from '@/lib/supabase-admin';
@@ -181,7 +182,7 @@ export async function POST(req: NextRequest) {
     }
 
     // Call RPCs to award karma and seva. Server-only: the person's own client cannot call them.
-    const rewards = createAdminClient() as any;
+    const rewards = createAdminClient({ timeoutMs: SUPABASE_CRON_TIMEOUT_MS }) as any;
     const { error: karmaError } = await rewards.rpc('increment_karma', { p_user_id: userId, p_amount: 30 });
     if (karmaError) {
       console.error('Failed to award karma for perfect day:', karmaError);

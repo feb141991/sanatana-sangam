@@ -1,3 +1,4 @@
+import { SUPABASE_INTERACTIVE_TIMEOUT_MS } from '@/lib/supabase-timeouts';
 import { randomUUID } from 'node:crypto';
 import { NextRequest, NextResponse } from 'next/server';
 
@@ -65,7 +66,7 @@ export async function GET(request: NextRequest) {
 
   let admin: ReturnType<typeof createServiceRoleSupabaseClient>;
   try {
-    admin = createServiceRoleSupabaseClient();
+    admin = createServiceRoleSupabaseClient({ timeoutMs: SUPABASE_INTERACTIVE_TIMEOUT_MS });
   } catch {
     return failure(null, request, 'admin_client', startedAt);
   }
@@ -116,7 +117,7 @@ export async function POST(request: NextRequest) {
 
   let admin: ReturnType<typeof createServiceRoleSupabaseClient>;
   try {
-    admin = createServiceRoleSupabaseClient();
+    admin = createServiceRoleSupabaseClient({ timeoutMs: SUPABASE_INTERACTIVE_TIMEOUT_MS });
   } catch {
     return failure(null, request, 'admin_client', startedAt);
   }

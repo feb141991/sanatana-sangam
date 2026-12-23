@@ -1,3 +1,4 @@
+import { SUPABASE_CRON_TIMEOUT_MS } from '@/lib/supabase-timeouts';
 import { createAdminClient } from '@/lib/supabase-admin';
 
 // `award_karma` is callable by the service role only; calling it with the person's own client is refused by the database.
@@ -17,7 +18,7 @@ type AwardOnce = {
 
 /** Returns the karma awarded: 0 when it was already paid. Throws when the database cannot be asked. */
 export async function awardKarmaOnce(award: AwardOnce): Promise<number> {
-  const admin = createAdminClient() as any;
+  const admin = createAdminClient({ timeoutMs: SUPABASE_CRON_TIMEOUT_MS }) as any;
 
   let earlier = admin.from('karma_ledger').select('id').eq('user_id', award.userId).eq('reason', award.reason);
   if (award.eventId) earlier = earlier.eq('metadata->>event_id', award.eventId);

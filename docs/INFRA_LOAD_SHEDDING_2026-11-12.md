@@ -186,3 +186,13 @@ group by 1 order by max_ms desc;
 
 * **Not done, by decision:** a `monitoring_events` purge (section 8). **Not done, not requested:** the Native client, the compute upgrade, a `service_role` statement timeout (wait for duration data).
 * **Not verified:** production, a live deploy, a 5xx run's Slack path (no webhook was configured; the absence of a second row is the evidence), and the Android or iOS apps.
+
+## 10. Brought up to date (2026-12-23)
+
+The seven commits were replayed on the current site. **Not pushed or deployed.** What differs from the sections above:
+
+* The live site had since gained its own 8 second bound on the e-mail job, admin stats and the telemetry audit (2026-12-12). Those three keep
+  8 seconds, now through `supabaseGlobalOptions`, so a timed-out read is not retried. Section 3's 55 seconds no longer applies to `email-outbox`.
+* Twelve places added to the site after the work was written had no bound. Routes that hand out, spend or record points, and the shared
+  consent library, have 55 seconds; the two app-facing routes (audio manifest, e-mail preferences) have 10.
+* Section 9's run in a real Next server was not repeated.
