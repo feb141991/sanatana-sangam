@@ -32,7 +32,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const span = yearSpan(await loadUpcoming());
   const years = span ? `${span} ` : '';
   const title = `Hindu & Dharmic Festivals ${years}by City: Timings & Muhurta | Shoonaya`;
-  const description = `Upcoming ${years}festival dates, local sunrise rules, and puja windows across 15 global cities including London, New York, Toronto, Sydney, Delhi, and Mumbai.`;
+  const description = `Upcoming ${years}festival dates, local sunrise rules, and puja windows across ${TOP_DIASPORA_CITIES.length} cities including London, New York, Toronto, Sydney, Delhi, and Mumbai.`;
   return {
     title,
     description,
@@ -65,7 +65,7 @@ export default async function FestivalsCityDirectoryPage() {
   })).sort((a, b) => (a.date ?? '9999').localeCompare(b.date ?? '9999'));
 
   return (
-    <div className="min-h-screen bg-[#0d0905] text-[#f7f2ea] px-4 py-10 max-w-5xl mx-auto">
+    <div className="min-h-screen bg-[#0d0905] text-[#f7f2ea] px-4 pt-28 pb-10 max-w-5xl mx-auto">
       <BreadcrumbJsonLd
         items={[
           { name: 'Home', url: 'https://www.shoonaya.com' },
@@ -79,8 +79,8 @@ export default async function FestivalsCityDirectoryPage() {
         </h1>
         <p className="mt-2 text-sm sm:text-base text-[#f7f2ea]/80 max-w-3xl">
           Festival dates and puja windows depend on your local sunrise, sunset, and prevailing
-          lunar tithi. Choose a festival below to view city-specific timings across 15 diaspora and
-          Indian metros.
+          lunar tithi. Choose a festival below to view city-specific timings across{' '}
+          {TOP_DIASPORA_CITIES.length} cities in India and abroad.
         </p>
       </header>
 

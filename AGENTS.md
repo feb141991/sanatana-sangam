@@ -575,6 +575,20 @@ Rules:
 - Origin of those two: found 2026-12-13, fixed and not released, redone 2026-12-23. Passed festivals were titled 2026 and `/festivals/<anything>/<city>` rendered an indexable page. Guards: `upcoming-festival.test.ts`, `festival-routes.test.ts`, `middleware.test.ts`.
 - Origin: an SEO audit of 2026-11-26 found "Masa: Kartika" on the Gita Jayanti city pages. All 300 city pages, `/panchang/today` and the embed printed `masaName`; every page carried four FAQ entries and an App Store link that returns 404; 14 of 16 FAQ answers were missing from the HTML; 780 of 792 sitemap entries had one shared build-time date. Guards, each proven red with its fix reverted: `lunar-month-label.test.ts`, `festival-city-facts.test.ts`, `public-page-seo.test.ts`. Not closed: city pages still compute their own festival dates (founder decision), and Native's Panchang screen still shows `masaName`.
 
+## A Cached Answer Belongs to the Release That Made It (2026-12-23)
+
+- Next's data cache outlives a deployment. A cache of anything the code decides (published dates, eligibility gates)
+  has the release in its key (`serverReleaseIdentity().sha`) and carries `PUBLIC_CALENDAR_TAG`, so every write that
+  calls `invalidatePublicCalendarSnapshot()` clears it. The homepage snapshot keeps its last good copy across releases
+  on purpose, so that a stalled database cannot empty the preview.
+- The public navigation bar is fixed and 80px tall: a page under it starts its own content below that.
+- Origin: after the 2026-12-23 release made Guru Purnima publishable, `/festivals` showed 18 Jul 2027 while
+  `/festivals/guru-purnima` still said 2026 with no date, from an answer cached under the previous release, which had
+  withheld it. The gate was right both times and was not changed. The same day, headings were found under the bar on the
+  three festival page types and `/kumbh-2027`, and `/festivals` said 15 metros beside 69 cities. Guards:
+  `festival-cache.test.ts`, `marketing-page-layout.test.ts`. A release with no database answering now has no earlier
+  copy of a festival date to fall back on, as already happens each day at midnight IST.
+
 ## Privileged Profile Fields and Family Membership Are Written by the Server Only (2026-12-07)
 
 - `profiles.is_admin`, `is_banned`, `ban_reason`, `is_pro` and `kul_id` are changed only by the service role or a SECURITY DEFINER function. The trigger `guard_profile_privileged_fields` refuses a change or a privileged insert from `authenticated` and `anon`. A new column that grants access, a status or an entitlement joins that trigger and its probes in the same migration.
