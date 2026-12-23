@@ -36,8 +36,15 @@ describe('festival story coverage and claim boundaries', () => {
   });
 
   it('requires story citation structure without claiming that structure proves authenticity', () => {
-    // Lohri's verse was withdrawn on 2026-12-22: not in Gurbani as written. This list may only shrink.
-    expect(FESTIVAL_STORIES.filter((story) => !story.shloka).map((story) => story.slug)).toEqual(['Lohri']);
+    // Stories with no verse. Lohri's was withdrawn on 2026-12-22 (not in Gurbani as written), and the Ekadashi verses
+    // the same day (not found in the chapter credited). This list may only shrink.
+    expect(FESTIVAL_STORIES.filter((story) => !story.shloka).map((story) => story.slug)).toEqual([
+      'Lohri', 'Vaikunta Ekadashi', 'Nirjala Ekadashi', 'Parivartini Ekadashi', 'Amalaki Ekadashi', 'Yogini Ekadashi',
+      'Utpanna Ekadashi', 'Saphala Ekadashi', 'Pausha Putrada Ekadashi', 'Jaya Ekadashi', 'Vijaya Ekadashi',
+      'Papmochani Ekadashi', 'Kamada Ekadashi', 'Varuthini Ekadashi', 'Mohini Ekadashi', 'Apara Ekadashi',
+      'Kamika Ekadashi', 'Shravana Putrada Ekadashi', 'Aja Ekadashi', 'Indira Ekadashi', 'Papankusha Ekadashi',
+      'Rama Ekadashi',
+    ]);
     for (const story of FESTIVAL_STORIES) {
       if (!story.shloka) continue;
       expect(story.shloka.text.trim().length, story.slug).toBeGreaterThan(0);
@@ -53,6 +60,8 @@ describe('festival story coverage and claim boundaries', () => {
       .map((story) => `${story.slug}: ${story.shloka!.source}`)
       .sort();
     expect(credited).toEqual([
+      // Read in the copy the card links to (docs/content-reviews/story-credit-check-2026-12-22.md, row 78).
+      'Devshayani Ekadashi: Padma Purāṇa, Uttara Khaṇḍa 64.15',
       'Devutthana Ekadashi: Śrī Veṅkaṭeśa Suprabhātam 2',
       'Ekadashi: Agni Purāṇa 187.2',
       'Shattila Ekadashi: Padma Purāṇa, Uttara Khaṇḍa 42.21–22',

@@ -13,8 +13,8 @@ pandit's.
 | Only the card has a source | 41 | 11 |
 | Date taken from a printed calendar | 5 | 0 |
 | The day follows a book rule, page not noted | 29 | 16 |
-| A book page is recorded for the date | 108 | 24 |
-| All listed | 230 | 53 |
+| A book page is recorded for the date | 109 | 24 |
+| All listed | 231 | 53 |
 
 ## Searched for and not found in the books (13)
 
@@ -187,7 +187,7 @@ The calendar works the day out by a rule taken from the books; the rule does not
 | Yogini Ekadashi (Smarta) (`yogini-ekadashi`) | hindu | founder approved | Also matches: Rashtriya Panchang, Saka 1948 (2026-27 A.D.), Positional Astronomy Centre / India Meteorologica… |
 | Kartik Purnima (Jain) (`kartik-purnima-jain`) | jain | not recorded | Page not noted on the rule. |
 
-## A book page is recorded for the date (108)
+## A book page is recorded for the date (109)
 
 Recorded, not checked by a pandit.
 
@@ -248,6 +248,7 @@ Recorded, not checked by a pandit.
 | Mesha Sankranti (`mesha-sankranti`) | hindu | not recorded | Dharmasindhu: Sankranti punya kala |
 | Mithuna Sankranti (`mithuna-sankranti`) | hindu | not recorded | Dharmasindhu: Sankranti punya kala |
 | Mohini Ekadashi (`mohini-ekadashi`) | hindu | founder approved | Dharmasindhu, Ekadashi decision for householders (Smarta). Proposed reading, not checked by a pandit. |
+| Mokshada Ekadashi (`mokshada-ekadashi`) | hindu | not recorded | Dharmasindhu: Ekadashi decision for householders |
 | Nag Panchami (`nag-panchami`) | hindu | not recorded | Dharmasindhu: Shravana Shukla Panchami |
 | Navami Shraddha (`navami-shraddha`) | hindu | not recorded | Dharmasindhu: Mahalaya paksha, the aparahna rule |
 | Nirjala Ekadashi (`nirjala-ekadashi`) | hindu | founder approved | Dharmasindhu, Ekadashi decision for householders (Smarta). Proposed reading, not checked by a pandit. |
