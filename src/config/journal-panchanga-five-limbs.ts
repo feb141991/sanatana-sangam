@@ -48,8 +48,8 @@ export const panchangaFiveLimbsEssay: JournalEssay = {
         "Because the Moon travels faster along an elliptical orbit, Tithis, Nakshatras, Yogas, and Karanas vary in length and change at any hour of day or night. Traditional calendars therefore note both the limb prevailing at local sunrise (Udaya) and the exact timestamp when it transitions.",
       ],
       quote: {
-        text: "Time is of two kinds; the first destroys all animate and inanimate things, the second is that which can be known. This latter kind of time is also of two kinds; the one is called Murta (measurable) and the other is Amurta (immeasurable).",
-        source: "Surya Siddhanta, Chapter 1, Verses 10–11 (trans. Ebenezer Burgess)",
+        text: "Time is the destroyer of the worlds; another Time has for its nature to bring to pass. This latter, according as it is gross or minute, is called by two names, real (murta) and unreal (amurta).",
+        source: "Surya Siddhanta, Chapter 1, Verse 10 (trans. Ebenezer Burgess)",
         context: "Opening distinction between eternal and measurable astronomical time",
       },
     },

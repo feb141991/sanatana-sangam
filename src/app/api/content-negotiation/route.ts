@@ -563,7 +563,7 @@ export async function GET(req: NextRequest) {
         `Canonical URL: ${BASE_URL}/journal/${essay.slug}`,
         `Tradition: ${essay.tradition} | Author: ${essay.author} (${essay.authorRole}) | Published: ${essay.publishedDate}`,
         ...(essay.editorialReview
-          ? [`Reviewed by: ${essay.editorialReview.reviewerName} (Sources verified: ${essay.editorialReview.sourcesVerified ? "yes" : "no"})`]
+          ? [`Reviewed by: ${essay.editorialReview.reviewerName}`]
           : []),
         "",
         "## Essential Contemplations",

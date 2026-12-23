@@ -15,7 +15,7 @@ export const sandhyavandanamEssay: JournalEssay = {
   },
   slug: "sandhyavandanam-cosmic-science-of-trisandhya-and-solar-meditation",
   title: "Sandhyavandanam: The Cosmic Science of Trisandhya & Solar Meditation",
-  subtitle: "Why the Three Daily Junctions of Light (Dawn, Noon, Dusk) Are the Master Key to Mental Stillness, Gayatri Japa, and Autonomic Equilibrium.",
+  subtitle: "Why the Three Daily Junctions of Light (Dawn, Noon, Dusk) Are Kept with Water, Breath, and Gayatri Japa.",
   tradition: "Sanatan Dharma",
   traditionColor: "text-[var(--brand-primary-strong)] border-[var(--brand-primary)]/30 bg-[var(--brand-primary-soft)]",
   readTime: "12 min read",
@@ -24,12 +24,12 @@ export const sandhyavandanamEssay: JournalEssay = {
   authorBio: "Written and edited by the Shoonaya team from the sources listed with this essay. It is not the work of a single named scholar.",
   publishedDate: "November 2026",
   emblem: "/relics/shankha-conch.png",
-  excerpt: "Why is Sandhyavandanam called the mother of all Vedic duties? We explore the astronomy of the three junctions (Trisandhya), the Gayatri sequence, and the 15-minute nervous system reset.",
+  excerpt: "Why do the texts place Sandhyavandanam before every other daily rite? We explore the astronomy of the three junctions (Trisandhya), the Gayatri sequence, and the fifteen minutes that hold a day together.",
   keyTakeaways: [
-    "The Primary Vedic Injunction (Nitya Karma): In classical Dharmashastra, Sandhyavandanam is not an optional spiritual bonus; it is the non-negotiable daily foundation. Neglecting it forfeits the authority to perform all other rituals, while its daily practice grants long life, sharp intellect, and spiritual radiance (Brahma Tejas).",
+    "The Primary Vedic Injunction (Nitya Karma): In classical Dharmashastra, Sandhyavandanam is not an optional spiritual bonus; it is the non-negotiable daily foundation. The Garuda Purana (1.50.21–22) says that one who neglects it is unfit for every other rite, and Manu Smriti (4.94) says that the rishis gained long life, wisdom, fame and spiritual radiance through long Sandhya worship.",
     "The Trisandhya Windows: The practice is anchored to the three astronomical transitions (Sandhis) of the solar day: Pratah Sandhya (commenced before sunrise while stars still twinkle), Madhyahna Sandhya (at exact solar noon zenith), and Sayam Sandhya (commenced before sunset and concluded as stars emerge).",
-    "The Fivefold Liturgical Architecture: The practice harmonizes five physiological and spiritual actions: Achamana (ritual sipping of water), Pranayama (rhythmic balance of Ida and Pingala channels), Marjana (sensory lustration), Surya Arghya (solar tribute), and Gayatri Japa (silent contemplation of the supreme light).",
-    "The Science of Manasika Gayatri: The highest tier of Gayatri chanting is silent, mental repetition (Manasika), where acoustic vibration resolves into subtle electromagnetic oscillation within the heart and prefrontal cortex.",
+    "The Fivefold Liturgical Architecture: The practice joins five actions: Achamana (ritual sipping of water), Pranayama (regulated breath), Marjana (sensory lustration), Surya Arghya (solar tribute), and Gayatri Japa (silent contemplation of the supreme light).",
+    "The Silent Gayatri (Manasika): Manu Smriti (2.85) ranks silent, mental repetition highest, at a thousand times the worth of a ritual sacrifice.",
     "Universal Access for Modern Seekers: While classical orthodox initiation requires the sacred thread (Upanayana), the essential heart of Sandhyavandanam—sitting quietly at dawn and dusk, harmonizing the breath, and contemplating the divine solar light—is an eternal, universal science accessible to every human soul."
   ],
   sections: [
@@ -38,7 +38,7 @@ export const sandhyavandanamEssay: JournalEssay = {
       paragraphs: [
         "In the breathless rush of modern life, our days are chopped into artificial, linear fragments: 9:00 AM calendar invites, 1:00 PM lunch meetings, and late-night digital scrolling under fluorescent screens. We live in perpetual temporal agitation, completely disconnected from the cosmic rhythms of our planet.",
         "For millennia, the Vedic rishi lived in an entirely different reality. Three times every single day—at the faint indigo crack of dawn, at the scorching zenith of solar noon, and as the orange embers of dusk faded into evening—the seeker set down all tools, ceased all speech, and walked to the nearest bank of moving water to perform Sandhyavandanam.",
-        "The Apastamba Dharma Sutra and Manu Smriti declare unequivocally that Sandhyavandanam is the single mother of all Vedic practices. Why did ancient lawgivers elevate this simple fifteen-minute practice of water, breath, and silence above all animal sacrifices, temple pilgrimages, and philosophical debates?"
+        "The Garuda Purana (1.50.21–22) says that one without Sandhya is always impure and unfit for every rite, and that nothing else they do bears fruit. Why did the tradition place this simple practice of water, breath, and silence before everything else?"
       ]
     },
     {
@@ -46,8 +46,8 @@ export const sandhyavandanamEssay: JournalEssay = {
       paragraphs: [
         "The Sanskrit word 'Sandhya' signifies a junction, a threshold, or an intersection where two opposing states of nature meet.",
         "In our 24-hour cycle, the earth passes through three monumental energetic transitions:",
-        "1. Pratah Sandhya (The Dawn Junction): The intersection of nocturnal darkness and the arriving day. The Shastras mandate that morning Sandhya should be commenced while the stars are still visible in the sky (Tarakankita), transitioning into the recitation of Gayatri as the horizon turns golden, and concluding just as the upper rim of the sun rises. This clears nocturnal inertia (Tamas) and sets the mind in vibrant clarity (Sattva).",
-        "2. Madhyahna Sandhya (The Solar Zenith): The moment when the Sun reaches its highest point on the local celestial meridian. Shadows shrink to their absolute minimum, and the biological digestive fire (Jatharagni) is at peak intensity. Performing Sandhya at noon purifies the ego, restores moral equilibrium amidst commercial transactions, and cools excess bodily heat (Pitta).",
+        "1. Pratah Sandhya (The Dawn Junction): The intersection of nocturnal darkness and the arriving day. The Dharmasindhu calls morning Sandhya best when it is done while the stars are still visible, middling as they fade, and lowest once the sun has risen. The Gayatri is recited standing until the sun appears (Manu Smriti 2.101). It is a way of leaving the heaviness of the night (Tamas) for the clarity of the morning (Sattva).",
+        "2. Madhyahna Sandhya (The Solar Zenith): The moment when the Sun reaches its highest point on the local celestial meridian. Shadows are at their shortest. Sandhya at noon is a pause in the middle of work, a moment to set the ego down and remember what the work is for.",
         "3. Sayam Sandhya (The Dusk Junction): The transition where daylight dissolves into the nocturnal shadow. Evening Sandhya must be initiated while the solar disc is still partially visible above the western horizon and concluded as the first evening stars appear. This washes away the psychological residue and interpersonal friction accumulated during the working day, anchoring the mind in peace before sleep."
       ],
       quote: {
@@ -58,15 +58,15 @@ export const sandhyavandanamEssay: JournalEssay = {
     {
       heading: "The Five Movements of the Sacred Liturgy",
       paragraphs: [
-        "Far from being an empty ritual, Sandhyavandanam is an elegantly structured sequential reset of human neuro-physiology:",
-        "1. Achamana & Pranayama: The ritual begins by sipping three tiny palmfuls of pure water consecrated with the divine names (Achyuta, Ananta, Govinda), followed by controlled rhythmic breath retention (Pranayama) using the Gayatri Mantra. This balances the autonomic sympathetic (Pingala) and parasympathetic (Ida) nervous systems and delivers oxygenated prana to the brain.",
-        "2. Marjana & Indriya Sparsha: Water is gently sprinkled over the crown of the head and the sensory apertures (eyes, ears, nostrils, arms, navel) while chanting the Rigvedic 'Apo Hishta' verses, neutralizing stagnant bio-electric charge and awakening sensory alertness.",
+        "Far from being an empty ritual, Sandhyavandanam is a carefully ordered sequence:",
+        "1. Achamana & Pranayama: The ritual begins by sipping three tiny palmfuls of pure water consecrated with the divine names (Achyuta, Ananta, Govinda), followed by controlled rhythmic breath retention (Pranayama) using the Gayatri Mantra. The breath slows, and attention gathers around the mantra.",
+        "2. Marjana & Indriya Sparsha: Water is gently sprinkled over the crown of the head and the sensory apertures (eyes, ears, nostrils, arms, navel) while chanting the Rigvedic 'Apo Hishta' verses, which ask the waters for strength and well-being.",
         "3. Aghamarshana: The practitioner draws water into the right palm, visualizes the dark karmic residues and mental sins of the day leaving the body through the breath, and casts the water forcefully to the ground on the left, symbolically casting off psychic guilt.",
         "4. Surya Arghya: Three consecrated offerings of water are poured toward the sun, honoring the celestial life-giver and destroying the subtle forces of lethargy.",
         "5. Gayatri Japa & Upasthana: Seated in silent composure, the practitioner repeats the 24-syllable Gayatri Mantra—the crown jewel of the Vedas—either 108, 28, or 10 times. The practice culminates in Upasthana, standing tall to offer heartfelt salutations to the cardinal directions and the eternal cosmic guardians."
       ],
       quote: {
-        text: "The syllables of Gayatri are the essence of the three Vedas; the one who meditates upon her at the three junctions of time transcends the ocean of mortal sorrow.",
+        text: "May the boon-giving Goddess come, the imperishable, one with Brahman. May Gayatri, mother of the metres, accept this prayer of ours.",
         source: "Mahanarayana Upanishad, Section 15"
       }
     },
@@ -100,7 +100,7 @@ export const sandhyavandanamEssay: JournalEssay = {
   citations: [
     {
       text: "The mandatory daily performance of Sandhyavandanam and the spiritual consequences of its neglect.",
-      reference: "Apastamba Dharma Sutra, Prasna 1, Patala 11; Manu Smriti, Adhyaya 2, Verses 101–108."
+      reference: "Garuda Purana, Achara Kanda 50.21–22; Manu Smriti 2.101–103 and 4.93–94; Kashinatha Upadhyaya, Dharmasindhu, Pariccheda 3 (Ahnika)."
     },
     {
       text: "The complete liturgical Vedic hymns of the Trisandhya, Apo Hishta, and Surya Upasthana.",
@@ -111,8 +111,8 @@ export const sandhyavandanamEssay: JournalEssay = {
       reference: "Chandogya Upanishad, Prapathaka 3 (Madhu Brahmana)."
     },
     {
-      text: "Autonomic nervous system stabilization and prefrontal cortical alpha synchrony during silent Gayatri Japa.",
-      reference: "International Journal of Yoga; Frontiers in Human Neuroscience (Mantra Neurophysiology)."
+      text: "Silent (Manasika) japa ranked above whispered and spoken japa.",
+      reference: "Manu Smriti 2.85."
     }
   ],
   relatedSlugs: [

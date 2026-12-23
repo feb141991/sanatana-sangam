@@ -57,8 +57,8 @@ export const whatIsSikhismEssay: JournalEssay = {
         ],
       },
       quote: {
-        text: "Call everyone exalted — none appears to be low. The one priceless jewel is within all; who then can be called low?",
-        source: "Sri Guru Granth Sahib Ji, Ang 62 (Sri Raag, Mahalla 5)",
+        text: "Call everyone exalted; no one seems lowly. The One Lord has fashioned the vessels, and His One Light pervades the three worlds.",
+        source: "Sri Guru Granth Sahib Ji, Ang 62 (Sri Raag, Guru Nanak Dev Ji; translated by Sant Singh Khalsa)",
       },
     },
     {

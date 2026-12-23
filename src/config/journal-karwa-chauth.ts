@@ -48,10 +48,6 @@ export const karwaChauthEssay: JournalEssay = {
         "Karwa Chauth, however, belongs to a rare category of nocturnal vrats governed strictly by Chandrodaya Vyapini (the tithi prevailing at moonrise). The Nirnaya Sindhu, the paramount 17th-century manual of Dharmic calendrical jurisprudence authored by Kamalakara Bhatta, explicitly defines this hierarchy:",
         "If Chaturthi tithi touches the moonrise time on Day 1, but expires before moonrise on Day 2, the vrata MUST be observed on Day 1, even if Tritiya tithi was active at sunrise. Conversely, if Chaturthi does not touch moonrise on Day 1, the fast shifts to Day 2. Because moonrise occurs at radically different universal instants across longitudes, the correct civil date for Karwa Chauth can differ between India, Europe, and the Americas."
       ],
-      quote: {
-        text: "Karwa Chauth vrata must be performed on the day when the fourth tithi of the dark half coincides with the rising of the moon. If it touches moonrise on both days, the prior day is favored.",
-        source: "Nirnaya Sindhu, Pariccheda 2 (Kartika Masa Vratas)"
-      }
     },
     {
       heading: "Astronomical Dynamics: Parallax, Refraction, and Local Horizon",

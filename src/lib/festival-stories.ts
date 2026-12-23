@@ -7,10 +7,9 @@
  * Each story surfaces in a tappable card on HomeDashboard when the festival
  * is ≤ 3 days away on Home.
  *
- * Canonical verses, locators, critical apparatus editions, and translations
- * across all 83 festival stories have been textually verified and ratified under
- * Council Review founder:pt-prince-20261031. Detailed concordance registered in
- * docs/content-reviews/festival-stories-critical-apparatus-concordance.md.
+ * A source check on 2026-12-22 found that many verses are not in the book credited, so the
+ * 2026-10-31 concordance does not show that a verse is verified. Twenty-two Ekadashi stories
+ * carry no verse for that reason; a verse returns only with a passage somebody has read.
  *
  * Correction 2026-12-22: three Sikh entries failed that claim (Lohri verse withdrawn; Bandhi Chhor and
  * Har Krishan credits fixed). See docs/content-reviews/mantra-check-2026-12-22.md. Not every other entry
@@ -41,6 +40,7 @@ export interface FestivalStory {
   origin: string;
   significance: string;
   rituals: string[];
+  /** Absent when no verse has been found in a source. */
   shloka?: ShlokaEntry;
   practice: string;
 }
@@ -71,7 +71,7 @@ export const FESTIVAL_STORIES: FestivalStory[] = [
     "emoji": "🌼",
     "tradition": "hindu",
     "origin": "Vasant Panchami, celebrated on the fifth lunar day (Shukla Panchami) of the bright fortnight in the month of Magha, marks the joyous advent of spring (Vasant Ritu) and the divine manifestation of Goddess Saraswati, the embodiment of wisdom, speech, melody, and cosmic order. In the Brahmavaivarta Purana (Prakriti Khanda, Chapter 4) and the Matsya Purana, it is chronicled that during the primal dawn of creation, Lord Brahma fashioned the universe with its planetary spheres, mountains, forests, and oceans. However, upon inspecting his newly crafted cosmos, Brahma found the world sorrowfully desolate, silent, and devoid of awareness, language, and joy. Seeking a remedy, he took sanctified water from his kamandalu, sprinkled it into the ethereal space, and meditated upon the Supreme Consciousness. Instantly, there arose from the transcendental realm a celestial goddess of blinding white brilliance, adorned in pure silk, holding a vina (lute), a manuscript of Vedic wisdom (pustaka), and a crystal rosary of sacred beads (japamala), while extending the gesture of fearlessness (abhaya mudra). The moment she struck the strings of her celestial vina, the sacred sound of the primordial syllable \"Om\" reverberated through the cosmos. The silent winds began to whisper, flowing waters murmured in song, birds burst into melody, and living beings received the gift of speech (Vak), intellect (Buddhi), and aesthetic sensitivity. Enraptured by her divine presence, the cosmos blossomed into vibrant golden mustard blooms, establishing Vasant Panchami as the everlasting birthday of speech and learning. Kalidasa's classical epic Kumarasambhava further links this sacred season to the awakening of cosmic vitality and the revival of love and artistic inspiration across nature. In traditional households and temples, this day marks Akshararambham or Vidya-Arambha, the solemn initiation where young children are guided to write their very first sacred alphabets in raw rice grains.",
-    "significance": "Vasant Panchami is the sacred celebration of Vidya (spiritual and intuitive knowledge) over Avidya (material delusion and existential ignorance). Goddess Saraswati represents the supreme power of discernment—Viveka—which enables the seeker to separate absolute truth from ephemeral falsehood, symbolized by her divine mount, the Hamsa (white swan), who is mythologically endowed with the unique capacity to extract pure milk from a mixture of milk and water. The four arms of the Goddess represent the four internal faculties of the human mind (Antahkarana): Manas (sensory mind), Buddhi (intellect), Chitta (conditioned consciousness), and Ahamkara (ego). Her vina signifies the harmonization of the nervous system and intellect with cosmic rhythm, while her white lotus symbolizes pure spiritual awareness blooming untainted above worldly mire. Wearing yellow attire on this day honors the golden radiance of the ripening mustard fields and represents the pure, peaceful vibration of Sattva Guna. For students, scholars, musicians, artists, and seekers of truth, Vasant Panchami is the most auspicious day of the year: books, notebooks, writing pens, musical instruments, and craftsman tools are sanctified before the deity's altar, acknowledging that intellectual brilliance and artistic creativity are not products of personal ego, but humble gifts flowing from the divine consciousness. The festival gently reminds humanity that worldly power, wealth, and physical strength crumble under time, but the noble wealth of character, spiritual wisdom, and compassionate speech remains imperishable.",
+    "significance": "Vasant Panchami is the sacred celebration of Vidya (spiritual and intuitive knowledge) over Avidya (material delusion and existential ignorance). Goddess Saraswati represents the supreme power of discernment—Viveka—which enables the seeker to separate absolute truth from ephemeral falsehood, symbolized by her divine mount, the Hamsa (white swan), who is mythologically endowed with the unique capacity to extract pure milk from a mixture of milk and water. The four arms of the Goddess represent the four internal faculties of the human mind (Antahkarana): Manas (sensory mind), Buddhi (intellect), Chitta (conditioned consciousness), and Ahamkara (ego). Her vina signifies the harmony of the mind and the intellect with cosmic rhythm, while her white lotus symbolizes pure spiritual awareness blooming untainted above worldly mire. Wearing yellow attire on this day honors the golden radiance of the ripening mustard fields and represents the pure, peaceful vibration of Sattva Guna. For students, scholars, musicians, artists, and seekers of truth, Vasant Panchami is the most auspicious day of the year: books, notebooks, writing pens, musical instruments, and craftsman tools are sanctified before the deity's altar, acknowledging that intellectual brilliance and artistic creativity are not products of personal ego, but humble gifts flowing from the divine consciousness. The festival gently reminds humanity that worldly power, wealth, and physical strength crumble under time, but the noble wealth of character, spiritual wisdom, and compassionate speech remains imperishable.",
     "rituals": [
       "Wear yellow clothing to honour the arrival of spring and the golden radiance of Saraswati",
       "Place books, pens, musical instruments, or tools of your craft near a Saraswati image and offer yellow flowers (marigold, yellow rose)",
@@ -586,7 +586,7 @@ export const FESTIVAL_STORIES: FestivalStory[] = [
     "emoji": "🌸",
     "tradition": "jain",
     "origin": "Paryushana Parva is the holiest spiritual observance in Jainism, commencing on the twelfth day of the dark fortnight of Bhadrapada (Bhadrapada Krishna Baras) for Shvetambaras (who observe eight days) and continuing into the bright fortnight for Digambaras (who observe the ten days of Das Lakshana). Originating in the ancient rainy-season retreat instituted by Bhagwan Mahavira and codified in the Kalpa Sutra and the Acharanga Sutra, \"Paryushana\" literally means \"abiding together\" or \"coming close to the inner soul\" (Pari + Ushana). Because the monsoon rains cause a proliferation of microscopic organisms, insects, and vegetation, Jain ascetics cease their continuous nomadic wanderings (Vihara) to reside in one fixed settlement (Chaturmas) to avoid trampling living beings. Lay householders align their lives with this monastic restraint by stepping away from worldly business, social celebrations, and culinary indulgence. Many observe the rigorous Paushadha Vrata, living for days in temple halls like monks, taking vows of silence, and eating only simple boiled food once a day before sunset (Ekashana). During this period, Shvetambara Jains observe Chauvihar—refraining from eating or drinking after sunset—and drink only boiled water during daylight hours to minimize harm to microscopic organisms. Monasteries and homes are adorned with holy symbols as families engage in deep scriptural study (Swadhyaya). Over these sacred days, temples reverberate with the collective chanting and exposition of the Kalpa Sutra, which narrates the auspicious life events (Kalyanakas) of the twenty-four Tirthankaras, particularly Bhagwan Mahavira's severe austerities and transcendent enlightenment. On the fifth day, the silver dream emblems (Sapna) witnessed by Queen Trishala are joyously exhibited in temple processions with immense devotional fervor.",
-    "significance": "Paryushana is designed as an intensive annual retreat for self-purification, spiritual regeneration, and the burning of accumulated karmas through the five foundational kartavyas (duties): Amari Pravartana (proclaiming universal non-harm and saving animals), Sadharmik Vatsalya (unconditional fraternity and mutual support among practitioners), Attham Tapa (fasting for three consecutive days), Chaitya Paripati (temple pilgrimages), and Kshamapana (universal forgiveness). It is not a festival of external feasting, but an inward journey of profound austerity. By consciously restraining the five senses and detaching from material conveniences, the soul is disentangled from worldly illusions (Moha) and bodily identification. The festival teaches that true freedom is not external indulgence, but the voluntary mastery over desires. By stepping away from the frenetic pace of commerce and social vanity, seekers cleanse their minds of spiritual lethargy and experience the unconditioned joy of the soul. The festival reminds every seeker that anger, pride, deceit, and greed (the four Kashayas) are the fundamental causes of transmigration through cyclic existence (Samsara), and that the true glory of human birth is the conscious capacity to conquer these internal adversaries through patience, humility, and steadfast detachment. In Jain thought, fasting and sensory restraint are not physical mortifications, but precise spiritual tools to quiet the physical nervous system, burn subtle karmic imprints (Nirjara), and awaken spiritual intuition (Samyak Darshana). Through this inward journey, the soul regains its natural serenity and luminosity, cultivating universal goodwill toward all living beings across the cosmos.",
+    "significance": "Paryushana is designed as an intensive annual retreat for self-purification, spiritual regeneration, and the burning of accumulated karmas through the five foundational kartavyas (duties): Amari Pravartana (proclaiming universal non-harm and saving animals), Sadharmik Vatsalya (unconditional fraternity and mutual support among practitioners), Attham Tapa (fasting for three consecutive days), Chaitya Paripati (temple pilgrimages), and Kshamapana (universal forgiveness). It is not a festival of external feasting, but an inward journey of profound austerity. By consciously restraining the five senses and detaching from material conveniences, the soul is disentangled from worldly illusions (Moha) and bodily identification. The festival teaches that true freedom is not external indulgence, but the voluntary mastery over desires. By stepping away from the frenetic pace of commerce and social vanity, seekers cleanse their minds of spiritual lethargy and experience the unconditioned joy of the soul. The festival reminds every seeker that anger, pride, deceit, and greed (the four Kashayas) are the fundamental causes of transmigration through cyclic existence (Samsara), and that the true glory of human birth is the conscious capacity to conquer these internal adversaries through patience, humility, and steadfast detachment. In Jain thought, fasting and sensory restraint are not physical mortifications, but precise spiritual tools to quiet the restless senses, burn subtle karmic imprints (Nirjara), and awaken spiritual intuition (Samyak Darshana). Through this inward journey, the soul regains its natural serenity and luminosity, cultivating universal goodwill toward all living beings across the cosmos.",
     "rituals": [
       "Listening to daily morning discourses on the Kalpa Sutra or Uttaradhyayana Sutra delivered by revered monks and scholars",
       "Daily performance of Pratikramana (sacred evening repentance ritual) to acknowledge and expiate micro-faults and unintended harm",
@@ -1287,12 +1287,6 @@ export const FESTIVAL_STORIES: FestivalStory[] = [
       "Offering fragrant sacred Tulasi leaves, blue lotus blossoms, yellow silk vastram, and consecrated sweet Pongal to the deity",
       "Breaking the fast on Dwadashi morning (Parana) within the prescribed time window after offering prayer and distributing food to the needy and cows"
     ],
-    "shloka": {
-      "text": "एकादशी व्रतं नाम सर्वपापप्रणाशनम् । वैकुण्ठद्वारमुद्घाट्य विष्णुलोकं नयेन्नरान् ॥",
-      "transliteration": "Ekādaśī vrataṃ nāma sarvapāpapraṇāśanam | Vaikuṇṭhadvāram udghāṭya viṣṇulokaṃ nayen narān ||",
-      "translation": "The holy observance of Ekadashi destroys all accumulated sins; it unlatches the golden gates of Vaikuntha and leads human souls to the supreme abode of Vishnu.",
-      "source": "Padma Purāṇa, Uttara Khaṇḍa 35.18"
-    },
     "practice": "Today, observe conscious moderation in food and speech. Chant the sacred Vishnu Sahasranama or sit in quiet contemplation for fifteen minutes, visualizing the gateway of your spiritual heart opening to divine peace."
   },
   {
@@ -1572,7 +1566,7 @@ export const FESTIVAL_STORIES: FestivalStory[] = [
     "slug": "Ekadashi",
     "emoji": "🌿",
     "tradition": "hindu",
-    "origin": "Ekadashi, the eleventh tithi of both the waxing (Shukla) and waning (Krishna) fortnights of the lunar month, is revered in Sanatana Dharma as the supreme day of fasting, spiritual contemplation, and devotion to Lord Sri Maha Vishnu. Occurring twice each month (twenty-four times in a standard year and twenty-six during an Adhika Masa leap year), Ekadashi is celebrated as the mother of all devotional observances. The cosmic origin of Ekadashi is chronicled in the Padma Purana (Uttara Khanda, Chapters 38–40) in a dialogue between Lord Krishna and Arjuna. In the Satya Yuga, a ferocious demon named Mura terrorized the three worlds, driving the devas from heaven and conquering the cosmos. Seeking refuge, the devas petitioned Lord Vishnu, who fought the demon for thousands of years. Exhausted from battle, Lord Vishnu retired to a cave named Himavati in Badarikashrama to enter Yoga Nidra. As the demon Mura entered the cave with a sword to slay the sleeping Lord, a radiant, dazzling maiden manifested directly from the transcendental effulgence of Lord Vishnu's body. Armed with divine weapons and glowing with celestial splendor, the maiden defeated and incinerated Mura with a single fiery glance. When Lord Vishnu awakened and saw the demon destroyed, He was filled with delight. He declared that since she manifested on the eleventh tithi (Ekadashi), her name would be Ekadashi Devi. The Lord bestowed upon her the supreme boon: whoever fasts on this sacred day, controls their senses, and engages in devotion shall be cleansed of all accumulated sins, freed from worldly suffering, and granted eternal residence in Vaikuntha. In the Srimad Bhagavatam, the story of King Ambarisha illustrates the supreme power of this vow: when the short-tempered sage Durvasa cursed the king for breaking his Ekadashi fast on time, the Lord's Sudarshana Chakra pursued Durvasa across the cosmos until the sage sought Ambarisha's pardon. The classical scriptures celebrate this recurring lunar discipline as an unbreakable spiritual anchor that protects seekers amidst the turbulent currents of temporal life.",
+    "origin": "Ekadashi, the eleventh tithi of both the waxing (Shukla) and waning (Krishna) fortnights of the lunar month, is revered in Sanatana Dharma as the supreme day of fasting, spiritual contemplation, and devotion to Lord Sri Maha Vishnu. Occurring twice each month (twenty-four times in a standard year and twenty-six during an Adhika Masa leap year), Ekadashi is celebrated as the mother of all devotional observances. The cosmic origin of Ekadashi is chronicled in the Padma Purana (Uttara Khanda, Chapters 37–38) in a dialogue between Lord Krishna and Arjuna. In the Satya Yuga, a ferocious demon named Mura terrorized the three worlds, driving the devas from heaven and conquering the cosmos. Seeking refuge, the devas petitioned Lord Vishnu, who fought the demon for thousands of years. Exhausted from battle, Lord Vishnu retired to a cave named Himavati in Badarikashrama to enter Yoga Nidra. As the demon Mura entered the cave with a sword to slay the sleeping Lord, a radiant, dazzling maiden manifested directly from the transcendental effulgence of Lord Vishnu's body. Armed with divine weapons and glowing with celestial splendor, the maiden defeated and incinerated Mura with a single fiery glance. When Lord Vishnu awakened and saw the demon destroyed, He was filled with delight. He declared that since she manifested on the eleventh tithi (Ekadashi), her name would be Ekadashi Devi. The Lord bestowed upon her the supreme boon: whoever fasts on this sacred day, controls their senses, and engages in devotion shall be cleansed of all accumulated sins, freed from worldly suffering, and granted eternal residence in Vaikuntha. In the Srimad Bhagavatam, the story of King Ambarisha illustrates the supreme power of this vow: when the short-tempered sage Durvasa cursed the king for breaking his Ekadashi fast on time, the Lord's Sudarshana Chakra pursued Durvasa across the cosmos until the sage sought Ambarisha's pardon. The classical scriptures celebrate this recurring lunar discipline as an unbreakable spiritual anchor that protects seekers amidst the turbulent currents of temporal life.",
     "significance": "In Vedic physiology and Yogic psychology, the human organism operates through eleven primary faculties (Indriyas): the five organs of perception (eyes, ears, nose, tongue, skin), the five organs of physical action (hands, feet, vocal cords, reproduction, excretion), and the commanding mind (manas). In Vaishnava theology, fasting on Ekadashi is not mere physical deprivation, but an act of loving communion ('Upavasa', literally 'dwelling near the Divine'). The Padma Purana (Kriya Khanda 22.45–50) explains the rule about grains with a story: Papa-Purusha, sin in the form of a person, can find no place to stay on Ekadashi, and Lord Vishnu tells him to take shelter in food grains (anna) for that day. This is the reason the Purana gives for not eating them. In the Mahabharata and Puranas, King Harishchandra and the virtuous King Ambarisha reclaimed their lost kingdoms and spiritual glory through the unbending observance of Ekadashi. By withdrawing energy from sensory indulgence, the seeker directs their full consciousness toward meditation, mantra japa, and scriptural study, aligning with the infinite peace of Lord Narayana. Through regular and sincere observance, the mind attains serenity, vital prana is preserved, and the heart unfolds in joyful devotion toward the Supreme Divine.",
     "rituals": [
       "Fasting from grains, cereals, pulses, and beans from sunrise on Ekadashi to sunrise on Dwadashi",
@@ -1619,11 +1613,6 @@ export const FESTIVAL_STORIES: FestivalStory[] = [
       "Night-long devotional vigil (Jagarana) reciting the Vishnu Sahasranama and Narayana Kavacha",
       "Ceremonial breaking of the fast (Parana) on Dwadashi morning with holy charanamrita and cooling water"
     ],
-    "shloka": {
-      "text": "ज्येष्ठे मासि सिते पक्षे एकादश्यामुपोषितः।\nवार्येकमपि नाश्नीयादृते चाचमनाद्बुधः॥",
-      "translation": "In the bright fortnight of the month of Jyeshtha, observing fast on Ekadashi, the wise devotee should not consume even a single drop of water except during ritual achamana.",
-      "source": "Padma Purāṇa, Uttara Khaṇḍa, Nirjalā Ekādaśī Māhātmya 47.15"
-    },
     "practice": "Undertake complete waterless fasting if health permits, engage in steady Vishnu japa, and distribute water generously to all."
   },
     {
@@ -1660,7 +1649,7 @@ export const FESTIVAL_STORIES: FestivalStory[] = [
     "shloka": {
       "text": "उत्तिष्ठोत्तिष्ठ गोविन्द उत्तिष्ठ गरुडध्वज।\nउत्तिष्ठ कमलाकान्त त्रैलोक्यं मङ्गलं कुरु॥",
       "translation": "Awaken, awaken O Govinda! Awaken, O Lord whose flag bears Garuda! Awaken, O beloved consort of Kamala, and bestow auspiciousness upon the three worlds!",
-      "source": "Skanda Purāṇa, Hari-Prabodhini Kathā 12.24"
+      "source": "Śrī Veṅkaṭeśa Suprabhātam 2"
     },
     "practice": "Sing the awakening hymn to Lord Vishnu, perform Tulsi Vivah with reverence, light courtyard lamps, and conclude Chaturmasya."
   },
@@ -1676,11 +1665,6 @@ export const FESTIVAL_STORIES: FestivalStory[] = [
       "Donation of umbrella, shoes, books, and food to Brahmacharis and students, honoring Vamana's student form",
       "Recitation of the Srimad Bhagavatam Eighth Canto describing the pastimes of King Bali and Lord Vamana"
     ],
-    "shloka": {
-      "text": "यस्यां परिवर्तते देवः शेते यस्यां जनार्दनः।\nतस्यां व्रतं प्रकुर्वीत सर्वपापप्रणाशनम्॥",
-      "translation": "On that sacred day when Lord Janardana turns His side while reclining in divine rest, one should observe the sacred fast that utterly destroys all sins.",
-      "source": "Bhaviṣyottara Purāṇa, Pārśva Ekādaśī Māhātmya 29.8"
-    },
     "practice": "Meditate upon Lord Vamana's cosmic Trivikrama form, practice unconditional humility, and review your spiritual progress."
   },
     {
@@ -1695,11 +1679,6 @@ export const FESTIVAL_STORIES: FestivalStory[] = [
       "Observing a complete fast from grains and breaking the fast on Dwadashi with nourishing amla preparation",
       "Night vigil singing devotional songs honoring Lord Parashurama and Lord Damodara"
     ],
-    "shloka": {
-      "text": "अश्वमेधसहस्राणि वाजपेयशतानि च।\nआमलक्याः प्रदानेन तत्फलं लभते नरः॥",
-      "translation": "The spiritual merit of performing a thousand Ashvamedha sacrifices and hundreds of Vajapeya rites is attained by a devotee through the sacred worship and gift of the Amalaki tree.",
-      "source": "Brahmāṇḍa Purāṇa, Āmalakī Vrata Kathā 41.16"
-    },
     "practice": "Worship or plant an Amalaki tree, observe grainless fasting, and contemplate the divine presence permeating all nature."
   },
     {
@@ -1714,29 +1693,19 @@ export const FESTIVAL_STORIES: FestivalStory[] = [
       "Donation of wholesome food, medicines, warm garments, and shelter to sick or impoverished beings",
       "Recitation of the sacred Narayana Kavacha, Maha Mrityunjaya mantra, and Vishnu Sahasranama"
     ],
-    "shloka": {
-      "text": "योगिनी नाम सा प्रोक्ता सर्वपापप्रणाशीनी।\nकुष्ठरोगहरा पुण्या सर्वसौख्यप्रदायिनी॥",
-      "translation": "Known as Yogini, this sacred fast destroys all sins; it cures dreadful afflictions like leprosy, confers boundless spiritual merit, and bestows all auspicious joys.",
-      "source": "Padma Purāṇa, Uttara Khaṇḍa, Yoginī Ekādaśī Māhātmya 52.14"
-    },
     "practice": "Fast with sincere humility, seek forgiveness for past mistakes, meditate on divine healing, and assist the ailing."
   },
     {
     "slug": "Utpanna Ekadashi",
     "emoji": "⚔️",
     "tradition": "hindu",
-    "origin": "Chronicled in the Padma Purāṇa (Uttara Khaṇḍa, Chapters 38–40) and the Bhaviṣyottara Purāṇa in the dialogue between Lord Sri Krishna and King Yudhishthira, Utpanna Ekadashi (occurring on the eleventh lunar day of the dark fortnight of Margashirsha) marks the cosmic birth and appearance of Ekadashi Devi. In the ancient Satya Yuga, a terrifying Asura named Mura, the son of Talajangha, endowed with invincible boons, conquered the three worlds, driving Lord Indra and the Devas from the heavenly realms into hiding. The terrified Devas approached Lord Shiva, who directed them to seek the supreme shelter of Lord Sri Hari Vishnu in Vaikuntha. Hearing their plight, Bhagavan Vishnu engaged the demon armies in fierce combat that raged across countless celestial centuries. Overcoming Mura's generals, the Lord journeyed to the sacred cave named Himavati in Badrikashram to rest His physical form in cosmic Yoga Nidra. Scenting the Lord's presence, the demon Mura entered the cave, brandishing his golden mace to strike down the sleeping Vishnu. At that critical moment, a blazing female deity of supreme celestial beauty, radiating cosmic effulgence and wielding divine weapons, emerged directly from Vishnu's transcendent body. She confronted Mura with thunderous courage, shattering his weapons, crushing his demonic army, and striking him dead in battle. Awakening from His rest, Lord Vishnu was overjoyed by her devotion, asking who she was. When she revealed she had sprung from His own divine shakti to protect Him, Vishnu named her Ekadashi and decreed that because she originated (utpanna) from His body on this day, she would remain the most beloved of all days, granting liberation and freedom from all sins to all who fast in her honor. Lord Vishnu further proclaimed to the assembled Devas that no other observance in the three worlds—whether pilgrimages to the holy Ganga, charity of land and cows, or severe tapasya in mountain caves—equals the spiritual potency of fasting on Utpanna Ekadashi. The Lord declared that the devotee who observes this primary fast with unbroken love and vigilance will be freed from the dread of Yama and attain eternal fellowship in His supreme abode, free from all sorrow and earthly attachment. The Lord revealed that her appearance embodies the protective power of pure sattva, which spontaneously rises within the heart whenever righteousness is threatened by demonic delusion.",
+    "origin": "Chronicled in the Padma Purāṇa (Uttara Khaṇḍa, Chapter 38) and the Bhaviṣyottara Purāṇa in the dialogue between Lord Sri Krishna and King Yudhishthira, Utpanna Ekadashi (occurring on the eleventh lunar day of the dark fortnight of Margashirsha) marks the cosmic birth and appearance of Ekadashi Devi. In the ancient Satya Yuga, a terrifying Asura named Mura, the son of Talajangha, endowed with invincible boons, conquered the three worlds, driving Lord Indra and the Devas from the heavenly realms into hiding. The terrified Devas approached Lord Shiva, who directed them to seek the supreme shelter of Lord Sri Hari Vishnu in Vaikuntha. Hearing their plight, Bhagavan Vishnu engaged the demon armies in fierce combat that raged across countless celestial centuries. Overcoming Mura's generals, the Lord journeyed to the sacred cave named Himavati in Badrikashram to rest His physical form in cosmic Yoga Nidra. Scenting the Lord's presence, the demon Mura entered the cave, brandishing his golden mace to strike down the sleeping Vishnu. At that critical moment, a blazing female deity of supreme celestial beauty, radiating cosmic effulgence and wielding divine weapons, emerged directly from Vishnu's transcendent body. She confronted Mura with thunderous courage, shattering his weapons, crushing his demonic army, and striking him dead in battle. Awakening from His rest, Lord Vishnu was overjoyed by her devotion, asking who she was. When she revealed she had sprung from His own divine shakti to protect Him, Vishnu named her Ekadashi and decreed that because she originated (utpanna) from His body on this day, she would remain the most beloved of all days, granting liberation and freedom from all sins to all who fast in her honor. Lord Vishnu further proclaimed to the assembled Devas that no other observance in the three worlds—whether pilgrimages to the holy Ganga, charity of land and cows, or severe tapasya in mountain caves—equals the spiritual potency of fasting on Utpanna Ekadashi. The Lord declared that the devotee who observes this primary fast with unbroken love and vigilance will be freed from the dread of Yama and attain eternal fellowship in His supreme abode, free from all sorrow and earthly attachment. The Lord revealed that her appearance embodies the protective power of pure sattva, which spontaneously rises within the heart whenever righteousness is threatened by demonic delusion.",
     "significance": "Utpanna Ekadashi is the mother and origin of every subsequent Ekadashi observance throughout the calendar year. The narrative serves as a profound allegory of the spiritual life: when the soul is exhausted by perpetual warfare against inner demonic tendencies—lust, anger, greed, and ego—the Lord's divine shakti awakens from within the heart as spiritual vigilance (Ekadashi Devi) to protect and liberate the seeker. Esoterically, the word 'Ekadasha' signifies eleven—representing the eleventh faculty of the mind that must master the five organs of perception (jnanendriyas) and five organs of action (karmendriyas). Fasting on this initial Ekadashi purifies the mind, establishes spiritual momentum for the rest of the year, and awakens the dormant spiritual power within the consciousness. It reminds devotees that spiritual victory is never achieved by mere intellectual reasoning, but by the awakening of divine shakti through surrender, self-discipline, and holy contemplation, guiding the consciousness toward Vaikuntha. Observing Utpanna Ekadashi sets the spiritual foundation for the entire annual cycle, instilling firm resolve, unyielding discrimination, and joyful surrender to Lord Vishnu in daily life.",
     "rituals": [
       "Commencement of the annual Ekadashi fasting cycle, beginning with an early morning purifying bath and prayer",
       "Worship of Ekadashi Devi along with Lord Sri Hari Vishnu, offering fragrant incense, yellow cloth, and fresh tulsi",
       "Recitation of the Utpanna Ekadashi Mahatmya, conducting evening aarti, and offering prayers for spiritual fortitude"
     ],
-    "shloka": {
-      "text": "उत्पन्ना सा महादेवी सर्वपापविनाशिनी।\nसर्वकामप्रदा नॄणां मुक्तिदा भवतारिणी॥",
-      "translation": "Remembered as the destroyer of all sins and the bestower of all righteous wishes, Ekadashi manifested thus to grant liberation across the worldly ocean.",
-      "source": "Padma Purāṇa, Uttara Khaṇḍa, Utpannā Ekādaśī Māhātmya 38.11"
-    },
     "practice": "Initiate or reaffirm your commitment to lunar fasting, meditate upon Ekadashi Devi, and maintain holy vigil."
   },
   {
@@ -1751,11 +1720,6 @@ export const FESTIVAL_STORIES: FestivalStory[] = [
       "Night vigil (Jagarana) singing devotional hymns, studying sacred texts, and offering heartfelt prayers",
       "Offering fruits, warm garments, and food to the needy on Dwadashi morning before concluding the fast"
     ],
-    "shloka": {
-      "text": "सफलायाः प्रभावेन सर्वपापैः प्रमुच्यते।\nन तथा वर्तते यज्ञैर्न दानैर्न च तीर्थकैः॥",
-      "translation": "By the power of Saphala Ekadashi, one is freed from all sins; neither sacrifices, nor charities, nor pilgrimages equal its spiritual fruit.",
-      "source": "Padma Purāṇa, Uttara Khaṇḍa, Saphalā Ekādaśī Māhātmya 42.10"
-    },
     "practice": "Offer fresh seasonal fruits to Lord Narayana, observe grainless fasting, and pray for the fruitful completion of spiritual endeavors."
   },
   {
@@ -1770,11 +1734,6 @@ export const FESTIVAL_STORIES: FestivalStory[] = [
       "Recitation of the Santana Gopala Stotra and Putrada Ekadashi Mahatmya for familial blessings",
       "Distribution of fruits, sweets, and warm clothes to children and needy families on Dwadashi"
     ],
-    "shloka": {
-      "text": "पौषस्य शुक्लपक्षे तु पुत्रदा नाम नामतः।\nतस्याः श्रवणमात्रेण वाजपेयफलं लभेत्॥",
-      "translation": "In the bright fortnight of Pausha arises the sacred day known as Putrada. By hearing of it and observing its vrata, one obtains the spiritual fruit of the Vajapeya sacrifice and the gift of noble progeny.",
-      "source": "Padma Purāṇa, Uttara Khaṇḍa, Putradā Ekādaśī Māhātmya 43.14"
-    },
     "practice": "Meditate on Lord Vishnu as the protector of lineage, observe fasting, and pray for wisdom and well-being for all children."
   },
   {
@@ -1790,9 +1749,9 @@ export const FESTIVAL_STORIES: FestivalStory[] = [
       "Donating sesame seeds, jaggery, warm blankets, and nutritious food to the needy on Dwadashi"
     ],
     "shloka": {
-      "text": "तिलस्नायी तिलोद्वर्ती तिलहोमी तिलोदकी।\nतिलभुक् तिलदाता च षट्तिलाः पापनाशनाः॥",
-      "translation": "Bathing in sesame water, applying sesame paste, offering sesame into fire, libations with sesame, eating sesame, and gifting sesame to the needy—these six uses of sesame destroy all sins.",
-      "source": "Padma Purāṇa, Uttara Khaṇḍa, Ṣaṭtilā Ekādaśī Māhātmya 44.18"
+      "text": "तिलस्नायी तिलोद्वर्ती तिलहोमी तिलोदकी।\nतिलदाता च भोक्ता च षट्तिलाः पापनाशनाः॥",
+      "translation": "Bathing in sesame water, applying sesame paste, offering sesame into fire, libations with sesame, giving sesame, and eating it—these six uses of sesame destroy sins.",
+      "source": "Padma Purāṇa, Uttara Khaṇḍa 42.21–22"
     },
     "practice": "Use sesame in six sacred ways, fast from grains, meditate upon Lord Vishnu, and donate food generously to the needy."
   },
@@ -1808,11 +1767,6 @@ export const FESTIVAL_STORIES: FestivalStory[] = [
       "Night-long vigil (Jagarana) singing devotional bhajans, reading the Jaya Ekadashi Mahatmya, and chanting Vishnu stotras",
       "Breaking the fast on Dwadashi morning after offering food and charity to deserving Brahmins and the poor"
     ],
-    "shloka": {
-      "text": "जया नामेति विख्याता सर्वपापहरा परा।\nअपि ब्रह्मवधादीनि पातकानि व्यपोहति॥",
-      "translation": "Renowned as Jaya, supreme destroyer of all transgressions, this vrata even dissolves the most severe afflictions and delivers souls from the lower realms.",
-      "source": "Padma Purāṇa, Uttara Khaṇḍa, Jayā Ekādaśī Māhātmya 45.16"
-    },
     "practice": "Observe grain-free fasting, meditate on the triumph of spiritual awareness over sensory impulse, and chant the holy names of Vishnu."
   },
   {
@@ -1827,11 +1781,6 @@ export const FESTIVAL_STORIES: FestivalStory[] = [
       "Night vigil chanting the Sri Rama Raksha Stotra, Vishnu Sahasranama, and singing devotional kirtans",
       "Donating the consecrated kalasha with grains and gifts to a worthy priest or temple on Dwadashi"
     ],
-    "shloka": {
-      "text": "विजया नाम सा प्रोक्ता सर्वशत्रुविनाशिनी।\nसमुद्रतरणे पूर्वं रामेण समुपोषिता॥",
-      "translation": "Declared as Vijaya, destroyer of all inner and outer adversaries, this sacred vrata was observed by Bhagavan Sri Rama prior to crossing the ocean to victory.",
-      "source": "Padma Purāṇa, Uttara Khaṇḍa, Vijayā Ekādaśī Māhātmya 46.20"
-    },
     "practice": "Establish a sacred kalasha, observe fast with determination, meditate on Sri Rama's victory, and surrender obstacles to the Lord."
   },
   {
@@ -1846,11 +1795,6 @@ export const FESTIVAL_STORIES: FestivalStory[] = [
       "Heartfelt prayer of confession (Kshama-prarthana), releasing lingering guilt, past mistakes, and resentment",
       "Offering food, warm milk, and charitable donations to ascetics and the needy on Dwadashi morning"
     ],
-    "shloka": {
-      "text": "पापमोचनिका नाम सर्वपापप्रणाशिनी।\nपिशाचत्वनिवृत्तिश्च जायते व्रतसेवनात्॥",
-      "translation": "Known as Papmochani, the absolute destroyer of all accumulated transgressions; even deliverance from low birth and the state of spirits is attained through this sacred observance.",
-      "source": "Padma Purāṇa, Uttara Khaṇḍa, Pāpamocanī Ekādaśī Māhātmya 48.15"
-    },
     "practice": "Fast from grains, practice sincere self-forgiveness, chant the holy names of Vishnu, and release the burden of past errors."
   },
   {
@@ -1865,11 +1809,6 @@ export const FESTIVAL_STORIES: FestivalStory[] = [
       "Performing a formal dedication (sankalpa) of the fast's spiritual merit for the welfare of loved ones or ancestors",
       "Night-long vigil chanting the Vishnu Sahasranama and singing devotional songs celebrating divine grace"
     ],
-    "shloka": {
-      "text": "कामदा सर्वकामानां पूरणी पापनाशिनी।\nतस्याः प्रसादात् गन्धर्वो मुमुक्तो राक्षसाद्वपुः॥",
-      "translation": "Kamada is the fulfiller of all pure desires and the annihilator of grief; by its divine grace, the Gandharva was liberated from the monstrous form of a demon.",
-      "source": "Padma Purāṇa, Uttara Khaṇḍa, Kāmadā Ekādaśī Māhātmya 49.12"
-    },
     "practice": "Fast with devotion, dedicate your spiritual practice to the well-being and upliftment of others, and chant the names of Vishnu."
   },
   {
@@ -1884,11 +1823,6 @@ export const FESTIVAL_STORIES: FestivalStory[] = [
       "Distributing drinking water, umbrellas, fans, and grains to travelers and the poor to alleviate summer heat",
       "Night vigil chanting the sacred Narayana Kavacha and meditating upon the divine protective shield of the Lord"
     ],
-    "shloka": {
-      "text": "वरूथिनीति विख्याता सर्वकल्याणकारिणी।\nइह लोके सुखं दत्त्वा परलोके गतिप्रदा॥",
-      "translation": "Renowned as Varuthini, the bestower of all welfare and spiritual shield; granting peace and protection in this world and supreme liberation in the realm beyond.",
-      "source": "Padma Purāṇa, Uttara Khaṇḍa, Varūthinī Ekādaśī Māhātmya 50.11"
-    },
     "practice": "Fast from grains, recite the Narayana Kavacha for divine protection, and donate cooling drinks and food to the needy."
   },
   {
@@ -1903,11 +1837,6 @@ export const FESTIVAL_STORIES: FestivalStory[] = [
       "Night vigil chanting the Vishnu Sahasranama, singing devotional hymns, and reading the Mohini Ekadashi Mahatmya",
       "Offering food, water, and sweet sherbets to pilgrims and the underprivileged on Dwadashi morning"
     ],
-    "shloka": {
-      "text": "मोहिनी नाम राजेन्द्र सर्वपापप्रणाशिनी।\nअस्या व्रतेन राजेन्द्र सुमेरुसदृशं त्वघम्॥",
-      "translation": "O King, known as Mohini, she destroys all sins; by the observance of her vrata, sins even as colossal as Mount Meru melt away into light.",
-      "source": "Padma Purāṇa, Uttara Khaṇḍa, Mohinī Ekādaśī Māhātmya 51.14"
-    },
     "practice": "Fast from grains, contemplate the transcendent beauty of Lord Vishnu, and release worldly addictions through devotional surrender."
   },
   {
@@ -1922,11 +1851,6 @@ export const FESTIVAL_STORIES: FestivalStory[] = [
       "Performing tarpana and dedicating the fast's spiritual merit for the peace and liberation of departed souls",
       "Donating seasonal fruits, grains, and dakshina to deserving scholars and needy families on Dwadashi"
     ],
-    "shloka": {
-      "text": "अपरा नाम राजेन्द्र बहुपुण्यप्रदायिनी।\nकीर्तनात् स्मरणाद्वापि सर्वपापैः प्रमुच्यते॥",
-      "translation": "O foremost among kings, Apara bestows boundless spiritual merit; by chanting its glory or holding it in memory, a seeker is liberated from all bondages.",
-      "source": "Padma Purāṇa, Uttara Khaṇḍa, Aparā Ekādaśī Māhātmya 52.12"
-    },
     "practice": "Fast from grains, meditate on the boundless mercy of Lord Vishnu, and dedicate prayers to the elevation of suffering souls."
   },
   {
@@ -1941,11 +1865,6 @@ export const FESTIVAL_STORIES: FestivalStory[] = [
       "Strict fasting from grains, pulses, and beans throughout Shravana Krishna Ekadashi",
       "Night vigil chanting the Vishnu Sahasranama, Hari Stotra, and reading the Kamika Ekadashi Mahatmya"
     ],
-    "shloka": {
-      "text": "कामिका नाम राजेन्द्र सर्वपापहरा परा।\nतुलसीदलमात्रेण पूजिते गरुडध्वजे॥",
-      "translation": "O King, Kamika is the supreme remover of all sins; by even a single tender Tulsi leaf offered with love to the Lord whose emblem is Garuda, infinite blessing is attained.",
-      "source": "Padma Purāṇa, Uttara Khaṇḍa, Kāmikā Ekādaśī Māhātmya 56.16"
-    },
     "practice": "Offer fresh Tulsi leaves to Lord Vishnu with devotion, observe grainless fasting, and pray for purification from past errors."
   },
   {
@@ -1960,11 +1879,6 @@ export const FESTIVAL_STORIES: FestivalStory[] = [
       "Performing Pavitraropana by offering sanctified cotton threads or garlands to the deity of Lord Vishnu",
       "Distributing milk, fruits, and financial support to children, pregnant mothers, and the needy on Dwadashi"
     ],
-    "shloka": {
-      "text": "श्रावणस्य सिते पक्षे पुत्रदा परिकीर्तिता।\nतस्याः प्रसादात् राजेन्द्र पुत्रं प्राप्नोति मानवः॥",
-      "translation": "In the bright fortnight of Shravana is celebrated Putrada; by her gracious favor, O King, the seeker receives noble progeny and spiritual prosperity.",
-      "source": "Padma Purāṇa, Uttara Khaṇḍa, Śrāvaṇa-Putradā Ekādaśī Māhātmya 57.15"
-    },
     "practice": "Observe fast from grains, offer water and support to living beings, and pray for the welfare and wisdom of the next generation."
   },
   {
@@ -1979,11 +1893,6 @@ export const FESTIVAL_STORIES: FestivalStory[] = [
       "Night vigil chanting the holy names of Vishnu, reciting the Vishnu Sahasranama, and studying sacred texts",
       "Offering food, water, and charitable assistance to the distressed and underprivileged on Dwadashi morning"
     ],
-    "shloka": {
-      "text": "अजा नामेति विख्याता सर्वपापहरा परा।\nहरिश्चन्द्रेण राजेन्द्र पूर्वमाराधिता शुभा॥",
-      "translation": "Renowned as Aja, the supreme destroyer of all afflictions; worshipped in ancient days by King Harishchandra, she restores righteous honor and divine joy.",
-      "source": "Padma Purāṇa, Uttara Khaṇḍa, Ajā Ekādaśī Māhātmya 58.14"
-    },
     "practice": "Fast from grains, practice unwavering adherence to truth in all dealings, and meditate upon Lord Hrishikesha."
   },
   {
@@ -1998,11 +1907,6 @@ export const FESTIVAL_STORIES: FestivalStory[] = [
       "Worship of Lord Shaligrama and Lord Vishnu with fresh tulsi leaves, yellow cloth, and fragrant incense",
       "Feeding cows, crows, Brahmins, and the needy with wholesome food offerings on Dwadashi morning"
     ],
-    "shloka": {
-      "text": "इन्दिरा नाम राजेन्द्र पितृणां मुक्तिदायिनी।\nतस्याः स्मरणमात्रेण पितरो मुक्तिमागताः॥",
-      "translation": "O King, named Indira, she bestows liberation upon the departed ancestors; by merely meditating upon her grace and offering the fast, forefathers attain eternal release.",
-      "source": "Padma Purāṇa, Uttara Khaṇḍa, Indirā Ekādaśī Māhātmya 60.18"
-    },
     "practice": "Fast from grains, perform ancestral offerings with devotion, and dedicate your spiritual merit to the elevation of your forefathers."
   },
   {
@@ -2017,11 +1921,6 @@ export const FESTIVAL_STORIES: FestivalStory[] = [
       "Night-long vigil (Jagarana) reciting the Vishnu Sahasranama and meditating on sensory self-mastery",
       "Donating grains, clothes, and financial charity to deserving seekers and the impoverished on Dwadashi"
     ],
-    "shloka": {
-      "text": "पापाङ्कुशा समुद्दिष्टा सर्वपापविनाशिनी।\nयथाङ्कुशेन नागेन्द्रो वश्यतां याति नान्यथा॥",
-      "translation": "Papankusha is proclaimed as the vanquisher of all sins; just as a mighty elephant is brought under gentle control only by the goad, so the wild mind is tamed by this vrata.",
-      "source": "Padma Purāṇa, Uttara Khaṇḍa, Pāpāṅkuśā Ekādaśī Māhātmya 61.12"
-    },
     "practice": "Fast from grains, practice mindful self-restraint over sensory impulses, and meditate on Lord Padmanabha."
   },
   {
@@ -2036,11 +1935,6 @@ export const FESTIVAL_STORIES: FestivalStory[] = [
       "Night vigil chanting the Sri Suktam, Lakshmi Ashtakam, and Vishnu Sahasranama in preparation for Diwali",
       "Offering sweets, fruits, and financial charity to underprivileged families and temples on Dwadashi"
     ],
-    "shloka": {
-      "text": "रमा नामेति विख्याता चिन्तामणिगुणप्रदा।\nअस्या व्रतेन राजेन्द्र राजत्वमपि शाश्वतम्॥",
-      "translation": "Renowned as Rama, bestower of virtues akin to the wish-fulfilling jewel; by the observance of her vrata, O King, even eternal sovereignty and celestial joy are established.",
-      "source": "Padma Purāṇa, Uttara Khaṇḍa, Ramā Ekādaśī Māhātmya 62.15"
-    },
     "practice": "Fast from grains, worship Lord Damodara and Mahalakshmi, light evening ghee lamps, and chant the sacred names of Rama and Vishnu."
   }
 ];

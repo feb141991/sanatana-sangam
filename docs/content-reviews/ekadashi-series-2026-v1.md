@@ -111,6 +111,10 @@ Guard: `src/lib/__tests__/card-verse-credits.test.ts`.
 
 ## Amendment, 2026-12-22 (chapter numbers and two health lines)
 
+---
+
+## Amendment, 2026-12-22 (awaiting founder approval)
+
 - Every Padma Purana chapter number in this record and in `festival-content.json` was two too high. Corrected against the
   chapter endings on Sanskrit Wikisource (Uttara Khanda 38–61).
 - Yogini Ekadashi: the tagline no longer promises a cure for disease, the last Hindi line of the significance is removed,

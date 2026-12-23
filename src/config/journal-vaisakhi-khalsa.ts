@@ -59,8 +59,8 @@ export const vaisakhiKhalsaEssay: JournalEssay = {
         ],
       },
       quote: {
-        text: "First accept death as your companion, and give up the desire for life; become the dust of all, and then come to me.",
-        source: "Sri Guru Granth Sahib Ji, Ang 1102 (Salok Varan Te Vadheek, Guru Arjan Dev Ji)",
+        text: "First, accept death, and give up any hope of life. Become the dust of the feet of all, and then, you may come to me.",
+        source: "Sri Guru Granth Sahib Ji, Ang 1102 (Raag Maru, Guru Arjan Dev Ji; translated by Sant Singh Khalsa)",
       },
     },
     {

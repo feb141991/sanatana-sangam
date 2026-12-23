@@ -50,7 +50,7 @@ export const shiva108NamesEssay: JournalEssay = {
       ],
       quote: {
         text: "नमः शम्भवाय च मयोभवाय च नमः शङ्कराय च मयस्कराय च नमः शिवाय च शिवतराय च ॥",
-        source: "Krishna Yajurveda, Taittiriya Samhita 4.5.8 (Shri Rudram, Anuvaka 8)",
+        source: "Shukla Yajurveda, Chapter 16, Mantra 41 (Shri Rudram)",
         context:
           "Salutations to Him who is the source of peace and joy, creator of well-being, the Auspicious One (Shiva), and even more auspicious.",
       },

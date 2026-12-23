@@ -1,6 +1,6 @@
 // ============================================================================
 // Journal Essay: The Hanuman Chalisa
-// An In-depth Shastric, Astrological, and Neuro-Acoustic Exploration of Tulsidas's Hymn
+// An In-depth Shastric, Astrological, and Poetic Exploration of Tulsidas's Hymn
 // ============================================================================
 
 import type { JournalEssay } from "./journal";
@@ -15,7 +15,7 @@ export const hanumanChalisaEssay: JournalEssay = {
   },
   slug: "hanuman-chalisa-meaning-meter-and-astrological-protection",
   title: "The Hanuman Chalisa: Meaning, Poetic Meter, and Astrological Protection",
-  subtitle: "How the 40 Chaupais of Tulsidas Neutralize Planetary Agitation (Shani & Rahu), the Neuro-Acoustics of Awadhi Chanting, and Daily Sadhana.",
+  subtitle: "Why the 40 Chaupais of Tulsidas Are Recited for Courage and in Times of Shani and Rahu, the Rhythm of Awadhi Chanting, and Daily Sadhana.",
   tradition: "Sanatan Dharma",
   traditionColor: "text-[var(--brand-primary-strong)] border-[var(--brand-primary)]/30 bg-[var(--brand-primary-soft)]",
   readTime: "12 min read",
@@ -24,12 +24,12 @@ export const hanumanChalisaEssay: JournalEssay = {
   authorBio: "Written and edited by the Shoonaya team from the sources listed with this essay. It is not the work of a single named scholar.",
   publishedDate: "November 2026",
   emblem: "/relics/hanuman-gada.png",
-  excerpt: "Why is the Hanuman Chalisa recited by over a hundred million people daily? We explore the 16-matra poetic meter, Shani's celestial covenant, and the neurobiology of fearlessness.",
+  excerpt: "Why is the Hanuman Chalisa recited by over a hundred million people daily? We explore the 16-matra poetic meter, Shani's celestial covenant, and the hymn's place as a prayer for courage.",
   keyTakeaways: [
     "The 40-Verse Structure: Authored in the 16th century by Goswami Tulsidas in sacred Awadhi, the hymn comprises two opening Dohas (cleansing the mirror of the mind), forty Chaupais (four-line rhymed quatrains in strict 16-matra meter), and one closing Doha.",
     "The Planetary Covenant of Shani (Saturn): In Pauranic tradition, when Hanuman freed Shani Deva from Ravana's subterranean prison in Lanka, Shani granted an eternal blessing: no devotee who takes refuge in Sri Hanuman shall ever be tormented by Saturn's malefic gaze (Sade Sati or Dhaiya).",
     "Rahu & Ketu Phobia Dissolution: Verse 24 ('Bhoot pishach nikat nahi aavai...') is traditionally recited for courage against the fear, dread, and disquiet astrologically associated with Rahu and Ketu. This is a devotional practice for fear and dread, not a treatment for panic disorder or sleep paralysis -- those are real conditions that warrant a doctor or mental-health professional.",
-    "Neuro-Acoustic Entrainment: The unbroken, rhythmic 16-matra Chaupai meter operates as an acoustic metronome. Chanting it at a moderate pace naturally decelerates breathing to 5 to 6 breaths per minute, elevating Heart Rate Variability (HRV) and stabilizing vagal nerve tone.",
+    "Rhythm and Breath: The steady 16-matra Chaupai meter gives the recitation a regular beat. In a study of 23 healthy adults, reciting a prayer or a mantra at about six breaths a minute strengthened healthy heart rhythms (Bernardi et al., 2001). The Chalisa itself was not tested.",
     "The 100-Recitation Protocol (Sat Baar): Verse 38 ('Jo sat bar path kare koi, chhootahi bandi maha sukh hoi') establishes the traditional remedial discipline of 100 recitations for resolving insurmountable legal, physical, or karmic bondage."
   ],
   sections: [
@@ -38,7 +38,7 @@ export const hanumanChalisaEssay: JournalEssay = {
       paragraphs: [
         "In hospital waiting rooms, packed commuter trains in Mumbai, quiet diaspora bedrooms in London, and remote Himalayan hermitages, one sacred text is whispered with greater frequency than almost any other in human history: the Sri Hanuman Chalisa.",
         "Composed in the 16th century by the saint-poet Goswami Tulsidas while imprisoned by the Mughal Emperor Akbar in Delhi, the forty verses have become the universal spiritual armor of the Hindu world. When a child fears the dark, when an adult faces devastating medical news, or when a family confronts crippling financial distress, the instinct is singular: open the Chalisa.",
-        "Yet what is the source of this hymn's extraordinary, unyielding power? Is it merely comforting folklore, or does the text embody an exact science of linguistic prosody, neuro-acoustic resonance, and planetary astrological protection?"
+        "Yet what is the source of this hymn's extraordinary, unyielding power? Is it merely comforting folklore, or does its strength lie in the poetry itself, its rhythm, and the devotion of those who recite it?"
       ]
     },
     {
@@ -46,8 +46,8 @@ export const hanumanChalisaEssay: JournalEssay = {
       paragraphs: [
         "In Sanskrit and Prakrit metric theory (Chhanda Shastra), the rhythm of poetic chanting is measured not in syllables, but in Matras (morae or units of acoustic duration). A short vowel (Laghu) equals one matra; a long vowel (Guru) equals two matras.",
         "The Hanuman Chalisa is composed in the classical Chaupai meter of Awadhi. Each Chaupai consists of four rhythmic feet (Padas), with each half-verse containing precisely sixteen Matras, culminating in a balanced rhyming couplet (Tuk).",
-        "This sixteen-beat rhythm is not decorative; it is deeply hypnotic and grounding. When chanted aloud, the predictable 16-matra cycle naturally entrains the respiratory rhythm. An average recitation of one Chaupai takes between 10 and 12 seconds, corresponding precisely to the physiological resonance frequency of the human cardiovascular system (0.1 Hz).",
-        "This breathing cadence induces immediate coherence between heart rate and blood pressure, shifting the autonomic nervous system from sympathetic fight-or-flight agitation into parasympathetic fearlessness (Abhaya)."
+        "This sixteen-beat rhythm is not decorative: it makes the hymn easy to remember, easy to recite together, and steadying to say aloud. At an unhurried pace, it also tends to slow the breath.",
+        "Slow recitation has been studied. When 23 healthy adults said the rosary prayer or a yoga mantra at about six breaths a minute, their cardiovascular rhythms and the reflex that steadies blood pressure both strengthened (Bernardi et al., 2001). The Chalisa was not part of that study, and your own pace may differ. The tradition's own word for what the hymn gives is Abhaya, fearlessness."
       ],
       quote: {
         text: "Having cleansed the mirror of my heart with the dust of the holy Guru's lotus feet, I narrate the pure glory of Raghuvara, which bestows the four fruits of human existence.",
@@ -77,7 +77,7 @@ export const hanumanChalisaEssay: JournalEssay = {
     {
       heading: "Automating Your Hanuman Sadhana with Shoonaya",
       paragraphs: [
-        "Whether you recite the Chalisa once every morning before work, seven times on Tuesday evening, or 108 times during Hanuman Jayanti, maintaining rhythmic consistency is the key to deep neurological transformation.",
+        "Whether you recite the Chalisa once every morning before work, seven times on Tuesday evening, or 108 times during Hanuman Jayanti, steadiness is what lets the practice take root.",
         "The Shoonaya App features an interactive Hanuman Chalisa practice module: listen to authentic, slow-tempo Awadhi vocal chanting, follow verse-by-verse bilingual Devanagari and English meanings, and track your daily repetitions with the built-in haptic Japa counter.",
         "Banish fear, awaken boundless vitality, and walk through the world anchored in unshakeable spiritual strength."
       ]

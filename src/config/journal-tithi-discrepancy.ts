@@ -50,8 +50,8 @@ export const tithiDiscrepancyEssay: JournalEssay = {
         "Because both the Earth's orbit around the Sun and the Moon's orbit around the Earth are elliptical (with fluctuating orbital velocities according to Kepler's second law), the actual duration of a tithi fluctuates continuously—ranging from approximately 19 hours to 26 hours. Crucially, the instant a tithi begins and ends is a cosmic universal instant: when the Moon reaches 12 degrees of separation from the Sun, that astronomical alignment occurs simultaneously for observers in New York, London, New Delhi, and Tokyo."
       ],
       quote: {
-        text: "The separation of the Sun and the Moon by twelve degrees of longitude constitutes a Tithi. Because celestial velocities vary, its span varies from fifty-four to sixty-five ghatikas.",
-        source: "Surya Siddhanta, Chapter 14, Shloka 12"
+        text: "As the moon, setting out from the sun, moves from day to day eastward, that is the lunar method of reckoning time: a lunar day (tithi) is to be regarded as corresponding to twelve degrees of motion.",
+        source: "Surya Siddhanta, Chapter 14, Verse 12 (translated by Ebenezer Burgess)"
       }
     },
     {
@@ -70,10 +70,6 @@ export const tithiDiscrepancyEssay: JournalEssay = {
         "On Karwa Chauth, married women fast throughout the day and break the fast only after offering Arghya to the rising Moon. The Shastras specify that the fourth lunar day (Krishna Paksha Chaturthi) must be present when the Moon rises above the observer's horizon.",
         "Because the Moon's rising time changes by approximately 50 minutes each day and depends heavily on the observer's geographic latitude and longitude, the Moon in London or Chicago will rise at a completely different universal moment than in Delhi. If a diaspora devotee blindly adopts an Indian calendar date, the Chaturthi tithi may have already elapsed before the moon rises in North America, resulting in the fast being broken during Panchami—an explicit shastric flaw."
       ],
-      quote: {
-        text: "In all matters of vrata and utsava, the determination of the auspicious time must be made according to the rising of the luminaries at the place of the performer, not at a distant land.",
-        source: "Nirnaya Sindhu, Prakarana 2, Tithi-Nirnaya"
-      }
     },
     {
       heading: "One Instant, Two Calendar Days: A 2027 Example",

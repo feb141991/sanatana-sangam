@@ -34,7 +34,7 @@ export const navratri2027Essay: JournalEssay = {
   keyTakeaways: [
     "Chaitra (Vasanta) Navratri begins on Wednesday, 7 April 2027.",
     "Sharad Navratri begins on Thursday, 30 September 2027 (Ashwin Shukla Pratipada).",
-    "Ghatasthapana is performed during Pratipada morning (Pratahkaala) or Abhijit Muhurta while avoiding Chitra Nakshatra and Vaidhriti Yoga; check local Ashtami and Navami timings in Shoonaya.",
+    "Ghatasthapana is performed during Pratipada morning (Pratahkaala) or Abhijit Muhurta, avoiding Chitra Nakshatra and Vaidhriti Yoga where possible; check local Ashtami and Navami timings in Shoonaya.",
   ],
   sections: [
     {
@@ -42,11 +42,11 @@ export const navratri2027Essay: JournalEssay = {
       highlights: [
         { label: "Chaitra Navratri Begins", value: "7 April 2027", note: "Wednesday · Chaitra Pratipada" },
         { label: "Sharad Navratri Begins", value: "30 September 2027", note: "Thursday · Ashwin Pratipada" },
-        { label: "Ghatasthapana Rule", value: "Morning / Abhijit", note: "Avoid Chitra & Vaidhriti" },
+        { label: "Ghatasthapana Rule", value: "Morning / Abhijit", note: "Avoid Chitra & Vaidhriti where possible" },
       ],
       paragraphs: [
         "Twice a year at the junctions of spring and autumn, Navratri invites nine nights of devotion, fasting, and recitation of the Devi Mahatmya (Durga Saptashati). In 2027, Chaitra Navratri opens on Wednesday, 7 April, and Sharad Navratri opens on Thursday, 30 September.",
-        "According to the Devi Bhagavata Purana and Dharma Sindhu, Kalash installation (Ghatasthapana) belongs to the morning third of Shukla Pratipada, or Abhijit Muhurta around local solar noon if Chitra Nakshatra or Vaidhriti Yoga overlaps the morning. Always check Shoonaya's Panchang for local Ashtami and Navami tithi boundaries.",
+        "According to the Dharmasindhu, Kalash installation (Ghatasthapana) belongs to the first four hours or so after sunrise on Shukla Pratipada, avoiding Chitra Nakshatra and Vaidhriti Yoga where possible, or to Abhijit Muhurta around local solar noon if the morning cannot be used. Always check Shoonaya's Panchang for local Ashtami and Navami tithi boundaries.",
       ],
       quote: {
         text: "सर्वमङ्गलमाङ्गल्ये शिवे सर्वार्थसाधिके । शरण्ये त्र्यम्बके गौरि नारायणि नमोऽस्तु ते ॥",
@@ -94,9 +94,9 @@ export const navratri2027Essay: JournalEssay = {
         "Published opening dates for Chaitra Navratri (7 Apr 2027) and Sharad Navratri (30 Sep 2027) (read 28 November 2026).",
     },
     {
-      text: "Devi Bhagavata Purana & Dharma Sindhu (Ghatasthapana Rules)",
+      text: "Dharmasindhu (Ghatasthapana Rules)",
       reference:
-        "Devi Bhagavata Purana, Skandha 3, Chapter 26; Kasinatha Upadhyaya, Dharma Sindhu, Navaratra Prakarana.",
+        "Kashinatha Upadhyaya, Dharmasindhu, Pariccheda 2 (Navaratra).",
     },
     {
       text: "Devi Mahatmya (Durga Saptashati), Chapter 11, Verse 10",

@@ -59,8 +59,8 @@ export const uposathaVesakEssay: JournalEssay = {
         ],
       },
       quote: {
-        text: "Just as a clouded mirror is cleaned by effort, the Noble Uposatha cleanses a clouded mind when practiced with recollection of the Buddha, Dhamma, and Sangha.",
-        source: "Anguttara Nikaya 3.70 (Uposatha Sutta)",
+        text: "As they recollect their ethical conduct, their mind becomes clear, joy arises, and mental corruptions are given up. It’s just like cleaning a dirty mirror by exertion.",
+        source: "Anguttara Nikaya 3.70 (Uposatha Sutta, translated by Bhikkhu Sujato)",
       },
     },
     {

@@ -50,8 +50,8 @@ export const mahaShivratriEssay: JournalEssay = {
         "Under the canonical rules of the Nirnaya Sindhu, the entire calendar decision for Maha Shivratri rests on which civil date contains this Nishita Kaal window under Chaturdashi tithi. If Chaturdashi prevails during Nishita Kaal on Tuesday night, but ends before midnight on Wednesday, Tuesday is unequivocally Maha Shivratri."
       ],
       quote: {
-        text: "The fourteenth day of the dark half of Phalguna, when united with the midnight hour (Nishita), is celebrated as the auspicious Maha Shivratri, beloved of Hara.",
-        source: "Shiva Purana, Vidyeshvara Samhita, Chapter 9"
+        text: "This day shall be holier and greater for it. By the name Shivaratri, this tithi will be dear to me.",
+        source: "Shiva Purana, Vidyeshvara Samhita, Chapter 9, Verse 10"
       }
     },
     {
@@ -71,10 +71,6 @@ export const mahaShivratriEssay: JournalEssay = {
         "3. Third Prahar (Nishita Kaal / Midnight): The supreme quadrant. The Linga is bathed with clarified butter (Ghrita / Ghee). Ghee symbolizes intellect, spiritual illumination, and the burning away of karmic residue.",
         "4. Fourth Prahar (Post-Midnight to Dawn Twilight): The final quadrant leading into dawn. The Linga is bathed with pure honey (Madhu) and sugarcane juice, symbolizing the sweet nectar of spiritual liberation (Moksha) and divine bliss (Ananda)."
       ],
-      quote: {
-        text: "Milk in the first watch, yogurt in the second, ghee in the third, and honey in the fourth—thus let the devotee bathe the Linga through the four watches of the sacred night.",
-        source: "Linga Purana, Purva Bhaga, Chapter 85"
-      }
     },
     {
       heading: "Automating Your Nishita Kaal with Shoonaya",
@@ -98,7 +94,7 @@ export const mahaShivratriEssay: JournalEssay = {
   citations: [
     {
       text: "Lingodbhava appearance at midnight and the covenant of Phalguna Krishna Chaturdashi.",
-      reference: "Shiva Purana, Vidyeshvara Samhita, Chapters 9–11; Koti Rudra Samhita, Chapter 37."
+      reference: "Shiva Purana, Vidyeshvara Samhita, Chapter 9; Koti Rudra Samhita, Chapter 37."
     },
     {
       text: "Nishita Kaal mathematical definition and calendar selection rules based on nocturnal Chaturdashi vyapti.",

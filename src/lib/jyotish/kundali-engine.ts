@@ -143,7 +143,7 @@ const HOUSE_PURPOSE_LOCAL: Record<'en' | 'hi' | 'pa', Record<number, string>> = 
     5:  'blessing your creative merits, high intelligence, and past-life karma (Purvapunya)',
     6:  'testing you with daily healing discipline, service (Seva), and conquering obstacles',
     7:  'refining your mirrors of truth in sacred unions and close collaborations',
-    8:  'opening mystical pathways of deep yogic breath, intuition, and cellular rebirth',
+    8:  'opening mystical pathways of deep yogic breath, intuition, and inner renewal',
     9:  'revealing higher wisdom, alignment with spiritual gurus, and your ultimate destiny (Dharma)',
     10: 'manifesting high-quality public duty, worldly achievements, and noble accomplishments',
     11: 'multiplying community gains, wide aspirations, and noble social impact',

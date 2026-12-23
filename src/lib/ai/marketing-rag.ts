@@ -470,7 +470,7 @@ Task: Write the weekly newsletter. Output strictly valid JSON with this schema:
     const sections = [
       {
         title: "Celestial Rhythm: The Current Lunar Phase",
-        body: "As the lunar cycle transitions, the mind naturally fluctuates between sensory outwardness and internal reflection. Aligning our daily pauses with the twilight sandhyas grounds the nervous system against modern cognitive fatigue.",
+        body: "As the lunar cycle transitions, the mind naturally fluctuates between sensory outwardness and internal reflection. Aligning our daily pauses with the twilight sandhyas gives the mind a steady pause in the day.",
         source: "Classical Panchang Astrometry",
       },
       {

@@ -19,6 +19,4 @@ English); Mitakshara from Sanskrit Wikisource (`मिताक्षरा/प�
 
 Kept: the slug (existing links); the thermic-effect paragraph and its Westerterp 2004 citation.
 
-Seen and not changed: the Gita key takeaway says Rajasic food produces "anxiety, and inflammation" and Tamasic food
-"mental fog … and depression". Gita 17.9 says Rajasic foods give pain, grief and disease (duḥkha-śoka-āmaya), and 17.10
-lists stale, tasteless, putrid, leftover and impure food without naming its effects. A separate wording change.
+The Gita lines (17.7–10) were corrected afterwards: see `unsupported-claims-sources-2026-12-22.md`, section 3.

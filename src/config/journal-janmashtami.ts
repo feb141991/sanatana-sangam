@@ -48,10 +48,6 @@ export const janmashtamiEssay: JournalEssay = {
         "The Srimad Bhagavatam records that Sri Krishna took birth in the pitch darkness of the midnight hour inside the prison of Kamsa in Mathura, while the 8th tithi of the dark fortnight reigned and storm clouds thundered.",
         "Therefore, the Smarta rule prioritizes Nishita Kaal (the 8th Muhurta of the night, centered around astronomical midnight). If Krishna Ashtami tithi is active during Nishita Kaal on Wednesday night, Smartas must observe Janmashtami on Wednesday, even if the tithi was not present when the sun rose on Wednesday morning."
       ],
-      quote: {
-        text: "When the eighth day of the dark half of Bhadrapada is joined with the midnight hour, let the householder observe the sacred birth of Krishna, even if the constellation of Rohini is absent.",
-        source: "Nirnaya Sindhu, Pariccheda 2 (Janmashtami Nirnaya)"
-      }
     },
     {
       heading: "The Vaishnava Mandate: Shuddha Tithi and Rohini Nakshatra",
@@ -60,10 +56,6 @@ export const janmashtamiEssay: JournalEssay = {
         "Vaishnava jurisprudence strictly forbids observing any festival on a day that is 'Viddha' (pierced or contaminated). If Saptami (the 7th tithi) touches the eastern horizon at sunrise (or within the 96-minute Arunodaya period before sunrise), that entire day is considered Saptami-Viddha Ashtami. Eating grains or celebrating the supreme Lord's descent on a day tainted by Saptami is considered by Sanatana Goswami to be a spiritual offense.",
         "Furthermore, Vaishnavas place enormous emphasis on Rohini Nakshatra (the Aldebaran star field), the maternal birth star of Krishna. If Ashtami is tainted by Saptami on Day 1, Vaishnavas universally defer the celebration to Day 2 (often termed Sri Krishna Jayanti), celebrating on the day that is pure (Shuddha) and united with Rohini Nakshatra, even if the calendar day is technically Navami."
       ],
-      quote: {
-        text: "Even if joined with midnight, an Ashtami touched by Saptami must be rejected as one would reject venom; let the pure devotee observe the holy advent on the following day when the tithi is unmixed.",
-        source: "Hari Bhakti Vilasa, Vilasa 15, Verses 28–30"
-      }
     },
     {
       heading: "The Cosmic Miracle: The Rare Jayanti Yoga",
@@ -71,7 +63,7 @@ export const janmashtamiEssay: JournalEssay = {
         "In certain years, the celestial clock achieves an exquisite, rare alignment where the debates between Smartas and Vaishnavas vanish completely. This configuration is known in the Puranas as Jayanti Yoga.",
         "Jayanti Yoga occurs when four celestial factors align simultaneously:",
         "1. Krishna Paksha Ashtami tithi is actively reigning.\n2. Rohini Nakshatra is concurrently active.\n3. The alignment intersects the exact midnight hour (Nishita Kaal).\n4. The day falls on a Monday or a Wednesday (the traditional day of Krishna's birth).",
-        "The Bhavishya Purana declares that fasting and worshiping during a true Jayanti Yoga absolves the sins of three hundred past lifetimes, liberating the soul from maternal rebirth and granting unbroken residence in the transcendental realm of Goloka Vrindavan."
+        "The Agni Purana (183.2) says that one who fasts on this Ashtami, joined with Rohini at midnight, is freed from the sins of seven births."
       ]
     },
     {

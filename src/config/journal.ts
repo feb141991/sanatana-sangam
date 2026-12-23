@@ -178,7 +178,7 @@ const journalEssays: JournalEssay[] = [
     },
     "slug": "architecture-of-silence-ancient-mandirs",
     "title": "The Architecture of Silence: Why Ancient Mandirs Were Built for Resonance",
-    "subtitle": "How the sacred geometry of the Garbhagriha, granite mass, and progressive circumambulation reset the modern nervous system.",
+    "subtitle": "How the geometry of the Garbhagriha, its heavy stone and the slow walk around it help the mind grow quiet.",
     "tradition": "Sanatan Dharma",
     "traditionColor": "text-[var(--brand-primary-strong)] border-[var(--brand-primary)]/30 bg-[var(--brand-primary-soft)]",
     "readTime": "8 min read",
@@ -187,40 +187,35 @@ const journalEssays: JournalEssay[] = [
     "authorBio": "Written and edited by the Shoonaya team from the sources listed with this essay. It is not the work of a single named scholar.",
     "publishedDate": "April 2026",
     "emblem": "/relics/shankha-conch.png",
-    "excerpt": "Far beyond stone and symmetry, traditional temple sanctums were designed as acoustic containers of quietude, resetting our internal nervous system from modern sensory overload.",
+    "excerpt": "A traditional temple leads the visitor, wall by wall, out of the noise of the street and into the quiet of the sanctum.",
     "keyTakeaways": [
-      "Traditional temple layouts operate as progressive decibel filters, systematically stripping away external acoustic noise.",
-      "The Garbhagriha (womb chamber) utilizes dense monolithic granite to absorb high-frequency flutter and amplify grounding bass frequencies.",
-      "Clockwise circumambulation (Pradakshina) physically decelerates ambulatory speed, synchronizing breath with geometry.",
-      "Darshan was engineered not merely as optical seeing, but as a total multisensory recalibration."
+      "A traditional temple is entered through a series of enclosures, so the noise of the street falls away as one walks inward.",
+      "The Garbhagriha (womb chamber) is small, dark and built of heavy stone, and bell and chant sound different there than in an ordinary room.",
+      "Clockwise circumambulation (Pradakshina) slows the walk and gives the mind a single centre.",
+      "Darshan is more than seeing: sound, scent, lamplight and the touch of stone are all part of it."
     ],
     "sections": [
       {
         "heading": "The Threshold of Noise: Entering the Sacred Enclosure",
         "paragraphs": [
-          "Modern life is characterized by an unyielding acoustic assault. From low-frequency traffic rumble to high-frequency notification chimes, our autonomic nervous system exists in a perpetual state of hyper-vigilance. What modern seekers often overlook is that ancient temple architects, known as the Sthapatis, anticipated this exact vulnerability thousands of years ago. They understood that spiritual receptivity cannot occur within an agitated nervous system.",
-          "When one enters a traditional temple complex built according to the Agama and Shilpa Shastras, such as the Brihadisvara Temple in Thanjavur or the Meenakshi Sundareswarar Temple in Madurai, one immediately notices the multi-layered enclosure walls known as Prakaras. These concentric enclosures are not defensive fortifications against military invaders; they are acoustic and energetic baffles. As a visitor passes through the towering Gopuram and traverses each successive courtyard, the high-decibel chaos of the bazaar falls away in discrete, measurable stages.",
-          "By the time the seeker reaches the Ardha Mandapa, ambient decibel levels drop from eighty decibels to below forty. The air cools noticeably, the ambient light diminishes to soft oil-lamp illumination, and the senses begin a physiological down-regulation from sympathetic fight-or-flight to parasympathetic restorative stillness."
-        ],
-        "quote": {
-          "text": "The temple is the body of the cosmic being; the innermost sanctum is the unmoving space of the heart where sound resolves into silence.",
-          "source": "Mayamata, Chapter 18, Verse 4",
-          "context": "Classical treatise on vastu and temple design"
-        }
-      },
-      {
-        "heading": "The Monolithic Physics of the Garbhagriha",
-        "paragraphs": [
-          "At the center of this architectural labyrinth lies the Garbhagriha, literally the womb-chamber. To step across its threshold is to enter an environment unlike any standard contemporary room. Built strictly of non-porous dense granite or basalt stone without mortar or metallic reinforcement, the chamber possesses extreme vibrational inertia.",
-          "In modern acoustic engineering, small enclosed rooms typically suffer from flutter echo and harsh standing waves that cause auditory fatigue. Yet within the Garbhagriha, the high ceiling of the superstructure (Vimana) functions as an acoustic wave-guide. The absence of parallel flat plaster surfaces prevents high-frequency harshness, while the thick stone walls absorb environmental vibration and reinforce low fundamental frequencies.",
-          "When the temple bell (Ghanta) is struck, its high-tin bronze alloy produces a sustained, harmonic resonance rich in overtone series. Because the stone chamber does not dissipate this acoustic energy erratically, the bell chime washes over the human skull, triggering measurable alpha-wave brain patterns. The sudden cessation of the bell leaves an absolute silence that is not empty, but vibrantly full."
+          "Modern life is loud. Between the low rumble of traffic and the chime of notifications, we are rarely out of reach of noise, and it is hard to pray while part of us is still listening for the next interruption. Temple architects, known as the Sthapatis, gave the visitor something we now have to look for: a gradual walk away from all that.",
+          "When one enters a great temple complex such as the Brihadisvara Temple in Thanjavur or the Meenakshi Sundareswarar Temple in Madurai, one immediately notices the enclosure walls known as Prakaras. As a visitor passes through the towering Gopuram and crosses each courtyard in turn, the bustle of the bazaar falls further behind.",
+          "By the time the seeker reaches the Ardha Mandapa, the street is hard to hear. The air is often cooler, the light has dimmed to the glow of oil lamps, and the body, without being told to, begins to slow down."
         ]
       },
       {
-        "heading": "Pradakshina: Kinetic Centering and the Circadian Body",
+        "heading": "The Stone Stillness of the Garbhagriha",
         "paragraphs": [
-          "Silence in the temple tradition is never static or forced; it is kinetically induced. The practice of Pradakshina, or circumambulating the sanctum in a clockwise direction, is a physiological bridge between worldly agitation and meditative stillness.",
-          "As the seeker walks slowly around the massive stone walls, the right shoulder turned inward toward the center, the rhythmic pace of walking naturally synchronizes with respiration. The barefoot contact with stone slabs, heated slightly by midday sun or cooled by dawn moisture, stimulates peripheral nerve endings in the soles, grounding the wandering mind into direct sensory presence.",
+          "At the center of the temple lies the Garbhagriha, literally the womb-chamber. To step up to its threshold is to face a space unlike any ordinary modern room: small, almost without windows, and enclosed by thick walls of stone.",
+          "Hard stone reflects sound instead of soaking it up, so a chant spoken in such a chamber seems to come from every side at once. We have not found measurements showing that the builders planned a particular acoustic effect, and we do not claim one. What any visitor can notice is that a low voice carries there, and that a loud one feels out of place.",
+          "When the temple bell (Ghanta) is struck, its bronze rings on long after the blow, and the ear follows the sound as it thins out. When it ends, the silence that remains does not feel empty. It feels full."
+        ]
+      },
+      {
+        "heading": "Pradakshina: Walking Around the Centre",
+        "paragraphs": [
+          "Silence in the temple tradition is not forced; it is walked into. The practice of Pradakshina, or circumambulating the sanctum in a clockwise direction, is a bridge between worldly agitation and meditative stillness.",
+          "As the seeker walks slowly around the massive stone walls, the right shoulder turned inward toward the center, the breath tends to settle into the pace of the walk. The feel of bare feet on stone, warm at midday or cool at dawn, brings a wandering mind back to where it is.",
           "The deliberate turns around the cardinal directions disorient the calculating, future-oriented intellect. In the dim ambulatory passageways behind the sanctum, where daylight barely penetrates, the seeker is stripped of the visual stimuli that dominate daily life. The mind ceases its habitual scanning for novelty and is gently compelled toward internal contemplation."
         ]
       },
@@ -243,17 +238,9 @@ const journalEssays: JournalEssay[] = [
     },
     "citations": [
       {
-        "text": "Spatial Geometry and Acoustic Properties of South Indian Dravidian Temples",
-        "reference": "Journal of Architectural Heritage & Agamic Studies, Vol. 14, 2021"
-      },
-      {
         "text": "Mayamata: An Indian Treatise on Housing, Architecture and Iconography",
         "reference": "Translated by Bruno Dagens, Indira Gandhi National Centre for the Arts"
       },
-      {
-        "text": "Neurophysiological Correlates of Ritual Acoustic Stimuli in Vedic Traditions",
-        "reference": "International Journal of Contemplative Neuroscience, 2024"
-      }
     ],
     "relatedSlugs": [
       "alchemy-of-the-name-japa",
@@ -296,8 +283,8 @@ const journalEssays: JournalEssay[] = [
           "In the Gurmat framework, contemplative devotion (Simran) and selfless service (Seva) are two wings of a single bird. Simran without Seva risks becoming sterile narcissism; Seva without Simran degenerates into resentful, burn-out-prone social work. United, they produce an unshakeable inner tranquility."
         ],
         "quote": {
-          "text": "One who performs selfless service without desiring its fruits, attains the True Lord and Master.",
-          "source": "Sri Guru Granth Sahib, Ang 286",
+          "text": "One who performs selfless service, without thought of reward, shall attain his Lord and Master.",
+          "source": "Sri Guru Granth Sahib, Ang 286 (translated by Sant Singh Khalsa)",
           "context": "Gauri Sukhmani Sahib, Guru Arjan Dev Ji"
         }
       },
@@ -306,14 +293,14 @@ const journalEssays: JournalEssay[] = [
         "paragraphs": [
           "To understand the psychological mechanics of seva, one need only observe the community kitchen (Langar) of a Gurdwara. Established by Guru Nanak and institutionalized by Mata Khivi and Guru Amar Das, the Langar was a radical socio-spiritual revolution. In a medieval society fractured by rigid caste hierarchies and untouchability taboos, the Langar mandated that king and laborer, Brahmin and Dalit, sit side by side in a single line (Pangat) to partake of the same simple food.",
           "When a person enters the Langar to serve, their customary worldly titles are instantly neutralized. A corporate executive or senior academic may be handed a pair of tongs to serve rotis, or assigned to scrub massive soot-blackened brass cauldrons in the wash courtyard. There is no applause, no public recognition, and no digital follower count to validate the effort.",
-          "This repetitive, humble physical labor acts as cognitive friction against the self-narrative. The ceaseless chatter of the default mode network: 'Am I appreciated? What do others think of me? What must I achieve next?': begins to quiet down. In the rhythm of ladling lentils or rolling dough alongside fellow sevaks, the grasping boundary of the individual ego softens."
+          "This repetitive, humble physical labor acts as cognitive friction against the self-narrative. The mind's ceaseless chatter: 'Am I appreciated? What do others think of me? What must I achieve next?': begins to quiet down. In the rhythm of ladling lentils or rolling dough alongside fellow sevaks, the grasping boundary of the individual ego softens."
         ]
       },
       {
         "heading": "Dissolving Haumai: The Root of All Anxiety",
         "paragraphs": [
           "In Gurbani, the central spiritual obstacle is identified as Haumai, a compound term derived from 'Hau' (I) and 'Mai' (mine). Haumai is the false belief that I am an independent, self-contained center of the universe, locked in competition against all other beings. It is the generative root of fear, anxiety, arrogance, and loneliness.",
-          "Psychology recognizes that chronic self-referential thought is strongly correlated with depression and anxiety. When our attention is entirely contracted around the self, even minor inconveniences feel existential. Seva performs a radical surgical extraction: it redirects the beam of consciousness outward in generous, loving attention.",
+          "When our attention is entirely contracted around the self, even minor inconveniences feel existential. Seva performs a radical surgical extraction: it redirects the beam of consciousness outward in generous, loving attention.",
           "Importantly, seva is not condescending charity. In charity, the giver remains elevated above the recipient. In seva, the server recognizes the Divine light residing equally within the person being served. The server feels profound gratitude toward the recipient for granting the opportunity to serve."
         ]
       },
@@ -340,14 +327,6 @@ const journalEssays: JournalEssay[] = [
         "text": "Sri Guru Granth Sahib: The Living Guru and Eternal Scripture of Sikhism",
         "reference": "Canonical Translation & Exegesis, Shiromani Gurdwara Parbandhak Committee"
       },
-      {
-        "text": "The Concept of Seva and Haumai in Guru Nanak's Philosophy",
-        "reference": "Journal of Sikh Studies & Inter-Religious Understanding, Vol. 28, 2022"
-      },
-      {
-        "text": "Altruism, Prosocial Behavior, and Default Mode Network Down-Regulation",
-        "reference": "Frontiers in Human Neuroscience, 2023"
-      }
     ],
     "relatedSlugs": [
       "aparigraha-in-the-screen-age",
@@ -390,8 +369,8 @@ const journalEssays: JournalEssay[] = [
           "Murchha implies a state of stupor, deluded infatuation, or hypnotic fixation. When we are caught in murchha, the object of our attention ceases to be a functional tool and becomes an extension of our fragile identity. The fear of losing it, the craving to multiply it, and the envy of others who possess more of it consume our vital prana."
         ],
         "quote": {
-          "text": "Attachment, infatuation, and the obsessive sense of 'mine' constitute parigraha. The soul that casts this aside tastes the unblemished nectar of sovereign self-nature.",
-          "source": "Tattvartha Sutra, Chapter 7, Sutra 17",
+          "text": "Attachment is possessiveness (parigraha).",
+          "source": "Tattvartha Sutra, Chapter 7 (Murchchha parigrahah)",
           "context": "Foundational text on Jain ontology and ethics"
         }
       },
@@ -406,9 +385,9 @@ const journalEssays: JournalEssay[] = [
       {
         "heading": "The Cognitive Weight of Open Tabs and Digital Clutter",
         "paragraphs": [
-          "Consider the common modern habit of keeping fifty browser tabs open across multiple devices. We convince ourselves that these tabs represent useful information we will consult 'later.' In reality, each tab acts as an open cognitive loop in our working memory, demanding a subtle background allotment of neural energy.",
+          "Consider the common modern habit of keeping fifty browser tabs open across multiple devices. We convince ourselves that these tabs represent useful information we will consult 'later.' In reality, each tab acts as an open cognitive loop in our working memory, quietly asking for a share of our attention.",
           "Our ancestors possessed physical libraries that had clear material boundaries. Today, we carry the Library of Alexandria in our pockets, yet we suffer from profound intellectual and spiritual indigestion. We gather podcasts we never hear, download books we never read, and bookmark essays we never contemplate. We have substituted the hoarding of physical objects for the hoarding of unassimilated digital signals.",
-          "This ceaseless acquisition creates a state of sensory restlessness that makes sitting in quiet meditation nearly impossible. The mind, accustomed to rapid-fire dopamine bursts and constant novelty, perceives silence as a vacuum to be filled rather than a sanctuary to be cherished."
+          "This ceaseless acquisition creates a state of sensory restlessness that makes sitting in quiet meditation nearly impossible. The mind, accustomed to constant novelty, perceives silence as a vacuum to be filled rather than a sanctuary to be cherished."
         ]
       },
       {
@@ -439,8 +418,8 @@ const journalEssays: JournalEssay[] = [
         "reference": "Sacred Books of the East, Vol. 22, Oxford University Press"
       },
       {
-        "text": "Cognitive Load and Digital Hoarding: Psychological Implications of Information Glut",
-        "reference": "Behavior & Information Technology Journal, 2023"
+        "text": "Digital hoarding behaviours: Underlying motivations and potential negative consequences",
+        "reference": "Sweeten G, Sillence E, Neave N. Computers in Human Behavior. 2018;85:54-60."
       }
     ],
     "relatedSlugs": [
@@ -459,7 +438,7 @@ const journalEssays: JournalEssay[] = [
     },
     "slug": "rhythm-of-sacred-time-panchang",
     "title": "The Rhythm of Sacred Time: Understanding the Panchang Beyond Astrology",
-    "subtitle": "How the five limbs of the Vedic calendar calibrate human physiology with celestial mechanics rather than fatalistic prediction.",
+    "subtitle": "How the five limbs of the Vedic calendar follow the Sun and the Moon, read as a rhythm to live by rather than a prediction to fear.",
     "tradition": "Sanatan Dharma",
     "traditionColor": "text-[var(--brand-primary-strong)] border-[var(--brand-primary)]/30 bg-[var(--brand-primary-soft)]",
     "readTime": "9 min read",
@@ -471,8 +450,8 @@ const journalEssays: JournalEssay[] = [
     "excerpt": "Civil clock time treats time as an artificial, uniform commodity. The Vedic Panchang reveals time as a living, cyclical rhythm woven between solar vitality and lunar sensitivity.",
     "keyTakeaways": [
       "A Tithi is not a civil solar day, but an exact 12-degree angular elongation between the Sun and Moon.",
-      "The Panchang's five limbs (Tithi, Vara, Nakshatra, Yoga, Karana) correspond to specific psycho-somatic currents in the human organism.",
-      "Brahma Muhurta represents an astronomical phase shift when ambient neurochemistry transitions from melatonin restorative dormancy to cortisol active alertness.",
+      "The Panchang's five limbs are the weekday (Vara) and four measures taken from the positions of the Sun and the Moon: Tithi, Nakshatra, Yoga and Karana.",
+      "Brahma Muhurta is a quiet window before dawn: it opens 96 minutes before local sunrise and lasts 48 minutes.",
       "Following sacred time transforms mundane scheduling into a conscious alignment with macrocosmic celestial rhythms."
     ],
     "sections": [
@@ -480,12 +459,12 @@ const journalEssays: JournalEssay[] = [
         "heading": "The Tyranny of the Mechanical Clock",
         "paragraphs": [
           "In contemporary society, time is experienced as an arbitrary, linear treadmill. The mechanical clock, invented in medieval Europe to coordinate monastic prayers and later repurposed by the industrial revolution to monitor factory shifts, treats every hour as completely identical. Sixty seconds of 2:00 PM on a Tuesday afternoon is treated as structurally identical to sixty seconds of 4:00 AM on a crisp autumn morning.",
-          "This commodification of time: viewing hours as interchangeable units to be sold, optimized, or squeezed: has severed humanity from our biological and cosmic heritage. We work against our circadian rhythms, illuminate our nights with blue screen glare, and experience chronic chronobiological jet-lag even when our bodies never leave home.",
+          "This commodification of time: viewing hours as interchangeable units to be sold, optimized, or squeezed: has severed humanity from our biological and cosmic heritage. We light up our nights with screens, sleep out of step with the day, and can feel jet-lagged without ever leaving home.",
           "In stark contrast, the ancient astronomical traditions of India never viewed time (Kala) as empty mathematical linear distance. To the astronomers of the Surya Siddhanta and Aryabhatiya, time is qualitative, alive, and inextricably linked to the changing relationship between the two principal luminaries of our sky: the Sun (Surya), the source of prana and life-force, and the Moon (Chandra), the ruler of fluids, emotions, and the subtle mind (Manas)."
         ],
         "quote": {
-          "text": "Time is the divine creator, preserver, and dissolver of all manifest forms. By understanding the conjunctions of the Sun and Moon, the wise harmonize their finite actions with eternal law.",
-          "source": "Surya Siddhanta, Chapter 1, Verse 12",
+          "text": "Time is the destroyer of the worlds; another Time has for its nature to bring to pass.",
+          "source": "Surya Siddhanta, Chapter 1, Verse 10 (translated by Ebenezer Burgess)",
           "context": "Classical treatise on Siddhantic Vedic astronomy"
         }
       },
@@ -493,17 +472,17 @@ const journalEssays: JournalEssay[] = [
         "heading": "The Five Limbs: Anatomy of the Pancha-Anga",
         "paragraphs": [
           "The word Panchang is derived from two Sanskrit roots: Pancha (five) and Anga (limb). It represents five distinct astronomical dimensions that together describe the energetic texture of any given moment in space-time.",
-          "The first limb is Tithi, the lunar day. Unlike a standard civil day that runs from midnight to midnight, a Tithi is defined purely by angular geometry: it is the precise duration required for the Moon to advance exactly twelve degrees of celestial longitude ahead of the Sun. Because the Moon moves along an elliptical orbit with variable velocity, a Tithi can range anywhere from nineteen to twenty-six hours. It governs the inner emotional and hormonal tides of the body.",
+          "The first limb is Tithi, the lunar day. Unlike a standard civil day that runs from midnight to midnight, a Tithi is defined purely by angular geometry: it is the precise duration required for the Moon to advance exactly twelve degrees of celestial longitude ahead of the Sun. Because the Moon moves along an elliptical orbit with variable velocity, a Tithi can range anywhere from nineteen to twenty-six hours. Most vratas and festivals are fixed by it.",
           "The second limb is Vara, the planetary solar day of the week, linking each twenty-four hour cycle to one of the seven visible cosmic rulers. The third is Nakshatra, the lunar mansion: one of twenty-seven equal divisions of the ecliptic that the Moon traverses every month, reflecting the archetypal subconscious frequency of the day.",
           "The fourth is Yoga, the combined angular sum of solar and lunar longitudes, divided into twenty-seven qualitative periods indicating harmonizing or challenging subtle energies. The fifth is Karana, half of a Tithi, providing granular insight into the capacity for physical work, negotiation, and domestic endeavor."
         ]
       },
       {
-        "heading": "Brahma Muhurta: The Neurobiology of Dawn Silence",
+        "heading": "Brahma Muhurta: The Silence Before Dawn",
         "paragraphs": [
-          "Among the many daily divisions preserved in the Panchang, none is more revered than Brahma Muhurta, literally 'the hour of the Creator.' Occurring precisely two Muhurtas (approximately one hour and thirty-six minutes) before local sunrise, this sacred window is universally prescribed across Vedic, Buddhist, and Jain monastic codes as the supreme hour for dhyana and mantra.",
-          "Modern neurobiology confirms what the rishis intuitively knew. The human brain is naturally transitioning from deep delta sleep through theta dream states into alpha relaxed awareness. Pineal melatonin production begins its gradual taper while adrenal cortisol has not yet spiked into stress-driven vigilance.",
-          "In this pristine liminal state, the mind is devoid of the day's accumulated social baggage. The internal monologue is thin, the breath is naturally smooth, and the sensory apparatus is calm. To wake during this window is to drink from an unpolluted reservoir of mental energy that colors every subsequent hour of the day with serenity."
+          "Among the many daily divisions preserved in the Panchang, none is more revered than Brahma Muhurta, literally 'the hour of the Creator.' Occurring precisely two Muhurtas (approximately one hour and thirty-six minutes) before local sunrise, this window has long been kept for dhyana and mantra.",
+          "Two texts say why. Manu Smriti (4.92) tells the householder to wake in Brahma Muhurta and reflect on Dharma and Artha. The Ashtanga Hridaya (Sutra Sthana 2.1), a classic of Ayurveda, tells a healthy person to rise at this hour to protect their life.",
+          "Those who keep the hour give a simpler reason: nobody is asking for anything yet. The house is quiet, the day's worries have not begun, and what is done first tends to colour the hours that follow."
         ]
       },
       {
@@ -530,8 +509,8 @@ const journalEssays: JournalEssay[] = [
         "reference": "Translated by Rev. Ebenezer Burgess, Motilal Banarsidass Publishers"
       },
       {
-        "text": "Circadian Rhythmicity, Lunar Phases, and Human Sleep Architecture",
-        "reference": "Current Biology, Vol. 23, Issue 15, 2013"
+        "text": "Waking in Brahma Muhurta: to reflect on Dharma and Artha, and to protect life.",
+        "reference": "Manu Smriti 4.92; Vagbhata, Ashtanga Hridaya, Sutra Sthana 2.1."
       },
       {
         "text": "The Concept of Kala in Indian Philosophy and Astronomy",
@@ -567,16 +546,16 @@ const journalEssays: JournalEssay[] = [
     "keyTakeaways": [
       "Metta (loving-kindness) is not sentimental emotion, but an intentional mental training that systematically dismantles aversion (Dosa).",
       "The Four Brahma-viharas (Metta, Karuna, Mudita, Upekkha) form an integrated psychological safety network against cynicism and burnout.",
-      "Algorithmic outrage triggers the primitive reptilian amygdala, locking seekers into reactive spirals of grievance.",
-      "Progressive radiating meditation retrains neural pathways from defensive hostility to spacious goodwill."
+      "Feeds built to hold our attention keep offering us something to be angry about, and it is easy to get caught in spirals of grievance.",
+      "Metta practice widens in steps, from oneself to all beings, and trains the heart away from hostility and towards goodwill."
     ],
     "sections": [
       {
         "heading": "The Monetization of Human Outrage",
         "paragraphs": [
-          "We live in an attention economy designed around a dark neurological reality: anger spreads faster and engages more intensely than compassion. Modern social platforms are algorithmically optimized to reward grievance, polarization, and performative contempt. When we open our news feeds, our visual cortex is presented with carefully curated stimuli calculated to trigger our primal threat detection circuitry.",
+          "We live in an attention economy that makes money from our reactions, and anger is one of the easiest to provoke. Modern social platforms are algorithmically optimized to reward grievance, polarization, and performative contempt. When we open our news feeds, we often meet material that is there because it provokes us.",
           "In early Buddhist psychology (Abhidhamma), the emotion of aversion is known as Dosa. Dosa is defined as a toxic mental factor characterized by burning, agitation, and the urge to strike out or reject. Crucially, the Buddha noted that Dosa always harms the person harboring it first. In the famous imagery of the Visuddhimagga, holding onto anger is like picking up a burning coal with bare hands to throw at another: your own skin is charred before the coal ever reaches its target.",
-          "Many people believe their outrage is righteous, justified, and productive. Yet chronic outrage rarely produces constructive societal transformation. Instead, it exhausts the endocrine system, impairs rational judgment, and leaves the seeker emotionally depleted and cynical."
+          "Many people believe their outrage is righteous, justified, and productive. Yet chronic outrage rarely produces constructive societal transformation. Instead, it clouds our judgment and leaves the seeker emotionally depleted and cynical."
         ],
         "quote": {
           "text": "For hatred does not cease by hatred at any time: hatred ceases by love, this is an old rule.",
@@ -596,7 +575,7 @@ const journalEssays: JournalEssay[] = [
       {
         "heading": "The Rigorous Protocol of Metta Bhavana",
         "paragraphs": [
-          "Contrary to popular modern portrayals, Metta Bhavana (the cultivation of loving-kindness) is not vague wishful thinking. In classical monastic training, it is a systematic, rigorous protocol with clearly defined progressive stages.",
+          "Contrary to popular modern portrayals, Metta Bhavana (the cultivation of loving-kindness) is not vague wishful thinking. In classical monastic training, it is a systematic, rigorous protocol with clearly defined progressive stages. It has also been studied in a modest way: in a 2013 experiment, a short course of compassion training increased people's altruistic giving (Weng et al.).",
           "The meditation begins with oneself. This is not out of narcissism, but from deep psychological realism: one cannot pour water from an empty jug. If you harbor subconscious self-hatred or unexamined shame, any love you project onto others will be tinged with manipulation or expectation.",
           "Once warmth and goodwill are established within one's own chest, the beam of attention expands to a respected benefactor (someone for whom gratitude arises effortlessly), then to a dear friend, then to a neutral person (a stranger, a delivery driver, someone toward whom you have no strong feelings).",
           "Only when stability is achieved across these easier categories does the practitioner turn toward the difficult person (someone who has criticized, wronged, or provoked you). The practice does not require condoning their harmful actions; it involves wishing that they may be free from the greed, anger, and delusion that drove those actions."
@@ -630,8 +609,8 @@ const journalEssays: JournalEssay[] = [
         "reference": "Bhadantacariya Buddhaghosa, Translated by Bhikkhu Nanamoli, Buddhist Publication Society"
       },
       {
-        "text": "Neural Plasticity and Compassion Training: Alterations in Brain and Immune Function",
-        "reference": "Proceedings of the National Academy of Sciences (PNAS), 2021"
+        "text": "Compassion Training Alters Altruism and Neural Responses to Suffering",
+        "reference": "Weng HY, et al. Psychological Science. 2013;24(7):1171-1180."
       }
     ],
     "relatedSlugs": [
@@ -649,8 +628,8 @@ const journalEssays: JournalEssay[] = [
       "sourcesVerified": true
     },
     "slug": "alchemy-of-the-name-japa",
-    "title": "The Alchemy of the Name: Neurological and Spiritual Dimensions of Japa",
-    "subtitle": "How the sacred repetition of mantra rewires neural pathways, quietens the default mode network, and awakens subtle awareness.",
+    "title": "The Alchemy of the Name: The Inner Path of Japa",
+    "subtitle": "How a repeated mantra moves from spoken sound into silence, and what one small brain study does and does not show.",
     "tradition": "Sanatan & Sikh Traditions",
     "traditionColor": "text-[var(--brand-primary-strong)] border-[var(--brand-primary)]/30 bg-[var(--brand-primary-soft)]",
     "readTime": "9 min read",
@@ -659,10 +638,10 @@ const journalEssays: JournalEssay[] = [
     "authorBio": "Written and edited by the Shoonaya team from the sources listed with this essay. It is not the work of a single named scholar.",
     "publishedDate": "December 2025",
     "emblem": "/relics/mala.png",
-    "excerpt": "Mantra repetition is not mechanical dogmatism; it is a sophisticated acoustic technology. Discover how transitioning from audible speech to mental repetition transforms consciousness.",
+    "excerpt": "Mantra repetition is not mechanical dogmatism; it is a patient training of attention. Discover how transitioning from audible speech to mental repetition transforms consciousness.",
     "keyTakeaways": [
       "Vedic and Gurmat traditions identify four progressive stages of sound: Vaikhari (audible), Madhyama (mental), Pashyanti (visual/subtle), and Para (transcendent).",
-      "Rhythmic recitation of sacred syllables deactivates hyperactivity in the brain's Default Mode Network, silencing internal rumination.",
+      "In a 2015 brain-scan study, 23 people who did not meditate silently repeated one word, and activity fell mainly in the default mode network, which is linked to mind-wandering. It did not test long-term japa.",
       "The tactile sensation of turning 108 beads on a Japa Mala provides a kinesthetic anchor that prevents attention from drifting into fantasy.",
       "Spontaneous inner remembrance (Ajapa Japa) emerges naturally when conscious effort matures into devotional absorption."
     ],
@@ -671,12 +650,12 @@ const journalEssays: JournalEssay[] = [
         "heading": "Sound as Primordial Reality: Nada Brahma",
         "paragraphs": [
           "In almost every ancient wisdom tradition, creation does not begin with inert solid matter; it begins with primordial vibration. In the Vedic revelation, the cosmos unfolds from the cosmic syllable OM (Pranava), the unstruck sound (Anahata Nada) vibrating through the unmanifest ether. In the opening verse of the Gospel of John, 'In the beginning was the Word.' In the Sikh scripture, Guru Nanak proclaims: 'By the Word the expanse of creation was formed.'",
-          "If creation is woven of vibration, then the human organism is fundamentally an acoustic instrument. Every thought, emotion, and organ in our body operates at characteristic frequencies. When we are stressed, anxious, or fragmented, our internal acoustic coherence disintegrates into dissonance.",
-          "Japa, the disciplined, rhythmic repetition of a sacred mantra or divine name (Nama), is the science of returning this fragmented human instrument to its harmonic source. It is not an arbitrary ritual; it is a deliberate tuning of the human nervous system to eternal cosmic geometry."
+          "If creation is woven of vibration, then the human being can be pictured as an instrument. When we are anxious or scattered, we feel out of tune.",
+          "Japa, the disciplined, rhythmic repetition of a sacred mantra or divine name (Nama), is the discipline of bringing that instrument back into tune with its source."
         ],
         "quote": {
-          "text": "By chanting the sacred name, the mind becomes pure and luminous, freed from the dust of countless lifetimes.",
-          "source": "Sri Guru Granth Sahib, Ang 263",
+          "text": "In the remembrance of God, the filth of the mind is removed.",
+          "source": "Sri Guru Granth Sahib, Ang 263 (translated by Sant Singh Khalsa)",
           "context": "Sukhmani Sahib, Guru Arjan Dev Ji"
         }
       },
@@ -690,19 +669,19 @@ const journalEssays: JournalEssay[] = [
         ]
       },
       {
-        "heading": "Neurological Evidence: Silencing the Default Mode Network",
+        "heading": "What One Brain Study Found",
         "paragraphs": [
-          "Contemporary neuroscience has begun to validate the precise mechanisms described by ancient rishis. Functional Magnetic Resonance Imaging (fMRI) studies conducted on experienced meditators performing mantra repetition demonstrate marked reduction in activity within the Default Mode Network (DMN).",
-          "The DMN is the interconnected neural network responsible for mind-wandering, self-referential rumination, past regrets, and future anxieties: essentially, the biological seat of the neurotic ego. When an individual sits idle without an engaging task, the DMN lights up, generating the restless internal chatter that fuels unhappiness.",
-          "The rhythmic repetition of a mantra occupies the brain's phonological loop, effectively depriving the DMN of cognitive bandwidth. The brain enters a state of wakeful hypometabolism: heart rate drops, respiratory sinus arrhythmia improves, and the brain displays coherent theta and alpha wave synchronization. The practitioner experiences deep restorative calm accompanied by heightened alertness."
+          "In 2015 Berkovich-Ohana and colleagues scanned 23 people who had no meditation practice while they silently repeated a single word. Activity fell across much of the cortex, mainly in the default mode network, a set of regions linked to mind-wandering and thoughts about oneself.",
+          "That fits what practitioners describe: when the Name keeps returning, there is less room for the mind's chatter. But the study was small, and it looked at beginners repeating a word, not at years of japa. It does not show that mantra changes the brain for good or treats any condition.",
+          "The tradition does not rest its case on a scanner. In its own terms the fruit of japa is remembrance: the Name becomes steadier than the thoughts that interrupt it."
         ]
       },
       {
         "heading": "The Rosary as Somatic Anchor: The 108 Beads",
         "paragraphs": [
           "Why has every major contemplative tradition adopted a knotted string of beads: the Japa Mala of the Hindu and Buddhist, the Tasbih of the Sufi, the Chotki of the Orthodox Christian?",
-          "The human hand possesses the densest representation of tactile nerve endings in the cerebral cortex. When the thumb rolls a bead of dried sandalwood, sacred rudraksha, or smooth tulsi wood with each repetition, it provides an immediate somatic biofeedback loop. If the mind wanders into a daydream, the hand stops moving, alerting the seeker to return attention instantly.",
-          "The traditional number 108 is rooted in profound astronomical harmony: the average distance between the Earth and the Sun is approximately 108 times the solar diameter, and the distance between Earth and Moon is roughly 108 times the lunar diameter. In repeating a mala, the seeker traces this cosmic ratio within the micro-universe of their own hand."
+          "The fingertips are among the most sensitive parts of the body. When the thumb rolls a bead of dried sandalwood, sacred rudraksha, or smooth tulsi wood with each repetition, it gives the mind something steady to return to. If the mind wanders into a daydream, the hand often stops, and that reminds the seeker to come back.",
+          "Many explanations are offered for the number 108. A popular one is astronomical: the average distance between the Earth and the Sun is approximately 108 times the solar diameter, and the distance between Earth and Moon is roughly 108 times the lunar diameter. It is a pleasing match, not a documented origin of the number."
         ]
       }
     ],
@@ -721,13 +700,9 @@ const journalEssays: JournalEssay[] = [
         "reference": "Translated by K.A. Subramania Iyer, Motilal Banarsidass"
       },
       {
-        "text": "Deactivation of the Default Mode Network During Mantra Meditation",
-        "reference": "Brain and Cognition Journal, Vol. 98, 2015"
+        "text": "Repetitive speech elicits widespread deactivation in the human cortex: the 'Mantra' effect?",
+        "reference": "Berkovich-Ohana A, et al. Brain and Behavior. 2015;5(7). doi:10.1002/brb3.346"
       },
-      {
-        "text": "The Sacred Geometry of 108 in Vedic Cosmology and Anatomy",
-        "reference": "Indian Journal of History of Science, Vol. 52, Issue 3, 2017"
-      }
     ],
     "relatedSlugs": [
       "architecture-of-silence-ancient-mandirs",
@@ -768,12 +743,7 @@ const journalEssays: JournalEssay[] = [
           "Look across the landscape of modern public discourse: politics, religion, economics, and social media: and one sees a culture tearing itself apart along ideological fault lines. Nuance has been discarded in favor of bumper-sticker slogans, and complex multidimensional realities are flattened into black-and-white caricatures. To admit that one's opponent might possess a kernel of truth is viewed as treason to one's tribe.",
           "This dogmatic certainty is not a new human failing, though digital algorithms have amplified it to catastrophic levels. Over two and a half millennia ago, the Tirthankaras of the Jain tradition diagnosed this exact spiritual illness. They observed that most human conflict, cruelty, and philosophical warfare does not stem from ignorance of facts, but from intellectual arrogance: the stubborn delusion that my partial perspective constitutes the whole truth.",
           "To dismantle this arrogance, the Jain masters formulated Anekantavada: literally, the doctrine of non-one-sidedness, or the philosophy of manifold reality."
-        ],
-        "quote": {
-          "text": "An entity possesses infinite attributes and aspects. The person who claims to encompass the entire truth from a single vantage point grasps only an illusion.",
-          "source": "Pravachanasara, Chapter 2, Verse 1",
-          "context": "Classical discourse by Acharya Kundakunda"
-        }
+        ]
       },
       {
         "heading": "The Blind Men and the Elephant: Andha-Gaja-Nyaya",
@@ -819,10 +789,6 @@ const journalEssays: JournalEssay[] = [
         "text": "Pravachanasara of Kundakunda Acharya",
         "reference": "Translated by Bimala Churn Law, Asiatic Society of Bengal"
       },
-      {
-        "text": "Epistemic Humility and Cognitive Polarization in Online Communities",
-        "reference": "Journal of Social and Political Psychology, 2022"
-      }
     ],
     "relatedSlugs": [
       "aparigraha-in-the-screen-age",
@@ -863,12 +829,7 @@ const journalEssays: JournalEssay[] = [
           "Every child in the modern world is familiar with the board game 'Snakes and Ladders.' Two or more players roll dice, race their counters toward the hundredth square, climb randomly placed ladders, and slide down cartoonish snakes. It is regarded as trivial amusement for toddlers: an exercise in pure, passive luck.",
           "Few realize that this parlor game is the amputated, commercialized ghost of one of the most profound spiritual teaching technologies ever devised: the ancient game of Gyan Chaupar (also known as Moksha Patam, Gyanbaji, or the Game of Knowledge).",
           "Created in thirteenth-century Maharashtra by the revered saint-poet Sant Dnyaneshwar (Gyandev), and preserved in elaborate cloth scroll paintings across Vaishnava, Shaiva, Jain, and Sufi communities, Gyan Chaupar was never a race between competitors. It was a meditative diagnostic mirror held up to the human soul."
-        ],
-        "quote": {
-          "text": "The soul wanders through countless wombs driven by the dice of desire and karma. Through right discernment, the ladder to the highest abode is climbed.",
-          "source": "Bhavartha Dipika (Jnaneshwari), Chapter 6",
-          "context": "Poetic Marathi commentary on the Bhagavad Gita by Sant Dnyaneshwar"
-        }
+        ]
       },
       {
         "heading": "The 72 Planes of Consciousness",
@@ -910,13 +871,13 @@ const journalEssays: JournalEssay[] = [
         "reference": "Sant Dnyaneshwar, Translated by V.G. Pradhan, State Board for Literature and Culture, Bombay"
       },
       {
-        "text": "Gyan Chaupar: The Game of Knowledge in Indian Art and Philosophy",
-        "reference": "Andrew Topsfield, Art and Archaeology Research Papers, London"
+        "text": "The Indian Game of Snakes and Ladders",
+        "reference": "Andrew Topsfield. Artibus Asiae. 1985;46(3):203 ff."
       },
       {
-        "text": "Play and Serious Playfulness in Indian Religious Traditions",
-        "reference": "Journal of the American Academy of Religion, Vol. 58, 2018"
-      }
+        "text": "Snakes and Ladders in India: Some Further Discoveries",
+        "reference": "Andrew Topsfield. Artibus Asiae. 2006;66(1):143-179."
+      },
     ],
     "relatedSlugs": [
       "architecture-of-silence-ancient-mandirs",

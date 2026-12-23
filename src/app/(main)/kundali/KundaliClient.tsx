@@ -82,7 +82,7 @@ const DASHA_WISDOM: Record<string, {
     domains: 'Authority, government, father, health, vitality, career recognition',
     mantra: 'Om Hraam Hreem Hraum Sah Suryaya Namah',
     pros: 'Rise in career and social status, recognition from superiors, strong health and vitality, leadership opportunities, clarity of purpose.',
-    cons: 'Ego conflicts, strained relationships with father figures, excessive pride, health issues related to heart and eyes.',
+    cons: 'Ego conflicts, strained relationships with father figures, excessive pride.',
     remedies: 'Offer water to the rising sun daily, worship at a Shiva temple on Sundays, wear ruby (if well-placed).',
   },
   Chandra: {
@@ -91,7 +91,7 @@ const DASHA_WISDOM: Record<string, {
     domains: 'Mind, emotions, mother, home, intuition, water, travel, public',
     mantra: 'Om Shraam Shreem Shraum Sah Chandraaya Namah',
     pros: 'Emotional fulfilment, strong intuition, public popularity, peaceful home life, good for spiritual pursuits and creative arts.',
-    cons: 'Emotional instability, mood swings, over-sensitivity, disturbed sleep, issues with mother or women in life.',
+    cons: 'Emotional instability, mood swings, over-sensitivity, issues with mother or women in life.',
     remedies: 'Fast on Mondays, worship Devi (Durga, Lakshmi), keep silver with you, chant Chandra mantra 108 times at night.',
   },
   Mangal: {
@@ -100,7 +100,7 @@ const DASHA_WISDOM: Record<string, {
     domains: 'Courage, energy, siblings, land, property, discipline, surgery, sports',
     mantra: 'Om Kraam Kreem Kraum Sah Bhaumaya Namah',
     pros: 'Surge of physical energy, courage to take bold action, success in sports and physical endeavours, property gains, sibling support.',
-    cons: 'Aggression, accidents, conflicts, surgery risks, impulsiveness, fire/blood-related health issues.',
+    cons: 'Aggression, accidents, conflicts, impulsiveness.',
     remedies: 'Worship Hanuman on Tuesdays, donate red lentils, avoid anger and haste, wear red coral (if well-placed).',
   },
   Rahu: {
@@ -109,7 +109,7 @@ const DASHA_WISDOM: Record<string, {
     domains: 'Ambition, illusion, foreign lands, technology, unconventional paths, sudden events',
     mantra: 'Om Bhram Bhreem Bhraum Sah Rahave Namah',
     pros: 'Rapid material gains, success in technology and mass media, foreign travel and connections, breakthroughs via unconventional methods, sudden rise.',
-    cons: 'Confusion, obsession, deception from others, hidden enemies, health issues hard to diagnose, karmic debts surfacing.',
+    cons: 'Confusion, obsession, deception from others, hidden enemies, karmic debts surfacing.',
     remedies: 'Worship Durga or Kali, feed dogs, donate blue/black items on Saturdays, meditate to strengthen inner clarity.',
   },
   Guru: {
@@ -118,7 +118,7 @@ const DASHA_WISDOM: Record<string, {
     domains: 'Wisdom, dharma, children, higher education, spirituality, wealth, guru',
     mantra: 'Om Graam Greem Graum Sah Gurave Namah',
     pros: 'Spiritual awakening, academic success, wealth and prosperity, children\'s blessings, finding a genuine guru or mentor, deep dharmic clarity.',
-    cons: 'Overconfidence, excess weight gain, liver problems, complacency, over-generosity leading to financial strain.',
+    cons: 'Overconfidence, complacency, over-generosity leading to financial strain.',
     remedies: 'Worship Vishnu on Thursdays, offer turmeric and yellow flowers, donate to Brahmins, wear yellow sapphire (if suited).',
   },
   Shani: {
@@ -127,7 +127,7 @@ const DASHA_WISDOM: Record<string, {
     domains: 'Karma, discipline, delays, service, longevity, old age, justice, labour',
     mantra: 'Om Praam Preem Praum Sah Shanaischaraya Namah',
     pros: 'Karmic purification, lasting rewards for honest effort, discipline and endurance, career stability through merit, spiritual depth through solitude.',
-    cons: 'Slowdowns, delays, hardship and struggle, joint/bone issues, separation from loved ones, heavy responsibilities.',
+    cons: 'Slowdowns, delays, hardship and struggle, separation from loved ones, heavy responsibilities.',
     remedies: 'Worship Shani on Saturdays, light sesame oil lamp, serve the elderly and disabled, wear blue sapphire only after expert consultation.',
   },
   Budha: {
@@ -136,7 +136,7 @@ const DASHA_WISDOM: Record<string, {
     domains: 'Intellect, communication, business, writing, trade, education, youthfulness',
     mantra: 'Om Braam Breem Braum Sah Budhaya Namah',
     pros: 'Sharp intellect, business success, excellent communication, educational achievements, networking, writing and speaking opportunities.',
-    cons: 'Over-thinking, nervous system stress, indecisiveness, skin or speech disorders, trust issues in partnerships.',
+    cons: 'Over-thinking, restlessness, indecisiveness, trust issues in partnerships.',
     remedies: 'Worship Vishnu on Wednesdays, donate green clothes or moong dal, read sacred texts, wear emerald (if well-placed).',
   },
   Ketu: {
@@ -145,7 +145,7 @@ const DASHA_WISDOM: Record<string, {
     domains: 'Spirituality, liberation, past life karma, mysticism, healing, sudden events',
     mantra: 'Om Sraam Sreem Sraum Sah Ketave Namah',
     pros: 'Deep spiritual insights, psychic abilities, liberation from attachments, healing gifts, ancestral blessings, unexpected moksha-related experiences.',
-    cons: 'Confusion about identity and direction, mysterious illnesses, isolation, sudden losses, difficulty in the material world.',
+    cons: 'Confusion about identity and direction, isolation, sudden losses, difficulty in the material world.',
     remedies: 'Worship Ganesha, donate multi-coloured blankets, perform ancestral rites (Pitru Tarpan), avoid ego-driven ambitions.',
   },
   Shukra: {
@@ -154,7 +154,7 @@ const DASHA_WISDOM: Record<string, {
     domains: 'Love, marriage, beauty, arts, luxury, pleasure, relationships, women',
     mantra: 'Om Draam Dreem Draum Sah Shukraya Namah',
     pros: 'Romantic fulfilment, marriage and partnership bliss, artistic creativity, wealth and luxury, social charm, enjoyment of life\'s pleasures.',
-    cons: 'Overindulgence, laziness, relationship complications, kidney or reproductive issues, materialistic attachment.',
+    cons: 'Overindulgence, laziness, relationship complications, materialistic attachment.',
     remedies: 'Worship Lakshmi on Fridays, donate white clothes or sweets, practice brahmacharya in thought, wear diamond or white sapphire (if suited).',
   },
 };

@@ -1,6 +1,6 @@
 // ============================================================================
 // Journal Essay: Mantra Japa & Sacred Mala Rules
-// An In-depth Shastric, Neuro-Acoustic, and Liturgical Exploration of Japa Sadhana
+// An In-depth Shastric and Liturgical Exploration of Japa Sadhana
 // ============================================================================
 
 import type { JournalEssay } from "./journal";
@@ -26,11 +26,11 @@ export const mantraJapaMalaEssay: JournalEssay = {
   emblem: "/relics/mala.png",
   excerpt: "Why must the index finger never touch your prayer beads, and why is crossing the Meru bead strictly forbidden? We explore the sacred science of Japa malas and acoustic chanting tiers.",
   keyTakeaways: [
-    "The 108 + 1 Sacred Geometry: A classical Japa mala consists of exactly 108 beads plus one supreme bead called the Meru (or Guru bead). 108 corresponds to the cosmic nexus of 12 zodiac signs multiplied by 9 astrological planetary houses, and the 108 Upanishadic nadis converging upon the spiritual heart.",
-    "The Meru Inversion Rule: The practitioner must never cross over the Meru bead upon completing a cycle. Crossing the Meru disperses the accumulated prana; one must reverse the direction of the mala and count backward, honoring the Guru.",
+    "The 108 + 1 Sacred Geometry: A classical Japa mala consists of exactly 108 beads plus one supreme bead called the Meru (or Guru bead). One common explanation of the number is the 12 zodiac signs multiplied by the 9 planets.",
+    "The Meru Inversion Rule: The practitioner must never cross over the Meru bead upon completing a cycle. The Brihatkalottara, a Shaiva text, says that crossing it is a fault; one must reverse the direction of the mala and count backward, honoring the Guru.",
     "Tulsi vs. Rudraksha Archetypes: Tulsi wood beads are mandatory for Vaishnava mantras (Vishnu, Krishna, Rama, Narayana), cooling bodily heat and cultivating pure devotional surrender (Bhakti). Rudraksha seeds are sovereign for Shaiva and Shakta mantras (Shiva, Durga, Bhairava), cultivating grounding, focus, and detachment (Vairagya).",
     "The Index Finger Taboo: The beads must be rolled using the thumb (Angustha, representing the Supreme Consciousness) and the middle finger (Madhyama, representing Sattva). The index finger (Tarjani) represents the personal ego (Ahamkara) and must never touch the beads.",
-    "The Three Acoustic Tiers: Japa ascends through three energetic octaves: Vachika (spoken aloud—clearing surface mental chaos), Upamshu (whispered—100 times more potent), and Manasika (pure silent mental resonance—1,000 to 100,000 times more potent)."
+    "The Three Acoustic Tiers: Japa ascends through three energetic octaves: Vachika (spoken aloud—clearing surface mental chaos), Upamshu (whispered), and Manasika (silent and mental). Manu Smriti (2.85) ranks them at ten, a hundred and a thousand times the worth of a ritual sacrifice."
   ],
   sections: [
     {
@@ -38,7 +38,7 @@ export const mantraJapaMalaEssay: JournalEssay = {
       paragraphs: [
         "In every major contemplative tradition of the East, spiritual practitioners hold a string of beads in their right hand, moving quietly through cycles of prayer. In Sanatan Dharma, this practice is known as Japa—the continuous, loving repetition of a sacred acoustic name or formula (Mantra).",
         "Yet modern seekers often view the Japa mala as nothing more than a rudimentary counting tool, akin to a mechanical clicker. In classical Mantrashastra and the Agamas, however, a consecrated mala is an extraordinarily sensitive energetic battery.",
-        "With every rotation, the beads absorb the practitioner's bio-magnetic prana, emotional devotion, and acoustic vibration. Handled correctly according to Shastric etiquette, the mala becomes a powerful spiritual talisman that instantly calms the mind the moment it touches the fingers."
+        "With every rotation, the beads absorb the practitioner's prana, emotional devotion, and acoustic vibration. Handled correctly according to Shastric etiquette, the mala becomes a powerful spiritual talisman that instantly calms the mind the moment it touches the fingers."
       ]
     },
     {
@@ -51,21 +51,21 @@ export const mantraJapaMalaEssay: JournalEssay = {
         "3. Spatika (Quartz Crystal) and Kamal Gatta (Lotus Seed): Spatika crystal promotes absolute mental clarity and is sacred to Goddess Saraswati and Gayatri Japa, while black lotus seeds (Kamal Gatta) are employed specifically for Mahalakshmi abundance liturgies."
       ],
       quote: {
-        text: "The devotee who wears and chants upon Rudraksha is beloved of Hara; his mind becomes steady as an unmoving flame, and the illusion of worldly sorrow dissolves.",
-        source: "Shiva Purana, Vidyeshvara Samhita, Chapter 25"
+        text: "Rudraksha is dearest to Shiva and supremely purifying. By sight, by touch and by japa, it is said to take away all sins.",
+        source: "Shiva Purana, Vidyeshvara Samhita, Chapter 25, Verse 2"
       }
     },
     {
       heading: "The Anatomy of 108: Why the Meru Bead Must Never Be Crossed",
       paragraphs: [
         "Every classical mala contains exactly 108 counting beads, anchored by a single larger, crowning bead known as the Meru, Sumeru, or Guru bead.",
-        "The number 108 is the cosmic fingerprint of our solar system: the average distance between the Earth and the Sun is roughly 108 times the Sun's diameter, and the distance between the Earth and the Moon is roughly 108 times the Moon's diameter. In human esoteric physiology, 108 subtle energy channels (Nadis) converge upon the spiritual heart center (Hridaya Guha).",
-        "When the practitioner chants, they begin at the first bead adjacent to the Meru and move forward. When the 108th bead is completed, the Meru bead is reached again. The Shastras command an absolute rule: 'Merum langhayennaiva'—The Meru bead must never be jumped or crossed over.",
-        "The Meru represents the crown chakra (Sahasrara), the transcendent supreme reality, and the lineage of the spiritual Guru. Crossing over it dissipates the accumulated energetic circuit into the environment. Instead, upon reaching the 108th bead, the practitioner pauses in reverent gratitude, flips the mala with their fingers, and chants the subsequent round in reverse order, keeping the spiritual current contained and intensified within."
+        "Many explanations are offered for the number 108. A popular modern one is astronomical: the average distance between the Earth and the Sun is roughly 108 times the Sun's diameter, and the distance between the Earth and the Moon is roughly 108 times the Moon's diameter. It is a pleasing match, not a documented origin of the number.",
+        "When the practitioner chants, they begin at the first bead adjacent to the Meru and move forward. When the 108th bead is completed, the Meru bead is reached again. The Brihatkalottara states the rule: 'Meru na langhayet mantri', one who practises mantra should not cross the Meru, for crossing it brings fault.",
+        "The Meru represents the crown chakra (Sahasrara), the transcendent supreme reality, and the lineage of the spiritual Guru. To cross over it is to step over the Guru. Instead, upon reaching the 108th bead, the practitioner pauses in reverent gratitude, flips the mala with their fingers, and chants the subsequent round in reverse order, keeping the spiritual current contained and intensified within."
       ],
       quote: {
-        text: "Having reached the Meru, let the seeker never leap across it; let him turn the rosary backward and proceed, preserving the divine shakti.",
-        source: "Kularnava Tantra, Ullasa 15 (Japa Vidhi)"
+        text: "One who practises mantra should not cross the Meru; by crossing it, one incurs fault.",
+        source: "Brihatkalottara"
       }
     },
     {
@@ -79,10 +79,10 @@ export const mantraJapaMalaEssay: JournalEssay = {
     {
       heading: "The Three Acoustic Tiers of Japa",
       paragraphs: [
-        "In the Yogatattva Upanishad, Japa is classified into three progressive octaves of consciousness:",
-        "1. Vachika Japa (Audible Chanting): The mantra is pronounced aloud with clear phonetics. This is the foundational tier for beginners or when the mind is excessively turbulent, tired, or distracted. The physical sound waves force the sensory mind to focus.",
-        "2. Upamshu Japa (Whispered Chanting): The lips and tongue move gently, but the sound is completely inaudible to someone sitting right beside you. The Shastras declare Upamshu to be a hundred times more spiritually potent than Vachika, as it requires deeper internal concentration.",
-        "3. Manasika Japa (Silent Mental Chanting): The supreme summit. The lips, tongue, and throat remain completely stationary. The mantra pulses solely within the space of pure consciousness. Manasika Japa is ten thousand to a hundred thousand times more potent than spoken prayer, melting the boundary between the chanter and the Divine."
+        "Manu Smriti (2.85) ranks three kinds of Japa, each above ritual sacrifice:",
+        "1. Vachika Japa (Audible Chanting): The mantra is pronounced aloud with clear phonetics. This is the foundational tier for beginners or when the mind is excessively turbulent, tired, or distracted. Hearing the sound helps the mind to focus. Manu gives it ten times the worth of a ritual sacrifice.",
+        "2. Upamshu Japa (Whispered Chanting): The lips and tongue move gently, but the sound is completely inaudible to someone sitting right beside you. Manu gives it a hundred times the worth of a ritual sacrifice.",
+        "3. Manasika Japa (Silent Mental Chanting): The supreme summit. The lips, tongue, and throat remain completely stationary. The mantra pulses solely within the space of pure consciousness. Manu gives it a thousand times the worth of a ritual sacrifice."
       ]
     }
   ],
@@ -103,11 +103,11 @@ export const mantraJapaMalaEssay: JournalEssay = {
     },
     {
       text: "The rules governing Tulsi malas, non-crossing of the Meru bead, and finger postures.",
-      reference: "Sanatana Goswami, Hari Bhakti Vilasa, Vilasa 17 (Japa Prakarana); Kularnava Tantra, Ullasa 15."
+      reference: "Sanatana Goswami, Hari Bhakti Vilasa, Vilasa 17 (Japa Prakarana); Brihatkalottara (on not crossing the Meru)."
     },
     {
       text: "The three acoustic tiers of Japa: Vachika, Upamshu, and Manasika.",
-      reference: "Yogatattva Upanishad; Manu Smriti, Adhyaya 2, Verses 85–87."
+      reference: "Manu Smriti, Adhyaya 2, Verses 85–87."
     },
     {
       text: "Reciting a rhythmic mantra or prayer slows breathing to about six breaths per minute and measurably increases heart-rate variability and baroreflex sensitivity (a real, specific finding -- not a claim about Rudraksha itself).",

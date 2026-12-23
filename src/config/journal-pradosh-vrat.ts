@@ -15,7 +15,7 @@ export const pradoshVratEssay: JournalEssay = {
   },
   slug: "pradosh-vrat-twilight-window-and-shani-pradosham",
   title: "Pradosh Vrat: The Sacred Twilight Window for Dissolving Accumulated Karma",
-  subtitle: "How the 2-Ghatika Sandhya Kaal on Trayodashi Dissolves Emotional Turbulence, the Planetary Types of Weekday Pradoshams, and Shiva's Cosmic Dance.",
+  subtitle: "What the Sandhya Kaal on Trayodashi Is, What Each Weekday's Pradosham Is Kept For, and Shiva's Cosmic Dance.",
   tradition: "Sanatan Dharma",
   traditionColor: "text-[var(--brand-primary-strong)] border-[var(--brand-primary)]/30 bg-[var(--brand-primary-soft)]",
   readTime: "11 min read",
@@ -30,14 +30,14 @@ export const pradoshVratEssay: JournalEssay = {
     "The Trayodashi Alignment: Pradosh Vrat occurs twice each lunar month, on the 13th tithi (Trayodashi) of both the waxing (Shukla) and waning (Krishna) fortnights. If Trayodashi prevails during sunset, that civil day is designated for Pradosh Puja.",
     "The Weekday Planetary Archetypes: Each weekday imparts a distinct planetary remedy to the Pradosham. Shani Pradosham (Saturday) is venerated as the supreme remedy for Saturnine distress, chronic debt, and past-life karma, while Bhauma Pradosham (Tuesday) dissolves debts and litigation.",
     "The Ananda Tandava Dance: Classical Puranas record that during this precise twilight gate, Lord Shiva performs the ecstatic dance of cosmic bliss (Ananda Tandava) on Mount Kailash while all Devas and Rishis play instruments, neutralizing the world's accumulated negativity.",
-    "Somatic and Nervous System Balance: Sunset marks the physiological transition from sympathetic solar alertness to parasympathetic lunar rest. Fasting through this twilight reset recalibrates the autonomic nervous system and clears mental fog."
+    "A Pause at Sunset: Pradosha falls as the working day ends. Keeping it means stopping, lighting a lamp and sitting with Shiva at an hour when most of us are still rushing."
   ],
   sections: [
     {
       heading: "The Threshold of Dusk: Where Sound Resolves into Stillness",
       paragraphs: [
         "In traditional Vedic timekeeping, the junctions between cosmic states (Sandhyas) possess extraordinary energetic sensitivity. The morning twilight (Pratah Sandhya), the solar zenith at noon (Madhyahna Sandhya), and the evening dusk (Sayam Sandhya) are moments when the veil between external sensory perception and internal spiritual consciousness grows remarkably thin.",
-        "Among all evening junctions, none holds a more revered status in Shaivism than Pradosha—the twilight period of Trayodashi (the thirteenth lunar day). Celebrated twice a month, Pradosh Vrat is an ancient discipline observed by householders, ascetics, and kings alike to dissolve deep-seated karmic burdens, mental agitation, and physical disease.",
+        "Among all evening junctions, none holds a more revered status in Shaivism than Pradosha—the twilight period of Trayodashi (the thirteenth lunar day). Celebrated twice a month, Pradosh Vrat is an ancient discipline observed by householders, ascetics, and kings alike to dissolve deep-seated karmic burdens and mental agitation.",
         "Yet many devotees observe the fast without understanding its exact astronomical mechanics: why is the evening worship considered the sole heart of the vrat, and why does the weekday on which it falls drastically alter its spiritual remedy?"
       ]
     },
@@ -49,8 +49,8 @@ export const pradoshVratEssay: JournalEssay = {
         "Under the liturgical rules of the Nirnaya Sindhu, the entire determination of Pradosh Vrat depends on whether Trayodashi tithi intersects this 96-minute sunset window. Even if Trayodashi begins early in the morning, if it expires before sunset, that day is NOT Pradosh; the observance belongs to the day whose sunset catches the Trayodashi tithi."
       ],
       quote: {
-        text: "The three Ghatikas of the evening, centered upon the setting of the sun, are known as Pradosha. Worship performed therein removes all sins accumulated through millions of births.",
-        source: "Skanda Purana, Brahma Khanda, Chapter 14"
+        text: "On the thirteenth tithi, the evening is called Pradosha. Mahadeva is to be worshipped then.",
+        source: "Skanda Purana, Brahma Khanda, Brahmottara Khanda, Chapter 6, Verse 5"
       }
     },
     {
@@ -64,14 +64,14 @@ export const pradoshVratEssay: JournalEssay = {
     {
       heading: "The Seven Planetary Pradoshams: Choosing Your Remedy",
       paragraphs: [
-        "In traditional Vedic astrology (Jyotisha), the day of the week (Vara) on which Trayodashi lands imbues the fast with specific remedial power, governing planetary afflictions:",
-        "1. Shani Pradosh (Saturday): Revering Shiva on Saturday is the sovereign remedy for severe Saturn (Shani) transits, including Sade Sati, Kantaka Shani, and Ashtama Shani. It releases chronic karmic blockages, poverty, and deep-seated fears.",
-        "2. Bhauma / Mangal Pradosh (Tuesday): Governed by Mars (Mangala). It is famously known as Rina Vimochana Pradosh—the fast that dissolves unmanageable financial debts, legal entanglements, property disputes, and blood-related ailments.",
-        "3. Soma Pradosh (Monday): Governed by the Moon (Chandra). It pacifies psychological anxiety, insomnia, emotional volatility, and bestows mental tranquility and harmony in the home.",
-        "4. Budha Pradosh (Wednesday): Governed by Mercury (Budha). It removes cognitive delays, enhances intellect, blesses students with academic excellence, and supports business communications.",
+        "In traditional Vedic astrology (Jyotisha), the day of the week (Vara) on which Trayodashi lands gives the fast its name and the blessing devotees ask for. These are matters of faith, not medical, legal or financial advice:",
+        "1. Shani Pradosh (Saturday): Revering Shiva on Saturday is the sovereign remedy for severe Saturn (Shani) transits, including Sade Sati, Kantaka Shani, and Ashtama Shani. Devotees pray for release from poverty and deep-seated fears.",
+        "2. Bhauma / Mangal Pradosh (Tuesday): Governed by Mars (Mangala). It is famously known as Rina Vimochana Pradosh—the fast kept by those who pray to be free of debts, legal entanglements and property disputes.",
+        "3. Soma Pradosh (Monday): Governed by the Moon (Chandra). It is kept for a calm mind and harmony in the home.",
+        "4. Budha Pradosh (Wednesday): Governed by Mercury (Budha). It is kept for learning and clear speech, often by students and their parents.",
         "5. Guru Pradosh (Thursday): Governed by Jupiter (Brihaspati). It removes ancestral curses (Pitru Dosha), opens spiritual knowledge, and blesses couples seeking virtuous progeny.",
         "6. Shukra Pradosh (Friday): Governed by Venus (Shukra). It dissolves marital discord, attracts virtuous relationships, and restores aesthetic vitality and prosperity.",
-        "7. Ravi Pradosh (Sunday): Governed by the Sun (Surya). It enhances physical vitality, builds leadership aura, resolves bureaucratic hurdles, and supports fathers' health."
+        "7. Ravi Pradosh (Sunday): Governed by the Sun (Surya). It is kept for strength and leadership, and for the well-being of one's father."
       ],
     },
     {
@@ -96,7 +96,7 @@ export const pradoshVratEssay: JournalEssay = {
   citations: [
     {
       text: "Definition of the 2-Ghatika pre- and post-sunset Sandhya window for Pradosha.",
-      reference: "Skanda Purana, Brahma Khanda, Chapter 14; Kamalakara Bhatta, Nirnaya Sindhu, Pariccheda 2."
+      reference: "Skanda Purana, Brahma Khanda, Brahmottara Khanda, Chapter 6; Kamalakara Bhatta, Nirnaya Sindhu, Pariccheda 2."
     },
     {
       text: "The celestial Ananda Tandava dance on Mount Kailash during Trayodashi dusk.",

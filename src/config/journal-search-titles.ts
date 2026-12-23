@@ -11,7 +11,7 @@ export const JOURNAL_SEARCH_TITLES: Readonly<Record<string, string>> = {
   "aparigraha-in-the-screen-age": "Aparigraha in the Screen Age: Decluttering the Mind",
   "rhythm-of-sacred-time-panchang": "Understanding the Panchang Beyond Astrology",
   "metta-in-age-of-reaction": "Metta: The Psychology of Loving-Kindness",
-  "alchemy-of-the-name-japa": "Japa: Neurological and Spiritual Dimensions",
+  "alchemy-of-the-name-japa": "Japa: The Four Stages and the 108 Beads",
   "anekantavada-antidote-to-polarization": "Anekantavada: An Ancient Antidote to Polarization",
   "gyan-chaupar-cosmic-game-soul": "Gyan Chaupar: The Cosmic Board Game of the Soul",
   "kumbh-2027-haridwar-nashik-official-dates": "Kumbh 2027 Bathing Days: Haridwar & Nashik",

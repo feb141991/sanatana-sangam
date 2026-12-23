@@ -50,9 +50,9 @@ export const mahaShivaratri2027Essay: JournalEssay = {
         "Nishita Kaal is the eighth of fifteen nocturnal muhurtas, centered at the exact midpoint between local sunset and sunrise. Because sunset and sunrise vary by latitude and longitude, check Shoonaya's Panchang for your city's exact midnight window.",
       ],
       quote: {
-        text: "The fourteenth day of the dark half of Phalguna, when united with the midnight hour (Nishita), is celebrated as the auspicious Maha Shivratri, beloved of Hara.",
-        source: "Shiva Purana, Vidyeshvara Samhita, Chapter 9",
-        context: "Canonical scriptural basis for midnight Nishita Kaal worship",
+        text: "This day shall be holier and greater for it. By the name Shivaratri, this tithi will be dear to me.",
+        source: "Shiva Purana, Vidyeshvara Samhita, Chapter 9, Verse 10",
+        context: "Shiva speaking to Brahma and Vishnu",
       },
     },
     {
@@ -92,9 +92,9 @@ export const mahaShivaratri2027Essay: JournalEssay = {
         "Government of Uttarakhand, https://haridwarkumbh.uk.gov.in/snan-and-events (recorded in packages/dharma-rules/src/melas/mela-schedule.json, read 14 November 2026).",
     },
     {
-      text: "Shiva Purana, Linga Purana & Nirnaya Sindhu",
+      text: "Shiva Purana & Nirnaya Sindhu",
       reference:
-        "Shiva Purana, Vidyeshvara Samhita, Chapter 9; Linga Purana, Purva Bhaga, Chapter 85; Kamalakara Bhatta, Nirnaya Sindhu, Pariccheda 2.",
+        "Shiva Purana, Vidyeshvara Samhita, Chapter 9; Kamalakara Bhatta, Nirnaya Sindhu, Pariccheda 2.",
     },
   ],
   relatedSlugs: [

@@ -103,15 +103,9 @@ async function retrieveJyotishPramana(queryText: string): Promise<ShastricCitati
     return [
       {
         source: 'Brihat Parashara Hora Shastra',
-        reference: 'BPHS 3.11',
-        sanskrit: 'सूर्यो ब्रह्मा रविस्तद्वत् चन्द्रमा मनसः प्रभुः',
-        translation: 'Surya is the soul (Atman) and life-force; Chandra is the ruler of the mind (Manas) and emotional currents.',
-      },
-      {
-        source: 'Phaladeepika',
-        reference: 'Phala 26.10',
-        sanskrit: 'शान्तिकर्माणि तन्मन्त्रजपहोमार्चनादिभिः',
-        translation: 'Adverse planetary periods are balanced through Sattvic remedies: dedicated japa of mantras, contemplation, charitable feeding (dana), and non-harming (Ahimsa).',
+        reference: 'BPHS 3.12',
+        sanskrit: 'सर्वात्मा च दिवानाथो मनः कुमुदबान्धवः',
+        translation: 'The Sun, lord of the day, is the soul of all; the Moon, friend of the night lotus, is the mind.',
       },
     ];
   }
@@ -163,8 +157,8 @@ Task: Write a grounded Shastric synthesis. Output strictly valid JSON with this 
   "dashaChapterInsight": "2 paragraphs on the current Dasha period as a karmic curriculum for personal growth",
   "yogasAndDharmaInsight": "1-2 paragraphs detailing the strengths bestowed by the chart's planetary combinations",
   "sattvicRemedies": [
-    { "practice": "Name of Practice", "description": "How to perform it daily", "source": "Classical reference" },
-    { "practice": "Name of Practice", "description": "How to perform it daily", "source": "Classical reference" }
+    { "practice": "Name of Practice", "description": "How to perform it daily", "source": "Traditional practice" },
+    { "practice": "Name of Practice", "description": "How to perform it daily", "source": "Traditional practice" }
   ]
 }`;
 
@@ -187,13 +181,13 @@ Task: Write a grounded Shastric synthesis. Output strictly valid JSON with this 
         : [
             {
               practice: 'Surya Gayatri & Morning Water Offering (Arghya)',
-              description: 'Offer water to the morning sun at dawn to harmonize solar vitality and strengthen the nervous system.',
-              source: 'Brihat Parashara Hora Shastra 3.11',
+              description: 'Offer water to the morning sun at dawn as a daily act of gratitude.',
+              source: 'Traditional practice',
             },
             {
               practice: 'Mindful Japa & Regular Charity (Dana)',
               description: 'Dedicate 10 minutes to silent mantra japa followed by supportive feeding of animals or those in need.',
-              source: 'Phaladeepika 26.10',
+              source: 'Traditional practice',
             },
           ],
       citations,
@@ -213,13 +207,13 @@ Task: Write a grounded Shastric synthesis. Output strictly valid JSON with this 
       sattvicRemedies: [
         {
           practice: 'Surya Gayatri & Morning Arghya',
-          description: 'Offer fresh water in a copper vessel at sunrise while reciting the Gayatri Mantra to invigorate physical vitality and cognitive focus.',
-          source: 'Brihat Parashara Hora Shastra 3.11',
+          description: 'Offer fresh water in a copper vessel at sunrise while reciting the Gayatri Mantra as a daily act of gratitude.',
+          source: 'Traditional practice',
         },
         {
           practice: 'Sattvic Dana (Charitable Service)',
           description: 'Engage in regular, humble service to the needy or support educational institutions without desire for praise.',
-          source: 'Phaladeepika 26.10',
+          source: 'Traditional practice',
         },
       ],
       citations,

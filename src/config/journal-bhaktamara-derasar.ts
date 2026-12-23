@@ -47,10 +47,6 @@ export const bhaktamaraDerasarEssay: JournalEssay = {
         "Among all Jain devotional hymns in Sanskrit, the Bhaktamara Stotra stands alongside the Namokar Mantra in daily household and temple recitation. Composed in the luminous fourteen-syllable Vasantatilaka meter by Acharya Manatunga Suri, it takes its title from its opening compound—depicting celestials bowing with jewel-crowned heads before the tranquil feet of Lord Rishabhanatha (Adinatha).",
         "Traditional chronicles narrate how Acharya Manatunga was chained inside a dungeon after refusing royal coercion, and composed each stanza in unbroken equipoise until forty-eight verses had poured forth and his chains gave way. Both Shvetambara and Digambara communities recite the hymn, noting minor textual recension differences (48 verses vs. 44 verses in one classical Digambara stream) with equal reverence.",
       ],
-      quote: {
-        text: "Worshipping the Lord who illumines all beings with fearless equanimity, I undertake this hymn to praise the first Jina, who breaks the darkness of delusion.",
-        source: "Bhaktamara Stotra, Opening Invocation (Acharya Manatunga Suri)",
-      },
     },
     {
       heading: "Vitaraga Worship and Entering a Jain Derasar",

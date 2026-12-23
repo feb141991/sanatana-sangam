@@ -45,4 +45,17 @@ describe('festival story coverage and claim boundaries', () => {
       expect(story.shloka.source.trim().length, story.slug).toBeGreaterThan(0);
     }
   });
+
+  // 2026-12-22: 22 Ekadashi stories printed a verse that is not in the chapter credited (story-credit check). A verse
+  // may come back only with a passage somebody has read; add its story here in the same change.
+  it('an Ekadashi story prints a verse only when it was found in the source named', () => {
+    const credited = FESTIVAL_STORIES.filter((story) => story.slug.endsWith('Ekadashi') && story.shloka)
+      .map((story) => `${story.slug}: ${story.shloka!.source}`)
+      .sort();
+    expect(credited).toEqual([
+      'Devutthana Ekadashi: Śrī Veṅkaṭeśa Suprabhātam 2',
+      'Ekadashi: Agni Purāṇa 187.2',
+      'Shattila Ekadashi: Padma Purāṇa, Uttara Khaṇḍa 42.21–22',
+    ]);
+  });
 });

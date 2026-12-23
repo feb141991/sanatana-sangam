@@ -30,7 +30,7 @@ export const rahuKaalEssay: JournalEssay = {
     "The Flaw of Static 90-Minute Almanacs: Popular calendar charts assume an equinoctial 12-hour day (where 12 hours divided by 8 equals 90 minutes). In reality, summer daylight in London or Chicago can reach 16 hours (making each octant 120 minutes), while winter daylight shrinks to 8 hours (making each octant 60 minutes).",
     "The Weekday Octant Progression: In the classical South Indian and pan-Vedic tradition, Rahu Kaal follows a fixed octant sequence: Monday (2nd), Saturday (3rd), Friday (4th), Wednesday (5th), Thursday (6th), Tuesday (7th), and Sunday (8th).",
     "What Rahu Kaal Governs: Rahu Kaal strictly applies to the commencement of new, auspicious ventures (initiating travel, signing contracts, buying property, starting a medical procedure, or performing Griha Pravesh). Routine daily activities and continuous work are completely unaffected.",
-    "The Worship Exemption: Worship of Bhagavan Shiva, Goddess Durga, or Sri Bhairava is not prohibited during Rahu Kaal; in fact, the Agamas state that propitiating these fierce protectors during Rahu Kaal subdues Rahu's malefic shadow and brings profound courage."
+    "The Worship Exemption: Worship of Bhagavan Shiva, Goddess Durga, or Sri Bhairava is not prohibited during Rahu Kaal; in many South Indian temples, Goddess Durga is worshipped at this very hour, and devotees pray to her for courage."
   ],
   sections: [
     {
@@ -49,10 +49,6 @@ export const rahuKaalEssay: JournalEssay = {
         "However, on our tilted planet (with an axial inclination of 23.4 degrees), a 12-hour day occurs only twice a year during the equinoxes. In New York in June, daylight lasts nearly 15 hours and 6 minutes; each octant spans over 113 minutes. In December, daylight contracts to 9 hours and 15 minutes; each octant shrinks to roughly 69 minutes.",
         "A person in New York who relies on a fixed 7:30 AM to 9:00 AM table for Monday will step out of their home right into the heart of the true astronomical Rahu Kaal, completely unaware that their paper almanac was off by nearly an hour."
       ],
-      quote: {
-        text: "Divide the daytime into eight equal portions. In each day, the portion assigned to Rahu is shunned for the commencement of auspicious undertakings.",
-        source: "Muhurta Chintamani, Subhashita Prakarana"
-      }
     },
     {
       heading: "The Planetary Order of the Weekday Octants",
@@ -71,10 +67,6 @@ export const rahuKaalEssay: JournalEssay = {
         "However, Nitya Karma (daily routine duties), regular employment, medical emergencies, scheduled university examinations, ongoing travel already underway, and spiritual sadhana are totally exempt. You do not need to halt your car on the highway because Rahu Kaal has begun; you only need to avoid inaugurating the trip during that window.",
         "Moreover, in the Tantric and Agamic traditions, Rahu Kaal is considered the most powerful time of the week to worship Goddess Durga, Lord Shiva, or Sri Bhairava. Because Rahu represents illusion, fear, and worldly obsession (Maya), approaching the supreme deities during his hour dissolves his shadow and transforms fear into spiritual clarity."
       ],
-      quote: {
-        text: "Commence not journeys, marriages, investments, or entering of new dwellings during the hour of the shadow node; but regular duties and the worship of Shiva and Chandi proceed with great fruit.",
-        source: "Brihat Samhita, Samvatsara Sutra"
-      }
     },
     {
       heading: "Automating Your Rahu Kaal and Choghadiya with Shoonaya",
@@ -98,7 +90,7 @@ export const rahuKaalEssay: JournalEssay = {
   citations: [
     {
       text: "Division of day into eight octants and the assignment of Rahu Kaal across the weekdays.",
-      reference: "Ramadayalu, Muhurta Chintamani, Subhashita Prakarana; Kashinatha, Muhurta Martanda."
+      reference: "Kashinatha, Muhurta Martanda."
     },
     {
       text: "Inauspicious nature of Rahu Kaal for starting new ventures and exemption of routine daily duties.",

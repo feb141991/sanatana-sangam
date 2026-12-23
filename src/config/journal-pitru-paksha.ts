@@ -26,8 +26,8 @@ export const pitruPakshaEssay: JournalEssay = {
   emblem: "/relics/asana-kusha.png",
   excerpt: "Why are ancestral oblations strictly forbidden in the morning and evening? We explore the astronomy of Kutapa Kaal, the solar ingress into Virgo, and the subtle mechanics of Tarpan.",
   keyTakeaways: [
-    "The Astronomical Gateway: Pitru Paksha (the Fortnight of the Ancestors) occurs when the Sun transits into the sidereal constellation of Kanya (Virgo) during the dark half of Ashvina. The Shastras record that during this planetary alignment, the subtle membrane separating the physical realm from Pitruloka becomes uniquely porous.",
-    "The Kutapa Kaal Mandate: Ancestral Shradh must never be performed at dawn, dusk, or night. It must take place strictly during Kutapa Kaal (the 8th Muhurta of the day, roughly 11:36 AM to 12:24 PM) and Rohina Kaal, when the solar rays burn away the spiritual toxins of the subtle atmosphere.",
+    "The Astronomical Gateway: Pitru Paksha (the Fortnight of the Ancestors) occurs when the Sun transits into the sidereal constellation of Kanya (Virgo) during the dark half of Ashvina. The Dharmasindhu says that at this time Yama releases the ancestors, who go to their descendants.",
+    "The Kutapa Kaal Mandate: Ancestral Shradh must never be performed at dawn, dusk, or night. It must take place strictly during Kutapa Kaal (the 8th Muhurta of the day, roughly 11:36 AM to 12:24 PM) and Rohina Kaal, the part of the day the tradition sets aside for the ancestors.",
     "The Triad of Oblation (Water, Sesame, Kusha): Pure water acts as the vibrational carrier wave; black sesame seeds (Kala Til), ruled by Yama and Saturn, satisfy the subtle etheric hunger of departed souls; and Kusha grass (Pavitram) worn on the ring finger shields the practitioner's vital prana from psychic drainage.",
     "The Pancha Bali (Five Sacrificial Shares): Before concluding the Shradh meal, portions must be offered to five living representatives of cosmic ecology: the cow (Gau), the dog (Shvan), the crow (Kaka—the traditional messenger between worlds), the devas, and the ants (Pipilika).",
     "Sarvapitri Amavasya: The final new moon day of the fortnight serves as a universal clearinghouse for all departed souls whose death dates are unknown, forgotten, or lost to history."
@@ -44,26 +44,22 @@ export const pitruPakshaEssay: JournalEssay = {
     {
       heading: "The Solar Alignment: The Ingress into Kanya Rashi",
       paragraphs: [
-        "In the Garuda Purana and Matsya Purana, the timing of Pitru Paksha is directly linked to the motion of Surya (the Sun). When the Sun enters the sidereal sign of Kanya (Virgo), the physical Earth occupies an orbital plane directly aligned with the subtle planetary sphere of Pitruloka.",
+        "In verses of the Brahmanda and Markandeya Puranas quoted in the Nirnayasindhu, the timing of Pitru Paksha is directly linked to the motion of Surya (the Sun). When the Sun enters the sidereal sign of Kanya (Virgo), the physical Earth occupies an orbital plane directly aligned with the subtle planetary sphere of Pitruloka.",
         "According to classical cosmology, a single human year equals one complete day and night for the ancestral souls. The six months of Uttarayana (the Sun's northern course) constitute their daytime, while the six months of Dakshinayana constitute their night. The dusk of the ancestors' day falls precisely when the Sun crosses into Virgo.",
-        "Just as human beings anticipate their evening meal as the sun sets, the departed souls experience subtle hunger and thirst at this astronomical junction. The Puranas state that the ancestors draw near to the thresholds of their earthly progeny, longing for their descendants to offer the cool libations of water and sesame."
+        "Just as human beings anticipate their evening meal as the sun sets, the departed souls experience subtle hunger and thirst at this astronomical junction. The Dharmasindhu says that the ancestors come to their descendants and, on Amavasya, stand at the door of the house, waiting for Shradh."
       ],
-      quote: {
-        text: "When the Sun enters the sign of the Virgin, the departed ancestors descend to the earthly realm; they remain present until the solar orb leaves the scorpion.",
-        source: "Garuda Purana, Preta Khanda, Chapter 10"
-      }
     },
     {
       heading: "The Kutapa Kaal Window: Why Shradh Forbids Dawn and Dusk",
       paragraphs: [
         "One of the most striking liturgical rules of Pitru Paksha is the strict prohibition against performing Shradh during the conventional hours of worship: morning twilight (Pratah) and evening dusk (Sandhya).",
-        "Morning is the sacred province of the Devas; evening is the domain of the spirits and nocturnal entities. If an ancestral tarpan is offered at 7:00 AM or 6:00 PM, the Shastras declare that the offering is diverted by elemental spirits (Rakshasas) and never reaches the ancestors.",
+        "Morning is the sacred province of the Devas; evening is the domain of the spirits and nocturnal entities. Manu Smriti (3.280) says that Shradh is not to be done at night, which it calls the time of the Rakshasas, nor at either twilight, nor when the sun has only just risen.",
         "The ancestral offering must be performed during Kutapa Kaal—the eighth Muhurta of the day, located immediately after the fourth Ghatika of the morning (approximately 11:36 AM to 12:24 PM on an equinoctial baseline), and may extend into Rohina Kaal (the ninth Muhurta).",
         "The word 'Kutapa' is an ancient etymological compound: 'Ku' signifies sin or physical corruption, and 'Tapa' signifies the intense solar heat that consumes it. At solar midday, the Sun stands directly overhead, casting the shortest earthly shadows. This intense solar prana burns away all atmospheric impurities, creating a pristine, clear corridor through which the subtle offerings ascend directly to Pitruloka."
       ],
       quote: {
-        text: "Let the son offer the Shradh meal during the hour of Kutapa; whatever is given during this eighth watch of the day becomes immortal and inexhaustible.",
-        source: "Manu Smriti, Chapter 3, Verse 232"
+        text: "Three things purify a Shradh: a daughter's son, the Kutapa, and sesame. Three are praised in it: purity, freedom from anger, and absence of haste.",
+        source: "Manu Smriti, Chapter 3, Verse 235"
       }
     },
     {
@@ -97,11 +93,11 @@ export const pitruPakshaEssay: JournalEssay = {
   citations: [
     {
       text: "The metaphysical mechanics of Pitru Paksha during the Sun's transit in Kanya Rashi.",
-      reference: "Garuda Purana, Preta Khanda, Chapters 10 and 11 (Shradha Vidhi)."
+      reference: "Brahmanda and Markandeya Puranas, quoted in Kamalakara Bhatta, Nirnaya Sindhu (Mahalaya)."
     },
     {
       text: "The mandatory timing of Kutapa Kaal and the prohibition of morning and evening Shradh.",
-      reference: "Manu Smriti, Adhyaya 3, Verses 232–238; Kamalakara Bhatta, Nirnaya Sindhu, Pariccheda 3."
+      reference: "Manu Smriti, Adhyaya 3, Verses 234–235 and 280; Kamalakara Bhatta, Nirnaya Sindhu, Pariccheda 3."
     },
     {
       text: "The subtle functions of black sesame seeds (Kala Til), Kusha grass, and water oblations.",

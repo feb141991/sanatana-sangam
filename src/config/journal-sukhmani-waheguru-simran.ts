@@ -48,8 +48,8 @@ export const sukhmaniWaheguruEssay: JournalEssay = {
         "Rather than promising escape from responsibility, Sukhmani Sahib returns repeatedly to the discipline of Naam Simran—living with inner attentiveness to the Divine Name while working, speaking, and serving others. It portrays the Brahmgyani (one rooted in spiritual wisdom) not as aloof, but as deeply humble, impartial, and compassionate toward all beings.",
       ],
       quote: {
-        text: "Gauree Sukhmani, Fifth Mehl... Sukhmani is the peace of the mind, the Name of the Master, abiding forever within the hearts of the saints.",
-        source: "Sri Guru Granth Sahib Ji, Ang 262 (Sukhmani Sahib, Ashtpadi 1)",
+        text: "Sukhmani: Peace of Mind, the Nectar of the Name of God. The minds of the devotees abide in a joyful peace.",
+        source: "Sri Guru Granth Sahib Ji, Ang 262 (Sukhmani Sahib; translated by Sant Singh Khalsa)",
       },
     },
     {

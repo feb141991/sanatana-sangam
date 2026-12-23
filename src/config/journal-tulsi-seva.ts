@@ -15,7 +15,7 @@ export const tulsiSevaEssay: JournalEssay = {
   },
   slug: "tulsi-seva-shastric-rules-for-watering-and-plucking",
   title: "Tulsi Seva: Classical Shastric Rules for Watering, Touching, and Plucking",
-  subtitle: "Why Holy Basil Must Never Be Plucked on Sundays or Ekadashis, the Sacred Chemistry of Eugenol, and Daily Household Dinacharya.",
+  subtitle: "Why Holy Basil Must Never Be Plucked on Sundays or Ekadashis, What Research Has and Has Not Shown, and Daily Household Dinacharya.",
   tradition: "Sanatan Dharma",
   traditionColor: "text-[var(--brand-primary-strong)] border-[var(--brand-primary)]/30 bg-[var(--brand-primary-soft)]",
   readTime: "11 min read",
@@ -24,7 +24,7 @@ export const tulsiSevaEssay: JournalEssay = {
   authorBio: "Written and edited by the Shoonaya team from the sources listed with this essay. It is not the work of a single named scholar.",
   publishedDate: "November 2026",
   emblem: "/relics/tulsi-leaf.png",
-  excerpt: "Did you know that plucking Tulsi leaves on a Sunday or after dusk is considered a spiritual transgression? We explore the strict Shastric rules and biochemical sanctity of Holy Basil.",
+  excerpt: "Did you know that plucking Tulsi leaves on a Sunday or after dusk is considered a spiritual transgression? We explore the rules for picking Tulsi, and what research can and cannot say about it.",
   keyTakeaways: [
     "The Beloved of Vishnu (Haripriya): In Vaishnava and Pauranic theology, Tulsi (Ocimum sanctum) is not merely a botanical specimen; she is an exalted goddess (Vrinda Devi) whose presence transforms any domestic dwelling into a sanctified temple.",
     "The Non-Plucking Days: The Padma Purana and Hari Bhakti Vilasa strictly forbid plucking Tulsi leaves on Sundays (Ravivara), Tuesdays (Bhaumavara), Ekadashi, Dwadashi, Sankranti days, and during solar or lunar eclipses.",
@@ -46,11 +46,11 @@ export const tulsiSevaEssay: JournalEssay = {
       paragraphs: [
         "In the Padma Purana (Uttara Khanda), the spiritual identity of Tulsi is revealed through the pastime of Vrinda Devi, whose unmatched purity and devotion earned the eternal covenant of Lord Vishnu.",
         "The Lord declared that He would never accept any cooked offering (Naivedyam or Bhog), no matter how opulent or rare, unless accompanied by a fresh Tulsi leaf: 'Without Tulsi, I do not accept gold, jewels, garments, or sweet foods; but with a single leaf of Tulsi offered in love, I become indebted to the devotee.'",
-        "Even when Shaligrama stones (the fossilized ammonite manifestations of Vishnu from the Gandaki River) are worshiped, Tulsi is their inseparable consort. The Skanda Purana declares that the mere scent of a healthy Tulsi plant wafting through a home purifies all residents of negative thought-forms and shields the premises from malevolent subtle energies."
+        "Even when Shaligrama stones (the fossilized ammonite manifestations of Vishnu from the Gandaki River) are worshiped, Tulsi is their inseparable consort. A praise of Tulsi quoted in the Sanskrit dictionary Shabdakalpadruma says that the wind carrying her scent purifies the ten directions and every kind of living being."
       ],
       quote: {
-        text: "The home in whose courtyard a lush Tulsi grove flourishes is equal to all holy pilgrimage shrines (Tirthas); the messengers of death dare not approach its gates.",
-        source: "Padma Purana, Uttara Khanda (Tulsi Mahatmya)"
+        text: "The house in which a grove of Tulsi stands, O King, is itself a place of pilgrimage; the servants of Yama do not come there.",
+        source: "Padma Purana, Uttara Khanda, Chapter 105, Verse 9"
       }
     },
     {
@@ -58,8 +58,8 @@ export const tulsiSevaEssay: JournalEssay = {
       paragraphs: [
         "Because Tulsi is revered as a sentient spiritual personality, harvesting her leaves is governed by strict etiquette codified by Sanatana Goswami in the Hari Bhakti Vilasa and Kamalakara Bhatta in the Nirnaya Sindhu.",
         "Devotees must strictly observe the days on which plucking Tulsi is prohibited:",
-        "1. Sundays (Ravivara): Sunday belongs to the Sun (Surya); classical texts declare that plucking Tulsi on Sunday brings spiritual demerit to the lineage.\n2. Ekadashi & Dwadashi: Because Tulsi Devi herself observes the rigorous fast on Ekadashi in love for the Lord, and celebrates with Him on Dwadashi, disturbing her on these days is forbidden.\n3. Tuesdays and Fridays: In certain regional Smriti traditions, Tuesday (Mangalavara) is strictly avoided.\n4. Sankranti and Eclipses: During solar transitions (Sankranti) and solar/lunar eclipses (Grahana), when the subtle atmosphere is agitated, the plant must remain untouched.\n5. Post-Sunset Darkness: Under no circumstances should Tulsi be plucked after the sun has set. At dusk, she enters nocturnal rest; waking or cutting her in the dark is considered equivalent to striking an elder.",
-        "What happens if Tulsi is required for an Ekadashi or Sunday offering? The Shastras provide a beautiful provision: pluck the leaves on the preceding Saturday or Dashami day! Tulsi leaves possess a unique spiritual longevity: unlike ordinary flowers which become Basi (stale) within hours, Tulsi leaves remain liturgically fresh and pure for up to seven days."
+        "1. Sundays (Ravivara): Sunday belongs to the Sun (Surya); the Dharmasindhu lists it among the days on which Tulsi is not picked.\n2. Ekadashi & Dwadashi: Because Tulsi Devi herself observes the rigorous fast on Ekadashi in love for the Lord, and celebrates with Him on Dwadashi, disturbing her on these days is forbidden.\n3. Tuesdays and Fridays: The Dharmasindhu names both days.\n4. Sankranti and Eclipses: During solar transitions (Sankranti) and solar/lunar eclipses (Grahana), when the subtle atmosphere is agitated, the plant must remain untouched.\n5. Post-Sunset Darkness: Under no circumstances should Tulsi be plucked after the sun has set. The Dharmasindhu rules out night and twilight, and the verse it gives says that those who pick her at the forbidden times 'cut the head of Hari'.",
+        "What happens if Tulsi is required for an Ekadashi or Sunday offering? The customary answer is simple: pick the leaves the day before. Unlike ordinary flowers, Tulsi leaves are held not to become Basi (stale), so leaves picked earlier may still be offered."
       ]
     },
     {
@@ -72,16 +72,16 @@ export const tulsiSevaEssay: JournalEssay = {
       ],
       quote: {
         text: "मातस्तुलसि गोविन्दहृदयानन्दकारिणि । नारायणस्य पूजार्थं चिनोमि त्वां नमोऽस्तु ते ॥",
-        source: "Hari Bhakti Vilasa, Vilasa 8 (Tulsi Chayana Mantra)"
+        source: "Brahmavaivarta Purana, Prakriti Khanda, as quoted in the Shabdakalpadruma"
       }
     },
     {
-      heading: "The Biochemical Armor: What Modern Science Confirms",
+      heading: "Tulsi in Ayurveda and in the Laboratory",
       paragraphs: [
-        "In Ayurvedic pharmacology, Tulsi is classified as Rasayana—a supreme herb that promotes longevity, mental equilibrium, and systemic immunity.",
-        "Gas chromatography and phytomedical analyses demonstrate that Holy Basil leaves contain extraordinary concentrations of eugenol, ursolic acid, carvacrol, and rosmarinic acid. These volatile aromatic terpenes possess potent antiviral, antibacterial, and anti-inflammatory properties.",
+        "In Ayurveda, Tulsi is valued as a Rasayana, a herb taken to support long life and well-being.",
+        "Laboratory work on Holy Basil has found compounds such as eugenol, ursolic acid and rosmarinic acid. A 2017 review brought together 24 studies in people; it found encouraging results and said that further studies are needed (Jamshidi and Cohen, 2017). That is not evidence that Tulsi prevents or cures an illness.",
         "Ocimum sanctum essential oil has shown insect-repellent activity against mosquitoes in laboratory studies, and some of its compounds show measured antimicrobial effects in vitro -- genuine, documented findings about the extracted oil, distinct from a living plant's effect on room air. The traditional custom of chewing or consuming water infused with Tulsi leaves is held in Ayurveda to protect the digestive fire (Agni) and strengthen the respiratory mucosa -- a traditional claim, not an independently verified medical one.",
-        "(Note: Shastric tradition cautions against chewing Tulsi leaves with the teeth, recommending swallowing them whole with water. Modern dentists confirm that the high concentration of iron and volatile acids in fresh leaves can erode dental enamel if chewed frequently.)"
+        "(Note: household custom is to swallow Tulsi leaves whole with water, not to chew them.)"
       ]
     }
   ],
@@ -97,8 +97,8 @@ export const tulsiSevaEssay: JournalEssay = {
   },
   citations: [
     {
-      text: "The theological origin of Tulsi Devi, her union with Vishnu, and the necessity of Tulsi in worship.",
-      reference: "Padma Purana, Uttara Khanda, Chapters 24–27 (Tulsi Mahatmya)."
+      text: "A house with a grove of Tulsi is itself a place of pilgrimage.",
+      reference: "Padma Purana, Uttara Khanda, Chapter 105, Verse 9."
     },
     {
       text: "Strict prohibitions on plucking Tulsi on Sundays, Ekadashi, Dwadashi, and post-sunset hours.",
@@ -106,11 +106,19 @@ export const tulsiSevaEssay: JournalEssay = {
     },
     {
       text: "The Sanskrit permission mantra for gathering Tulsi leaves for Vishnu puja.",
-      reference: "Hari Bhakti Vilasa, Vilasa 8, Verse 135."
+      reference: "Brahmavaivarta Purana, Prakriti Khanda, as quoted in the Shabdakalpadruma."
     },
     {
-      text: "Pharmacological and adaptogenic properties of Ocimum sanctum (Holy Basil).",
-      reference: "Journal of Ayurveda and Integrative Medicine; Pharmacognosy Reviews."
+      text: "Tulsi in Ayurveda and in modern research: an overview.",
+      reference: "Cohen MM. Tulsi - Ocimum sanctum: A herb for all reasons. Journal of Ayurveda and Integrative Medicine. 2014;5(4):251."
+    },
+    {
+      text: "A review of 24 studies of Tulsi in people, which calls for further studies.",
+      reference: "Jamshidi N, Cohen MM. The Clinical Efficacy and Safety of Tulsi in Humans: A Systematic Review of the Literature. Evidence-Based Complementary and Alternative Medicine. 2017;2017:9217567."
+    },
+    {
+      text: "Days and hours on which Tulsi is not picked.",
+      reference: "Kashinatha Upadhyaya, Dharmasindhu."
     }
   ],
   relatedSlugs: [
