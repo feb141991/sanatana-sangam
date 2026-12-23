@@ -1,4 +1,6 @@
 import type { EmbedCityPreset } from '@/lib/embed/cities';
+import { PUBLIC_CALENDAR_TAG } from '@/lib/calendar/public-calendar-snapshot';
+import { serverReleaseIdentity } from '@/lib/release-identity';
 import { resolveFestivalSeoCity } from '@/lib/seo/festival-routes';
 import { calculatePanchang, REFERENCE_LOCATION_UJJAIN } from '@/lib/panchang';
 import { unstable_cache } from 'next/cache';
@@ -229,10 +231,20 @@ export async function fetchUpcomingFestivals(
   return Object.fromEntries(festivalSlugs.map((slug) => [slug, selectUpcomingFestival(rows, slug, today)]));
 }
 
+/*
+ * The cached answers. Next's data cache outlives a deployment, but which rows may be shown is decided by
+ * the release's own code (rules.json and the gates), so the release is part of each key: a release that
+ * makes a festival publishable is not answered from the last release's "nothing published", and one that
+ * withholds a date stops showing it. The tag is the one every write that can change a published occurrence
+ * already clears.
+ */
+const releaseKey = (name: string) => [name, serverReleaseIdentity().sha];
+const CACHED_FOR_A_DAY = { revalidate: 86_400, tags: [PUBLIC_CALENDAR_TAG] };
+
 const getCachedUpcomingFestivals = unstable_cache(
   async (slugList: string, today: string) => fetchUpcomingFestivals(slugList.split(','), today),
-  ['upcoming-festivals-v1'],
-  { revalidate: 86_400 },
+  releaseKey('upcoming-festivals-v1'),
+  CACHED_FOR_A_DAY,
 );
 
 export async function getUpcomingFestivals(
@@ -244,8 +256,8 @@ export async function getUpcomingFestivals(
 
 export const getCachedPublishedFestivalDate = unstable_cache(
   async (festivalSlug: string, year: number) => fetchPublishedFestivalDate(festivalSlug, year),
-  ['published-festival-date-v1'],
-  { revalidate: 86_400 },
+  releaseKey('published-festival-date-v1'),
+  CACHED_FOR_A_DAY,
 );
 
 /** City facts around a festival date that was already published; never derives the date. */
@@ -274,8 +286,8 @@ const getCachedFestivalCityFacts = unstable_cache(
     if (!resolveFestivalSeoCity(citySlug)) return null;
     return computeFestivalCityFacts(citySlug, year, await getCachedPublishedFestivalDate(festivalSlug, year));
   },
-  ['festival-city-facts-v4'],
-  { revalidate: 86_400 },
+  releaseKey('festival-city-facts-v4'),
+  CACHED_FOR_A_DAY,
 );
 
 export async function getFestivalCityFacts(

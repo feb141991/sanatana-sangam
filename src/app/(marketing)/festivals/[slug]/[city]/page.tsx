@@ -111,7 +111,7 @@ export default async function FestivalCityPage({ params }: FestivalCityPageProps
   });
 
   return (
-    <main className="min-h-screen bg-[var(--page-bg)] text-[var(--text-cream)]">
+    <main className="min-h-screen bg-[var(--page-bg)] pt-20 text-[var(--text-cream)]">
       <BreadcrumbJsonLd
         items={[
           { name: 'Home', url: 'https://www.shoonaya.com' },

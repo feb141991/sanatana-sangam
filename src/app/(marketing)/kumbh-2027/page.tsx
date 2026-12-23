@@ -61,7 +61,7 @@ export default function Kumbh2027Page() {
   };
 
   return (
-    <div className="min-h-screen bg-stone-50 dark:bg-stone-950 py-12 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-stone-50 dark:bg-stone-950 pt-28 pb-12 px-4 sm:px-6 lg:px-8">
       <BreadcrumbJsonLd
         items={[
           { name: 'Home', url: 'https://www.shoonaya.com' },

@@ -171,6 +171,6 @@ describe('published festival date on city pages', () => {
     expect(source).not.toMatch(/calculateObservancesForYear/);
     expect(source).not.toContain('observance_definitions!inner');
     expect(source).not.toContain(".select('*')");
-    expect(source).toContain("['published-festival-date-v1']");
+    expect(source).toContain("releaseKey('published-festival-date-v1')");
   });
 });

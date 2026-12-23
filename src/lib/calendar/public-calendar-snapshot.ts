@@ -9,6 +9,7 @@ import { revalidateTag, unstable_cache } from 'next/cache';
  * resolved occurrences get through; anything else stays out of the snapshot.
  * Anything that changes a published occurrence must call
  * invalidatePublicCalendarSnapshot(), so a withdrawn date does not wait a day.
+ * The festival pages' caches (lib/seo/festival-city-facts.ts) carry the same tag.
  */
 export const PUBLIC_CALENDAR_TAG = 'public-calendar-snapshot';
 export const PUBLIC_CALENDAR_SCHEMA_VERSION = 1;

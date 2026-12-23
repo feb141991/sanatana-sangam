@@ -58,7 +58,7 @@ export default async function FestivalCityHubPage({ params }: Props) {
   const about = festivalCityAbout(slug);
 
   return (
-    <div className="min-h-screen bg-[#0d0905] text-[#f7f2ea] px-4 py-10 max-w-5xl mx-auto">
+    <div className="min-h-screen bg-[#0d0905] text-[#f7f2ea] px-4 pt-28 pb-10 max-w-5xl mx-auto">
       <BreadcrumbJsonLd
         items={[
           { name: 'Home', url: 'https://www.shoonaya.com' },
