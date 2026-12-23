@@ -53,7 +53,7 @@ step, or tells the agent to, one step at a time, after seeing the dry run.
 ## After each step
 Read the affected rows back (count and dates) and report passed, failed and skipped separately. Do not report a reminder as sent from a row change: delivery needs the scheduler, the user's preference and a provider receipt (AGENTS.md section 6).
 
-## Added 22 December: Mokshada Ekadashi definition (not applied)
+## Added 22 December: Mokshada Ekadashi definition (applied 23 December)
 
 `supabase/migrations/20261222090000_register_mokshada_ekadashi_definition.sql`, rollback of the same name in
 `supabase/rollbacks/`. Adds one definition; publishes no date. An app update with the card and the nickname fix must
