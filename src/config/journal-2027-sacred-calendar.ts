@@ -8,6 +8,10 @@
 // omitted until council resolution.
 //
 // Published 2026-11-28 after Pramana & Ritual Practice review and founder sign-off.
+//
+// 2026-12-24: Makar Sankranti corrected from 14 to 15 January, the register's
+// date. The 14 January given for London and New York is the same sunset rule run
+// for those places (`makar_sankranti` in book-days.ts), not a register row.
 // ============================================================================
 
 import type { JournalEssay } from "./journal";
@@ -39,8 +43,9 @@ export const sacredCalendar2027Essay: JournalEssay = {
   keyTakeaways: [
     "Only verified, published 2027 dates from Shoonaya's observance register are listed; disputed dates (such as Janmashtami 2027) remain withheld until council resolution.",
     "Lunar observances follow Udaya Tithi (sunrise) or specific muhurta windows (Nishita Kaal, Pradosha), which can shift by one day outside India.",
-    "Solar and Nanakshahi/Punjabi milestones—Makar Sankranti (14 January 2027) and Baisakhi (14 April 2027)—anchor the solar year.",
-    "Two Kumbh gatherings also fall in 2027 at Haridwar and Nashik–Trimbakeshwar.",
+    "Solar and Nanakshahi/Punjabi milestones—Makar Sankranti (15 January 2027) and Baisakhi (14 April 2027)—anchor the solar year.",
+    "Makar Sankranti is 15 January for the Ujjain reference because the Sun enters Capricorn after sunset there on 14 January. In London and New York that moment falls in daylight, so by the same rule the day there is 14 January.",
+    "Two Kumbh gatherings also fall in 2027 at Haridwar and Nashik–Trimbakeshwar. Haridwar's Mela schedule lists its first bathing day on 14 January.",
   ],
   sections: [
     {
@@ -70,7 +75,7 @@ export const sacredCalendar2027Essay: JournalEssay = {
         filterColumnIndex: 2,
         rows: [
           ["13 January 2027", "Lohri", "Sikh", "Winter harvest & evening bonfire"],
-          ["14 January 2027", "Makar Sankranti", "Sanatan", "Uttarayana Punya Kaal · Haridwar Kumbh opens"],
+          ["15 January 2027", "Makar Sankranti", "Sanatan", "Uttarayana Punya Kaal · 14 January in London & New York"],
           ["15 January 2027", "Guru Gobind Singh Gurpurab", "Sikh", "Prakash Utsav of the Tenth Guru"],
           ["21 February 2027", "Holla Mohalla", "Sikh", "Khalsa gathering & kirtan at Anandpur Sahib"],
           ["6 March 2027", "Maha Shivaratri", "Sanatan", "Nishita Kaal & four-pahar Shiva abhishekam"],
@@ -114,7 +119,7 @@ export const sacredCalendar2027Essay: JournalEssay = {
     steps: [
       "Check your local city and calendar profile (Amanta or Purnimanta) in Shoonaya's Calendar tab, as tithi boundaries can shift by one day outside India.",
       "For fasting observances such as Ekadashi, Maha Shivaratri, and Karva Chauth, observe full or partial fasts only if you are in good health; anyone who is pregnant, elderly, or managing medical conditions should adapt the vrata with food and water or consult a physician.",
-      "Mark key Sankalpa mornings—such as Makar Sankranti (14 January), Baisakhi (14 April), and Guru Purnima (18 July)—for daan, scripture reading, and family remembrance.",
+      "Mark key Sankalpa mornings—such as Makar Sankranti (15 January; 14 January in London and New York), Baisakhi (14 April), and Guru Purnima (18 July)—for daan, scripture reading, and family remembrance.",
       "Watch for council updates on disputed 2027 observances (such as Janmashtami) inside the Shoonaya Calendar before finalizing travel or community bookings.",
     ],
   },
