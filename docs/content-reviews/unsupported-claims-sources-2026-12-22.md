@@ -138,3 +138,25 @@ Home Mandir and the second Tithi place because the essay already prints the pass
 verse that was found; the rest had their credit or wording corrected. Seven carry none: Lohri, Sahibzade Shaheedi Diwas,
 Paryushana begins, Jain New Year, Jain Diwali, Kartik Purnima (Jain), Vaikunta Ekadashi. The Jagannath Ashtakam's third line
 is left out and marked, because the printed line was not in the hymn and no source for the right one would open.
+
+## 8. Items left open by section 7, taken up later on 2026-12-23
+
+Status: proposed, not reviewed. This section replaces what section 7 says about these four points.
+
+- **Jacobi, Acaranga I.4.1.1** (`mahavir-ahimsa`): compared word for word with Sacred Books of the East 22, page 36
+  (archive.org, `gainasutras01jacouoft`). The essay's wording matches. Nothing was changed.
+- **Jagannathashtakam 1**: read in a 1910 collection of Shankaracharya's hymns, part 2 (Sanskrit Wikisource). The third line
+  is रमाशम्भुब्रह्मामरपतिगणेशार्चितपदो. The first line ends in सङ्गीतकवरो there, not सङ्गीततरलो, so that word was changed
+  too. The transcription drops some vowel and nasal marks (it prints रमाशभु and गणशार्चित); we put them back.
+- **Four stories got a verse.** Sahibzade Shaheedi Diwas: Zafarnama 78 (BaniDB, Dasam Granth, Ang 1393). Paryushana begins:
+  Kalpa Sutra, Rules for Yatis 59. Jain Diwali: Kalpa Sutra 128. Both are in Jacobi's English (SBE 22), with the Prakrit from
+  his 1879 edition, which we put into Devanagari from a rough scan. Jain New Year: Uttaradhyayana 10.1 (GRETIL text), also put
+  into Devanagari.
+- **Three stories stay without one, on purpose.** Lohri is a folk festival and no scripture we read names it. Vaikunta
+  Ekadashi: the Padma Purana's chapter for this day (Uttara Khanda 39) is about Mokshada Ekadashi and does not mention the
+  Vaikuntha gate; it needs a temple or Agama source. Kartik Purnima (Jain): Acaranga II.3.1 lets monks travel again after the
+  rains, but it does not name this day, and the Prakrit text we could open holds only Book I.
+- **Expert review**: not done. Lists for each reader are in `docs/content-reviews/expert-review-2026-12-23/`.
+- **Seen in the Dharmasindhu and not changed**: if the Sun enters Makara within three ghatikas (72 minutes) after sunset, the
+  book gives that same day, not the next. Our Makar Sankranti rule gives the next day for any entry after sunset. In the
+  engine's times for India this first matters in 2046.

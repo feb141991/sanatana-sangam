@@ -40,10 +40,6 @@ describe('festival story coverage and claim boundaries', () => {
     // others on 2026-12-23, when the Ekadashi stories got verses from their own chapters). This list may only shrink.
     expect(FESTIVAL_STORIES.filter((story) => !story.shloka).map((story) => story.slug)).toEqual([
       'Lohri',
-      'Sahibzade Shaheedi Diwas',
-      'Paryushana Parva begins',
-      'Jain New Year (Pratipada)',
-      'Jain Diwali (Mahavira Nirvana)',
       'Kartik Purnima (Jain)',
       'Vaikunta Ekadashi',
     ]);

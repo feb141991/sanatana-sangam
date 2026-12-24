@@ -9,7 +9,7 @@
  *
  * A source check on 2026-12-22 found that many verses are not in the book credited, so the
  * 2026-10-31 concordance does not show that a verse is verified. Verses not found were replaced on
- * 2026-12-23 with a passage somebody opened, or removed: seven stories carry no verse. A verse is
+ * 2026-12-23 with a passage somebody opened, or removed. Three stories carry no verse: Lohri, Kartik Purnima (Jain) and Vaikunta Ekadashi. A verse is
  * added only with a passage somebody has read (docs/content-reviews/story-credit-check-2026-12-22.md).
  *
  * Correction 2026-12-22: three Sikh entries failed that claim (Lohri verse withdrawn; Bandhi Chhor and
@@ -553,6 +553,12 @@ export const FESTIVAL_STORIES: FestivalStory[] = [
       "Gurdwara diwans honoring the valor and steadfastness of the young Sahibzade",
       "Serving hot tea, roasted gram, and simple langar to all pilgrims and visitors"
     ],
+    "shloka": {
+      "text": "ਚਿਹਾ ਸ਼ੁਦ ਕਿ ਚੂੰ ਬੱਚਗਾ ਕੁਸ਼ਤਹ ਚਾਰ ॥ ਕਿ ਬਾਕੀ ਬਿਮਾਦਅਸਤੁ ਪੇਚੀਦਹ ਮਾਰ ॥੭੮॥",
+      "transliteration": "Chihā shud ki chūṅ bachchagā kushtah chār. Ki bākī bimādast pechīdah mār.",
+      "translation": "What if four children were killed? The coiled snake still remains.",
+      "source": "Zafarnāma 78, Sri Dasam Granth (Ang 1393); Shoonaya's translation"
+    },
     "practice": "Today, reflect on moral resilience. Ask yourself: what principles are so fundamental to you that you would never compromise them for convenience or approval?"
   },
   {
@@ -589,6 +595,12 @@ export const FESTIVAL_STORIES: FestivalStory[] = [
       "Observing Chauvihar: complete cessation of consuming any food, snacks, or water after the setting of the sun until sunrise",
       "Practicing Samayika: dedicated forty-eight minute sittings of unbroken equanimity, motionless meditation, and silent detachment from worldly identity"
     ],
+    "shloka": {
+      "text": "जो उवसमइ तस्स अत्थि आराहणा, जो न उवसमइ तस्स नत्थि आराहणा, तम्हा अप्पणा चेव उवसमियव्वं॥",
+      "transliteration": "Jo uvasamai tassa atthi ārāhaṇā, jo na uvasamai tassa natthi ārāhaṇā, tamhā appaṇā ceva uvasamiyavvaṃ.",
+      "translation": "For him who is appeased, there will be success (in control); for him who is not appeased, there will be no success; therefore one should appease one's self.",
+      "source": "Kalpa Sūtra, Rules for Yatis 59; English: Hermann Jacobi"
+    },
     "practice": "Dedicate forty-eight minutes today to quiet contemplation without digital devices or telephone calls. Reflect deeply on the impermanence of material acquisitions, and mentally release one long-held expectation or resentment before sleeping."
   },
   {
@@ -667,6 +679,12 @@ export const FESTIVAL_STORIES: FestivalStory[] = [
       "Guru Vandana: visiting the residence of Jain monks and nuns to offer humble salutations and receive auspicious blessings (Mangal Path)",
       "Snatra Puja: performing joyous morning worship in community temples to welcome the dawn of the new Vira Nirvana year"
     ],
+    "shloka": {
+      "text": "दुमपत्तए पंडुयए जहा, निवडइ राइगणाण अच्चए। एवं मणुयाण जीवियं, समयं गोयम मा पमायए॥",
+      "transliteration": "Dumapattae paṃḍuyae jahā, nivaḍai rāigaṇāṇa accae. Evaṃ maṇuyāṇa jīviyaṃ, samayaṃ goyama mā pamāyae.",
+      "translation": "As the yellowed leaf of a tree falls when its nights have gone by, so is the life of people. Gautama, do not be careless even for a moment.",
+      "source": "Uttarādhyayana Sūtra 10.1; Shoonaya's translation"
+    },
     "practice": "Set three ethical commitments for the coming year: one for honest conduct in your work, one for moderating personal consumption, and one for daily dedicated quiet reflection. Inscribe these intentions on paper and revisit them regularly."
   },
   {
@@ -682,6 +700,12 @@ export const FESTIVAL_STORIES: FestivalStory[] = [
       "Recitation of the Uttaradhyayana Sutra: reading and reflecting upon Mahavira's final teachings on the discipline and liberation of consciousness",
       "Observing Upavas or Ekashana: fasting in quiet meditation, dedicating the entire night to prayer and contemplation rather than noisy celebration"
     ],
+    "shloka": {
+      "text": "गए से भावुज्जोए, दव्वुज्जोयं करिस्सामो॥",
+      "transliteration": "Gae se bhāvujjoe, davvujjoyaṃ karissāmo.",
+      "translation": "Since the light of intelligence is gone, let us make an illumination of material matter!",
+      "source": "Kalpa Sūtra 128; English: Hermann Jacobi"
+    },
     "practice": "Light a single oil lamp tonight in a quiet room. Sit before it in silence for fifteen minutes, observing the steady flame without speaking. Contemplate the unperishing light of awareness shining within your own being."
   },
   {
@@ -1070,10 +1094,10 @@ export const FESTIVAL_STORIES: FestivalStory[] = [
       "Bahuda Yatra: participating in the grand return journey of the deities nine days later, marking the reunion with Mahalakshmi at the Shrimandir"
     ],
     "shloka": {
-      "text": "कदाचित् कालिन्दी-तट-विपिन-सङ्गीत-तरलो, मुदा गोपी-नारी-वदन-कमलास्वाद-मधुपः। … जगन्नाथः स्वामी नयन-पथ-गामी भवतु मे॥",
-      "transliteration": "Kadācit kālindī-taṭa-vipina-saṅgīta-taralo, mudā gopī-nārī-vadana-kamalāsvāda-madhupaḥ. … Jagannāthaḥ svāmī nayana-patha-gāmī bhavatu me.",
-      "translation": "He delights in the music of the groves on the bank of the Kalindi. Like a bee, he joyfully tastes the lotus faces of the cowherd women. May that Lord Jagannath come before my eyes.",
-      "source": "Śrī Jagannāthāṣṭakam 1 (attributed to Adi Shankaracharya); the third line is left out here"
+      "text": "कदाचित् कालिन्दी-तट-विपिन-सङ्गीत-कवरो, मुदा गोपी-नारी-वदन-कमलास्वाद-मधुपः। रमा-शम्भु-ब्रह्मामर-पति-गणेशार्चित-पदो, जगन्नाथः स्वामी नयन-पथ-गामी भवतु मे॥",
+      "transliteration": "Kadācit kālindī-taṭa-vipina-saṅgīta-kavaro, mudā gopī-nārī-vadana-kamalāsvāda-madhupaḥ. Ramā-śambhu-brahmāmara-pati-gaṇeśārcita-pado, jagannāthaḥ svāmī nayana-patha-gāmī bhavatu me.",
+      "translation": "At times his song mingles with the groves on the bank of the Kalindi. Like a bee, he joyfully tastes the lotus faces of the cowherd women. Lakshmi, Shiva, Brahma, Indra and Ganesha worship his feet. May that Lord Jagannath come before my eyes.",
+      "source": "Śrī Jagannāthāṣṭakam 1 (attributed to Adi Shankaracharya); Shoonaya's translation"
     },
     "practice": "Choose a simple, humble task today that you usually consider beneath you — sweeping a floor, washing dishes, or picking up litter. Perform it with total devotion and joy, remembering the King who sweeps before the Lord."
   },
