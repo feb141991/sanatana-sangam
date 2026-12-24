@@ -569,6 +569,7 @@ Rules:
 
 - A lunar month shown to a person comes from `lunarMonthLabel` (`src/lib/calendar/lunar-month-label.ts`), never from `PanchangData.masaName`. That field is the legacy solar-derived index (D1), one to two months off, and stays byte-identical for the legacy rule path. Śukla paksha has one name; Kṛṣṇa paksha shows both, marked (Amanta) and (Purnimanta). If the month cannot be solved, or there is no festival date, show nothing. A Nanakshahi month is solar: never show a lunar month as one.
 - Structured data on a page describes what a visitor can read on that page. No FAQ, SearchAction or app store listing in the site-wide block; a marked-up question and answer match the visible text exactly. Add the App Store back when the listing is live.
+- A title, description or introduction promises only what the page it leads to shows. The festival list and festival pages offered "Muhurta" and "puja windows" that no city page gives (removed 2026-12-24; guard: `marketing-page-layout.test.ts`).
 - `lastModified` in `sitemap.ts` is a real date or absent, and every `/features/*` link names a `marketingFeatures` slug. A FAQ answer is in the server HTML, hidden with `hidden`, not left out until opened.
 - A page about a yearly festival names the upcoming year (`selectUpcomingFestival`, `festival-city-facts.ts`), never `new Date().getFullYear()`. It picks among published dates only; a year with none published says so in the title, summaries and body.
 - A made-up address is refused in the middleware (`isUnknownPublicPath`, `festival-routes.ts`): `app/loading.tsx` streams every page, so a `notFound()` inside a page is sent with status 200. A new public page family with a slug adds its check there.
@@ -582,6 +583,9 @@ Rules:
   calls `invalidatePublicCalendarSnapshot()` clears it. The homepage snapshot keeps its last good copy across releases
   on purpose, so that a stalled database cannot empty the preview.
 - The public navigation bar is fixed and 80px tall: a page under it starts its own content below that.
+- An opacity modifier on a `var()` colour (`bg-[var(--x)]/95`) produces no CSS in Tailwind 3 and fails silently. The
+  navigation bar was see-through from this until 2026-12-24, unreadable on dark pages. Use a variable that carries its
+  own alpha, or `color-mix`. Many other uses of the form remain and render without that colour.
 - Origin: after the 2026-12-23 release made Guru Purnima publishable, `/festivals` showed 18 Jul 2027 while
   `/festivals/guru-purnima` still said 2026 with no date, from an answer cached under the previous release, which had
   withheld it. The gate was right both times and was not changed. The same day, headings were found under the bar on the

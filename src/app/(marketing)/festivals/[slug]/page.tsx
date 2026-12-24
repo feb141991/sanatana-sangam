@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { year } = (await getUpcomingFestivals([slug]))[slug];
   const title = fitDocumentTitle(`${festName} ${year} Dates & Timings by City`);
   const description = trimMetaDescription(
-    `Compare ${festName} ${year} local sunrise, lunar month, and puja windows across London, New York, Toronto, Sydney, Delhi, Mumbai, and more.`,
+    `Compare ${festName} ${year} local sunrise, sunset and lunar month across London, New York, Toronto, Sydney, Delhi, Mumbai, and more.`,
     160,
   );
   const canonicalUrl = `https://www.shoonaya.com/festivals/${slug}`;
