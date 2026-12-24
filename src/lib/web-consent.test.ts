@@ -117,11 +117,11 @@ test('saving clears vendor state against the choice that was in force, not the h
 test('the first-layer buttons carry equal visual weight: refusing is as prominent as accepting', () => {
   const buttons = banner.split('<button').slice(1);
   const styleOf = (label: string) => buttons.find((b) => b.includes(`>${label}`))?.match(/className=\{([^}]+)\}/)?.[1];
-  const keepOff = styleOf('Keep both off');
-  const allow = styleOf('Allow analytics');
-  const choose = styleOf('Choose settings');
+  const keepOff = styleOf('Accept necessary');
+  const allow = styleOf('Accept all');
+  const choose = styleOf('Customize');
   assert.ok(keepOff && allow && choose, 'expected to find all three first-layer buttons');
-  assert.equal(allow, keepOff, 'Allow must not look different from Keep both off');
+  assert.equal(allow, keepOff, 'Accept all must not look different from Accept necessary');
   assert.equal(choose, keepOff);
   assert.doesNotMatch(banner, /bg-\[#9a641e\]/, 'no button may be singled out with the accent fill');
 });

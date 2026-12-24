@@ -4945,6 +4945,11 @@
         gap: 8px;
         margin-top: 16px;
       }
+      #privacy-choices p a {
+        color: inherit;
+        text-decoration: underline;
+      }
+
       #privacy-choices button {
         min-height: 44px;
         padding: 0 8px;
@@ -10531,11 +10536,11 @@
     <!-- Privacy choices. This page is outside the React consent manager, so it carries its own copy; the stored value is shared. -->
     <div id="privacy-choices" role="dialog" aria-labelledby="privacy-choices-title" aria-describedby="privacy-choices-body" hidden>
       <h2 id="privacy-choices-title">Your privacy choices</h2>
-      <p id="privacy-choices-body">Shoonaya uses necessary storage for sign-in and preferences. Analytics and advertising stay off unless you choose them.</p>
+      <p id="privacy-choices-body">Shoonaya uses necessary storage for sign-in and preferences. Analytics and advertising stay off unless you choose them. <a href="/privacy">Learn more</a>.</p>
       <div class="privacy-first" id="privacy-first">
-        <button type="button" id="privacy-refuse">Keep both off</button>
-        <button type="button" id="privacy-customize">Choose settings</button>
-        <button type="button" id="privacy-accept">Allow analytics &amp; ads</button>
+        <button type="button" id="privacy-customize">Customize</button>
+        <button type="button" id="privacy-refuse">Accept necessary</button>
+        <button type="button" id="privacy-accept">Accept all</button>
       </div>
       <div class="privacy-custom" id="privacy-custom" hidden>
         <label>Analytics <input type="checkbox" id="privacy-analytics" /></label>
