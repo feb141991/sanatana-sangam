@@ -1,12 +1,13 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useSearchParams } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronLeft, BookOpen, Clock, Search, Sparkles, ChevronRight } from 'lucide-react';
 import Link from 'next/link';
 import type { KathaTradition, KathaSummary } from '@/lib/katha-library';
+import { useReaderPreferences } from '@/hooks/useReaderPreferences';
 
 interface Props {
   todayKatha: KathaSummary;
@@ -103,6 +104,21 @@ export default function KathaClient({
   );
   const [searchQuery, setSearchQuery] = useState(initialQuery);
   const [showSearch, setShowSearch] = useState(Boolean(initialQuery));
+
+  // The server renders this page the same for every visitor (no per-request
+  // auth check, so it can be ISR cached). A signed-in reader's own tradition
+  // -- previously read server-side -- is applied here instead, once their
+  // preferences load client-side, but only if they haven't already picked a
+  // tab themselves.
+  const { preferences: readerPrefs } = useReaderPreferences();
+  const userChangedFilterRef = useRef(false);
+  useEffect(() => {
+    if (userChangedFilterRef.current || viewCfg || initialQuery) return;
+    const resolvedTradition = readerPrefs?.tradition;
+    if (resolvedTradition && (TRADITIONS as readonly string[]).includes(resolvedTradition)) {
+      setActiveFilter(resolvedTradition as KathaTradition);
+    }
+  }, [readerPrefs, viewCfg, initialQuery]);
 
   // Page heading — view-specific or fall back to tradition term
   const pageHeading = viewCfg?.heading ?? `${trad.termKatha}`;
@@ -356,7 +372,7 @@ export default function KathaClient({
                 <motion.button
                   key={t}
                   whileTap={{ scale: 0.94 }}
-                  onClick={() => setActiveFilter(t)}
+                  onClick={() => { userChangedFilterRef.current = true; setActiveFilter(t); }}
                   className={`flex-shrink-0 px-4 py-2 rounded-full text-[11px] font-black uppercase tracking-[0.2em] border transition-all duration-300 ${
                     activeFilter === t
                       ? 'border-[var(--brand-primary)]/50 text-[var(--brand-primary)] bg-[var(--brand-primary-soft)]'

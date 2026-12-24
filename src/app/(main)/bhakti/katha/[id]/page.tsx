@@ -1,13 +1,19 @@
 import { notFound, permanentRedirect } from 'next/navigation';
 import { getCanonicalKathaId, getKathaById } from '@/lib/katha-library';
 import { getRelatedWisdomForKatha } from '@/lib/seo/related-wisdom';
-import { createServerSupabaseClient } from '@/lib/supabase-server';
 import KathaReaderClient from './KathaReaderClient';
 import type { Metadata } from 'next';
 import { GeoArticleJsonLd, BreadcrumbJsonLd } from '@/components/seo/JsonLd';
 import { INDEXABLE_ROBOTS } from '@/lib/seo/robots-meta';
 import { extractKathaGeo, fitDocumentTitle, trimMetaDescription } from '@/lib/seo/geo-extractors';
 import { publicPanchatantraUrlForKathaId } from '@/lib/panchatantra-public';
+
+// Public, SEO-indexed content -- no per-request auth/profile read here. The
+// signed-in reader's language preference is applied client-side instead
+// (useReaderPreferences, in KathaReaderClient), so this page can be ISR
+// cached and served to anonymous readers and crawlers without a Supabase
+// round-trip on every view.
+export const revalidate = 86400;
 
 const KATHA_SEARCH_META: Readonly<Record<string, { title: string; description: string }>> = {
   'katha-sikh-mai-bhago': {
@@ -80,25 +86,6 @@ export default async function KathaReaderPage({ params }: Props) {
   const katha = getKathaById(canonicalId);
   if (!katha) notFound();
 
-  const supabase = await createServerSupabaseClient();
-  const { data: { user } } = await supabase.auth.getUser();
-
-  let profile: {
-    app_language?: string | null;
-    meaning_language?: string | null;
-    transliteration_language?: string | null;
-    show_transliteration?: boolean | null;
-  } | null = null;
-
-  if (user) {
-    const result = await supabase
-      .from('profiles')
-      .select('app_language, meaning_language, transliteration_language, show_transliteration')
-      .eq('id', user.id)
-      .maybeSingle();
-    profile = result.data;
-  }
-
   const geo = extractKathaGeo(katha);
   const canonicalUrl = `https://www.shoonaya.com/bhakti/katha/${canonicalId}`;
   const relatedWisdom = getRelatedWisdomForKatha(canonicalId);
@@ -115,10 +102,10 @@ export default async function KathaReaderPage({ params }: Props) {
       <KathaReaderClient
         katha={katha}
         relatedWisdom={relatedWisdom}
-        appLanguage={profile?.app_language ?? 'en'}
-        meaningLanguage={profile?.meaning_language ?? 'en'}
-        transliterationLanguage={profile?.transliteration_language ?? 'en'}
-        showTransliteration={profile?.show_transliteration ?? true}
+        appLanguage="en"
+        meaningLanguage="en"
+        transliterationLanguage="en"
+        showTransliteration={true}
       />
     </>
   );

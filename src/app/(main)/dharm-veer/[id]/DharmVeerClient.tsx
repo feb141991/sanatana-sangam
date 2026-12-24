@@ -15,6 +15,7 @@ import { ReaderIntro } from '@/components/ui/ReaderIntro';
 import { getInitialReaderDisplayMode, resolveReadablePreferences, resolveLocalContentLanguage } from '@/lib/readable-preferences';
 import { buildReadableCapabilities } from '@/lib/readable-content';
 import { useReaderControls } from '@/hooks/useReaderControls';
+import { useReaderPreferences } from '@/hooks/useReaderPreferences';
 import { createClient } from '@/lib/supabase';
 import { localSpiritualDate } from '@/lib/sacred-time';
 import PageIntro from '@/components/ui/PageIntro';
@@ -41,6 +42,9 @@ export default function DharmVeerClient({
   const supabase = createClient();
   const [theme, setTheme] = useState<ReadingTheme>('light');
   const [fontSize, setFontSize] = useState<FontSize>('md');
+  const { preferences: readerPrefs } = useReaderPreferences();
+  appLanguage = readerPrefs?.appLanguage ?? appLanguage;
+  meaningLanguage = readerPrefs?.meaningLanguage ?? meaningLanguage;
   const { lang: contextLang } = useLanguage();
   const preferences = resolveReadablePreferences({
     appLanguage: appLanguage ?? contextLang,

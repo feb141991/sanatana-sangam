@@ -1,4 +1,3 @@
-import { createServerSupabaseClient } from '@/lib/supabase-server';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import VratClient from './VratClient';
@@ -8,6 +7,13 @@ import { getRelatedWisdomForVrat } from '@/lib/seo/related-wisdom';
 import type { Metadata } from 'next';
 import { GeoArticleJsonLd, BreadcrumbJsonLd } from '@/components/seo/JsonLd';
 import { extractVratGeo, fitDocumentTitle, trimMetaDescription } from '@/lib/seo/geo-extractors';
+
+// Public, SEO-indexed content -- no per-request auth/profile read here. The
+// signed-in reader's language preference and "mark as observed" status are
+// applied client-side instead (useReaderPreferences, in VratClient), so this
+// page can be ISR cached and served to anonymous readers and crawlers
+// without a Supabase round-trip on every view.
+export const revalidate = 86400;
 
 const VRAT_LOCAL_CITY_IDS = [
   'new-delhi',
@@ -59,20 +65,10 @@ export default async function VratPage({ params }: Props) {
   const p = await params;
   const decodedId = decodeURIComponent(p.id);
   const vratData = lookupVratData(decodedId);
-  const supabase = await createServerSupabaseClient();
 
   if (!vratData) {
     notFound();
   }
-
-  const { data: { user } } = await supabase.auth.getUser();
-  const profile = user
-    ? (await supabase
-        .from('profiles')
-        .select('app_language, meaning_language, transliteration_language, show_transliteration, scripture_script')
-        .eq('id', user.id)
-        .single()).data
-    : null;
 
   const geo = extractVratGeo(vratData);
   const canonicalUrl = `https://www.shoonaya.com/vrat/${decodedId}`;
@@ -91,12 +87,11 @@ export default async function VratPage({ params }: Props) {
         originalSlug={decodedId}
         geo={geo}
         relatedWisdom={relatedWisdom}
-        isAuthenticated={!!user}
-        appLanguage={(profile as any)?.app_language ?? 'en'}
-        meaningLanguage={(profile as any)?.meaning_language ?? 'en'}
-        transliterationLanguage={(profile as any)?.transliteration_language ?? 'en'}
-        showTransliteration={(profile as any)?.show_transliteration ?? true}
-        scriptureScript={(profile as any)?.scripture_script ?? 'original'}
+        appLanguage="en"
+        meaningLanguage="en"
+        transliterationLanguage="en"
+        showTransliteration={true}
+        scriptureScript="original"
       />
 
       <section

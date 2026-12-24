@@ -18,6 +18,7 @@ import { t as translateFn, type AppLang } from '@/lib/i18n/translations';
 import { ReaderIntro } from '@/components/ui/ReaderIntro';
 import { buildReadableCapabilities, type ReadableContent } from '@/lib/readable-content';
 import { useReaderControls } from '@/hooks/useReaderControls';
+import { useReaderPreferences } from '@/hooks/useReaderPreferences';
 import { getInitialReaderDisplayMode, resolveReadablePreferences } from '@/lib/readable-preferences';
 import type { ClientObservanceResult } from '@/lib/calendar/observance-formatter';
 import { isEligibleToObserveToday, buildVratObservationPayload } from '@/lib/vrat-observation';
@@ -62,7 +63,7 @@ export default function VratClient({
   originalSlug,
   geo,
   relatedWisdom,
-  isAuthenticated = false,
+  isAuthenticated: isAuthenticatedProp = false,
   appLanguage,
   meaningLanguage,
   transliterationLanguage,
@@ -73,7 +74,19 @@ export default function VratClient({
   const [theme, setTheme] = useState<ReadingTheme>('light');
   const [fontSize, setFontSize] = useState<FontSize>('md');
   const [showSettings, setShowSettings] = useState(false);
-  
+
+  // The server renders this page the same for every visitor (no per-request
+  // auth check, so it can be ISR cached). Language preference and sign-in
+  // state -- previously read server-side -- are applied here instead, once
+  // they resolve client-side.
+  const { preferences: readerPrefs, isSignedIn } = useReaderPreferences();
+  appLanguage = readerPrefs?.appLanguage ?? appLanguage;
+  meaningLanguage = readerPrefs?.meaningLanguage ?? meaningLanguage;
+  transliterationLanguage = readerPrefs?.transliterationLanguage ?? transliterationLanguage;
+  showTransliteration = readerPrefs?.showTransliteration ?? showTransliteration;
+  scriptureScript = readerPrefs?.scriptureScript ?? scriptureScript;
+  const isAuthenticated = isSignedIn || isAuthenticatedProp;
+
   const { t, lang: contextLang } = useLanguage();
   const localContentLanguage: AppLang = vrat.mantraLocal?.match(/[੦-ੵ]/) ? 'pa' : 'hi';
   const canToggleLocalLanguage =

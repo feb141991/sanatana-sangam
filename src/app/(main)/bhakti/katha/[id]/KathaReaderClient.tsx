@@ -17,6 +17,7 @@ import { trackReaderEvent } from '@/lib/analytics/reader-events';
 import { useLanguage } from '@/lib/i18n/LanguageContext';
 import { useReaderDisplayPreferences } from '@/lib/i18n/reader-display';
 import { useReaderControls } from '@/hooks/useReaderControls';
+import { useReaderPreferences } from '@/hooks/useReaderPreferences';
 import type { AppContentLanguage } from '@/lib/language-runtime';
 import ReaderShell from '@/components/reader/ReaderShell';
 import { RelatedWisdomRAG } from '@/components/seo/RelatedWisdomRAG';
@@ -114,6 +115,9 @@ export default function KathaReaderClient({
   relatedWisdom,
 }: Props) {
   const router = useRouter();
+  const { preferences: readerPrefs } = useReaderPreferences();
+  appLanguage = readerPrefs?.appLanguage ?? appLanguage;
+  meaningLanguage = readerPrefs?.meaningLanguage ?? meaningLanguage;
   const hasHindi = (katha.bodyHi?.length ?? 0) > 0;
   const nativePaBody = katha.bodyPa;
   const nativePaTitle = katha.titlePa;

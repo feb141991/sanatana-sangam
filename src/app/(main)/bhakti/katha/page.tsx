@@ -1,7 +1,13 @@
 import type { Metadata } from 'next';
-import { createServerSupabaseClient } from '@/lib/supabase-server';
 import KathaClient from './KathaClient';
 import { ALL_KATHAS, getKathasByTradition, toKathaSummary } from '@/lib/katha-library';
+
+// Public, SEO-indexed content -- no per-request auth/profile read here. A
+// signed-in reader's own tradition tab is applied client-side instead
+// (useReaderPreferences, in KathaClient), so this page can be ISR cached
+// and served to anonymous readers and crawlers without a Supabase
+// round-trip on every view.
+export const revalidate = 86400;
 
 export const metadata: Metadata = {
   title: 'Sacred Kathas & Spiritual Stories with Meaning | Shoonaya',
@@ -18,23 +24,8 @@ export const metadata: Metadata = {
 };
 
 export default async function KathaPage() {
-  const supabase = await createServerSupabaseClient();
-  const { data: { user } } = await supabase.auth.getUser();
-
-  let tradition = 'other';
-  let userName = 'Sadhak';
-
-  if (user) {
-    const { data: profile } = await supabase
-      .from('profiles')
-      .select('tradition, name')
-      .eq('id', user.id)
-      .single();
-    if (profile) {
-      tradition = profile.tradition || 'other';
-      userName = profile.name || 'Sadhak';
-    }
-  }
+  const tradition = 'other';
+  const userName = 'Sadhak';
 
   // Today's featured katha — rotate by day of year
   const dayOfYear = Math.floor(
