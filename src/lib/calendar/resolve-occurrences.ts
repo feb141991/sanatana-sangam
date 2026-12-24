@@ -8,6 +8,7 @@
  */
 import { after } from 'next/server';
 import { calculateObservancesForYear, RULE_ENGINE_VERSION } from './engine';
+import { sgpcProofToAdd } from './regional-calendar-provenance';
 import { CALENDAR_OCCURRENCE_SELECT } from './occurrence-reader';
 import { hinduCalendarVersion } from './hindu-calendar';
 import { isVaishnavaReading } from './own-reading';
@@ -461,6 +462,14 @@ async function ensureOtherTraditions({
       const status = await closeBatch(supabase, batchId, produced, expected);
       if (status !== 'complete') manifestFinalStatus = 'partial';
     }
+
+    // A failure here leaves the manifest 'partial', so the next read materialises again.
+    try {
+      await addMissingSgpcProof(supabase, rows, slugByDefinitionId);
+    } catch (proofError) {
+      console.error('[resolve-occurrences] SGPC proof write failed', proofError);
+      manifestFinalStatus = 'partial';
+    }
   } catch (err) {
     for (const [, batchId] of batchIdByIdentityKey) {
       await closeBatch(supabase, batchId, 0, rows.length, String(err)).catch(() => {});
@@ -490,6 +499,45 @@ async function ensureOtherTraditions({
 function holdsAnOlderHinduCalendar(rows: ResolvedOccurrenceRow[]): boolean {
   const hindu = rows.filter(row => isHinduObservance(row.observance_definitions?.slug));
   return hindu.length > 0 && !hindu.some(row => row.calculation_version === hinduCalendarVersion());
+}
+
+/**
+ * The upsert above sends no source_provenance, because it would overwrite what a stored row already carries. A Sikh row
+ * saved that way is hidden by the SGPC check on every read, so the proof is added afterwards: only to a row that has
+ * none, and never to a locked or manually overridden one.
+ */
+async function addMissingSgpcProof(
+  supabase: any,
+  rows: MaterializedOccurrenceRow[],
+  slugByDefinitionId: Map<string, string>,
+): Promise<void> {
+  const slugOf = (definitionId: string) => slugByDefinitionId.get(definitionId) ?? '';
+  const printed = rows.filter(row => sgpcProofToAdd(slugOf(row.definition_id), row.date, null));
+  if (printed.length === 0) return;
+
+  // Every row of one run shares the year, profile and location.
+  const [first] = printed;
+  const { data, error } = await supabase
+    .from('observance_occurrences')
+    .select('id, definition_id, date, source_provenance, manual_date_override, locked_for_regeneration')
+    .in('definition_id', [...new Set(printed.map(row => row.definition_id))])
+    .eq('year', first.year)
+    .eq('calendar_profile', first.calendar_profile)
+    .eq('computed_latitude', first.computed_latitude)
+    .eq('computed_longitude', first.computed_longitude)
+    .eq('computed_timezone', first.computed_timezone);
+  if (error) throw error;
+
+  for (const stored of data ?? []) {
+    if (stored.locked_for_regeneration || stored.manual_date_override) continue;
+    const sourceProvenance = sgpcProofToAdd(slugOf(stored.definition_id), stored.date, stored.source_provenance);
+    if (!sourceProvenance) continue;
+    const { error: updateError } = await supabase
+      .from('observance_occurrences')
+      .update({ source_provenance: sourceProvenance })
+      .eq('id', stored.id);
+    if (updateError) throw updateError;
+  }
 }
 
 /**

@@ -24,9 +24,10 @@
  * `disputed_years`, so nothing there would stop them).
  */
 import { CANONICAL_RULES, ObservanceRule } from './rules';
-import { isPublishableForYear, ruleIdentityKey } from './engine';
+import { isPublishable, isPublishableForYear, ruleIdentityKey } from './engine';
 import { APPROVED_FIXTURE_WRITER } from './approved-fixture-governance';
 import { isApprovedPitruConclusion } from './pitru-paksha-publication';
+import { isSgpcPrintedRow } from './regional-calendar-provenance';
 
 /** ruleIdentityKey -> rule, for variant-qualified O(1) lookup. */
 const BY_RULE_KEY = new Map<string, ObservanceRule>(
@@ -54,10 +55,16 @@ export function isWithheldOccurrence(
   spiritualTradition?: string | null | undefined,
   customRuleList?: ObservanceRule[],
   outDiagnostics?: string[],
+  /**
+   * SGPC prints this date, so a disputed year does not hold it: the dispute is about the lunar calculation, which Sikh
+   * rules do not use (founder decision 2026-11-25). A deferred or not-computable rule still does.
+   */
+  printedBySgpc = false,
 ): boolean {
   if (!slug || !date) return false;
   const year = Number(date.slice(0, 4));
   if (!Number.isFinite(year)) return false;
+  const held = (rule: ObservanceRule) => printedBySgpc ? !isPublishable(rule) : !isPublishableForYear(rule, year);
 
   let ruleKeyMap = BY_RULE_KEY;
   let slugVariantsMap = BY_SLUG_VARIANTS;
@@ -81,13 +88,13 @@ export function isWithheldOccurrence(
   }
 
   if (matchedRule) {
-    return !isPublishableForYear(matchedRule, year);
+    return held(matchedRule);
   }
 
   const rulesForSlug = slugVariantsMap.get(slug) ?? [];
   if (rulesForSlug.length === 0) return false;
   if (rulesForSlug.length === 1) {
-    return !isPublishableForYear(rulesForSlug[0], year);
+    return held(rulesForSlug[0]);
   }
 
   // Legacy row without variant_key or spiritual_tradition when multiple rules exist.
@@ -96,7 +103,7 @@ export function isWithheldOccurrence(
     outDiagnostics.push('legacy-insufficient-identity');
   }
 
-  return rulesForSlug.some(r => !isPublishableForYear(r, year));
+  return rulesForSlug.some(held);
 }
 
 /**
@@ -186,6 +193,9 @@ export function filterWithheldJoinedRows<T>(rows: T[]): T[] {
       r.date ?? r.occurrence_date,
       r.variant_key,
       r.spiritual_tradition,
+      undefined,
+      undefined,
+      isSgpcPrintedRow(row),
     );
   });
 }

@@ -72,6 +72,26 @@ export function isFinalCalendarDate(row: any): boolean {
   return Boolean(edition && edition.readByHuman && parseCalendarProvenance(row?.source_provenance ?? row?.calendarProvenance ?? row?.calendar_provenance)?.provenance === 'sgpc_edition');
 }
 
+/**
+ * The source_provenance a stored row should carry when its date is one SGPC prints and it has no calendar proof yet.
+ * Null means leave the row alone: an existing calendar_provenance is never rewritten, and other keys are kept.
+ */
+export function sgpcProofToAdd(slug: string, date: string, stored: unknown): Record<string, unknown> | null {
+  const proof = regionalCalendarProvenanceFor(slug, date).calendar_provenance;
+  if (proof?.provenance !== 'sgpc_edition') return null;
+  const kept = stored && typeof stored === 'object' ? stored as Record<string, unknown> : {};
+  if (kept.calendar_provenance) return null;
+  return { ...kept, calendar_provenance: proof };
+}
+
+/** A Sikh row that carries SGPC proof and whose date is the one SGPC prints. */
+export function isSgpcPrintedRow(row: any): boolean {
+  if (!isRegionalCalendarOccurrence(row) || !isFinalCalendarDate(row)) return false;
+  const def = Array.isArray(row?.observance_definitions) ? row.observance_definitions[0] : row?.observance_definitions;
+  const date = row?.manual_date_override ?? row?.date;
+  return regionalCalendarProvenanceFor(def?.slug ?? row?.slug ?? '', date).calendar_provenance?.provenance === 'sgpc_edition';
+}
+
 export function isReviewedCalendarEligibility(row: any): boolean {
   if (!isFinalCalendarDate(row) || row?.final_date_source === 'fallback') return false;
   if (isRegionalCalendarOccurrence(row)) return true;

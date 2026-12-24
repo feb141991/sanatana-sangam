@@ -10,7 +10,7 @@ import {
 } from '@sangam/dharma-rules';
 import { type LocationInput } from '@sangam/panchang-engine';
 import { CANONICAL_RULES, isHinduObservance } from './rules';
-import { regionalCalendarProvenanceFor } from './regional-calendar-provenance';
+import { regionalCalendarProvenanceFor, sgpcProofToAdd } from './regional-calendar-provenance';
 import { HAND_DECIDED_WRITER, hasPersonReviewNote } from './hand-decided';
 
 
@@ -1481,6 +1481,25 @@ export async function commitOccurrencesWithBatches(
     updated += 1;
   }
 
+  // A row whose date did not move is only version-stamped below, so a Sikh row saved without its SGPC proof would stay
+  // hidden for good. Read what those rows carry now and add the proof where it is missing.
+  const sourceProvenanceById = new Map<string, Record<string, unknown>>();
+  const printed = toStamp.filter(item => sgpcProofToAdd(item.slug, item.date, null));
+  if (printed.length > 0) {
+    const { data, error } = await supabase
+      .from('observance_occurrences')
+      .select('id, source_provenance')
+      .in('id', printed.map(item => item.id));
+    if (error) {
+      for (const item of printed) recordFailure(item.identityKey, error);
+    }
+    for (const stored of (data ?? []) as Array<{ id: string; source_provenance: unknown }>) {
+      const item = printed.find(candidate => candidate.id === stored.id);
+      const sourceProvenance = item ? sgpcProofToAdd(item.slug, item.date, stored.source_provenance) : null;
+      if (sourceProvenance) sourceProvenanceById.set(stored.id, sourceProvenance);
+    }
+  }
+
   // Stamp rows the engine still owns whose date did not change. Without this a
   // pre-contract row, or one written by an older engine, keeps NULL stamps and
   // never joins the set its batch claims to describe.
@@ -1509,6 +1528,7 @@ export async function commitOccurrencesWithBatches(
         calculation_version: versions.engine,
         rule_version: versions.rule,
         astronomy_version: versions.astronomy ?? null,
+        ...(sourceProvenanceById.has(item.id) ? { source_provenance: sourceProvenanceById.get(item.id) } : {}),
       })
       .eq('id', item.id);
     if (error) recordFailure(key, error);

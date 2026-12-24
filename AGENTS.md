@@ -566,6 +566,11 @@ Rules:
 - Origin: commit 7ebdf70 (2026-11-20, "resolve SGPC scope") let a rule with no printed row fall through to a calculated date (guru-ravidas-jayanti 2026-02-01, outside every loaded edition, no provenance) and moved the gate in front of the SGPC lookup,
   which also withheld the printed 2027-02-20. `sikh-sgpc-only-engine.test.ts` failed on main from then until this fix; it names the one printed date that rides on a disputed year so a change there is a decision, not a silent drop.
 - "For now": when a second edition or a calculated Sikh policy is adopted, change this rule, the engine and the test together. Not verified: what the publication and approval steps downstream of the engine do with the newly emitted 2027-02-20 occurrence.
+- Amended 2026-12-24. Every writer of a Sikh row leaves SGPC proof on it, or the read check hides a correct date: the on-demand writer adds it after its upsert
+  (`addMissingSgpcProof`), and the daily writer also adds it to a row whose date did not move. Proof is only added where a row has none (`sgpcProofToAdd`), never
+  rewritten, and never on a locked or overridden row. The read gate (`filterWithheldJoinedRows`) lets a proven, printed date through a disputed year, as the engine does; a deferred or not-computable rule stays held there.
+  Origin: 24 correct rows had been saved without proof since 2026-11-12, and Guru Ravidas Jayanti 20 February 2027 was still held back. Guard:
+  `__tests__/sikh-sgpc-proof.test.ts`. A data clean-up the same day removed 145 old Sikh rows and stamped those 24 (production, founder-approved).
 
 ## Public Pages Say Only What Is True of That Page (2026-11-26)
 
