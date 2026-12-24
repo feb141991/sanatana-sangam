@@ -711,3 +711,16 @@ Rules:
   2,329 for a 60-day list), so the public lists dropped arbitrary rows for past-2026 dates, and the admin and scheduled
   readers saw 2026 only up to 19 March. `admin/notification-resolver-stats`, listed here before, already read in pages.
   Guard: `src/lib/calendar/__tests__/whole-table-reads.test.ts`.
+
+## The AI Date Check Leaves a Settled Date Alone (2026-12-24)
+
+- A row that is `verified`, locked, corrected by hand (`manual_date_override` or `final_date_source = manual_override`) or
+  written by a `HAND_DECIDED_WRITER` is not written by the AI date check at all. The check still reports what it found.
+- "At all" includes `audit_status`: the public reviewed lists need it `completed` as well as `verification_status`
+  `verified`, and the check used to set it to `skipped` or `failed` on rows whose verified status it left untouched.
+- Every AI write goes through `applyAiCheckResults` (`src/lib/calendar/ai-check-write.ts`). The write repeats the
+  conditions, so a row a person settles while the check is running is not overwritten.
+- Origin: 2026-12-24. Earlier runs had written their own status over dates marked reviewed: 18 rows of 2026 carried
+  `not_checked`, `uncertain`, `mismatch` or `manual_review` (there is no history to say which were `verified` before).
+  The run due on 2027-01-05 would have rewritten verified Sikh dates, and every verified date if the model failed.
+  Guard: `src/lib/calendar/__tests__/ai-check-guard.test.ts` (20 of its 24 tests fail against the previous routes).

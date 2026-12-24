@@ -107,12 +107,16 @@ export function makeFakeCalendarDb(
       gte: (column: string, value: unknown) => { filters.push(r => compare(valueOf(r, column), value) >= 0); return query; },
       lt: (column: string, value: unknown) => { filters.push(r => compare(valueOf(r, column), value) < 0); return query; },
       lte: (column: string, value: unknown) => { filters.push(r => compare(valueOf(r, column), value) <= 0); return query; },
-      // Only the two forms the calendar code writes: `column.lt.value,column.gt.value` and `not.in (a,b)`.
+      // Only the forms the calendar code writes: `column.lt|gt|neq.value`, `column.is.null` and `not.in (a,b)`.
       or: (expression: string) => {
         const terms = expression.split(',').map(term => term.split('.'));
-        filters.push(r => terms.some(([column, operator, value]) => (
-          operator === 'lt' ? Number(r[column]) < Number(value) : Number(r[column]) > Number(value)
-        )));
+        filters.push(r => terms.some(([column, operator, value]) => {
+          if (operator === 'is' && value === 'null') return (r[column] ?? null) === null;
+          if (operator === 'neq') return r[column] != null && r[column] !== value;
+          if (operator === 'lt') return Number(r[column]) < Number(value);
+          if (operator === 'gt') return Number(r[column]) > Number(value);
+          throw new Error(`fake database: unsupported filter ${operator}`);
+        }));
         return query;
       },
       filter: (column: string, operator: string, list: string) => {

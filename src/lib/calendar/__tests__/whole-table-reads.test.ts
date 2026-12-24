@@ -61,6 +61,7 @@ function occurrence(id: string, slug: string, date: string, extra: Row = {}): Ro
     calendar_profile: 'legacy-ujjain', variant_key: 'legacy-default', spiritual_tradition: null,
     review_status: 'reviewed', verification_status: 'verified', audit_status: 'completed',
     publication_status: 'published', calculated_by: 'test', batch_id: null,
+    locked_for_regeneration: false, manual_date_override: null, final_date_source: 'calculation_engine',
     reasons: [], diagnostics: [], source_refs: [], source_provenance: {},
     ...AT_UJJAIN,
     observance_definitions: { slug, display_name: slug, kind: 'major', tradition: 'hindu', active: true },
@@ -136,7 +137,8 @@ describe('admin and scheduled readers of stored dates', () => {
   });
 
   it('the admin date check reads the reference year and writes to no other place', async () => {
-    seed(stored());
+    // Not yet verified: the check writes nothing onto a date a person has settled.
+    seed(stored().map(r => ({ ...r, verification_status: 'not_checked' })));
     const { POST } = await import('@/app/api/admin/verify-festivals/route');
     await POST(request('/api/admin/verify-festivals', { year: 2026 }));
     expect(ai.seen.map(f => f.id)).toEqual(['z-ref']);

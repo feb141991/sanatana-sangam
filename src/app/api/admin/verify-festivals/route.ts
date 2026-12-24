@@ -2,7 +2,8 @@ import { verifyAdminCookieAuth } from '@/lib/admin-auth';
 import { NextRequest, NextResponse } from 'next/server';
 import { requireAdminAccess } from '@/lib/admin';
 import { attachFestivalTrust, mapOccurrenceToFestival, getFallbackFestivalCalendar, type FestivalSourceRow } from '@/lib/festivals';
-import { verifyFestivalDatesWithAI, buildAIUpdatePayload } from '@/lib/festival-verify';
+import { verifyFestivalDatesWithAI } from '@/lib/festival-verify';
+import { applyAiCheckResults } from '@/lib/calendar/ai-check-write';
 import type { Database } from '@/types/database';
 import { invalidatePublicCalendarSnapshot } from '@/lib/calendar/public-calendar-snapshot';
 import { readAllRows } from '@/lib/calendar/read-all-rows';
@@ -49,31 +50,16 @@ export async function POST(req: NextRequest) {
 
     const report = await verifyFestivalDatesWithAI(festivals, year);
 
+    let leftAsSettled = 0;
     if (dbRows.length > 0) {
-      await Promise.all(report.results.map(async (result) => {
-        const row = dbRows.find((candidate: any) => (
-          candidate.id === result.id
-          || (() => {
-            const def = candidate.observance_definitions || {};
-            return def.display_name === result.name && candidate.date === result.storedDate;
-          })()
-        ));
-        if (!row) return;
-        const currentRetryCount = typeof (row as any).audit_retry_count === 'number'
-          ? (row as any).audit_retry_count
-          : 0;
-        const updatePayload = buildAIUpdatePayload(result, report.runAt, currentRetryCount);
-        await adminCheck.supabase
-          .from('observance_occurrences')
-          .update(updatePayload)
-          .eq('id', row.id);
-      }));
+      ({ leftAsSettled } = await applyAiCheckResults(adminCheck.supabase, dbRows, report));
     }
 
     invalidatePublicCalendarSnapshot();
     return NextResponse.json({
       ...report,
       source,
+      leftAsSettled,
     });
   } catch (err: any) {
     console.error('[verify-festivals] Error:', err);

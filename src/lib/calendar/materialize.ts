@@ -12,6 +12,7 @@ import { type LocationInput } from '@sangam/panchang-engine';
 import { CANONICAL_RULES } from './rules';
 import { regionalCalendarProvenanceFor } from './regional-calendar-provenance';
 import { isSameFastAlreadyListed } from './same-fast';
+import { HAND_DECIDED_WRITER } from './hand-decided';
 
 
 type MaterializeOccurrenceRow = {
@@ -96,11 +97,6 @@ function makeYearSummary(): MaterializeYearSummary {
     suppressedOverlap: 0,
   };
 }
-
-// Writers that record a person's decision. Their rows often carry the engine's own date source and
-// no lock, so the writer's name is what protects them.
-// ('manual_engine_run' is an engine run started by hand, so it is not one of these.)
-const HAND_DECIDED_WRITER = /^(founder_instruction|manual_book_date|manual_verified_correction)/;
 
 function canUpdateGeneratedRow(row: MaterializeOccurrenceRow): boolean {
   if (row.calculated_by && HAND_DECIDED_WRITER.test(row.calculated_by)) return false;
