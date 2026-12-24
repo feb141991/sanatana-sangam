@@ -90,6 +90,39 @@ beforeEach(() => {
   process.env.SUPABASE_SERVICE_ROLE_KEY = 'test-service-key';
 });
 
+describe('public calendar lists', () => {
+  const stored = (date: string) => [...elsewhere(1100, date), occurrence('z-ref', 'diwali', date)];
+
+  it('day shows the reference date that sits behind 1100 rows of another place', async () => {
+    seed(stored('2026-09-04'));
+    const { GET } = await import('@/app/api/calendar/day/route');
+    const body = await (await GET(request('/api/calendar/day?date=2026-09-04'))).json();
+    expect(body.observances.map((o: Row) => o.festivalId)).toEqual(['diwali']);
+  });
+
+  it('month does the same', async () => {
+    seed(stored('2026-09-04'));
+    const { GET } = await import('@/app/api/calendar/month/route');
+    const body = await (await GET(request('/api/calendar/month?year=2026&month=9'))).json();
+    expect(body.byDate['2026-09-04'].map((o: Row) => o.festivalId)).toEqual(['diwali']);
+  });
+
+  it('upcoming does the same, although the other place has earlier dates', async () => {
+    seed([...elsewhere(1100, dayFromToday(2)), occurrence('z-ref', 'diwali', dayFromToday(9))]);
+    const { GET } = await import('@/app/api/calendar/upcoming/route');
+    const body = await (await GET(request('/api/calendar/upcoming?days=14'))).json();
+    expect(body.observances.map((o: Row) => o.festivalId)).toEqual(['diwali']);
+  });
+
+  it('upcoming reads past 1000 rows of one place too', async () => {
+    seed(Array.from({ length: 1100 }, (_, index) =>
+      occurrence(`r-${String(index).padStart(5, '0')}`, `observance-${index}`, dayFromToday(3))));
+    const { GET } = await import('@/app/api/calendar/upcoming/route');
+    const body = await (await GET(request('/api/calendar/upcoming?days=14'))).json();
+    expect(body.observances).toHaveLength(1100);
+  });
+});
+
 describe('admin and scheduled readers of stored dates', () => {
   const stored = () => [...elsewhere(1100, '2026-01-05'), occurrence('z-ref', 'diwali', '2026-11-08')];
   const year = new Date().getFullYear();

@@ -699,14 +699,15 @@ Rules:
   and a second 2026 date beside the reviewed Gudi Padwa and Ugadi. The failure reason was stored as `[object Object]`.
 - Guard: `src/lib/calendar/__tests__/materialize-whole-table.test.ts` (a stand-in database with the 1000-row limit and
   the unique key; six of its tests fail against the previous writer) and `route.test.ts` beside the cron route.
-- The festival admin list, both AI date checks and the calendar health check read the reference place only, every page of
-  it (`whereCalculationPlace`, `src/lib/calendar/response-location.ts`), so dates stored only for other places are not in
-  them.
-- Still one request and not limited by place: the public calendar lists (`calendar/day`, `month`, `upcoming`).
+- A list for one viewer reads one place: `calendar/day`, `month` and `upcoming` narrow the query to the viewer's place
+  (`whereCalculationPlace`, `src/lib/calendar/response-location.ts`) and then read every page of it, ordered by `date` and
+  `id`. The festival admin list, both AI date checks and the calendar health check read the reference place the same way,
+  so dates stored only for other places are not in them.
 - The batch completeness lookup, the series family reads, the published-date matrix in `admin/observance-content` and the
   hand-entered rows in `admin/calendar-dates` keep every place and read every page.
 - A new read of `observance_occurrences` or `observance_materialisation_batches` does one of these two. A test double for
   such a read answers `range`, or the paged read never ends.
-- Origin: 2026-12-24, the sweep after the job failure. The admin and scheduled readers saw 2026 only up to 19 March.
-  `admin/notification-resolver-stats`, listed here before, already read in pages. Guard:
-  `src/lib/calendar/__tests__/whole-table-reads.test.ts`.
+- Origin: 2026-12-24, the sweep after the job failure. Stored dates for 30 places passed 1000 in most date windows (up to
+  2,329 for a 60-day list), so the public lists dropped arbitrary rows for past-2026 dates, and the admin and scheduled
+  readers saw 2026 only up to 19 March. `admin/notification-resolver-stats`, listed here before, already read in pages.
+  Guard: `src/lib/calendar/__tests__/whole-table-reads.test.ts`.
