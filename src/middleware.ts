@@ -623,6 +623,16 @@ export const config = {
   matcher: [
     // Match everything except static files — .html excluded to prevent
     // the beforeFiles rewrite (/→/landing.html) from re-triggering middleware
-    "/((?!.well-known/workflow/|_next/static|_next/image|favicon\\.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico|woff2?|ttf|otf|html)).*)",
+    // — and ordinary /api/ routes (api/admin/ stays in, for the stealth
+    // gate above). /api/ is always in ALWAYS_PUBLIC_PREFIX, so
+    // shouldVerifyUserInMiddleware is already false for it, and nothing
+    // in this file sets a cookie or redirect on an ordinary API request —
+    // the only effect was stamping x-request-id, which every reader here
+    // already falls back to minting itself (randomUUID()) when absent.
+    // Running this function at all on ~330 API routes' worth of traffic
+    // for that was the single biggest line item in Vercel's Middleware
+    // Invocations/CPU billing (measured: ~492k invocations, ~91 min CPU
+    // in the 2026-12 cycle, more than any single page route).
+    "/((?!.well-known/workflow/|_next/static|_next/image|favicon\\.ico|api/(?!admin/)|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico|woff2?|ttf|otf|html)).*)",
   ],
 };

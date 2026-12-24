@@ -1,6 +1,11 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { NextRequest } from "next/server";
-import { middleware, shouldVerifyUserInMiddleware } from "./middleware";
+import { middleware, shouldVerifyUserInMiddleware, config } from "./middleware";
+
+function matcherRuns(pathname: string): boolean {
+  const pattern = config.matcher[0];
+  return new RegExp(`^${pattern}$`).test(pathname);
+}
 
 describe("middleware authentication scope", () => {
   it("keeps the public website at root even when an auth cookie is present", async () => {
@@ -270,3 +275,36 @@ describe("made-up festival, city and tradition addresses", () => {
     }
   });
 });
+describe("middleware matcher scope", () => {
+  it("skips ordinary /api/ routes — they do their own auth and never hit the coming-soon gate", () => {
+    expect(matcherRuns("/api/cron/email-outbox")).toBe(false);
+    expect(matcherRuns("/api/native/home-summary")).toBe(false);
+    expect(matcherRuns("/api/mandali/public-feed")).toBe(false);
+  });
+
+  it("keeps /api/admin/ in scope — that's the one API path this file's stealth gate protects", () => {
+    expect(matcherRuns("/api/admin/auth")).toBe(true);
+    expect(matcherRuns("/api/admin/marketing/campaigns/1/dispatch")).toBe(true);
+  });
+
+  it("keeps ordinary pages, /admin pages, and robots.txt in scope", () => {
+    expect(matcherRuns("/")).toBe(true);
+    expect(matcherRuns("/panchang/today")).toBe(true);
+    expect(matcherRuns("/admin")).toBe(true);
+    expect(matcherRuns("/admin/login")).toBe(true);
+    expect(matcherRuns("/robots.txt")).toBe(true);
+  });
+
+  it("still skips static assets and the Next.js internals it always skipped", () => {
+    expect(matcherRuns("/_next/static/chunks/abc.js")).toBe(false);
+    expect(matcherRuns("/_next/image")).toBe(false);
+    expect(matcherRuns("/favicon.ico")).toBe(false);
+    expect(matcherRuns("/images/logo.png")).toBe(false);
+    expect(matcherRuns("/.well-known/workflow/foo")).toBe(false);
+  });
+
+  it("does not accidentally exclude a path that merely starts with the letters 'api'", () => {
+    expect(matcherRuns("/apiary-of-dharma")).toBe(true);
+  });
+});
+
