@@ -107,10 +107,12 @@ export function makeFakeCalendarDb(
       gte: (column: string, value: unknown) => { filters.push(r => compare(valueOf(r, column), value) >= 0); return query; },
       lt: (column: string, value: unknown) => { filters.push(r => compare(valueOf(r, column), value) < 0); return query; },
       lte: (column: string, value: unknown) => { filters.push(r => compare(valueOf(r, column), value) <= 0); return query; },
-      // Only the forms the calendar code writes: `column.lt|gt|neq.value`, `column.is.null` and `not.in (a,b)`.
-      or: (expression: string) => {
+      // Only the forms the calendar code writes: `column.eq|lt|gt|neq.value`, `column.is.null` and `not.in (a,b)`.
+      or: (expression: string, settings?: { foreignTable?: string }) => {
         const terms = expression.split(',').map(term => term.split('.'));
-        filters.push(r => terms.some(([column, operator, value]) => {
+        filters.push(row => terms.some(([column, operator, value]) => {
+          const r = settings?.foreignTable ? row[settings.foreignTable] ?? {} : row;
+          if (operator === 'eq') return String(r[column]) === value;
           if (operator === 'is' && value === 'null') return (r[column] ?? null) === null;
           if (operator === 'neq') return r[column] != null && r[column] !== value;
           if (operator === 'lt') return Number(r[column]) < Number(value);

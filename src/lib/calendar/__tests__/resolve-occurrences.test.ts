@@ -549,6 +549,37 @@ describe('getOrMaterializeOccurrences — canonical fallback merge', () => {
   });
 });
 
+describe('getOrMaterializeOccurrences — only the viewer\u2019s place and the reference calendar', () => {
+  const reference = { lat: 23.1765, lon: 75.7885, tz: 'Asia/Kolkata' };
+  const kolkata = { lat: 22.5726, lon: 88.3639, tz: 'Asia/Kolkata' };
+  const london = { lat: 51.5, lon: -0.12, tz: 'Europe/London' };
+  const reviewed = { source: 'calculation_engine_reviewed', review: 'reviewed', verification: 'verified' };
+  const shown = async (rows: any[], viewer: typeof reference) => {
+    const result = await getOrMaterializeOccurrences({
+      supabase: makeOccurrenceReadSupabase(rows), fromDate: '2026-12-24', toDate: '2027-03-23',
+      tradition: 'hindu', calendarScope: 'all_observances', calendarProfile: 'legacy-ujjain', location: viewer,
+    });
+    return result.rows.map((row) => `${row.observance_definitions.slug}:${row.date}`);
+  };
+
+  it('never shows a third town\u2019s date', async () => {
+    const rows = [
+      occurrenceRow({ slug: 'purnima-vrat', name: 'Purnima', date: '2026-12-24', profile: 'legacy-ujjain', ...kolkata }),
+      occurrenceRow({ slug: 'sankashti-chaturthi', name: 'Sankashti', date: '2026-12-26', profile: 'legacy-ujjain', ...reference, ...reviewed }),
+      occurrenceRow({ slug: 'pradosh-vrat', name: 'Pradosh', date: '2027-01-05', profile: 'legacy-ujjain', ...london }),
+    ];
+    expect(await shown(rows, london)).toEqual(['sankashti-chaturthi:2026-12-26', 'pradosh-vrat:2027-01-05']);
+  });
+
+  it('keeps the viewer\u2019s date today over a reviewed reference date next month', async () => {
+    const rows = [
+      occurrenceRow({ slug: 'purnima-vrat', name: 'Purnima', date: '2026-12-24', profile: 'legacy-ujjain', ...kolkata }),
+      occurrenceRow({ slug: 'purnima-vrat', name: 'Purnima', date: '2027-01-22', profile: 'legacy-ujjain', ...reference, ...reviewed }),
+    ];
+    expect(await shown(rows, kolkata)).toEqual(['purnima-vrat:2026-12-24']);
+  });
+});
+
 describe('isYearMaterialized — completeness against the manifest, not batch existence alone', () => {
   const baseManifest = {
     year: 2026, calendar_profile: 'legacy-ujjain',

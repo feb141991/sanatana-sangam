@@ -4,6 +4,7 @@ import { after } from 'next/server';
 
 import { createAdminClient } from '@/lib/supabase-admin';
 import { createMandaliPromptAdminClient } from '@/lib/mandali-prompt-admin';
+import { whereReferenceCalendar } from '@/lib/calendar/reference-calendar';
 import { filterAuthoredItems, filterProfileRows, getUserSafetyState, type UserSafetyState } from '@/lib/user-safety';
 import { decodeFeedCursor, encodeFeedCursor, formatIdListLiteral } from '@/lib/mandali-cursor';
 import {
@@ -88,12 +89,14 @@ async function ensureTodaysMandaliPrompt(
     if (!existing) {
       // Check for canonical primary observances during this week to pick a calendar-aware prompt
       const weekEndDate = new Date(Date.parse(`${promptDate}T00:00:00.000Z`) + 6 * 86_400_000).toISOString().slice(0, 10);
-      const { data: occurrences } = await admin
-        .from('observance_occurrences')
-        .select('date, observance_definitions(slug, kind, display_name)')
-        .gte('date', promptDate)
-        .lte('date', weekEndDate)
-        .eq('publication_status', 'published')
+      const { data: occurrences } = await whereReferenceCalendar(
+        admin
+          .from('observance_occurrences')
+          .select('date, observance_definitions(slug, kind, display_name)')
+          .gte('date', promptDate)
+          .lte('date', weekEndDate),
+      )
+        .order('date', { ascending: true })
         .limit(10);
 
       const observanceTags: string[] = [];

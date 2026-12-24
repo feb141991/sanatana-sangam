@@ -67,6 +67,8 @@ vi.mock('@supabase/supabase-js', () => ({
         // just downstream.
         const builder = (rows: any[]) => ({
           eq: (col: string, val: unknown) => builder(rows.filter(r => r[col] === val)),
+          gte: (col: string, val: number) => builder(rows.filter(r => r[col] >= val)),
+          lte: (col: string, val: number) => builder(rows.filter(r => r[col] <= val)),
           order: async (_col: string) => ({ data: rows, error: null }),
         });
         return { select: () => builder(occurrenceRows) };
@@ -115,9 +117,14 @@ function targetDate(): string {
   return d.toISOString().slice(0, 10);
 }
 
+const REFERENCE = { computed_latitude: 23.1765, computed_longitude: 75.7885, computed_timezone: 'Asia/Kolkata' };
+const ANOTHER_TOWN = { computed_latitude: 22.5726, computed_longitude: 88.3639, computed_timezone: 'Asia/Kolkata' };
+
 /** Every field the query/filters touch, defaulted to the "should send" case. */
-function row(overrides: Partial<{ id: string; date: string; publication_status: string; slug: string; display_name: string; description: string | null }> = {}) {
+function row(overrides: Partial<{ id: string; date: string; publication_status: string; slug: string; display_name: string; description: string | null; place: typeof REFERENCE }> = {}) {
   return {
+    ...(overrides.place ?? REFERENCE),
+    calendar_profile: 'legacy-ujjain',
     id: overrides.id ?? `occurrence-${Math.random().toString(36).slice(2)}`,
     date: overrides.date ?? targetDate(),
     publication_status: overrides.publication_status ?? 'published',
@@ -185,6 +192,24 @@ describe('GET /api/cron/festival-email — withheld filtering', () => {
     expect(enqueueShoonayaEmail).toHaveBeenCalledTimes(1);
     expect(body.queued).toBe(1);
     expect(body.failed).toBe(0);
+  });
+
+  it('sends one reminder for a festival that is stored for several places', async () => {
+    occurrenceRows = [row({ id: 'a', place: ANOTHER_TOWN }), row({ id: 'b' }), row({ id: 'c', place: ANOTHER_TOWN })];
+
+    const res = await GET(makeRequest());
+
+    expect((await res.json()).queued).toBe(1);
+    expect(enqueueShoonayaEmail).toHaveBeenCalledTimes(1);
+  });
+
+  it('does not send another town\u2019s day when the reference calendar has none', async () => {
+    occurrenceRows = [row({ place: ANOTHER_TOWN })];
+
+    const res = await GET(makeRequest());
+
+    expect((await res.json()).queued).toBe(0);
+    expect(enqueueShoonayaEmail).not.toHaveBeenCalled();
   });
 
   it('reports an enqueue failure without claiming delivery', async () => {

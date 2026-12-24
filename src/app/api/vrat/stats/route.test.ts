@@ -19,6 +19,7 @@ vi.mock('@supabase/supabase-js', () => ({
           select: () => chain,
           eq: () => chain,
           gte: () => chain,
+          lte: () => chain,
           order: () => chain,
           limit: () => chain,
           maybeSingle: () => Promise.resolve(mocks.nextOccRes),

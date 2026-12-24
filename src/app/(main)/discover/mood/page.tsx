@@ -1,5 +1,6 @@
 import { redirect } from 'next/navigation';
 import { createServerSupabaseClient } from '@/lib/supabase-server';
+import { whereReferenceCalendar } from '@/lib/calendar/reference-calendar';
 import DiscoverClient from '../DiscoverClient';
 
 export const metadata = { title: 'Discover — Mood-Based Guidance' };
@@ -21,12 +22,14 @@ export default async function DiscoverPage() {
       .eq('user_id', user.id)
       .eq('status', 'active')
       .maybeSingle(),
-    supabase
-      .from('observance_occurrences')
-      .select('date, observance_definitions!inner(display_name, emoji, slug, route_kind, route_slug)')
-      .gte('date', new Date().toISOString().slice(0, 10))
-      .lte('date', new Date(Date.now() + 3 * 86400000).toISOString().slice(0, 10))
-      .eq('observance_definitions.active', true)
+    whereReferenceCalendar(
+      supabase
+        .from('observance_occurrences')
+        .select('date, observance_definitions!inner(display_name, emoji, slug, route_kind, route_slug)')
+        .gte('date', new Date().toISOString().slice(0, 10))
+        .lte('date', new Date(Date.now() + 3 * 86400000).toISOString().slice(0, 10))
+        .eq('observance_definitions.active', true),
+    )
       .order('date', { ascending: true })
       .limit(1)
       .maybeSingle(),

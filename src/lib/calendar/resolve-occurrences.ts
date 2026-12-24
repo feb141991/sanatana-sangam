@@ -50,6 +50,7 @@ import {
   type MaterialisationIdentity,
 } from './materialisation-batch';
 import type { LocationInput } from '@sangam/panchang-engine';
+import { whereCalculationPlace } from './response-location';
 
 // trg_sync_occurrence_to_festival (DB trigger, see
 // sync_occurrence_to_festival()) mirrors every row written under this one
@@ -119,6 +120,14 @@ function occurrenceTrustScore(row: ResolvedOccurrenceRow, exactProfile: string):
   return score;
 }
 
+// Two places or calendar methods can put one occurrence a day or two apart. Recurring observances repeat no sooner than
+// a week, so rows further apart than this are separate occurrences.
+const SAME_OCCURRENCE_DAYS = 2;
+
+function daysBetween(from: string, to: string): number {
+  return Math.round((Date.parse(`${to}T00:00:00Z`) - Date.parse(`${from}T00:00:00Z`)) / 86_400_000);
+}
+
 function presentationMergeKey(row: ResolvedOccurrenceRow): string {
   const definition = row.observance_definitions;
   const slug = definition?.slug?.trim() || 'unknown';
@@ -140,27 +149,25 @@ function mergeOccurrenceRows({
   canonicalRows: ResolvedOccurrenceRow[];
   exactProfile: string;
 }): ResolvedOccurrenceRow[] {
-  const merged = new Map<string, ResolvedOccurrenceRow>();
-
+  const byKey = new Map<string, ResolvedOccurrenceRow[]>();
   for (const row of [...exactRows, ...canonicalRows]) {
     const key = presentationMergeKey(row);
-    const existing = merged.get(key);
-    if (!existing) {
-      merged.set(key, row);
-      continue;
-    }
-
-    const rowScore = occurrenceTrustScore(row, exactProfile);
-    const existingScore = occurrenceTrustScore(existing, exactProfile);
-    if (
-      rowScore > existingScore ||
-      (rowScore === existingScore && row.date.localeCompare(existing.date) < 0)
-    ) {
-      merged.set(key, row);
-    }
+    byKey.set(key, [...(byKey.get(key) ?? []), row]);
   }
 
-  return [...merged.values()]
+  const shown = [...byKey.values()].map((rows) => {
+    // Trust only decides between readings of the next occurrence. A later month's row, however well reviewed,
+    // must not replace the date the viewer's own place has today.
+    const first = rows.reduce((earliest, row) => (row.date.localeCompare(earliest.date) < 0 ? row : earliest));
+    const nextOccurrence = rows.filter((row) => daysBetween(first.date, row.date) <= SAME_OCCURRENCE_DAYS);
+    return nextOccurrence.reduce((best, row) => {
+      const rowScore = occurrenceTrustScore(row, exactProfile);
+      const bestScore = occurrenceTrustScore(best, exactProfile);
+      return rowScore > bestScore || (rowScore === bestScore && row.date.localeCompare(best.date) < 0) ? row : best;
+    });
+  });
+
+  return shown
     .sort((a, b) => a.date.localeCompare(b.date))
     .slice(0, 8);
 }
@@ -646,6 +653,8 @@ export async function getOrMaterializeOccurrences({
     exactQuery = exactQuery.in('observance_definitions.kind', ['major', 'vrat']);
     canonicalQuery = canonicalQuery.in('observance_definitions.kind', ['major', 'vrat']);
   }
+  // Every stored place has its own legacy-ujjain rows: without this the eight canonical rows were other cities' dates.
+  canonicalQuery = whereCalculationPlace(canonicalQuery, null);
 
   const [
     { data: exactData, error: exactError },

@@ -724,3 +724,16 @@ Rules:
   `not_checked`, `uncertain`, `mismatch` or `manual_review` (there is no history to say which were `verified` before).
   The run due on 2027-01-05 would have rewritten verified Sikh dates, and every verified date if the model failed.
   Guard: `src/lib/calendar/__tests__/ai-check-guard.test.ts` (20 of its 24 tests fail against the previous routes).
+
+## A Read of a Few Occurrences Chooses a Place (2026-12-24)
+
+- `observance_occurrences` holds the same festivals once for every place that was ever calculated, and a visitor's own
+  calculation adds a town. A read that takes a few rows (`.limit`, `.single`) without a place gets whichever sort first.
+  It goes through `whereReferenceCalendar` (`src/lib/calendar/reference-calendar.ts`) when there is no viewer place, or
+  `whereCalculationPlace` when there is one. A screen in the browser uses `/api/calendar/upcoming` instead.
+- When rows for one observance disagree, review status decides only between rows within two days of the earliest. A
+  well-reviewed row next month never replaces the date the viewer's own place has today.
+- An observance the reference calendar has no published row for shows no date. Another town's date is not a fallback.
+- Origin: on 2026-12-24 the chat listed one Purnima five times, on Kolkata's day; the home page's thirty rows were three
+  observances; the Tirtha map read the 160 oldest rows, so it never showed a coming festival. Guard:
+  `reference-reads.test.ts`, which also fails for a new limited read that chooses no place.

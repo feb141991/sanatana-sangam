@@ -7,6 +7,7 @@ import { localSpiritualDate } from '@/lib/sacred-time';
 import { generateWithProvider } from '@/lib/ai/providers/inference';
 import { DAILY_AI_MESSAGE_LIMIT } from '@/lib/ai/chat-limits';
 import { getFallbackFestivalCalendar } from '@/lib/festivals';
+import { whereReferenceCalendar } from '@/lib/calendar/reference-calendar';
 import { dharamVeerRetriever, festivalRulesRetriever } from '@/lib/ai/retrieval';
 import { retrieveDharmaChatGrounding } from '@/lib/ai/chat-grounding';
 import { asBoundedString, rateLimitByIp, rejectLargeRequest } from '@/lib/api-security';
@@ -314,23 +315,25 @@ async function getUpcomingVrats(input: {
     : null;
 
   try {
-    let query = input.supabase
-      .from('observance_occurrences')
-      .select(`
-        date,
-        observance_definitions!inner(
-          display_name,
-          emoji,
-          kind,
-          tradition,
-          route_kind,
-          active
-        )
-      `)
-      .gte('date', input.from)
-      .lte('date', to)
-      .eq('observance_definitions.active', true)
-      .or('kind.eq.vrat,route_kind.eq.vrat', { foreignTable: 'observance_definitions' });
+    let query = whereReferenceCalendar(
+      input.supabase
+        .from('observance_occurrences')
+        .select(`
+          date,
+          observance_definitions!inner(
+            display_name,
+            emoji,
+            kind,
+            tradition,
+            route_kind,
+            active
+          )
+        `)
+        .gte('date', input.from)
+        .lte('date', to)
+        .eq('observance_definitions.active', true)
+        .or('kind.eq.vrat,route_kind.eq.vrat', { foreignTable: 'observance_definitions' }),
+    );
 
     if (tradition) {
       query = query.in('observance_definitions.tradition', [tradition, 'all']);
