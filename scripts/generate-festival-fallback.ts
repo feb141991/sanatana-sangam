@@ -37,13 +37,19 @@ interface Row {
   type: string; tradition: string; slug: string;
 }
 
-const ruleOf = (slug: string) => (CANONICAL_RULES as any[]).find(r => r.slug === slug);
+// Sub-observances (the Navratri days, Dussehra) sit under their parent rule. A top-level lookup
+// dropped every one of them silently. They take the parent's emoji and tradition, not its description.
+const ALL_RULES = (CANONICAL_RULES as any[]).flatMap(parent => [
+  parent,
+  ...(parent.sub_observances ?? []).map((sub: any) => ({ emoji: parent.emoji, tradition: parent.tradition, ...sub })),
+]);
+const ruleOf = (slug: string) => ALL_RULES.find(r => r.slug === slug);
 
 const rows: Row[] = [];
 for (const year of YEARS) {
   for (const occ of calculateObservancesForYear(year)) {
     const r = ruleOf(occ.slug);
-    if (!r) continue;
+    if (!r) throw new Error(`generate-festival-fallback: no rule for "${occ.slug}" (${occ.date})`);
     rows.push({
       slug: occ.slug,
       name: r.display_name ?? occ.slug,
