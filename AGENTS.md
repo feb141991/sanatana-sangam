@@ -580,7 +580,7 @@ Rules:
 - The text version of a page (`api/content-negotiation`) gives the page's own date and facts, never today's times under a festival's name (the festival city text did until 2026-12-24, with no date at all; guard: `festival-city-markdown.test.ts`).
 - `lastModified` in `sitemap.ts` is a real date or absent, and every `/features/*` link names a `marketingFeatures` slug. A FAQ answer is in the server HTML, hidden with `hidden`, not left out until opened.
 - A page about a yearly festival names the upcoming year (`selectUpcomingFestival`, `festival-city-facts.ts`), never `new Date().getFullYear()`. It picks among published dates only; a year with none published says so in the title, summaries and body.
-- A made-up address is refused in the middleware (`isUnknownPublicPath`, `festival-routes.ts`): `app/loading.tsx` streams every page, so a `notFound()` inside a page is sent with status 200. A new public page family with a slug adds its check there.
+- A made-up address is refused in the middleware (`isUnknownPublicPath`, `festival-routes.ts`), which answers before any page work. It was added because `app/loading.tsx` streamed every page until 2026-12-24, so a `notFound()` inside a page was sent with status 200. A new public page family with a slug still adds its check there.
 - Origin of those two: found 2026-12-13, fixed and not released, redone 2026-12-23. Passed festivals were titled 2026 and `/festivals/<anything>/<city>` rendered an indexable page. Guards: `upcoming-festival.test.ts`, `festival-routes.test.ts`, `middleware.test.ts`.
 - Origin: an SEO audit of 2026-11-26 found "Masa: Kartika" on the Gita Jayanti city pages. All 300 city pages, `/panchang/today` and the embed printed `masaName`; every page carried four FAQ entries and an App Store link that returns 404; 14 of 16 FAQ answers were missing from the HTML; 780 of 792 sitemap entries had one shared build-time date. Guards, each proven red with its fix reverted: `lunar-month-label.test.ts`, `festival-city-facts.test.ts`, `public-page-seo.test.ts`. Not closed: city pages still compute their own festival dates (founder decision), and Native's Panchang screen still shows `masaName`.
 
@@ -805,3 +805,20 @@ Rules:
   '1')") before a fourth of the same commit passed, and the scheduled CI build had failed the same way that morning. The
   error means Google sent a font address with no known file ending; from a Mac 100 of 100 answers were right.
   Next.js 15.5.31 does not handle them either. Guard: `src/fonts/google/saved-fonts.test.ts`.
+
+## A Public Page Arrives Whole (2026-12-24)
+
+- No `loading.tsx` above a public page: not in `app/`, not in `app/(main)/`, not in any folder above a page that `sitemap.ts`
+  lists. Next.js wraps the page in a Suspense boundary for it, sends the loading screen first and the page afterwards inside
+  a `hidden` block that only a script reveals. This happens to pages built in advance too, not just to per-request pages.
+  Sections that need a sign-in may keep their own (`home`, `japa`, `mandali`, `my-progress`, `nitya-karma`, `profile`,
+  `quiz`, `settings`, and `admin` and the sign-in pages, which re-export `components/ui/RouteSplash.tsx`). A page built in
+  advance that reads the address with `useSearchParams` needs a boundary, or the build fails; give its private section one.
+- A `<Suspense>` around a page's main content does the same, and the guard does not see it. To check a page, fetch it
+  without a browser: its `<h1>` must not be inside an element with `hidden`.
+- The cost, accepted: a page rendered per request now sends nothing until its data is ready. A slow database shows as a
+  slow page, not as a loading screen, so every server read on a public page stays bounded by a timeout.
+- Origin: on 2026-12-24 a check of how AI search tools see the site found the article hidden behind the loading screen on
+  every public page sampled except the homepage, also when fetched under OpenAI, Anthropic, Perplexity and Google crawler
+  names. Guard: `src/lib/seo/public-pages-unstreamed.test.ts` (fails with the ten removed files restored). Not verified: how
+  any AI tool treats hidden text.

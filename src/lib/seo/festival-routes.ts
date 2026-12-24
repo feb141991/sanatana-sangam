@@ -1,9 +1,9 @@
 // Which festival, city and tradition addresses are real. Used by the pages and by the middleware,
 // so it must stay small: no database, calendar engine or React imports.
 //
-// The middleware has to answer for a made-up address itself. app/loading.tsx streams every page, so a
-// notFound() inside the page is sent with status 200, and on /festivals/<anything>/<city> the page used
-// to render an indexable "<anything> 2026 in New Delhi" page instead.
+// The middleware answers for a made-up address itself. Until 2026-12-24 app/loading.tsx streamed every
+// page, so a notFound() inside a page was sent with status 200, and on /festivals/<anything>/<city> the
+// page used to render an indexable "<anything> 2026 in New Delhi" page instead.
 import festivalRulesJson from '../../../packages/dharma-rules/src/festivals/rules.json';
 import { EMBED_POPULAR_CITIES, type EmbedCityPreset } from '@/lib/embed/cities';
 import { MAJOR_FESTIVAL_SLUGS_FOR_SEO } from '@/lib/seo/festival-seo-pages';
