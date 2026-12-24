@@ -11,6 +11,8 @@ describe('fetchIncompleteSeriesOccurrenceIds', () => {
       eq: vi.fn(() => builder),
       gte: vi.fn(() => builder),
       lte: vi.fn(() => builder),
+      order: vi.fn(() => builder),
+      range: vi.fn(() => builder),
       then: (resolve: (value: unknown) => unknown, reject: (reason: unknown) => unknown) =>
         Promise.resolve({ data: null, error: { message: 'database unavailable' } }).then(resolve, reject),
     };
@@ -31,6 +33,7 @@ describe('canonical sibling query scope', () => {
     const builder = {
       select: vi.fn(() => builder), in: vi.fn(() => builder), eq: vi.fn(() => builder),
       gte: vi.fn(() => builder), lte: vi.fn(() => builder),
+      order: vi.fn(() => builder), range: vi.fn(() => builder),
       then: (resolve: (value: unknown) => unknown) => Promise.resolve({ data: [], error: null }).then(resolve),
     };
     const db = { from: () => builder } as unknown as SupabaseClient;

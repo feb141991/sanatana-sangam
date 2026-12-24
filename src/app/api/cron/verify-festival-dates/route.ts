@@ -5,6 +5,8 @@ import { verifyFestivalDatesWithAI, buildAIUpdatePayload, type VerificationRepor
 import { emitEvent, emitError } from '@/lib/monitoring/events';
 import type { Database } from '@/types/database';
 import { invalidatePublicCalendarSnapshot } from '@/lib/calendar/public-calendar-snapshot';
+import { readAllRows } from '@/lib/calendar/read-all-rows';
+import { whereCalculationPlace } from '@/lib/calendar/response-location';
 
 export async function GET(request: Request) {
   const cronSecret = process.env.CRON_SECRET;
@@ -23,19 +25,21 @@ export async function GET(request: Request) {
   let usedFallback = false;
 
   try {
-    const occRows = await supabase
-      .from('observance_occurrences')
-      .select('id, date, year, final_date_source, manual_date_override, locked_for_regeneration, source_provenance, review_status, verification_status, verification_confidence, verification_note, suggested_date, verification_run_at, audit_status, audit_failure_reason, audit_retry_count, last_audited_at, observance_definitions(slug, display_name, kind, tradition, emoji, description, verification_type, route_kind, route_slug, active)')
-      .eq('year', year)
-      .order('date', { ascending: true });
+    // The reference place only. The check has no notion of place, so other places' dates would
+    // be judged against the wrong city, and this job writes what it concludes back to the row.
+    const dbRows = await readAllRows<any>((from, to) => whereCalculationPlace(
+      supabase
+        .from('observance_occurrences')
+        .select('id, date, year, final_date_source, manual_date_override, locked_for_regeneration, source_provenance, review_status, verification_status, verification_confidence, verification_note, suggested_date, verification_run_at, audit_status, audit_failure_reason, audit_retry_count, last_audited_at, observance_definitions(slug, display_name, kind, tradition, emoji, description, verification_type, route_kind, route_slug, active)')
+        .eq('year', year),
+      null,
+    )
+      .order('date', { ascending: true })
+      .order('id', { ascending: true })
+      .range(from, to));
 
     let festivals = getFallbackFestivalCalendar(year);
-    let dbRows: any[] = [];
-    let usingOccurrenceModel = false;
 
-    if (occRows.error) throw occRows.error;
-    usingOccurrenceModel = true;
-    dbRows = occRows.data ?? [];
     if (dbRows.length > 0) {
       festivals = dbRows.map((row: any) => mapOccurrenceToFestival(row));
     } else {
@@ -44,7 +48,7 @@ export async function GET(request: Request) {
 
     report = await verifyFestivalDatesWithAI(festivals, year);
 
-    if (usingOccurrenceModel && dbRows.length > 0) {
+    if (dbRows.length > 0) {
       await Promise.all(report.results.map(async (result) => {
         const row = dbRows.find((candidate: any) => (
           candidate.id === result.id

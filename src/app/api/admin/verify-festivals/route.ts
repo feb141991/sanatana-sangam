@@ -5,6 +5,8 @@ import { attachFestivalTrust, mapOccurrenceToFestival, getFallbackFestivalCalend
 import { verifyFestivalDatesWithAI, buildAIUpdatePayload } from '@/lib/festival-verify';
 import type { Database } from '@/types/database';
 import { invalidatePublicCalendarSnapshot } from '@/lib/calendar/public-calendar-snapshot';
+import { readAllRows } from '@/lib/calendar/read-all-rows';
+import { whereCalculationPlace } from '@/lib/calendar/response-location';
 
 export async function POST(req: NextRequest) {
   const authError = await verifyAdminCookieAuth(req);
@@ -24,20 +26,22 @@ export async function POST(req: NextRequest) {
   }
 
   try {
-    const occRows = await adminCheck.supabase
-      .from('observance_occurrences')
-      .select('*, observance_definitions(*)')
-      .eq('year', year)
-      .order('date', { ascending: true });
+    // The reference place only. The check has no notion of place, so other places' dates would
+    // be judged against the wrong city, and this job writes what it concludes back to the row.
+    const dbRows = await readAllRows<any>((from, to) => whereCalculationPlace(
+      adminCheck.supabase
+        .from('observance_occurrences')
+        .select('*, observance_definitions(*)')
+        .eq('year', year),
+      null,
+    )
+      .order('date', { ascending: true })
+      .order('id', { ascending: true })
+      .range(from, to));
 
     let festivals = getFallbackFestivalCalendar(year);
     let source: 'database' | 'fallback' = 'fallback';
-    let dbRows: any[] = [];
-    let usingOccurrenceModel = false;
 
-    if (occRows.error) throw occRows.error;
-    usingOccurrenceModel = true;
-    dbRows = occRows.data ?? [];
     if (dbRows.length > 0) {
       festivals = dbRows.map((row) => mapOccurrenceToFestival(row));
       source = 'database';
@@ -45,7 +49,7 @@ export async function POST(req: NextRequest) {
 
     const report = await verifyFestivalDatesWithAI(festivals, year);
 
-    if (usingOccurrenceModel && dbRows.length > 0) {
+    if (dbRows.length > 0) {
       await Promise.all(report.results.map(async (result) => {
         const row = dbRows.find((candidate: any) => (
           candidate.id === result.id

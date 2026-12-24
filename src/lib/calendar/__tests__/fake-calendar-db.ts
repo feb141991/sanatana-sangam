@@ -5,6 +5,13 @@
  */
 export type Row = Record<string, any>;
 
+/** `observance_definitions.slug` reads the joined definition, as an inner-join filter does. */
+const valueOf = (row: Row, column: string): any => column.split('.').reduce<any>((value, key) => value?.[key], row);
+
+const compare = (left: any, right: any) => (
+  typeof left === 'number' && typeof right === 'number' ? left - right : String(left).localeCompare(String(right))
+);
+
 const UNIQUE: Record<string, string[]> = {
   observance_occurrences: ['definition_id', 'year', 'calendar_profile', 'occurrence_date', 'variant_key',
     'computed_latitude', 'computed_longitude', 'computed_timezone'],
@@ -29,7 +36,7 @@ export function makeFakeCalendarDb(
     let op: 'select' | 'insert' | 'upsert' | 'update' | 'delete' = 'select';
     let payload: any;
     let conflict: string[] = ['id'];
-    let order: string | null = null;
+    const orders: Array<{ column: string; ascending: boolean }> = [];
     let range: [number, number] | null = null;
     let single = false;
 
@@ -68,7 +75,15 @@ export function makeFakeCalendarDb(
         for (const row of result) rows.splice(rows.indexOf(row), 1);
       } else {
         result = matching();
-        if (order) result = [...result].sort((a, b) => String(a[order!]).localeCompare(String(b[order!])));
+        if (orders.length) {
+          result = [...result].sort((a, b) => {
+            for (const { column, ascending } of orders) {
+              const difference = compare(valueOf(a, column), valueOf(b, column));
+              if (difference) return ascending ? difference : -difference;
+            }
+            return 0;
+          });
+        }
         const [first, last] = range ?? [0, Number.MAX_SAFE_INTEGER];
         result = result.slice(first, Math.min(last + 1, first + maxRows));
       }
@@ -84,11 +99,32 @@ export function makeFakeCalendarDb(
       },
       update: (value: Row) => { op = 'update'; payload = value; return query; },
       delete: () => { op = 'delete'; return query; },
-      eq: (column: string, value: unknown) => { filters.push(r => r[column] === value); return query; },
-      neq: (column: string, value: unknown) => { filters.push(r => r[column] !== value); return query; },
-      in: (column: string, values: unknown[]) => { const set = new Set(values); filters.push(r => set.has(r[column])); return query; },
-      is: (column: string, value: unknown) => { filters.push(r => (r[column] ?? null) === value); return query; },
-      order: (column: string) => { order = column; return query; },
+      eq: (column: string, value: unknown) => { filters.push(r => valueOf(r, column) === value); return query; },
+      neq: (column: string, value: unknown) => { filters.push(r => valueOf(r, column) !== value); return query; },
+      in: (column: string, values: unknown[]) => { const set = new Set(values); filters.push(r => set.has(valueOf(r, column))); return query; },
+      is: (column: string, value: unknown) => { filters.push(r => (valueOf(r, column) ?? null) === value); return query; },
+      gt: (column: string, value: unknown) => { filters.push(r => compare(valueOf(r, column), value) > 0); return query; },
+      gte: (column: string, value: unknown) => { filters.push(r => compare(valueOf(r, column), value) >= 0); return query; },
+      lt: (column: string, value: unknown) => { filters.push(r => compare(valueOf(r, column), value) < 0); return query; },
+      lte: (column: string, value: unknown) => { filters.push(r => compare(valueOf(r, column), value) <= 0); return query; },
+      // Only the two forms the calendar code writes: `column.lt.value,column.gt.value` and `not.in (a,b)`.
+      or: (expression: string) => {
+        const terms = expression.split(',').map(term => term.split('.'));
+        filters.push(r => terms.some(([column, operator, value]) => (
+          operator === 'lt' ? Number(r[column]) < Number(value) : Number(r[column]) > Number(value)
+        )));
+        return query;
+      },
+      filter: (column: string, operator: string, list: string) => {
+        if (operator !== 'not.in') throw new Error(`fake database: unsupported filter ${operator}`);
+        const excluded = new Set(list.slice(1, -1).split(','));
+        filters.push(r => !excluded.has(String(valueOf(r, column))));
+        return query;
+      },
+      order: (column: string, settings?: { ascending?: boolean }) => {
+        orders.push({ column, ascending: settings?.ascending !== false });
+        return query;
+      },
       range: (first: number, last: number) => { range = [first, last]; return query; },
       limit: (count: number) => { range = [0, count - 1]; return query; },
       single: () => { single = true; return query; },

@@ -699,7 +699,14 @@ Rules:
   and a second 2026 date beside the reviewed Gudi Padwa and Ugadi. The failure reason was stored as `[object Object]`.
 - Guard: `src/lib/calendar/__tests__/materialize-whole-table.test.ts` (a stand-in database with the 1000-row limit and
   the unique key; six of its tests fail against the previous writer) and `route.test.ts` beside the cron route.
-- Still one request, so they see only the first 1000 rows when more match: `admin/calendar-dates`, `admin/festivals`,
-  `admin/verify-festivals`, `cron/verify-festival-dates`, `cron/calendar-health` and `admin/notification-resolver-stats`.
-  The public calendar lists (`calendar/day`, `month`, `upcoming`) are not limited by place in the query and will need
-  the same care as more places are stored.
+- The festival admin list, both AI date checks and the calendar health check read the reference place only, every page of
+  it (`whereCalculationPlace`, `src/lib/calendar/response-location.ts`), so dates stored only for other places are not in
+  them.
+- Still one request and not limited by place: the public calendar lists (`calendar/day`, `month`, `upcoming`).
+- The batch completeness lookup, the series family reads, the published-date matrix in `admin/observance-content` and the
+  hand-entered rows in `admin/calendar-dates` keep every place and read every page.
+- A new read of `observance_occurrences` or `observance_materialisation_batches` does one of these two. A test double for
+  such a read answers `range`, or the paged read never ends.
+- Origin: 2026-12-24, the sweep after the job failure. The admin and scheduled readers saw 2026 only up to 19 March.
+  `admin/notification-resolver-stats`, listed here before, already read in pages. Guard:
+  `src/lib/calendar/__tests__/whole-table-reads.test.ts`.

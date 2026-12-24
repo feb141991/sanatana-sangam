@@ -4,6 +4,7 @@ import { formatOccurrencesToResults, type ClientObservanceResult } from './obser
 import { buildObservanceSeries, SERIES_DEFINITIONS, type BuildObservanceSeriesOptions } from './observance-series';
 import { DEFAULT_CALENDAR_PROFILE } from './request-profile';
 import { DEFAULT_LOCATION } from './engine';
+import { readAllRows } from './read-all-rows';
 
 /**
  * Every child slug that participates in at least one multi-day series
@@ -35,14 +36,25 @@ export async function fetchSeriesSiblingRows(
   const slugs = getSeriesSiblingSlugs(candidateSlugs);
   const dates = candidateDates.filter(date => /^\d{4}-\d{2}-\d{2}$/.test(date)).sort();
   if (!slugs.length || !dates.length) return [];
-  const { data, error } = await supabase.from('observance_occurrences')
+  return readSeriesSiblingPages((from, to) => supabase.from('observance_occurrences')
     .select(CALENDAR_OCCURRENCE_SELECT)
     .in('observance_definitions.slug', slugs)
     .eq('calendar_profile', calendarProfile)
     .gte('date', shiftIsoDate(dates[0], -15))
-    .lte('date', shiftIsoDate(dates[dates.length - 1], 15));
-  if (error) throw new Error(`Failed to load observance series siblings: ${error.message}`);
-  return data ?? [];
+    .lte('date', shiftIsoDate(dates[dates.length - 1], 15))
+    .order('id', { ascending: true })
+    .range(from, to));
+}
+
+/** A family is read for every stored place, which passes one request's 1000 rows. */
+async function readSeriesSiblingPages(
+  page: (from: number, to: number) => PromiseLike<{ data: any[] | null; error: unknown }>,
+): Promise<any[]> {
+  try {
+    return await readAllRows<any>(page);
+  } catch (error) {
+    throw new Error(`Failed to load observance series siblings: ${(error as { message?: string })?.message}`);
+  }
 }
 
 export async function fetchSeriesCompositionResults(
@@ -93,16 +105,17 @@ export async function fetchIncompleteSeriesOccurrenceIds(
   const fromStr = shiftIsoDate(sortedDates[0] ?? candidateDates[0], -15);
   const toStr = shiftIsoDate(sortedDates[sortedDates.length - 1] ?? candidateDates[0], 15);
 
-  const { data, error } = await supabase
+  const data = await readSeriesSiblingPages((from, to) => supabase
     .from('observance_occurrences')
     .select(CALENDAR_OCCURRENCE_SELECT)
     .in('observance_definitions.slug', relevantSlugs)
     .eq('calendar_profile', DEFAULT_CALENDAR_PROFILE)
     .gte('date', fromStr)
-    .lte('date', toStr);
+    .lte('date', toStr)
+    .order('id', { ascending: true })
+    .range(from, to));
 
-  if (error) throw new Error(`Failed to load observance series siblings: ${error.message}`);
-  if (!data || data.length === 0) return new Set();
+  if (data.length === 0) return new Set();
 
   const withBatches = await attachMaterialisationBatches(
     data,

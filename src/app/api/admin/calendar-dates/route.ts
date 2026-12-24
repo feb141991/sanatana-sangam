@@ -8,6 +8,7 @@ import { fixtureCaseId } from '@/lib/calendar/admin-date-register';
 import { validateDateCandidate } from '@/lib/calendar/fixture-correction';
 import type { Database } from '@/types/database.generated';
 import { invalidatePublicCalendarSnapshot } from '@/lib/calendar/public-calendar-snapshot';
+import { readAllRows } from '@/lib/calendar/read-all-rows';
 import {
   allExternallyCuratedReadiness,
   EXTERNALLY_CURATED_SLUGS,
@@ -85,12 +86,18 @@ export async function GET(request: NextRequest) {
 
   const { data, count, error } = await query;
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });
-  const authorityRowsQuery = client.from('observance_occurrences')
-    .select(DATE_REGISTER_SELECT)
-    .eq('year', year)
-    .in('observance_definitions.slug', [...EXTERNALLY_CURATED_SLUGS]);
-  const { data: authorityRows, error: authorityRowsError } = await authorityRowsQuery;
-  if (authorityRowsError) return NextResponse.json({ error: authorityRowsError.message }, { status: 500 });
+  let authorityRows: unknown[];
+  try {
+    // Every stored place has its own row for these, so read every page.
+    authorityRows = await readAllRows<unknown>((from, to) => client.from('observance_occurrences')
+      .select(DATE_REGISTER_SELECT)
+      .eq('year', year)
+      .in('observance_definitions.slug', [...EXTERNALLY_CURATED_SLUGS])
+      .order('id', { ascending: true })
+      .range(from, to));
+  } catch (cause) {
+    return NextResponse.json({ error: (cause as { message?: string })?.message ?? 'Could not read authority rows' }, { status: 500 });
+  }
   try {
     const enriched = await attachMaterialisationBatches((data ?? []) as AdminDateRow[]);
     return NextResponse.json({
@@ -101,7 +108,7 @@ export async function GET(request: NextRequest) {
       page,
       pageSize: PAGE_SIZE,
       total: count ?? 0,
-      authorityRows: (authorityRows ?? []).map((row) => assessAdminDate(row as AdminDateRow)),
+      authorityRows: authorityRows.map((row) => assessAdminDate(row as AdminDateRow)),
       externallyCurated: allExternallyCuratedReadiness(),
       notice: 'This is the canonical stored-date register. Core publication gates are shown, but exact Native visibility also depends on the user’s calendar profile, tradition and location. A Hold affects future backend reads; cached or offline Native views may remain stale until refreshed, and already-sent notifications cannot be recalled.',
     });

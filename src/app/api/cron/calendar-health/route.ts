@@ -4,6 +4,8 @@ import { sendPushNotification } from '@/lib/push-server';
 import { resolveVratSlug } from '@/lib/vrat-data';
 import { mapOccurrenceToFestival, getFallbackFestivalCalendar } from '@/lib/festivals';
 import { buildCalendarIntegrityReport, type CalendarIntegrityRow } from '@/lib/calendar/integrity';
+import { readAllRows } from '@/lib/calendar/read-all-rows';
+import { whereCalculationPlace } from '@/lib/calendar/response-location';
 import * as fs from 'fs';
 import * as path from 'path';
 
@@ -66,17 +68,25 @@ export async function GET(request: Request) {
 
   let festivals = getFallbackFestivalCalendar(currentYear);
   let rawOccurrenceRows: CalendarIntegrityRow[] = [];
-  const occRows = await supabase
-    .from('observance_occurrences')
-    .select('id, date, year, final_date_source, manual_date_override, locked_for_regeneration, source_provenance, review_status, verification_status, verification_confidence, verification_note, suggested_date, verification_run_at, audit_status, audit_failure_reason, audit_retry_count, last_audited_at, observance_definitions(slug, display_name, kind, tradition, emoji, description, verification_type, route_kind, route_slug, active)')
-    .order('date', { ascending: true });
-
-  if (!occRows.error) {
-    rawOccurrenceRows = (occRows.data ?? []) as CalendarIntegrityRow[];
-    const festivalsFromDb = (occRows.data ?? []).map((row) => mapOccurrenceToFestival(row));
+  try {
+    // Every page, and the reference place only: the counts below and the integrity comparison are
+    // about the reference calendar, and other places' rows would be judged against its dates.
+    const occRows = await readAllRows<any>((from, to) => whereCalculationPlace(
+      supabase
+        .from('observance_occurrences')
+        .select('id, date, year, final_date_source, manual_date_override, locked_for_regeneration, source_provenance, review_status, verification_status, verification_confidence, verification_note, suggested_date, verification_run_at, audit_status, audit_failure_reason, audit_retry_count, last_audited_at, observance_definitions(slug, display_name, kind, tradition, emoji, description, verification_type, route_kind, route_slug, active)'),
+      null,
+    )
+      .order('date', { ascending: true })
+      .order('id', { ascending: true })
+      .range(from, to));
+    rawOccurrenceRows = occRows as CalendarIntegrityRow[];
+    const festivalsFromDb = occRows.map((row) => mapOccurrenceToFestival(row));
     festivals = festivalsFromDb.length > 0 ? festivalsFromDb : getFallbackFestivalCalendar(currentYear);
-  } else if (!isMissingObservanceModel(occRows.error)) {
-    return NextResponse.json({ error: occRows.error.message }, { status: 500 });
+  } catch (error) {
+    if (!isMissingObservanceModel(error)) {
+      return NextResponse.json({ error: (error as { message?: string })?.message ?? 'Calendar rows unavailable' }, { status: 500 });
+    }
   }
 
   const remaining = festivals.filter((festival) => festival.date >= today).length;

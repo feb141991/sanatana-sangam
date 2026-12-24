@@ -59,14 +59,17 @@ const DIWALI_ROWS = [
   row('bhai-dooj', '2026-11-10'),
 ];
 
-/** Minimal fake matching the .from().select().in().eq().gte().lte() chain used by fetchIncompleteSeriesOccurrenceIds. */
+/** Minimal fake matching the .from().select().in().eq().gte().lte().order().range() chain used by fetchIncompleteSeriesOccurrenceIds. */
 function fakeSupabase(data: unknown[]) {
+  let page: [number, number] = [0, data.length];
   const builder: any = {
     in: () => builder,
     eq: () => builder,
     gte: () => builder,
     lte: () => builder,
-    then: (resolve: (v: { data: unknown[]; error: null }) => void) => resolve({ data, error: null }),
+    order: () => builder,
+    range: (first: number, last: number) => { page = [first, last]; return builder; },
+    then: (resolve: (v: { data: unknown[]; error: null }) => void) => resolve({ data: data.slice(page[0], page[1] + 1), error: null }),
   };
   return {
     from: () => ({ select: () => builder }),
