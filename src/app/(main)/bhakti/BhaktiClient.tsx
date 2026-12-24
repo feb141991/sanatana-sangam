@@ -1,5 +1,6 @@
 'use client';
 
+import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { motion } from 'framer-motion';
 import { BookOpen, ChevronLeft, Play, ChevronRight, Flame, Heart, Mic, Music2, ScrollText, Shield, Sparkles } from 'lucide-react';
@@ -7,6 +8,65 @@ import Link from 'next/link';
 import { useZenithSensory } from '@/contexts/ZenithSensoryContext';
 import { getTraditionMeta } from '@/lib/tradition-config';
 import type { SacredContentItem } from '@/lib/sacred-content';
+import { createClient } from '@/lib/supabase';
+
+interface HubStats {
+  tradition: string;
+  japaStreak: number;
+  sessionCountToday: number;
+}
+
+/**
+ * The server renders this page the same for every visitor (no per-request
+ * auth/profile/sadhana/session read, so it can be ISR cached). A signed-in
+ * reader's tradition and today's practice counters -- previously 3 parallel
+ * queries on every view -- are fetched here instead, once client-side.
+ * Note: the server's daily-featured-stotram pick stays tradition-neutral
+ * (same as a guest sees) rather than re-picking it here, to avoid shipping
+ * the full stotram library into this route's client bundle for a "pick of
+ * the day" card.
+ */
+function useBhaktiHubStats(): HubStats | null {
+  const [stats, setStats] = useState<HubStats | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    const supabase = createClient();
+
+    supabase.auth.getUser().then(async ({ data: { user } }) => {
+      if (!user || cancelled) return;
+      const today = new Date().toISOString().slice(0, 10);
+
+      const [{ data: profile }, { data: sadhana }, { count }] = await Promise.all([
+        supabase.from('profiles').select('tradition').eq('id', user.id).maybeSingle(),
+        supabase
+          .from('daily_sadhana')
+          .select('streak_count')
+          .eq('user_id', user.id)
+          .eq('date', today)
+          .maybeSingle(),
+        supabase
+          .from('mala_sessions')
+          .select('id', { count: 'exact', head: true })
+          .eq('user_id', user.id)
+          .gte('created_at', `${today}T00:00:00`),
+      ]);
+      if (cancelled) return;
+
+      setStats({
+        tradition: profile?.tradition ?? 'other',
+        japaStreak: sadhana?.streak_count ?? 0,
+        sessionCountToday: count ?? 0,
+      });
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  return stats;
+}
 
 interface Props {
   tradition: string;
@@ -174,6 +234,11 @@ export default function BhaktiClient({
   dailyStotramTitle,
   dailyStotramDeityEmoji,
 }: Props) {
+  const hubStats = useBhaktiHubStats();
+  tradition = hubStats?.tradition ?? tradition;
+  japaStreak = hubStats?.japaStreak ?? japaStreak;
+  sessionCountToday = hubStats?.sessionCountToday ?? sessionCountToday;
+
   const router        = useRouter();
   const { playHaptic } = useZenithSensory();
   const meta          = getTraditionMeta(tradition);

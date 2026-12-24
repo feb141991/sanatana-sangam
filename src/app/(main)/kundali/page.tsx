@@ -1,8 +1,14 @@
 import type { Metadata } from 'next';
-import { createServerSupabaseClient } from '@/lib/supabase-server';
 import { BreadcrumbJsonLd } from '@/components/seo/JsonLd';
 import KundaliClient from './KundaliClient';
 import { resolveObservanceLocation } from '@/lib/panchang';
+
+// Public, SEO-indexed content -- no per-request auth/profile read here. The
+// signed-in reader's saved location is applied client-side instead
+// (useProfileLocation, in KundaliClient), so this page can be ISR cached
+// and served to anonymous readers and crawlers without a Supabase
+// round-trip on every view.
+export const revalidate = 86400;
 
 export const metadata: Metadata = {
   title: 'Free Vedic Kundali: Generate Birth Chart Online | Shoonaya',
@@ -19,31 +25,7 @@ export const metadata: Metadata = {
 };
 
 export default async function KundaliPage() {
-  const supabase = await createServerSupabaseClient();
-  const { data: { user } } = await supabase.auth.getUser();
-
-  let rawLat: number | null = null;
-  let rawLon: number | null = null;
-  let city     = '';
-  let timezone: string | undefined;
-
-  if (user) {
-    const { data: profile } = await supabase
-      .from('profiles')
-      .select('latitude, longitude, city, neighbourhood, timezone')
-      .eq('id', user.id)
-      .single();
-    if (profile) {
-      if (profile.latitude != null)  rawLat    = profile.latitude;
-      if (profile.longitude != null) rawLon    = profile.longitude;
-      if (profile.city)      city     = profile.neighbourhood ?? profile.city;
-      if (profile.timezone)  timezone = profile.timezone;
-    }
-  }
-
-  const resolved = resolveObservanceLocation({
-    saved: { lat: rawLat, lon: rawLon, tz: timezone, city }
-  });
+  const resolved = resolveObservanceLocation();
 
   return (
     <>

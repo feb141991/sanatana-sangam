@@ -11,6 +11,8 @@ import { createClient } from '@/lib/supabase';
 import type { KundaliInput, KundaliResult } from '@/lib/jyotish/kundali-engine';
 import { AFFECTED_IDENTITY_PROFILE_IDS, AFFECTED_TIMING_PROFILE_IDS } from '@/lib/jyotish/ayanamsha-notices';
 import { AgeGuidanceNotice } from '@/components/privacy/AgeGuidanceNotice';
+import { resolveObservanceLocation } from '@/lib/panchang';
+import { useProfileLocation } from '@/hooks/useProfileLocation';
 
 interface Props {
   lat: number;
@@ -186,7 +188,7 @@ function getAntardashaDates(dashaEntry: { planet: string; startDate: string; end
 export default function KundaliClient({ lat, lon, city, timezone, isReference }: Props) {
   const { t, lang, setLang } = useLanguage();
   const { playHaptic } = useZenithSensory();
-  
+
   const [kundaliInput, setKundaliInput] = useState<KundaliInput>({
     name: '',
     birthDate: '',
@@ -196,6 +198,33 @@ export default function KundaliClient({ lat, lon, city, timezone, isReference }:
     lng: lon,
     timezone: timezone,
   });
+
+  // The server renders this page the same for every visitor (reference
+  // location, no per-request auth check, so it can be ISR cached). A
+  // signed-in reader's saved location -- previously the server-side
+  // default -- is applied here instead, once it resolves client-side, but
+  // only while the form is still untouched (so it never overwrites a birth
+  // place/date someone is already filling in, e.g. for a family member).
+  const profileLocation = useProfileLocation();
+  const locationAppliedRef = useRef(false);
+  const [hasOwnLocation, setHasOwnLocation] = useState(false);
+  useEffect(() => {
+    if (!profileLocation || locationAppliedRef.current) return;
+    if (kundaliInput.name !== '' || kundaliInput.birthPlace !== city) return;
+    const resolved = resolveObservanceLocation({ saved: profileLocation });
+    if (resolved.isReference) return;
+    locationAppliedRef.current = true;
+    setKundaliInput(prev => ({
+      ...prev,
+      birthPlace: resolved.label,
+      lat: resolved.lat,
+      lng: resolved.lon,
+      timezone: resolved.tz,
+    }));
+    setHasOwnLocation(true);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [profileLocation]);
+  isReference = isReference && !hasOwnLocation;
 
   const [kundaliResult, setKundaliResult] = useState<KundaliResult | null>(null);
   const [svgHtml, setSvgHtml] = useState<string | null>(null);

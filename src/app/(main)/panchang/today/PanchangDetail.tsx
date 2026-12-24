@@ -10,11 +10,12 @@ import { WhyTodayExplanationModal } from '@/components/calendar/WhyTodayExplanat
 import { useSacredCalendar, type SacredCalendarData } from '@/hooks/useSacredCalendar';
 import { lunarMonthLabel } from '@/lib/calendar/lunar-month-label';
 import { localSpiritualDate } from '@/lib/sacred-time';
-import { PANCHANG_TRUST_META, REFERENCE_LOCATION_UJJAIN } from '@/lib/panchang';
+import { PANCHANG_TRUST_META, REFERENCE_LOCATION_UJJAIN, resolveObservanceLocation } from '@/lib/panchang';
 import type { ClientObservanceResult } from '@/lib/calendar/observance-formatter';
 import { useLanguage } from '@/lib/i18n/LanguageContext';
 import { useZenithSensory } from '@/contexts/ZenithSensoryContext';
 import { createClient } from '@/lib/supabase';
+import { useProfileLocation } from '@/hooks/useProfileLocation';
 
 interface Props {
   lat:       number;
@@ -231,6 +232,23 @@ function Stars({ count = 28 }: { count?: number }) {
 }
 
 export default function PanchangDetail({ lat, lon, city, tradition, timezone, isReference }: Props) {
+  // The server renders this page the same for every visitor (reference
+  // location, no per-request auth check, so it can be ISR cached). A
+  // signed-in reader's saved location/tradition -- previously the
+  // server-side default -- is applied here instead, once it resolves
+  // client-side, through the same resolveObservanceLocation() the server
+  // page used.
+  const profileLocation = useProfileLocation();
+  if (profileLocation) {
+    const resolved = resolveObservanceLocation({ saved: profileLocation });
+    lat = resolved.lat;
+    lon = resolved.lon;
+    city = resolved.label;
+    timezone = resolved.tz;
+    isReference = resolved.isReference;
+    tradition = profileLocation.tradition;
+  }
+
   const { t } = useLanguage();
   const { playHaptic } = useZenithSensory();
   const tradMeta = TRADITION_META[tradition] ?? TRADITION_META.hindu;

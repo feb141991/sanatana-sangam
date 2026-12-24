@@ -1,7 +1,13 @@
 import type { Metadata } from 'next';
-import { createServerSupabaseClient } from '@/lib/supabase-server';
 import { getStotramsByTradition, STOTRAMS } from '@/lib/stotrams';
 import BhaktiClient from './BhaktiClient';
+
+// Public, SEO-indexed content -- no per-request auth/profile/sadhana read
+// here. The signed-in reader's tradition and today's practice counters are
+// applied client-side instead (useBhaktiHubStats, in BhaktiClient), so this
+// page can be ISR cached and served to anonymous readers and crawlers
+// without 3 Supabase round-trips on every view.
+export const revalidate = 86400;
 
 export const metadata: Metadata = {
   title: 'Bhakti: Mantras, Stotrams, Kathas & Japa | Shoonaya',
@@ -18,44 +24,9 @@ export const metadata: Metadata = {
 };
 
 export default async function BhaktiPage() {
-  // Attempt to load user data — gracefully falls back for guests
-  let tradition = 'other';
-  let japaStreak = 0;
-  let sessionCountToday = 0;
-
-  try {
-    const supabase = await createServerSupabaseClient();
-    const { data: { user } } = await supabase.auth.getUser();
-
-    if (user) {
-      const today = new Date().toISOString().slice(0, 10);
-
-      const [{ data: profile }, { data: sadhana }, { count }] = await Promise.all([
-        supabase
-          .from('profiles')
-          .select('tradition, full_name, username')
-          .eq('id', user.id)
-          .single(),
-        supabase
-          .from('daily_sadhana')
-          .select('streak_count')
-          .eq('user_id', user.id)
-          .eq('date', today)
-          .single(),
-        supabase
-          .from('mala_sessions')
-          .select('id', { count: 'exact', head: true })
-          .eq('user_id', user.id)
-          .gte('created_at', `${today}T00:00:00`),
-      ]);
-
-      tradition  = profile?.tradition ?? 'other';
-      japaStreak = sadhana?.streak_count ?? 0;
-      sessionCountToday = count ?? 0;
-    }
-  } catch {
-    // Silently fall back to defaults for guest/error states
-  }
+  const tradition = 'other';
+  const japaStreak = 0;
+  const sessionCountToday = 0;
 
   // Pick a daily stotram — rotate by day of year, filtered to tradition
   const traditionStotrams = getStotramsByTradition(tradition);
