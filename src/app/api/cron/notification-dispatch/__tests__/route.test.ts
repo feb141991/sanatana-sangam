@@ -157,6 +157,38 @@ describe('GET /api/cron/notification-dispatch Japa completion guard', () => {
     });
   });
 
+  describe('family birthdays and anniversaries', () => {
+    beforeEach(() => {
+      mocks.claimedRows[0] = {
+        ...mocks.claimedRows[0],
+        notification_type: 'family_occasion',
+        notification_key: 'family_occasion:kul-family-occasion:day-a:2026-09-29:general',
+      };
+    });
+
+    it('sends to someone who has it on, reading the switch on its own', async () => {
+      mocks.profiles[0].wants_family_occasion_reminders = true;
+      await GET(request());
+      expect(mocks.profileSelects).toContain('id, wants_family_occasion_reminders');
+      expect(mocks.profileSelects[0]).not.toContain('wants_family_occasion_reminders');
+      expect(sendPushNotification).toHaveBeenCalledTimes(1);
+    });
+
+    it('sends nothing while the column does not exist, and retries on any other read error', async () => {
+      mocks.profileErrorQueue = [null, { message: 'column does not exist', code: '42703' }];
+      await GET(request());
+      expect(sendPushNotification).not.toHaveBeenCalled();
+      expect(mocks.updates).toContainEqual({
+        table: 'notification_schedule', update: { status: 'skipped', error: 'family_occasion_reminders_disabled' }, ids: ['schedule-1'],
+      });
+
+      mocks.updates = [];
+      mocks.profileErrorQueue = [null, { message: 'timeout', code: '57014' }];
+      expect((await GET(request())).status).toBe(503);
+      expect(sendPushNotification).not.toHaveBeenCalled();
+    });
+  });
+
   it('fails closed for coverage-gap reminders before migration', async () => {
     mocks.claimedRows[0].notification_type = 'sattvic';
     mocks.profiles[0].wants_sattvic_reminders = true;

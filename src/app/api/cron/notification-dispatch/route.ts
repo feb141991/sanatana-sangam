@@ -211,6 +211,36 @@ export async function GET(request: Request) {
 
     const profileMap = new Map((profiles ?? []).map((p: any) => [p.id, p]));
 
+    // The family birthdays and anniversaries switch is read on its own, only when such a reminder is waiting: its
+    // column does not exist until migration 20261224160000 is applied, and that must not disturb any other check.
+    // A missing column leaves those rows failing closed; any other read error retries them, like the read above.
+    const occasionRows = claimedRows.filter((row) => row.notification_type === "family_occasion");
+    if (occasionRows.length > 0) {
+      const { data: optIns, error: optInError } = await supabase
+        .from("profiles")
+        .select("id, wants_family_occasion_reminders")
+        .in("id", Array.from(new Set(occasionRows.map((row) => row.user_id))));
+      if (optInError && optInError.code !== "42703") {
+        console.error("[notification-dispatch] Family occasion opt-in lookup error:", optInError.message);
+        const { error: requeueError } = await supabase
+          .from("notification_schedule")
+          .update({ status: "pending", claimed_at: null, error: "profile_lookup_retry" })
+          .in("id", claimedRows.map((row) => row.id))
+          .eq("status", "sending");
+        if (requeueError) {
+          console.error("[notification-dispatch] Could not requeue after opt-in lookup failure:", requeueError.message);
+        }
+        return NextResponse.json(
+          { error: "Could not verify notification eligibility; delivery will retry" },
+          { status: 503 }
+        );
+      }
+      for (const optIn of optIns ?? []) {
+        const profile = profileMap.get(optIn.id);
+        if (profile) profile.wants_family_occasion_reminders = optIn.wants_family_occasion_reminders;
+      }
+    }
+
     const eligibleRows: any[] = [];
     const skippedRows: Array<{ id: string; reason: string }> = [];
     const dispatchAuditEvents: NotificationDispatchEventPayload[] = [];

@@ -335,6 +335,39 @@ describe("PATCH /api/native/profile - Complete Contract & Personalisation Suite"
     expect(updatedUserFilter).toBe("user-family-reminders");
   });
 
+  it("saves the family birthdays switch and time, and nothing else with them", async () => {
+    getApiUser.mockResolvedValue({ user: { id: "user-family-occasions" }, error: null, supabase: mockSupabase });
+
+    const res = await PATCH(new NextRequest("http://localhost:3000/api/native/profile", {
+      method: "PATCH",
+      body: JSON.stringify({
+        wants_family_occasion_reminders: true,
+        family_occasion_time: "08:30",
+        family_occasion_opt_in_generation: 7,
+      }),
+    }));
+
+    expect(res.status).toBe(200);
+    expect(updatedPayload).toEqual({ wants_family_occasion_reminders: true, family_occasion_time: "08:30" });
+  });
+
+  it.each([
+    ["family_occasion_time", "07:59"],
+    ["family_occasion_time", "22:00"],
+    ["family_occasion_time", ""],
+    ["wants_family_occasion_reminders", "true"],
+  ])("rejects %s = %s", async (field, value) => {
+    getApiUser.mockResolvedValue({ user: { id: "user-family-occasions" }, error: null, supabase: mockSupabase });
+
+    const res = await PATCH(new NextRequest("http://localhost:3000/api/native/profile", {
+      method: "PATCH",
+      body: JSON.stringify({ [field]: value }),
+    }));
+
+    expect(res.status).toBe(400);
+    expect(updatedPayload).toBeNull();
+  });
+
   it.each(["07:59", "22:00", "9:15", "24:00", "12:60", 915])(
     "rejects invalid family remembrance time %s",
     async (time) => {
