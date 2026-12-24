@@ -712,6 +712,23 @@ Rules:
   readers saw 2026 only up to 19 March. `admin/notification-resolver-stats`, listed here before, already read in pages.
   Guard: `src/lib/calendar/__tests__/whole-table-reads.test.ts`.
 
+## A Date With a Person's Note Is Theirs, and the Reference Calendar Has One Writer (2026-12-24)
+
+- A published occurrence carrying a `review_notes` the date writer did not write (`hasPersonReviewNote`,
+  `src/lib/calendar/hand-decided.ts`) is not moved, deleted, re-marked or given a second row by the writer. Writing a
+  note on a published row is therefore how a date is settled. A withheld row's note does not count: it is waiting to be
+  worked out again. A migration that writes a note on published rows freezes their dates.
+- A settled row filed under the old reading name (`legacy-default`) is the main reading (`standard` or `smarta`) on its
+  day: no second row is written beside it.
+- The reference calendar (`legacy-ujjain` at Ujjain) belongs to the daily writer. The per-place writer
+  (`ensureYearMaterialized`), which the same job also runs for users' places, names readings differently; it fills a
+  year of the reference calendar only when nothing at all is stored for it.
+- Origin: 2026-12-24. A date approved on the admin page keeps the engine's writer name and source and gets no lock, so
+  the writer treated it as its own. Replayed on a copy of the stored dates, the run due at 07:30 IST on 25 December
+  would have replaced the founder-corrected Diwali, Dhanteras and Karwa Chauth 2027 with new unreviewed rows and listed
+  30 names twice on a day, and the first run of 2027 would have moved Govardhan Puja 2028, which the founder had put on
+  hold. Guard: `src/lib/calendar/__tests__/materialize-approved-dates.test.ts`.
+
 ## The AI Date Check Leaves a Settled Date Alone (2026-12-24)
 
 - A row that is `verified`, locked, corrected by hand (`manual_date_override` or `final_date_source = manual_override`) or

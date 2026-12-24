@@ -12,7 +12,7 @@ import { type LocationInput } from '@sangam/panchang-engine';
 import { CANONICAL_RULES } from './rules';
 import { regionalCalendarProvenanceFor } from './regional-calendar-provenance';
 import { isSameFastAlreadyListed } from './same-fast';
-import { HAND_DECIDED_WRITER } from './hand-decided';
+import { HAND_DECIDED_WRITER, WRITER_REVIEW_NOTE, hasPersonReviewNote } from './hand-decided';
 
 
 type MaterializeOccurrenceRow = {
@@ -29,6 +29,8 @@ type MaterializeOccurrenceRow = {
   calendar_profile?: string | null;
   variant_key?: string | null;
   calculated_by?: string | null;
+  review_notes?: string | null;
+  publication_status?: string | null;
 };
 
 type MaterializeMode = 'dry_run' | 'commit';
@@ -100,6 +102,7 @@ function makeYearSummary(): MaterializeYearSummary {
 
 function canUpdateGeneratedRow(row: MaterializeOccurrenceRow): boolean {
   if (row.calculated_by && HAND_DECIDED_WRITER.test(row.calculated_by)) return false;
+  if (hasPersonReviewNote(row)) return false;
   const source = row.final_date_source ?? 'legacy_seed';
   return source === 'calculation_engine' || source === 'calculation_engine_reviewed';
 }
@@ -136,7 +139,7 @@ function buildGeneratedOccurrenceReviewPatch(slug: string) {
     verification_run_at: now,
     review_status: 'reviewed',
     reviewed_at: now,
-    review_notes: 'Approved for recurring observance notifications; named festivals remain manually curated.',
+    review_notes: WRITER_REVIEW_NOTE,
   };
 }
 
@@ -1582,7 +1585,7 @@ export async function commitOccurrencesWithBatches(
     // rerun. Caught in review; verified by reproducing it against the shadow.
     const { data: linked, error: linkErr } = await supabase
       .from('observance_occurrences')
-      .select('id, date, locked_for_regeneration, manual_date_override, final_date_source, calculated_by')
+      .select('id, date, locked_for_regeneration, manual_date_override, final_date_source, calculated_by, review_notes, publication_status')
       .eq('batch_id', batchId);
     if (linkErr) throw linkErr;
 
@@ -1708,7 +1711,7 @@ export async function commitOccurrencesWithBatches(
       if (obsoleteIds.length > 0) {
         const { data: linkedStale } = await supabase
           .from('observance_occurrences')
-          .select('id, locked_for_regeneration, manual_date_override, final_date_source, calculated_by')
+          .select('id, locked_for_regeneration, manual_date_override, final_date_source, calculated_by, review_notes, publication_status')
           .in('batch_id', obsoleteIds);
 
         for (const row of linkedStale ?? []) {
@@ -1849,7 +1852,7 @@ export async function materializeOccurrencesForYears({
   // were already there (24 December 2026).
   const existingRows = await readAllRows<any>((from, to) => supabase
     .from('observance_occurrences')
-    .select('id, definition_id, year, date, calendar_profile, variant_key, occurrence_date, manual_date_override, locked_for_regeneration, final_date_source, calculated_by, computed_latitude, computed_longitude, computed_timezone')
+    .select('id, definition_id, year, date, calendar_profile, variant_key, occurrence_date, manual_date_override, locked_for_regeneration, final_date_source, calculated_by, review_notes, publication_status, computed_latitude, computed_longitude, computed_timezone')
     .in('year', targetYears)
     .eq('computed_latitude', 23.1765)
     .eq('computed_longitude', 75.7885)
@@ -1967,6 +1970,10 @@ export async function materializeOccurrencesForYears({
       // A row the engine may not move. Where one exists it speaks for its identity, so the writer
       // neither moves a second row onto a new date nor writes a rival beside it.
       const heldRow = new Map<string, any>();
+      // Settled dates filed before readings had names ('legacy-default'), by observance and day. Such a
+      // row is the main reading on its day, so nothing is written beside it.
+      const settledUnnamed = new Set<string>();
+      const isMainReading = (variant: string) => variant === 'standard' || variant === 'smarta';
       for (const row of existingRows ?? []) {
         if (row.year === year) {
           const profile = row.calendar_profile || 'legacy-ujjain';
@@ -1976,6 +1983,7 @@ export async function materializeOccurrencesForYears({
           existingCompositeByDate.set(`${row.definition_id}:${profile}:${variant}:${row.date}`, row);
           if (row.locked_for_regeneration || row.manual_date_override || !canUpdateGeneratedRow(row)) {
             heldRow.set(`${row.definition_id}:${profile}:${variant}`, row);
+            if (variant === DEFAULT_VARIANT) settledUnnamed.add(`${row.definition_id}:${profile}:${row.date}`);
           }
         }
       }
@@ -2030,6 +2038,11 @@ export async function materializeOccurrencesForYears({
                 }),
               });
             }
+            continue;
+          }
+
+          if (isMainReading(variant) && settledUnnamed.has(`${definitionId}:${profile}:${occ.date}`)) {
+            summary[year].skippedProtected += 1;
             continue;
           }
 
@@ -2106,6 +2119,10 @@ export async function materializeOccurrencesForYears({
             recordProtectedCycleSkip(protectedRow, summary[year]);
             continue;
           }
+        }
+        if (!existing && isMainReading(variant) && settledUnnamed.has(`${definitionId}:${profile}:${occ.date}`)) {
+          summary[year].skippedProtected += 1;
+          continue;
         }
         if (!existing) {
           summary[year].insertable += 1;

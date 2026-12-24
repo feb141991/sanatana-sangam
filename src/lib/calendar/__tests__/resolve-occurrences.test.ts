@@ -48,6 +48,11 @@ const { currentMaterializationProvenance } = await import('../materialisation-ba
 
 const CURRENT_PROVENANCE = currentMaterializationProvenance('2.0.0');
 
+const nothingStored: any = {
+  eq: () => nothingStored, gte: () => nothingStored, lte: () => nothingStored,
+  limit: async () => ({ data: [], error: null }),
+};
+
 /**
  * A minimal, in-memory fake covering exactly the tables/methods
  * ensureYearMaterialized and isYearMaterialized use: observance_definitions,
@@ -87,6 +92,8 @@ function makeSupabase({
     from(table: string) {
       if (table === 'observance_occurrences') {
         return {
+          // These cases start from an empty calendar: nothing is stored for the daily writer to keep.
+          select: () => nothingStored,
           upsert: async (rows: any[]) => {
             upserted.push(...rows);
             return { error: null };
@@ -332,7 +339,7 @@ describe('ensureYearMaterialized — manifest + batch ledger (round-trip)', () =
     const originalFrom = supabase.from.bind(supabase);
     (supabase as any).from = (table: string): any => {
       if (table === 'observance_occurrences') {
-        return { upsert: async () => ({ error: { message: 'forced failure' } }) };
+        return { select: () => nothingStored, upsert: async () => ({ error: { message: 'forced failure' } }) };
       }
       return originalFrom(table);
     };

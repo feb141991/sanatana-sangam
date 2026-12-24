@@ -50,7 +50,7 @@ import {
   type MaterialisationIdentity,
 } from './materialisation-batch';
 import type { LocationInput } from '@sangam/panchang-engine';
-import { whereCalculationPlace } from './response-location';
+import { DEFAULT_CALENDAR_RESPONSE_LOCATION, whereCalculationPlace } from './response-location';
 
 // trg_sync_occurrence_to_festival (DB trigger, see
 // sync_occurrence_to_festival()) mirrors every row written under this one
@@ -340,6 +340,33 @@ export async function isYearMaterialized({
 }
 
 /**
+ * The reference calendar belongs to the daily writer. This writer names readings differently, so beside
+ * that writer's rows it would add a second date and overwrite who settled the first. It fills a year of
+ * the reference calendar only when nothing at all is stored for it.
+ */
+async function isKeptByTheDailyWriter({
+  supabase,
+  year,
+  calendarProfile,
+  location,
+}: {
+  supabase: any;
+  year: number;
+  calendarProfile: string;
+  location: LocationInput;
+}): Promise<boolean> {
+  const reference = DEFAULT_CALENDAR_RESPONSE_LOCATION;
+  if (calendarProfile !== 'legacy-ujjain' || location.lat !== reference.latitude
+    || location.lon !== reference.longitude || location.tz !== reference.timezone) return false;
+  const { data, error } = await whereCalculationPlace(
+    supabase.from('observance_occurrences').select('id').eq('year', year).eq('calendar_profile', calendarProfile),
+    null,
+  ).limit(1);
+  if (error) throw error;
+  return (data?.length ?? 0) > 0;
+}
+
+/**
  * Ensures a year has been materialized for a specific (calendar_profile,
  * location) combination. No-op if `isYearMaterialized` already says yes;
  * otherwise computes, opens every expected identity's batch BEFORE writing
@@ -365,6 +392,7 @@ export async function ensureYearMaterialized({
   location: LocationInput;
 }): Promise<void> {
   if (await isYearMaterialized({ supabase, year, calendarProfile, location })) return;
+  if (await isKeptByTheDailyWriter({ supabase, year, calendarProfile, location })) return;
 
   const { data: definitions, error: defsError } = await supabase
     .from('observance_definitions')
