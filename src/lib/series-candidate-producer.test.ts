@@ -66,10 +66,12 @@ describe('series-candidate-producer', () => {
     process.env.NOTIFICATION_CANDIDATE_MODE_OBSERVANCE_SERIES = 'candidate';
     const pitru = produceSeriesCandidates({ targetDate: '2026-09-27', userId: 'usr-1',
       userTimezone: 'Asia/Kolkata', wantsFestivalReminders: true,
-      childOccurrences: [{ ...mockChild, slug: 'pitru-paksha-day-1', civilDate: '2026-09-27' }],
+      childOccurrences: [{ ...mockChild, slug: 'pratipada-shraddha', civilDate: '2026-09-27' }],
     });
     expect(pitru.candidates).toHaveLength(1);
     expect(pitru.candidates[0].action_url).toBe('/panchang?date=2026-09-27');
+    expect(pitru.candidates[0].title).toBe('Pitru Paksha: Pratipada Shraddha (Pitru Paksha begins)');
+    expect(pitru.candidates[0].body).toMatch(/^Pitru Paksha, the fortnight of the ancestors, begins here/);
     const navratri = produceSeriesCandidates({ targetDate: '2026-10-11', userId: 'usr-1',
       userTimezone: 'Asia/Kolkata', wantsFestivalReminders: true, childOccurrences: [mockChild] });
     expect(navratri.candidates[0].action_url).toBe('/festivals/navratri-day-1-shailaputri');

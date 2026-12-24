@@ -19,7 +19,7 @@ const definitions = [...new Set(list.map(rule => rule.slug))]
 
 /** Another place's dates, enough to fill the first page on their own. */
 const elsewhere = (count: number): Row[] => Array.from({ length: count }, (_, i) => ({
-  id: `aaa-${String(i).padStart(6, '0')}`, definition_id: 'def-hanuman-jayanti', year: 2026, calendar_profile: 'legacy-ujjain',
+  id: `aaa-${String(i).padStart(6, '0')}`, definition_id: 'def-mahavir-jayanti', year: 2026, calendar_profile: 'legacy-ujjain',
   variant_key: 'legacy-default', date: `elsewhere-${i}`, occurrence_date: `elsewhere-${i}`,
   final_date_source: 'calculation_engine', locked_for_regeneration: false, batch_id: null, ...london,
 }));
@@ -65,20 +65,20 @@ describe('the daily date job against a table larger than one page', () => {
 
   it('keeps a reviewed, locked date and removes the engine row written beside it', async () => {
     const db = await filled();
-    const [engine] = at(db.rows('observance_occurrences'), 'gudi-padwa', 2026);
+    const [engine] = at(db.rows('observance_occurrences'), 'mahavir-jayanti', 2026);
     const reviewed = {
-      ...engine, id: 'zzz-reviewed', date: '2026-03-20', occurrence_date: '2026-03-20', batch_id: null,
+      ...engine, id: 'zzz-reviewed', date: '2026-03-30', occurrence_date: '2026-03-30', batch_id: null,
       final_date_source: 'calculation_engine_reviewed', locked_for_regeneration: true,
     };
     db.rows('observance_occurrences').push({ ...reviewed });
     const result = await run(db.client);
     expect(result.failures).toEqual([]);
-    expect(at(db.rows('observance_occurrences'), 'gudi-padwa', 2026)).toEqual([reviewed]);
+    expect(at(db.rows('observance_occurrences'), 'mahavir-jayanti', 2026)).toEqual([reviewed]);
   });
 
   it.each([
-    ['a locked date filed under the old reading name', 'hartalika-teej', { locked_for_regeneration: true, final_date_source: 'calculation_engine_reviewed' }],
-    ['a date the founder gave, though it is not locked', 'rangwali-holi', { calculated_by: 'founder_instruction_20261221', final_date_source: 'calculation_engine' }],
+    ['a locked date filed under the old reading name', 'jain-diwali-nirvana-ladnun', { locked_for_regeneration: true, final_date_source: 'calculation_engine_reviewed' }],
+    ['a date the founder gave, though it is not locked', 'kartik-purnima-jain', { calculated_by: 'founder_instruction_20261221', final_date_source: 'calculation_engine' }],
   ])('writes no rival beside %s', async (_name, slug, decision) => {
     const db = await filled();
     const [engine] = at(db.rows('observance_occurrences'), slug, 2027);
@@ -96,33 +96,33 @@ describe('the daily date job against a table larger than one page', () => {
 
   it('keeps the row already on the computed date when an older one stands beside it', async () => {
     const db = await filled();
-    const [right] = at(db.rows('observance_occurrences'), 'ram-navami', 2027);
+    const [right] = at(db.rows('observance_occurrences'), 'vesak-buddha-purnima', 2027);
     db.rows('observance_occurrences').push({ ...right, id: 'zzz-old', date: '2027-01-01', occurrence_date: '2027-01-01' });
     const result = await run(db.client);
     expect(result.failures).toEqual([]);
-    expect(at(db.rows('observance_occurrences'), 'ram-navami', 2027).map(r => r.date)).toEqual([right.date]);
+    expect(at(db.rows('observance_occurrences'), 'vesak-buddha-purnima', 2027).map(r => r.date)).toEqual([right.date]);
   });
 
   it('one refused date costs only itself: the rest are written and the old date stays', async () => {
     let refuse = false;
     const db = await filled(
-      { refuse: (table, row) => refuse && table === 'observance_occurrences' && row.definition_id === 'def-ram-navami' && row.year === 2026 },
+      { refuse: (table, row) => refuse && table === 'observance_occurrences' && row.definition_id === 'def-vesak-buddha-purnima' && row.year === 2026 },
     );
     // As after a rule change: every stored date is a day off, so all of them have to move.
     for (const row of db.rows('observance_occurrences').filter(r => r.computed_latitude === ujjain.computed_latitude)) {
       row.date = `was-${row.date}`; row.occurrence_date = row.date;
     }
-    const held = at(db.rows('observance_occurrences'), 'ram-navami', 2026)[0].date;
+    const held = at(db.rows('observance_occurrences'), 'vesak-buddha-purnima', 2026)[0].date;
     refuse = true;
 
     const result = await run(db.client);
 
-    expect(result.failures).toEqual([{ slug: 'ram-navami', year: 2026, reason: '23514 refused by the test' }]);
-    expect(at(db.rows('observance_occurrences'), 'ram-navami', 2026).map(r => r.date)).toEqual([held]);
-    expect(at(db.rows('observance_occurrences'), 'ram-navami', 2027)[0].date).not.toMatch(/^was-/);
-    expect(at(db.rows('observance_occurrences'), 'hanuman-jayanti', 2026)[0].date).not.toMatch(/^was-/);
+    expect(result.failures).toEqual([{ slug: 'vesak-buddha-purnima', year: 2026, reason: '23514 refused by the test' }]);
+    expect(at(db.rows('observance_occurrences'), 'vesak-buddha-purnima', 2026).map(r => r.date)).toEqual([held]);
+    expect(at(db.rows('observance_occurrences'), 'vesak-buddha-purnima', 2027)[0].date).not.toMatch(/^was-/);
+    expect(at(db.rows('observance_occurrences'), 'mahavir-jayanti', 2026)[0].date).not.toMatch(/^was-/);
     const batch = db.rows('observance_materialisation_batches')
-      .find(b => b.definition_id === 'def-ram-navami' && b.year === 2026);
+      .find(b => b.definition_id === 'def-vesak-buddha-purnima' && b.year === 2026);
     expect(batch?.status).toBe('failed');
   });
 });

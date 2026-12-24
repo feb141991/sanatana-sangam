@@ -24,6 +24,7 @@ import {
   isHourInQuietWindow,
   resolveTimeZone,
 } from "./sacred-time";
+import { ownReading, type ReadingMethods } from './calendar/own-reading';
 import { isReviewedCalendarEligibility } from './calendar/regional-calendar-provenance';
 
 export type ObservanceProfile = {
@@ -128,6 +129,8 @@ export function generateObservanceScheduleCandidates(input: {
   incompleteSeriesIds?: Set<string>;
   now: Date;
   categoryFilter?: ObservanceCategory | "all";
+  /** The date methods of a sampradaya (fetchReadingMethods). Without it everyone gets the main day. */
+  methodsOf?: (sampradaya: string | null) => ReadingMethods;
 }): ObservanceScheduleResult {
   const {
     users,
@@ -162,7 +165,8 @@ export function generateObservanceScheduleCandidates(input: {
     const tz = resolveTimeZone(user.timezone);
     const reminderTime = user.observance_reminder_time || "08:00";
 
-    for (const observance of deduplicatedObservances) {
+    const ownDays = ownReading(deduplicatedObservances, input.methodsOf?.(user.sampradaya), { onlyIfSure: true }).rows;
+    for (const observance of ownDays) {
       if (!isReviewedCalendarEligibility(observance)) {
         recordSuppression('non_final_calendar_date');
         continue;

@@ -29,6 +29,8 @@ export interface SeriesDefinition {
   tradition: string;
   anchorSlug: string;
   allowCrossYear: boolean;
+  /** 'date': a child's number is its day in the journey. Two tithis can fall on one day, and a day can have none. */
+  numberedBy?: 'date';
   children: SeriesDefinitionChild[];
 }
 
@@ -143,6 +145,8 @@ function temporalStatus(
   return 'active';
 }
 
+const dayNumber = (start: string, date: string) => (Date.parse(date) - Date.parse(start)) / 86_400_000 + 1;
+
 function resultYear(result: ClientObservanceResult): string | null {
   const date = result.civilDate ?? result.reviewPlacementDate;
   return date && /^\d{4}-\d{2}-\d{2}$/.test(date) ? date.slice(0, 4) : null;
@@ -240,6 +244,14 @@ function buildOneSeries(
   const representedYears = new Set(resolvedDates.map(date => date.slice(0, 4)));
   if (!definition.allowCrossYear && representedYears.size > 1) diagnostics.push('series_crosses_civil_year');
 
+  const startDate = resolvedDates[0] ?? null;
+  const endDate = resolvedDates[resolvedDates.length - 1] ?? null;
+  let totalDays = children.length;
+  if (definition.numberedBy === 'date' && startDate && endDate && resolvedDates.length === children.length) {
+    for (const child of children) child.sequence = dayNumber(startDate, child.civilDate!);
+    totalDays = dayNumber(startDate, endDate);
+  }
+
   const todayChildren = children.filter(child => child.civilDate === options.spiritualDate);
   if (todayChildren.length > 1) diagnostics.push('multiple_series_children_today');
   const activeChildOccurrenceIds = todayChildren.flatMap(child => child.occurrenceId ? [child.occurrenceId] : []);
@@ -247,8 +259,6 @@ function buildOneSeries(
   const currentDay = todayChildren.length > 0
     ? Math.min(...todayChildren.map(child => child.sequence))
     : null;
-  const startDate = resolvedDates[0] ?? null;
-  const endDate = resolvedDates[resolvedDates.length - 1] ?? null;
   const hasIntegrityFailure = diagnostics.some(code =>
     code.startsWith('missing_required_series_child:')
     || code.startsWith('duplicate_series_child:')
@@ -259,7 +269,7 @@ function buildOneSeries(
   );
   const status = hasIntegrityFailure
     ? 'under_review'
-    : temporalStatus(options.spiritualDate, startDate, endDate, currentDay, children.length);
+    : temporalStatus(options.spiritualDate, startDate, endDate, currentDay, totalDays);
   const versions: Record<string, string> = {
     contract: OBSERVANCE_SERIES_CONTRACT_VERSION,
     seriesDefinition: definition.version,
@@ -287,7 +297,7 @@ function buildOneSeries(
     currentCivilDate,
     activeChildOccurrenceIds,
     currentDay,
-    totalDays: children.length,
+    totalDays,
     children,
     diagnostics: [...new Set(diagnostics)],
     sourceRefs: dedupeSources(children.map(child => child.sourceRefs)),

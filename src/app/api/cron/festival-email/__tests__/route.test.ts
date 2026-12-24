@@ -69,6 +69,8 @@ vi.mock('@supabase/supabase-js', () => ({
           eq: (col: string, val: unknown) => builder(rows.filter(r => r[col] === val)),
           gte: (col: string, val: number) => builder(rows.filter(r => r[col] >= val)),
           lte: (col: string, val: number) => builder(rows.filter(r => r[col] <= val)),
+          // The only .or() here is ONLY_MAIN_READING: everything but the Vaishnava labels.
+          or: () => builder(rows.filter(r => !/^(vaishnava|gaudiya)/.test(r.variant_key ?? ''))),
           order: async (_col: string) => ({ data: rows, error: null }),
         });
         return { select: () => builder(occurrenceRows) };

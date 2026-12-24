@@ -12,6 +12,7 @@ import {
 } from './approved-fixture-governance';
 import { isBatchTrustworthy, type BatchRow } from './materialisation-batch';
 import { readAllRows } from './read-all-rows';
+import { isHinduObservance } from './rules';
 
 /**
  * One public occurrence contract shared by day, month, and upcoming.
@@ -33,6 +34,7 @@ export const CALENDAR_OCCURRENCE_SELECT = `
   audit_status,
   publication_status,
   calculated_by,
+  calculation_version,
   final_date_source,
   manual_date_override,
   source_provenance,
@@ -158,6 +160,13 @@ export type OccurrenceWithBatch = {
 } & FixtureGovernedOccurrence;
 
 const LEGACY_PROFILE = 'legacy-ujjain';
+
+const SAVED_WHOLE: BatchRow = { id: 'hindu-calendar', status: 'complete', expected_row_count: 1, produced_row_count: 1 };
+
+function slugOf(row: object): string {
+  const joined = (row as { observance_definitions?: unknown }).observance_definitions;
+  return ((Array.isArray(joined) ? joined[0] : joined) as { slug?: string } | null | undefined)?.slug ?? '';
+}
 
 export async function attachApprovedFixtureDecisions<T extends FixtureGovernedOccurrence>(
   rows: readonly T[],
@@ -336,6 +345,10 @@ export async function attachMaterialisationBatches<T extends OccurrenceWithBatch
   }
 
   const rowsWithBatches = rows.map(row => {
+    // A Hindu year is saved in one statement (save-hindu-calendar.ts), so it is there whole or not at all.
+    if (isHinduObservance(slugOf(row))) {
+      return { ...row, batch: SAVED_WHOLE, batch_family_complete: true, requested_profile_family_incomplete: false };
+    }
     const ownBatch = row.batch_id ? batches.get(row.batch_id) ?? null : null;
     if (!row.calendar_profile || row.calendar_profile === LEGACY_PROFILE) {
       const hasRequestedLocation = typeof requestedLocation?.latitude === 'number'

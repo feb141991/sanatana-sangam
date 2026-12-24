@@ -28,7 +28,9 @@
  */
 import { writeFileSync } from 'node:fs';
 import { calculateObservancesForYear, USE_CORRECTED_MASA } from '../src/lib/calendar/engine';
-import { CANONICAL_RULES } from '../src/lib/calendar/rules';
+import { buildHinduCalendar } from '../src/lib/calendar/hindu-calendar';
+import { isVaishnavaReading } from '../src/lib/calendar/own-reading';
+import { CANONICAL_RULES, isHinduObservance } from '../src/lib/calendar/rules';
 
 const YEARS = [2026, 2027, 2028];
 
@@ -47,7 +49,12 @@ const ruleOf = (slug: string) => ALL_RULES.find(r => r.slug === slug);
 
 const rows: Row[] = [];
 for (const year of YEARS) {
-  for (const occ of calculateObservancesForYear(year)) {
+  // Hindu days as the app saves them; whoever sees this list has no known sampradaya, so the main day only.
+  const days = [
+    ...buildHinduCalendar(year).filter(day => !isVaishnavaReading(day)),
+    ...calculateObservancesForYear(year).filter(day => !isHinduObservance(day.slug)),
+  ];
+  for (const occ of days) {
     const r = ruleOf(occ.slug);
     if (!r) throw new Error(`generate-festival-fallback: no rule for "${occ.slug}" (${occ.date})`);
     rows.push({

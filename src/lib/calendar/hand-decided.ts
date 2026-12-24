@@ -15,3 +15,16 @@ export function hasPersonReviewNote(row: { review_notes?: string | null; publica
   const note = row.review_notes?.trim();
   return !!note && note !== WRITER_REVIEW_NOTE && !(row.publication_status ?? '').startsWith('withheld');
 }
+
+/**
+ * A stored date the Hindu calendar's writer must leave as it is: locked or moved on the admin pages, or decided by the
+ * founder. A lock also holds a date an admin hid, until the admin says otherwise.
+ */
+export function isFixedByPerson(row: {
+  locked_for_regeneration?: unknown; manual_date_override?: unknown; final_date_source?: unknown;
+  calculated_by?: string | null; review_notes?: unknown; publication_status?: unknown;
+}): boolean {
+  return row.locked_for_regeneration === true || row.manual_date_override != null || row.final_date_source === 'manual_override'
+    || HAND_DECIDED_WRITER.test(row.calculated_by ?? '')
+    || hasPersonReviewNote(row as { review_notes?: string | null; publication_status?: string | null });
+}

@@ -389,6 +389,8 @@ Specifications are authoritative: `docs/calendar-domain-model.md`,
 
 1. **Never hard-code Gregorian festival dates.** A date belongs in an occurrence row
    produced by a rule, or in a council-approved `manual_date_override` — nowhere else.
+   One recorded exception: `FOUNDER_DATES` in `src/lib/calendar/hindu-calendar.ts`, two
+   dates the founder set on 24 December 2026. Only the founder adds one.
 2. **All astronomical timestamps are stored in UTC.** ISO-8601 with `Z`.
 3. **All displayed times must use an IANA timezone.** Fixed offsets like `+05:30`
    are forbidden in storage and in computation.
@@ -689,7 +691,7 @@ Rules:
 - A Supabase request returns at most 1000 rows and does not say that it stopped. A job or route that reads a table which
   can hold more, and then decides what to write, reads every page (`readAllRows`, `src/lib/calendar/read-all-rows.ts`,
   with a stable `order`).
-- The yearly date writer calculates for Ujjain, so it reads Ujjain's rows only. Another place's row never stands in.
+- The yearly writer of the other traditions' dates calculates for Ujjain, so it reads Ujjain's rows only. Another place's row never stands in.
 - A date that is locked, manually set, given by the founder or verified by hand is not moved, not deleted, and gets no
   second row beside it, also when it is filed under the old reading name `legacy-default`.
 - One refused write costs only its own observance. The run goes on, nothing of the refused one is retired, and the run
@@ -720,14 +722,40 @@ Rules:
   worked out again. A migration that writes a note on published rows freezes their dates.
 - A settled row filed under the old reading name (`legacy-default`) is the main reading (`standard` or `smarta`) on its
   day: no second row is written beside it.
-- The reference calendar (`legacy-ujjain` at Ujjain) belongs to the daily writer. The per-place writer
-  (`ensureYearMaterialized`), which the same job also runs for users' places, names readings differently; it fills a
-  year of the reference calendar only when nothing at all is stored for it.
+- For the traditions other than Hindu, the reference calendar (`legacy-ujjain` at Ujjain) belongs to the daily writer. The
+  per-place writer (`ensureYearMaterialized`) fills a year of it only when nothing at all is stored for it. Hindu dates
+  have one writer for every place: see the next section.
 - Origin: 2026-12-24. A date approved on the admin page keeps the engine's writer name and source and gets no lock, so
   the writer treated it as its own. Replayed on a copy of the stored dates, the run due at 07:30 IST on 25 December
   would have replaced the founder-corrected Diwali, Dhanteras and Karwa Chauth 2027 with new unreviewed rows and listed
   30 names twice on a day, and the first run of 2027 would have moved Govardhan Puja 2028, which the founder had put on
   hold. Guard: `src/lib/calendar/__tests__/materialize-approved-dates.test.ts`.
+
+## The Hindu Calendar Has One Generator and One Writer (2026-12-24)
+
+- `buildHinduCalendar(year, place)` (`src/lib/calendar/hindu-calendar.ts`) works a year out from the rules and reads no
+  stored row. `saveHinduCalendar` (`save-hindu-calendar.ts`) is the only code that writes a Hindu date: the daily job, the
+  admin button and a place opened in the app all call it. Nothing else inserts, moves or deletes a Hindu occurrence.
+- After a save, the days from today on are the generator's and nothing else. A stored day that is still right keeps its row
+  and its approval; every other one is deleted. A day a person fixed (`isFixedByPerson`) stays and takes the place of the
+  generator's nearest day of that name. Days before today are history.
+- A year is one statement, so Hindu rows have no batches or manifests. What is stored is worked out again when
+  `hinduCalendarVersion()` changes: by itself for `rules.json` and the founder's dates, by a new `RULE_ENGINE_VERSION`
+  when only code changed.
+- Where Smartas and Vaishnavas keep different days both are stored, labelled `smarta` and `vaishnava...`. A person sees the
+  day of the sampradaya they chose; everybody else, a guest and a job that writes to no one in particular included, the
+  Smarta day (founder decision). A new reader of stored dates goes through `ownReading` or `ONLY_MAIN_READING`
+  (`own-reading.ts`), or it shows people two fasts. A reminder passes `onlyIfSure`.
+- The monthly fasts and every named Ekadashi are approved for reminders as they are written (founder decision). Every other
+  name waits for a person on the admin pages.
+- Pitru Paksha is the fourteen named shraddhas and Mahalaya. Its series counts days, not shraddhas (`numberedBy: 'date'`),
+  because two can share a day and a day can have none. Its text is the approved cards' own; a test keeps the two equal.
+- A list that ships with the code (`festival-fallback.generated.ts`) comes from the same generator. Rebuild it with
+  `scripts/generate-festival-fallback.ts` when a rule or a founder date changes.
+- Origin: 2026-12-24. Two writers saved Hindu dates under different names, neither deleted what an earlier rule had left,
+  and every approval had to be defended from both. The founder asked for one generator and nothing left from before it.
+  Guards: `hindu-calendar.test.ts`, `hindu-calendar-city.test.ts`, `save-hindu-calendar.test.ts`, `own-reading.test.ts`,
+  `same-fast.test.ts`. Moving production over is `scripts/switch-hindu-calendar.mts`: NOT run, it needs the founder's yes.
 
 ## The AI Date Check Leaves a Settled Date Alone (2026-12-24)
 

@@ -372,7 +372,7 @@
       {
         "slug": "chaitra-navratri-day-9-siddhidatri",
         "sequence": 9,
-        "title": "Chaitra Navratri Day 9 — Siddhidatri (Ram Navami)",
+        "title": "Chaitra Navratri Day 9 — Siddhidatri",
         "deityOrTheme": "Siddhidatri",
         "rituals": [
           "Siddhidatri Puja",
@@ -386,81 +386,87 @@
   },
   {
     "definitionKey": "pitru-paksha",
-    "version": "1.0.0",
+    "version": "2.0.0",
     "mode": "daily_journey",
     "name": "Pitru Paksha",
     "tradition": "hindu",
-    "anchorSlug": "pitru-paksha-day-1",
+    "anchorSlug": "pratipada-shraddha",
     "allowCrossYear": false,
+    "numberedBy": "date",
     "children": [
       {
-        "slug": "pitru-paksha-day-1",
+        "slug": "pratipada-shraddha",
         "sequence": 1,
-        "title": "Pitru Paksha Day 1"
+        "title": "Pratipada Shraddha (Pitru Paksha begins)"
       },
       {
-        "slug": "pitru-paksha-day-2",
+        "slug": "dvitiya-shraddha",
         "sequence": 2,
-        "title": "Pitru Paksha Day 2"
+        "title": "Dvitiya Shraddha"
       },
       {
-        "slug": "pitru-paksha-day-3",
+        "slug": "tritiya-shraddha",
         "sequence": 3,
-        "title": "Pitru Paksha Day 3"
+        "title": "Tritiya Shraddha"
       },
       {
-        "slug": "pitru-paksha-day-4",
+        "slug": "chaturthi-shraddha",
         "sequence": 4,
-        "title": "Pitru Paksha Day 4"
+        "title": "Chaturthi Shraddha"
       },
       {
-        "slug": "pitru-paksha-day-5",
+        "slug": "panchami-shraddha",
         "sequence": 5,
-        "title": "Pitru Paksha Day 5"
+        "title": "Panchami Shraddha"
       },
       {
-        "slug": "pitru-paksha-day-6",
+        "slug": "shashthi-shraddha",
         "sequence": 6,
-        "title": "Pitru Paksha Day 6"
+        "title": "Shashthi Shraddha"
       },
       {
-        "slug": "pitru-paksha-day-7",
+        "slug": "saptami-shraddha",
         "sequence": 7,
-        "title": "Pitru Paksha Day 7"
+        "title": "Saptami Shraddha"
       },
       {
-        "slug": "pitru-paksha-day-8",
+        "slug": "ashtami-shraddha",
         "sequence": 8,
-        "title": "Pitru Paksha Day 8"
+        "title": "Ashtami Shraddha"
       },
       {
-        "slug": "pitru-paksha-day-9",
+        "slug": "navami-shraddha",
         "sequence": 9,
-        "title": "Pitru Paksha Day 9"
+        "title": "Navami Shraddha"
       },
       {
-        "slug": "pitru-paksha-day-10",
+        "slug": "dashami-shraddha",
         "sequence": 10,
-        "title": "Pitru Paksha Day 10"
+        "title": "Dashami Shraddha"
       },
       {
-        "slug": "pitru-paksha-day-11",
+        "slug": "ekadashi-shraddha",
         "sequence": 11,
-        "title": "Pitru Paksha Day 11"
+        "title": "Ekadashi Shraddha"
       },
       {
-        "slug": "pitru-paksha-day-12",
+        "slug": "dvadashi-shraddha",
         "sequence": 12,
-        "title": "Pitru Paksha Day 12"
+        "title": "Dvadashi Shraddha"
       },
       {
-        "slug": "pitru-paksha-day-13",
+        "slug": "trayodashi-shraddha",
         "sequence": 13,
-        "title": "Pitru Paksha Day 13"
+        "title": "Trayodashi Shraddha"
+      },
+      {
+        "slug": "chaturdashi-shraddha",
+        "sequence": 14,
+        "title": "Chaturdashi Shraddha"
       },
       {
         "slug": "mahalaya-amavasya",
-        "sequence": 14,
+        "sequence": 15,
         "title": "Mahalaya Amavasya"
       }
     ]

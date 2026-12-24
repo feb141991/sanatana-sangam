@@ -243,3 +243,24 @@ describe('canonical observance-series read contract', () => {
     expect(series.seriesKey).toBe(buildObservanceSeries([...rows].reverse(), OPTIONS)[0].seriesKey);
   });
 });
+
+describe('Pitru Paksha', () => {
+  // The days the rules give at Ujjain.
+  const fortnight = (dates: number[], month: string) => SERIES_DEFINITIONS.find(series => series.definitionKey === 'pitru-paksha')!
+    .children.map((child, index) => result(child.slug, `${month}-${String(dates[index]).padStart(2, '0')}`));
+  const on = (rows: ClientObservanceResult[], spiritualDate: string) => buildObservanceSeries(rows, { ...OPTIONS, spiritualDate })[0];
+
+  it('counts days, not shraddhas: two on one day share its number (2027)', () => {
+    const rows = fortnight([16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 28, 29], '2027-09');
+    const series = on(rows, '2027-09-28');
+    expect(series).toMatchObject({ status: 'active', currentDay: 13, totalDays: 14 });
+    expect(series.activeChildOccurrenceIds).toHaveLength(2);
+    expect(on(rows, '2027-09-29')).toMatchObject({ status: 'concluding', currentDay: 14, totalDays: 14 });
+  });
+
+  it('keeps the number right after a day that has none (2028)', () => {
+    const series = on(fortnight([4, 5, 6, 7, 9, 10, 11, 12, 13, 14, 14, 15, 16, 17, 18], '2028-09'), '2028-09-09');
+    expect(series).toMatchObject({ status: 'active', currentDay: 6, totalDays: 15 });
+    expect(series.children.find(child => child.slug === 'panchami-shraddha')?.sequence).toBe(6);
+  });
+});

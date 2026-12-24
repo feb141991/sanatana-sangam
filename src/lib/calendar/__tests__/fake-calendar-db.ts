@@ -39,6 +39,7 @@ export function makeFakeCalendarDb(
     const orders: Array<{ column: string; ascending: boolean }> = [];
     let range: [number, number] | null = null;
     let single = false;
+    let joinsDefinition = false;
 
     const clashes = (candidate: Row, self?: Row) => {
       const columns = UNIQUE[table];
@@ -55,13 +56,19 @@ export function makeFakeCalendarDb(
         result = incoming.map(r => ({ id: newId(), batch_id: null, ...r }));
         rows.push(...result);
       } else if (op === 'upsert') {
-        result = (payload as Row[]).map(r => {
+        // One statement: a row the unique key refuses undoes the ones before it.
+        const before = rows.map(r => ({ ...r }));
+        for (const r of payload as Row[]) {
           const existing = rows.find(candidate => keyOf(conflict, candidate) === keyOf(conflict, r));
-          if (existing) return Object.assign(existing, r);
-          const added = { id: newId(), ...r };
-          rows.push(added);
-          return added;
-        });
+          const next = { ...(existing ?? { id: newId() }), ...r };
+          if (options.refuse?.(table, next) || clashes(next, existing)) {
+            rows.splice(0, rows.length, ...before);
+            return { data: null, error: options.refuse?.(table, next) ? refused : duplicate };
+          }
+          if (existing) Object.assign(existing, r);
+          else rows.push(next);
+          result.push(existing ?? next);
+        }
       } else if (op === 'update') {
         for (const row of matching()) {
           const next = { ...row, ...payload };
@@ -87,12 +94,17 @@ export function makeFakeCalendarDb(
         const [first, last] = range ?? [0, Number.MAX_SAFE_INTEGER];
         result = result.slice(first, Math.min(last + 1, first + maxRows));
       }
-      const data = result.map(r => ({ ...r }));
+      const data = result.map(r => ({
+        ...r,
+        ...(joinsDefinition && !r.observance_definitions
+          ? { observance_definitions: rowsOf('observance_definitions').find(d => d.id === r.definition_id) }
+          : {}),
+      }));
       return { data: single ? data[0] ?? null : data, error: null };
     }
 
     const query: any = {
-      select: () => query,
+      select: (columns?: string) => { joinsDefinition = !!columns?.includes('observance_definitions'); return query; },
       insert: (value: Row | Row[]) => { op = 'insert'; payload = [value].flat(); return query; },
       upsert: (value: Row | Row[], settings?: { onConflict?: string }) => {
         op = 'upsert'; payload = [value].flat(); conflict = settings?.onConflict?.split(',') ?? ['id']; return query;

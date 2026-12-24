@@ -7,6 +7,7 @@
 import { describe, it, expect } from 'vitest';
 import seriesContentJson from '../series-content.json';
 import seriesRulesJson from '../series.json';
+import cardsJson from '../festival-content.json';
 
 describe('Multi-Day Observance Series Content — Sourced Provenance & Zero Fabrication', () => {
 
@@ -54,14 +55,15 @@ describe('Multi-Day Observance Series Content — Sourced Provenance & Zero Fabr
     expect(diwali.rituals.value.en).toContain('Lakshmi Puja');
   });
 
-  it('4. localisation completeness: all series children have English, Hindi, and Punjabi canonical titles', () => {
+  it('4. localisation completeness: every child has an English and a Hindi title, and a Punjabi one except the shraddhas', () => {
     let count = 0;
     for (const s of data.series) {
       for (const c of s.children) {
         count++;
         expect(c.canonicalTitle.value.en).toBeTruthy();
         expect(c.canonicalTitle.value.hi).toBeTruthy();
-        expect(c.canonicalTitle.value.pa).toBeTruthy();
+        // Their names come from the approved cards, which have no Punjabi yet.
+        if (!c.slug.endsWith('-shraddha')) expect(c.canonicalTitle.value.pa).toBeTruthy();
       }
     }
     expect(Object.fromEntries(rules.map((series) => [series.definitionKey, series.children.length]))).toEqual({
@@ -71,9 +73,9 @@ describe('Multi-Day Observance Series Content — Sourced Provenance & Zero Fabr
       ganeshotsav: 11,
       'chhath-puja-four-days': 4,
       'chaitra-navratri': 9,
-      'pitru-paksha': 14,
+      'pitru-paksha': 15,
     });
-    expect(count).toBe(61);
+    expect(count).toBe(62);
   });
 
   it('5. source separation: Rashtriya Panchang is NOT cited as author of narrative significance paragraphs', () => {
@@ -108,6 +110,18 @@ describe('Multi-Day Observance Series Content — Sourced Provenance & Zero Fabr
         expect((c as any).mantra).toBeUndefined();
       }
     }
+  });
+
+  it('names the Pitru Paksha days as the books do, in the words of the approved cards', () => {
+    const pitruPaksha = data.series.find(s => s.definitionKey === 'pitru-paksha');
+    const shraddhas = pitruPaksha.children.filter((c: any) => c.slug.endsWith('-shraddha'));
+    expect(shraddhas).toHaveLength(14);
+    for (const child of shraddhas) {
+      const card = (cardsJson as any).festivals.find((c: any) => c.definitionKey === child.slug);
+      expect(child.canonicalTitle).toEqual(card.name);
+      expect(child.significance).toEqual(card.significance);
+    }
+    expect(JSON.stringify(pitruPaksha)).not.toMatch(/pitru-paksha-day|Paksha Day \d/);
   });
 
   it('8. fails closed for unsupported claims and requires evidence for publishable statuses', () => {

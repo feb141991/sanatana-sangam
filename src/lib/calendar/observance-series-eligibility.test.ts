@@ -26,10 +26,11 @@ describe('fetchIncompleteSeriesOccurrenceIds', () => {
 
 
 describe('canonical sibling query scope', () => {
-  it('loads all fourteen Pitru siblings from a single current-day candidate', async () => {
-    const slugs = getSeriesSiblingSlugs(['pitru-paksha-day-4']);
-    expect(slugs).toHaveLength(14);
-    expect(slugs).toEqual([...Array.from({ length: 13 }, (_, i) => `pitru-paksha-day-${i+1}`), 'mahalaya-amavasya']);
+  it('loads the whole Pitru Paksha family from a single current-day candidate', async () => {
+    const slugs = getSeriesSiblingSlugs(['chaturthi-shraddha']);
+    expect(slugs).toHaveLength(15);
+    expect(slugs.at(0)).toBe('pratipada-shraddha');
+    expect(slugs.at(-1)).toBe('mahalaya-amavasya');
     const builder = {
       select: vi.fn(() => builder), in: vi.fn(() => builder), eq: vi.fn(() => builder),
       gte: vi.fn(() => builder), lte: vi.fn(() => builder),
@@ -37,7 +38,7 @@ describe('canonical sibling query scope', () => {
       then: (resolve: (value: unknown) => unknown) => Promise.resolve({ data: [], error: null }).then(resolve),
     };
     const db = { from: () => builder } as unknown as SupabaseClient;
-    await fetchIncompleteSeriesOccurrenceIds(db, ['pitru-paksha-day-4'], ['2026-09-30']);
+    await fetchIncompleteSeriesOccurrenceIds(db, ['chaturthi-shraddha'], ['2026-09-30']);
     expect(builder.in).toHaveBeenCalledWith('observance_definitions.slug', slugs);
     expect(builder.gte).toHaveBeenCalledWith('date', '2026-09-15');
     expect(builder.lte).toHaveBeenCalledWith('date', '2026-10-15');

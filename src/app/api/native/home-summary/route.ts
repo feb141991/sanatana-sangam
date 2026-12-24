@@ -15,6 +15,7 @@ import { buildDailySacredText } from '@/lib/daily-sacred-text';
 import { PATHSHALA_PATH_IDS } from '@/lib/pathshala-paths';
 import { calculatePanchang, getTodaySpiritualPulses } from '@/lib/panchang';
 import { resolveMonthLabelForSlug } from '@/lib/calendar/month-label-resolver';
+import { ownReading } from '@/lib/calendar/own-reading';
 import { getOrMaterializeOccurrences } from '@/lib/calendar/resolve-occurrences';
 import { resolveObservanceLocationBucket } from '@sangam/panchang-engine';
 import { buildObservanceSeries } from '@/lib/calendar/observance-series';
@@ -908,17 +909,19 @@ export async function GET(request: NextRequest) {
   const rawObservanceData: ObservanceRow[] = Array.isArray(observanceSection.value?.rows)
     ? observanceSection.value.rows
     : [];
-  const observanceRows: ObservanceRow[] = suppressGenericEkadashiWhenNamed(
+  const finalObservanceRows: ObservanceRow[] = suppressGenericEkadashiWhenNamed(
     filterFinalCalendarOccurrences(filterWithheldJoinedRows(rawObservanceData)),
   );
-  // observanceRows is already guaranteed [] when skipCalendar (observancePromise
+  // The person's own sampradaya's day; the formatter below gets both, to name the other one.
+  const observanceRows = ownReading(finalObservanceRows, calendarContext).rows.filter(row => row.date <= calendarTo);
+  // finalObservanceRows is already guaranteed [] when skipCalendar (observancePromise
   // above never fetched anything), so attachMaterialisationBatches would have
   // nothing to decorate anyway -- skip the query and its own DB round-trip too.
   const batchSection = skipCalendar
-    ? { value: observanceRows as (ObservanceRow & { batch: null; batch_family_complete: boolean; requested_profile_family_incomplete: boolean; fixture_approval_complete: boolean })[], status: 'ready' as const, durationMs: 0 }
+    ? { value: finalObservanceRows as (ObservanceRow & { batch: null; batch_family_complete: boolean; requested_profile_family_incomplete: boolean; fixture_approval_complete: boolean })[], status: 'ready' as const, durationMs: 0 }
     : await settleOptionalSection(
         attachMaterialisationBatches(
-          observanceRows,
+          finalObservanceRows,
           undefined,
           observanceCalendarProfile,
           {
@@ -928,7 +931,7 @@ export async function GET(request: NextRequest) {
           },
         ),
         750,
-        observanceRows,
+        finalObservanceRows,
       );
   timings.record(
     'calendar_batches',

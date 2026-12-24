@@ -167,26 +167,16 @@ describe('variant selection keys on sampradaya, not tradition', () => {
     expect(out.find(r => r.isPrimary)?.civilDate).toBe('2026-09-04');
   });
 
-  it('does not treat a tradition value as a sampradaya', () => {
-    // The old code compared requestedTradition ('hindu') against
-    // spiritual_tradition ('smarta'/'vaishnava'), which can never match. Passing
-    // a tradition where a sampradaya belongs must fail closed rather than select
-    // a variant by array order.
-    const out = format([smarta, vaishnava], 'legacy-ujjain', 'hindu');
-    expect(out.find(r => r.isPrimary)).toBeUndefined();
-    expect(out.every(r => r.status === 'under_review')).toBe(true);
-    expect(out.flatMap(r => r.candidateDates).sort()).toEqual([
-      '2026-09-04',
-      '2026-09-04',
-      '2026-09-05',
-      '2026-09-05',
-    ]);
+  it.each([[[smarta, vaishnava]], [[vaishnava, smarta]]])('gives the Smarta day when no sampradaya is chosen, in either order', rows => {
+    // Founder decision, 24 December 2026: a tradition ('hindu') is not a sampradaya, and a person without one sees the
+    // Smarta day. Before that nothing was chosen, and both days were listed as under review.
+    const out = format(rows, 'legacy-ujjain', 'hindu');
+    expect(out.map(r => [r.civilDate, r.isPrimary])).toEqual([['2026-09-04', true]]);
   });
 
-  it('still publishes both readings as alternatives', () => {
-    // Selecting a primary must not hide the genuine cited variant.
+  it('names the other reading as an alternative, not as a second day of its own', () => {
     const out = format([smarta, vaishnava], 'legacy-ujjain', 'gaudiya_iskcon');
-    expect(out).toHaveLength(2);
-    expect(out.find(r => r.isPrimary)!.alternatives.length).toBeGreaterThan(0);
+    expect(out).toHaveLength(1);
+    expect(out[0].alternatives.map(other => other.civilDate)).toEqual(['2026-09-04']);
   });
 });

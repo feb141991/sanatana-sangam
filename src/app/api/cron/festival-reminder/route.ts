@@ -7,10 +7,12 @@ import { canSendInLocalWindow, getLocalDateIso, isoDateDiff, resolveTimeZone } f
 import {
   buildObservanceActionPath,
   buildObservancePreviewRow,
+  fetchReadingMethods,
   fetchReviewedObservancesForNotifications,
   type ObservanceNotificationPreview,
 } from '@/lib/observance-notification-source';
 import { fetchIncompleteSeriesOccurrenceIds } from '@/lib/calendar/observance-series-eligibility';
+import { ownReading } from '@/lib/calendar/own-reading';
 
 function isMissingObservanceModel(error: unknown): boolean {
   const message = error instanceof Error ? error.message : String(error ?? '');
@@ -150,7 +152,7 @@ export async function GET(request: Request) {
     // Fetch all user IDs
     const { data: users, error: usersError } = await supabase
       .from('profiles')
-      .select('id, tradition, timezone, wants_festival_reminders, notification_quiet_hours_start, notification_quiet_hours_end');
+      .select('id, tradition, sampradaya, timezone, wants_festival_reminders, notification_quiet_hours_start, notification_quiet_hours_end');
 
     if (usersError) {
       console.error('Festival cron users query failed:', usersError);
@@ -195,12 +197,14 @@ export async function GET(request: Request) {
     }> = [];
     const previewRows: ObservanceNotificationPreview[] = [];
 
+    const methodsOf = await fetchReadingMethods(supabase);
+
     for (const user of eligibleUsers) {
       const timeZone = resolveTimeZone((user as any).timezone);
       const localDate = getLocalDateIso(now, timeZone);
       const userTradition = (user as any).tradition ?? null;
 
-      for (const festival of festivals) {
+      for (const festival of ownReading(festivals, methodsOf((user as any).sampradaya), { onlyIfSure: true }).rows) {
         const festivalTradition = (festival as any).tradition ?? null;
         const isRelevantTradition = !userTradition
           || !festivalTradition
