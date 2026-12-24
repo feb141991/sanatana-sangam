@@ -18,11 +18,11 @@ function makeDatabase() {
   let next = 0;
 
   function from(table: string) {
-    const call = { op: 'select', payload: null as any, options: null as any, single: false, filters: [] as Array<(r: Row) => boolean> };
+    const call = { op: 'select', payload: null as any, options: null as any, single: false, filters: [] as Array<(r: Row) => boolean>, range: null as null | [number, number] };
     const run = (): Row[] => {
       const rows = (store[table] ??= []);
       const matching = () => rows.filter(row => call.filters.every(filter => filter(row)));
-      if (call.op === 'select') return matching().map(row => ({ ...row }));
+      if (call.op === 'select') return matching().slice(...(call.range ?? [0])).map(row => ({ ...row }));
       if (call.op === 'delete') {
         const gone = matching();
         store[table] = rows.filter(row => !gone.includes(row));
@@ -53,7 +53,8 @@ function makeDatabase() {
           else if (method === 'eq') call.filters.push(row => row[args[0]] === args[1]);
           else if (method === 'in') call.filters.push(row => args[1].includes(row[args[0]]));
           else if (method === 'single') call.single = true;
-          else if (method !== 'select') throw new Error(`the in-memory database does not support ${method}`);
+          else if (method === 'range') call.range = [args[0], args[1] + 1];
+          else if (method !== 'select' && method !== 'order') throw new Error(`the in-memory database does not support ${method}`);
           return chain;
         };
       },

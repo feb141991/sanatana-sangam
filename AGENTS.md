@@ -678,3 +678,23 @@ Rules:
   `src/lib/ai/retrieval-rights.test.ts`.
 - Not covered: whether each of the other sources' recorded status is correct, the Dharm Veer source (already unverified
   by default), and the archive.org finder for Dharm Veer drafts, which labels by publication year for a human reviewer.
+
+## A Job Reads Every Page, and Never Writes Beside a Date a Person Decided (2026-12-24)
+
+- A Supabase request returns at most 1000 rows and does not say that it stopped. A job or route that reads a table which
+  can hold more, and then decides what to write, reads every page (`readAllRows`, `src/lib/calendar/read-all-rows.ts`,
+  with a stable `order`).
+- The yearly date writer calculates for Ujjain, so it reads Ujjain's rows only. Another place's row never stands in.
+- A date that is locked, manually set, given by the founder or verified by hand is not moved, not deleted, and gets no
+  second row beside it, also when it is filed under the old reading name `legacy-default`.
+- One refused write costs only its own observance. The run goes on, nothing of the refused one is retired, and the run
+  still answers 500 so it shows as failed.
+- Origin: 2026-12-24, 07:30 IST. The daily job read the stored dates with one request (1000 of 6019), tried to insert a
+  reviewed Hanuman Jayanti date that already existed, and that one refusal ended the run: no 2027 dates, no new places,
+  and a second 2026 date beside the reviewed Gudi Padwa and Ugadi. The failure reason was stored as `[object Object]`.
+- Guard: `src/lib/calendar/__tests__/materialize-whole-table.test.ts` (a stand-in database with the 1000-row limit and
+  the unique key; six of its tests fail against the previous writer) and `route.test.ts` beside the cron route.
+- Still one request, so they see only the first 1000 rows when more match: `admin/calendar-dates`, `admin/festivals`,
+  `admin/verify-festivals`, `cron/verify-festival-dates`, `cron/calendar-health` and `admin/notification-resolver-stats`.
+  The public calendar lists (`calendar/day`, `month`, `upcoming`) are not limited by place in the query and will need
+  the same care as more places are stored.

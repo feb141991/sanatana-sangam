@@ -59,6 +59,7 @@ function makeClient(opts: {
   const updated: Array<{ id: string; patch: Row }> = [];
   const queueUpserts: Row[] = [];
   let occurrenceInsertAttempts = 0;
+  let batchesAtFirstInsert = 0;
 
   /** Stands in for Postgres. Throws the way the real constraints would. */
   const enforce = (row: Row) => {
@@ -175,10 +176,27 @@ function makeClient(opts: {
               }
               return { data: project(opts.definitions, columns), error: null };
             },
-            in: async () => ({
-              data: table === 'observance_occurrences' ? project(existing, columns) : [],
-              error: null,
-            }),
+            // The writer reads stored rows in pages, narrowed to the reference city. A fixture that
+            // names no location means that city, as `uniqueKey` above already assumes.
+            in: () => {
+              const predicates: Array<(row: Row) => boolean> = [];
+              const answer = (first = 0, last = Number.MAX_SAFE_INTEGER) => Promise.resolve({
+                data: table === 'observance_occurrences'
+                  ? project((existing as Row[]).filter(row => predicates.every(p => p(row))).slice(first, last + 1), columns)
+                  : [],
+                error: null,
+              });
+              const query = {
+                eq(column: string, value: unknown) {
+                  predicates.push(row => row[column] === undefined || row[column] === value);
+                  return query;
+                },
+                order: () => query,
+                range: (first: number, last: number) => answer(first, last),
+                then: (resolve: any, reject?: any) => answer().then(resolve, reject),
+              };
+              return query;
+            },
             // insert().select('id') resolves here
             then: undefined,
           };
@@ -188,6 +206,7 @@ function makeClient(opts: {
           return {
             select: async () => {
               occurrenceInsertAttempts += 1;
+              if (occurrenceInsertAttempts === 1) batchesAtFirstInsert = batches.size;
               if (opts.failFirstOccurrenceInsert && occurrenceInsertAttempts === 1) {
                 return { data: null, error: { message: 'forced first-insert failure' } };
               }
@@ -247,7 +266,7 @@ function makeClient(opts: {
     },
   };
 
-  return { client, inserted, updated, queueUpserts, existing, batches, deleted };
+  return { client, inserted, updated, queueUpserts, existing, batches, deleted, batchesAtFirstInsert: () => batchesAtFirstInsert };
 }
 
 // Maintenance: when a rule is promoted and this file fails with "Review queue definitions missing for: <slug>", add that slug here
@@ -324,12 +343,14 @@ describe('materializeOccurrencesForYears — commit mode', () => {
       expectedByIdentity,
       identityMeta,
       versions: { engine: 'test', rule: 'test', dayBoundary: 'test' },
-    })).rejects.toEqual({ message: 'forced first-insert failure' });
+    })).rejects.toThrow('forced first-insert failure');
 
+    // Both batches existed before anything was written, so a crash leaves both visibly unfinished.
+    expect(c.batchesAtFirstInsert()).toBe(2);
     const batches = [...c.batches.values()];
     expect(batches).toHaveLength(2);
-    expect(batches.filter(batch => batch.status === 'failed')).toHaveLength(1);
-    expect(batches.filter(batch => batch.status === 'partial')).toHaveLength(1);
+    // The refused one is marked, and the other was still written.
+    expect(batches.map(batch => batch.status).sort()).toEqual(['complete', 'failed']);
   });
 
   // Full-year materialization evaluates every canonical rule with real

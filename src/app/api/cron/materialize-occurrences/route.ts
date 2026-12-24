@@ -6,6 +6,7 @@ import { createAdminClient } from '@/lib/supabase-admin';
 import { materializeOccurrencesForYears } from '@/lib/calendar/materialize';
 import { ensureYearMaterialized } from '@/lib/calendar/resolve-occurrences';
 import { resolveObservanceLocationBucket } from '@sangam/panchang-engine';
+import { readAllRows } from '@/lib/calendar/read-all-rows';
 import { invalidatePublicCalendarSnapshot } from '@/lib/calendar/public-calendar-snapshot';
 
 /**
@@ -21,19 +22,23 @@ import { invalidatePublicCalendarSnapshot } from '@/lib/calendar/public-calendar
  * real request creates one -- expected, not a regression.
  */
 async function extendInUseLocationCombinations(supabase: any, targetYears: number[]) {
-  const { data: combos, error } = await supabase
-    .from('observance_materialisation_batches')
-    .select('calendar_profile, computed_latitude, computed_longitude, computed_timezone')
-    .neq('calendar_profile', 'legacy-ujjain');
-
-  if (error) {
+  let combos: any[];
+  try {
+    // Every page: there are more batch rows than one request returns, so some places were missed.
+    combos = await readAllRows<any>((from, to) => supabase
+      .from('observance_materialisation_batches')
+      .select('calendar_profile, computed_latitude, computed_longitude, computed_timezone')
+      .neq('calendar_profile', 'legacy-ujjain')
+      .order('id')
+      .range(from, to));
+  } catch (error) {
     console.error('[materialize-occurrences cron] Failed to list in-use location combinations:', error);
     return { combinationsExtended: 0 };
   }
 
   const seen = new Set<string>();
   const uniqueCombos: Array<{ calendarProfile: string; lat: number; lon: number; tz: string }> = [];
-  for (const row of combos ?? []) {
+  for (const row of combos) {
     if (row.computed_latitude == null || row.computed_longitude == null || !row.computed_timezone) continue;
     const key = `${row.calendar_profile}|${row.computed_latitude}|${row.computed_longitude}|${row.computed_timezone}`;
     if (seen.has(key)) continue;
@@ -228,15 +233,19 @@ export async function GET(request: NextRequest) {
 
     // This is the daily refresh: the next visit rebuilds the homepage snapshot.
     invalidatePublicCalendarSnapshot();
+    // A refused write no longer stops the run, but it must still show as a failed run.
+    const refused = result.failures?.length ?? 0;
     return NextResponse.json({
-      success: true,
-      message: commit
-        ? `Materialized occurrences for years: ${targetYears.join(', ')}`
-        : 'Materialization is disabled by default. Set ENABLE_OBSERVANCE_MATERIALIZATION=true to persist generated rows.',
+      success: refused === 0,
+      message: !commit
+        ? 'Materialization is disabled by default. Set ENABLE_OBSERVANCE_MATERIALIZATION=true to persist generated rows.'
+        : refused === 0
+          ? `Materialized occurrences for years: ${targetYears.join(', ')}`
+          : `Materialized occurrences for years: ${targetYears.join(', ')}, except ${refused} the database refused`,
       ...result,
       locationExtension,
       profileSeed,
-    });
+    }, { status: refused === 0 ? 200 : 500 });
   } catch (error: any) {
     console.error('[materialize-occurrences cron] Error:', error);
     return NextResponse.json(

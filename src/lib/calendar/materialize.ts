@@ -1,4 +1,5 @@
 import { calculateObservancesForYear, RULE_ENGINE_VERSION, USE_CONDITION_EVALUATOR, calculateObservancesForYearMasaGated } from './engine';
+import { readAllRows } from './read-all-rows';
 import { openBatch, closeBatch, buildSeriesInstanceKey, retireObsoleteBatchesForCompleteFamily, canonicalMaterializationIdentityKey, currentMaterializationProvenance } from './materialisation-batch';
 import {
   evaluateVariant,
@@ -26,6 +27,7 @@ type MaterializeOccurrenceRow = {
   computed_timezone?: string | null;
   calendar_profile?: string | null;
   variant_key?: string | null;
+  calculated_by?: string | null;
 };
 
 type MaterializeMode = 'dry_run' | 'commit';
@@ -57,7 +59,29 @@ export type MaterializeResult = {
   totalInserted: number;
   totalUpdated: number;
   summary: Record<number, MaterializeYearSummary>;
+  /** Identities the database refused. Anything here means the run was not clean. */
+  failures: OccurrenceWriteFailure[];
 };
+
+export type OccurrenceWriteFailure = { slug: string; year: number | null; reason: string };
+
+export class OccurrenceWriteError extends Error {
+  constructor(
+    readonly failures: OccurrenceWriteFailure[],
+    readonly inserted: number,
+    readonly updated: number,
+  ) {
+    super(`${failures.length} observance write(s) failed: ${failures.map(f => `${f.slug} ${f.year}: ${f.reason}`).join('; ')}`);
+    this.name = 'OccurrenceWriteError';
+  }
+}
+
+// A database error is a plain object, not an Error: String() of it is "[object Object]".
+function describeWriteError(error: unknown): string {
+  if (error instanceof Error) return error.message;
+  const e = error as { code?: string; message?: string; details?: string } | null;
+  return e?.message ? [e.code, e.message, e.details].filter(Boolean).join(' ') : JSON.stringify(error);
+}
 
 function makeYearSummary(): MaterializeYearSummary {
   return {
@@ -73,7 +97,13 @@ function makeYearSummary(): MaterializeYearSummary {
   };
 }
 
+// Writers that record a person's decision. Their rows often carry the engine's own date source and
+// no lock, so the writer's name is what protects them.
+// ('manual_engine_run' is an engine run started by hand, so it is not one of these.)
+const HAND_DECIDED_WRITER = /^(founder_instruction|manual_book_date|manual_verified_correction)/;
+
 function canUpdateGeneratedRow(row: MaterializeOccurrenceRow): boolean {
+  if (row.calculated_by && HAND_DECIDED_WRITER.test(row.calculated_by)) return false;
   const source = row.final_date_source ?? 'legacy_seed';
   return source === 'calculation_engine' || source === 'calculation_engine_reviewed';
 }
@@ -1323,6 +1353,21 @@ export async function persistReviewQueueItems(
  *    older row survives would otherwise let the batch report 1/1 complete with
  *    two rows present.
  */
+/** The yearly pass: note what failed and go on, so one refusal does not cost the next year. */
+async function commitKeepingGoing(
+  supabase: any,
+  failures: OccurrenceWriteFailure[],
+  args: Parameters<typeof commitOccurrencesWithBatches>[1],
+): Promise<{ inserted: number; updated: number }> {
+  try {
+    return await commitOccurrencesWithBatches(supabase, args);
+  } catch (error) {
+    if (!(error instanceof OccurrenceWriteError)) throw error;
+    failures.push(...error.failures);
+    return { inserted: error.inserted, updated: error.updated };
+  }
+}
+
 // Exported for the same reason as batchIdentityKey above -- lets a scoped
 // script commit real, engine-computed occurrences for specific rules through
 // the exact reviewed batch contract (completeness tracking, series_instance_key,
@@ -1358,6 +1403,18 @@ export async function commitOccurrencesWithBatches(
 
   let inserted = 0;
   const batchByIdentity = new Map<string, string>();
+
+  // One row the database refuses used to end the whole run. It now costs its own identity: that
+  // batch is closed as failed, nothing of it is retired, and the others are written. The failures
+  // are thrown together at the end, so no caller can mistake a partial run for a good one.
+  const failed = new Map<string, OccurrenceWriteFailure>();
+  const recordFailure = (key: string, error: unknown) => {
+    if (failed.has(key)) return;
+    const meta = identityMeta.get(key) ?? groups.get(key)?.[0];
+    const failure = { slug: meta?.__slug ?? key, year: meta?.year ?? null, reason: describeWriteError(error) };
+    failed.set(key, failure);
+    console.error('[materialize] write failed', failure);
+  };
 
   // Open EVERY intended identity before inserting ANY occurrence. If the first
   // insert fails while later identities have not even opened a batch, the read
@@ -1417,8 +1474,8 @@ export async function commitOccurrencesWithBatches(
         if (error) throw error;
         inserted += data?.length ?? 0;
       } catch (err) {
-        await closeBatch(supabase, batchId, 0, expected, String(err));
-        throw err;
+        recordFailure(key, err);
+        await closeBatch(supabase, batchId, 0, expected, describeWriteError(err));
       }
     }
   }
@@ -1450,7 +1507,10 @@ export async function commitOccurrencesWithBatches(
       .from('observance_occurrences')
       .update(stamped)
       .eq('id', item.id);
-    if (error) throw error;
+    if (error) {
+      recordFailure(key ?? item.id, error);
+      continue;
+    }
     updated += 1;
   }
 
@@ -1484,7 +1544,7 @@ export async function commitOccurrencesWithBatches(
         astronomy_version: versions.astronomy ?? null,
       })
       .eq('id', item.id);
-    if (error) throw error;
+    if (error) recordFailure(key, error);
   }
 
   // RETIRE stale generated rows.
@@ -1501,7 +1561,8 @@ export async function commitOccurrencesWithBatches(
   // without destroying anything.
   for (const [key, batchId] of batchByIdentity) {
     const meta = identityMeta.get(key);
-    if (!meta) continue;
+    // A failed identity keeps its old rows: the new one may not have been written.
+    if (!meta || failed.has(key)) continue;
 
     // Scoped to THIS identity's own stamps and updates, not the whole commit's.
     // Mixing every toStamp/toUpdate date into every batch's claimed set let a
@@ -1525,7 +1586,7 @@ export async function commitOccurrencesWithBatches(
     // rerun. Caught in review; verified by reproducing it against the shadow.
     const { data: linked, error: linkErr } = await supabase
       .from('observance_occurrences')
-      .select('id, date, locked_for_regeneration, manual_date_override, final_date_source')
+      .select('id, date, locked_for_regeneration, manual_date_override, final_date_source, calculated_by')
       .eq('batch_id', batchId);
     if (linkErr) throw linkErr;
 
@@ -1568,7 +1629,7 @@ export async function commitOccurrencesWithBatches(
       .select('id')
       .eq('batch_id', batchId);
     if (error) throw error;
-    await closeBatch(supabase, batchId, data?.length ?? 0, expected);
+    await closeBatch(supabase, batchId, data?.length ?? 0, expected, failed.get(key)?.reason);
   }
 
   // RETIRE stale/obsolete batches for complete families reconciled in this run.
@@ -1582,6 +1643,7 @@ export async function commitOccurrencesWithBatches(
       tz: string;
     };
     activeIdentities: Array<{ spiritualTradition: string | null; variantKey: string | null }>;
+    slugYear: string;
   }>();
 
   for (const key of identities) {
@@ -1607,6 +1669,7 @@ export async function commitOccurrencesWithBatches(
           tz: meta.computed_timezone,
         },
         activeIdentities: [],
+        slugYear: `${meta.__slug}|${meta.year}`,
       });
     }
 
@@ -1620,7 +1683,9 @@ export async function commitOccurrencesWithBatches(
     }
   }
 
-  for (const { family, activeIdentities } of activeFamiliesMap.values()) {
+  const failedSlugYears = new Set([...failed.values()].map(f => `${f.slug}|${f.year}`));
+  for (const { family, activeIdentities, slugYear } of activeFamiliesMap.values()) {
+    if (failedSlugYears.has(slugYear)) continue;
     try {
       await retireObsoleteBatchesForCompleteFamily(supabase, {
         scope: 'complete_family',
@@ -1647,7 +1712,7 @@ export async function commitOccurrencesWithBatches(
       if (obsoleteIds.length > 0) {
         const { data: linkedStale } = await supabase
           .from('observance_occurrences')
-          .select('id, locked_for_regeneration, manual_date_override, final_date_source')
+          .select('id, locked_for_regeneration, manual_date_override, final_date_source, calculated_by')
           .in('batch_id', obsoleteIds);
 
         for (const row of linkedStale ?? []) {
@@ -1669,6 +1734,7 @@ export async function commitOccurrencesWithBatches(
     }
   }
 
+  if (failed.size > 0) throw new OccurrenceWriteError([...failed.values()], inserted, updated);
   return { inserted, updated };
 }
 
@@ -1781,12 +1847,19 @@ export async function materializeOccurrencesForYears({
     definitionMetaBySlug.set(def.slug, { displayName: def.display_name, kind: def.kind ?? null });
   }
 
-  const { data: existingRows, error: existingError } = await supabase
+  // This writer calculates for Ujjain only, so only Ujjain's rows can be "the existing row". Every
+  // other location's rows share the legacy profile and would otherwise stand in for it. And every
+  // page: a first page of 1000 once passed for the whole table, and the job inserted dates that
+  // were already there (24 December 2026).
+  const existingRows = await readAllRows<any>((from, to) => supabase
     .from('observance_occurrences')
-    .select('id, definition_id, year, date, calendar_profile, variant_key, occurrence_date, manual_date_override, locked_for_regeneration, final_date_source, computed_latitude, computed_longitude, computed_timezone')
-    .in('year', targetYears);
-
-  if (existingError) throw existingError;
+    .select('id, definition_id, year, date, calendar_profile, variant_key, occurrence_date, manual_date_override, locked_for_regeneration, final_date_source, calculated_by, computed_latitude, computed_longitude, computed_timezone')
+    .in('year', targetYears)
+    .eq('computed_latitude', 23.1765)
+    .eq('computed_longitude', 75.7885)
+    .eq('computed_timezone', 'Asia/Kolkata')
+    .order('id')
+    .range(from, to));
 
   // D15 defaults, from migration 20260804030000 line 77.
   const DEFAULT_PROFILE = 'legacy-ujjain';
@@ -1861,6 +1934,7 @@ export async function materializeOccurrencesForYears({
   const summary: Record<number, MaterializeYearSummary> = {};
   let totalInserted = 0;
   let totalUpdated = 0;
+  const failures: OccurrenceWriteFailure[] = [];
 
   for (const year of targetYears) {
     summary[year] = makeYearSummary();
@@ -1894,6 +1968,9 @@ export async function materializeOccurrencesForYears({
       const existingCompositeMap = new Map<string, any>();
       const existingCompositeDateSet = new Set<string>();
       const existingCompositeByDate = new Map<string, any>();
+      // A row the engine may not move. Where one exists it speaks for its identity, so the writer
+      // neither moves a second row onto a new date nor writes a rival beside it.
+      const heldRow = new Map<string, any>();
       for (const row of existingRows ?? []) {
         if (row.year === year) {
           const profile = row.calendar_profile || 'legacy-ujjain';
@@ -1901,6 +1978,9 @@ export async function materializeOccurrencesForYears({
           existingCompositeMap.set(`${row.definition_id}:${profile}:${variant}`, row);
           existingCompositeDateSet.add(`${row.definition_id}:${profile}:${variant}:${row.date}`);
           existingCompositeByDate.set(`${row.definition_id}:${profile}:${variant}:${row.date}`, row);
+          if (row.locked_for_regeneration || row.manual_date_override || !canUpdateGeneratedRow(row)) {
+            heldRow.set(`${row.definition_id}:${profile}:${variant}`, row);
+          }
         }
       }
 
@@ -2012,7 +2092,15 @@ export async function materializeOccurrencesForYears({
 
         const existing = occ.occurrencePolicy === 'per_lunar_cycle'
           ? referenceCycleRows(definitionId, year, profile, variant).find(row => row.date === occ.date)
-          : existingCompositeMap.get(`${definitionId}:${profile}:${variant}`);
+          : heldRow.get(`${definitionId}:${profile}:${variant}`)
+            ?? existingCompositeByDate.get(`${definitionId}:${profile}:${variant}:${occ.date}`)
+            ?? existingCompositeMap.get(`${definitionId}:${profile}:${variant}`)
+            // Rows written before readings had names are filed as 'legacy-default'. Where the main
+            // reading has no row of its own, a held one of those speaks for it, so no rival is
+            // written beside it. It comes last on purpose: it never costs a row already stored.
+            ?? (variant === 'standard' || variant === 'smarta'
+              ? heldRow.get(`${definitionId}:${profile}:${DEFAULT_VARIANT}`)
+              : undefined);
         if (!existing && occ.occurrencePolicy === 'per_lunar_cycle') {
           const selected = new Set(calculated.filter(candidate =>
             candidate.slug === occ.slug && (candidate.variant_key || DEFAULT_VARIANT) === variant,
@@ -2157,7 +2245,7 @@ export async function materializeOccurrencesForYears({
       }
 
       const provenance = currentMaterializationProvenance(RULE_ENGINE_VERSION);
-      const committed = await commitOccurrencesWithBatches(supabase, {
+      const committed = await commitKeepingGoing(supabase, failures, {
         toInsert,
         toUpdate,
         toStamp,
@@ -2438,7 +2526,7 @@ export async function materializeOccurrencesForYears({
       }
 
       const provenance = currentMaterializationProvenance(RULE_ENGINE_VERSION);
-      const committed = await commitOccurrencesWithBatches(supabase, {
+      const committed = await commitKeepingGoing(supabase, failures, {
         toInsert,
         toUpdate,
         toStamp,
@@ -2465,5 +2553,6 @@ export async function materializeOccurrencesForYears({
     totalInserted,
     totalUpdated,
     summary,
+    failures,
   };
 }
