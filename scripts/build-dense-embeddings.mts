@@ -546,7 +546,7 @@ async function buildSingleManifestCorpus(
         transliteration,
         text,
         source_name: item.source_name ?? sourceName,
-        source_class: item.source_class ?? 'scripture',
+        source_class: item.source_class ?? manifest.source_class ?? 'scripture',
         rights_status: item.rights_status || manifest.rights_status || 'restricted_or_pending',
       },
       text: `${title} ${ref}. ${transliteration ? `${transliteration}. ` : ''}${text}`.trim(),
@@ -650,6 +650,8 @@ async function main() {
     ['bhakti_sutras', 'bhakti_sutras.json', 'bhakti_sutras_index_dense.json'],
     ['jyotish_classics', 'jyotish_classics.json', 'jyotish_classics_index_dense.json'],
     ['vedic_suktas_stotras', 'vedic_suktas_stotras.json', 'vedic_suktas_stotras_index_dense.json'],
+    ['dharmasindhu', 'dharmasindhu.json', 'dharmasindhu_index_dense.json'],
+    ['vrat_purana_verses', 'vrat_purana_verses.json', 'vrat_purana_verses_index_dense.json'],
   ];
 
   for (const [key, manifestFile, indexFile] of regionalCorpora) {

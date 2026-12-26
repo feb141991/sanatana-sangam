@@ -1539,6 +1539,42 @@ const jyotishDenseRetriever = new PramanaDenseEmbeddingRetriever(
 PramanaRetrieverSelector.register('jyotish_classics', jyotishDenseRetriever);
 PramanaRetrieverSelector.register('jyotish_classics_dense', jyotishDenseRetriever);
 
+const dharmasindhuManifestRetriever = new PramanaManifestRetriever({
+  prefix: 'dharmasindhu',
+  sourceName: 'Dharmasindhu of Kashinatha Upadhyaya',
+  sourceClass: 'dharmashastra_digest',
+  tradition: 'Sanatana Dharma',
+  maxChapters: 2,
+  fileNames: ['dharmasindhu.json'],
+});
+const dharmasindhuDenseRetriever = new PramanaDenseEmbeddingRetriever(
+  dharmasindhuManifestRetriever,
+  path.join(process.cwd(), 'python/ai_pipeline/corpus/dharmasindhu_index_dense.json'),
+  'Dharmasindhu of Kashinatha Upadhyaya',
+  'Sanatana Dharma',
+  'dharmashastra_digest'
+);
+PramanaRetrieverSelector.register('dharmasindhu', dharmasindhuDenseRetriever);
+PramanaRetrieverSelector.register('dharmasindhu_dense', dharmasindhuDenseRetriever);
+
+const vratPuranaManifestRetriever = new PramanaManifestRetriever({
+  prefix: 'vrat_purana_verses',
+  sourceName: 'Puranas',
+  sourceClass: 'scripture',
+  tradition: 'Sanatana Dharma',
+  maxChapters: 1,
+  fileNames: ['vrat_purana_verses.json'],
+});
+const vratPuranaDenseRetriever = new PramanaDenseEmbeddingRetriever(
+  vratPuranaManifestRetriever,
+  path.join(process.cwd(), 'python/ai_pipeline/corpus/vrat_purana_verses_index_dense.json'),
+  'Puranas',
+  'Sanatana Dharma',
+  'scripture'
+);
+PramanaRetrieverSelector.register('vrat_purana_verses', vratPuranaDenseRetriever);
+PramanaRetrieverSelector.register('vrat_purana_verses_dense', vratPuranaDenseRetriever);
+
 const bhaktiManifestRetriever = new PramanaManifestRetriever({
   prefix: 'bhakti_sutras',
   sourceName: 'Narada Bhakti Sutras',
@@ -1693,6 +1729,7 @@ export async function retrievePathshalaContext(input: {
   title?: string;
   tradition?: string | null;
   corpus?: string | null;
+  topK?: number;
 }): Promise<RetrievalChunk[]> {
   const selector = new SimpleCorpusSelector();
   const corpusId = input.corpus || selector.selectCorpus(
@@ -1709,6 +1746,7 @@ export async function retrievePathshalaContext(input: {
   const retriever = PramanaRetrieverSelector.select(corpusId);
   const res = await retriever.retrieve({
     text: `${input.title ?? ''} ${input.source ?? ''}`.trim(),
+    ...(input.topK ? { topK: input.topK } : {}),
     filters: {
       source: input.source || null,
       title: input.title || null,

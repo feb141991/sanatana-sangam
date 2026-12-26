@@ -170,6 +170,18 @@ const JYOTISH_CLASSICS_TERMS = [
 const VEDIC_SUKTAS_TERMS = [
   'purusha sukta', 'nasadiya sukta', 'sri sukta', 'shri sukta', 'aditya hridaya', 'adityahridayam', 'mahamrityunjaya', 'shiva tandava', 'hanuman chalisa',
 ];
+const DHARMASINDHU_TERMS = [
+  'dharmasindhu', 'dharma sindhu', 'dharmsindhu', 'dharmasindhusara', 'kashinatha upadhyaya',
+];
+/** The name people type -> how the verse's own source name begins. */
+const VRAT_PURANA_BOOKS: Readonly<Record<string, string>> = {
+  'padma purana': 'Padma Purāṇa',
+  'narada purana': 'Nārada Purāṇa',
+  'bhavishya purana': 'Bhaviṣya Purāṇa',
+  'skanda purana': 'Skanda Purāṇa',
+  'agni purana': 'Agni Purāṇa',
+};
+const VRAT_PURANA_TERMS = Object.keys(VRAT_PURANA_BOOKS);
 
 function escapeRegExp(value: string): string {
   return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -215,6 +227,8 @@ export const SCRIPTURE_ROUTES: readonly ScriptureRoute[] = [
   scriptureRoute('bhakti_sutras', BHAKTI_SUTRAS_TERMS),
   scriptureRoute('jyotish_classics', JYOTISH_CLASSICS_TERMS),
   scriptureRoute('vedic_suktas_stotras', VEDIC_SUKTAS_TERMS),
+  scriptureRoute('dharmasindhu', DHARMASINDHU_TERMS),
+  scriptureRoute('vrat_purana_verses', VRAT_PURANA_TERMS),
 ];
 
 /**
@@ -228,6 +242,17 @@ const WITHHELD_CORPORA: ReadonlySet<string> = new Set([]);
 export function findNamedScriptureCorpus(text: string): string | null {
   return SCRIPTURE_ROUTES.find((route) => route.pattern.test(text))?.corpus ?? null;
 }
+
+const NARRATIVE_REQUEST = /\b(?:katha|kahani|story|stories|satyanarayan)\b/i;
+
+/**
+ * Sources that are a selection of passages nobody outside Shoonaya has checked. The model is told
+ * so, because the generic instruction calls every passage part of "the approved corpus".
+ */
+const SELECTED_PASSAGE_NOTES: Readonly<Record<string, string>> = {
+  dharmasindhu: 'These are selected passages, not the whole book. The English is Shoonaya\'s own translation and has not been checked by a pandit: say so once, briefly. Cite them as "Dharmasindhu, part 1" or "part 2" (the first number of the label), never by the label itself. They are general rules: do not work out a date from them, and do not say that the calendar\'s date is wrong. Say that local and family custom can differ. If the passages do not answer the question, say so.',
+  vrat_purana_verses: 'These are single verses, not whole chapters. The English has not been checked by a pandit. Cite the book, chapter and verse given in the source name, never the label after it. If the verses do not answer the question, say so.',
+};
 
 function includesAnyTerm(text: string, terms: readonly string[]): boolean {
   return terms.some((term) => includesTerm(text, term));
@@ -357,12 +382,17 @@ function buildCorpusGroundingPrompt(targetCorpus: string, documents: RetrievalCh
     ].join('\n');
   }
 
+  const selectedNote = SELECTED_PASSAGE_NOTES[targetCorpus];
   return [
     '=== SOURCE-BACKED SCRIPTURAL PASSAGES (PRAMANA GROUNDING) ===',
-    `The following source-backed passages from the approved corpus (${targetCorpus}) directly address this topic:`,
+    selectedNote
+      ? `The following passages (${targetCorpus}) are the closest ones to this question:`
+      : `The following source-backed passages from the approved corpus (${targetCorpus}) directly address this topic:`,
     passages,
     '=== INSTRUCTIONS FOR DHARMA MITRA ===',
-    'Ground your answer in these passages. Cite the scripture and verse reference (for example, "[Bhagavad Gita 6.26]" or "[Isha Upanishad 1]") where helpful. Do not invent quotations outside these passages.',
+    selectedNote
+      ? `Ground your answer in these passages. ${selectedNote} Do not invent quotations outside these passages.`
+      : 'Ground your answer in these passages. Cite the scripture and verse reference (for example, "[Bhagavad Gita 6.26]" or "[Isha Upanishad 1]") where helpful. Do not invent quotations outside these passages.',
   ].join('\n');
 }
 
@@ -380,7 +410,10 @@ export async function retrieveDharmaChatGrounding(input: {
 
   const meaningfulTokens = extractMeaningfulTokens(message);
   const hasVersePattern = /\b\d+(?:[.:]\d+)+\b/.test(message);
-  const namedCorpus = findNamedScriptureCorpus(message);
+  const namedSource = findNamedScriptureCorpus(message);
+  // The Purana source holds single verses, not stories. "Tell me the Satyanarayan katha from
+  // the Skanda Purana" must keep going to the stories, as it did before that source existed.
+  const namedCorpus = namedSource === 'vrat_purana_verses' && NARRATIVE_REQUEST.test(message) ? null : namedSource;
 
   // 1. Check for Dharm Veer historical hero mention. A hero's name must not
   // answer in place of an explicitly named scripture the user asked about
@@ -423,7 +456,8 @@ export async function retrieveDharmaChatGrounding(input: {
 
   // 2. Check for Festival & Vrat rule questions (when not explicitly asking for the full narrative katha)
   const kathaRequested = isKathaQuery(message);
-  if (isFestivalRuleQuery(message) && !kathaRequested) {
+  // Someone who names the Dharmasindhu wants what the book says, not the calendar's rule list.
+  if (isFestivalRuleQuery(message) && !kathaRequested && namedCorpus !== 'dharmasindhu') {
     try {
       const res = await festivalRulesRetriever.retrieve({
         text: message,
@@ -517,7 +551,9 @@ export async function retrieveDharmaChatGrounding(input: {
       || targetCorpus === 'yoga_sutras'
       || targetCorpus === 'bhakti_sutras'
       || targetCorpus === 'jyotish_classics'
-      || targetCorpus === 'vedic_suktas_stotras';
+      || targetCorpus === 'vedic_suktas_stotras'
+      || targetCorpus === 'dharmasindhu'
+      || targetCorpus === 'vrat_purana_verses';
     // The sparse TF-IDF corpora match on keywords, so they get the meaningful tokens
     // (stopwords would dilute them). The dense corpora match on meaning: a sentence
     // embedding reads the whole question, and stripping it to "work worrying results"
@@ -529,11 +565,24 @@ export async function retrieveDharmaChatGrounding(input: {
         ? toDenseQuery(message)
         : (meaningfulTokens.length >= 2 ? meaningfulTokens.join(' ') : message);
 
-    const docs = await retrievePathshalaContext({
+    let docs = await retrievePathshalaContext({
       title: queryForSearch,
       tradition: input.tradition,
       corpus: targetCorpus,
+      topK: targetCorpus === 'vrat_purana_verses' ? 100 : undefined,
     });
+
+    // This source mixes several Puranas. A question about one of them must not be answered with a
+    // verse from another; with no close verse from that book, the stories are searched as before.
+    if (targetCorpus === 'vrat_purana_verses') {
+      const books = VRAT_PURANA_TERMS.filter((term) => includesTerm(message, term)).map((term) => VRAT_PURANA_BOOKS[term]);
+      docs = docs.filter((doc) =>
+        (doc.score ?? 0) >= 0.3 && books.some((book) => doc.metadata?.sourceName?.startsWith(book)));
+      if (docs.length === 0) {
+        targetCorpus = 'bhakti_katha';
+        docs = await retrievePathshalaContext({ title: queryForSearch, tradition: input.tradition, corpus: targetCorpus });
+      }
+    }
 
     if (!docs || docs.length === 0) {
       return { isGrounded: false, corpus: ungroundedCorpus, documents: [], groundingPromptText: null };

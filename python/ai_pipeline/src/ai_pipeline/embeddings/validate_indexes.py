@@ -205,6 +205,8 @@ def corpus_indexes(corpus_dir: Path) -> list[tuple[str, Path | None, Path | None
         ("bhakti_sutras", None, corpus_dir / "bhakti_sutras_index_dense.json"),
         ("jyotish_classics", None, corpus_dir / "jyotish_classics_index_dense.json"),
         ("vedic_suktas_stotras", None, corpus_dir / "vedic_suktas_stotras_index_dense.json"),
+        ("dharmasindhu", None, corpus_dir / "dharmasindhu_index_dense.json"),
+        ("vrat_purana_verses", None, corpus_dir / "vrat_purana_verses_index_dense.json"),
         ("dharam_veer_reflection", corpus_dir / "dharam_veer_index.json", None),
     ]
 

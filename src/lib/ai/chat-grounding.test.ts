@@ -204,6 +204,64 @@ describe('chat-grounding', () => {
       expect(res.documents[0].id).toContain("Purusha.1");
     });
 
+    it.each([
+      ['What does the Dharmasindhu say about Raksha Bandhan and Bhadra?', '2.raksha_bandhan'],
+      ['Dharmasindhu on Pradosh vrat falling on two days', '1.pradosha_vrat'],
+      ['Dharmasindhu: how do Smartas choose the Ekadashi day?', '1.ekadashi_smarta_rule'],
+      ['Dharmasindhu: when is Holika lit if Bhadra lasts past midnight?', '2.holika_dahan_with_bhadra'],
+      ['Dharmasindhu on an eclipse that cannot be seen here', '1.eclipse_only_where_seen'],
+      ['Dharmasindhu: when should Navratri begin?', '2.navaratra_first_day'],
+      ['Dharmasindhu: shraddha for someone who died on Purnima', '2.pitru_paksha_shraddha_for_death_on_chaturdashi_or_purnima'],
+    ])('reads the named book, not the calendar rule list: %s', async (message, ref) => {
+      const res = await retrieveDharmaChatGrounding({ message, tradition: 'hindu' });
+      expect(res.corpus).toBe('dharmasindhu');
+      // The model is shown three passages, so the right one must be among them.
+      expect(res.documents.map((doc) => doc.metadata?.chunkId)).toContain(ref);
+      expect(res.groundingPromptText).toContain('has not been checked by a pandit');
+      expect(res.groundingPromptText).not.toContain('approved corpus');
+    });
+
+    it('still answers a festival question from the calendar rules when no book is named', async () => {
+      const res = await retrieveDharmaChatGrounding({ message: 'Why is Raksha Bandhan on this date?', tradition: 'hindu' });
+      expect(res.corpus).toBe('calendar_festival_rules');
+    });
+
+    it('shows a Purana verse under its own book, chapter and verse', async () => {
+      const res = await retrieveDharmaChatGrounding({
+        message: 'What does the Bhavishya Purana verse say when tying the Raksha thread of King Bali?',
+        tradition: 'hindu',
+      });
+      expect(res.corpus).toBe('vrat_purana_verses');
+      expect(res.documents[0].metadata?.chunkId).toBe('raksha_bandhan');
+      expect(res.documents[0].metadata?.sourceName).toBe('Bhaviṣya Purāṇa, Uttara Parva 137.20');
+      expect(res.groundingPromptText).toContain('Bhaviṣya Purāṇa, Uttara Parva 137.20');
+    });
+
+    it.each([
+      ['What does the Padma Purana say about Nirjala Ekadashi?', 'Padma Purāṇa'],
+      ['Narada Purana on Ganga Dussehra', 'Nārada Purāṇa'],
+      ['Skanda Purana on Shivratri', 'Skanda Purāṇa'],
+      ['What does the Agni Purana say about gold?', 'Agni Purāṇa'],
+    ])('never answers about one Purana with a verse from another: %s', async (message, book) => {
+      const res = await retrieveDharmaChatGrounding({ message, tradition: 'hindu' });
+      if (res.corpus === 'bhakti_katha') return; // no close verse from that book: the stories, as before
+      expect(res.corpus).toBe('vrat_purana_verses');
+      expect(res.documents.length).toBeGreaterThan(0);
+      for (const doc of res.documents) expect(doc.metadata?.sourceName?.startsWith(book), String(doc.metadata?.sourceName)).toBe(true);
+    });
+
+    it('finds a verse of the named Purana however many other verses are closer', async () => {
+      const res = await retrieveDharmaChatGrounding({ message: 'What does the Padma Purana say about Nirjala Ekadashi?', tradition: 'hindu' });
+      expect(res.documents.map((doc) => doc.metadata?.chunkId)).toContain('nirjala_ekadashi');
+    });
+
+    it.each([
+      'Tell me the Satyanarayan katha from the Skanda Purana',
+      'Tell me a story from the Padma Purana',
+    ])('keeps a request for a story with the stories: %s', async (message) => {
+      expect((await retrieveDharmaChatGrounding({ message, tradition: 'hindu' })).corpus).toBe('bhakti_katha');
+    });
+
     it('fails closed on off-topic and everyday questions without forcing scripture', async () => {
       const res = await retrieveDharmaChatGrounding({
         message: 'Hello, what should I eat for breakfast?',
@@ -413,6 +471,8 @@ describe('chat-grounding', () => {
         'bhakti_sutras',
         'jyotish_classics',
         'vedic_suktas_stotras',
+        'dharmasindhu',
+        'vrat_purana_verses',
       ]);
       for (const route of SCRIPTURE_ROUTES) expect(route.terms.length).toBeGreaterThan(0);
       expect(SCRIPTURE_ROUTES.find((route) => route.corpus === 'valmiki_ramayana')!.terms.length).toBeGreaterThan(50);

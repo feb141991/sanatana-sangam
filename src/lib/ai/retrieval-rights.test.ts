@@ -46,6 +46,8 @@ const CORPORA: Record<string, string> = {
   jyotish_classics: 'jyotish_classics',
   bhakti_sutras: 'bhakti_sutras',
   vedic_suktas_stotras: 'vedic_suktas_stotras',
+  dharmasindhu: 'dharmasindhu',
+  vrat_purana_verses: 'vrat_purana_verses',
   sant_kabir: 'sant_kabir',
   tamil_tirukkural: 'tamil_tirukkural',
   mahabharata_shanti: 'mahabharata_shanti',

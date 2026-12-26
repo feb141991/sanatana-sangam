@@ -1,6 +1,18 @@
 # Add the Dharmasindhu and the Purana verses to Dharma Mitra's search (RAG)
 
-Written 2026-12-23. Status: the source files are ready. The code is not changed and no index is built.
+Written 2026-12-23. **Status: done on 2026-12-24 by Claude Code at the founder's request, not by Antigravity.** The founder approved
+the wording first. Do not run the prompt again; it is kept as a record and for the next book.
+
+What was done differently from the prompt below, and why:
+
+- **A named Dharmasindhu now comes before the calendar rule list** (`chat-grounding.ts`). Without this, "What does the Dharmasindhu
+  say about Raksha Bandhan?" was answered from the rule list and never reached the book.
+- **A named Purana is answered only with verses of that Purana.** If none is close, the stories are searched, as before.
+- **Requests for a story** ("katha", "story", "Satyanarayan") still go to the stories even when a Purana is named.
+- **The chat is told** that these are selected passages and that no pandit has checked the English.
+- **Not added to the site search page** (step 2, item 4). The short verses pushed the Yoga Sutras off the top of a search for
+  "chitta vritti nirodha", and that page has no place to say the English is unreviewed.
+- **The builder now copies a source file's own `source_class`**, so the Dharmasindhu is not labelled as scripture.
 
 ## When to run this
 
