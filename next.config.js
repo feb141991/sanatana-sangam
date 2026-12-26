@@ -3,6 +3,13 @@ const path = require('path');
 const kathaAliases = require('./src/lib/katha-aliases.json');
 const packageJson = require('./package.json');
 
+// The fonts come from src/fonts/google, not from Google at build time: Google sometimes answers a build server with font
+// addresses next/font cannot read, and the release then fails (2026-12-26, three builds in a row). next/font cannot read a
+// folder with a bracket in its name either, so a checkout in one still asks Google.
+if (!/[()]/.test(__dirname)) {
+  process.env.NEXT_FONT_GOOGLE_MOCKED_RESPONSES ||= path.join(__dirname, 'src/fonts/google/responses.js');
+}
+
 const releaseIdentity = {
   NEXT_PUBLIC_RELEASE_SHA:
     process.env.VERCEL_GIT_COMMIT_SHA || process.env.GIT_COMMIT_SHA || 'local',

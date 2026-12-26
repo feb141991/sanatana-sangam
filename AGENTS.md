@@ -787,3 +787,14 @@ Rules:
 - Origin: on 2026-12-24 the chat listed one Purnima five times, on Kolkata's day; the home page's thirty rows were three
   observances; the Tirtha map read the 160 oldest rows, so it never showed a coming festival. Guard:
   `reference-reads.test.ts`, which also fails for a new limited read that chooses no place.
+
+## A Release Never Asks Google for Its Fonts (2026-12-26)
+
+- The fonts `next/font/google` uses are saved in `src/fonts/google` and `next.config.js` points the build at them. After
+  changing a font, weight or style, add its address to `scripts/save-google-fonts.mjs` and run it. A checkout whose path
+  holds a bracket still asks Google: `next/font` cannot read such a path.
+- After a push, check that Vercel's deployment is Ready before calling anything live. A failed one leaves the old site up.
+- Origin: on 2026-12-26 three production builds in a row failed in `next/font` ("Cannot read properties of null (reading
+  '1')") before a fourth of the same commit passed, and the scheduled CI build had failed the same way that morning. The
+  error means Google sent a font address with no known file ending; from a Mac 100 of 100 answers were right.
+  Next.js 15.5.31 does not handle them either. Guard: `src/fonts/google/saved-fonts.test.ts`.
