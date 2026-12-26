@@ -25,7 +25,6 @@
  * oracle, not a database.
  */
 import { describe, it, expect } from 'vitest';
-import rules from '../../../../packages/dharma-rules/src/festivals/rules.json';
 import {
   batchIdentityKey,
   commitOccurrencesWithBatches,
@@ -59,6 +58,7 @@ function makeClient(opts: {
   const updated: Array<{ id: string; patch: Row }> = [];
   const queueUpserts: Row[] = [];
   let occurrenceInsertAttempts = 0;
+  let batchesAtFirstInsert = 0;
 
   /** Stands in for Postgres. Throws the way the real constraints would. */
   const enforce = (row: Row) => {
@@ -175,10 +175,27 @@ function makeClient(opts: {
               }
               return { data: project(opts.definitions, columns), error: null };
             },
-            in: async () => ({
-              data: table === 'observance_occurrences' ? project(existing, columns) : [],
-              error: null,
-            }),
+            // The writer reads stored rows in pages, narrowed to the reference city. A fixture that
+            // names no location means that city, as `uniqueKey` above already assumes.
+            in: () => {
+              const predicates: Array<(row: Row) => boolean> = [];
+              const answer = (first = 0, last = Number.MAX_SAFE_INTEGER) => Promise.resolve({
+                data: table === 'observance_occurrences'
+                  ? project((existing as Row[]).filter(row => predicates.every(p => p(row))).slice(first, last + 1), columns)
+                  : [],
+                error: null,
+              });
+              const query = {
+                eq(column: string, value: unknown) {
+                  predicates.push(row => row[column] === undefined || row[column] === value);
+                  return query;
+                },
+                order: () => query,
+                range: (first: number, last: number) => answer(first, last),
+                then: (resolve: any, reject?: any) => answer().then(resolve, reject),
+              };
+              return query;
+            },
             // insert().select('id') resolves here
             then: undefined,
           };
@@ -188,6 +205,7 @@ function makeClient(opts: {
           return {
             select: async () => {
               occurrenceInsertAttempts += 1;
+              if (occurrenceInsertAttempts === 1) batchesAtFirstInsert = batches.size;
               if (opts.failFirstOccurrenceInsert && occurrenceInsertAttempts === 1) {
                 return { data: null, error: { message: 'forced first-insert failure' } };
               }
@@ -247,14 +265,14 @@ function makeClient(opts: {
     },
   };
 
-  return { client, inserted, updated, queueUpserts, existing, batches, deleted };
+  return { client, inserted, updated, queueUpserts, existing, batches, deleted, batchesAtFirstInsert: () => batchesAtFirstInsert };
 }
 
 // Maintenance: when a rule is promoted and this file fails with "Review queue definitions missing for: <slug>", add that slug here
-// (done for raksha-bandhan, akshaya-tritiya, hartalika-teej and sankashti-chaturthi). DEFS stays small on purpose; see DEFS_WITH_RECURRING.
+// (done for raksha-bandhan, akshaya-tritiya, hartalika-teej and sankashti-chaturthi). DEFS stays small on purpose.
 const DEFS = [
-  { id: 'def-diwali', slug: 'diwali' },
-  { id: 'def-holi', slug: 'holi' },
+  { id: 'def-mahavir-jayanti', slug: 'mahavir-jayanti' },
+  { id: 'def-vesak', slug: 'vesak-buddha-purnima' },
   // Disputed/deferred rules can produce review-queue work without producing an
   // occurrence. The commit fixture must therefore model the definition catalog,
   // not only definitions that happen to insert rows in this launch year.
@@ -272,38 +290,23 @@ const DEFS = [
   { id: 'def-vinayaka-chaturthi', slug: 'vinayaka-chaturthi' },
 ];
 
-/**
- * Definitions wide enough for named-date SUPPRESSION to actually occur.
- *
- * DEFS alone holds two annual festivals, so no recurring row can ever collide
- * with a named date and the suppression path is never entered. A test written
- * against DEFS would have asserted a property it could not exercise -- which is
- * why the test below refuses to run unless it observes real suppression.
- */
-const DEFS_WITH_RECURRING = rules.map((rule) => ({
-  id: `def-${rule.slug}`,
-  slug: rule.slug,
-  display_name: rule.display_name,
-  kind: rule.kind,
-}));
-
 // ---------------------------------------------------------------------------
 
 describe('materializeOccurrencesForYears — commit mode', () => {
   it('opens every intended variant batch before the first occurrence insert', async () => {
     const c = makeClient({ definitions: DEFS, failFirstOccurrenceInsert: true });
     const base = {
-      definition_id: 'def-diwali',
+      definition_id: 'def-mahavir-jayanti',
       year: 2026,
-      date: '2026-11-08',
-      occurrence_date: '2026-11-08',
+      date: '2026-03-31',
+      occurrence_date: '2026-03-31',
       calendar_profile: 'north_indian_purnimanta',
       computed_latitude: 23.1765,
       computed_longitude: 75.7885,
       computed_timezone: 'Asia/Kolkata',
       final_date_source: 'calculation_engine_reviewed',
-      __slug: 'diwali',
-      __anchor: '2026-11-08',
+      __slug: 'mahavir-jayanti',
+      __anchor: '2026-03-31',
     };
     const rows = [
       { ...base, spiritual_tradition: 'smarta', variant_key: 'smarta' },
@@ -324,12 +327,14 @@ describe('materializeOccurrencesForYears — commit mode', () => {
       expectedByIdentity,
       identityMeta,
       versions: { engine: 'test', rule: 'test', dayBoundary: 'test' },
-    })).rejects.toEqual({ message: 'forced first-insert failure' });
+    })).rejects.toThrow('forced first-insert failure');
 
+    // Both batches existed before anything was written, so a crash leaves both visibly unfinished.
+    expect(c.batchesAtFirstInsert()).toBe(2);
     const batches = [...c.batches.values()];
     expect(batches).toHaveLength(2);
-    expect(batches.filter(batch => batch.status === 'failed')).toHaveLength(1);
-    expect(batches.filter(batch => batch.status === 'partial')).toHaveLength(1);
+    // The refused one is marked, and the other was still written.
+    expect(batches.map(batch => batch.status).sort()).toEqual(['complete', 'failed']);
   });
 
   // Full-year materialization evaluates every canonical rule with real
@@ -369,7 +374,7 @@ describe('materializeOccurrencesForYears — commit mode', () => {
     const { client, updated } = makeClient({
       definitions: DEFS,
       existing: [{
-        id: 'row-1', definition_id: 'def-diwali', year: 2026,
+        id: 'row-1', definition_id: 'def-mahavir-jayanti', year: 2026,
         date: '1999-01-01', occurrence_date: '1999-01-01',
         calendar_profile: 'legacy-ujjain', variant_key: 'legacy-default',
         manual_date_override: null, locked_for_regeneration: false,
@@ -397,12 +402,12 @@ describe('materializeOccurrencesForYears — commit mode', () => {
     const { client, inserted } = makeClient({
       definitions: DEFS,
       existing: [
-        { id: 'p1', definition_id: 'def-diwali', year: 2026, date: '2026-11-08',
-          occurrence_date: '2026-11-08', calendar_profile: 'legacy-ujjain',
+        { id: 'p1', definition_id: 'def-mahavir-jayanti', year: 2026, date: '2026-03-31',
+          occurrence_date: '2026-03-31', calendar_profile: 'legacy-ujjain',
           variant_key: 'legacy-default', manual_date_override: null,
           locked_for_regeneration: false, final_date_source: 'calculation_engine' },
-        { id: 'p2', definition_id: 'def-diwali', year: 2026, date: '2026-11-08',
-          occurrence_date: '2026-11-08', calendar_profile: 'north_indian_purnimanta',
+        { id: 'p2', definition_id: 'def-mahavir-jayanti', year: 2026, date: '2026-03-31',
+          occurrence_date: '2026-03-31', calendar_profile: 'north_indian_purnimanta',
           variant_key: 'legacy-default', manual_date_override: null,
           locked_for_regeneration: false, final_date_source: 'calculation_engine' },
       ],
@@ -412,12 +417,12 @@ describe('materializeOccurrencesForYears — commit mode', () => {
       supabase: client as any, targetYears: [2026], calculatedBy: 't', commit: true,
     });
 
-    // The legacy-ujjain row must be recognised as existing, so diwali is not
+    // The legacy-ujjain row must be recognised as existing, so it is not
     // re-inserted for that profile.
-    const dupeDiwali = inserted.filter(
-      r => r.definition_id === 'def-diwali' && (r.calendar_profile ?? 'legacy-ujjain') === 'legacy-ujjain'
+    const duplicate = inserted.filter(
+      r => r.definition_id === 'def-mahavir-jayanti' && (r.calendar_profile ?? 'legacy-ujjain') === 'legacy-ujjain'
     );
-    expect(dupeDiwali, 'diwali re-inserted for a profile that already has a row').toHaveLength(0);
+    expect(duplicate, 're-inserted for a profile that already has a row').toHaveLength(0);
   });
 
   it('dry run writes nothing', async () => {
@@ -445,7 +450,7 @@ describe('materializeOccurrencesForYears — commit mode', () => {
     const { client, updated } = makeClient({
       definitions: DEFS,
       existing: [{
-        id: 'locked-1', definition_id: 'def-diwali', year: 2026,
+        id: 'locked-1', definition_id: 'def-mahavir-jayanti', year: 2026,
         date: '1999-01-01', occurrence_date: '1999-01-01',
         calendar_profile: 'legacy-ujjain', variant_key: 'legacy-default',
         manual_date_override: null, locked_for_regeneration: true,
@@ -536,84 +541,11 @@ describe('materializeOccurrencesForYears — commit mode', () => {
       byKey.get(k)!.add(r.date as string);
     }
     // Distinct dates of one slug-year must not all collapse onto one key.
-    const diwali = c.inserted.filter(r => r.definition_id === 'def-diwali');
-    if (diwali.length > 1) {
-      expect(new Set(diwali.map(r => r.series_instance_key)).size).toBe(diwali.length);
+    const named = c.inserted.filter(r => r.definition_id === 'def-mahavir-jayanti');
+    if (named.length > 1) {
+      expect(new Set(named.map(r => r.series_instance_key)).size).toBe(named.length);
     }
     expect(byKey.size).toBe(new Set(c.inserted.map(r => `${r.definition_id}|${r.date}`)).size);
   });
 
-  it('excludes policy-suppressed rows from expected_row_count', async () => {
-    // Named-date collisions are DELIBERATELY not persisted (a recurring Ekadashi
-    // that lands on a named festival's date is suppressed). Counting them into
-    // `expected` -- which the first version did -- meant those batches could
-    // never reach complete however many times they ran: 8 such collisions in
-    // 2026, 6 in 2027, 7 in 2028.
-    //
-    // Asserted through the OUTCOME rather than the counter, because that is what
-    // the read path consults: if any expected count still included a suppressed
-    // row, its batch would close 'partial' and this fails.
-    const c = makeClient({ definitions: DEFS_WITH_RECURRING });
-    const result = await materializeOccurrencesForYears({
-      supabase: c.client as any, targetYears: [2026], calculatedBy: 't', commit: true,
-    });
-
-    const suppressed = (result as any).summary?.[2026]?.suppressedOverlap ?? 0;
-    expect(
-      suppressed,
-      `no suppression happened, so this test proves nothing: ${JSON.stringify((result as any).summary?.[2026])}`,
-    ).toBeGreaterThan(0);
-
-    const partial = [...c.batches.values()].filter(b => b.status !== 'complete');
-    expect(
-      partial.map(b => `${b.definition_id}:${b.expected_row_count}/${b.produced_row_count}`),
-      'a batch stayed partial -- expected still counts rows policy suppresses'
-    ).toEqual([]);
-  });
-});
-
-
-describe('named lunar-cycle materialization', () => {
-  const definition = { id: 'def-saphala-cycle', slug: 'saphala-ekadashi', display_name: 'Saphala Ekadashi', kind: 'vrat' };
-  const definitions = [...DEFS, definition];
-  const first = {
-    id: 'saphala-first-cycle', definition_id: definition.id, year: 2027,
-    date: '2027-01-03', occurrence_date: '2027-01-03', calendar_profile: 'legacy-ujjain',
-    variant_key: 'legacy-default', manual_date_override: null, locked_for_regeneration: false,
-    final_date_source: 'calculation_engine', computed_latitude: 23.1765,
-    computed_longitude: 75.7885, computed_timezone: 'Asia/Kolkata',
-  };
-  it('inserts the second named instance without moving the first and records both expected rows', async () => {
-    const diaspora = {
-      ...first, id: 'saphala-london-cycle', date: '2027-12-23', occurrence_date: '2027-12-23',
-      computed_latitude: 51.5074, computed_longitude: -0.1278, computed_timezone: 'Europe/London',
-    };
-    const c = makeClient({ definitions, existing: [first, diaspora] });
-    await materializeOccurrencesForYears({ supabase: c.client, targetYears: [2027], calculatedBy: 'named-cycle-regression', commit: true });
-    const named = c.inserted.filter(row => row.definition_id === definition.id);
-    expect(named.map(row => row.date)).toEqual(['2027-12-23']);
-    expect(c.updated.filter(row => row.id === first.id).some(row => row.patch.date !== undefined)).toBe(false);
-    expect(c.updated.some(row => row.id === diaspora.id)).toBe(false);
-    expect(named[0].verification_status).toBe('not_checked');
-    expect(named[0].final_date_source).toBe('calculation_engine');
-    const batches = [...c.batches.values()].filter(row => row.definition_id === definition.id);
-    expect(batches).toHaveLength(1);
-    expect(batches[0].expected_row_count).toBe(2);
-    expect(batches[0].produced_row_count).toBe(2);
-    expect(batches[0].status).toBe('complete');
-  }, 300_000);
-  it('an exact locked first instance stays protected without erasing the second cycle', async () => {
-    const c = makeClient({ definitions, existing: [{ ...first, locked_for_regeneration: true, final_date_source: 'manual_override' }] });
-    await materializeOccurrencesForYears({ supabase: c.client, targetYears: [2027], calculatedBy: 'named-cycle-lock', commit: true });
-    expect(c.updated.some(row => row.id === first.id)).toBe(false);
-    expect(c.inserted.filter(row => row.definition_id === definition.id).map(row => row.date)).toEqual(['2027-12-23']);
-  }, 300_000);
-  it('does not guess which cycle an unmatched protected legacy override belongs to', async () => {
-    const c = makeClient({ definitions, existing: [{ ...first, date: '2027-01-04', occurrence_date: '2027-01-04', manual_date_override: '2027-01-04', final_date_source: 'manual_override' }] });
-    const result = await materializeOccurrencesForYears({ supabase: c.client, targetYears: [2027], calculatedBy: 'named-cycle-unmatched-manual', commit: true });
-    expect(c.updated.some(row => row.id === first.id)).toBe(false);
-    expect(c.inserted.filter(row => row.definition_id === definition.id)).toHaveLength(0);
-    expect(result.summary[2027].skippedManual).toBe(2);
-    expect([...c.batches.values()].filter(row => row.definition_id === definition.id).every(row => row.status !== 'complete')).toBe(true);
-  }, 300_000);
 });

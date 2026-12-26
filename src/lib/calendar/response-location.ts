@@ -9,28 +9,53 @@ export const DEFAULT_CALENDAR_RESPONSE_LOCATION = {
   timezone: 'Asia/Kolkata',
 } as const;
 
-/**
- * Calendar queries intentionally over-fetch across profiles and locations so
- * profile-family completeness and variant resolution can run first. Only the
- * viewer's effective calculation location belongs in the public response.
- */
-export function filterObservancesToCalculationLocation<T extends Pick<ClientObservanceResult, 'location'>>(
-  results: readonly T[],
-  location: AtomicObservanceLocation | null | undefined,
-): T[] {
+/** The place a request is answered for: the viewer's when it is complete, otherwise the reference one. */
+export function calculationPlace(location: AtomicObservanceLocation | null | undefined): {
+  latitude: number;
+  longitude: number;
+  timezone: string;
+} {
   const hasExplicitLocation = typeof location?.latitude === 'number'
     && Number.isFinite(location.latitude)
     && typeof location.longitude === 'number'
     && Number.isFinite(location.longitude)
     && typeof location.timezone === 'string'
     && location.timezone.trim().length > 0;
-  const target = hasExplicitLocation
+  return hasExplicitLocation
     ? {
         latitude: location.latitude as number,
         longitude: location.longitude as number,
         timezone: location.timezone!.trim(),
       }
     : DEFAULT_CALENDAR_RESPONSE_LOCATION;
+}
+
+/**
+ * Restricts an occurrence query to the rows `filterObservancesToCalculationLocation` would keep.
+ * Every stored place shares the same dates and profiles, so without this one request's 1000-row
+ * limit is filled with other places' rows. The bounds are the six decimals the filter compares on.
+ */
+export function whereCalculationPlace<Q>(query: Q, location: AtomicObservanceLocation | null | undefined): Q {
+  const place = calculationPlace(location);
+  const latitude = Number(place.latitude.toFixed(6));
+  const longitude = Number(place.longitude.toFixed(6));
+  return (query as any)
+    .gte('computed_latitude', latitude - 5e-7)
+    .lte('computed_latitude', latitude + 5e-7)
+    .gte('computed_longitude', longitude - 5e-7)
+    .lte('computed_longitude', longitude + 5e-7)
+    .eq('computed_timezone', place.timezone) as Q;
+}
+
+/**
+ * Variant and profile resolution runs on one place's rows. Only the viewer's
+ * effective calculation location belongs in the public response.
+ */
+export function filterObservancesToCalculationLocation<T extends Pick<ClientObservanceResult, 'location'>>(
+  results: readonly T[],
+  location: AtomicObservanceLocation | null | undefined,
+): T[] {
+  const target = calculationPlace(location);
 
   return results.filter((result) =>
     result.location.tz === target.timezone

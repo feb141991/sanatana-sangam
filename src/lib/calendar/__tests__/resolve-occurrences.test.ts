@@ -1,39 +1,23 @@
 /**
- * ensureYearMaterialized hardening: a real production incident (2026-09-04,
- * backfilling legacy-ujjain after the corrected_2026_festival_migration
- * cleanup) hit two failures this file's changes are meant to prevent from
- * ever reaching production silently again:
+ * Home's calendar rows for a person's place, and the writer that fills a place.
  *
- * 1. Krishna Janmashtami is a SINGLE observance_definitions row (kind:
- *    'major') that legitimately produces two variant_key occurrence rows
- *    for the same year -- smarta_nishita, gaudiya_iskcon. trg_sync_
- *    occurrence_to_festival mirrors every legacy-ujjain row into a legacy
- *    `festivals` table unique on (name, year) with no variant_key column at
- *    all, keyed per occurrence row id -- so BOTH variant rows try to insert
- *    their own festivals row under the same (name, year) and the second one
- *    violates the constraint, aborting the write.
- * 2. rules.json's own variant vocabulary ('smarta_nishita') doesn't always
- *    match a tradition_profiles.slug FK target ('smarta') -- writing it
- *    verbatim fails the same way.
- *
- * The fix (collapseFestivalMirrorNameCollisions) must also NOT collapse a
- * recurring vrat definition's many real dates in a year (e.g. the generic
- * 'ekadashi' rule, ~24/year, one definition/display_name) -- the trigger
- * itself already exempts kind: 'vrat' definitions (DELETEs rather than
- * INSERTs for those), so none of their rows ever reach the constraint this
- * function protects against.
- *
- * ADDED AFTER REVIEW (native Home "second hero pill" reliability fix): the
- * original existence-check here ("does any occurrence row exist for this
- * combo/year") was replaced with `isYearMaterialized`, which trusts a
- * materialisation MANIFEST (expected identity count + hash + full
- * provenance) rather than inferring completeness from whichever batch rows
- * happen to exist. The tests below (`isYearMaterialized`) cover the specific
- * failure modes a batch-only design could not: a missing batch despite a
- * manifest expecting it, a stale provenance version, and a matching count
- * with a mismatched identity set.
+ * The other traditions' completeness is judged against a manifest (isYearMaterialized): a batch that was never opened
+ * leaves nothing to look at, so rows and batches alone cannot show that one is missing. Hindu dates are the generator's
+ * (save-hindu-calendar.test.ts); here only that they are handed to it.
  */
-import { describe, it, expect, vi } from 'vitest';
+import { beforeEach, describe, it, expect, vi } from 'vitest';
+
+const hinduSaver = vi.hoisted(() => ({ isHinduCalendarSaved: vi.fn(), saveHinduCalendar: vi.fn() }));
+vi.mock('../save-hindu-calendar', () => hinduSaver);
+vi.mock('../hindu-calendar', () => ({ hinduCalendarVersion: () => 'rules-now' }));
+const later = vi.hoisted(() => [] as Array<() => unknown>);
+vi.mock('next/server', () => ({ after: (work: () => unknown) => { later.push(work); } }));
+
+beforeEach(() => {
+  vi.clearAllMocks();
+  later.length = 0;
+  hinduSaver.isHinduCalendarSaved.mockResolvedValue(true);
+});
 
 vi.mock('../engine', () => ({
   calculateObservancesForYear: vi.fn(),
@@ -47,6 +31,11 @@ const { ensureYearMaterialized, getOrMaterializeOccurrences, isYearMaterialized 
 const { currentMaterializationProvenance } = await import('../materialisation-batch');
 
 const CURRENT_PROVENANCE = currentMaterializationProvenance('2.0.0');
+
+const nothingStored: any = {
+  eq: () => nothingStored, gte: () => nothingStored, lte: () => nothingStored,
+  limit: async () => ({ data: [], error: null }),
+};
 
 /**
  * A minimal, in-memory fake covering exactly the tables/methods
@@ -87,6 +76,8 @@ function makeSupabase({
     from(table: string) {
       if (table === 'observance_occurrences') {
         return {
+          // These cases start from an empty calendar: nothing is stored for the daily writer to keep.
+          select: () => nothingStored,
           upsert: async (rows: any[]) => {
             upserted.push(...rows);
             return { error: null };
@@ -181,133 +172,41 @@ function makeSupabase({
 }
 
 const location = { lat: 23.1765, lon: 75.7885, tz: 'Asia/Kolkata' };
-const janmashtami = { id: 'def-janmashtami', slug: 'krishna-janmashtami', display_name: 'Krishna Janmashtami', kind: 'major' };
-const shivaratri = { id: 'def-shivaratri', slug: 'maha-shivaratri', display_name: 'Maha Shivaratri', kind: 'major' };
-const genericEkadashi = { id: 'def-ekadashi', slug: 'ekadashi', display_name: 'Ekadashi', kind: 'vrat' };
+const mahavir = { id: 'def-mahavir', slug: 'mahavir-jayanti', display_name: 'Mahavir Jayanti', kind: 'major' };
+const diwali = { id: 'def-diwali', slug: 'diwali', display_name: 'Diwali', kind: 'major' };
 const traditionSlugs = ['smarta', 'gaudiya_iskcon', 'unspecified'];
 
-describe('ensureYearMaterialized — festival-mirror name collisions', () => {
-  it('keeps exactly one row when one definition produces two same-year variant rows on different dates, preferring Smarta', async () => {
+describe('ensureYearMaterialized — who writes which name', () => {
+  const run = () => {
     calculateObservancesForYear.mockReturnValue([
-      { slug: 'krishna-janmashtami', date: '2026-09-04', ruleKey: 'krishna-janmashtami::smarta_nishita' },
-      { slug: 'krishna-janmashtami', date: '2026-09-05', ruleKey: 'krishna-janmashtami::gaudiya_iskcon' },
-      { slug: 'maha-shivaratri', date: '2026-02-15', ruleKey: 'maha-shivaratri::smarta' },
+      { slug: 'diwali', date: '2026-11-08', ruleKey: 'diwali::standard' },
+      { slug: 'mahavir-jayanti', date: '2026-03-31', ruleKey: 'mahavir-jayanti' },
     ]);
-    const supabase = makeSupabase({ definitions: [janmashtami, shivaratri], traditionSlugs });
+    const supabase = makeSupabase({ definitions: [diwali, mahavir], traditionSlugs });
+    return ensureYearMaterialized({ supabase, year: 2026, calendarProfile: 'legacy-ujjain', location }).then(() => supabase);
+  };
 
-    await ensureYearMaterialized({ supabase, year: 2026, calendarProfile: 'legacy-ujjain', location });
-
-    const janmashtamiRows = supabase.upserted.filter((r) => r.definition_id === 'def-janmashtami');
-    expect(janmashtamiRows).toHaveLength(1);
-    expect(janmashtamiRows[0].variant_key).toBe('smarta_nishita');
-    // The FK-unsafe value ('smarta_nishita') must not be written verbatim.
-    expect(janmashtamiRows[0].spiritual_tradition).toBe('smarta');
-    // An unrelated slug in the same batch must be unaffected.
-    expect(supabase.upserted.some((r) => r.definition_id === 'def-shivaratri')).toBe(true);
+  it('writes the other traditions here and leaves every Hindu name to the generator', async () => {
+    hinduSaver.isHinduCalendarSaved.mockResolvedValue(false);
+    const supabase = await run();
+    expect(supabase.upserted.map(row => row.definition_id)).toEqual(['def-mahavir']);
+    expect(supabase.upserted[0]).toMatchObject({ final_date_source: 'calculation_engine', spiritual_tradition: null });
+    expect(hinduSaver.saveHinduCalendar).toHaveBeenCalledWith(
+      expect.objectContaining({ year: 2026, calendarProfile: 'legacy-ujjain', place: location }));
   });
 
-  it('persists distinct named cycles and gives alternate readings the same instance key', async () => {
-    const yogini = { id: 'def-yogini', slug: 'yogini-ekadashi', display_name: 'Yogini Ekadashi', kind: 'vrat' };
-    const saphala = { id: 'def-saphala', slug: 'saphala-ekadashi', display_name: 'Saphala Ekadashi', kind: 'vrat' };
-    calculateObservancesForYear.mockReturnValue([
-      { slug: yogini.slug, date: '2027-06-30', ruleKey: 'yogini-ekadashi::smarta', instanceAnchor: '2027-06-30' },
-      { slug: yogini.slug, date: '2027-07-01', ruleKey: 'yogini-ekadashi::vaishnava_vidhava', instanceAnchor: '2027-06-30' },
-      { slug: saphala.slug, date: '2027-01-03', ruleKey: saphala.slug },
-      { slug: saphala.slug, date: '2027-12-23', ruleKey: saphala.slug },
-    ]);
-    const supabase = makeSupabase({ definitions: [yogini, saphala], traditionSlugs });
-    await ensureYearMaterialized({ supabase, year: 2027, calendarProfile: 'legacy-ujjain', location });
-    const yoginiRows = supabase.upserted.filter(row => row.definition_id === yogini.id);
-    const saphalaRows = supabase.upserted.filter(row => row.definition_id === saphala.id);
-    expect(yoginiRows).toHaveLength(2);
-    expect(yoginiRows[0].series_instance_key).toMatch(/^[a-f0-9]{32}$/);
-    expect(yoginiRows[0].series_instance_key).toBe(yoginiRows[1].series_instance_key);
-    expect(saphalaRows).toHaveLength(2);
-    expect(saphalaRows[0].series_instance_key).not.toBe(saphalaRows[1].series_instance_key);
-  });
-
-  it('does not collapse same-name variants for a calendar_profile the festival mirror never touches', async () => {
-    calculateObservancesForYear.mockReturnValue([
-      { slug: 'krishna-janmashtami', date: '2026-09-04', ruleKey: 'krishna-janmashtami::smarta_nishita' },
-      { slug: 'krishna-janmashtami', date: '2026-09-04', ruleKey: 'krishna-janmashtami::gaudiya_iskcon' },
-    ]);
-    const supabase = makeSupabase({ definitions: [janmashtami], traditionSlugs });
-
-    await ensureYearMaterialized({
-      supabase,
-      year: 2026,
-      calendarProfile: 'north_indian_purnimanta',
-      location,
-    });
-
-    expect(supabase.upserted).toHaveLength(2);
-  });
-
-  it('never collapses a recurring vrat definition\'s many real dates in a year', async () => {
-    const ekadashiDates = ['2026-01-10', '2026-01-25', '2026-02-08', '2026-02-24'];
-    calculateObservancesForYear.mockReturnValue(
-      ekadashiDates.map((date) => ({ slug: 'ekadashi', date, ruleKey: 'ekadashi::legacy-default' })),
-    );
-    const supabase = makeSupabase({ definitions: [genericEkadashi], traditionSlugs });
-
-    await ensureYearMaterialized({ supabase, year: 2026, calendarProfile: 'legacy-ujjain', location });
-
-    expect(supabase.upserted).toHaveLength(ekadashiDates.length);
-    expect(new Set(supabase.upserted.map((r) => r.date)).size).toBe(ekadashiDates.length);
-  });
-
-  it('sets final_date_source so the DB trigger\'s own vrat exemption actually applies', async () => {
-    // The column defaults to 'legacy_seed' (confirmed via schema read,
-    // 2026-09-04) when not set explicitly -- NOT one of the two values
-    // sync_occurrence_to_festival() checks for its kind:'vrat' exemption.
-    // Without this, a lazily-materialized vrat's second date in a year would
-    // still hit the festivals(name,year) collision this file exists to
-    // prevent, regardless of the app-level kind:'vrat' skip above.
-    calculateObservancesForYear.mockReturnValue([
-      { slug: 'ekadashi', date: '2026-01-10', ruleKey: 'ekadashi::legacy-default' },
-      { slug: 'krishna-janmashtami', date: '2026-09-04', ruleKey: 'krishna-janmashtami::smarta_nishita' },
-    ]);
-    const supabase = makeSupabase({ definitions: [genericEkadashi, janmashtami], traditionSlugs });
-
-    await ensureYearMaterialized({ supabase, year: 2026, calendarProfile: 'legacy-ujjain', location });
-
-    expect(supabase.upserted.length).toBeGreaterThan(0);
-    for (const row of supabase.upserted) {
-      expect(row.final_date_source).toBe('calculation_engine');
-    }
-  });
-
-  it('resolves a rules.json qualifier that is not itself a tradition_profiles slug via the evaluator crosswalk', async () => {
-    calculateObservancesForYear.mockReturnValue([
-      { slug: 'krishna-janmashtami', date: '2026-09-04', ruleKey: 'krishna-janmashtami::smarta_nishita' },
-    ]);
-    const supabase = makeSupabase({ definitions: [janmashtami], traditionSlugs });
-
-    await ensureYearMaterialized({ supabase, year: 2026, calendarProfile: 'legacy-ujjain', location });
-
-    expect(supabase.upserted).toHaveLength(1);
-    expect(supabase.upserted[0].spiritual_tradition).toBe('smarta');
-  });
-
-  it('writes null rather than an unresolvable spiritual_tradition value', async () => {
-    calculateObservancesForYear.mockReturnValue([
-      { slug: 'maha-shivaratri', date: '2026-02-15', ruleKey: 'maha-shivaratri::some_unknown_variant' },
-    ]);
-    const supabase = makeSupabase({ definitions: [shivaratri], traditionSlugs });
-
-    await ensureYearMaterialized({ supabase, year: 2026, calendarProfile: 'legacy-ujjain', location });
-
-    expect(supabase.upserted).toHaveLength(1);
-    expect(supabase.upserted[0].spiritual_tradition).toBeNull();
+  it('does not work a saved Hindu year out again', async () => {
+    await run();
+    expect(hinduSaver.saveHinduCalendar).not.toHaveBeenCalled();
   });
 });
 
 describe('ensureYearMaterialized — manifest + batch ledger (round-trip)', () => {
   it('opens a batch and records a matching manifest on a successful run', async () => {
     calculateObservancesForYear.mockReturnValue([
-      { slug: 'maha-shivaratri', date: '2026-02-15', ruleKey: 'maha-shivaratri::smarta' },
+      { slug: 'mahavir-jayanti', date: '2026-03-31', ruleKey: 'mahavir-jayanti' },
     ]);
-    const supabase = makeSupabase({ definitions: [shivaratri], traditionSlugs });
+    const supabase = makeSupabase({ definitions: [mahavir], traditionSlugs });
 
     await ensureYearMaterialized({ supabase, year: 2026, calendarProfile: 'legacy-ujjain', location });
 
@@ -326,13 +225,13 @@ describe('ensureYearMaterialized — manifest + batch ledger (round-trip)', () =
 
   it('closes the batch and marks the manifest failed when the occurrence write throws', async () => {
     calculateObservancesForYear.mockReturnValue([
-      { slug: 'maha-shivaratri', date: '2026-02-15', ruleKey: 'maha-shivaratri::smarta' },
+      { slug: 'mahavir-jayanti', date: '2026-03-31', ruleKey: 'mahavir-jayanti' },
     ]);
-    const supabase = makeSupabase({ definitions: [shivaratri], traditionSlugs });
+    const supabase = makeSupabase({ definitions: [mahavir], traditionSlugs });
     const originalFrom = supabase.from.bind(supabase);
     (supabase as any).from = (table: string): any => {
       if (table === 'observance_occurrences') {
-        return { upsert: async () => ({ error: { message: 'forced failure' } }) };
+        return { select: () => nothingStored, upsert: async () => ({ error: { message: 'forced failure' } }) };
       }
       return originalFrom(table);
     };
@@ -352,19 +251,19 @@ describe('ensureYearMaterialized — manifest + batch ledger (round-trip)', () =
     // by earlier tests so this assertion reflects only THIS test's call.
     calculateObservancesForYear.mockClear();
     const expectedIdentity = {
-      definitionId: 'def-shivaratri',
-      slug: 'maha-shivaratri',
+      definitionId: 'def-mahavir',
+      slug: 'mahavir-jayanti',
       year: 2026,
       calendarProfile: 'legacy-ujjain',
-      spiritualTradition: 'smarta',
-      variantKey: 'smarta',
+      spiritualTradition: null,
+      variantKey: 'legacy-default',
       lat: location.lat,
       lon: location.lon,
       tz: location.tz,
     };
     const { canonicalMaterializationIdentitySetHash } = await import('../materialisation-batch');
     const supabase = makeSupabase({
-      definitions: [shivaratri],
+      definitions: [mahavir],
       traditionSlugs,
       manifests: [{
         year: 2026, calendar_profile: 'legacy-ujjain',
@@ -375,8 +274,8 @@ describe('ensureYearMaterialized — manifest + batch ledger (round-trip)', () =
         status: 'complete',
       }],
       batches: [{
-        definition_id: 'def-shivaratri', year: 2026, calendar_profile: 'legacy-ujjain',
-        spiritual_tradition: 'smarta', variant_key: 'smarta',
+        definition_id: 'def-mahavir', year: 2026, calendar_profile: 'legacy-ujjain',
+        spiritual_tradition: null, variant_key: 'legacy-default',
         computed_latitude: location.lat, computed_longitude: location.lon, computed_timezone: location.tz,
         status: 'complete', expected_row_count: 1, produced_row_count: 1,
       }],
@@ -457,6 +356,7 @@ function occurrenceRow({
   source = 'legacy_seed',
   review = null,
   verification = null,
+  version = 'rules-now',
 }: {
   slug: string;
   name: string;
@@ -468,6 +368,7 @@ function occurrenceRow({
   source?: string;
   review?: string | null;
   verification?: string | null;
+  version?: string;
 }) {
   return {
     date,
@@ -480,6 +381,7 @@ function occurrenceRow({
     review_status: review,
     verification_status: verification,
     final_date_source: source,
+    calculation_version: version,
     observance_definitions: {
       slug,
       display_name: name,
@@ -544,8 +446,67 @@ describe('getOrMaterializeOccurrences — canonical fallback merge', () => {
     expect(result.materializationPending).toBe(false);
     expect(result.rows.map((row) => `${row.observance_definitions.slug}:${row.date}`)).toEqual([
       'aja-ekadashi:2026-09-07',
-      'pradosh-vrat:2026-09-09',
+      // The viewer's own place has its own Pradosh day, so the reference calendar's is not used.
+      'pradosh-vrat:2026-09-08',
     ]);
+  });
+});
+
+describe('getOrMaterializeOccurrences — only the viewer\u2019s place and the reference calendar', () => {
+  const reference = { lat: 23.1765, lon: 75.7885, tz: 'Asia/Kolkata' };
+  const kolkata = { lat: 22.5726, lon: 88.3639, tz: 'Asia/Kolkata' };
+  const london = { lat: 51.5, lon: -0.12, tz: 'Europe/London' };
+  const reviewed = { source: 'calculation_engine_reviewed', review: 'reviewed', verification: 'verified' };
+  const shown = async (rows: any[], viewer: typeof reference) => {
+    const result = await getOrMaterializeOccurrences({
+      supabase: makeOccurrenceReadSupabase(rows), fromDate: '2026-12-24', toDate: '2027-03-23',
+      tradition: 'hindu', calendarScope: 'all_observances', calendarProfile: 'legacy-ujjain', location: viewer,
+    });
+    return result.rows.map((row) => `${row.observance_definitions.slug}:${row.date}`);
+  };
+
+  it('never shows a third town\u2019s date', async () => {
+    const rows = [
+      occurrenceRow({ slug: 'purnima-vrat', name: 'Purnima', date: '2026-12-24', profile: 'legacy-ujjain', ...kolkata }),
+      occurrenceRow({ slug: 'sankashti-chaturthi', name: 'Sankashti', date: '2026-12-26', profile: 'legacy-ujjain', ...reference, ...reviewed }),
+      occurrenceRow({ slug: 'pradosh-vrat', name: 'Pradosh', date: '2027-01-05', profile: 'legacy-ujjain', ...london }),
+    ];
+    expect(await shown(rows, london)).toEqual(['sankashti-chaturthi:2026-12-26', 'pradosh-vrat:2027-01-05']);
+  });
+
+  it('keeps the viewer\u2019s date today over a reviewed reference date next month', async () => {
+    const rows = [
+      occurrenceRow({ slug: 'purnima-vrat', name: 'Purnima', date: '2026-12-24', profile: 'legacy-ujjain', ...kolkata }),
+      occurrenceRow({ slug: 'purnima-vrat', name: 'Purnima', date: '2027-01-22', profile: 'legacy-ujjain', ...reference, ...reviewed }),
+    ];
+    expect(await shown(rows, kolkata)).toEqual(['purnima-vrat:2026-12-24']);
+  });
+});
+
+describe('getOrMaterializeOccurrences — a place whose Hindu dates come from older rules', () => {
+  const london = { lat: 51.5, lon: -0.12, tz: 'Europe/London' };
+  const open = async (version: string) => {
+    const rows = [occurrenceRow({ slug: 'pradosh-vrat', name: 'Pradosh', date: '2027-01-05', profile: 'legacy-ujjain', ...london, version })];
+    const reader = makeOccurrenceReadSupabase(rows);
+    const ledger = makeSupabase({ definitions: [], traditionSlugs });
+    const supabase = { from: (table: string) => (table === 'observance_occurrences' ? reader : ledger).from(table) };
+    return getOrMaterializeOccurrences({
+      supabase, fromDate: '2027-01-01', toDate: '2027-01-30', tradition: 'hindu', calendarScope: 'all_observances',
+      calendarProfile: 'legacy-ujjain', location: london,
+    });
+  };
+
+  it('shows them at once and has the year worked out again afterwards', async () => {
+    const result = await open('rules-before');
+    expect(result.rows).toHaveLength(1);
+    expect(result.materializationPending).toBe(false);
+    expect(later).toHaveLength(1);
+  });
+
+  it('asks for nothing when they are up to date', async () => {
+    await open('rules-now');
+    expect(later).toHaveLength(0);
+    expect(hinduSaver.isHinduCalendarSaved).not.toHaveBeenCalled();
   });
 });
 

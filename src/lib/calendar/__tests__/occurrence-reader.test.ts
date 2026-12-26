@@ -6,13 +6,21 @@ import { formatOccurrencesToResults } from '../observance-formatter';
 
 function batchClient(result: { data: BatchRow[] | null; error: { message: string } | null }) {
   const calls: Array<{ column: string; values: Array<string | number> }> = [];
+  let page: [number, number] = [0, Number.MAX_SAFE_INTEGER];
   const query = {
     in(column: string, values: Array<string | number>) {
       calls.push({ column, values });
       return query;
     },
+    order() {
+      return query;
+    },
+    range(first: number, last: number) {
+      page = [first, last];
+      return query;
+    },
     then(resolve: (value: typeof result) => unknown) {
-      return Promise.resolve(result).then(resolve);
+      return Promise.resolve({ ...result, data: result.data?.slice(page[0], page[1] + 1) ?? null }).then(resolve);
     },
   };
   const builder = {
@@ -112,11 +120,13 @@ describe('attachMaterialisationBatches', () => {
       { id: 'legacy', batch_id: null },
     ], client);
 
-    expect(calls).toEqual([
+    // The same filters twice: the read ends on the first empty page.
+    const filters = [
       { column: 'definition_id', values: ['definition-test'] },
       { column: 'year', values: [2026] },
       { column: 'calendar_profile', values: ['gujarati-amanta'] },
-    ]);
+    ];
+    expect(calls).toEqual([...filters, ...filters]);
     expect(out[0].batch).toMatchObject({ id: 'batch-1', status: 'complete' });
     expect(out[1].batch).toMatchObject({ id: 'batch-1', expected_row_count: 2 });
     expect(out[2].batch).toBeNull();

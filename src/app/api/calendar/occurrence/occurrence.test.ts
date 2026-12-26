@@ -261,7 +261,7 @@ describe('GET /api/calendar/occurrence (Narrow Calendar Read Contract)', () => {
       expect(body.candidates).toHaveLength(1);
     });
 
-    it('returns selection: multiple and all variants when multiple recognised traditions exist', async () => {
+    it('gives the Smarta day by default, with the Vaishnava day as the other one', async () => {
       const smarthaRow = {
         id: '33333333-3333-4333-8333-333333333333',
         definition_id: 102,
@@ -317,9 +317,9 @@ describe('GET /api/calendar/occurrence (Narrow Calendar Read Contract)', () => {
       const res = await GET(req);
       expect(res.status).toBe(200);
       const body = await res.json();
-      expect(body.selection).toBe('multiple');
-      expect(body.candidates).toHaveLength(2);
-      expect(body.occurrence).toBeTruthy();
+      expect(body.selection).toBe('selected');
+      expect(body.occurrence.civilDate).toBe('2027-11-14');
+      expect(JSON.stringify(body.occurrence.alternatives)).toContain('2027-11-15');
     });
 
     it('returns selection: selected when looked up by exact occurrence_id anchor', async () => {

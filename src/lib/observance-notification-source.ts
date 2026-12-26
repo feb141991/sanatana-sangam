@@ -3,11 +3,16 @@ import type { Json } from '@/types/database';
 import { filterWithheldJoinedRows } from './calendar/withheld';
 import { mapOccurrenceToFestival, type Festival } from '@/lib/festivals';
 import { isReviewedCalendarEligibility } from '@/lib/calendar/regional-calendar-provenance';
+import type { ReadingMethods } from '@/lib/calendar/own-reading';
+import { whereReferenceCalendar } from '@/lib/calendar/reference-calendar';
+import { pickTraditionProfileRow, traditionProfileLookupSlugs } from '@/lib/calendar/tradition-profile-lookup';
 
 export type ReviewedObservanceKind = 'major' | 'regional' | 'vrat';
 
 export type ReviewedObservance = Festival & {
   slug: string | null;
+  /** Which reading the row is, for ownReading(). */
+  variant_key?: string | null;
   sourceEligible: true;
   reviewStatus?: string;
   verificationStatus?: string;
@@ -70,6 +75,22 @@ export function isReviewedNotificationObservance(row: any, allowedKinds: Set<Rev
     && Boolean(row.date || row.manual_date_override);
 }
 
+/** The date methods of each sampradaya, for ownReading(). Throws when they cannot be read: a guess could be the wrong day. */
+export async function fetchReadingMethods(
+  supabase: SupabaseClient,
+): Promise<(sampradaya: string | null | undefined) => ReadingMethods> {
+  const { data, error } = await supabase.from('tradition_profiles').select('slug, ekadashi_method, janmashtami_method');
+  if (error) throw new Error(`Sampradaya date methods unavailable: ${error.message}`);
+  return (sampradaya) => {
+    const row = pickTraditionProfileRow(data, traditionProfileLookupSlugs(sampradaya, true));
+    return { ekadashiMethod: row?.ekadashi_method, janmashtamiMethod: row?.janmashtami_method };
+  };
+}
+
+/**
+ * The approved days of the reference calendar. One place only: a reminder sends one date, and every stored city holds the
+ * same days again. Both the Smarta and the Vaishnava day are here; the job picks each person's with ownReading().
+ */
 export async function fetchReviewedObservancesForNotifications(
   supabase: SupabaseClient,
   allowedKinds: ReviewedObservanceKind[],
@@ -78,12 +99,14 @@ export async function fetchReviewedObservancesForNotifications(
   const PAGE_SIZE = 500;
   const data: any[] = [];
   for (let offset = 0; ; offset += PAGE_SIZE) {
-    let query = supabase
-      .from('observance_occurrences')
-      .select('*, observance_definitions(*)')
-      .neq('final_date_source', 'fallback')
-      // Fail closed: only published rows can produce notification candidates.
-      .eq('publication_status', 'published');
+    // Fail closed: whereReferenceCalendar keeps published rows only.
+    let query = whereReferenceCalendar(
+      supabase
+        .from('observance_occurrences')
+        .select('*, observance_definitions(*)')
+        .neq('final_date_source', 'fallback'),
+      'both',
+    );
     if (dateRange) {
       // `manual_date_override` is the effective date when present. Include it
       // explicitly so bounded cron reads do not miss reviewed override rows.
@@ -113,6 +136,7 @@ export async function fetchReviewedObservancesForNotifications(
     .map((row) => ({
       ...mapOccurrenceToFestival(row),
       slug: row.observance_definitions?.slug ?? null,
+      variant_key: row.variant_key ?? null,
       sourceEligible: true as const,
       reviewStatus: row.review_status,
       verificationStatus: row.verification_status,

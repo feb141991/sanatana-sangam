@@ -58,7 +58,9 @@ export function NotchNavbar({
         )}
         {...props}
       >
-        <div className="mx-auto flex h-16 w-full max-w-[90rem] items-center rounded-b-[2rem] border-x border-b border-[var(--card-border)] bg-[var(--surface-raised)]/95 px-4 shadow-[var(--shadow-soft)] backdrop-blur-xl md:px-6">
+        {/* No "/95" on this colour: Tailwind emits nothing for an opacity modifier on a var() colour, which
+            left the bar see-through. --surface-raised carries its own alpha. */}
+        <div className="mx-auto flex h-16 w-full max-w-[90rem] items-center rounded-b-[2rem] border-x border-b border-[var(--card-border)] bg-[var(--surface-raised)] px-4 shadow-[var(--shadow-soft)] backdrop-blur-xl md:px-6">
           <Link
             href="/"
             className="flex min-h-11 shrink-0 items-center gap-2 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)]"

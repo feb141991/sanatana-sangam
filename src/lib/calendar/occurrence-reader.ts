@@ -11,6 +11,8 @@ import {
   type GoldenFixtureDecision,
 } from './approved-fixture-governance';
 import { isBatchTrustworthy, type BatchRow } from './materialisation-batch';
+import { readAllRows } from './read-all-rows';
+import { isHinduObservance } from './rules';
 
 /**
  * One public occurrence contract shared by day, month, and upcoming.
@@ -32,6 +34,7 @@ export const CALENDAR_OCCURRENCE_SELECT = `
   audit_status,
   publication_status,
   calculated_by,
+  calculation_version,
   final_date_source,
   manual_date_override,
   source_provenance,
@@ -84,6 +87,8 @@ interface BatchLookupQuery extends PromiseLike<{
   error: { message: string } | null;
 }> {
   in(column: string, values: Array<string | number>): BatchLookupQuery;
+  order(column: string, options: { ascending: boolean }): BatchLookupQuery;
+  range(from: number, to: number): BatchLookupQuery;
 }
 
 export interface BatchLookupClient {
@@ -155,6 +160,13 @@ export type OccurrenceWithBatch = {
 } & FixtureGovernedOccurrence;
 
 const LEGACY_PROFILE = 'legacy-ujjain';
+
+const SAVED_WHOLE: BatchRow = { id: 'hindu-calendar', status: 'complete', expected_row_count: 1, produced_row_count: 1 };
+
+function slugOf(row: object): string {
+  const joined = (row as { observance_definitions?: unknown }).observance_definitions;
+  return ((Array.isArray(joined) ? joined[0] : joined) as { slug?: string } | null | undefined)?.slug ?? '';
+}
 
 export async function attachApprovedFixtureDecisions<T extends FixtureGovernedOccurrence>(
   rows: readonly T[],
@@ -270,10 +282,10 @@ export async function attachMaterialisationBatches<T extends OccurrenceWithBatch
     })), admin as unknown as FixtureApprovalLookupClient);
   }
 
-  // When every profile insert failed, only legacy rows remain visible. They
+  // When a profile's insert failed, only its legacy row is visible. Legacy rows
   // still identify which definition/year/location families to inspect for the
   // requested profile's persisted partial batches.
-  const identityRows = profileRows.length > 0 ? profileRows : rows;
+  const identityRows = requestedProfile ? rows : profileRows;
 
   const definitionIds = [...new Set(
     identityRows
@@ -303,22 +315,27 @@ export async function attachMaterialisationBatches<T extends OccurrenceWithBatch
   }
 
   const batchClient = admin ?? createAdminClient() as unknown as BatchLookupClient;
-  const { data, error } = await batchClient
-    .from('observance_materialisation_batches')
-    .select('id, status, expected_row_count, produced_row_count, definition_id, year, calendar_profile, spiritual_tradition, variant_key, computed_latitude, computed_longitude, computed_timezone')
-    .in('definition_id', definitionIds)
-    .in('year', years)
-    .in('calendar_profile', profiles);
-
-  if (error) {
-    throw new Error(`Materialisation batch lookup failed: ${error.message}`);
+  // Every page: there is one batch per definition, year, profile and place, which passes one
+  // request's 1000 rows, and a batch that was not read marks its date as incomplete.
+  let data: MaterialisationBatchLookupRow[];
+  try {
+    data = await readAllRows<MaterialisationBatchLookupRow>((from, to) => batchClient
+      .from('observance_materialisation_batches')
+      .select('id, status, expected_row_count, produced_row_count, definition_id, year, calendar_profile, spiritual_tradition, variant_key, computed_latitude, computed_longitude, computed_timezone')
+      .in('definition_id', definitionIds)
+      .in('year', years)
+      .in('calendar_profile', profiles)
+      .order('id', { ascending: true })
+      .range(from, to));
+  } catch (error) {
+    throw new Error(`Materialisation batch lookup failed: ${(error as { message?: string })?.message}`);
   }
 
   const batches = new Map<string, MaterialisationBatchLookupRow>();
   const batchFamilies = new Map<string, MaterialisationBatchLookupRow[]>();
   // Retired rows remain in the database as audit evidence but are no longer
   // expected members of the active profile family.
-  for (const row of (data ?? []).filter(batch => batch.status !== 'retired')) {
+  for (const row of data.filter(batch => batch.status !== 'retired')) {
     batches.set(row.id, row);
     const key = batchFamilyKey(row);
     if (!key) continue;
@@ -328,6 +345,10 @@ export async function attachMaterialisationBatches<T extends OccurrenceWithBatch
   }
 
   const rowsWithBatches = rows.map(row => {
+    // A Hindu year is saved in one statement (save-hindu-calendar.ts), so it is there whole or not at all.
+    if (isHinduObservance(slugOf(row))) {
+      return { ...row, batch: SAVED_WHOLE, batch_family_complete: true, requested_profile_family_incomplete: false };
+    }
     const ownBatch = row.batch_id ? batches.get(row.batch_id) ?? null : null;
     if (!row.calendar_profile || row.calendar_profile === LEGACY_PROFILE) {
       const hasRequestedLocation = typeof requestedLocation?.latitude === 'number'

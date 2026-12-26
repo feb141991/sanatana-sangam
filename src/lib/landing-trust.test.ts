@@ -178,7 +178,7 @@ describe('homepage consent', () => {
     for (const text of [
       'Your privacy choices',
       'Shoonaya uses necessary storage for sign-in and preferences. Analytics and advertising stay off unless you choose them.',
-      'Keep both off', 'Choose settings', 'Allow analytics &amp; ads', 'Save choices',
+      'Customize', 'Accept necessary', 'Accept all', 'Save choices', 'Learn more',
     ]) {
       expect(manager).toContain(text);
       expect(landing).toContain(text);

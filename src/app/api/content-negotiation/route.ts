@@ -7,7 +7,14 @@ import { findJournalEssay, getAllJournalEssays } from "@/config/journal";
 import { FESTIVAL_NAMES, getEssaySlugsForFestival } from "@/config/journal-site-links";
 import { calculatePanchang } from "@/lib/panchang";
 import { lunarMonthLabel } from "@/lib/calendar/lunar-month-label";
-import { formatCityCoordinates, resolveFestivalSeoCity } from "@/lib/seo/festival-city-facts";
+import {
+  formatCityCoordinates,
+  getFestivalCityFacts,
+  getUpcomingFestivals,
+  resolveFestivalSeoCity,
+  type FestivalCityFacts,
+} from "@/lib/seo/festival-city-facts";
+import { buildFestivalCityCopy } from "@/lib/seo/festival-city-copy";
 import { MAJOR_FESTIVAL_SLUGS_FOR_SEO, TOP_DIASPORA_CITIES } from "@/lib/seo/festival-seo-pages";
 import { getTraditionHubData } from "@/lib/seo/tradition-hub";
 import { SEED_PATHS } from "@/lib/pathshala-paths";
@@ -311,22 +318,62 @@ export async function GET(req: NextRequest) {
 
       const resolvedCity = resolveFestivalSeoCity(citySlug);
       if (resolvedCity) {
-        const panchang = calculatePanchang(new Date(), resolvedCity.lat, resolvedCity.lon, resolvedCity.tz);
+        // The same date and facts as the HTML city page, read the same way.
+        const pageUrl = `${BASE_URL}/festivals/${festivalSlug}/${citySlug.toLowerCase()}`;
+
+        let year = 0;
+        let facts: FestivalCityFacts | null = null;
+        try {
+          ({ year } = (await getUpcomingFestivals([festivalSlug]))[festivalSlug]);
+          facts = await getFestivalCityFacts(festivalSlug, citySlug, year);
+        } catch (error) {
+          // A failed read is not "no published date" (AGENTS.md section 18).
+          console.warn(`Published festival date unavailable for ${pageUrl}:`, error);
+        }
+        if (!facts) {
+          const unavailable = [
+            `# ${festivalName} in ${resolvedCity.name}, ${resolvedCity.country}`,
+            "",
+            "Shoonaya's published calendar could not be read just now. Try again shortly.",
+            "",
+            `Canonical URL: ${pageUrl}`,
+          ].join("\n");
+          return new NextResponse(unavailable, { status: 503, headers: { ...headers, "Cache-Control": "no-store" } });
+        }
+
+        const copy = buildFestivalCityCopy({
+          festivalName,
+          cityName: resolvedCity.name,
+          year,
+          festivalDate: facts.festivalDate,
+          timezone: resolvedCity.tz,
+        });
         const relatedEssays = getEssaySlugsForFestival(festivalSlug)
           .map((slug) => findJournalEssay(slug))
           .filter((essay): essay is NonNullable<typeof essay> => Boolean(essay));
 
         const md = [
-          `# ${festivalName} in ${resolvedCity.name}, ${resolvedCity.country}`,
+          `# ${festivalName} ${year} in ${resolvedCity.name}, ${resolvedCity.country}`,
           "",
-          `> Local astronomical horizon context for ${festivalName} in ${resolvedCity.name} (${resolvedCity.tz}). Festival civil dates follow Shoonaya's published Ujjain reference calendar when published; local civil-date derivation is never fabricated.`,
-          "",
-          `Canonical URL: ${BASE_URL}/festivals/${festivalSlug}/${citySlug.toLowerCase()}`,
+          // Without a date the HTML page shows today's sunrise, labelled "today". This copy gives no times:
+          // saved or quoted text would carry them away from that word.
+          ...(facts.festivalDate ? copy.overview : copy.overview.slice(0, 1)).flatMap((p) => [p, ""]),
+          `Canonical URL: ${pageUrl}`,
           `Coordinates: ${formatCityCoordinates(resolvedCity)} | Timezone: ${resolvedCity.tz}`,
           "",
-          "## Local Astronomical Horizon",
-          `- **Sunrise / Sunset**: ${panchang.sunrise} / ${panchang.sunset}`,
-          `- **Brahma Muhurta**: ${panchang.brahmaMuhurta}`,
+          ...(facts.festivalDate
+            ? [
+                `## ${resolvedCity.name} on the published date`,
+                `- **Reference date**: ${facts.festivalDate}`,
+                `- **${copy.sunriseLabel}**: ${facts.panchang.sunrise}`,
+                `- **${copy.sunsetLabel}**: ${facts.panchang.sunset}`,
+                `- **Tithi at local noon**: ${facts.panchang.paksha} ${facts.panchang.tithi}`,
+                `- **Nakshatra**: ${facts.panchang.nakshatra}`,
+                ...(facts.lunarMonth ? [`- **Masa**: ${facts.lunarMonth.text}`] : []),
+                `- ${facts.calculationLabel}`,
+                "",
+              ]
+            : []),
           `- **Daily Panchang**: ${BASE_URL}/panchang/${resolvedCity.id}`,
           ...(resolvedCity.nearbyAreas?.length
             ? [`- **Nearby Areas (~60 km radius)**: ${resolvedCity.nearbyAreas.join(", ")}`]

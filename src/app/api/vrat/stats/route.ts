@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { unstable_cache } from 'next/cache';
 import { createClient } from '@supabase/supabase-js';
 import { localSpiritualDate } from '@/lib/sacred-time';
+import { whereReferenceCalendar } from '@/lib/calendar/reference-calendar';
 import {
   createTimedFetch,
   DEFAULT_SUPABASE_HEALTH_TIMEOUT_MS,
@@ -39,11 +40,13 @@ async function queryVratStats(vratId: string, today: string) {
       .select('*', { count: 'exact', head: true })
       .eq('type', recType)
       .eq('date', today),
-    supabase
-      .from('observance_occurrences')
-      .select('date, observance_definitions!inner(slug)')
-      .eq('observance_definitions.slug', vratId)
-      .gte('date', today)
+    whereReferenceCalendar(
+      supabase
+        .from('observance_occurrences')
+        .select('date, observance_definitions!inner(slug)')
+        .eq('observance_definitions.slug', vratId)
+        .gte('date', today),
+    )
       .order('date', { ascending: true })
       .limit(1)
       .maybeSingle(),
@@ -64,7 +67,7 @@ async function queryVratStats(vratId: string, today: string) {
 
 const getCachedVratStats = unstable_cache(
   async (vratId: string, today: string) => queryVratStats(vratId, today),
-  ['vrat-stats-v1'],
+  ['vrat-stats-v2-reference-calendar'],
   { revalidate: 300 },
 );
 

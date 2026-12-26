@@ -1,12 +1,15 @@
 import { createElement, type ReactElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
+import postcss from 'postcss';
+import tailwindcss from 'tailwindcss';
 import { describe, expect, it, vi } from 'vitest';
 import FestivalsPage, { generateMetadata as festivalsMetadata } from '@/app/(marketing)/festivals/page';
-import FestivalHubPage from '@/app/(marketing)/festivals/[slug]/page';
+import FestivalHubPage, { generateMetadata as hubMetadata } from '@/app/(marketing)/festivals/[slug]/page';
 import FestivalCityPage from '@/app/(marketing)/festivals/[slug]/[city]/page';
 import KumbhPage from '@/app/(marketing)/kumbh-2027/page';
 import { NotchNavbar } from '@/components/ui/notch-navbar';
 import { TOP_DIASPORA_CITIES } from '@/lib/seo/festival-seo-pages';
+import tailwindConfig from '../../../tailwind.config';
 
 vi.mock('next/navigation', () => ({ usePathname: () => '/festivals', notFound: () => { throw new Error('not found'); } }));
 vi.mock('@/lib/seo/festival-city-facts', async (load) => {
@@ -86,6 +89,33 @@ describe('/festivals counts the cities it serves', () => {
         .map((match) => Number(match[1]));
       expect(counts.length).toBeGreaterThan(0);
       expect([...new Set(counts)]).toEqual([TOP_DIASPORA_CITIES.length]);
+    }
+  });
+});
+
+describe('the fixed navigation bar', () => {
+  // The menu is the same on light and dark pages, so it needs its own surface. A class in the
+  // markup is not enough: Tailwind silently emits nothing for some forms, so compile it.
+  it('has a background of its own in the built stylesheet', async () => {
+    const bar = navMarkup.match(/<header [^>]*><div class="([^"]*)"/)![1];
+    const { css } = await postcss([tailwindcss({ ...tailwindConfig, content: [{ raw: bar, extension: 'html' }] })])
+      .process('@tailwind utilities;', { from: undefined });
+
+    expect(css).toContain('background-color');
+  });
+});
+
+describe('the festival pages promise only what a city page shows', () => {
+  // A city page gives sunrise, sunset, tithi, nakshatra and lunar month. No muhurta or puja window.
+  it.each([
+    ['/festivals', () => FestivalsPage(), () => festivalsMetadata()],
+    ['/festivals/diwali', () => FestivalHubPage(params({ slug: 'diwali' })), () => hubMetadata(params({ slug: 'diwali' }))],
+  ])('%s', async (_path, page, metadata) => {
+    const visible = (await render(page())).replace(/<!--.*?-->/g, '').replace(/<[^>]+>/g, ' ');
+    const { title, description, openGraph } = await metadata();
+
+    for (const text of [visible, title, description, openGraph?.title, openGraph?.description]) {
+      expect(String(text)).not.toMatch(/muh[uo]rt|(puja|pooja) (window|timing)/i);
     }
   });
 });

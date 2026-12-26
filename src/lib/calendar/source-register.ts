@@ -125,7 +125,7 @@ const SECTIONS: Array<[Backing, string, string]> = [
   ['searched_none', 'Searched for and not found in the books', 'Kept by custom. Someone looked; the note says where.'],
   ['nothing_recorded', 'Nothing recorded', 'No book page, no printed calendar and no source on the card. Nobody has recorded a search either.'],
   ['page_not_read', 'A text is named but no page read gives the day', 'The rule says so itself.'],
-  ['series_day', 'A day within a longer observance, with no date rule of its own', 'Navratri and Pitru Paksha days. The sources are those credited on their text, not a check of the date.'],
+  ['series_day', 'A day within a longer observance, with no date rule of its own', 'Navratri days. The sources are those credited on their text, not a check of the date.'],
   ['card_only', 'Only the card has a source', 'A text is credited for what the day is. No page is recorded for which date it falls on.'],
   ['printed_calendar', 'Date taken from a printed calendar', 'An almanac or the SGPC calendar prints the date. No day rule from a book is recorded.'],
   ['book_rule_no_page', 'The day follows a book rule, page not noted', 'The calendar works the day out by a rule taken from the books; the rule does not record the page.'],

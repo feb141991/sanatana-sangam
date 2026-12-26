@@ -32,9 +32,10 @@ describe('what stands behind each observance', () => {
     }
   });
 
-  it('lists the series days that have no rule, such as Dussehra and the Pitru Paksha days', () => {
+  it('lists the series days that have no rule, such as Dussehra, and not the Pitru Paksha days, which have one', () => {
     expect(backingOf('dussehra')).toBe('series_day');
-    expect(backingOf('pitru-paksha-day-1')).toBe('series_day');
+    expect(backingOf('pratipada-shraddha')).toBe('book_page');
+    expect(backingOf('pitru-paksha-day-1')).toBeUndefined();
   });
 
   it('does not claim a page where the rule says none was read', () => {

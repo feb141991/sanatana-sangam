@@ -1,45 +1,19 @@
 /**
- * Location-aware occurrence reads with lazy materialize-on-miss.
+ * Home's calendar rows for a person's own place, and the writer that fills a place the first time someone needs it.
  *
- * Festival civil dates depend on WHERE they're computed (sunrise/moonrise
- * timing), not just which calendar_profile names the month/day convention.
- * `observance_occurrences` can now hold distinct rows per (definition, year,
- * calendar_profile, variant_key, location) since the location-identity
- * migration -- but nothing populates a new (profile, location) combination
- * except a real request for it. This is that populating path: check for an
- * existing materialized year for the caller's exact (profile, location)
- * bucket; if a whole year was never computed for that combination, compute
- * it live (Phase A's `calculateObservancesForYear` already supports an
- * explicit location) and upsert it before returning.
- *
- * Deliberately NOT calling `commitOccurrencesWithBatches` directly for this
- * write -- that function's additional retirement/update/stamp machinery is
- * tuned for the nightly cron's full-set rewrite (reconciling against rows
- * that already existed under a DIFFERENT prior run), which does not apply to
- * a brand-new bucket's first-ever, insert-only compute. This keeps this
- * file's own documented property: a simpler, additive writer scoped to
- * exactly the rows a live request needs. It DOES reuse the same low-level
- * primitives (openBatch/closeBatch) and the same canonical identity/
- * provenance helpers, so there is exactly one "open every expected identity
- * before any write" contract, not two.
- *
- * MATERIALIZATION COMPLETENESS -- fixed after review, twice
- * ----------------------------------------------------------
- * The original existence-check here returned early the moment ANY occurrence
- * row existed for a (year, profile, location) combo. That was replaced with
- * "at least one complete batch, none failed" -- also insufficient, because a
- * batch row that was simply never opened produces nothing to inspect; it is
- * indistinguishable from "nothing was ever expected here". The actual fix
- * (isYearMaterialized, below) checks against a materialisation MANIFEST
- * (observance_materialisation_manifests) recording the expected identity
- * count and a content hash at write time -- a fact the batch ledger alone
- * cannot provide, because it only ever records what a row happened to claim,
- * not what a run was supposed to produce.
+ * Festival dates depend on where they are worked out (sunrise, moonrise), so each place has its own rows. Hindu dates
+ * are saved by save-hindu-calendar.ts, a whole year in one statement. The other traditions' dates are saved here with a
+ * manifest and batches (materialisation-batch.ts): isYearMaterialized compares what a run said it would write with what
+ * it finished, because rows alone cannot show that one is missing.
  */
 import { after } from 'next/server';
 import { calculateObservancesForYear, RULE_ENGINE_VERSION } from './engine';
+import { sgpcProofToAdd } from './regional-calendar-provenance';
 import { CALENDAR_OCCURRENCE_SELECT } from './occurrence-reader';
-import { ruleQualifierToEvaluatorVariant } from './variant-qualifier';
+import { hinduCalendarVersion } from './hindu-calendar';
+import { isVaishnavaReading } from './own-reading';
+import { isHinduObservance } from './rules';
+import { isHinduCalendarSaved, saveHinduCalendar } from './save-hindu-calendar';
 import {
   openBatch,
   buildSeriesInstanceKey,
@@ -50,20 +24,10 @@ import {
   type MaterialisationIdentity,
 } from './materialisation-batch';
 import type { LocationInput } from '@sangam/panchang-engine';
+import { DEFAULT_CALENDAR_RESPONSE_LOCATION, whereCalculationPlace } from './response-location';
 
-// trg_sync_occurrence_to_festival (DB trigger, see
-// sync_occurrence_to_festival()) mirrors every row written under this one
-// calendar_profile into a legacy `festivals` table that predates sampradaya
-// variants: it is unique on (name, year) with no variant column at all.
-// Writing two variant rows whose observance_definitions.display_name is
-// identical (e.g. Krishna Janmashtami's Smarta and Gaudiya/ISKCON
-// definitions both display as plain "Krishna Janmashtami") violates that
-// constraint and rolls back the ENTIRE multi-row upsert -- including every
-// unrelated slug in the same batch. Confirmed 2026-09-04 while backfilling
-// this exact profile/location bucket after the corrected_2026_festival_
-// migration cleanup; see docs/PRD or the calendar governance notes for the
-// incident this hardening comes from.
-const FESTIVAL_MIRROR_CALENDAR_PROFILE = 'legacy-ujjain';
+// The profile of the reference calendar.
+const REFERENCE_PROFILE = 'legacy-ujjain';
 
 export interface OccurrenceDefinitionJoin {
   slug: string;
@@ -88,6 +52,8 @@ export interface ResolvedOccurrenceRow extends Record<string, unknown> {
   final_date_source?: string | null;
   calendar_profile?: string | null;
   series_instance_key?: string | null;
+  variant_key?: string | null;
+  calculation_version?: string | null;
   observance_definitions: OccurrenceDefinitionJoin;
 }
 
@@ -114,9 +80,20 @@ function occurrenceTrustScore(row: ResolvedOccurrenceRow, exactProfile: string):
   if (row.final_date_source === 'manual_override') score += 7;
   if (row.final_date_source === 'calculation_engine_reviewed') score += 6;
   if (row.calendar_profile === exactProfile) score += 2;
-  if (row.calendar_profile === FESTIVAL_MIRROR_CALENDAR_PROFILE) score += 1;
+  if (row.calendar_profile === REFERENCE_PROFILE) score += 1;
   if (row.final_date_source === 'legacy_seed') score -= 3;
   return score;
+}
+
+// Two places or calendar methods can put one occurrence a day or two apart. Recurring observances repeat no sooner than
+// a week, so rows further apart than this are separate occurrences.
+const SAME_OCCURRENCE_DAYS = 2;
+
+// Eight for the rail, and room for the other tradition's day of an Ekadashi or two, which the person does not see.
+const HOME_ROWS = 10;
+
+function daysBetween(from: string, to: string): number {
+  return Math.round((Date.parse(`${to}T00:00:00Z`) - Date.parse(`${from}T00:00:00Z`)) / 86_400_000);
 }
 
 function presentationMergeKey(row: ResolvedOccurrenceRow): string {
@@ -140,93 +117,35 @@ function mergeOccurrenceRows({
   canonicalRows: ResolvedOccurrenceRow[];
   exactProfile: string;
 }): ResolvedOccurrenceRow[] {
-  const merged = new Map<string, ResolvedOccurrenceRow>();
-
+  const byKey = new Map<string, ResolvedOccurrenceRow[]>();
   for (const row of [...exactRows, ...canonicalRows]) {
     const key = presentationMergeKey(row);
-    const existing = merged.get(key);
-    if (!existing) {
-      merged.set(key, row);
-      continue;
-    }
-
-    const rowScore = occurrenceTrustScore(row, exactProfile);
-    const existingScore = occurrenceTrustScore(existing, exactProfile);
-    if (
-      rowScore > existingScore ||
-      (rowScore === existingScore && row.date.localeCompare(existing.date) < 0)
-    ) {
-      merged.set(key, row);
-    }
+    byKey.set(key, [...(byKey.get(key) ?? []), row]);
   }
 
-  return [...merged.values()]
+  const shown = [...byKey.values()].flatMap((rows) => {
+    // Trust only decides between readings of the next occurrence. A later month's row, however well reviewed,
+    // must not replace the date the viewer's own place has today.
+    const first = rows.reduce((earliest, row) => (row.date.localeCompare(earliest.date) < 0 ? row : earliest));
+    const inReach = rows.filter((row) => daysBetween(first.date, row.date) <= SAME_OCCURRENCE_DAYS);
+    // One generator dates Hindu days for every place, so the viewer's own place has the right one. The reference
+    // calendar fills in only what that place does not hold.
+    const own = isHinduObservance(first.observance_definitions?.slug ?? '') ? inReach.filter((row) => exactRows.includes(row)) : [];
+    const nextOccurrence = own.length > 0 ? own : inReach;
+    const best = nextOccurrence.reduce((best, row) => {
+      const rowScore = occurrenceTrustScore(row, exactProfile);
+      const bestScore = occurrenceTrustScore(best, exactProfile);
+      return rowScore > bestScore || (rowScore === bestScore && row.date.localeCompare(best.date) < 0) ? row : best;
+    });
+    // The Smarta and the Vaishnava day of one source stay together: the formatter shows each person theirs.
+    const other = nextOccurrence.find((row) =>
+      exactRows.includes(row) === exactRows.includes(best) && isVaishnavaReading(row) !== isVaishnavaReading(best));
+    return other ? [best, other] : [best];
+  });
+
+  return shown
     .sort((a, b) => a.date.localeCompare(b.date))
-    .slice(0, 8);
-}
-
-export interface FestivalMirrorDefinitionMeta {
-  displayName: string;
-  kind: string | null;
-}
-
-// See FESTIVAL_MIRROR_CALENDAR_PROFILE above. `festivals` is unique on
-// (name, year) with no variant_key column at all -- so this collision is NOT
-// limited to two different observance_definitions rows sharing a
-// display_name (Krishna Janmashtami is in fact a SINGLE definition; it just
-// produces two variant_key occurrence rows -- smarta_nishita, gaudiya_iskcon
-// -- for the same year). Every row the trigger's INSERT ... ON CONFLICT (id)
-// runs against is keyed by the occurrence's own row id, so two occurrence
-// rows sharing a (display_name, year) ALWAYS collide on `festivals`
-// regardless of whether they also share definition_id.
-//
-// For engine-generated `kind = 'vrat'` rows, the trigger deletes rather than
-// inserts only when final_date_source is `calculation_engine` or
-// `calculation_engine_reviewed` (the values this path writes). A recurring
-// vrat (the generic 'ekadashi' rule, ~24 dates/year, one definition/display_
-// name) must NOT be collapsed here: those generated rows never reach the
-// constraint this function exists to protect, and collapsing them would
-// silently destroy 23 of 24 real occurrences for the year. So this only ever collapses
-// non-vrat definitions -- confirmed by direct rules.json audit (2026-09-04)
-// that Krishna Janmashtami is currently the only kind != 'vrat' festival
-// with more than one materialized sampradaya variant.
-//
-// Within an actual collision, keep a single row: prefer the Smarta/default
-// variant per this project's own governance rule (unspecified sampradaya ->
-// Smarta), else the generic/no-variant row, else whichever sorts first --
-// deterministic, not silently arbitrary.
-function collapseFestivalMirrorNameCollisions(
-  rows: MaterializedOccurrenceRow[],
-  definitionMetaById: Map<string, FestivalMirrorDefinitionMeta>,
-): MaterializedOccurrenceRow[] {
-  const groups = new Map<string, MaterializedOccurrenceRow[]>();
-  for (const row of rows) {
-    const meta = definitionMetaById.get(row.definition_id);
-    if (meta?.kind === 'vrat') {
-      // Never reaches the festivals INSERT branch -- not this function's concern.
-      groups.set(`__no_collapse__${row.definition_id}|${row.year}|${row.date}|${row.variant_key}`, [row]);
-      continue;
-    }
-    const name = meta?.displayName ?? row.definition_id;
-    const key = `${name}|${row.year}`;
-    const group = groups.get(key);
-    if (group) group.push(row);
-    else groups.set(key, [row]);
-  }
-
-  const kept: MaterializedOccurrenceRow[] = [];
-  for (const group of groups.values()) {
-    if (group.length <= 1) {
-      kept.push(...group);
-      continue;
-    }
-    const preferred =
-      group.find((r) => r.spiritual_tradition === 'smarta') ??
-      group.find((r) => r.spiritual_tradition === null) ??
-      [...group].sort((a, b) => a.variant_key.localeCompare(b.variant_key))[0];
-    kept.push(preferred);
-  }
-  return kept;
+    .slice(0, HOME_ROWS);
 }
 
 /**
@@ -259,8 +178,8 @@ function identitiesForRows(
 }
 
 /**
- * Whether a (year, calendarProfile, location) combination is FULLY
- * materialized -- every identity it was expected to produce has a
+ * Whether the dates of every tradition but the Hindu one are FULLY
+ * materialized for a (year, calendarProfile, location) -- every identity it was expected to produce has a
  * `'complete'` batch, verified against a manifest recorded at write time,
  * not inferred from whichever batch rows happen to exist.
  *
@@ -333,20 +252,63 @@ export async function isYearMaterialized({
 }
 
 /**
- * Ensures a year has been materialized for a specific (calendar_profile,
- * location) combination. No-op if `isYearMaterialized` already says yes;
- * otherwise computes, opens every expected identity's batch BEFORE writing
- * any occurrence row (mirroring commitOccurrencesWithBatches's own reviewed
- * discipline -- no identity may reach "rows written" without first reaching
- * "batch opened"), writes, closes each batch by its actual outcome, and
- * upserts the manifest recording what this run expected.
- *
- * Exported (not just called internally) so the cron's "extend in-use
- * combinations into the new year" and "seed active profile/location
- * combinations" passes can reuse the exact same write path instead of a
- * second, parallel one -- see the cron route.
+ * The reference calendar belongs to the daily writer. This writer names readings differently, so beside
+ * that writer's rows it would add a second date and overwrite who settled the first. It fills a year of
+ * the reference calendar only when nothing at all is stored for it.
  */
-export async function ensureYearMaterialized({
+async function isKeptByTheDailyWriter({
+  supabase,
+  year,
+  calendarProfile,
+  location,
+}: {
+  supabase: any;
+  year: number;
+  calendarProfile: string;
+  location: LocationInput;
+}): Promise<boolean> {
+  const reference = DEFAULT_CALENDAR_RESPONSE_LOCATION;
+  if (calendarProfile !== 'legacy-ujjain' || location.lat !== reference.latitude
+    || location.lon !== reference.longitude || location.tz !== reference.timezone) return false;
+  const { data, error } = await whereCalculationPlace(
+    supabase.from('observance_occurrences').select('id').eq('year', year).eq('calendar_profile', calendarProfile),
+    null,
+  ).limit(1);
+  if (error) throw error;
+  return (data?.length ?? 0) > 0;
+}
+
+/**
+ * Makes sure a year is stored for a calendar profile and a place, writing only what is missing or out of date. The
+ * daily job calls it for the places people have saved, and Home for a place it has no dates for.
+ */
+export async function ensureYearMaterialized(args: {
+  supabase: any;
+  year: number;
+  calendarProfile: string;
+  location: LocationInput;
+}): Promise<void> {
+  // The others first: they are left alone at the reference place once anything is stored there.
+  await ensureOtherTraditions(args);
+  const { location: place, ...rest } = args;
+  if (!await isHinduCalendarSaved({ ...rest, place })) await saveHinduCalendar({ ...rest, place });
+}
+
+/** Whether ensureYearMaterialized would have nothing to do. A few small reads. */
+async function isYearStored(args: Parameters<typeof ensureYearMaterialized>[0]): Promise<boolean> {
+  const { location: place, ...rest } = args;
+  const [others, hindu] = await Promise.all([
+    isYearMaterialized(args).then(async done => done || isKeptByTheDailyWriter(args)),
+    isHinduCalendarSaved({ ...rest, place }),
+  ]);
+  return others && hindu;
+}
+
+/**
+ * The dates of every tradition but the Hindu one. Opens each name's batch before writing any row, so a run that dies
+ * half way leaves a gap that shows, and records in the manifest what it expected to write.
+ */
+async function ensureOtherTraditions({
   supabase,
   year,
   calendarProfile,
@@ -358,98 +320,41 @@ export async function ensureYearMaterialized({
   location: LocationInput;
 }): Promise<void> {
   if (await isYearMaterialized({ supabase, year, calendarProfile, location })) return;
+  if (await isKeptByTheDailyWriter({ supabase, year, calendarProfile, location })) return;
 
   const { data: definitions, error: defsError } = await supabase
     .from('observance_definitions')
-    .select('id, slug, display_name, kind')
+    .select('id, slug')
     .eq('active', true);
   if (defsError) throw defsError;
 
   const definitionIdBySlug = new Map<string, string>();
-  const definitionMetaById = new Map<string, FestivalMirrorDefinitionMeta>();
   const slugByDefinitionId = new Map<string, string>();
   for (const def of definitions ?? []) {
     definitionIdBySlug.set(def.slug, def.id);
-    definitionMetaById.set(def.id, { displayName: def.display_name, kind: def.kind ?? null });
     slugByDefinitionId.set(def.id, def.slug);
   }
 
-  const isFestivalMirrorProfile = calendarProfile === FESTIVAL_MIRROR_CALENDAR_PROFILE;
+  const calculated = calculateObservancesForYear(year, location).filter(occ => !isHinduObservance(occ.slug));
 
-  // spiritual_tradition carries a FK into tradition_profiles.slug. A rule's
-  // own variant_key is sometimes in rules.json's qualifier vocabulary
-  // ('smarta_nishita') rather than a tradition_profiles slug ('smarta') --
-  // fetched once per call (small table) so buildRow can validate instead of
-  // writing a value that fails the FK and rolls back the whole batch.
-  const { data: traditionProfiles, error: traditionError } = await supabase
-    .from('tradition_profiles')
-    .select('slug');
-  if (traditionError) throw traditionError;
-  const validTraditionSlugs = new Set((traditionProfiles ?? []).map((t: { slug: string }) => t.slug));
-
-  const calculated = calculateObservancesForYear(year, location);
-
-  // Dedupe by the exact identity index columns before upserting -- Postgres
-  // rejects an upsert batch that names the same conflict-target row twice
-  // ("ON CONFLICT DO UPDATE command cannot affect row a second time").
-  // Multiple CalculatedOccurrence entries can legitimately collapse to the
-  // same identity (e.g. two same-slug rule variants that happen to resolve
-  // to the same date in a given year), so this is a real, expected case,
-  // not just defensive padding -- last-wins is fine since they're
-  // identical in every column that matters to the identity key.
+  // One row per stored identity: Postgres refuses a statement that names the same row twice.
   const rowsByKey = new Map<string, MaterializedOccurrenceRow>();
-  // 'standard' is EVALUATOR_RULES' generic variantId for every single-
-  // variant rule (diwali, karva-chauth, etc. -- there's no real sampradaya
-  // split to record for these), so it's excluded here the same way
-  // 'legacy-default' already is, rather than writing a nonsense literal
-  // 'standard' into spiritual_tradition.
-  const GENERIC_VARIANT_KEYS = new Set(['legacy-default', 'standard']);
-
-  // occ.ruleKey's variant suffix is already normalized to rules.json's own
-  // qualifier convention by calculateObservancesForYear (see engine.ts's
-  // evaluatorVariantToRuleQualifier use). That vocabulary ('smarta_nishita',
-  // 'gaudiya_iskcon') doesn't always coincide with a tradition_profiles slug
-  // ('smarta', 'gaudiya_iskcon', ...) -- 'gaudiya_iskcon' happens to match
-  // directly, 'smarta_nishita' doesn't. Try the value as-is first (covers
-  // every rule where it already matches), then variant-qualifier.ts's own
-  // crosswalk to the evaluator vocabulary ('smarta'), and only null out if
-  // neither resolves to a real row -- writing an unresolvable value here
-  // fails the FK and rolls back every other row in the same upsert batch.
-  function resolveSpiritualTradition(slug: string, variantKey: string): string | null {
-    if (GENERIC_VARIANT_KEYS.has(variantKey)) return null;
-    if (validTraditionSlugs.has(variantKey)) return variantKey;
-    const evaluatorForm = ruleQualifierToEvaluatorVariant(slug, variantKey);
-    if (evaluatorForm && validTraditionSlugs.has(evaluatorForm)) return evaluatorForm;
-    return null;
-  }
-
   function buildRow(occ: (typeof calculated)[number]) {
     const definitionId = definitionIdBySlug.get(occ.slug);
     if (!definitionId) return null;
     const variantKey = occ.ruleKey.includes('::') ? occ.ruleKey.split('::')[1] : 'legacy-default';
-    const spiritualTradition = resolveSpiritualTradition(occ.slug, variantKey);
     return {
       definition_id: definitionId,
       year,
       date: occ.date,
       occurrence_date: occ.date,
       calendar_profile: calendarProfile,
-      spiritual_tradition: spiritualTradition,
+      spiritual_tradition: null,
       variant_key: variantKey,
       computed_latitude: location.lat,
       computed_longitude: location.lon,
       computed_timezone: location.tz,
       calculated_by: 'lazy_materialize_on_read',
-      // Without this, the column defaults to 'legacy_seed' (confirmed via
-      // schema read, 2026-09-04) -- NOT one of the two values
-      // sync_occurrence_to_festival() checks for its kind:'vrat' exemption,
-      // so a lazily-materialized recurring vrat's second date in a year
-      // would hit the exact same festivals(name,year) collision this file's
-      // hardening exists to prevent. materialize.ts's cron path already
-      // sets this for the same reason; matching it here makes the DB
-      // trigger's own real exemption apply, rather than relying only on
-      // this file's separate kind:'vrat' skip in
-      // collapseFestivalMirrorNameCollisions as the sole protection.
       final_date_source: 'calculation_engine',
       series_instance_key: buildSeriesInstanceKey({
         slug: occ.slug,
@@ -468,11 +373,7 @@ export async function ensureYearMaterialized({
     const key = `${row.definition_id}|${row.year}|${row.calendar_profile}|${row.occurrence_date}|${row.variant_key}|${row.computed_latitude}|${row.computed_longitude}|${row.computed_timezone}`;
     rowsByKey.set(key, row);
   }
-  let rows = Array.from(rowsByKey.values());
-
-  if (isFestivalMirrorProfile) {
-    rows = collapseFestivalMirrorNameCollisions(rows, definitionMetaById);
-  }
+  const rows = Array.from(rowsByKey.values());
 
   if (rows.length === 0) return;
 
@@ -561,6 +462,14 @@ export async function ensureYearMaterialized({
       const status = await closeBatch(supabase, batchId, produced, expected);
       if (status !== 'complete') manifestFinalStatus = 'partial';
     }
+
+    // A failure here leaves the manifest 'partial', so the next read materialises again.
+    try {
+      await addMissingSgpcProof(supabase, rows, slugByDefinitionId);
+    } catch (proofError) {
+      console.error('[resolve-occurrences] SGPC proof write failed', proofError);
+      manifestFinalStatus = 'partial';
+    }
   } catch (err) {
     for (const [, batchId] of batchIdByIdentityKey) {
       await closeBatch(supabase, batchId, 0, rows.length, String(err)).catch(() => {});
@@ -587,6 +496,50 @@ export async function ensureYearMaterialized({
     .eq('computed_timezone', location.tz);
 }
 
+function holdsAnOlderHinduCalendar(rows: ResolvedOccurrenceRow[]): boolean {
+  const hindu = rows.filter(row => isHinduObservance(row.observance_definitions?.slug));
+  return hindu.length > 0 && !hindu.some(row => row.calculation_version === hinduCalendarVersion());
+}
+
+/**
+ * The upsert above sends no source_provenance, because it would overwrite what a stored row already carries. A Sikh row
+ * saved that way is hidden by the SGPC check on every read, so the proof is added afterwards: only to a row that has
+ * none, and never to a locked or manually overridden one.
+ */
+async function addMissingSgpcProof(
+  supabase: any,
+  rows: MaterializedOccurrenceRow[],
+  slugByDefinitionId: Map<string, string>,
+): Promise<void> {
+  const slugOf = (definitionId: string) => slugByDefinitionId.get(definitionId) ?? '';
+  const printed = rows.filter(row => sgpcProofToAdd(slugOf(row.definition_id), row.date, null));
+  if (printed.length === 0) return;
+
+  // Every row of one run shares the year, profile and location.
+  const [first] = printed;
+  const { data, error } = await supabase
+    .from('observance_occurrences')
+    .select('id, definition_id, date, source_provenance, manual_date_override, locked_for_regeneration')
+    .in('definition_id', [...new Set(printed.map(row => row.definition_id))])
+    .eq('year', first.year)
+    .eq('calendar_profile', first.calendar_profile)
+    .eq('computed_latitude', first.computed_latitude)
+    .eq('computed_longitude', first.computed_longitude)
+    .eq('computed_timezone', first.computed_timezone);
+  if (error) throw error;
+
+  for (const stored of data ?? []) {
+    if (stored.locked_for_regeneration || stored.manual_date_override) continue;
+    const sourceProvenance = sgpcProofToAdd(slugOf(stored.definition_id), stored.date, stored.source_provenance);
+    if (!sourceProvenance) continue;
+    const { error: updateError } = await supabase
+      .from('observance_occurrences')
+      .update({ source_provenance: sourceProvenance })
+      .eq('id', stored.id);
+    if (updateError) throw updateError;
+  }
+}
+
 /**
  * Home's read path calls this on every request. It must never block on a
  * DB write or an annual astronomy calculation (see the Home/Mandali
@@ -597,6 +550,9 @@ export async function ensureYearMaterialized({
  * with whether materialization is known to be pending for the requested
  * years -- callers (home-summary) use this to report an honest
  * `calendarStatus` instead of treating "no rows yet" as "nothing to show".
+ *
+ * The rows hold both the Smarta and the Vaishnava day, and run up to three days past `toDate`: callers pass them
+ * through ownReading() and keep to their own window.
  */
 export async function getOrMaterializeOccurrences({
   supabase,
@@ -618,12 +574,14 @@ export async function getOrMaterializeOccurrences({
   const fromYear = Number(fromDate.slice(0, 4));
   const toYear = Number(toDate.slice(0, 4));
   const years = fromYear === toYear ? [fromYear] : [fromYear, toYear];
+  // A Vaishnava day falls just after the Smarta one: read past the window, or its last day looks like everybody's.
+  const readTo = new Date(Date.parse(toDate) + 3 * 86_400_000).toISOString().slice(0, 10);
 
   let exactQuery = supabase
     .from('observance_occurrences')
     .select(CALENDAR_OCCURRENCE_SELECT)
     .gte('date', fromDate)
-    .lte('date', toDate)
+    .lte('date', readTo)
     .eq('observance_definitions.active', true)
     .in('observance_definitions.tradition', [tradition, 'all'])
     .eq('publication_status', 'published')
@@ -636,23 +594,25 @@ export async function getOrMaterializeOccurrences({
     .from('observance_occurrences')
     .select(CALENDAR_OCCURRENCE_SELECT)
     .gte('date', fromDate)
-    .lte('date', toDate)
+    .lte('date', readTo)
     .eq('observance_definitions.active', true)
     .in('observance_definitions.tradition', [tradition, 'all'])
     .eq('publication_status', 'published')
-    .eq('calendar_profile', FESTIVAL_MIRROR_CALENDAR_PROFILE);
+    .eq('calendar_profile', REFERENCE_PROFILE);
 
   if (calendarScope === 'major_only') {
     exactQuery = exactQuery.in('observance_definitions.kind', ['major', 'vrat']);
     canonicalQuery = canonicalQuery.in('observance_definitions.kind', ['major', 'vrat']);
   }
+  // Every stored place has its own legacy-ujjain rows: without this the eight canonical rows were other cities' dates.
+  canonicalQuery = whereCalculationPlace(canonicalQuery, null);
 
   const [
     { data: exactData, error: exactError },
     { data: canonicalData, error: canonicalError },
   ] = await Promise.all([
-    exactQuery.order('date', { ascending: true }).limit(8),
-    canonicalQuery.order('date', { ascending: true }).limit(8),
+    exactQuery.order('date', { ascending: true }).limit(HOME_ROWS),
+    canonicalQuery.order('date', { ascending: true }).limit(HOME_ROWS),
   ]);
   if (exactError) throw exactError;
   if (canonicalError) throw canonicalError;
@@ -662,29 +622,18 @@ export async function getOrMaterializeOccurrences({
   const rows = mergeOccurrenceRows({ exactRows, canonicalRows, exactProfile: calendarProfile });
 
   let materializationPending = false;
-  if (exactRows.length === 0) {
-    // Nothing found for this (profile, location) combination in the window
-    // -- check whether that's because a requested year genuinely is not yet
-    // materialized (report pending, kick off background work) or because the
-    // window is just sparse for an otherwise-complete year (report ready,
-    // don't recompute for nothing).
+  // Nothing found for this place: a year may never have been saved for it, or the window may simply be empty. Or the
+  // place holds Hindu dates worked out by older rules: they are shown now, and the new ones next time.
+  if (exactRows.length === 0 || holdsAnOlderHinduCalendar(exactRows)) {
     for (const year of years) {
-      const materialized = await isYearMaterialized({ supabase, year, calendarProfile, location });
-      if (!materialized) {
-        materializationPending = true;
-        // Scheduled via next/server's after(), not a bare unawaited promise:
-        // after() keeps this work alive for the route's configured duration
-        // even once the response has been sent, which a plain `void` promise
-        // is not guaranteed to on Vercel. This raises the odds of completion;
-        // it is NOT durable job infrastructure by itself -- the manifest +
-        // batch ledger + cron retry (see the cron route) are what make an
-        // interrupted attempt eventually get retried, not this call alone.
-        after(() =>
-          ensureYearMaterialized({ supabase, year, calendarProfile, location }).catch((err) => {
-            console.error(`[resolve-occurrences] background materialize failed for year ${year}, profile ${calendarProfile}:`, err);
-          }),
-        );
-      }
+      const args = { supabase, year, calendarProfile, location };
+      if (await isYearStored(args)) continue;
+      materializationPending = true;
+      // after() keeps this alive once the response is sent, which a bare promise is not on Vercel. An attempt that is
+      // cut short is made again by the next visit or the daily job.
+      after(() => ensureYearMaterialized(args).catch((err) => {
+        console.error(`[resolve-occurrences] background materialize failed for year ${year}, profile ${calendarProfile}:`, err);
+      }));
     }
   }
 

@@ -6,6 +6,7 @@ import {
   type ObservanceProfile,
 } from '@/lib/observance-scheduler';
 import {
+  fetchReadingMethods,
   fetchReviewedObservancesForNotifications,
   type ReviewedObservanceKind,
 } from '@/lib/observance-notification-source';
@@ -203,6 +204,7 @@ export async function GET(request: Request) {
       incompleteSeriesIds,
       now,
       categoryFilter: categoryParam,
+      methodsOf: await fetchReadingMethods(supabase),
     });
 
     if (isPreview) {

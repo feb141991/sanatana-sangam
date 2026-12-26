@@ -36,10 +36,10 @@ import { API, MAP, MANDIR } from '@/lib/config';
 import { getTraditionMeta } from '@/lib/tradition-config';
 import { createClient } from '@/lib/supabase';
 import {
-  mapOccurrenceToFestival,
   getFallbackFestivalCalendar,
   type Festival,
 } from '@/lib/festivals';
+import { useUpcomingObservances } from '@/hooks/useUpcomingObservances';
 import {
   buildTirthaShareText,
   getSeasonalTirthaCue,
@@ -130,7 +130,23 @@ function safeErrorMessage(error: unknown) {
 export default function TirthaMapPage() {
   const router = useRouter();
   const supabase = useMemo(() => createClient(), []);
-  const [festivals, setFestivals] = useState<Festival[]>(() => getFallbackFestivalCalendar(new Date().getFullYear()));
+  // The public list behind the home page: one place's dates, published only, with the withheld and SGPC gates. A list
+  // that loads empty stays empty, so the built-in calendar is used only while loading or when the request fails.
+  const upcoming = useUpcomingObservances('all', 14);
+  const festivals = useMemo<Festival[]>(
+    () => upcoming.loading || upcoming.error
+      ? getFallbackFestivalCalendar(new Date().getFullYear())
+      : upcoming.observances.map((observance) => ({
+          name: observance.display_name,
+          date: observance.date,
+          emoji: observance.emoji,
+          description: observance.description || '',
+          type: observance.kind as Festival['type'],
+          tradition: (observance.tradition || 'all') as Festival['tradition'],
+          slug: observance.slug,
+        })),
+    [upcoming.loading, upcoming.error, upcoming.observances],
+  );
   const {
     coords,
     city: liveCity,
@@ -166,19 +182,6 @@ export default function TirthaMapPage() {
   const [activeTab, setActiveTab] = useState<'discover' | 'map' | 'passport'>(
     'discover',
   );
-
-  useEffect(() => {
-    const supabaseClient = createClient();
-    supabaseClient
-      .from('observance_occurrences')
-      .select('id, date, year, manual_date_override, source_provenance, review_status, verification_status, verification_confidence, verification_note, suggested_date, verification_run_at, final_date_source, locked_for_regeneration, audit_status, audit_failure_reason, audit_retry_count, last_audited_at, observance_definitions(display_name, emoji, description, kind, tradition, verification_type, route_kind, route_slug, slug)')
-      .order('date', { ascending: true })
-      .limit(160)
-      .then(({ data }) => {
-        if (data && data.length > 0)
-          setFestivals(data.map(mapOccurrenceToFestival));
-      });
-  }, []);
 
   useEffect(() => {
     let mounted = true;

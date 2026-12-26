@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import Script from 'next/script';
 import { Analytics } from '@vercel/analytics/react';
@@ -90,7 +91,7 @@ export default function WebConsentManager({ gaMeasurementId, adsenseClient, clar
       {open && !onAdmin ? (
         <div role="dialog" aria-labelledby="privacy-choices-title" aria-describedby="privacy-choices-body" className="fixed inset-x-3 bottom-3 z-[200] mx-auto max-w-xl rounded-2xl border border-black/10 bg-[#fffaf2] p-5 text-[#3f2a20] shadow-2xl dark:border-white/10 dark:bg-[#17120d] dark:text-[#f7ead8]">
           <h2 id="privacy-choices-title" className="font-display text-xl font-bold">Your privacy choices</h2>
-          <p id="privacy-choices-body" className="mt-2 text-sm leading-6 opacity-80">Shoonaya uses necessary storage for sign-in and preferences. Analytics and advertising stay off unless you choose them.</p>
+          <p id="privacy-choices-body" className="mt-2 text-sm leading-6 opacity-80">Shoonaya uses necessary storage for sign-in and preferences. Analytics and advertising stay off unless you choose them. <Link href="/privacy" className="underline">Learn more</Link>.</p>
           {customizing ? (
             <div className="mt-4 space-y-3">
               {(['analytics', 'advertising'] as const).map((key) => (
@@ -103,9 +104,9 @@ export default function WebConsentManager({ gaMeasurementId, adsenseClient, clar
             </div>
           ) : (
             <div className="mt-4 grid gap-2 sm:grid-cols-3">
-              <button className={choiceButton} onClick={() => save({ analytics: false, advertising: false })}>Keep both off</button>
-              <button className={choiceButton} onClick={() => { setDraft({ analytics: saved.analytics, advertising: saved.advertising }); setCustomizing(true); }}>Choose settings</button>
-              <button className={choiceButton} onClick={() => save({ analytics: true, advertising: true })}>Allow analytics &amp; ads</button>
+              <button className={choiceButton} onClick={() => { setDraft({ analytics: saved.analytics, advertising: saved.advertising }); setCustomizing(true); }}>Customize</button>
+              <button className={choiceButton} onClick={() => save({ analytics: false, advertising: false })}>Accept necessary</button>
+              <button className={choiceButton} onClick={() => save({ analytics: true, advertising: true })}>Accept all</button>
             </div>
           )}
         </div>

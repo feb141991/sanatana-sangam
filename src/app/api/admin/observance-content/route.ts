@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { ADMIN_COOKIE, verifyAdminCookieAuth, verifyAdminToken } from "@/lib/admin-auth";
 import { createAdminClient } from "@/lib/supabase-admin";
 import { generateWithProvider } from "@/lib/ai/providers/inference";
+import { readAllRows } from "@/lib/calendar/read-all-rows";
 
 export const runtime = "nodejs";
 
@@ -103,7 +104,14 @@ export async function GET(request: NextRequest) {
     db.from("observance_content_sources").select("id, definition_id, approved"),
     db.from("observance_artwork").select("id, story_version_id, review_status"),
     db.from("observance_share_templates").select("id, story_version_id, language, audience, review_status"),
-    db.from("observance_occurrences").select("definition_id, date, calendar_profile, computed_latitude, computed_longitude").eq("publication_status", "published").order("date"),
+    // Every page: published dates are stored for many places and pass one request's 1000 rows.
+    readAllRows<any>((from, to) => db.from("observance_occurrences")
+      .select("definition_id, date, calendar_profile, computed_latitude, computed_longitude")
+      .eq("publication_status", "published")
+      .order("date")
+      .order("id")
+      .range(from, to))
+      .then((data) => ({ data, error: null }), (error: unknown) => ({ data: null, error })),
   ]);
 
   const migrationError = [versionsResult, sourcesResult, artworkResult, sharesResult].find((result) => result.error)?.error;

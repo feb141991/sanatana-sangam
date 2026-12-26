@@ -9,6 +9,7 @@ import {
   buildObservancePreviewRow,
   buildOccurrenceNotificationKey,
   deduplicateTithiVrats,
+  fetchReadingMethods,
   fetchReviewedObservancesForNotifications,
   filterGeneralOccurrenceBackedVrats,
   filterWomenFocusedVrats,
@@ -17,6 +18,7 @@ import {
   type ReviewedObservance,
 } from '@/lib/observance-notification-source';
 import { fetchIncompleteSeriesOccurrenceIds } from '@/lib/calendar/observance-series-eligibility';
+import { ownReading } from '@/lib/calendar/own-reading';
 
 // ─── Vrat Reminder Cron ──────────────────────────────────────────────────────
 // Sends occurrence-backed reminders for reviewed recurring vrats. General
@@ -153,7 +155,7 @@ export async function GET(request: Request) {
 
     const { data: users, error: usersError } = await supabase
       .from('profiles')
-      .select('id, tradition, gender_context, timezone, wants_vrat_reminders, notification_quiet_hours_start, notification_quiet_hours_end')
+      .select('id, tradition, sampradaya, gender_context, timezone, wants_vrat_reminders, notification_quiet_hours_start, notification_quiet_hours_end')
       .or('tradition.eq.hindu,tradition.is.null');
 
     if (usersError) {
@@ -162,6 +164,8 @@ export async function GET(request: Request) {
     if (!users || users.length === 0) {
       return NextResponse.json({ message: 'No target users found', sent: 0 });
     }
+
+    const methodsOf = await fetchReadingMethods(supabase);
 
     const notifications: Array<{
       user_id: string;
@@ -201,7 +205,7 @@ export async function GET(request: Request) {
       eligibleUserIds.add(user.id);
 
       const audienceGroups: Array<{ audience: ObservanceNotificationAudience; vrats: ReviewedObservance[] }> = [
-        { audience: 'general', vrats: generalVrats },
+        { audience: 'general', vrats: ownReading(generalVrats, methodsOf(user.sampradaya), { onlyIfSure: true }).rows },
       ];
 
       if (user.gender_context === 'female' || user.gender_context == null) {

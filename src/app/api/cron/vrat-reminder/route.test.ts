@@ -35,6 +35,7 @@ vi.mock('@/lib/observance-notification-source', () => ({
   buildObservancePreviewRow: () => ({ name: 'Nirjala Ekadashi' }),
   buildOccurrenceNotificationKey: () => 'vrat:test',
   deduplicateTithiVrats: <T>(observances: T[]) => observances,
+  fetchReadingMethods: async () => () => ({ ekadashiMethod: 'smarta' }),
   fetchReviewedObservancesForNotifications: async () => ({ observances: [], error: null }),
   filterGeneralOccurrenceBackedVrats: () => [{
     id: 'occurrence-1',

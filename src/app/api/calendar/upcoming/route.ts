@@ -15,7 +15,8 @@ import type { HomeObservanceStoryCard } from '../../../../../contracts/observanc
 import { selectDisplayObservances } from '@/lib/calendar/display-observances';
 import { getPublishedObservanceStoryCards } from '@/lib/observance-content';
 import { ServerTimingCollector } from '@/lib/server-timing';
-import { deduplicateObservanceResults, filterObservancesToCalculationLocation } from '@/lib/calendar/response-location';
+import { deduplicateObservanceResults, filterObservancesToCalculationLocation, whereCalculationPlace } from '@/lib/calendar/response-location';
+import { readAllRows } from '@/lib/calendar/read-all-rows';
 
 export const runtime = 'nodejs';
 
@@ -75,40 +76,46 @@ export async function GET(request: NextRequest) {
     const endDate = new Date(Date.UTC(fy, fm - 1, fd + days));
     const toStr = endDate.toISOString().split('T')[0];
 
-    let occurrencesQuery = supabase
-      .from('observance_occurrences')
-      .select(CALENDAR_OCCURRENCE_SELECT)
-      // Over-fetch so profile resolution can see rows just outside the window;
-      // the formatter clips back to [fromStr, toStr] after resolving.
-      .gte('date', shiftDate(fromStr, -PROFILE_RESOLUTION_PAD_DAYS))
-      .lte('date', shiftDate(toStr, PROFILE_RESOLUTION_PAD_DAYS))
-      .in('calendar_profile', [calendarProfile, 'legacy-ujjain'])
-      .eq('observance_definitions.active', true)
-      .eq('publication_status', 'published');
+    // Read one place's rows, every page of them, in an order that keeps pages apart.
+    const readOccurrences = () => readAllRows<any>((from, to) => {
+      let query = supabase
+        .from('observance_occurrences')
+        .select(CALENDAR_OCCURRENCE_SELECT)
+        // Over-fetch so profile resolution can see rows just outside the window;
+        // the formatter clips back to [fromStr, toStr] after resolving.
+        .gte('date', shiftDate(fromStr, -PROFILE_RESOLUTION_PAD_DAYS))
+        .lte('date', shiftDate(toStr, PROFILE_RESOLUTION_PAD_DAYS))
+        .in('calendar_profile', [calendarProfile, 'legacy-ujjain'])
+        .eq('observance_definitions.active', true)
+        .eq('publication_status', 'published');
 
-    if (reviewedOnly) {
-      occurrencesQuery = occurrencesQuery
-        .eq('review_status', 'reviewed')
-        .eq('verification_status', 'verified')
-        .eq('audit_status', 'completed');
-    }
+      if (reviewedOnly) {
+        query = query
+          .eq('review_status', 'reviewed')
+          .eq('verification_status', 'verified')
+          .eq('audit_status', 'completed');
+      }
 
-    if (tradition && tradition !== 'all') {
-      occurrencesQuery = occurrencesQuery.in('observance_definitions.tradition', [tradition, 'all']);
-    }
+      if (tradition && tradition !== 'all') {
+        query = query.in('observance_definitions.tradition', [tradition, 'all']);
+      }
 
-    // 'major_only' thins the feed to primary festivals, vrats, and major
-    // fast days (kind IN major/vrat), excluding 'regional' (Sikh/Jain
-    // calendar-specific observances). 'all_observances' or unset (the
-    // default for every existing user who has never chosen) applies no
-    // filter -- current behaviour is unchanged unless a user opts in.
-    if (calendarScope === 'major_only') {
-      occurrencesQuery = occurrencesQuery.in('observance_definitions.kind', ['major', 'vrat']);
-    }
-    occurrencesQuery = occurrencesQuery.order('date', { ascending: true });
+      // 'major_only' thins the feed to primary festivals, vrats, and major
+      // fast days (kind IN major/vrat), excluding 'regional' (Sikh/Jain
+      // calendar-specific observances). 'all_observances' or unset (the
+      // default for every existing user who has never chosen) applies no
+      // filter -- current behaviour is unchanged unless a user opts in.
+      if (calendarScope === 'major_only') {
+        query = query.in('observance_definitions.kind', ['major', 'vrat']);
+      }
+      return whereCalculationPlace(query, resolved.context.effectiveCalculationLocation)
+        .order('date', { ascending: true })
+        .order('id', { ascending: true })
+        .range(from, to);
+    });
 
     // Query unresolved items from the review queue. Built (not executed) here
-    // so it can run concurrently with occurrencesQuery below -- its filters
+    // so it can run concurrently with the occurrence read -- its filters
     // (calendarProfile, tradition, calendarScope) are already resolved above
     // and don't depend on the occurrences result, so there's no reason to
     // wait for it.
@@ -156,18 +163,10 @@ export async function GET(request: NextRequest) {
       queueQuery = queueQuery.in('observance_definitions.kind', ['major', 'vrat']);
     }
 
-    const [
-      { data: occurrencesData, error: occError },
-      { data: queueResult, error: queueError },
-    ] = await Promise.all([
-      timings.measure('occurrences_query', 'Occurrences Query', () => occurrencesQuery),
+    const [occurrencesData, { data: queueResult, error: queueError }] = await Promise.all([
+      timings.measure('occurrences_query', 'Occurrences Query', readOccurrences),
       timings.measure('review_queue', 'Review Queue Query', () => queueQuery),
     ]);
-
-    if (occError) {
-      console.error('[API Calendar Upcoming] Occurrences error:', occError);
-      return NextResponse.json({ error: 'Calendar unavailable' }, { status: 500 });
-    }
 
     let queueData = queueResult || [];
     if (queueError) {
@@ -175,7 +174,7 @@ export async function GET(request: NextRequest) {
       queueData = [];
     }
 
-    let occurrencesWithBatches = occurrencesData || [];
+    let occurrencesWithBatches = occurrencesData;
     try {
       occurrencesWithBatches = await timings.measure('batch_enrichment', 'Materialisation Batch Enrichment', () =>
         attachMaterialisationBatches(

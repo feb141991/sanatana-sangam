@@ -1,5 +1,6 @@
 import { filterWithheldJoinedRows } from "@/lib/calendar/withheld";
 import { CANONICAL_RULES } from "@/lib/calendar/rules";
+import { ownReading } from "@/lib/calendar/own-reading";
 import type { MarketingSourceSnapshot } from "../types";
 import { isPublishedCalendarEligibility } from '@/lib/calendar/regional-calendar-provenance';
 
@@ -104,7 +105,8 @@ export async function getPublishableOccurrenceById(
 }
 
 /**
- * Fetches published, rule-governed observances for a given calendar window.
+ * Fetches published, rule-governed observances for a given calendar window. A post goes to everyone, so it offers
+ * the main day only where Smartas and Vaishnavas keep different ones.
  */
 export async function fetchPublishedObservancesForDateRange(
   supabase: any,
@@ -124,5 +126,5 @@ export async function fetchPublishedObservancesForDateRange(
     throw new Error(`Failed to fetch published observances: ${error.message}`);
   }
 
-  return filterEligibleMarketingObservances(data ?? []);
+  return ownReading(filterEligibleMarketingObservances(data ?? [])).rows;
 }

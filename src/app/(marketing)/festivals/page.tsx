@@ -31,8 +31,8 @@ function yearSpan(upcoming: Awaited<ReturnType<typeof loadUpcoming>>): string {
 export async function generateMetadata(): Promise<Metadata> {
   const span = yearSpan(await loadUpcoming());
   const years = span ? `${span} ` : '';
-  const title = `Hindu & Dharmic Festivals ${years}by City: Timings & Muhurta | Shoonaya`;
-  const description = `Upcoming ${years}festival dates, local sunrise rules, and puja windows across ${TOP_DIASPORA_CITIES.length} cities including London, New York, Toronto, Sydney, Delhi, and Mumbai.`;
+  const title = `Hindu & Dharmic Festivals ${years}by City: Dates & Local Timings | Shoonaya`;
+  const description = `Upcoming ${years}festival dates with local sunrise and sunset times across ${TOP_DIASPORA_CITIES.length} cities including London, New York, Toronto, Sydney, Delhi, and Mumbai.`;
   return {
     title,
     description,
@@ -75,12 +75,11 @@ export default async function FestivalsCityDirectoryPage() {
 
       <header className="mb-8 border-b border-[#c5a059]/20 pb-6">
         <h1 className="text-2xl sm:text-3xl font-serif font-bold text-[#c5a059]">
-          Festivals {span} by City: Local Timings &amp; Muhurta
+          Festivals {span} by City: Dates &amp; Local Timings
         </h1>
         <p className="mt-2 text-sm sm:text-base text-[#f7f2ea]/80 max-w-3xl">
-          Festival dates and puja windows depend on your local sunrise, sunset, and prevailing
-          lunar tithi. Choose a festival below to view city-specific timings across{' '}
-          {TOP_DIASPORA_CITIES.length} cities in India and abroad.
+          Published festival dates use an Ujjain reference. Choose a festival below to see sunrise,
+          sunset and lunar tithi for your city, across {TOP_DIASPORA_CITIES.length} cities in India and abroad.
         </p>
       </header>
 

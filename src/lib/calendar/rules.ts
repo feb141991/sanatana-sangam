@@ -210,3 +210,11 @@ export interface ObservanceRule {
 }
 
 export const CANONICAL_RULES: ObservanceRule[] = rulesJson as ObservanceRule[];
+
+/** The names the Hindu calendar holds (hindu-calendar.ts), with the shared ones ('all'): Diwali and Guru Purnima. */
+const HINDU_NAMES = new Set(
+  CANONICAL_RULES
+    .filter(rule => rule.tradition === 'hindu' || rule.tradition === 'all')
+    .flatMap(rule => [rule.slug, ...(rule.sub_observances ?? []).map(part => part.slug)]),
+);
+export const isHinduObservance = (slug: string) => HINDU_NAMES.has(slug);

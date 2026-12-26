@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { readFileSync, existsSync } from "node:fs";
 import { resolve } from "node:path";
 import { POST, GET } from "@/app/api/mcp/route";
@@ -6,6 +6,19 @@ import { GET as getMarkdown } from "@/app/api/content-negotiation/route";
 import { middleware } from "@/middleware";
 import sitemap from "@/app/sitemap";
 import { NextRequest } from "next/server";
+
+// The festival city text reads the published calendar; no database here. Its content is covered in
+// festival-city-markdown.test.ts.
+vi.mock("@/lib/seo/festival-city-facts", async (load) => {
+  const real = await load<typeof import("@/lib/seo/festival-city-facts")>();
+  return {
+    ...real,
+    getUpcomingFestivals: async (slugs: readonly string[]) =>
+      Object.fromEntries(slugs.map((slug) => [slug, { year: 2027, date: "2027-10-29" }])),
+    getFestivalCityFacts: async (_slug: string, city: string, year: number) =>
+      real.computeFestivalCityFacts(city, year, "2027-10-29"),
+  };
+});
 
 describe("Agent-Readiness 8-Pillars Validation", () => {
   it("Pillar 1: robots.txt / robots.ts separates search crawlers from blocked training scrapers", () => {
@@ -254,7 +267,7 @@ describe("Agent-Readiness 8-Pillars Validation", () => {
     );
     const festCityRes = await getMarkdown(festCityReq);
     const festCityText = await festCityRes.text();
-    expect(festCityText).toContain("# Diwali in London");
+    expect(festCityText).toContain("# Diwali 2027 in London");
     expect(festCityText).toContain("Nearby Areas (~60 km radius)");
 
     // Tradition Hub Markdown
@@ -289,9 +302,9 @@ describe("Agent-Readiness 8-Pillars Validation", () => {
 
     // Non-Hindu City Festival Matrix Markdown
     for (const [path, heading] of [
-      ["/festivals/baisakhi/toronto", "# Vaisakhi in Toronto"],
-      ["/festivals/vesak-buddha-purnima/singapore", "# Vesak (Buddha Purnima) in Singapore"],
-      ["/festivals/mahavir-jayanti/mumbai", "# Mahavir Jayanti in Mumbai"],
+      ["/festivals/baisakhi/toronto", "# Vaisakhi 2027 in Toronto"],
+      ["/festivals/vesak-buddha-purnima/singapore", "# Vesak (Buddha Purnima) 2027 in Singapore"],
+      ["/festivals/mahavir-jayanti/mumbai", "# Mahavir Jayanti 2027 in Mumbai"],
     ] as const) {
       const mReq = new NextRequest(`https://www.shoonaya.com/api/content-negotiation?path=${path}`);
       const mRes = await getMarkdown(mReq);

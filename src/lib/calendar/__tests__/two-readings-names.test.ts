@@ -9,21 +9,37 @@ const row = (date: string, variant: 'legacy-default' | 'vaishnava_vidhava', slug
   computed_latitude: 23.1765, computed_longitude: 75.7885, computed_timezone: 'Asia/Kolkata',
   observance_definitions: { slug, display_name: 'Nirjala Ekadashi', kind: 'vrat', tradition: 'hindu', active: true },
 });
-const names = (rows: ReturnType<typeof row>[]) =>
+const seenBy = (method: 'smarta' | 'vaishnava_suddha', rows: ReturnType<typeof row>[]) =>
   formatOccurrencesToResults(rows, [], 'hindu', 'legacy-ujjain', null, '2027-01-01', '2027-12-31',
-    resolveCalendarContext({ calendarProfile: 'legacy-ujjain', traditionProfile: 'smarta', ekadashiMethod: 'smarta' }))
-    .map(result => `${result.civilDate} ${result.display_name}`);
+    resolveCalendarContext({
+      calendarProfile: 'legacy-ujjain',
+      traditionProfile: method === 'smarta' ? 'smarta' : 'vaishnava',
+      ekadashiMethod: method,
+    }))
+    .map(result => ({
+      shown: `${result.civilDate} ${result.display_name}`,
+      others: result.alternatives.map(other => `${other.civilDate} ${other.profile.tradition}`),
+    }));
 
-describe('an Ekadashi listed on two days says whose each day is', () => {
-  it('names the Smarta day and the Vaishnava day', () => {
-    expect(names([row('2027-06-14', 'legacy-default'), row('2027-06-15', 'vaishnava_vidhava')])).toEqual([
-      '2027-06-14 Nirjala Ekadashi (Smarta)',
-      '2027-06-15 Nirjala Ekadashi (Vaishnava)',
+// Each person sees their own day only, with the other named beside it (founder decision, 24 December 2026).
+describe('an Ekadashi kept on two days', () => {
+  const both = [row('2027-06-14', 'legacy-default'), row('2027-06-15', 'vaishnava_vidhava')];
+
+  it('shows a Smarta the main day, and names the Vaishnava day beside it', () => {
+    expect(seenBy('smarta', both)).toEqual([
+      { shown: '2027-06-14 Nirjala Ekadashi', others: ['2027-06-15 vaishnava'] },
     ]);
   });
 
-  it('leaves a single shared day unlabelled, and labels a Vaishnava day listed alone', () => {
-    expect(names([row('2027-06-14', 'legacy-default')])).toEqual(['2027-06-14 Nirjala Ekadashi']);
-    expect(names([row('2027-06-15', 'vaishnava_vidhava')])).toEqual(['2027-06-15 Nirjala Ekadashi (Vaishnava)']);
+  it('shows a Vaishnava their day, says it is the Vaishnava one, and names the main day beside it', () => {
+    expect(seenBy('vaishnava_suddha', both)).toEqual([
+      { shown: '2027-06-15 Nirjala Ekadashi (Vaishnava)', others: ['2027-06-14 smarta'] },
+    ]);
+  });
+
+  it('leaves a single shared day unlabelled for both', () => {
+    const shared = [{ shown: '2027-06-14 Nirjala Ekadashi', others: [] }];
+    expect(seenBy('smarta', [row('2027-06-14', 'legacy-default')])).toEqual(shared);
+    expect(seenBy('vaishnava_suddha', [row('2027-06-14', 'legacy-default')])).toEqual(shared);
   });
 });

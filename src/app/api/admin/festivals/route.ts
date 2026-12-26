@@ -12,6 +12,8 @@ import { resolveVratSlug } from '@/lib/vrat-data';
 import type { Database } from '@/types/database';
 import type { Json } from '@/types/database';
 import { invalidatePublicCalendarSnapshot } from '@/lib/calendar/public-calendar-snapshot';
+import { readAllRows } from '@/lib/calendar/read-all-rows';
+import { whereCalculationPlace } from '@/lib/calendar/response-location';
 
 type FestivalAdminStats = {
   total: number;
@@ -80,36 +82,40 @@ export async function GET(request: NextRequest) {
     : new Date().getFullYear();
 
   try {
-    let yearsData: Array<{ year: number }> | null = null;
     let festivals: Festival[] = [];
     let source: 'database' | 'fallback' = 'database';
 
-    const occYears = await admin.supabase
+    const currentYear = new Date().getFullYear();
+    const baseYears = Array.from({ length: 16 }, (_, i) => currentYear - 5 + i);
+
+    // Only a year the list does not already offer has to be read from the table.
+    const otherYears = await readAllRows<{ year: number }>((from, to) => admin.supabase
       .from('observance_occurrences')
       .select('year')
-      .order('year', { ascending: true });
+      .or(`year.lt.${baseYears[0]},year.gt.${baseYears[baseYears.length - 1]}`)
+      .order('id', { ascending: true })
+      .range(from, to));
 
-    if (occYears.error) throw occYears.error;
+    // The reference place only: every other stored place repeats the same festivals.
+    const occRows = await readAllRows<any>((from, to) => whereCalculationPlace(
+      admin.supabase
+        .from('observance_occurrences')
+        .select('*, observance_definitions(*)')
+        .eq('year', requestedYear),
+      null,
+    )
+      .order('date', { ascending: true })
+      .order('id', { ascending: true })
+      .range(from, to));
 
-    yearsData = (occYears.data ?? []) as Array<{ year: number }>;
-    const occRows = await admin.supabase
-      .from('observance_occurrences')
-      .select('*, observance_definitions(*)')
-      .eq('year', requestedYear)
-      .order('date', { ascending: true });
-
-    if (occRows.error) throw occRows.error;
-
-    const dbFestivals = (occRows.data ?? []).map((row) => mapOccurrenceToFestival(row));
+    const dbFestivals = occRows.map((row) => mapOccurrenceToFestival(row));
     festivals = dbFestivals.length > 0 ? dbFestivals : getFallbackFestivalCalendar(requestedYear);
     if (dbFestivals.length === 0) source = 'fallback';
 
-    const currentYear = new Date().getFullYear();
-    const baseYears = Array.from({ length: 16 }, (_, i) => currentYear - 5 + i);
     const availableYears = Array.from(
       new Set([
         ...baseYears,
-        ...((yearsData ?? []).map((row) => row.year).filter((value): value is number => Number.isFinite(value))),
+        ...otherYears.map((row) => row.year).filter((value): value is number => Number.isFinite(value)),
         ...(festivals.length > 0 ? [requestedYear] : []),
       ]),
     ).sort((a, b) => a - b);

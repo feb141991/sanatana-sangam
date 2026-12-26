@@ -2,9 +2,12 @@ import { verifyAdminCookieAuth } from '@/lib/admin-auth';
 import { NextRequest, NextResponse } from 'next/server';
 import { requireAdminAccess } from '@/lib/admin';
 import { attachFestivalTrust, mapOccurrenceToFestival, getFallbackFestivalCalendar, type FestivalSourceRow } from '@/lib/festivals';
-import { verifyFestivalDatesWithAI, buildAIUpdatePayload } from '@/lib/festival-verify';
+import { verifyFestivalDatesWithAI } from '@/lib/festival-verify';
+import { applyAiCheckResults } from '@/lib/calendar/ai-check-write';
 import type { Database } from '@/types/database';
 import { invalidatePublicCalendarSnapshot } from '@/lib/calendar/public-calendar-snapshot';
+import { readAllRows } from '@/lib/calendar/read-all-rows';
+import { whereCalculationPlace } from '@/lib/calendar/response-location';
 
 export async function POST(req: NextRequest) {
   const authError = await verifyAdminCookieAuth(req);
@@ -24,20 +27,22 @@ export async function POST(req: NextRequest) {
   }
 
   try {
-    const occRows = await adminCheck.supabase
-      .from('observance_occurrences')
-      .select('*, observance_definitions(*)')
-      .eq('year', year)
-      .order('date', { ascending: true });
+    // The reference place only. The check has no notion of place, so other places' dates would
+    // be judged against the wrong city, and this job writes what it concludes back to the row.
+    const dbRows = await readAllRows<any>((from, to) => whereCalculationPlace(
+      adminCheck.supabase
+        .from('observance_occurrences')
+        .select('*, observance_definitions(*)')
+        .eq('year', year),
+      null,
+    )
+      .order('date', { ascending: true })
+      .order('id', { ascending: true })
+      .range(from, to));
 
     let festivals = getFallbackFestivalCalendar(year);
     let source: 'database' | 'fallback' = 'fallback';
-    let dbRows: any[] = [];
-    let usingOccurrenceModel = false;
 
-    if (occRows.error) throw occRows.error;
-    usingOccurrenceModel = true;
-    dbRows = occRows.data ?? [];
     if (dbRows.length > 0) {
       festivals = dbRows.map((row) => mapOccurrenceToFestival(row));
       source = 'database';
@@ -45,31 +50,16 @@ export async function POST(req: NextRequest) {
 
     const report = await verifyFestivalDatesWithAI(festivals, year);
 
-    if (usingOccurrenceModel && dbRows.length > 0) {
-      await Promise.all(report.results.map(async (result) => {
-        const row = dbRows.find((candidate: any) => (
-          candidate.id === result.id
-          || (() => {
-            const def = candidate.observance_definitions || {};
-            return def.display_name === result.name && candidate.date === result.storedDate;
-          })()
-        ));
-        if (!row) return;
-        const currentRetryCount = typeof (row as any).audit_retry_count === 'number'
-          ? (row as any).audit_retry_count
-          : 0;
-        const updatePayload = buildAIUpdatePayload(result, report.runAt, currentRetryCount);
-        await adminCheck.supabase
-          .from('observance_occurrences')
-          .update(updatePayload)
-          .eq('id', row.id);
-      }));
+    let leftAsSettled = 0;
+    if (dbRows.length > 0) {
+      ({ leftAsSettled } = await applyAiCheckResults(adminCheck.supabase, dbRows, report));
     }
 
     invalidatePublicCalendarSnapshot();
     return NextResponse.json({
       ...report,
       source,
+      leftAsSettled,
     });
   } catch (err: any) {
     console.error('[verify-festivals] Error:', err);

@@ -389,6 +389,8 @@ Specifications are authoritative: `docs/calendar-domain-model.md`,
 
 1. **Never hard-code Gregorian festival dates.** A date belongs in an occurrence row
    produced by a rule, or in a council-approved `manual_date_override` — nowhere else.
+   One recorded exception: `FOUNDER_DATES` in `src/lib/calendar/hindu-calendar.ts`, two
+   dates the founder set on 24 December 2026. Only the founder adds one.
 2. **All astronomical timestamps are stored in UTC.** ISO-8601 with `Z`.
 3. **All displayed times must use an IANA timezone.** Fixed offsets like `+05:30`
    are forbidden in storage and in computation.
@@ -564,11 +566,18 @@ Rules:
 - Origin: commit 7ebdf70 (2026-11-20, "resolve SGPC scope") let a rule with no printed row fall through to a calculated date (guru-ravidas-jayanti 2026-02-01, outside every loaded edition, no provenance) and moved the gate in front of the SGPC lookup,
   which also withheld the printed 2027-02-20. `sikh-sgpc-only-engine.test.ts` failed on main from then until this fix; it names the one printed date that rides on a disputed year so a change there is a decision, not a silent drop.
 - "For now": when a second edition or a calculated Sikh policy is adopted, change this rule, the engine and the test together. Not verified: what the publication and approval steps downstream of the engine do with the newly emitted 2027-02-20 occurrence.
+- Amended 2026-12-24. Every writer of a Sikh row leaves SGPC proof on it, or the read check hides a correct date: the on-demand writer adds it after its upsert
+  (`addMissingSgpcProof`), and the daily writer also adds it to a row whose date did not move. Proof is only added where a row has none (`sgpcProofToAdd`), never
+  rewritten, and never on a locked or overridden row. The read gate (`filterWithheldJoinedRows`) lets a proven, printed date through a disputed year, as the engine does; a deferred or not-computable rule stays held there.
+  Origin: 24 correct rows had been saved without proof since 2026-11-12, and Guru Ravidas Jayanti 20 February 2027 was still held back. Guard:
+  `__tests__/sikh-sgpc-proof.test.ts`. A data clean-up the same day removed 145 old Sikh rows and stamped those 24 (production, founder-approved).
 
 ## Public Pages Say Only What Is True of That Page (2026-11-26)
 
 - A lunar month shown to a person comes from `lunarMonthLabel` (`src/lib/calendar/lunar-month-label.ts`), never from `PanchangData.masaName`. That field is the legacy solar-derived index (D1), one to two months off, and stays byte-identical for the legacy rule path. Śukla paksha has one name; Kṛṣṇa paksha shows both, marked (Amanta) and (Purnimanta). If the month cannot be solved, or there is no festival date, show nothing. A Nanakshahi month is solar: never show a lunar month as one.
 - Structured data on a page describes what a visitor can read on that page. No FAQ, SearchAction or app store listing in the site-wide block; a marked-up question and answer match the visible text exactly. Add the App Store back when the listing is live.
+- A title, description or introduction promises only what the page it leads to shows. The festival list and festival pages offered "Muhurta" and "puja windows" that no city page gives (removed 2026-12-24; guard: `marketing-page-layout.test.ts`).
+- The text version of a page (`api/content-negotiation`) gives the page's own date and facts, never today's times under a festival's name (the festival city text did until 2026-12-24, with no date at all; guard: `festival-city-markdown.test.ts`).
 - `lastModified` in `sitemap.ts` is a real date or absent, and every `/features/*` link names a `marketingFeatures` slug. A FAQ answer is in the server HTML, hidden with `hidden`, not left out until opened.
 - A page about a yearly festival names the upcoming year (`selectUpcomingFestival`, `festival-city-facts.ts`), never `new Date().getFullYear()`. It picks among published dates only; a year with none published says so in the title, summaries and body.
 - A made-up address is refused in the middleware (`isUnknownPublicPath`, `festival-routes.ts`): `app/loading.tsx` streams every page, so a `notFound()` inside a page is sent with status 200. A new public page family with a slug adds its check there.
@@ -582,6 +591,9 @@ Rules:
   calls `invalidatePublicCalendarSnapshot()` clears it. The homepage snapshot keeps its last good copy across releases
   on purpose, so that a stalled database cannot empty the preview.
 - The public navigation bar is fixed and 80px tall: a page under it starts its own content below that.
+- An opacity modifier on a `var()` colour (`bg-[var(--x)]/95`) produces no CSS in Tailwind 3 and fails silently. The
+  navigation bar was see-through from this until 2026-12-24, unreadable on dark pages. Use a variable that carries its
+  own alpha, or `color-mix`. Many other uses of the form remain and render without that colour.
 - Origin: after the 2026-12-23 release made Guru Purnima publishable, `/festivals` showed 18 Jul 2027 while
   `/festivals/guru-purnima` still said 2026 with no date, from an answer cached under the previous release, which had
   withheld it. The gate was right both times and was not changed. The same day, headings were found under the bar on the
@@ -678,3 +690,100 @@ Rules:
   `src/lib/ai/retrieval-rights.test.ts`.
 - Not covered: whether each of the other sources' recorded status is correct, the Dharm Veer source (already unverified
   by default), and the archive.org finder for Dharm Veer drafts, which labels by publication year for a human reviewer.
+
+## A Job Reads Every Page, and Never Writes Beside a Date a Person Decided (2026-12-24)
+
+- A Supabase request returns at most 1000 rows and does not say that it stopped. A job or route that reads a table which
+  can hold more, and then decides what to write, reads every page (`readAllRows`, `src/lib/calendar/read-all-rows.ts`,
+  with a stable `order`).
+- The yearly writer of the other traditions' dates calculates for Ujjain, so it reads Ujjain's rows only. Another place's row never stands in.
+- A date that is locked, manually set, given by the founder or verified by hand is not moved, not deleted, and gets no
+  second row beside it, also when it is filed under the old reading name `legacy-default`.
+- One refused write costs only its own observance. The run goes on, nothing of the refused one is retired, and the run
+  still answers 500 so it shows as failed.
+- Origin: 2026-12-24, 07:30 IST. The daily job read the stored dates with one request (1000 of 6019), tried to insert a
+  reviewed Hanuman Jayanti date that already existed, and that one refusal ended the run: no 2027 dates, no new places,
+  and a second 2026 date beside the reviewed Gudi Padwa and Ugadi. The failure reason was stored as `[object Object]`.
+- Guard: `src/lib/calendar/__tests__/materialize-whole-table.test.ts` (a stand-in database with the 1000-row limit and
+  the unique key; six of its tests fail against the previous writer) and `route.test.ts` beside the cron route.
+- A list for one viewer reads one place: `calendar/day`, `month` and `upcoming` narrow the query to the viewer's place
+  (`whereCalculationPlace`, `src/lib/calendar/response-location.ts`) and then read every page of it, ordered by `date` and
+  `id`. The festival admin list, both AI date checks and the calendar health check read the reference place the same way,
+  so dates stored only for other places are not in them.
+- The batch completeness lookup, the series family reads, the published-date matrix in `admin/observance-content` and the
+  hand-entered rows in `admin/calendar-dates` keep every place and read every page.
+- A new read of `observance_occurrences` or `observance_materialisation_batches` does one of these two. A test double for
+  such a read answers `range`, or the paged read never ends.
+- Origin: 2026-12-24, the sweep after the job failure. Stored dates for 30 places passed 1000 in most date windows (up to
+  2,329 for a 60-day list), so the public lists dropped arbitrary rows for past-2026 dates, and the admin and scheduled
+  readers saw 2026 only up to 19 March. `admin/notification-resolver-stats`, listed here before, already read in pages.
+  Guard: `src/lib/calendar/__tests__/whole-table-reads.test.ts`.
+
+## A Date With a Person's Note Is Theirs, and the Reference Calendar Has One Writer (2026-12-24)
+
+- A published occurrence carrying a `review_notes` the date writer did not write (`hasPersonReviewNote`,
+  `src/lib/calendar/hand-decided.ts`) is not moved, deleted, re-marked or given a second row by the writer. Writing a
+  note on a published row is therefore how a date is settled. A withheld row's note does not count: it is waiting to be
+  worked out again. A migration that writes a note on published rows freezes their dates.
+- A settled row filed under the old reading name (`legacy-default`) is the main reading (`standard` or `smarta`) on its
+  day: no second row is written beside it.
+- For the traditions other than Hindu, the reference calendar (`legacy-ujjain` at Ujjain) belongs to the daily writer. The
+  per-place writer (`ensureYearMaterialized`) fills a year of it only when nothing at all is stored for it. Hindu dates
+  have one writer for every place: see the next section.
+- Origin: 2026-12-24. A date approved on the admin page keeps the engine's writer name and source and gets no lock, so
+  the writer treated it as its own. Replayed on a copy of the stored dates, the run due at 07:30 IST on 25 December
+  would have replaced the founder-corrected Diwali, Dhanteras and Karwa Chauth 2027 with new unreviewed rows and listed
+  30 names twice on a day, and the first run of 2027 would have moved Govardhan Puja 2028, which the founder had put on
+  hold. Guard: `src/lib/calendar/__tests__/materialize-approved-dates.test.ts`.
+
+## The Hindu Calendar Has One Generator and One Writer (2026-12-24)
+
+- `buildHinduCalendar(year, place)` (`src/lib/calendar/hindu-calendar.ts`) works a year out from the rules and reads no
+  stored row. `saveHinduCalendar` (`save-hindu-calendar.ts`) is the only code that writes a Hindu date: the daily job, the
+  admin button and a place opened in the app all call it. Nothing else inserts, moves or deletes a Hindu occurrence.
+- After a save, the days from today on are the generator's and nothing else. A stored day that is still right keeps its row
+  and its approval; every other one is deleted. A day a person fixed (`isFixedByPerson`) stays and takes the place of the
+  generator's nearest day of that name. Days before today are history.
+- A year is one statement, so Hindu rows have no batches or manifests. What is stored is worked out again when
+  `hinduCalendarVersion()` changes: by itself for `rules.json` and the founder's dates, by a new `RULE_ENGINE_VERSION`
+  when only code changed.
+- Where Smartas and Vaishnavas keep different days both are stored, labelled `smarta` and `vaishnava...`. A person sees the
+  day of the sampradaya they chose; everybody else, a guest and a job that writes to no one in particular included, the
+  Smarta day (founder decision). A new reader of stored dates goes through `ownReading` or `ONLY_MAIN_READING`
+  (`own-reading.ts`), or it shows people two fasts. A reminder passes `onlyIfSure`.
+- The monthly fasts and every named Ekadashi are approved for reminders as they are written (founder decision). Every other
+  name waits for a person on the admin pages.
+- Pitru Paksha is the fourteen named shraddhas and Mahalaya. Its series counts days, not shraddhas (`numberedBy: 'date'`),
+  because two can share a day and a day can have none. Its text is the approved cards' own; a test keeps the two equal.
+- A list that ships with the code (`festival-fallback.generated.ts`) comes from the same generator. Rebuild it with
+  `scripts/generate-festival-fallback.ts` when a rule or a founder date changes.
+- Origin: 2026-12-24. Two writers saved Hindu dates under different names, neither deleted what an earlier rule had left,
+  and every approval had to be defended from both. The founder asked for one generator and nothing left from before it.
+  Guards: `hindu-calendar.test.ts`, `hindu-calendar-city.test.ts`, `save-hindu-calendar.test.ts`, `own-reading.test.ts`,
+  `same-fast.test.ts`. Moving production over is `scripts/switch-hindu-calendar.mts`: NOT run, it needs the founder's yes.
+
+## The AI Date Check Leaves a Settled Date Alone (2026-12-24)
+
+- A row that is `verified`, locked, corrected by hand (`manual_date_override` or `final_date_source = manual_override`) or
+  written by a `HAND_DECIDED_WRITER` is not written by the AI date check at all. The check still reports what it found.
+- "At all" includes `audit_status`: the public reviewed lists need it `completed` as well as `verification_status`
+  `verified`, and the check used to set it to `skipped` or `failed` on rows whose verified status it left untouched.
+- Every AI write goes through `applyAiCheckResults` (`src/lib/calendar/ai-check-write.ts`). The write repeats the
+  conditions, so a row a person settles while the check is running is not overwritten.
+- Origin: 2026-12-24. Earlier runs had written their own status over dates marked reviewed: 18 rows of 2026 carried
+  `not_checked`, `uncertain`, `mismatch` or `manual_review` (there is no history to say which were `verified` before).
+  The run due on 2027-01-05 would have rewritten verified Sikh dates, and every verified date if the model failed.
+  Guard: `src/lib/calendar/__tests__/ai-check-guard.test.ts` (20 of its 24 tests fail against the previous routes).
+
+## A Read of a Few Occurrences Chooses a Place (2026-12-24)
+
+- `observance_occurrences` holds the same festivals once for every place that was ever calculated, and a visitor's own
+  calculation adds a town. A read that takes a few rows (`.limit`, `.single`) without a place gets whichever sort first.
+  It goes through `whereReferenceCalendar` (`src/lib/calendar/reference-calendar.ts`) when there is no viewer place, or
+  `whereCalculationPlace` when there is one. A screen in the browser uses `/api/calendar/upcoming` instead.
+- When rows for one observance disagree, review status decides only between rows within two days of the earliest. A
+  well-reviewed row next month never replaces the date the viewer's own place has today.
+- An observance the reference calendar has no published row for shows no date. Another town's date is not a fallback.
+- Origin: on 2026-12-24 the chat listed one Purnima five times, on Kolkata's day; the home page's thirty rows were three
+  observances; the Tirtha map read the 160 oldest rows, so it never showed a coming festival. Guard:
+  `reference-reads.test.ts`, which also fails for a new limited read that chooses no place.

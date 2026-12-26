@@ -2,6 +2,7 @@ import { isBatchTrustworthy, type BatchRow } from './materialisation-batch';
 import { filterWithheldJoinedRows } from './withheld';
 import { resolveCalendarContext, type ResolvedCalendarContext } from './calendar-context';
 import { selectTraditionVariant, type EkadashiVariantCandidate } from './ekadashi-selection';
+import { isVaishnavaReading, ownReading } from './own-reading';
 import { resolveMonthLabelForProfile, resolveMonthLabelForSlug, type MonthLabelResult } from './month-label-resolver';
 import { buildObservanceHref } from '@/lib/observance-route';
 import type { SourceReference, EvaluationReason } from '@sangam/dharma-rules';
@@ -255,8 +256,20 @@ function customAlternatives(row: any): ClientObservanceResult['alternatives'] {
 }
 
 /** "Nirjala Ekadashi (Vaishnava)": added only to what is sent out, never to the stored definition. */
-function nameTheReading(item: ClientObservanceResult, reading: 'Smarta' | 'Vaishnava') {
-  if (!item.display_name.includes(`(${reading})`)) item.display_name = `${item.display_name} (${reading})`;
+function nameVaishnavaDay(item: ClientObservanceResult) {
+  if (!item.display_name.includes('(Vaishnava)')) item.display_name = `${item.display_name} (Vaishnava)`;
+}
+
+/** The day the other tradition keeps, named beside this person's own. */
+function otherTraditionDays(rows: any[] = []): ClientObservanceResult['alternatives'] {
+  return rows.map(row => ({
+    variantKey: row.variant_key ?? null,
+    profile: { calendar: row.calendar_profile || 'legacy-ujjain', tradition: isVaishnavaReading(row) ? 'vaishnava' : 'smarta' },
+    civilDate: row.date ?? null,
+    sourceRefs: row.source_refs ?? [],
+    monthLabel: null,
+    note: null,
+  }));
 }
 
 export function formatOccurrencesToResults(
@@ -288,11 +301,14 @@ export function formatOccurrencesToResults(
   // it is just one day outside the window. Resolving first distinguishes
   // "not materialised" from "materialised just outside the window"; clipping
   // afterwards keeps the response honest to what was asked for.
-  const occurrences = clipToRange(
-    resolveCalendarProfile(filterFinalCalendarOccurrences(filterWithheldJoinedRows(occurrencesRaw)), calendarProfile),
-    fromStr,
-    toStr,
+  //
+  // The person's own reading is chosen before the window too, for the same reason: with the Smarta day just outside
+  // it, the Vaishnava day alone would look like everybody's.
+  const own = ownReading(
+    resolveCalendarProfile(filterFinalCalendarOccurrences(filterWithheldJoinedRows(occurrencesRaw)), calendarProfile) as any[],
+    context,
   );
+  const occurrences = clipToRange(own.rows, fromStr, toStr);
   // Queue items are fetched with the same two-profile `.in()`, so they need the
   // same resolution. They are range-filtered separately further down, against
   // their candidate dates rather than a stored date.
@@ -332,6 +348,10 @@ export function formatOccurrencesToResults(
     // so the condition is observable instead of silently changing which calendar
     // a user is reading.
     if (row.__incompleteProfileBatch) diagnosticsList.push('incomplete_profile_materialisation');
+    // Two days exist and the person chose no sampradaya: say that the main one is shown.
+    const isDefaultReading = own.otherDays.has(row)
+      && (context.disclosureDiagnostics.isUnspecifiedLabel || context.ekadashiMethod === 'unknown');
+    if (isDefaultReading) diagnosticsList.push('unspecified_tradition_default');
     if (row.reasons && Array.isArray(row.reasons)) {
       for (const r of row.reasons) {
         if (r.code && ['latitude_proxy', 'compressed_night', 'vrddhi_tithi', 'extended_moonrise'].includes(r.code)) {
@@ -376,7 +396,7 @@ export function formatOccurrencesToResults(
       },
       profile: {
         calendar: row.calendar_profile || 'legacy-ujjain',
-        tradition: row.spiritual_tradition || 'standard',
+        tradition: isDefaultReading ? 'unspecified' : row.spiritual_tradition || 'standard',
       },
       versions: {
         panchangaCore: row.astronomy_version || '1.0.0',
@@ -389,7 +409,7 @@ export function formatOccurrencesToResults(
       corrected_lunar_masa_name: RULE_MONTH_FIELDS_BY_SLUG.get(def.slug)?.corrected_lunar_masa_name ?? null,
       corrected_month_system: RULE_MONTH_FIELDS_BY_SLUG.get(def.slug)?.corrected_month_system ?? null,
       lunar_tithi_index: RULE_MONTH_FIELDS_BY_SLUG.get(def.slug)?.lunar_tithi_index ?? null,
-      alternatives: customAlternatives(row),
+      alternatives: [...customAlternatives(row), ...otherTraditionDays(own.otherDays.get(row))],
       confidence: 'high',
       diagnostics: diagnosticsList,
       sourceRefs: (row.source_refs as any) || [],
@@ -577,8 +597,8 @@ export function formatOccurrencesToResults(
     const slug = groupKey.slice(0, groupKey.lastIndexOf('@')).split('|')[0];
     if (list.length === 1) {
       list[0].isPrimary = true;
-      // The Vaishnava day is stored only where it differs, so it says so even when listed alone.
-      if (VAISHNAVA_DAY_SLUGS.has(slug) && list[0].variantKey === 'vaishnava_vidhava') nameTheReading(list[0], 'Vaishnava');
+      // The Vaishnava day is stored only where it differs, so it says so to the person who keeps it.
+      if (VAISHNAVA_DAY_SLUGS.has(slug) && list[0].variantKey === 'vaishnava_vidhava') nameVaishnavaDay(list[0]);
       continue;
     }
 
@@ -609,7 +629,8 @@ export function formatOccurrencesToResults(
       const selectionMethod = slug === 'krishna-janmashtami'
         ? context.janmashtamiMethod
         : context.ekadashiMethod;
-      const selResult = selectTraditionVariant(candidates, selectionMethod, targetLabel, slug);
+      // No method (a guest, or another faith): the main, Smarta day, as in own-reading.ts.
+      const selResult = selectTraditionVariant(candidates, selectionMethod === 'unknown' ? 'smarta' : selectionMethod, targetLabel, slug);
 
       if (selResult.status === 'resolved' && selResult.selectedVariant) {
         let primaryIndex = list.findIndex(item =>
@@ -660,15 +681,6 @@ export function formatOccurrencesToResults(
             monthLabel: null,
             note: (other.status === 'unresolved' || other.status === 'under_review') ? 'Under Review' : null,
           }));
-        }
-
-        // Two days under one name: each says whose it is.
-        if (VAISHNAVA_DAY_SLUGS.has(slug) && new Set(list.map(item => item.civilDate).filter(Boolean)).size > 1) {
-          for (const item of list) {
-            const variant = variantOf(item);
-            if (variant === 'vaishnava_vidhava') nameTheReading(item, 'Vaishnava');
-            else if (variant === 'smarta') nameTheReading(item, 'Smarta');
-          }
         }
       } else {
         const candidateDatesByItem = new Map(

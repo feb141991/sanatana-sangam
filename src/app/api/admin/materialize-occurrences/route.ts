@@ -2,6 +2,7 @@ import { verifyAdminCookieAuth } from '@/lib/admin-auth';
 import { NextRequest, NextResponse } from 'next/server';
 import { requireAdminAccess } from '@/lib/admin';
 import { materializeOccurrencesForYears } from '@/lib/calendar/materialize';
+import { saveReferenceHinduCalendar } from '@/lib/calendar/save-hindu-calendar';
 import { invalidatePublicCalendarSnapshot } from '@/lib/calendar/public-calendar-snapshot';
 
 export async function POST(req: NextRequest) {
@@ -51,20 +52,24 @@ export async function POST(req: NextRequest) {
   }
 
   try {
-    const result = await materializeOccurrencesForYears({
+    const hindu = await saveReferenceHinduCalendar({ supabase, years: targetYears, commit });
+    const others = await materializeOccurrencesForYears({
       supabase,
       targetYears,
       calculatedBy: 'admin_job',
       commit,
     });
 
+    const failures = [...hindu.failures, ...others.failures];
     if (commit) invalidatePublicCalendarSnapshot();
     return NextResponse.json({
-      success: true,
+      success: failures.length === 0,
       message: commit
         ? `Materialized occurrences for years: ${targetYears.join(', ')}`
         : `Dry-run only. Add commit=true to persist calculated occurrences.`,
-      ...result,
+      ...others,
+      failures,
+      hindu: hindu.saved,
     });
   } catch (error: any) {
     console.error('[materialize-occurrences admin] Error:', error);

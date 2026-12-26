@@ -3,6 +3,7 @@ import { NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
 import { enqueueShoonayaEmail } from '@/lib/email-outbox';
 import { filterEligibleMarketingObservances } from '@/lib/marketing/sources/published-observance';
+import { whereReferenceCalendar } from '@/lib/calendar/reference-calendar';
 import { resolveRecipientEmails } from '@/lib/server/recipient-emails';
 
 // filterEligibleMarketingObservances applies the same three-stage safety gate the
@@ -60,14 +61,16 @@ export async function GET(request: Request) {
   // run. Ordered by `id` purely for a stable, reproducible result -- there
   // is no meaningful ordering across festivals sharing one date.
   // publication_status='published' is also re-applied inside
-  // filterEligibleMarketingObservances, but kept here too so this raw query never
-  // returns a withheld_disputed row to begin with.
-  const { data: upcoming, error: festError } = await supabase
-    .from('observance_occurrences')
-    .select('*, observance_definitions(*)')
-    .eq('date', targetDate)
-    .eq('publication_status', 'published')
-    .order('id');
+  // filterEligibleMarketingObservances, but whereReferenceCalendar applies it here
+  // too, so this raw query never returns a withheld_disputed row to begin with.
+  // It also keeps one place: every place stores the same festival, which would
+  // otherwise fill all three lines of the e-mail with it, or bring another city's day.
+  const { data: upcoming, error: festError } = await whereReferenceCalendar(
+    supabase
+      .from('observance_occurrences')
+      .select('*, observance_definitions(*)')
+      .eq('date', targetDate),
+  ).order('id');
 
   if (festError) {
     return NextResponse.json({ error: festError.message }, { status: 500 });

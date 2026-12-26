@@ -3,7 +3,8 @@ import { isRealIsoDate } from '@/lib/iso-date';
 import { resolveRequestProfile, PROFILE_RESOLUTION_PAD_DAYS, shiftDate } from '@/lib/calendar/request-profile';
 import { formatOccurrencesToResults, type ClientObservanceResult } from '@/lib/calendar/observance-formatter';
 import { attachMaterialisationBatches, CALENDAR_OCCURRENCE_SELECT } from '@/lib/calendar/occurrence-reader';
-import { deduplicateObservanceResults, filterObservancesToCalculationLocation } from '@/lib/calendar/response-location';
+import { deduplicateObservanceResults, filterObservancesToCalculationLocation, whereCalculationPlace } from '@/lib/calendar/response-location';
+import { readAllRows } from '@/lib/calendar/read-all-rows';
 
 export const runtime = 'nodejs';
 
@@ -51,28 +52,34 @@ export async function GET(request: NextRequest) {
     tradition = resolved.tradition;
     sampradaya = resolved.sampradaya;
 
-    let occurrencesQuery = supabase
-      .from('observance_occurrences')
-      .select(CALENDAR_OCCURRENCE_SELECT)
-      // A single-day request still needs the surrounding window: the chosen
-      // profile's row for this festival may sit a day either side, and only by
-      // seeing it can we tell 'not materialised' from 'just outside the range'.
-      // The formatter clips back to exactly dateStr.
-      .gte('date', shiftDate(dateStr, -PROFILE_RESOLUTION_PAD_DAYS))
-      .lte('date', shiftDate(dateStr, PROFILE_RESOLUTION_PAD_DAYS))
-      .in('calendar_profile', [calendarProfile, 'legacy-ujjain'])
-      .eq('observance_definitions.active', true)
-      .eq('publication_status', 'published');
-
-    // Tradition filtering happens in SQL, as it already does on /upcoming.
-    // Without it this route returned every tradition to every user -- a
-    // Sikh user saw Jain observances and vice versa.
-    if (tradition && tradition !== 'all') {
-      occurrencesQuery = occurrencesQuery.in('observance_definitions.tradition', [tradition, 'all']);
-    }
+    // Read one place's rows, every page of them, in an order that keeps pages apart.
+    const occurrencesRead = readAllRows<any>((from, to) => {
+      let query = supabase
+        .from('observance_occurrences')
+        .select(CALENDAR_OCCURRENCE_SELECT)
+        // A single-day request still needs the surrounding window: the chosen
+        // profile's row for this festival may sit a day either side, and only by
+        // seeing it can we tell 'not materialised' from 'just outside the range'.
+        // The formatter clips back to exactly dateStr.
+        .gte('date', shiftDate(dateStr, -PROFILE_RESOLUTION_PAD_DAYS))
+        .lte('date', shiftDate(dateStr, PROFILE_RESOLUTION_PAD_DAYS))
+        .in('calendar_profile', [calendarProfile, 'legacy-ujjain'])
+        .eq('observance_definitions.active', true)
+        .eq('publication_status', 'published');
+      // Tradition filtering happens in SQL, as it already does on /upcoming.
+      // Without it this route returned every tradition to every user -- a
+      // Sikh user saw Jain observances and vice versa.
+      if (tradition && tradition !== 'all') {
+        query = query.in('observance_definitions.tradition', [tradition, 'all']);
+      }
+      return whereCalculationPlace(query, resolved.context.effectiveCalculationLocation)
+        .order('date', { ascending: true })
+        .order('id', { ascending: true })
+        .range(from, to);
+    });
 
     // Query unresolved items from the review queue. Built (not executed) here
-    // so it can run concurrently with occurrencesQuery below -- its filters
+    // so it can run concurrently with the occurrence read above -- its filters
     // (calendarProfile, tradition) are already resolved above and don't
     // depend on the occurrences result, so there's no reason to wait for it.
     let queueQuery = supabase
@@ -120,15 +127,7 @@ export async function GET(request: NextRequest) {
       queueQuery = queueQuery.in('observance_definitions.tradition', [tradition, 'all']);
     }
 
-    const [
-      { data: occurrencesData, error: occError },
-      { data: queueData, error: queueError },
-    ] = await Promise.all([occurrencesQuery, queueQuery]);
-
-    if (occError) {
-      console.error('[API Calendar Day] Occurrences error:', occError);
-      return NextResponse.json({ error: 'Calendar unavailable' }, { status: 500 });
-    }
+    const [occurrencesData, { data: queueData, error: queueError }] = await Promise.all([occurrencesRead, queueQuery]);
 
     if (queueError) {
       console.error('[API Calendar Day] Review queue error:', queueError);
@@ -136,7 +135,7 @@ export async function GET(request: NextRequest) {
     }
 
     const occurrencesWithBatches = await attachMaterialisationBatches(
-      occurrencesData || [],
+      occurrencesData,
       undefined,
       calendarProfile,
       resolved.context.effectiveCalculationLocation,

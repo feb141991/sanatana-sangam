@@ -9,12 +9,12 @@ pandit's.
 | Searched for and not found in the books | 13 | 2 |
 | Nothing recorded | 0 | 0 |
 | A text is named but no page read gives the day | 2 | 0 |
-| A day within a longer observance, with no date rule of its own | 32 | 0 |
+| A day within a longer observance, with no date rule of its own | 19 | 0 |
 | Only the card has a source | 41 | 11 |
 | Date taken from a printed calendar | 5 | 0 |
 | The day follows a book rule, page not noted | 29 | 16 |
 | A book page is recorded for the date | 109 | 24 |
-| All listed | 231 | 53 |
+| All listed | 218 | 53 |
 
 ## Searched for and not found in the books (13)
 
@@ -52,9 +52,9 @@ The rule says so itself.
 | Ahoi Ashtami (`ahoi-ashtami`) | hindu | not recorded | no text read gives the day rule for this Ashtami |
 | Vivah Panchami (`vivah-panchami`) | hindu | not recorded | Mithila Varsha Kritya is cited but no person has read the page |
 
-## A day within a longer observance, with no date rule of its own (32)
+## A day within a longer observance, with no date rule of its own (19)
 
-Navratri and Pitru Paksha days. The sources are those credited on their text, not a check of the date.
+Navratri days. The sources are those credited on their text, not a check of the date.
 
 | Observance | Tradition | Date checked | Note |
 | --- | --- | --- | --- |
@@ -66,7 +66,7 @@ Navratri and Pitru Paksha days. The sources are those credited on their text, no
 | Chaitra Navratri Day 6 — Katyayani (`chaitra-navratri-day-6-katyayani`) | hindu | not recorded | Its text credits: Rashtriya Panchang Saka 1948; Devi Mahatmya (Durga Saptashati); Devi Bhagavata Purana; Vama… |
 | Chaitra Navratri Day 7 — Kalaratri (`chaitra-navratri-day-7-kalaratri`) | hindu | not recorded | Its text credits: Rashtriya Panchang Saka 1948; Devi Mahatmya (Durga Saptashati); Devi Bhagavata Purana |
 | Chaitra Navratri Day 8 — Mahagauri (`chaitra-navratri-day-8-mahagauri`) | hindu | not recorded | Its text credits: Rashtriya Panchang Saka 1948; Devi Mahatmya (Durga Saptashati); Devi Bhagavata Purana; Shiv… |
-| Chaitra Navratri Day 9 — Siddhidatri (Ram Navami) (`chaitra-navratri-day-9-siddhidatri`) | hindu | not recorded | Its text credits: Rashtriya Panchang Saka 1948; Devi Mahatmya (Durga Saptashati); Devi Bhagavata Purana; Valm… |
+| Chaitra Navratri Day 9 — Siddhidatri (`chaitra-navratri-day-9-siddhidatri`) | hindu | not recorded | Its text credits: Rashtriya Panchang Saka 1948; Devi Mahatmya (Durga Saptashati); Devi Bhagavata Purana; Valm… |
 | Durga Ashtami (`durga-ashtami`) | hindu | not recorded | Its text credits: Rashtriya Panchang Saka 1948; Devi Mahatmya (Durga Saptashati); Devi Bhagavata Purana |
 | Maha Navami (`maha-navami`) | hindu | not recorded | Its text credits: Rashtriya Panchang Saka 1948; Devi Mahatmya (Durga Saptashati); Devi Bhagavata Purana; Mark… |
 | Navratri Day 1 — Shailaputri (`navratri-day-1-shailaputri`) | hindu | not recorded | Its text credits: Rashtriya Panchang Saka 1948; Devi Mahatmya (Durga Saptashati); Devi Bhagavata Purana; Shiv… |
@@ -76,19 +76,6 @@ Navratri and Pitru Paksha days. The sources are those credited on their text, no
 | Navratri Day 5 — Skandamata (`navratri-day-5-skandamata`) | hindu | not recorded | Its text credits: Rashtriya Panchang Saka 1948; Devi Mahatmya (Durga Saptashati); Devi Bhagavata Purana |
 | Navratri Day 6 — Katyayani (`navratri-day-6-katyayani`) | hindu | not recorded | Its text credits: Rashtriya Panchang Saka 1948; Devi Mahatmya (Durga Saptashati); Vamana Purana; Kalika Puran… |
 | Navratri Day 7 — Kalaratri (`navratri-day-7-kalaratri`) | hindu | not recorded | Its text credits: Rashtriya Panchang Saka 1948; Devi Mahatmya (Durga Saptashati); Devi Bhagavata Purana; Kali… |
-| Pitru Paksha Day 1 (`pitru-paksha-day-1`) | hindu | not recorded | Its text credits: Nirnaya Sindhu (Shraddha Prakarana); Garuda Purana (Preta Khanda & Dharma Khanda); Dharma S… |
-| Pitru Paksha Day 10 (`pitru-paksha-day-10`) | hindu | not recorded | Its text credits: Nirnaya Sindhu (Shraddha Prakarana); Garuda Purana (Preta Khanda & Dharma Khanda); Dharma S… |
-| Pitru Paksha Day 11 (`pitru-paksha-day-11`) | hindu | not recorded | Its text credits: Nirnaya Sindhu (Shraddha Prakarana); Garuda Purana (Preta Khanda & Dharma Khanda); Dharma S… |
-| Pitru Paksha Day 12 (`pitru-paksha-day-12`) | hindu | not recorded | Its text credits: Nirnaya Sindhu (Shraddha Prakarana); Garuda Purana (Preta Khanda & Dharma Khanda); Dharma S… |
-| Pitru Paksha Day 13 (`pitru-paksha-day-13`) | hindu | not recorded | Its text credits: Nirnaya Sindhu (Shraddha Prakarana); Garuda Purana (Preta Khanda & Dharma Khanda); Dharma S… |
-| Pitru Paksha Day 2 (`pitru-paksha-day-2`) | hindu | not recorded | Its text credits: Nirnaya Sindhu (Shraddha Prakarana); Garuda Purana (Preta Khanda & Dharma Khanda); Dharma S… |
-| Pitru Paksha Day 3 (`pitru-paksha-day-3`) | hindu | not recorded | Its text credits: Nirnaya Sindhu (Shraddha Prakarana); Garuda Purana (Preta Khanda & Dharma Khanda); Dharma S… |
-| Pitru Paksha Day 4 (`pitru-paksha-day-4`) | hindu | not recorded | Its text credits: Nirnaya Sindhu (Shraddha Prakarana); Garuda Purana (Preta Khanda & Dharma Khanda); Dharma S… |
-| Pitru Paksha Day 5 (`pitru-paksha-day-5`) | hindu | not recorded | Its text credits: Nirnaya Sindhu (Shraddha Prakarana); Garuda Purana (Preta Khanda & Dharma Khanda); Dharma S… |
-| Pitru Paksha Day 6 (`pitru-paksha-day-6`) | hindu | not recorded | Its text credits: Nirnaya Sindhu (Shraddha Prakarana); Garuda Purana (Preta Khanda & Dharma Khanda); Dharma S… |
-| Pitru Paksha Day 7 (`pitru-paksha-day-7`) | hindu | not recorded | Its text credits: Nirnaya Sindhu (Shraddha Prakarana); Garuda Purana (Preta Khanda & Dharma Khanda); Dharma S… |
-| Pitru Paksha Day 8 (`pitru-paksha-day-8`) | hindu | not recorded | Its text credits: Nirnaya Sindhu (Shraddha Prakarana); Garuda Purana (Preta Khanda & Dharma Khanda); Dharma S… |
-| Pitru Paksha Day 9 (`pitru-paksha-day-9`) | hindu | not recorded | Its text credits: Nirnaya Sindhu (Shraddha Prakarana); Garuda Purana (Preta Khanda & Dharma Khanda); Dharma S… |
 | Vijayadashami / Dussehra (`dussehra`) | hindu | not recorded | Its text credits: Rashtriya Panchang Saka 1948; Valmiki Ramayana; Devi Mahatmya (Durga Saptashati); Bhavishya… |
 
 ## Only the card has a source (41)
