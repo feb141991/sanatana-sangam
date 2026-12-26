@@ -760,7 +760,9 @@ Rules:
 - Origin: 2026-12-24. Two writers saved Hindu dates under different names, neither deleted what an earlier rule had left,
   and every approval had to be defended from both. The founder asked for one generator and nothing left from before it.
   Guards: `hindu-calendar.test.ts`, `hindu-calendar-city.test.ts`, `save-hindu-calendar.test.ts`, `own-reading.test.ts`,
-  `same-fast.test.ts`. Moving production over is `scripts/switch-hindu-calendar.mts`: NOT run, it needs the founder's yes.
+  `same-fast.test.ts`. Production moved over on 2026-12-26 with
+  `scripts/switch-hindu-calendar.mts` (2,982 old rows deleted, 6,656 written, copy kept outside the repository because it
+  holds members' places). It is not run again: the daily job keeps the years up to date.
 
 ## The AI Date Check Leaves a Settled Date Alone (2026-12-24)
 
@@ -787,6 +789,11 @@ Rules:
 - Origin: on 2026-12-24 the chat listed one Purnima five times, on Kolkata's day; the home page's thirty rows were three
   observances; the Tirtha map read the 160 oldest rows, so it never showed a coming festival. Guard:
   `reference-reads.test.ts`, which also fails for a new limited read that chooses no place.
+- The same holds for a read that fetches a whole day and takes its first row. Origin: on 2026-12-26, minutes after every
+  member's place had been saved, the social post job drafted a Sankashti post for 27 December from Kolkata's row; at the
+  reference place it was the 26th.
+- Deleting an occurrence empties `source_occurrence_id` in `social_posts` and `marketing_campaigns`. A script that deletes
+  occurrences copies those links first.
 
 ## A Release Never Asks Google for Its Fonts (2026-12-26)
 

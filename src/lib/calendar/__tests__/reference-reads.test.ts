@@ -115,6 +115,12 @@ describe('reads with no viewer place use the reference calendar', () => {
     expect(element.props.festivals.map((festival: { name: string }) => festival.name)).toEqual(['Sankashti Chaturthi']);
   });
 
+  it('a social post is made for the reference calendar\u2019s day, never another town\u2019s', async () => {
+    const { selectFestivalCandidate } = await import('@/lib/marketing/social/theme-selector');
+    expect(await selectFestivalCandidate(state.db.client, '2027-03-10', null)).toBeNull();
+    expect((await selectFestivalCandidate(state.db.client, '2027-03-11', null))?.sourceOccurrenceId).toBe('reference');
+  });
+
   it('the weekly Mandali prompt follows the reference calendar, not another town\u2019s purnima', async () => {
     state.db = makeFakeCalendarDb({
       observance_occurrences: ROWS,

@@ -1,6 +1,6 @@
 import { filterWithheldJoinedRows } from "@/lib/calendar/withheld";
 import { CANONICAL_RULES } from "@/lib/calendar/rules";
-import { ownReading } from "@/lib/calendar/own-reading";
+import { whereReferenceCalendar } from "@/lib/calendar/reference-calendar";
 import type { MarketingSourceSnapshot } from "../types";
 import { isPublishedCalendarEligibility } from '@/lib/calendar/regional-calendar-provenance';
 
@@ -105,20 +105,19 @@ export async function getPublishableOccurrenceById(
 }
 
 /**
- * Fetches published, rule-governed observances for a given calendar window. A post goes to everyone, so it offers
- * the main day only where Smartas and Vaishnavas keep different ones.
+ * Fetches published, rule-governed observances for a given calendar window. A post goes to everyone, so it offers the
+ * reference calendar's day, never another town's, and the main one where Smartas and Vaishnavas keep different days.
  */
 export async function fetchPublishedObservancesForDateRange(
   supabase: any,
   startDate: string,
   endDate: string
 ): Promise<ObservanceJoinedRow[]> {
-  const { data, error } = await supabase
+  const { data, error } = await whereReferenceCalendar(supabase
     .from("observance_occurrences")
-    .select("*, observance_definitions(*)")
+    .select("*, observance_definitions(*)"))
     .gte("date", startDate)
     .lte("date", endDate)
-    .eq("publication_status", "published")
     .order("date", { ascending: true })
     .order("id", { ascending: true });
 
@@ -126,5 +125,5 @@ export async function fetchPublishedObservancesForDateRange(
     throw new Error(`Failed to fetch published observances: ${error.message}`);
   }
 
-  return ownReading(filterEligibleMarketingObservances(data ?? [])).rows;
+  return filterEligibleMarketingObservances(data ?? []);
 }
