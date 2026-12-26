@@ -713,3 +713,6 @@ Rules:
 - A new profile switch is read by the dispatcher on its own query, not added to the shared column list: the list falls back in steps when a column is missing, and one more column there would switch other reminders off until the migration is applied.
 - What would make it stop: the environment setting missing (that is why the family remembrance reminder has never queued anything in production), a failed job (503, nothing queued), or a lunar date for a family with no calendar place (counted as unresolved in the job's summary).
 - Origin: 2026-12-24. The app saved birthdays and anniversaries but nothing reminded anyone; only repeating death anniversaries had a reminder. Guards: `src/lib/kul-family-occasion-candidate.test.ts`, `src/app/api/cron/kul-family-occasions/route.test.ts`, `scripts/db-tests/verify-kul-family-occasion-migration.sh` (local PostgreSQL; not run by `npm test`). Not verified: production, a deploy or a real device.
+- `POST /api/native/kul/family` stores `isAlive` and `spouseId`; an app that sends neither gets a living, unlinked
+  person as before. Until 2026-12-26 both were dropped, so a relative added as passed away was stored as living and
+  their birthday would have been reminded. Guard: `src/app/api/native/kul/family/route.test.ts`.
