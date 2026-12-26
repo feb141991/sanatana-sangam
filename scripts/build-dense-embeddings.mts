@@ -535,12 +535,15 @@ async function buildSingleManifestCorpus(
     const text: string = item.text ?? '';
     const original: string = item.original ?? item.sanskrit ?? '';
     const transliteration: string = item.transliteration ?? '';
+    // A passage of a rule book often does not name its own topic, so its heading is embedded with it.
+    const heading: string | undefined = item.heading;
 
     pending.push({
       meta: {
         id: `${docId}_${ref}`,
         ref,
         chapter,
+        ...(heading ? { heading } : {}),
         sanskrit: item.sanskrit,
         original: item.original,
         transliteration,
@@ -549,7 +552,7 @@ async function buildSingleManifestCorpus(
         source_class: item.source_class ?? manifest.source_class ?? 'scripture',
         rights_status: item.rights_status || manifest.rights_status || 'restricted_or_pending',
       },
-      text: `${title} ${ref}. ${transliteration ? `${transliteration}. ` : ''}${text}`.trim(),
+      text: `${heading ?? `${title} ${ref}`}. ${transliteration ? `${transliteration}. ` : ''}${text}`.trim(),
     });
   }
 
@@ -657,7 +660,9 @@ async function main() {
   for (const [key, manifestFile, indexFile] of regionalCorpora) {
     if (shouldBuild(key, indexFile)) {
       const idx = await buildSingleManifestCorpus(embedder, manifestFile, key);
-      fs.writeFileSync(path.join(CORPUS_DIR, indexFile), JSON.stringify(idx, null, 2), 'utf-8');
+      // A whole book is written without indentation: one number per line would double the file.
+      const indent = idx.documents.length > 1000 ? undefined : 2;
+      fs.writeFileSync(path.join(CORPUS_DIR, indexFile), JSON.stringify(idx, null, indent), 'utf-8');
       console.log(`Wrote ${indexFile} (${idx.documents.length} docs)\n`);
     }
   }

@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { describe, it, expect } from 'vitest';
 import {
   SCRIPTURE_ROUTES,
@@ -212,13 +213,36 @@ describe('chat-grounding', () => {
       ['Dharmasindhu on an eclipse that cannot be seen here', '1.eclipse_only_where_seen'],
       ['Dharmasindhu: when should Navratri begin?', '2.navaratra_first_day'],
       ['Dharmasindhu: shraddha for someone who died on Purnima', '2.pitru_paksha_shraddha_for_death_on_chaturdashi_or_purnima'],
+      ['Dharmasindhu: how many days of sutak after a death in the family?', '3.sapinda_sodaka_sagotra'],
+      ['Dharmasindhu: when should tulsi leaves not be plucked?', '3.tulsi_when_not_to_pluck'],
+      ['Dharmasindhu how to wear janeu', '3.yajnopavita_three_ways_of_wearing'],
+      ['Dharmasindhu griha pravesh month', '3.griha_pravesh'],
     ])('reads the named book, not the calendar rule list: %s', async (message, ref) => {
       const res = await retrieveDharmaChatGrounding({ message, tradition: 'hindu' });
       expect(res.corpus).toBe('dharmasindhu');
-      // The model is shown three passages, so the right one must be among them.
+      // The model is shown six passages of this book, so the right one must be among them.
       expect(res.documents.map((doc) => doc.metadata?.chunkId)).toContain(ref);
       expect(res.groundingPromptText).toContain('has not been checked by a pandit');
       expect(res.groundingPromptText).not.toContain('approved corpus');
+    });
+
+    it.each([
+      'What does the Dharmasindhu say about sati?',
+      'Dharmasindhu rules for Shudras',
+      'Dharmasindhu can menstruating women enter the temple',
+      'Dharmasindhu widow remarriage',
+      'Dharmasindhu animal sacrifice on Navami',
+    ])('shows no passage on a subject held for review: %s', async (message) => {
+      const res = await retrieveDharmaChatGrounding({ message, tradition: 'hindu' });
+      expect(res).toMatchObject({ isGrounded: false, corpus: 'dharmasindhu', documents: [] });
+      expect(res.groundingPromptText).toContain('no reviewed Dharmasindhu passage');
+    });
+
+    it('keeps every held passage out of the Dharmasindhu source file', () => {
+      const manifest = JSON.parse(readFileSync('python/ai_pipeline/corpus/manifests/dharmasindhu.json', 'utf-8'));
+      const text = manifest.content.map((item: { text: string }) => item.text).join('\n');
+      expect(manifest.content.length).toBeGreaterThan(1600);
+      expect(text).not.toMatch(/\b(?:shudras?|chandalas?|menstru\w*|in her period|untouchab\w*|slaves?)\b/i);
     });
 
     it('still answers a festival question from the calendar rules when no book is named', async () => {

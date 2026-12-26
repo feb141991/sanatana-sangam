@@ -14,6 +14,19 @@ What was done differently from the prompt below, and why:
   "chitta vritti nirodha", and that page has no place to say the English is unreviewed.
 - **The builder now copies a source file's own `source_class`**, so the Dharmasindhu is not labelled as scripture.
 
+## Update 2026-12-27: the whole Dharmasindhu
+
+The 96 selected passages were replaced by the whole book, read from pictures of an old printed edition (Khemraj Shrikrishnadas,
+Bombay; archive.org `ksu.d617.dharmasindhu0000unse`, printed pages 1 to 400). What follows this section describes the first version.
+
+- **1,616 passages** in our own plain English, each linked to its printed page. Many are shortened. No pandit has checked them.
+- **121 passages are kept out** of the source file, the index and the chat until a reviewer has seen them (caste, widow-burning,
+  restrictions on women, sacrifice, force, unsafe health advice, frightening predictions). They are not in this repository.
+- **Nothing is copied from TransLiteral any more**: its terms bar commercial use. The Sanskrit of the first 96 was typed again
+  from the page pictures, and 16 of those English passages were corrected or completed from the print.
+- **Search**: headings carry everyday names (janeu, sutak, adhik maas), the book's own name is dropped from the question, and
+  six passages are shown instead of three. A question on a held subject, or with no close passage, gets a "not available" notice.
+
 ## When to run this
 
 Run it only when all three are true:

@@ -246,13 +246,37 @@ export function findNamedScriptureCorpus(text: string): string | null {
 const NARRATIVE_REQUEST = /\b(?:katha|kahani|story|stories|satyanarayan)\b/i;
 
 /**
- * Sources that are a selection of passages nobody outside Shoonaya has checked. The model is told
+ * Sources whose passages nobody outside Shoonaya has checked, or that are only a selection. The model is told
  * so, because the generic instruction calls every passage part of "the approved corpus".
  */
 const SELECTED_PASSAGE_NOTES: Readonly<Record<string, string>> = {
-  dharmasindhu: 'These are selected passages, not the whole book. The English is Shoonaya\'s own translation and has not been checked by a pandit: say so once, briefly. Cite them as "Dharmasindhu, part 1" or "part 2" (the first number of the label), never by the label itself. They are general rules: do not work out a date from them, and do not say that the calendar\'s date is wrong. Say that local and family custom can differ. If the passages do not answer the question, say so.',
+  dharmasindhu: 'The whole book was read, but many passages are shortened. The English is Shoonaya\'s own translation and has not been checked by a pandit: say so once, briefly. Passages on caste, widow-burning, restrictions on women, sacrifice and health advice are held back for review: if asked about these, say that they are not available here, never that the book is silent. Cite the passages as "Dharmasindhu, part 1", "part 2" or "part 3" (the first number of the label), never by the label itself. They are general rules: do not work out a date from them, and do not say that the calendar\'s date is wrong. Say that local and family custom can differ. If the passages do not answer the question, say so.',
   vrat_purana_verses: 'These are single verses, not whole chapters. The English has not been checked by a pandit. Cite the book, chapter and verse given in the source name, never the label after it. If the verses do not answer the question, say so.',
 };
+
+/**
+ * How many passages the model is shown, where three are too few. The Dharmasindhu has 1,616 short passages and often
+ * several on one rite. On 52 questions the right one was among the first three for 43 and the first six for 50 (2026-12-27).
+ */
+const PASSAGES_SHOWN: Readonly<Record<string, number>> = { dharmasindhu: 6 };
+
+/**
+ * Subjects whose Dharmasindhu passages are held back for a reviewer (founder's decision, 2026-12-26). A question on one
+ * gets this notice and no passages: the closest open ones are about something else and would read as the book's answer.
+ */
+const DHARMASINDHU_HELD_SUBJECTS = new RegExp([
+  'sati|castes?|varnas?|shudras?|sudras?|chandalas?|dalits?|untouchab\\w*|menstru\\w*|rajaswala|rajasvala',
+  'periods|(?:her|my|monthly) period',
+  'widows? (?:burn\\w*|remarr\\w*|marr\\w*|tonsure)|widow remarriage|burn\\w* (?:a |the )?widows?',
+  '(?:animal|human|goat|buffalo) sacrifices?|child marriages?|suicide|slaves?|slavery|lepers?|leprosy',
+].map((part) => `\\b(?:${part})\\b`).join('|'), 'i');
+
+const DHARMASINDHU_NOT_AVAILABLE = [
+  '=== DHARMASINDHU: NO PASSAGE AVAILABLE ===',
+  'Shoonaya has no reviewed Dharmasindhu passage to show for this question. Say that plainly and briefly.',
+  'Do not say what the Dharmasindhu rules on this from memory, do not quote it, and do not say that the book is silent.',
+  'You may still answer the person with care in your own words, making clear that it does not come from this book, and suggest a trusted pandit or elder. Any safety guidance above still comes first.',
+].join('\n');
 
 function includesAnyTerm(text: string, terms: readonly string[]): boolean {
   return terms.some((term) => includesTerm(text, term));
@@ -279,6 +303,7 @@ const UNPROMPTED_GROUNDING_MIN_SCORE = 0.5;
 export function toDenseQuery(message: string): string {
   const stripped = message
     .replace(/\b(?:in\s+)?(?:the\s+)?(?:bhagavad\s+gita|bhagavad|gita)\b/gi, ' ')
+    .replace(/\b(?:what\s+does\s+|according\s+to\s+|in\s+)?(?:the\s+)?dharma?\s?sindhu(?:sara)?(?:\s+says?(?:\s+about)?)?\b\s*[:,]?/gi, ' ')
     .replace(/\s+/g, ' ')
     .replace(/\s+([?.!,])/g, '$1')
     .trim();
@@ -415,6 +440,10 @@ export async function retrieveDharmaChatGrounding(input: {
   // the Skanda Purana" must keep going to the stories, as it did before that source existed.
   const namedCorpus = namedSource === 'vrat_purana_verses' && NARRATIVE_REQUEST.test(message) ? null : namedSource;
 
+  if (namedCorpus === 'dharmasindhu' && DHARMASINDHU_HELD_SUBJECTS.test(message)) {
+    return { isGrounded: false, corpus: 'dharmasindhu', documents: [], groundingPromptText: DHARMASINDHU_NOT_AVAILABLE };
+  }
+
   // 1. Check for Dharm Veer historical hero mention. A hero's name must not
   // answer in place of an explicitly named scripture the user asked about
   // ("Hanuman" in the Ramayana/Sundara Kanda): that would present a modern hero
@@ -531,6 +560,7 @@ export async function retrieveDharmaChatGrounding(input: {
   // A probe that finds nothing confident must look exactly like the old gate refusing:
   // no corpus is reported for a question that was never recognised as scriptural.
   const ungroundedCorpus = hasIntent ? targetCorpus : null;
+  const noPassageNotice = targetCorpus === 'dharmasindhu' ? DHARMASINDHU_NOT_AVAILABLE : null;
 
   try {
     const isDenseRoutedCorpus = targetCorpus === 'pathshala_gita'
@@ -569,7 +599,7 @@ export async function retrieveDharmaChatGrounding(input: {
       title: queryForSearch,
       tradition: input.tradition,
       corpus: targetCorpus,
-      topK: targetCorpus === 'vrat_purana_verses' ? 100 : undefined,
+      topK: targetCorpus === 'vrat_purana_verses' ? 100 : PASSAGES_SHOWN[targetCorpus],
     });
 
     // This source mixes several Puranas. A question about one of them must not be answered with a
@@ -585,7 +615,7 @@ export async function retrieveDharmaChatGrounding(input: {
     }
 
     if (!docs || docs.length === 0) {
-      return { isGrounded: false, corpus: ungroundedCorpus, documents: [], groundingPromptText: null };
+      return { isGrounded: false, corpus: ungroundedCorpus, documents: [], groundingPromptText: noPassageNotice };
     }
 
     const topScore = docs[0]?.score ?? 0;
@@ -614,10 +644,10 @@ export async function retrieveDharmaChatGrounding(input: {
         : topScore >= (isDenseRoutedCorpus ? 0.3 : 0.04);
 
     if (!isRelevant) {
-      return { isGrounded: false, corpus: ungroundedCorpus, documents: [], groundingPromptText: null };
+      return { isGrounded: false, corpus: ungroundedCorpus, documents: [], groundingPromptText: noPassageNotice };
     }
 
-    const topDocs = docs.slice(0, 3);
+    const topDocs = docs.slice(0, PASSAGES_SHOWN[targetCorpus] ?? 3);
     const promptText = buildCorpusGroundingPrompt(targetCorpus, topDocs);
 
     return {
