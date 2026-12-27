@@ -3,6 +3,7 @@ import { resolveRequestProfile, PROFILE_RESOLUTION_PAD_DAYS, shiftDate } from '@
 import { formatOccurrencesToResults, type ClientObservanceResult } from '@/lib/calendar/observance-formatter';
 import { attachMaterialisationBatches, CALENDAR_OCCURRENCE_SELECT } from '@/lib/calendar/occurrence-reader';
 import { deduplicateObservanceResults, filterObservancesToCalculationLocation, whereCalculationPlace } from '@/lib/calendar/response-location';
+import { readViewerRows } from '@/lib/calendar/viewer-days';
 import { readAllRows } from '@/lib/calendar/read-all-rows';
 
 export const runtime = 'nodejs';
@@ -57,7 +58,7 @@ export async function GET(request: NextRequest) {
     sampradaya = resolved.sampradaya;
 
     // Read one place's rows, every page of them, in an order that keeps pages apart.
-    const occurrencesRead = readAllRows<any>((from, to) => {
+    const occurrencesRead = readViewerRows(resolved.context.effectiveCalculationLocation, place => readAllRows<any>((from, to) => {
       let query = supabase
         .from('observance_occurrences')
         .select(CALENDAR_OCCURRENCE_SELECT)
@@ -73,11 +74,11 @@ export async function GET(request: NextRequest) {
       if (tradition && tradition !== 'all') {
         query = query.in('observance_definitions.tradition', [tradition, 'all']);
       }
-      return whereCalculationPlace(query, resolved.context.effectiveCalculationLocation)
+      return whereCalculationPlace(query, place)
         .order('date', { ascending: true })
         .order('id', { ascending: true })
         .range(from, to);
-    });
+    }));
 
     // Query unresolved items from the review queue. Built (not executed) here
     // so it can run concurrently with the occurrence read above -- its filters

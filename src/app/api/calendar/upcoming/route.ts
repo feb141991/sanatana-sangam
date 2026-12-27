@@ -16,6 +16,7 @@ import { selectDisplayObservances } from '@/lib/calendar/display-observances';
 import { getPublishedObservanceStoryCards } from '@/lib/observance-content';
 import { ServerTimingCollector } from '@/lib/server-timing';
 import { deduplicateObservanceResults, filterObservancesToCalculationLocation, whereCalculationPlace } from '@/lib/calendar/response-location';
+import { readViewerRows } from '@/lib/calendar/viewer-days';
 import { readAllRows } from '@/lib/calendar/read-all-rows';
 
 export const runtime = 'nodejs';
@@ -77,7 +78,7 @@ export async function GET(request: NextRequest) {
     const toStr = endDate.toISOString().split('T')[0];
 
     // Read one place's rows, every page of them, in an order that keeps pages apart.
-    const readOccurrences = () => readAllRows<any>((from, to) => {
+    const readOccurrences = () => readViewerRows(resolved.context.effectiveCalculationLocation, place => readAllRows<any>((from, to) => {
       let query = supabase
         .from('observance_occurrences')
         .select(CALENDAR_OCCURRENCE_SELECT)
@@ -108,11 +109,11 @@ export async function GET(request: NextRequest) {
       if (calendarScope === 'major_only') {
         query = query.in('observance_definitions.kind', ['major', 'vrat']);
       }
-      return whereCalculationPlace(query, resolved.context.effectiveCalculationLocation)
+      return whereCalculationPlace(query, place)
         .order('date', { ascending: true })
         .order('id', { ascending: true })
         .range(from, to);
-    });
+    }));
 
     // Query unresolved items from the review queue. Built (not executed) here
     // so it can run concurrently with the occurrence read -- its filters

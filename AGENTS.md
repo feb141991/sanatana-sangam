@@ -864,3 +864,16 @@ Rules:
   Singapore or Madrid had received a festival or vrat reminder. Guard: `src/lib/member-observances.test.ts` (runs the real
   jobs hour by hour; 20 breaks proven red). Not seen on a phone.
 - Still on the reference calendar: the festival e-mail (`festival-email`).
+
+## A Calendar Feed Looks Up the Stored Town, Not the Saved Point (2026-12-27)
+
+- Dates are stored at places rounded by `resolveObservanceLocationBucket`. A request's `effectiveCalculationLocation` is
+  that stored place (`storedPlaceOf`, set once in `resolveRequestProfile`); `observanceLocation` keeps the exact point the
+  member saved. Never query stored dates with the exact point: it matches no row and the list comes back empty, not wrong.
+- A feed reads its rows with `readViewerRows` (`src/lib/calendar/viewer-days.ts`): the town's own rows, plus the Sikh,
+  Buddhist and Jain days the town does not hold, from the reference calendar. A Hindu day is never filled in from another town.
+- Origin: 2026-12-27. `upcoming`, `day`, `month`, `occurrence` and the calendar file asked for the exact point, and 18 of the
+  19 members with a saved location matched no stored row. Found in the code and the database, not reported from a phone. The
+  earlier tests all used Ujjain, the one place stored unrounded. Guard: `src/lib/calendar/viewer-days.test.ts`.
+- Open: a member with a time zone but no saved city still gets Ujjain's days in these feeds, while Home and the reminders use
+  the time zone's reference town. A city nobody has saved before has an empty list until Home or the daily job stores it.

@@ -13,8 +13,10 @@ import {
   CALENDAR_OCCURRENCE_SELECT,
 } from '@/lib/calendar/occurrence-reader';
 import { formatOccurrencesToResults } from '@/lib/calendar/observance-formatter';
-import { filterObservancesToCalculationLocation } from '@/lib/calendar/response-location';
+import { filterObservancesToCalculationLocation, whereCalculationPlace } from '@/lib/calendar/response-location';
+import { readViewerRows } from '@/lib/calendar/viewer-days';
 import { selectFestivalReaderOccurrence } from '@/lib/calendar/festival-reader-selection';
+import type { AtomicObservanceLocation } from '@/lib/calendar/calendar-context';
 import { ServerTimingCollector } from '@/lib/server-timing';
 
 export const runtime = 'nodejs';
@@ -137,31 +139,38 @@ export async function GET(request: NextRequest) {
 
     const calendarProfiles = Array.from(new Set([resolved.calendarProfile, 'legacy-ujjain']));
 
-    let query = client
-      .from('observance_occurrences')
-      .select(CALENDAR_OCCURRENCE_SELECT)
-      .in('definition_id', definitionIds)
-      .in('calendar_profile', calendarProfiles)
-      .gte('date', shiftDate(from, -PROFILE_RESOLUTION_PAD_DAYS))
-      .lte('date', shiftDate(to, PROFILE_RESOLUTION_PAD_DAYS))
-      .eq('observance_definitions.active', true)
-      .eq('publication_status', 'published')
-      .eq('review_status', 'reviewed')
-      .eq('verification_status', 'verified')
-      .eq('audit_status', 'completed')
-      .neq('final_date_source', 'fallback')
-      .order('date', { ascending: true })
-      .limit(ROW_LIMIT + 1);
+    const readFamily = async (place: AtomicObservanceLocation) => {
+      let query = client
+        .from('observance_occurrences')
+        .select(CALENDAR_OCCURRENCE_SELECT)
+        .in('definition_id', definitionIds)
+        .in('calendar_profile', calendarProfiles)
+        .gte('date', shiftDate(from, -PROFILE_RESOLUTION_PAD_DAYS))
+        .lte('date', shiftDate(to, PROFILE_RESOLUTION_PAD_DAYS))
+        .eq('observance_definitions.active', true)
+        .eq('publication_status', 'published')
+        .eq('review_status', 'reviewed')
+        .eq('verification_status', 'verified')
+        .eq('audit_status', 'completed')
+        .neq('final_date_source', 'fallback')
+        .order('date', { ascending: true })
+        .limit(ROW_LIMIT + 1);
 
-    if (resolved.tradition !== 'all') {
-      query = query.in('observance_definitions.tradition', [resolved.tradition, 'all']);
-    }
+      if (resolved.tradition !== 'all') {
+        query = query.in('observance_definitions.tradition', [resolved.tradition, 'all']);
+      }
 
-    const { data, error } = await timings.measure('occurrences_query', 'Occurrences Query', () => query);
-    if (error || (data?.length ?? 0) > ROW_LIMIT) throw new Error('occurrence_family');
+      // One place at a time: a monthly observance over every stored place passes the row limit by itself.
+      const { data, error } = await whereCalculationPlace(query, place);
+      if (error || (data?.length ?? 0) > ROW_LIMIT) throw new Error('occurrence_family');
+      return data ?? [];
+    };
+    const data = await timings.measure('occurrences_query', 'Occurrences Query', () =>
+      readViewerRows(resolved.context.effectiveCalculationLocation, readFamily)
+    );
 
     const rows = await timings.measure('attach_batches', 'Attach Batches', () =>
-      attachMaterialisationBatches(data ?? [], undefined, resolved.calendarProfile, resolved.context.effectiveCalculationLocation)
+      attachMaterialisationBatches(data, undefined, resolved.calendarProfile, resolved.context.effectiveCalculationLocation)
     );
 
     const results = await timings.measure('formatting', 'Formatting', () =>

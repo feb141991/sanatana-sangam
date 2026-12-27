@@ -5,6 +5,9 @@ import { localSpiritualDate } from '@/lib/sacred-time';
 import { CALENDAR_OCCURRENCE_SELECT, attachMaterialisationBatches } from './occurrence-reader';
 import { formatOccurrencesToResults, type ClientObservanceResult } from './observance-formatter';
 import { buildObservanceSeries } from './observance-series';
+import { readAllRows } from './read-all-rows';
+import { whereCalculationPlace } from './response-location';
+import { readViewerRows } from './viewer-days';
 import { isReviewedCalendarEligibility } from './regional-calendar-provenance';
 
 export type CalendarSubscriptionSettings = Pick<RequestProfile, 'calendarProfile' | 'tradition' | 'sampradaya' | 'timezone' | 'context'>;
@@ -27,21 +30,17 @@ export async function loadSubscriptionEvents(supabase: SupabaseClient, settings:
   subscriptionSettings(settings);
   const from = localSpiritualDate(settings.timezone!, 4);
   const to = shiftDate(from, 180);
-  const rows = [];
-  for (let offset = 0; ; offset += 500) {
-    const { data, error } = await supabase.from('observance_occurrences')
+  const rows = await readViewerRows(settings.context.effectiveCalculationLocation, place => readAllRows<any>(async (first, last) => {
+    const { data, error } = await whereCalculationPlace(supabase.from('observance_occurrences')
       .select(CALENDAR_OCCURRENCE_SELECT)
       .gte('date', shiftDate(from, -PROFILE_RESOLUTION_PAD_DAYS))
       .lte('date', shiftDate(to, PROFILE_RESOLUTION_PAD_DAYS))
       .in('calendar_profile', [settings.calendarProfile, 'legacy-ujjain'])
       .eq('observance_definitions.active', true)
-      .in('observance_definitions.tradition', [settings.tradition, 'all'])
-      .order('id').range(offset, offset + 499);
-    if (error) throw new Error('CALENDAR_UNAVAILABLE');
-    rows.push(...(data ?? []));
-    if (!data || data.length < 500) break;
-    if (offset >= 9500) throw new Error('CALENDAR_UNAVAILABLE');
-  }
+      .in('observance_definitions.tradition', [settings.tradition, 'all']), place)
+      .order('id').range(first, last);
+    return { data, error: error ? new Error('CALENDAR_UNAVAILABLE') : null };
+  }));
   // Keep unverified siblings through canonical resolution; filtering them out
   // before resolution can incorrectly promote an alternative to primary.
   const enriched = await attachMaterialisationBatches(rows, undefined, settings.calendarProfile, settings.context.effectiveCalculationLocation);

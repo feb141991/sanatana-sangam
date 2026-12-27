@@ -40,6 +40,7 @@ import {
   type TraditionProfileDefinition,
 } from '@/lib/calendar/calendar-context';
 import { pickTraditionProfileRow, traditionProfileLookupSlugs } from '@/lib/calendar/tradition-profile-lookup';
+import { storedPlaceOf } from './viewer-days';
 
 export const DEFAULT_CALENDAR_PROFILE = 'legacy-ujjain';
 
@@ -212,7 +213,7 @@ export async function resolveRequestProfile(
   const selectedTraditionProfile = traditionProfileDefinition?.slug ?? null;
 
   // Resolve pure ResolvedCalendarContext ONCE per request
-  const context = resolveCalendarContext({
+  const resolvedContext = resolveCalendarContext({
     calendarProfile: calendarProfile || null,
     traditionProfile: selectedTraditionProfile,
     calendarProfileDefinition: profileError ? null : calendarProfileDefinition,
@@ -222,6 +223,11 @@ export async function resolveRequestProfile(
     invalidCredentials,
     dbError: profileError,
   });
+  // Dates are stored at rounded places, so the exact point a member saved matches no row. `observanceLocation` keeps it.
+  const context: ResolvedCalendarContext = {
+    ...resolvedContext,
+    effectiveCalculationLocation: storedPlaceOf(resolvedContext.effectiveCalculationLocation),
+  };
 
   return {
     supabase,
