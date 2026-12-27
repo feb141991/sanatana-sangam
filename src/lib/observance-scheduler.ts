@@ -34,6 +34,8 @@ export type ObservanceProfile = {
   sampradaya: string | null;
   gender_context: string | null;
   timezone: string | null;
+  latitude?: number | null;
+  longitude?: number | null;
   wants_festival_reminders: boolean | null;
   wants_vrat_reminders?: boolean | null;
   wants_tithi_reminders?: boolean | null;
@@ -126,6 +128,8 @@ function formatReminderBody(
 export function generateObservanceScheduleCandidates(input: {
   users: ObservanceProfile[];
   observances: ReviewedObservance[];
+  /** The days of the member's own town (fetchMemberObservances), already read for their calendar profile. */
+  observancesOf?: (user: ObservanceProfile) => ReviewedObservance[];
   incompleteSeriesIds?: Set<string>;
   now: Date;
   categoryFilter?: ObservanceCategory | "all";
@@ -165,7 +169,8 @@ export function generateObservanceScheduleCandidates(input: {
     const tz = resolveTimeZone(user.timezone);
     const reminderTime = user.observance_reminder_time || "08:00";
 
-    const ownDays = ownReading(deduplicatedObservances, input.methodsOf?.(user.sampradaya), { onlyIfSure: true }).rows;
+    const days = input.observancesOf ? deduplicateTithiVrats(input.observancesOf(user)) : deduplicatedObservances;
+    const ownDays = ownReading(days, input.methodsOf?.(user.sampradaya), { onlyIfSure: true }).rows;
     for (const observance of ownDays) {
       if (!isReviewedCalendarEligibility(observance)) {
         recordSuppression('non_final_calendar_date');
@@ -228,7 +233,9 @@ export function generateObservanceScheduleCandidates(input: {
           slug: observance.slug,
           date: observance.date,
           tradition: observance.tradition || "all",
-          calendarProfile: observance.calendar_profile ?? null,
+          // Days read for this member need no second look at the profile: a member who never chose one, or a day kept
+          // in the reference calendar only, would fail it.
+          calendarProfile: input.observancesOf ? null : observance.calendar_profile ?? null,
           sampradaya: observance.sampradaya ?? null,
           audience,
           sourceEligible: true,

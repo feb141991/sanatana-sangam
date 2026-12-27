@@ -122,8 +122,19 @@ export function makeFakeCalendarDb(
       gte: (column: string, value: unknown) => { filters.push(r => compare(valueOf(r, column), value) >= 0); return query; },
       lt: (column: string, value: unknown) => { filters.push(r => compare(valueOf(r, column), value) < 0); return query; },
       lte: (column: string, value: unknown) => { filters.push(r => compare(valueOf(r, column), value) <= 0); return query; },
-      // Only the forms the calendar code writes: `column.eq|lt|gt|neq.value`, `column.is.null` and `not.in (a,b)`.
+      // Only the forms the calendar code writes: `column.eq|lt|gt|neq.value`, `column.is.null`, `not.in (a,b)`,
+      // and `and(...)` groups of `column.gte|lte.value`.
       or: (expression: string, settings?: { foreignTable?: string }) => {
+        if (expression.startsWith('and(')) {
+          const groups = [...expression.matchAll(/and\(([^)]*)\)/g)].map(([, group]) => group.split(',').map(term => term.split('.')));
+          filters.push(row => groups.some(group => group.every(([column, operator, value]) => {
+            if (operator !== 'gte' && operator !== 'lte') throw new Error(`fake database: unsupported filter ${operator}`);
+            if (row[column] == null) return false;
+            const difference = compare(row[column], value);
+            return operator === 'gte' ? difference >= 0 : difference <= 0;
+          })));
+          return query;
+        }
         const terms = expression.split(',').map(term => term.split('.'));
         filters.push(row => terms.some(([column, operator, value]) => {
           const r = settings?.foreignTable ? row[settings.foreignTable] ?? {} : row;

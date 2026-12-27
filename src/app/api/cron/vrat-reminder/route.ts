@@ -19,12 +19,26 @@ import {
 } from '@/lib/observance-notification-source';
 import { fetchIncompleteSeriesOccurrenceIds } from '@/lib/calendar/observance-series-eligibility';
 import { ownReading } from '@/lib/calendar/own-reading';
+import { fetchMemberObservances, MEMBER_PLACE_COLUMNS } from '@/lib/member-observances';
+import { shiftCivilDate } from '@/lib/observance-timing';
+
+// The job runs every hour and reaches each member between 09:00 and 11:59 on their own clock. The first run in that window
+// sends; the later ones are refused by the notification key, and catch a member whose quiet hours or a failed run got in
+// the way.
+const TARGET_LOCAL_HOUR = 10;
+const TOLERANCE_HOURS = 1;
 
 // ─── Vrat Reminder Cron ──────────────────────────────────────────────────────
 // Sends occurrence-backed reminders for reviewed recurring vrats. General
 // observances such as Ekadashi/Pradosh/Purnima/Amavasya are sent to all
 // eligible Hindu users; women-focused vrats keep a separate audience branch and
 // copy while sharing the same reviewed source, time-window, and dedupe plumbing.
+// The day is the one of the member's own town (member-observances.ts).
+
+function splitByAudience(observances: ReviewedObservance[]) {
+  const vrats = deduplicateTithiVrats(observances);
+  return { general: filterGeneralOccurrenceBackedVrats(vrats), female: filterWomenFocusedVrats(vrats) };
+}
 
 function buildVratReminderBody(
   vratName: string,
@@ -100,38 +114,35 @@ export async function GET(request: Request) {
 
   try {
     const now = new Date();
-    const targetLocalHour = 9;
     const baseUrl = new URL(request.url).origin;
     const previewDays = Math.max(0, Math.min(30, Number(new URL(request.url).searchParams.get('previewDays') ?? 0) || 0));
 
-    const { observances, error: observanceError } = await fetchReviewedObservancesForNotifications(supabase, ['vrat']);
-    if (observanceError) {
-      console.error('[vrat-reminder] reviewed observances query failed:', observanceError);
-      return NextResponse.json({ error: `Reviewed vrat source unavailable: ${observanceError.message}` }, { status: 500 });
-    }
-
-    // Reject occurrences whose parent multi-day series (e.g. Navratri,
-    // Diwali-five-days) is currently incomplete/under_review, so a
-    // reviewed-and-published single occurrence never gets notified while a
-    // sibling in the same series is missing, disputed, or unreviewed.
-    const incompleteSeriesIds = await fetchIncompleteSeriesOccurrenceIds(
-      supabase,
-      observances.map((o) => o.slug),
-      observances.map((o) => o.date),
-    );
-    const seriesEligibleObservances = incompleteSeriesIds.size === 0
-      ? observances
-      : observances.filter((o) => !o.id || !incompleteSeriesIds.has(o.id));
-
-    const deduplicatedObservances = deduplicateTithiVrats(seriesEligibleObservances);
-
-    const generalVrats = filterGeneralOccurrenceBackedVrats(deduplicatedObservances);
-    const femaleVrats = filterWomenFocusedVrats(deduplicatedObservances);
-    if (generalVrats.length === 0 && femaleVrats.length === 0) {
-      return NextResponse.json({ message: 'No reviewed vrat source rows eligible for reminder', sent: 0 });
-    }
-
+    // A look at the reference calendar's coming days. It writes to nobody.
     if (isDryRun && previewDays > 0) {
+      const { observances, error: observanceError } = await fetchReviewedObservancesForNotifications(supabase, ['vrat']);
+      if (observanceError) {
+        console.error('[vrat-reminder] reviewed observances query failed:', observanceError);
+        return NextResponse.json({ error: `Reviewed vrat source unavailable: ${observanceError.message}` }, { status: 500 });
+      }
+
+      // Reject occurrences whose parent multi-day series (e.g. Navratri,
+      // Diwali-five-days) is currently incomplete/under_review, so a
+      // reviewed-and-published single occurrence never gets notified while a
+      // sibling in the same series is missing, disputed, or unreviewed.
+      const incompleteSeriesIds = await fetchIncompleteSeriesOccurrenceIds(
+        supabase,
+        observances.map((o) => o.slug),
+        observances.map((o) => o.date),
+      );
+      const seriesEligibleObservances = incompleteSeriesIds.size === 0
+        ? observances
+        : observances.filter((o) => !o.id || !incompleteSeriesIds.has(o.id));
+
+      const { general: generalVrats, female: femaleVrats } = splitByAudience(seriesEligibleObservances);
+      if (generalVrats.length === 0 && femaleVrats.length === 0) {
+        return NextResponse.json({ message: 'No reviewed vrat source rows eligible for reminder', sent: 0 });
+      }
+
       const localDate = getLocalDateIso(now, 'UTC');
       const previewRows: ObservanceNotificationPreview[] = [];
 
@@ -155,7 +166,7 @@ export async function GET(request: Request) {
 
     const { data: users, error: usersError } = await supabase
       .from('profiles')
-      .select('id, tradition, sampradaya, gender_context, timezone, wants_vrat_reminders, notification_quiet_hours_start, notification_quiet_hours_end')
+      .select(`id, tradition, sampradaya, gender_context, ${MEMBER_PLACE_COLUMNS}, wants_vrat_reminders, notification_quiet_hours_start, notification_quiet_hours_end`)
       .or('tradition.eq.hindu,tradition.is.null');
 
     if (usersError) {
@@ -165,7 +176,46 @@ export async function GET(request: Request) {
       return NextResponse.json({ message: 'No target users found', sent: 0 });
     }
 
+    const eligibleUsers = users.filter((user) => {
+      // Vrat reminders have their own preference. Falling back to the festival
+      // flag here made the Vrat switch ineffective in the legacy delivery path.
+      // Treat an unset/null value as opt-out; the schema default handles existing
+      // accounts without silently granting consent on an incomplete row.
+      if (user.wants_vrat_reminders !== true) return false;
+      return canSendInLocalWindow(
+        now,
+        resolveTimeZone(user.timezone),
+        TARGET_LOCAL_HOUR,
+        user.notification_quiet_hours_start ?? null,
+        user.notification_quiet_hours_end ?? null,
+        TOLERANCE_HOURS,
+      );
+    });
+    // Most hourly runs end here, before anything else is read.
+    if (eligibleUsers.length === 0) {
+      return NextResponse.json({ message: 'No users in the local reminder window', sent: 0 });
+    }
+
     const methodsOf = await fetchReadingMethods(supabase);
+
+    // Somebody's date is yesterday's or tomorrow's in UTC, and tomorrow is reminded of too.
+    const utcToday = now.toISOString().slice(0, 10);
+    const memberDays = await fetchMemberObservances(supabase, eligibleUsers, ['vrat'], {
+      fromDate: shiftCivilDate(utcToday, -1) ?? utcToday,
+      toDate: shiftCivilDate(utcToday, 2) ?? utcToday,
+    });
+    if (memberDays.error) {
+      console.error('[vrat-reminder] reviewed observances query failed:', memberDays.error);
+      return NextResponse.json({ error: `Reviewed vrat source unavailable: ${memberDays.error.message}` }, { status: 500 });
+    }
+    // Members of one town share one array, so each town is prepared once.
+    const prepared = new Map<ReviewedObservance[], ReturnType<typeof splitByAudience>>();
+    const vratsOf = (user: (typeof eligibleUsers)[number]) => {
+      const days = memberDays.of(user);
+      const vrats = prepared.get(days) ?? splitByAudience(days);
+      prepared.set(days, vrats);
+      return vrats;
+    };
 
     const notifications: Array<{
       user_id: string;
@@ -182,34 +232,18 @@ export async function GET(request: Request) {
       _push_url: string;
     }> = [];
     const previewRows: ObservanceNotificationPreview[] = [];
-    const eligibleUserIds = new Set<string>();
 
-    for (const user of users) {
-      // Vrat reminders have their own preference. Falling back to the festival
-      // flag here made the Vrat switch ineffective in the legacy delivery path.
-      // Treat an unset/null value as opt-out; the schema default handles existing
-      // accounts without silently granting consent on an incomplete row.
-      if (user.wants_vrat_reminders !== true) continue;
-
+    for (const user of eligibleUsers) {
       const tz = resolveTimeZone(user.timezone);
       const localDate = getLocalDateIso(now, tz);
-
-      if (!canSendInLocalWindow(
-        now,
-        tz,
-        targetLocalHour,
-        user.notification_quiet_hours_start ?? null,
-        user.notification_quiet_hours_end ?? null
-      )) continue;
-
-      eligibleUserIds.add(user.id);
+      const { general, female } = vratsOf(user);
 
       const audienceGroups: Array<{ audience: ObservanceNotificationAudience; vrats: ReviewedObservance[] }> = [
-        { audience: 'general', vrats: ownReading(generalVrats, methodsOf(user.sampradaya), { onlyIfSure: true }).rows },
+        { audience: 'general', vrats: ownReading(general, methodsOf(user.sampradaya), { onlyIfSure: true }).rows },
       ];
 
       if (user.gender_context === 'female' || user.gender_context == null) {
-        audienceGroups.push({ audience: 'female', vrats: femaleVrats });
+        audienceGroups.push({ audience: 'female', vrats: female });
       }
 
       for (const { audience, vrats } of audienceGroups) {
@@ -246,8 +280,8 @@ export async function GET(request: Request) {
 
     if (isDryRun || skipDelivery) {
       return NextResponse.json(buildNotificationSafetyResponse('vrat', { isDryRun, isDisabled: skipDelivery, skipDelivery, disabledReason }, {
-        eligibleCount: eligibleUserIds.size,
-        skippedCount: users.length - eligibleUserIds.size,
+        eligibleCount: eligibleUsers.length,
+        skippedCount: users.length - eligibleUsers.length,
         wouldSendCount: notifications.length,
         preview: previewRows.slice(0, 100),
       }));
@@ -317,6 +351,7 @@ export async function GET(request: Request) {
       message: 'Vrat reminders sent',
       reminded: totalInserted,
       push_targets: totalPushSent,
+      towns_without_dates: memberDays.townsWithoutDates,
     });
   } catch (error) {
     console.error('[vrat-reminder] cron crashed:', error);

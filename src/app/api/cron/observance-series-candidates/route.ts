@@ -1,8 +1,8 @@
 import { NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
 import { getCandidateTypePipelineMode, isCandidateResolverGloballyEnabled } from '@/lib/notification-candidate-pipeline-mode';
-import { fetchReviewedObservancesForNotifications } from '@/lib/observance-notification-source';
-import { fetchIncompleteSeriesOccurrenceIds } from '@/lib/calendar/observance-series-eligibility';
+import type { ReviewedObservance } from '@/lib/observance-notification-source';
+import { fetchMemberObservances, MEMBER_PLACE_COLUMNS, type MemberPlace } from '@/lib/member-observances';
 import { produceSeriesCandidates, type ReviewedSeriesOccurrence } from '@/lib/series-candidate-producer';
 import { getLocalDateIso, isHourInQuietWindow } from '@/lib/sacred-time';
 import { shiftCivilDate } from '@/lib/observance-timing';
@@ -36,13 +36,14 @@ export async function GET(request: Request) {
       timezone: string;
       tradition: string | null;
       calendarProfile: string | null;
+      place: MemberPlace;
       targetDates: string[];
     }> = [];
     let lastProfileId: string | null = null;
     let optedOut = 0;
     for (;;) {
       let profilesQuery = supabase.from('profiles')
-        .select('id, timezone, tradition, calendar_profile, wants_festival_reminders, notification_quiet_hours_start, notification_quiet_hours_end, is_deleting')
+        .select(`id, tradition, ${MEMBER_PLACE_COLUMNS}, wants_festival_reminders, notification_quiet_hours_start, notification_quiet_hours_end, is_deleting`)
         .or('is_deleting.is.null,is_deleting.eq.false')
         .order('id', { ascending: true })
         .limit(PROFILE_PAGE_SIZE);
@@ -67,6 +68,7 @@ export async function GET(request: Request) {
           timezone,
           tradition: profile.tradition,
           calendarProfile: profile.calendar_profile,
+          place: profile,
           targetDates,
         });
       }
@@ -80,20 +82,16 @@ export async function GET(request: Request) {
     if (targetDates.length === 0) {
       return NextResponse.json({ ok: true, mode, eligibleOccurrences: 0, candidatesGenerated: 0, candidatesInserted: 0, optedOutProfiles: optedOut, skippedForPastLocalSlot: 0 });
     }
-    const observanceResult = await fetchReviewedObservancesForNotifications(
+    // Each member's own town, with incomplete series already left out.
+    const memberDays = await fetchMemberObservances(
       supabase,
+      eligibleProfiles.map((profile) => profile.place),
       ['major', 'regional', 'vrat'],
       { fromDate: targetDates[0], toDate: targetDates[targetDates.length - 1] },
     );
-    if (observanceResult.error) throw new Error(`Reviewed occurrences query failed: ${observanceResult.error.message}`);
-    const observances = observanceResult.observances.filter((occurrence) => occurrence.slug);
-    const incompleteIds = await fetchIncompleteSeriesOccurrenceIds(
-      supabase,
-      observances.map((occurrence) => occurrence.slug),
-      observances.map((occurrence) => occurrence.date),
-    );
-    const occurrenceRows: ReviewedSeriesOccurrence[] = observances
-      .filter((occurrence) => occurrence.id && !incompleteIds.has(occurrence.id))
+    if (memberDays.error) throw new Error(`Reviewed occurrences query failed: ${memberDays.error.message}`);
+    const toSeriesRows = (observances: ReviewedObservance[]): ReviewedSeriesOccurrence[] => observances
+      .filter((occurrence) => occurrence.id && occurrence.slug)
       .map((occurrence) => ({
         id: occurrence.id,
         slug: occurrence.slug!,
@@ -127,7 +125,7 @@ export async function GET(request: Request) {
       insertedCount += data?.length ?? 0;
     };
     for (const profile of eligibleProfiles) {
-      const matchingOccurrences = occurrenceRows.filter((occurrence) =>
+      const matchingOccurrences = toSeriesRows(memberDays.of(profile.place)).filter((occurrence) =>
         profile.calendarProfile === DEFAULT_CALENDAR_PROFILE
         && occurrence.calendarProfile === profile.calendarProfile
         && (!profile.tradition || occurrence.tradition === 'all' || occurrence.tradition === profile.tradition),
@@ -157,7 +155,7 @@ export async function GET(request: Request) {
     return NextResponse.json({
       ok: true,
       mode,
-      eligibleOccurrences: occurrenceRows.length,
+      eligibleOccurrences: memberDays.all.length,
       candidatesGenerated: generatedCount,
       candidatesInserted: insertedCount,
       optedOutProfiles: optedOut,

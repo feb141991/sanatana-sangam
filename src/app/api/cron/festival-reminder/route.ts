@@ -13,6 +13,14 @@ import {
 } from '@/lib/observance-notification-source';
 import { fetchIncompleteSeriesOccurrenceIds } from '@/lib/calendar/observance-series-eligibility';
 import { ownReading } from '@/lib/calendar/own-reading';
+import { fetchMemberObservances, MEMBER_PLACE_COLUMNS } from '@/lib/member-observances';
+import { shiftCivilDate } from '@/lib/observance-timing';
+
+// The job runs every hour and reaches each member between 09:00 and 11:59 on their own clock. The first run in that window
+// sends; the later ones are refused by the notification key, and catch a member whose quiet hours or a failed run got in
+// the way.
+const TARGET_LOCAL_HOUR = 10;
+const TOLERANCE_HOURS = 1;
 
 function isMissingObservanceModel(error: unknown): boolean {
   const message = error instanceof Error ? error.message : String(error ?? '');
@@ -40,9 +48,9 @@ function buildFestivalReminderBody(tradition: string | null | undefined, festiva
 }
 
 // ─── Festival Reminder Cron ───────────────────────────────────────────────────
-// Schedule: 0 7 * * * (daily on Vercel Hobby — route still filters by user local morning)
-// Checks if any festival is exactly 7 days or 1 day away in the user's local date.
-// Sends only tradition-relevant or shared festivals.
+// Schedule: every hour (vercel.json); a member is reached in the morning of their own time zone.
+// Reminds of festivals that fall today or tomorrow by the member's own date, on the day of the member's own town
+// (member-observances.ts). Sends only tradition-relevant or shared festivals.
 // The app notification surfaces read from this notifications table.
 
 export async function GET(request: Request) {
@@ -92,47 +100,47 @@ export async function GET(request: Request) {
     const baseUrl = new URL(request.url).origin;
     const previewDays = Math.max(0, Math.min(30, Number(new URL(request.url).searchParams.get('previewDays') ?? 0) || 0));
     const now = new Date();
-    const targetLocalHour = 9;
 
-    const {
-      observances: reviewedFestivals,
-      error: observanceError,
-    } = await fetchReviewedObservancesForNotifications(supabase, ['major', 'regional']);
-
-    if (observanceError && !isMissingObservanceModel(observanceError)) {
-      console.error('Festival cron reviewed observances query failed:', observanceError);
-      return NextResponse.json(
-        { error: `Reviewed observances query failed: ${observanceError.message}` },
-        { status: 500 }
-      );
-    }
-
-    if (observanceError && isMissingObservanceModel(observanceError)) {
-      console.error('Festival cron observance model missing; refusing static fallback for push notifications');
-      return NextResponse.json({
-        message: 'Reviewed observance model unavailable; festival push skipped',
-        sent: 0,
-      });
-    }
-
-    // Reject occurrences whose parent multi-day series (e.g. Navratri,
-    // Diwali-five-days) is currently incomplete/under_review, so a
-    // reviewed-and-published single occurrence never gets notified while a
-    // sibling in the same series is missing, disputed, or unreviewed.
-    const incompleteSeriesIds = await fetchIncompleteSeriesOccurrenceIds(
-      supabase,
-      reviewedFestivals.map((f) => f.slug),
-      reviewedFestivals.map((f) => f.date),
-    );
-    const festivals = incompleteSeriesIds.size === 0
-      ? reviewedFestivals
-      : reviewedFestivals.filter((f) => !f.id || !incompleteSeriesIds.has(f.id));
-
-    if (festivals.length === 0) {
-      return NextResponse.json({ message: 'No reviewed festivals eligible for reminder', sent: 0 });
-    }
-
+    // A look at the reference calendar's coming days. It writes to nobody.
     if (isDryRun && previewDays > 0) {
+      const {
+        observances: reviewedFestivals,
+        error: observanceError,
+      } = await fetchReviewedObservancesForNotifications(supabase, ['major', 'regional']);
+
+      if (observanceError && !isMissingObservanceModel(observanceError)) {
+        console.error('Festival cron reviewed observances query failed:', observanceError);
+        return NextResponse.json(
+          { error: `Reviewed observances query failed: ${observanceError.message}` },
+          { status: 500 }
+        );
+      }
+
+      if (observanceError && isMissingObservanceModel(observanceError)) {
+        console.error('Festival cron observance model missing; refusing static fallback for push notifications');
+        return NextResponse.json({
+          message: 'Reviewed observance model unavailable; festival push skipped',
+          sent: 0,
+        });
+      }
+
+      // Reject occurrences whose parent multi-day series (e.g. Navratri,
+      // Diwali-five-days) is currently incomplete/under_review, so a
+      // reviewed-and-published single occurrence never gets notified while a
+      // sibling in the same series is missing, disputed, or unreviewed.
+      const incompleteSeriesIds = await fetchIncompleteSeriesOccurrenceIds(
+        supabase,
+        reviewedFestivals.map((f) => f.slug),
+        reviewedFestivals.map((f) => f.date),
+      );
+      const festivals = incompleteSeriesIds.size === 0
+        ? reviewedFestivals
+        : reviewedFestivals.filter((f) => !f.id || !incompleteSeriesIds.has(f.id));
+
+      if (festivals.length === 0) {
+        return NextResponse.json({ message: 'No reviewed festivals eligible for reminder', sent: 0 });
+      }
+
       const localDate = getLocalDateIso(now, 'UTC');
       const previewRows = festivals
         .map((festival) => {
@@ -152,7 +160,7 @@ export async function GET(request: Request) {
     // Fetch all user IDs
     const { data: users, error: usersError } = await supabase
       .from('profiles')
-      .select('id, tradition, sampradaya, timezone, wants_festival_reminders, notification_quiet_hours_start, notification_quiet_hours_end');
+      .select(`id, tradition, sampradaya, ${MEMBER_PLACE_COLUMNS}, wants_festival_reminders, notification_quiet_hours_start, notification_quiet_hours_end`);
 
     if (usersError) {
       console.error('Festival cron users query failed:', usersError);
@@ -172,9 +180,10 @@ export async function GET(request: Request) {
       return canSendInLocalWindow(
         now,
         timeZone,
-        targetLocalHour,
+        TARGET_LOCAL_HOUR,
         (user as any).notification_quiet_hours_start ?? null,
-        (user as any).notification_quiet_hours_end ?? null
+        (user as any).notification_quiet_hours_end ?? null,
+        TOLERANCE_HOURS,
       );
     });
 
@@ -199,12 +208,29 @@ export async function GET(request: Request) {
 
     const methodsOf = await fetchReadingMethods(supabase);
 
+    // Somebody's date is yesterday's or tomorrow's in UTC, and tomorrow is reminded of too.
+    const utcToday = now.toISOString().slice(0, 10);
+    const memberDays = await fetchMemberObservances(supabase, eligibleUsers as any[], ['major', 'regional'], {
+      fromDate: shiftCivilDate(utcToday, -1) ?? utcToday,
+      toDate: shiftCivilDate(utcToday, 2) ?? utcToday,
+    });
+    if (memberDays.error) {
+      console.error('Festival cron observances query failed:', memberDays.error);
+      if (isMissingObservanceModel(memberDays.error)) {
+        return NextResponse.json({ message: 'Reviewed observance model unavailable; festival push skipped', sent: 0 });
+      }
+      return NextResponse.json(
+        { error: `Reviewed observances query failed: ${memberDays.error.message}` },
+        { status: 500 }
+      );
+    }
+
     for (const user of eligibleUsers) {
       const timeZone = resolveTimeZone((user as any).timezone);
       const localDate = getLocalDateIso(now, timeZone);
       const userTradition = (user as any).tradition ?? null;
 
-      for (const festival of ownReading(festivals, methodsOf((user as any).sampradaya), { onlyIfSure: true }).rows) {
+      for (const festival of ownReading(memberDays.of(user as any), methodsOf((user as any).sampradaya), { onlyIfSure: true }).rows) {
         const festivalTradition = (festival as any).tradition ?? null;
         const isRelevantTradition = !userTradition
           || !festivalTradition
@@ -318,7 +344,8 @@ export async function GET(request: Request) {
 
     return NextResponse.json({
       message: `Festival reminders sent`,
-      festivals: festivals.map((f) => f.name),
+      festivals: [...new Set(notifications.map((notification) => notification.title))],
+      towns_without_dates: memberDays.townsWithoutDates,
       users:    users.length,
       inserted: totalInserted,
       push_targets: totalPushTargets,

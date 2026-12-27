@@ -49,6 +49,11 @@ vi.mock('@/lib/observance-notification-source', () => ({
   filterWomenFocusedVrats: () => [],
 }));
 
+vi.mock('@/lib/member-observances', () => ({
+  MEMBER_PLACE_COLUMNS: 'calendar_profile, latitude, longitude, timezone',
+  fetchMemberObservances: async () => ({ of: () => [], all: [], townsWithoutDates: 0, error: null }),
+}));
+
 vi.mock('@/lib/calendar/observance-series-eligibility', () => ({
   fetchIncompleteSeriesOccurrenceIds: async () => new Set(),
 }));
@@ -91,7 +96,7 @@ describe('legacy Vrat reminder preference', () => {
     const response = await GET(makeRequest());
     const body = await response.json();
 
-    expect(body.message).toBe('No vrat reminders due today');
+    expect(body.message).toBe('No users in the local reminder window');
     expect(mocks.selectedColumns).toContain('wants_vrat_reminders');
     expect(mocks.selectedColumns).not.toContain('wants_festival_reminders');
   });

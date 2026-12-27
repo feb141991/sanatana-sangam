@@ -7,10 +7,10 @@ import {
 } from '@/lib/observance-scheduler';
 import {
   fetchReadingMethods,
-  fetchReviewedObservancesForNotifications,
+  type ReviewedObservance,
   type ReviewedObservanceKind,
 } from '@/lib/observance-notification-source';
-import { fetchIncompleteSeriesOccurrenceIds } from '@/lib/calendar/observance-series-eligibility';
+import { fetchMemberObservances } from '@/lib/member-observances';
 import { shiftCivilDate } from '@/lib/observance-timing';
 
 function isMissingObservanceModel(error: unknown): boolean {
@@ -100,6 +100,8 @@ export async function GET(request: Request) {
         sampradaya,
         gender_context,
         timezone,
+        latitude,
+        longitude,
         wants_festival_reminders,
         wants_vrat_reminders,
         wants_tithi_reminders,
@@ -121,6 +123,8 @@ export async function GET(request: Request) {
           sampradaya,
           gender_context,
           timezone,
+          latitude,
+          longitude,
           wants_festival_reminders,
           notification_quiet_hours_start,
           notification_quiet_hours_end,
@@ -157,8 +161,19 @@ export async function GET(request: Request) {
       allowedKinds.push('vrat');
     }
 
-    const { observances: rawObservances, error: observanceError } =
-      await fetchReviewedObservancesForNotifications(supabase, allowedKinds);
+    // The days to read. Occurrence dates are civil dates qualified by their own calendar profile;
+    // use a one-day UTC cushion at both edges so user timezones near midnight
+    // aren't excluded by the cron host's UTC date.
+    const utcToday = now.toISOString().slice(0, 10);
+    const todayIso = shiftCivilDate(utcToday, -1) ?? utcToday;
+    const maxDateIso = shiftCivilDate(utcToday, daysAhead + 1) ?? utcToday;
+
+    // Each member gets the days of their own town (member-observances.ts), which leaves incomplete series out.
+    const memberDays = await fetchMemberObservances(supabase, users as ObservanceProfile[], allowedKinds, {
+      fromDate: todayIso,
+      toDate: maxDateIso,
+    });
+    const observanceError = memberDays.error;
 
     if (observanceError && !isMissingObservanceModel(observanceError)) {
       console.error('[observance-schedule] Reviewed observances query failed:', observanceError);
@@ -172,36 +187,19 @@ export async function GET(request: Request) {
       });
     }
 
-    // 3. Filter observances to relevant upcoming date window
-    // Occurrence dates are civil dates qualified by their own calendar profile;
-    // use a one-day UTC cushion at both edges so user timezones near midnight
-    // aren't excluded by the cron host's UTC date.
-    const utcToday = now.toISOString().slice(0, 10);
-    const todayIso = shiftCivilDate(utcToday, -1) ?? utcToday;
-    const maxDateIso = shiftCivilDate(utcToday, daysAhead + 1) ?? utcToday;
-    const windowObservances = rawObservances.filter(
-      (o) => o.date >= todayIso && o.date <= maxDateIso
-    );
-
-    if (windowObservances.length === 0) {
+    const inWindow = (o: ReviewedObservance) => o.date >= todayIso && o.date <= maxDateIso;
+    if (!memberDays.all.some(inWindow)) {
       return NextResponse.json({
         message: `No reviewed observances found between ${todayIso} and ${maxDateIso}`,
         scheduledCount: 0,
       });
     }
 
-    // 4. Exclude incomplete multi-day series
-    const incompleteSeriesIds = await fetchIncompleteSeriesOccurrenceIds(
-      supabase,
-      windowObservances.map((o) => o.slug),
-      windowObservances.map((o) => o.date)
-    );
-
-    // 5. Evaluate schedule candidates
+    // 3. Evaluate schedule candidates
     const scheduleResult = generateObservanceScheduleCandidates({
       users: users as ObservanceProfile[],
-      observances: windowObservances,
-      incompleteSeriesIds,
+      observances: memberDays.all.filter(inWindow),
+      observancesOf: (user) => memberDays.of(user).filter(inWindow),
       now,
       categoryFilter: categoryParam,
       methodsOf: await fetchReadingMethods(supabase),
@@ -217,7 +215,7 @@ export async function GET(request: Request) {
       });
     }
 
-    // 6. Live generation: filter to categories currently in 'schedule' mode
+    // 4. Live generation: filter to categories currently in 'schedule' mode
     const liveCandidates = scheduleResult.candidates.filter((c) => {
       const mode = getObservancePipelineMode(c.notification_type);
       return mode === 'schedule';
@@ -232,7 +230,7 @@ export async function GET(request: Request) {
       });
     }
 
-    // 7. Upsert candidates in batches of 100
+    // 5. Upsert candidates in batches of 100
     let totalScheduled = 0;
     for (let i = 0; i < liveCandidates.length; i += 100) {
       const batch = liveCandidates.slice(i, i + 100);

@@ -14,15 +14,17 @@ vi.mock('@supabase/supabase-js', () => ({
   createClient: () => ({
     from: (table: string) => {
       const filters: Array<(row: any) => boolean> = [];
+      let page: [number, number] = [0, 999];
       const query: Record<string, unknown> = {
+        range: (from: number, to: number) => { page = [from, to]; return query; },
         eq: (column: string, value: unknown) => { filters.push((row) => row[column] === value); return query; },
         gte: (column: string, value: number) => { filters.push((row) => row[column] >= value); return query; },
         lte: (column: string, value: number) => { filters.push((row) => row[column] <= value); return query; },
         then: (resolve: (value: unknown) => unknown) => resolve(db.failing.has(table)
           ? { data: null, error: { message: `${table} unavailable` } }
-          : { data: (db.tables[table] ?? []).filter((row) => filters.every((keep) => keep(row))), error: null }),
+          : { data: (db.tables[table] ?? []).filter((row) => filters.every((keep) => keep(row))).slice(page[0], page[1] + 1), error: null }),
       };
-      for (const step of ['select', 'neq', 'or', 'order', 'range']) query[step] = () => query;
+      for (const step of ['select', 'neq', 'or', 'order']) query[step] = () => query;
       return query;
     },
   }),
@@ -40,6 +42,8 @@ vi.mock('@/lib/calendar/observance-series-eligibility', () => ({
 const { GET } = await import('./route');
 
 const UJJAIN = { computed_latitude: 23.1765, computed_longitude: 75.7885, computed_timezone: 'Asia/Kolkata' };
+/** The town the calendar keeps for a member there: rounded to half a degree. */
+const TOWN = { computed_latitude: 23, computed_longitude: 76, computed_timezone: 'Asia/Kolkata' };
 const LONDON = { computed_latitude: 51.5, computed_longitude: 0, computed_timezone: 'Europe/London' };
 
 const occurrence = (id: string, date: string, variant: string, place = UJJAIN, reviewed = true) => ({
@@ -59,6 +63,18 @@ const methods = [
 ];
 
 async function run(day: string) {
+  // The member's town keeps the same days as the reference calendar.
+  const rows = db.tables.observance_occurrences as ReturnType<typeof occurrence>[];
+  const town = rows.filter((row) => row.computed_latitude === UJJAIN.computed_latitude).map((row) => ({ ...row, ...TOWN, id: `${row.id}-town` }));
+  db.tables.observance_occurrences = [...rows, ...town];
+  try {
+    return await runAt(day);
+  } finally {
+    db.tables.observance_occurrences = rows;
+  }
+}
+
+async function runAt(day: string) {
   vi.setSystemTime(new Date(`${day}T04:20:00Z`)); // 09:50 in India
   return GET(new Request('https://example.com/api/cron/vrat-reminder', { headers: { authorization: 'Bearer test-secret' } }));
 }
@@ -67,6 +83,7 @@ async function run(day: string) {
 async function remindersFor(sampradaya: string | null) {
   db.tables.profiles = [{
     id: 'person', tradition: 'hindu', sampradaya, gender_context: 'male', timezone: 'Asia/Kolkata',
+    latitude: 23.1765, longitude: 75.7885,
     wants_vrat_reminders: true, notification_quiet_hours_start: null, notification_quiet_hours_end: null,
   }];
   const sent: string[] = [];

@@ -87,9 +87,25 @@ export async function fetchReadingMethods(
   };
 }
 
+/** For a row that has passed isReviewedNotificationObservance. */
+export function toReviewedObservance(row: any): ReviewedObservance {
+  return {
+    ...mapOccurrenceToFestival(row),
+    slug: row.observance_definitions?.slug ?? null,
+    variant_key: row.variant_key ?? null,
+    sourceEligible: true,
+    reviewStatus: row.review_status,
+    verificationStatus: row.verification_status,
+    publicationStatus: row.publication_status,
+    auditStatus: row.audit_status,
+    finalDateSource: row.final_date_source ?? null,
+    sourceRefs: Array.isArray(row.source_refs) ? row.source_refs : [],
+  };
+}
+
 /**
- * The approved days of the reference calendar. One place only: a reminder sends one date, and every stored city holds the
- * same days again. Both the Smarta and the Vaishnava day are here; the job picks each person's with ownReading().
+ * The approved days of the reference calendar. A job that reminds people does not use these dates as they are: each
+ * member gets the days of their own town, from fetchMemberObservances (member-observances.ts). Both the Smarta and the Vaishnava day are here; the job picks each person's with ownReading().
  */
 export async function fetchReviewedObservancesForNotifications(
   supabase: SupabaseClient,
@@ -133,18 +149,7 @@ export async function fetchReviewedObservancesForNotifications(
   const kindSet = new Set(allowedKinds);
   const observances = filterWithheldJoinedRows(data)
     .filter((row) => isReviewedNotificationObservance(row, kindSet))
-    .map((row) => ({
-      ...mapOccurrenceToFestival(row),
-      slug: row.observance_definitions?.slug ?? null,
-      variant_key: row.variant_key ?? null,
-      sourceEligible: true as const,
-      reviewStatus: row.review_status,
-      verificationStatus: row.verification_status,
-      publicationStatus: row.publication_status,
-      auditStatus: row.audit_status,
-      finalDateSource: row.final_date_source ?? null,
-      sourceRefs: Array.isArray(row.source_refs) ? row.source_refs : [],
-    }));
+    .map(toReviewedObservance);
 
   return { observances, error: null };
 }

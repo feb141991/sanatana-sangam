@@ -75,8 +75,10 @@ vi.mock('@/lib/observance-notification-source', () => ({
   fetchReadingMethods: async () => () => ({ ekadashiMethod: 'smarta' }),
   // The scheduler builds each notification's tap target with this; the route test only needs a stable path.
   buildObservanceActionPath: (o: { route_slug?: string | null; slug?: string | null }) => `/festival/${o.route_slug ?? o.slug ?? 'unknown'}`,
-  fetchReviewedObservancesForNotifications: async () => ({
-    observances: [{
+}));
+
+vi.mock('@/lib/member-observances', () => {
+  const all = [{
       id: 'occ-preview',
       name: 'Preview observance',
       emoji: '🪔',
@@ -87,10 +89,12 @@ vi.mock('@/lib/observance-notification-source', () => ({
       sourceEligible: true,
       route_kind: 'festival',
       route_slug: 'preview-observance',
-    }],
-    error: null,
-  }),
-}));
+    }];
+  return {
+    MEMBER_PLACE_COLUMNS: 'calendar_profile, latitude, longitude, timezone',
+    fetchMemberObservances: async () => ({ of: () => all, all, townsWithoutDates: 0, error: null }),
+  };
+});
 
 vi.mock('@/lib/calendar/observance-series-eligibility', () => ({
   fetchIncompleteSeriesOccurrenceIds: async () => new Set(),

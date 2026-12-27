@@ -841,3 +841,22 @@ Rules:
 - A row that needs an owner is owned by the person who made it or by the configured system account, never by whichever profile is read first. A report with no author to moderate has `content_author_id` null. Slack gets labels and ids, not what the person wrote, their contact or their device.
 - A route that does paid AI work without sign-in has a shared daily ceiling (`checkAiDailyBudget`), not only the per-instance limiter, or generates once and caches. A route with no caller is removed.
 - Origin: 2026-12-27. `/api/feedback` filed guest feedback under the first profile and sent the full message to Slack; `ai/marketing`, `ai/mandali/ground` and `jyotish/reading` had no caller and only a per-instance limit; `community/insight` could generate on every request. Guards: `src/app/api/feedback/route.test.ts`, `src/lib/ai/ip-budget.test.ts`.
+
+## A Reminder Names the Day of the Member's Own Town (2026-12-27)
+
+- A job that reminds people of a festival or vrat reads its days with `fetchMemberObservances`
+  (`src/lib/member-observances.ts`), never `fetchReviewedObservancesForNotifications` alone: that one is the reference
+  calendar, whose date is a day off for about half of the observances in Los Angeles. The town is found as Home finds it
+  (`resolveObservanceLocationBucket`): stored places are rounded, so a member's exact coordinates match no row.
+- Approval stays in one place. A day is sent only when the reference calendar has the same observance approved within three
+  days and its series is complete. A town's Hindu day that is not approved there is sent only if it is the approved date
+  itself. A town with no stored calendar gets nothing until the daily job saves it; another town's date is not a fallback.
+  Days printed in a calendar (Sikh, Buddhist, Jain) come from the reference calendar where a town has no row.
+- `vrat-reminder` and `festival-reminder` run every hour and send between 09:00 and 11:59 on the member's own clock. A job
+  that runs once a day and then checks the local hour reaches only the time zones that share that hour. The notification
+  key stops the later runs, so it must not change between them: it uses the town row's own id.
+- Origin: 2026-12-27, checking the claim "reminders for your city" before it went into a social bio. Everyone was reminded
+  of Ujjain's dates, and the two jobs ran at 04:20 and 05:30 UTC, so in the 30 days before no member in Los Angeles,
+  Singapore or Madrid had received a festival or vrat reminder. Guard: `src/lib/member-observances.test.ts` (runs the real
+  jobs hour by hour; 20 breaks proven red). Not seen on a phone.
+- Still on the reference calendar: the festival e-mail (`festival-email`).
