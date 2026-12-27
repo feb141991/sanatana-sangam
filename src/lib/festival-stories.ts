@@ -361,8 +361,8 @@ export const FESTIVAL_STORIES: FestivalStory[] = [
     "shloka": {
       "text": "कर्मण्येवाधिकारस्ते मा फलेषु कदाचन।\nमा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि।।",
       "transliteration": "Karmaṇyevādhikāraste mā phaleṣu kadācana,\nmā karmaphalaheturbhūrmā te saṅgo'stvakarmaṇi.",
-      "translation": "You have a right to perform your prescribed duties, but you are not entitled to the fruits of your actions. Never consider yourself the cause of the results of your activities, and never be attached to not doing your duty.",
-      "source": "Bhagavad Gita 2.47"
+      "translation": "Thy business is with the action only, never with its fruits; so let not the fruit of action be thy motive, nor be thou to inaction attached.",
+      "source": "Bhagavad Gita 2.47 (tr. Annie Besant)"
     },
     "practice": "Today, choose one task you have been doing with an eye on its outcome. Do it once — just this once — giving your full attention to the quality of the action itself, releasing the result."
   },

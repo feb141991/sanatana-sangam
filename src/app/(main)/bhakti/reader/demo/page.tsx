@@ -34,10 +34,10 @@ export default function GitaReaderDemo() {
         <SacredReader
           shlokaId="gita-2-47"
           sanskrit="कर्मण्येवाधिकारस्ते मा फलेषु कदाचन । मा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि ॥"
-          translation="You have a right to perform your prescribed duties, but you are not entitled to the fruits of your actions."
+          translation="Thy business is with the action only, never with its fruits; so let not the fruit of action be thy motive, nor be thou to inaction attached."
           audioUrl="https://shoonaya-assets.s3.amazonaws.com/audio/gita_2_47.mp3" // Replace with real asset
           tokens={demoTokens}
-          source="Chapter 2, Verse 47"
+          source="Chapter 2, Verse 47 (tr. Annie Besant)"
         />
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 pt-12">

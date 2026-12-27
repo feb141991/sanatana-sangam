@@ -55,6 +55,10 @@ Before changing files, follow `SHOONAYA_WORKFLOW.md` and `SHOONAYA_RULES.md`.
   the translator. Origin: on 2026-12-22 Dhammapada English was found following
   Buddharakkhita's (c) 1985 translation. Guard:
   `src/lib/__tests__/dhammapada-translations.test.ts`.
+  Same class, 2026-12-27: the Gita 2.47 English in the Gita Jayanti story, the reader demo and `ai-personalise` followed a modern copyrighted
+  translation. It is now Annie Besant's (4th edition, 1922), read on Wikisource. Guard: `src/lib/__tests__/gita-translations.test.ts`.
+  Still open: `packages/sadhana-engine/supabase/seed/gita-full.json` and the `scripture_chunks` rows loaded from it carry that kind of wording
+  under a "public domain" label nobody has checked.
 
 ### 4. Database and Auth Safety
 - Derive user identity server-side; never trust a request-body user ID.

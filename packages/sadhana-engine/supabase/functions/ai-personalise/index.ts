@@ -118,7 +118,7 @@ serve(async (req: Request) => {
     const shloka = nextVerse ?? {
       text_id: 'gita', chapter: 2, verse: 47,
       transliteration: 'karmaṇy evādhikāras te mā phaleṣu kadācana',
-      translation: 'You have a right to perform your prescribed duties, but you are not entitled to the fruits of your actions.',
+      translation: 'Thy business is with the action only, never with its fruits.',
       tags: ['karma', 'action', 'duty'],
     };
 
