@@ -42,7 +42,7 @@ export async function POST(req: NextRequest) {
   const admin = createAdminClient();
   const insertPayload = {
     reported_by:       user.id,
-    content_author_id: user.id, // no author user for a stream; reporter as placeholder
+    content_author_id: null, // a stream has no author; naming the reporter here would let a moderator ban them
     content_type:      'live_darshan',
     content_id:        streamId.trim(),
     reason:            reportReason,
@@ -60,7 +60,9 @@ export async function POST(req: NextRequest) {
   scheduleSlack(() => postSlackModerationReport({
     reportId: streamId.trim(),
     contentType: 'Live Darshan Stream',
-    reason: reportReason,
+    // The reporter's words stay in content_reports; Slack gets a fixed label.
+    reason: 'stream_report',
+    details: 'provided',
     reporterId: user.id,
     metadata: { streamId: streamId.trim() },
   }));

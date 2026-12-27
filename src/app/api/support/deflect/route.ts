@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { rateLimitByIp, rejectLargeRequest, asBoundedString } from '@/lib/api-security';
+import { checkAiDailyBudget } from '@/lib/ai/ip-budget';
 import { boundClientMetadata } from '@/lib/support/ticket-access';
 import { performSupportDeflection, type TicketCategory, type ClientMetadata } from '@/lib/support/support-rag';
 
@@ -28,6 +29,9 @@ export async function POST(req: NextRequest) {
     if (!query || query.length < 3) {
       return NextResponse.json({ error: 'Query must be at least 3 characters' }, { status: 400 });
     }
+
+    const overBudget = await checkAiDailyBudget(req, 'support-deflect', 40);
+    if (overBudget) return overBudget;
 
     const category = body.category as TicketCategory | undefined;
     const clientMetadata = boundClientMetadata(body.clientMetadata) as ClientMetadata;

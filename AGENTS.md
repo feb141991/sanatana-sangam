@@ -835,3 +835,9 @@ Rules:
 - Origin: 2026-12-27. The founder asked for every date of 2027 and 2028 in one list and approved it. Hindu month rules had
   put Losar 2027 on 9 March (7 February), Samvatsari 2027 on 5 September (4th) and Asalha Puja 2028 a month late. These
   rules are founder-approved, not council ratified. Guard: `src/lib/calendar/__tests__/jain-buddhist-dates.test.ts`.
+
+## A Member Is Never a Stand-in, and Paid AI Work Has a Ceiling
+
+- A row that needs an owner is owned by the person who made it or by the configured system account, never by whichever profile is read first. A report with no author to moderate has `content_author_id` null. Slack gets labels and ids, not what the person wrote, their contact or their device.
+- A route that does paid AI work without sign-in has a shared daily ceiling (`checkAiDailyBudget`), not only the per-instance limiter, or generates once and caches. A route with no caller is removed.
+- Origin: 2026-12-27. `/api/feedback` filed guest feedback under the first profile and sent the full message to Slack; `ai/marketing`, `ai/mandali/ground` and `jyotish/reading` had no caller and only a per-instance limit; `community/insight` could generate on every request. Guards: `src/app/api/feedback/route.test.ts`, `src/lib/ai/ip-budget.test.ts`.

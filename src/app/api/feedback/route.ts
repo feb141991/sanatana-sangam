@@ -35,20 +35,13 @@ export async function POST(request: NextRequest) {
   const { user } = await getApiUser(request);
   const admin = createAdminClient();
 
-  // If user is authenticated, use user.id. If guest, attempt finding an official/system profile or first profile.
-  let reporterId = user?.id;
-  if (!reporterId) {
-    const fallbackId = process.env.MANDALI_PROMPT_AUTHOR_ID;
-    if (fallbackId) {
-      reporterId = fallbackId;
-    } else {
-      const { data: firstProfile } = await admin.from('profiles').select('id').limit(1).maybeSingle();
-      reporterId = (firstProfile as { id: string } | null)?.id;
-    }
-  }
+  // content_reports needs a reporter. A guest is filed under the official system account,
+  // never under a member: a borrowed profile receives the report receipt and could be banned for it.
+  const reporterId = user?.id ?? process.env.MANDALI_PROMPT_AUTHOR_ID;
 
   if (!reporterId) {
-    return NextResponse.json({ error: 'Unable to record feedback at this time.' }, { status: 500 });
+    console.error('[feedback] no system account configured for guest feedback');
+    return NextResponse.json({ error: 'Unable to record feedback at this time.' }, { status: 503 });
   }
 
   const starTag = parsed.rating ? ` [${parsed.rating}★]` : '';
@@ -67,7 +60,8 @@ export async function POST(request: NextRequest) {
 
   const insertPayload = {
     reported_by: reporterId,
-    content_author_id: reporterId,
+    // Feedback has no author to moderate.
+    content_author_id: null,
     content_type: 'app_feedback',
     content_id: parsed.category,
     reason: reasonSummary,
@@ -89,10 +83,11 @@ export async function POST(request: NextRequest) {
     postSlackModerationReport({
       reportId: created?.id || parsed.category,
       contentType: `App Feedback (${parsed.category}${starTag})`,
-      reason: parsed.message,
+      // What the person wrote, their contact and their device stay inside the product.
+      reason: parsed.category,
       reporterId: user?.id || 'guest',
-      details: parsed.email ? `Contact: ${parsed.email}` : undefined,
-      metadata: { rating: parsed.rating, category: parsed.category, deviceInfo: parsed.deviceInfo },
+      details: 'provided',
+      metadata: { rating: parsed.rating, category: parsed.category },
     }),
   );
 

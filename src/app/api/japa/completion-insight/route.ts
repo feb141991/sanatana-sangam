@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { generateWithProvider } from '@/lib/ai/providers/inference';
-import { rateLimitByIp } from '@/lib/api-security';
+import { checkAiDailyBudget } from '@/lib/ai/ip-budget';
+import { rateLimitByIp, rejectLargeRequest, truncateString } from '@/lib/api-security';
 
 // No per-user auth here on purpose — Japa is usable by guests, so this stays
 // reachable without an account (see docs/NATIVE_AI_RAG_PARITY_AUDIT.md §3.4/§4
@@ -77,6 +78,12 @@ export async function POST(req: NextRequest) {
   const rateRejection = rateLimitByIp(req, COMPLETION_INSIGHT_RATE_LIMIT);
   if (rateRejection) return rateRejection;
 
+  const sizeRejection = rejectLargeRequest(req, 4 * 1024);
+  if (sizeRejection) return sizeRejection;
+
+  const overBudget = await checkAiDailyBudget(req, 'japa-insight', 60);
+  if (overBudget) return overBudget;
+
   try {
     const body = await req.json() as {
       tradition?: string;
@@ -87,12 +94,12 @@ export async function POST(req: NextRequest) {
       timeOfDay?: string;
     };
 
-    const tradition       = body.tradition       ?? 'hindu';
-    const mantraName      = body.mantraName      ?? 'Om Namah Shivaya';
+    const tradition       = truncateString(String(body.tradition ?? 'hindu'), 40);
+    const mantraName      = truncateString(String(body.mantraName ?? 'Om Namah Shivaya'), 120);
     const rounds          = body.rounds          ?? 1;
     const totalBeads      = body.totalBeads      ?? 108;
     const durationMinutes = body.durationMinutes ?? 10;
-    const timeOfDay       = body.timeOfDay       ?? 'morning';
+    const timeOfDay       = truncateString(String(body.timeOfDay ?? 'morning'), 40);
 
     const prompt = buildInsightPrompt({ tradition, mantraName, rounds, totalBeads, durationMinutes, timeOfDay });
 

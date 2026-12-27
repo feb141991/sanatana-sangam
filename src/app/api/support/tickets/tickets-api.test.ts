@@ -20,6 +20,8 @@ vi.mock('@/lib/api-auth', async () => {
 vi.mock('@/lib/api-security', () => ({
   rateLimitByIp: vi.fn().mockReturnValue(null),
   rejectLargeRequest: vi.fn().mockReturnValue(null),
+  clientIp: () => 'test-address',
+  checkDurableRateLimit: vi.fn().mockResolvedValue(null),
   asBoundedString: (str: any) => (typeof str === 'string' ? str : null),
 }));
 

@@ -1,3 +1,4 @@
+import { checkAiDailyBudget } from '@/lib/ai/ip-budget';
 import { resolveTtsRequestProfile } from '@/lib/tts/request-profile';
 import { NextRequest, NextResponse } from 'next/server';
 
@@ -119,6 +120,10 @@ export async function POST(req: NextRequest) {
       meta: { provider: providerLabel, voiceUsed: voiceLabel, qualityUsed: quality, status: 'cached_storage' }
     });
   }
+
+  // Only new audio costs money, so cached playback is never counted against the day.
+  const overBudget = await checkAiDailyBudget(req, 'tts', 150);
+  if (overBudget) return overBudget;
 
   const { cleanedText, usesSSML } = preprocessTTS(text, quality);
 
