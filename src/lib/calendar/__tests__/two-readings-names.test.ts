@@ -21,20 +21,39 @@ const seenBy = (method: 'smarta' | 'vaishnava_suddha', rows: ReturnType<typeof r
       others: result.alternatives.map(other => `${other.civilDate} ${other.profile.tradition}`),
     }));
 
-// Each person sees their own day only, with the other named beside it (founder decision, 24 December 2026).
+// Each person sees their own day only, and nothing of the other (founder decision, 27 December 2026).
 describe('an Ekadashi kept on two days', () => {
   const both = [row('2027-06-14', 'legacy-default'), row('2027-06-15', 'vaishnava_vidhava')];
 
-  it('shows a Smarta the main day, and names the Vaishnava day beside it', () => {
+  it('shows a Smarta the main day only', () => {
     expect(seenBy('smarta', both)).toEqual([
-      { shown: '2027-06-14 Nirjala Ekadashi', others: ['2027-06-15 vaishnava'] },
+      { shown: '2027-06-14 Nirjala Ekadashi', others: [] },
     ]);
   });
 
-  it('shows a Vaishnava their day, says it is the Vaishnava one, and names the main day beside it', () => {
+  it('shows a Vaishnava their day only, and says it is the Vaishnava one', () => {
     expect(seenBy('vaishnava_suddha', both)).toEqual([
-      { shown: '2027-06-15 Nirjala Ekadashi (Vaishnava)', others: ['2027-06-14 smarta'] },
+      { shown: '2027-06-15 Nirjala Ekadashi (Vaishnava)', others: [] },
     ]);
+  });
+
+  it('shows the main day only to somebody who chose no sampradaya', () => {
+    const results = formatOccurrencesToResults(both, [], 'hindu', 'legacy-ujjain', null, '2027-01-01', '2027-12-31',
+      resolveCalendarContext({ calendarProfile: null, traditionProfile: null }));
+    expect(results.map(r => [r.civilDate, r.display_name, r.alternatives])).toEqual([['2027-06-14', 'Nirjala Ekadashi', []]]);
+  });
+
+  it('does not show the other day while it is under review either', () => {
+    const { date: _date, ...rest } = row('2027-06-15', 'vaishnava_vidhava');
+    const inReview = { ...rest, candidate_dates: ['2027-06-15'], ambiguity_type: 'disputed_ratification', reasoning: '' };
+    const seen = (method: 'smarta' | 'vaishnava_suddha', stored: unknown[]) =>
+      formatOccurrencesToResults(stored, [inReview], 'hindu', 'legacy-ujjain', null, '2027-01-01', '2027-12-31',
+        resolveCalendarContext({ calendarProfile: 'legacy-ujjain', traditionProfile: method === 'smarta' ? 'smarta' : 'vaishnava', ekadashiMethod: method }))
+        .map(r => [r.variantKey, r.civilDate, r.alternatives.length]);
+    expect(seen('smarta', [both[0]])).toEqual([['legacy-default', '2027-06-14', 0]]);
+    expect(seen('smarta', [])).toEqual([]);
+    // Their own day is not settled, so a Vaishnava keeps the main day as well as the notice about their own.
+    expect(seen('vaishnava_suddha', [both[0]])).toEqual([['legacy-default', '2027-06-14', 0], ['vaishnava_vidhava', null, 0]]);
   });
 
   it('leaves a single shared day unlabelled for both', () => {

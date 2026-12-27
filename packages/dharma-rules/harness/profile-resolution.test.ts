@@ -174,9 +174,9 @@ describe('variant selection keys on sampradaya, not tradition', () => {
     expect(out.map(r => [r.civilDate, r.isPrimary])).toEqual([['2026-09-04', true]]);
   });
 
-  it('names the other reading as an alternative, not as a second day of its own', () => {
+  it('does not send the other reading, as a day or as an alternative', () => {
     const out = format([smarta, vaishnava], 'legacy-ujjain', 'gaudiya_iskcon');
     expect(out).toHaveLength(1);
-    expect(out[0].alternatives.map(other => other.civilDate)).toEqual(['2026-09-04']);
+    expect(out[0].alternatives).toEqual([]);
   });
 });

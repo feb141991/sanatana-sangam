@@ -319,7 +319,7 @@ describe('GET /api/calendar/occurrence (Narrow Calendar Read Contract)', () => {
       const body = await res.json();
       expect(body.selection).toBe('selected');
       expect(body.occurrence.civilDate).toBe('2027-11-14');
-      expect(JSON.stringify(body.occurrence.alternatives)).toContain('2027-11-15');
+      expect(JSON.stringify(body)).not.toContain('2027-11-15');
     });
 
     it('returns selection: selected when looked up by exact occurrence_id anchor', async () => {

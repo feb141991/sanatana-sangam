@@ -749,7 +749,8 @@ Rules:
   when only code changed.
 - Where Smartas and Vaishnavas keep different days both are stored, labelled `smarta` and `vaishnava...`. A person sees the
   day of the sampradaya they chose; everybody else, a guest and a job that writes to no one in particular included, the
-  Smarta day (founder decision). A new reader of stored dates goes through `ownReading` or `ONLY_MAIN_READING`
+  Smarta day (founder decision). The other day is not sent at all, not even under `alternatives` (founder decision,
+  2026-12-27); a second day a family keeps by custom still is. A new reader of stored dates goes through `ownReading` or `ONLY_MAIN_READING`
   (`own-reading.ts`), or it shows people two fasts. A reminder passes `onlyIfSure`.
 - The monthly fasts and every named Ekadashi are approved for reminders as they are written (founder decision). Every other
   name waits for a person on the admin pages.

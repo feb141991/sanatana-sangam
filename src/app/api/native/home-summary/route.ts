@@ -912,7 +912,7 @@ export async function GET(request: NextRequest) {
   const finalObservanceRows: ObservanceRow[] = suppressGenericEkadashiWhenNamed(
     filterFinalCalendarOccurrences(filterWithheldJoinedRows(rawObservanceData)),
   );
-  // The person's own sampradaya's day; the formatter below gets both, to name the other one.
+  // The person's own sampradaya's day; the formatter below gets both, to know when it shows a default.
   const observanceRows = ownReading(finalObservanceRows, calendarContext).rows.filter(row => row.date <= calendarTo);
   // finalObservanceRows is already guaranteed [] when skipCalendar (observancePromise
   // above never fetched anything), so attachMaterialisationBatches would have
