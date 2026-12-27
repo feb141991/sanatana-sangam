@@ -863,7 +863,8 @@ Rules:
   of Ujjain's dates, and the two jobs ran at 04:20 and 05:30 UTC, so in the 30 days before no member in Los Angeles,
   Singapore or Madrid had received a festival or vrat reminder. Guard: `src/lib/member-observances.test.ts` (runs the real
   jobs hour by hour; 20 breaks proven red). Not seen on a phone.
-- Still on the reference calendar: the festival e-mail (`festival-email`).
+- The festival e-mail (`festival-email`) reads the same days since 2026-12-28, three days ahead on the member's own date. It is
+  not scheduled in `vercel.json` and has never sent one; switching it on is the founder's decision. Guard: its `route.test.ts`.
 
 ## A Calendar Feed Looks Up the Stored Town, Not the Saved Point (2026-12-27)
 

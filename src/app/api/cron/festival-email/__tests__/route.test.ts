@@ -30,7 +30,8 @@
  *    public.get_recipient_emails (a service-role-only RPC reading
  *    auth.users), resolved via src/lib/server/recipient-emails.ts.
  */
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { afterEach, describe, it, expect, vi, beforeEach } from 'vitest';
+import { makeFakeCalendarDb, type Row } from '@/lib/calendar/__tests__/fake-calendar-db';
 
 import festivalRules from '@sangam/dharma-rules/src/festivals/rules.json';
 
@@ -50,50 +51,58 @@ const enqueueShoonayaEmail = vi.fn().mockResolvedValue('queued');
 vi.mock('@/lib/email-outbox', () => ({ enqueueShoonayaEmail: (...a: unknown[]) => enqueueShoonayaEmail(...a) }));
 
 let occurrenceRows: any[] = [];
+let failTowns = false;
+const incomplete = new Set<string>();
+vi.mock('@/lib/calendar/observance-series-eligibility', () => ({ fetchIncompleteSeriesOccurrenceIds: async () => incomplete }));
+
+// The place columns are where the member lives; Kolkata is the town of a member with an Indian time zone and no city.
+const member = (id: string, extra: Row = {}): Row => ({
+  id, full_name: 'Test User', tradition: 'hindu', sampradaya: null, unsubscribe_token: 'tok', email_festivals: true,
+  calendar_profile: null, latitude: 22.5726, longitude: 88.3639, timezone: 'Asia/Kolkata', ...extra,
+});
 // profiles carries no email column -- only fields that actually exist there.
-const profileRows = [
-  { id: 'u1', full_name: 'Test User', tradition: 'hindu', unsubscribe_token: 'tok' },
-];
+let profileRows: Row[] = [];
 // Simulates auth.users, resolved only via the get_recipient_emails RPC.
-const emailByUserId: Record<string, string> = { u1: 'user@example.com' };
+const emailByUserId: Record<string, string> = { u1: 'user@example.com', abroad: 'abroad@example.com', vaishnava: 'v@example.com' };
 
 vi.mock('@supabase/supabase-js', () => ({
-  createClient: () => ({
-    from: (table: string) => {
-      if (table === 'observance_occurrences') {
-        // Generic .eq() chain: each call filters the current working set by
-        // whatever column/value it's given, so the test can prove
-        // publication_status is actually enforced at the query level, not
-        // just downstream.
-        const builder = (rows: any[]) => ({
-          eq: (col: string, val: unknown) => builder(rows.filter(r => r[col] === val)),
-          gte: (col: string, val: number) => builder(rows.filter(r => r[col] >= val)),
-          lte: (col: string, val: number) => builder(rows.filter(r => r[col] <= val)),
-          // The only .or() here is ONLY_MAIN_READING: everything but the Vaishnava labels.
-          or: () => builder(rows.filter(r => !/^(vaishnava|gaudiya)/.test(r.variant_key ?? ''))),
-          order: async (_col: string) => ({ data: rows, error: null }),
-        });
-        return { select: () => builder(occurrenceRows) };
-      }
-      if (table === 'profiles') {
-        return {
-          select: () => ({
-            eq: async () => ({ data: profileRows, error: null }),
-          }),
-        };
-      }
-      throw new Error(`unexpected table ${table}`);
-    },
-    rpc: async (fn: string, params: { p_user_ids: string[] }) => {
-      if (fn === 'get_recipient_emails') {
-        return {
-          data: params.p_user_ids.map(id => ({ id, email: emailByUserId[id] ?? null })),
-          error: null,
-        };
-      }
-      throw new Error(`unexpected rpc ${fn}`);
-    },
-  }),
+  createClient: () => {
+    const db = makeFakeCalendarDb({
+      observance_occurrences: occurrenceRows,
+      profiles: profileRows,
+      tradition_profiles: [
+        { slug: 'unspecified', ekadashi_method: 'smarta', janmashtami_method: 'smarta_nishita' },
+        { slug: 'vaishnava', ekadashi_method: 'vaishnava_suddha', janmashtami_method: 'vaishnava_rohini' },
+      ],
+    });
+    return {
+      from: (table: string) => {
+        const query = db.client.from(table);
+        if (failTowns && table === 'observance_occurrences') query.then = (resolve: any) => resolve({ data: null, error: { message: 'timeout' } });
+        if (table === 'profiles') {
+          // Like the real database, a column that was not asked for is not there.
+          query.select = (columns: string) => {
+            const asked = columns.split(',').map(column => column.trim());
+            const run = query.then;
+            query.then = (resolve: any, reject: any) => run((result: any) => resolve({
+              ...result, data: result.data.map((r: Row) => Object.fromEntries(asked.map(column => [column, r[column]]))),
+            }), reject);
+            return query;
+          };
+        }
+        return query;
+      },
+      rpc: async (fn: string, params: { p_user_ids: string[] }) => {
+        if (fn === 'get_recipient_emails') {
+          return {
+            data: params.p_user_ids.map(id => ({ id, email: emailByUserId[id] ?? null })),
+            error: null,
+          };
+        }
+        throw new Error(`unexpected rpc ${fn}`);
+      },
+    };
+  },
 }));
 
 process.env.CRON_SECRET = 'test-secret';
@@ -108,47 +117,52 @@ function makeRequest() {
   });
 }
 
-// The route computes its own target date as "today + 3 days" at call time
-// (there is no way to inject a fixed date), so every test row must match
-// that same computation -- a hardcoded far-future date would never match
-// and every test would pass for the wrong reason (zero rows from the date
-// filter, not from the behavior under test).
-function targetDate(): string {
-  const d = new Date();
-  d.setDate(d.getDate() + 3);
-  return d.toISOString().slice(0, 10);
-}
+const NOW = '2027-01-10T07:00:00Z';
+const targetDate = () => '2027-01-13';
 
 const REFERENCE = { computed_latitude: 23.1765, computed_longitude: 75.7885, computed_timezone: 'Asia/Kolkata' };
-const ANOTHER_TOWN = { computed_latitude: 22.5726, computed_longitude: 88.3639, computed_timezone: 'Asia/Kolkata' };
+/** Where 22.5726, 88.3639 is stored: rounded to half a degree. */
+const TOWN = { computed_latitude: 22.5, computed_longitude: 88.5, computed_timezone: 'Asia/Kolkata' };
+const LOS_ANGELES = { computed_latitude: 34, computed_longitude: -118, computed_timezone: 'America/Los_Angeles' };
+const inLosAngeles = { latitude: 34.05, longitude: -118.24, timezone: 'America/Los_Angeles' };
 
-/** Every field the query/filters touch, defaulted to the "should send" case. */
-function row(overrides: Partial<{ id: string; date: string; publication_status: string; slug: string; display_name: string; description: string | null; place: typeof REFERENCE }> = {}) {
+/** Every field the query/filters touch, defaulted to the "should send" case at one place. */
+function rowAt(place: Row, overrides: Row = {}): Row {
+  const { slug = 'diwali', display_name = 'Diwali', description = null, kind = 'major', ...columns } = overrides;
   return {
-    ...(overrides.place ?? REFERENCE),
-    calendar_profile: 'legacy-ujjain',
-    id: overrides.id ?? `occurrence-${Math.random().toString(36).slice(2)}`,
-    date: overrides.date ?? targetDate(),
-    publication_status: overrides.publication_status ?? 'published',
-    observance_definitions: {
-      slug: overrides.slug ?? 'diwali',
-      display_name: overrides.display_name ?? 'Diwali',
-      description: overrides.description ?? null,
-    },
+    id: `occurrence-${Math.random().toString(36).slice(2)}`,
+    date: targetDate(), occurrence_date: targetDate(), year: 2027, definition_id: slug, calendar_profile: 'legacy-ujjain',
+    variant_key: 'standard', manual_date_override: null, publication_status: 'published', review_status: 'reviewed',
+    verification_status: 'verified', audit_status: 'completed', final_date_source: 'calculation_engine_reviewed',
+    ...place, ...columns,
+    observance_definitions: { slug, display_name, description, emoji: null, kind, tradition: 'hindu', active: true },
   };
 }
+/** The same day in the reference calendar, which decides what may be sent, and in u1's town. */
+const row = (overrides: Row = {}): Row[] => [
+  rowAt(REFERENCE, overrides),
+  rowAt(TOWN, overrides),
+];
+const sent = () => enqueueShoonayaEmail.mock.calls.map(([mail]) => `${mail.recipientUserId} ${mail.idempotencyKey.split(':')[2]}`).sort();
 
 beforeEach(() => {
   enqueueShoonayaEmail.mockReset();
   enqueueShoonayaEmail.mockResolvedValue('queued');
   occurrenceRows = [];
+  profileRows = [member('u1')];
+  failTowns = false;
+  incomplete.clear();
+  vi.useFakeTimers({ toFake: ['Date'] });
+  vi.setSystemTime(new Date(NOW));
+  vi.spyOn(console, 'warn').mockImplementation(() => {});
 });
+afterEach(() => { vi.useRealTimers(); });
 
 describe('GET /api/cron/festival-email — withheld filtering', () => {
   it('does not email users about a launch_status: deferred festival with a stray published row', async () => {
     // A real, currently-deferred rule (rules.json, looked up above) that can still have a stray published occurrence row.
     const deferred = requireDeferredRule();
-    occurrenceRows = [row({ slug: deferred.slug, display_name: deferred.display_name })];
+    occurrenceRows = row({ slug: deferred.slug, display_name: deferred.display_name });
 
     const res = await GET(makeRequest());
     const body = await res.json();
@@ -163,7 +177,7 @@ describe('GET /api/cron/festival-email — withheld filtering', () => {
     // `false` (not withheld) for this shape -- confirmed the gap a first
     // version of this fix missed. Must be blocked by the separate
     // existence check, not the rule-based one.
-    occurrenceRows = [row({ slug: 'gudi-padwa-ugadi', display_name: 'Gudi Padwa / Ugadi' })];
+    occurrenceRows = row({ slug: 'gudi-padwa-ugadi', display_name: 'Gudi Padwa / Ugadi' });
 
     const res = await GET(makeRequest());
     const body = await res.json();
@@ -176,7 +190,7 @@ describe('GET /api/cron/festival-email — withheld filtering', () => {
     // A 'withheld_disputed' row for a slug whose RULE is otherwise fine
     // (diwali) must still never be emailed -- filterWithheldJoinedRows does
     // not check the row's own publication_status.
-    occurrenceRows = [row({ publication_status: 'withheld_disputed' })];
+    occurrenceRows = row({ publication_status: 'withheld_disputed' });
 
     const res = await GET(makeRequest());
     const body = await res.json();
@@ -186,7 +200,7 @@ describe('GET /api/cron/festival-email — withheld filtering', () => {
   });
 
   it('queues users for a real, publishable, published festival', async () => {
-    occurrenceRows = [row()];
+    occurrenceRows = row();
 
     const res = await GET(makeRequest());
     const body = await res.json();
@@ -197,7 +211,7 @@ describe('GET /api/cron/festival-email — withheld filtering', () => {
   });
 
   it('sends one reminder for a festival that is stored for several places', async () => {
-    occurrenceRows = [row({ id: 'a', place: ANOTHER_TOWN }), row({ id: 'b' }), row({ id: 'c', place: ANOTHER_TOWN })];
+    occurrenceRows = [...row(), rowAt(LOS_ANGELES), rowAt({ ...TOWN, computed_latitude: 30 })];
 
     const res = await GET(makeRequest());
 
@@ -206,7 +220,7 @@ describe('GET /api/cron/festival-email — withheld filtering', () => {
   });
 
   it('does not send another town\u2019s day when the reference calendar has none', async () => {
-    occurrenceRows = [row({ place: ANOTHER_TOWN })];
+    occurrenceRows = [rowAt(TOWN)];
 
     const res = await GET(makeRequest());
 
@@ -215,7 +229,7 @@ describe('GET /api/cron/festival-email — withheld filtering', () => {
   });
 
   it('reports an enqueue failure without claiming delivery', async () => {
-    occurrenceRows = [row()];
+    occurrenceRows = row();
     enqueueShoonayaEmail.mockRejectedValueOnce(new Error('queue unavailable'));
 
     const res = await GET(makeRequest());
@@ -234,10 +248,10 @@ describe('GET /api/cron/festival-email — withheld filtering', () => {
     // would have hidden.
     const deferred = requireDeferredRule();
     occurrenceRows = [
-      row({ slug: 'gudi-padwa-ugadi', display_name: 'Gudi Padwa / Ugadi' }), // no rule
-      row({ slug: deferred.slug, display_name: deferred.display_name }), // deferred rule
-      row({ slug: 'samvatsari', display_name: 'Samvatsari' }), // no rule
-      row({ slug: 'diwali', display_name: 'Diwali' }), // the valid 4th
+      ...row({ slug: 'gudi-padwa-ugadi', display_name: 'Gudi Padwa / Ugadi' }), // no rule
+      ...row({ slug: deferred.slug, display_name: deferred.display_name }), // deferred rule
+      ...row({ slug: 'samvatsari', display_name: 'Samvatsari' }), // no rule
+      ...row({ slug: 'diwali', display_name: 'Diwali' }), // the valid 4th
     ];
 
     const res = await GET(makeRequest());
@@ -249,8 +263,8 @@ describe('GET /api/cron/festival-email — withheld filtering', () => {
   });
 
   it('excludes a candidate profile with no resolvable email (auth.users has none) rather than emailing "undefined"', async () => {
-    occurrenceRows = [row()];
-    profileRows.push({ id: 'u2', full_name: 'No Email User', tradition: 'hindu', unsubscribe_token: 'tok2' });
+    occurrenceRows = row();
+    profileRows.push(member('u2'));
     // u2 deliberately absent from emailByUserId -- get_recipient_emails returns null.
 
     try {
@@ -265,8 +279,15 @@ describe('GET /api/cron/festival-email — withheld filtering', () => {
     }
   });
 
+  it('writes only to members who opted in to festival e-mail', async () => {
+    occurrenceRows = row();
+    profileRows = [member('u1', { email_festivals: false })];
+    expect((await (await GET(makeRequest())).json()).queued).toBe(0);
+    expect(enqueueShoonayaEmail).not.toHaveBeenCalled();
+  });
+
   it('uses display_name for the email subject instead of the non-existent name/theme fields', async () => {
-    occurrenceRows = [row({ slug: 'diwali', display_name: 'Diwali' })];
+    occurrenceRows = row({ slug: 'diwali', display_name: 'Diwali' });
 
     await GET(makeRequest());
 
@@ -281,7 +302,7 @@ describe('GET /api/cron/festival-email — withheld filtering', () => {
 
 describe('GET /api/cron/festival-email — body content', () => {
   it('queues the sourced description and CTA, and no placeholder practice lines', async () => {
-    occurrenceRows = [row({ description: 'The festival of lights, celebrating the victory of light over darkness.' })];
+    occurrenceRows = row({ description: 'The festival of lights, celebrating the victory of light over darkness.' });
 
     await GET(makeRequest());
 
@@ -292,12 +313,65 @@ describe('GET /api/cron/festival-email — body content', () => {
   });
 
   it('queues only the CTA when the definition has no description, never filler', async () => {
-    occurrenceRows = [row({ description: null })];
+    occurrenceRows = row({ description: null });
 
     await GET(makeRequest());
 
     expect(enqueueShoonayaEmail).toHaveBeenCalledTimes(1);
     const { body } = enqueueShoonayaEmail.mock.calls[0][0].content as { body: string };
     expect(body).toBe('Set your reminder in Shoonaya → https://www.shoonaya.com/panchang');
+  });
+});
+
+describe('GET /api/cron/festival-email — the day of the member\u2019s own town', () => {
+  it('writes to each member three days before their own town\u2019s day', async () => {
+    profileRows = [member('u1'), member('abroad', inLosAngeles)];
+    // 07:00 UTC on the 10th is still the 9th in Los Angeles: three days ahead is the 12th there, the 13th in India.
+    occurrenceRows = [rowAt(REFERENCE), rowAt(TOWN, { id: 'india' }), rowAt(LOS_ANGELES, { id: 'la', date: '2027-01-12' })];
+    await GET(makeRequest());
+    expect(sent()).toEqual(['abroad la', 'u1 india']);
+  });
+
+  it('counts the three days on the member\u2019s own date, not on the date in UTC', async () => {
+    profileRows = [member('abroad', inLosAngeles)];
+    occurrenceRows = [rowAt(REFERENCE), rowAt(LOS_ANGELES, { id: 'la' })];
+    await GET(makeRequest());
+    expect(sent()).toEqual([]);
+    vi.setSystemTime(new Date('2027-01-11T07:00:00Z'));
+    await GET(makeRequest());
+    expect(sent()).toEqual(['abroad la']);
+  });
+
+  it('writes nothing about a day nobody approved, whose series is incomplete, or that the town does not have', async () => {
+    const reference = rowAt(REFERENCE, { id: 'ref' });
+    for (const rows of [row({ review_status: null }), [reference, rowAt(TOWN, { slug: 'holi' })], [reference]]) {
+      occurrenceRows = rows;
+      expect((await (await GET(makeRequest())).json()).queued).toBe(0);
+    }
+    occurrenceRows = [reference, rowAt(TOWN)];
+    incomplete.add('ref');
+    expect((await (await GET(makeRequest())).json()).queued).toBe(0);
+  });
+
+  it('gives a Vaishnava their own day only', async () => {
+    profileRows = [member('u1'), member('vaishnava', { sampradaya: 'vaishnava' })];
+    const smarta = { slug: 'krishna-janmashtami', variant_key: 'smarta' };
+    const vaishnava = { slug: 'krishna-janmashtami', variant_key: 'vaishnava', date: '2027-01-14' };
+    occurrenceRows = [rowAt(REFERENCE, smarta), rowAt(REFERENCE, vaishnava), rowAt(TOWN, { ...smarta, id: 's' }), rowAt(TOWN, { ...vaishnava, id: 'v' })];
+    await GET(makeRequest());
+    vi.setSystemTime(new Date('2027-01-11T07:00:00Z'));
+    await GET(makeRequest());
+    expect(sent()).toEqual(['u1 s', 'vaishnava v']);
+  });
+
+  it('writes at most three e-mails to one member in a run', async () => {
+    occurrenceRows = ['diwali', 'holi', 'maha-shivaratri', 'vasant-panchami'].flatMap(slug => row({ slug, display_name: slug }));
+    expect((await (await GET(makeRequest())).json()).queued).toBe(3);
+  });
+
+  it('stops with an error when the calendar cannot be read, and never takes that for "no festivals"', async () => {
+    occurrenceRows = row();
+    failTowns = true;
+    expect((await GET(makeRequest())).status).toBe(500);
   });
 });
