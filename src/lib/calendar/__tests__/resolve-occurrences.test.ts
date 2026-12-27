@@ -34,7 +34,9 @@ const CURRENT_PROVENANCE = currentMaterializationProvenance('2.0.0');
 
 const nothingStored: any = {
   eq: () => nothingStored, gte: () => nothingStored, lte: () => nothingStored,
+  in: () => nothingStored, filter: () => nothingStored, order: () => nothingStored,
   limit: async () => ({ data: [], error: null }),
+  range: async () => ({ data: [], error: null }),
 };
 
 /**

@@ -74,6 +74,18 @@ describe('daily date job route', () => {
     expect(body.profilePlaces).toMatchObject({ places: 2, attempted: 0, deferred: 2 });
   });
 
+  it('copies the main calendar\'s holds even when no time is left for the places', async () => {
+    vi.useFakeTimers({ now: new Date('2027-01-05T02:00:00Z'), toFake: ['Date'] });
+    others.mockImplementation(async () => { vi.setSystemTime(Date.now() + 201_000); return outcome([]); });
+    const losar = { definition_id: 'losar', year: 2027, date: '2027-03-09', observance_definitions: { slug: 'losar-tibetan-new-year', tradition: 'buddhist' } };
+    db.rows('observance_occurrences').push(
+      { ...losar, id: 'main', publication_status: 'withheld_disputed', calendar_profile: 'legacy-ujjain', computed_latitude: 23.1765, computed_longitude: 75.7885, computed_timezone: 'Asia/Kolkata' },
+      { ...losar, id: 'town', publication_status: 'published', calendar_profile: 'legacy-ujjain', computed_latitude: 51.5, computed_longitude: -0.12, computed_timezone: 'Europe/London' },
+    );
+    expect(await (await call('?year=2027')).json()).toMatchObject({ holds: { held: 1, released: 0 } });
+    expect(db.rows('observance_occurrences').find(row => row.id === 'town')?.publication_status).toBe('withheld_disputed');
+  });
+
   it('writes nothing while the job is switched off', async () => {
     vi.stubEnv('ENABLE_OBSERVANCE_MATERIALIZATION', '');
     await call('?year=2027');

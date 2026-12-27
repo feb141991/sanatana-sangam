@@ -3,6 +3,7 @@ export const dynamic = 'force-dynamic';
 
 import { NextRequest, NextResponse } from 'next/server';
 import { createAdminClient } from '@/lib/supabase-admin';
+import { copyMainCalendarHolds } from '@/lib/calendar/main-calendar-holds';
 import { materializeOccurrencesForYears } from '@/lib/calendar/materialize';
 import { ensureYearMaterialized } from '@/lib/calendar/resolve-occurrences';
 import { readProfilePlaces } from '@/lib/calendar/profile-places';
@@ -50,6 +51,16 @@ async function saveProfilePlaces(supabase: any, targetYears: number[], startedAt
   return { places: places.length, attempted: tasks.length - deferred, failed, deferred };
 }
 
+/** A failure here must show, but must not stop the places from being saved. */
+async function copyHolds(supabase: any, years: number[]) {
+  try {
+    return { ...await copyMainCalendarHolds(supabase, years), failures: [] };
+  } catch (error: any) {
+    console.error('[materialize-occurrences cron] The main calendar\'s holds could not be copied:', error);
+    return { held: 0, released: 0, failures: [{ slug: 'main calendar holds', year: years[0], reason: error?.message ?? String(error) }] };
+  }
+}
+
 export async function GET(request: NextRequest) {
   const cronSecret = process.env.CRON_SECRET;
   if (!cronSecret) {
@@ -90,6 +101,8 @@ export async function GET(request: NextRequest) {
       calculatedBy: 'cron_job',
       commit,
     });
+    // Before the places, which can use up the time that is left.
+    const holds = commit ? await copyHolds(supabase, targetYears) : { held: 0, released: 0, failures: [] };
 
     const profilePlaces = commit
       ? await saveProfilePlaces(supabase, targetYears, startedAt)
@@ -98,7 +111,7 @@ export async function GET(request: NextRequest) {
     // This is the daily refresh: the next visit rebuilds the homepage snapshot.
     invalidatePublicCalendarSnapshot();
     // A refused write no longer stops the run, but it must still show as a failed run.
-    const failures = [...hindu.failures, ...(others.failures ?? [])];
+    const failures = [...hindu.failures, ...(others.failures ?? []), ...holds.failures];
     const refused = failures.length;
     return NextResponse.json({
       success: refused === 0,
@@ -110,6 +123,7 @@ export async function GET(request: NextRequest) {
       ...others,
       failures,
       hindu: hindu.saved,
+      holds: { held: holds.held, released: holds.released },
       profilePlaces,
     }, { status: refused === 0 ? 200 : 500 });
   } catch (error: any) {

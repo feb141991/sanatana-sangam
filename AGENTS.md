@@ -805,3 +805,17 @@ Rules:
   '1')") before a fourth of the same commit passed, and the scheduled CI build had failed the same way that morning. The
   error means Google sent a font address with no known file ending; from a Mac 100 of 100 answers were right.
   Next.js 15.5.31 does not handle them either. Guard: `src/fonts/google/saved-fonts.test.ts`.
+
+## A Day on Hold in the Main Calendar Is on Hold Everywhere (2026-12-27)
+
+- Buddhist, Jain and Sikh days are held or approved once, in the reference calendar. A place saves such a day as on hold
+  when the reference calendar has it (within two days) and no published row for it, and the daily job brings places already
+  stored in line both ways (`src/lib/calendar/main-calendar-holds.ts`). A new writer of other places' rows asks it first.
+- It never holds a date SGPC prints, a row a person settled at that place, or a Hindu day (those have their own writer).
+  It lifts only holds it copied itself (`COPIED_HOLD_NOTE`).
+- Approving a rule (`launch_status`) does not lift a stored hold: a person publishes the day. Compare the date with a source
+  for that year first.
+- Origin: 2026-12-27. `20260908164500` held these days while their rules were deferred; the rules were approved on
+  2026-11-19 and the holds stayed. Other places' rows never looked at a hold and took the column's default, `published`:
+  eleven days of 2027 at one other place, among them Losar on 9 March (7 February) and Ullambana on 17 August (the
+  16th). Guard: `main-calendar-holds.test.ts` and the daily job's `route.test.ts` (eleven breaks each proven red).

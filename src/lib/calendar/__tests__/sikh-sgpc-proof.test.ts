@@ -52,6 +52,9 @@ function makeDb(definitions: Array<Record<string, string>>, seed: any[] = []) {
       const chain: any = {
         eq: (col: string, value: unknown) => { tests.push(r => r[col] === value); return chain; },
         in: (col: string, values: unknown[]) => { tests.push(r => values.includes(r[col])); return chain; },
+        // The read of the main calendar's holds; these cases store nothing in the main calendar.
+        gte: () => chain, lte: () => chain, filter: () => chain, order: () => chain,
+        range: async () => ({ data: [], error: null }),
         then: (resolve: any) => resolve({ data: rows.filter(r => tests.every(t => t(r))).map(r => ({ ...r })), error: null }),
       };
       return chain;

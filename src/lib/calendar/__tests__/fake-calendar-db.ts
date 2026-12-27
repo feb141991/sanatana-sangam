@@ -36,6 +36,7 @@ export function makeFakeCalendarDb(
     let op: 'select' | 'insert' | 'upsert' | 'update' | 'delete' = 'select';
     let payload: any;
     let conflict: string[] = ['id'];
+    let keepExisting = false;
     const orders: Array<{ column: string; ascending: boolean }> = [];
     let range: [number, number] | null = null;
     let single = false;
@@ -60,6 +61,7 @@ export function makeFakeCalendarDb(
         const before = rows.map(r => ({ ...r }));
         for (const r of payload as Row[]) {
           const existing = rows.find(candidate => keyOf(conflict, candidate) === keyOf(conflict, r));
+          if (existing && keepExisting) continue;
           const next = { ...(existing ?? { id: newId() }), ...r };
           if (options.refuse?.(table, next) || clashes(next, existing)) {
             rows.splice(0, rows.length, ...before);
@@ -106,8 +108,9 @@ export function makeFakeCalendarDb(
     const query: any = {
       select: (columns?: string) => { joinsDefinition = !!columns?.includes('observance_definitions'); return query; },
       insert: (value: Row | Row[]) => { op = 'insert'; payload = [value].flat(); return query; },
-      upsert: (value: Row | Row[], settings?: { onConflict?: string }) => {
-        op = 'upsert'; payload = [value].flat(); conflict = settings?.onConflict?.split(',') ?? ['id']; return query;
+      upsert: (value: Row | Row[], settings?: { onConflict?: string; ignoreDuplicates?: boolean }) => {
+        op = 'upsert'; payload = [value].flat(); conflict = settings?.onConflict?.split(',') ?? ['id'];
+        keepExisting = settings?.ignoreDuplicates === true; return query;
       },
       update: (value: Row) => { op = 'update'; payload = value; return query; },
       delete: () => { op = 'delete'; return query; },

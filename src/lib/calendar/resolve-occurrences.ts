@@ -11,6 +11,7 @@ import { calculateObservancesForYear, RULE_ENGINE_VERSION } from './engine';
 import { sgpcProofToAdd } from './regional-calendar-provenance';
 import { CALENDAR_OCCURRENCE_SELECT } from './occurrence-reader';
 import { hinduCalendarVersion } from './hindu-calendar';
+import { COPIED_HOLD, readMainCalendarHolds } from './main-calendar-holds';
 import { isVaishnavaReading } from './own-reading';
 import { isHinduObservance } from './rules';
 import { isHinduCalendarSaved, saveHinduCalendar } from './save-hindu-calendar';
@@ -377,6 +378,10 @@ async function ensureOtherTraditions({
 
   if (rows.length === 0) return;
 
+  // Read before anything is written: without it a day the main calendar holds would be published here.
+  const main = await readMainCalendarHolds(supabase, [year]);
+  const isHeld = (row: MaterializedOccurrenceRow) => main.holds(slugByDefinitionId.get(row.definition_id) ?? '', row);
+
   const identities = identitiesForRows(rows, slugByDefinitionId);
   const expectedIdentityCount = identities.length;
   const expectedIdentityHash = canonicalMaterializationIdentitySetHash(identities);
@@ -449,12 +454,18 @@ async function ensureOtherTraditions({
   // uncached data (via the in-memory `calculated` results) if this throws.
   let manifestFinalStatus: 'complete' | 'partial' | 'failed' = 'complete';
   try {
-    const { error: upsertError } = await supabase
-      .from('observance_occurrences')
-      .upsert(rows, {
+    const save = async (toSave: MaterializedOccurrenceRow[], settings = {}) => {
+      if (toSave.length === 0) return;
+      const { error } = await supabase.from('observance_occurrences').upsert(toSave, {
         onConflict: 'definition_id,year,calendar_profile,occurrence_date,variant_key,computed_latitude,computed_longitude,computed_timezone',
+        ...settings,
       });
-    if (upsertError) throw upsertError;
+      if (error) throw error;
+    };
+    await save(rows.filter(row => !isHeld(row)));
+    // Only where nothing is stored: a stored row may be held or settled for a reason of its own. The daily job
+    // (copyMainCalendarHolds) brings the stored ones in line.
+    await save(rows.filter(isHeld).map(row => ({ ...row, ...COPIED_HOLD })), { ignoreDuplicates: true });
 
     for (const [key, batchId] of batchIdByIdentityKey) {
       const produced = rowsByIdentityKey.get(key)?.length ?? 0;
