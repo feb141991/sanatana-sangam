@@ -8,7 +8,7 @@ This runbook describes the code and the external setup needed before production 
 | --- | --- | --- |
 | Signup confirmation, password reset, magic link, and credential/security changes | Supabase Auth | Supabase-hosted templates and security-notification settings; local templates are versioned under `supabase/templates/`. |
 | Post-onboarding welcome | Database trigger + `email_outbox` | Enqueued transactionally when `profiles.onboarding_completed` changes to true; unique key prevents duplicate welcome mail. |
-| First sign-in from a new app installation | Native auth listener + authenticated backend route + `email_outbox` | Best-effort after `SIGNED_IN`; one email per account/installation. Server stores only an HMAC digest and broad OS family; no IP, city, or device model is collected. |
+| First sign-in from a new app installation | Native auth listener + authenticated backend route + `email_outbox` | Best-effort after `SIGNED_IN`; one email per account/installation. Server stores only an HMAC digest and broad OS family; no IP, city, or device model is collected. The route starts the worker right after its response (`src/lib/email-outbox-dispatch.ts`); the five-minute cron is the backup. |
 | KUL invitation email | Native-owned backend endpoint + `email_outbox` | In-app invite remains authoritative; queued email is idempotent and best-effort. |
 | Published festival reminder | Scheduled backend route + `email_outbox` | Enqueues only reviewed/published occurrences for opted-in recipients. Consent is checked again immediately before delivery. |
 | Waitlist welcome | Waitlist API + `email_outbox` | `email_sent` becomes true only after the provider accepts the message. |

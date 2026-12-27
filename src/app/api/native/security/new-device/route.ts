@@ -2,10 +2,13 @@ import { NextRequest, NextResponse } from 'next/server';
 
 import { getApiAuthFailureResponse, getApiUser } from '@/lib/api-auth';
 import { createServiceRoleSupabaseClient } from '@/lib/admin';
+import { deliverQueuedEmailSoon } from '@/lib/email-outbox-dispatch';
 import { createHmac } from 'node:crypto';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
+// Covers the email run that continues after the response.
+export const maxDuration = 60;
 
 type SignInDevicePayload = { installationId?: unknown; platform?: unknown };
 
@@ -37,6 +40,9 @@ export async function POST(request: NextRequest) {
     console.error('[native/security/new-device] registration failed', error.code ?? 'unknown');
     return NextResponse.json({ error: 'Could not record this sign-in' }, { status: 500 });
   }
+
+  // True only when the database recorded a new device and queued its security email.
+  if (data === true) deliverQueuedEmailSoon();
 
   return NextResponse.json({ ok: true, newDevice: data === true });
 }

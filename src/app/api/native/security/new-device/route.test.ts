@@ -3,6 +3,8 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const rpc = vi.fn();
 const getApiUser = vi.fn();
+const deliverQueuedEmailSoon = vi.fn();
+vi.mock('@/lib/email-outbox-dispatch', () => ({ deliverQueuedEmailSoon: () => deliverQueuedEmailSoon() }));
 vi.mock('@/lib/admin', () => ({ createServiceRoleSupabaseClient: () => ({ rpc }) }));
 vi.mock('@/lib/api-auth', () => ({
   getApiUser: (...args: unknown[]) => getApiUser(...args),
@@ -23,6 +25,7 @@ function request(payload: unknown) {
 beforeEach(() => {
   rpc.mockReset();
   rpc.mockResolvedValue({ data: true, error: null });
+  deliverQueuedEmailSoon.mockReset();
   getApiUser.mockReset();
 getApiUser.mockResolvedValue({ user: { id: '00000000-0000-4000-8000-000000000001' }, supabase: {}, error: null });
 });
@@ -45,5 +48,19 @@ describe('POST /api/native/security/new-device', () => {
     const response = await POST(request({ installationId: 'not-a-uuid', platform: 'android' }) as never);
     expect(response.status).toBe(400);
     expect(rpc).not.toHaveBeenCalled();
+  });
+
+  it('sends the security email at once when a new device was recorded', async () => {
+    await POST(request({ installationId: '55cb87b5-3561-4f10-8f1a-3920c7344d01', platform: 'ios' }) as never);
+    expect(deliverQueuedEmailSoon).toHaveBeenCalledTimes(1);
+  });
+
+  it.each([
+    ['a known device', { data: false, error: null }],
+    ['a failed registration', { data: null, error: { code: '57014' } }],
+  ])('starts no email run for %s', async (_label, result) => {
+    rpc.mockResolvedValue(result);
+    await POST(request({ installationId: '55cb87b5-3561-4f10-8f1a-3920c7344d01', platform: 'ios' }) as never);
+    expect(deliverQueuedEmailSoon).not.toHaveBeenCalled();
   });
 });
