@@ -55,7 +55,7 @@ export interface ObservanceRule {
   description_pa?: string;
   kind: 'major' | 'vrat' | 'regional';
   tradition: 'hindu' | 'sikh' | 'buddhist' | 'jain' | 'all';
-  rule_family: 'solar_fixed' | 'lunar_tithi' | 'lunar_tithi_recurring' | 'weekday_recurring' | 'relative_to_other_observance' | 'nakshatra_based' | 'regional_calendar' | 'solar_sankranti' | 'solar_month_day' | 'lunar_tithi_span';
+  rule_family: 'solar_fixed' | 'lunar_tithi' | 'lunar_tithi_recurring' | 'weekday_recurring' | 'relative_to_other_observance' | 'nakshatra_based' | 'regional_calendar' | 'solar_sankranti' | 'solar_month_day' | 'lunar_tithi_span' | 'published_dates';
   verification_type: 'solar_fixed' | 'lunar_tithi' | 'nakshatra_based' | 'regional_calendar' | 'historical_commemoration' | 'solar_sankranti' | 'solar_month_day' | 'lunar_tithi_span';
   solar_month?: number; // 1-12
   solar_day?: number;   // 1-31
@@ -86,6 +86,11 @@ export interface ObservanceRule {
   lunar_masa_name?: string;   // IMPORTANT: must match panchang.ts masaName output (shifted 2 months behind traditional)
   nanakshahi_month?: string;  // e.g. 'Vaisakh'
   nanakshahi_day?: number;    // 1-based day within the Nanakshahi month
+  /**
+   * published_dates rules: days read off another calendar's own published dates (Tibetan, Chinese, Thai), the same date
+   * everywhere. A year that is not loaded gives no day: a Hindu month must never stand in for it.
+   */
+  published_dates?: { calendar: string; source: string; read_on: string; dates: string[] };
   relative_base_slug?: string;
   relative_offset_days?: number;
   nakshatra_name?: string;

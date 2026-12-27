@@ -129,7 +129,7 @@ describe('disputed_years — publication gate', () => {
         y => y >= 2026 && y <= 2028 && !rule.disputed_years?.includes(y),
       );
       // Only meaningful where an undisputed neighbour exists inside the
-      // generated range; paryushana is disputed in both 2027 and 2028.
+      // generated range.
       if (path === 'legacy' && !rule.lunar_masa_name) return;
       if (undisputed.length === 0) return;
 

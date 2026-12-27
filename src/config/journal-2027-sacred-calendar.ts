@@ -87,7 +87,7 @@ export const sacredCalendar2027Essay: JournalEssay = {
           ["14 July 2027", "Devshayani Ekadashi", "Sanatan", "Chaturmasya begins (Ashadha Shukla Ekadashi)"],
           ["18 July 2027", "Guru Purnima", "Shared", "Vyasa Purnima · Honoring spiritual teachers"],
           ["4 September 2027", "Ganesh Chaturthi", "Sanatan", "Madhyahna Ganesha sthapana"],
-          ["5 September 2027", "Samvatsari", "Jain", "Paryushana culmination & Micchami Dukkadam"],
+          ["4 September 2027", "Samvatsari", "Jain", "Paryushana culmination & Micchami Dukkadam"],
           ["30 September 2027", "Sharad Navratri Begins", "Sanatan", "Ashwin Shukla Pratipada · Shakti upasana"],
           ["18 October 2027", "Karva Chauth", "Sanatan", "Kartik Krishna Chaturthi · Moonrise arghya"],
           ["27 October 2027", "Dhanteras", "Sanatan", "Dhanvantari Trayodashi"],
@@ -127,7 +127,7 @@ export const sacredCalendar2027Essay: JournalEssay = {
     {
       text: "Shoonaya 2027 Verified Observance Register (observance_occurrences)",
       reference:
-        "Published 2027 occurrences (legacy-ujjain and north_indian_purnimanta profiles), verified in Supabase observance_occurrences on 28 November 2026.",
+        "Published 2027 occurrences (legacy-ujjain and north_indian_purnimanta profiles), verified in Supabase observance_occurrences on 28 November 2026; Samvatsari corrected from 5 to 4 September on 27 December 2026.",
     },
     {
       text: "Kumbh 2027 Official Bathing Schedules",

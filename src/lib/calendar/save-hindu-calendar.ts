@@ -13,7 +13,7 @@
  * after the new one is in.
  */
 import { randomUUID } from 'node:crypto';
-import { isFixedByPerson, WRITER_REVIEW_NOTE } from './hand-decided';
+import { isFixedByPerson, WRITER_FESTIVAL_NOTE, WRITER_REVIEW_NOTE } from './hand-decided';
 import { buildHinduCalendar, hinduCalendarVersion, type HinduCalendarDay } from './hindu-calendar';
 import { buildSeriesInstanceKey } from './materialisation-batch';
 import { isVaishnavaReading } from './own-reading';
@@ -30,13 +30,25 @@ const WRITER = 'hindu_calendar';
 const FEWEST_DAYS = 200;
 
 /**
- * Approved for reminders as they are generated: the fasts that come round every month, and the named Ekadashis (founder
- * decision, 24 December 2026). Every other name waits for a person's approval in the admin pages.
+ * Approved for reminders as they are generated: the fasts that come round every month, the named Ekadashis (founder
+ * decision, 24 December 2026) and the festivals below (27 December 2026). Every other name waits for a person's approval
+ * in the admin pages: the separate days of Navratri and Ganeshotsav, the shraddha days, the monthly sankrantis and the
+ * Shravan Mondays and Tuesdays, which North India starts two weeks before this calendar does.
  */
 const APPROVED_FASTS = new Set([
   'ekadashi', 'pradosh-vrat', 'purnima-vrat', 'amavasya-vrat', 'vinayaka-chaturthi', 'sankashti-chaturthi',
 ]);
-export const isApprovedForReminders = (slug: string) => APPROVED_FASTS.has(slug) || slug.endsWith('-ekadashi');
+export const APPROVED_FESTIVALS: ReadonlySet<string> = new Set([
+  'makar-sankranti', 'vasant-panchami', 'ratha-saptami', 'ganesh-jayanti', 'maha-shivaratri', 'holi', 'rangwali-holi',
+  'ugadi', 'gudi-padwa', 'ram-navami', 'hanuman-jayanti', 'parashurama-jayanti', 'akshaya-tritiya', 'narasimha-jayanti',
+  'shani-jayanti', 'ganga-dashahara', 'guru-purnima', 'raksha-bandhan', 'krishna-janmashtami', 'hartalika-teej',
+  'ganesh-chaturthi', 'rishi-panchami', 'radha-ashtami', 'onam', 'anant-chaturdashi-ganesh-visarjan', 'navratri-begins',
+  'durga-ashtami', 'maha-navami', 'dussehra', 'sharad-purnima', 'karva-chauth', 'ahoi-ashtami', 'dhanteras',
+  'naraka-chaturdashi', 'diwali', 'govardhan-puja', 'bhai-dooj', 'chhath-nahay-khay', 'chhath-puja', 'kartik-purnima',
+  'vivah-panchami', 'gita-jayanti', 'datta-jayanti',
+]);
+export const isApprovedForReminders = (slug: string) =>
+  APPROVED_FASTS.has(slug) || slug.endsWith('-ekadashi') || APPROVED_FESTIVALS.has(slug);
 
 /** What a person or an admin page can change on a row. A stored day keeps all of it. */
 const APPROVAL_COLUMNS = [
@@ -119,9 +131,11 @@ function approval(slug: string, stored: StoredDay | undefined, now: string): Rec
   return {
     ...marks,
     final_date_source: 'calculation_engine_reviewed',
-    review_status: 'reviewed', reviewed_at: now, review_notes: WRITER_REVIEW_NOTE,
+    review_status: 'reviewed', reviewed_at: now, review_notes: APPROVED_FESTIVALS.has(slug) ? WRITER_FESTIVAL_NOTE : WRITER_REVIEW_NOTE,
     verification_status: 'verified', verification_confidence: 'medium', verification_run_at: now,
-    verification_note: 'Recurring fast from the Hindu calendar generator.',
+    verification_note: APPROVED_FESTIVALS.has(slug)
+      ? 'Day from the Hindu calendar generator, for a festival the founder approved for every year.'
+      : 'Recurring fast from the Hindu calendar generator.',
     audit_status: 'completed', audit_failure_reason: null, last_audited_at: now,
   };
 }

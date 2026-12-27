@@ -6222,21 +6222,21 @@ Canonical URL: https://www.shoonaya.com/journal/jain-sacred-calendar-2027-mahavi
 
 Tradition: Jain Dharma | Author: Shoonaya Editorial (Multi-Tradition Calendar Desk)
 
-> Confirmed 2027 Jain observances—honoring Bhagavan Mahavira's birth (19 April), Samvatsari forgiveness (5 September), and Nirvana Divas (29 October).
+> Confirmed 2027 Jain observances—honoring Bhagavan Mahavira's birth (19 April), Samvatsari forgiveness (4 September), and Nirvana Divas (29 October).
 
 ### Key Takeaways
 - Mahavir Jayanti (Janma Kalyanak) is verified for Monday, 19 April 2027.
-- Samvatsari—the sacred day of universal forgiveness concluding Paryushana—falls on Sunday, 5 September 2027.
+- Samvatsari—the sacred day of universal forgiveness concluding Paryushana—falls on Saturday, 4 September 2027.
 - Mahavir Nirvana Divas falls on Friday, 29 October 2027 (Kartik Amavasya).
 
 ### Practice Guidance: Observing the 2027 Jain Calendar Mindfully
-- Confirm local sangha schedules for Paryushana opening days, Das Lakshan Parva, and Samvatsari Pratikramana before 5 September 2027.
+- Confirm local sangha schedules for Paryushana opening days, Das Lakshan Parva, and Samvatsari Pratikramana before 4 September 2027.
 - Practice Jain dietary restraint or fasting (Ekasana, Ayambil, or Upvas) only if you are in good health; anyone who is pregnant, elderly, or managing medical conditions should follow safe nutrition and consult a physician.
-- Use Samvatsari (5 September) to reach out personally to family, friends, and colleagues to offer and ask for heartfelt forgiveness.
+- Use Samvatsari (4 September) to reach out personally to family, friends, and colleagues to offer and ask for heartfelt forgiveness.
 - On Mahavir Nirvana Divas (29 October), light lamps in a well-ventilated space—keeping flames away from curtains and children—and begin the morning with Navkar Mantra meditation.
 
 ### Primary Scriptural & Archival Citations
-- Published dates for Mahavir Jayanti (19 Apr), Samvatsari (5 Sep), and Mahavir Nirvana Divas (29 Oct 2027) (read 28 November 2026).: "Shoonaya 2027 Verified Observance Register (observance_occurrences)"
+- Published dates for Mahavir Jayanti (19 Apr), Samvatsari (4 Sep), and Mahavir Nirvana Divas (29 Oct 2027) (read 28 November 2026; Samvatsari corrected from 5 to 4 September on 27 December 2026).: "Shoonaya 2027 Verified Observance Register (observance_occurrences)"
 - Canonical Prakrit forgiveness liturgy ('Khamemi savva-jive').: "Avashyaka Sutra (Samvatsari Pratikramana)"
 - Traditional account of the life and nirvana of Bhagavan Mahavira.: "Kalpa Sutra (Jinacharitra)"
 
@@ -7507,7 +7507,7 @@ Tradition: Sanatan, Sikh & Jain | Author: Shoonaya Editorial (Calendar Governanc
 - Watch for council updates on disputed 2027 observances (such as Janmashtami) inside the Shoonaya Calendar before finalizing travel or community bookings.
 
 ### Primary Scriptural & Archival Citations
-- Published 2027 occurrences (legacy-ujjain and north_indian_purnimanta profiles), verified in Supabase observance_occurrences on 28 November 2026.: "Shoonaya 2027 Verified Observance Register (observance_occurrences)"
+- Published 2027 occurrences (legacy-ujjain and north_indian_purnimanta profiles), verified in Supabase observance_occurrences on 28 November 2026; Samvatsari corrected from 5 to 4 September on 27 December 2026.: "Shoonaya 2027 Verified Observance Register (observance_occurrences)"
 - packages/dharma-rules/src/melas/mela-schedule.json (Haridwar Kumbh 2027 and Nashik–Trimbakeshwar Simhastha 2027).: "Kumbh 2027 Official Bathing Schedules"
 - Veda Vyasa, Mahabharata, Adi Parva (Anukramanika Parva).: "Mahabharata, Adi Parva (Reflection on Time)"
 

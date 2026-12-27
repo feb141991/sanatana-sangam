@@ -3,6 +3,7 @@ import { calculatePanchang, REFERENCE_LOCATION_UJJAIN } from '../panchang';
 import { computeAstronomy, getLunarMonth, getSunriseForDateStr, resolveVedicDayForInstant, offsetCivilDateStr, findSankrantisBetween, assignSankrantiToCivilDay, PROFILE_RULE, MONTH_NAMES, nextMonthIndex, type LocationInput } from '@sangam/panchang-engine';
 import { calculateOccurrencesWithEvaluator } from './materialize';
 import { bookDays, evaluateCondition } from '@sangam/dharma-rules';
+import { founderDate } from './founder-dates';
 import { editionForDate, findMappedSidebarRow, mappedDateForEdition, regionalCalendarProvenanceFor, SGPC_EDITIONS, type RegionalCalendarDateResult } from './regional-calendar-provenance';
 
 // Coordinates of Ujjain - traditional meridian for Hindu calendar calculations
@@ -17,7 +18,8 @@ export const UJJAIN_LON = REFERENCE_LOCATION_UJJAIN.lon;
  * Re-materialisation is required when USE_CORRECTED_MASA is flipped to true.
  * Stage 3 (the live switch) flips this flag default and triggers re-materialisation.
  */
-export const RULE_ENGINE_VERSION = '2.1.0'; // Preserve distinct named lunar cycles and evaluator variants.
+// 2.2.0 (27 December 2026): Jain days linked to the Hindu calendar, Tibetan, Chinese and Thai days from published dates.
+export const RULE_ENGINE_VERSION = '2.2.0';
 
 /**
  * D1+D2 (Tracker 3.7) — Corrected lunar month path.
@@ -311,7 +313,7 @@ const madhyahnaPanchangCache = new Map<string, Array<{ dateStr: string; panchang
  * D34: parallel to precomputePanchangCorrectedForYear, but samples each civil
  * day's panchang/masa at solar noon (madhyahna) instead of sunrise. Exists
  * because a handful of rules (ram-navami, ganesh-chaturthi,
- * samvatsari-paryushana-ends, guru-ravidas-jayanti -- see D34 in
+ * guru-ravidas-jayanti -- see D34 in
  * docs/CALENDAR_ENGINE_ASSESSMENT.md) are traditionally defined by
  * "madhyahna-vyapini" tithi -- whichever tithi prevails at solar noon, not
  * sunrise -- and disagree with their own cited sources by exactly one day
@@ -761,6 +763,13 @@ export const NanakshahiHandler = {
   }
 };
 
+/** Days another calendar publishes. A year that is not loaded gives nothing, never a calculated day. */
+const PublishedDatesHandler = {
+  evaluate(rule: ObservanceRule, year: number): string[] {
+    return (rule.published_dates?.dates ?? []).filter(date => date.startsWith(`${year}-`));
+  }
+};
+
 /**
  * Handler for true solar-transit (sāṅkrānti) rules -- makar-sankranti,
  * baisakhi. Previously both were `solar_fixed` with a hand-maintained
@@ -1020,6 +1029,8 @@ function buildOccurrencesMap(
     if (gate && !isPublishableForYear(rule, year)) { occurrencesMap[rk] = []; continue; }
     if (rule.rule_family === 'solar_fixed') {
       occurrencesMap[rk] = SolarFixedHandler.evaluate(rule, year);
+    } else if (rule.rule_family === 'published_dates') {
+      occurrencesMap[rk] = PublishedDatesHandler.evaluate(rule, year);
     } else if (rule.rule_family === 'lunar_tithi') {
       occurrencesMap[rk] = LunarTithiHandler.evaluate(rule, days);
     } else if (rule.rule_family === 'lunar_tithi_recurring') {
@@ -1080,7 +1091,7 @@ function buildOccurrencesMap(
         const resolvedDates: string[] = [];
 
         for (const baseDate of baseDates) {
-          const bd = new Date(baseDate + 'T00:00:00Z');
+          const bd = new Date(founderDate(baseSlug, baseDate) + 'T00:00:00Z');
           const rd = new Date(bd.getTime() + offset * 24 * 60 * 60 * 1000);
           resolvedDates.push(formatUtcDate(rd));
         }
@@ -1554,6 +1565,8 @@ function buildOccurrencesMapCorrected(
     const d = daysFor(r);
     if (r.rule_family === 'solar_fixed') {
       occurrencesMap[rk] = SolarFixedHandler.evaluate(r, year);
+    } else if (r.rule_family === 'published_dates') {
+      occurrencesMap[rk] = PublishedDatesHandler.evaluate(r, year);
     } else if (r.rule_family === 'lunar_tithi') {
       occurrencesMap[rk] = LunarTithiHandler.evaluate(r, d);
     } else if (r.rule_family === 'lunar_tithi_recurring') {
@@ -1621,7 +1634,7 @@ function buildOccurrencesMapCorrected(
         const resolvedDates: string[] = [];
 
         for (const baseDate of baseDates) {
-          const bd = new Date(baseDate + 'T00:00:00Z');
+          const bd = new Date(founderDate(baseSlug, baseDate) + 'T00:00:00Z');
           const rd = new Date(bd.getTime() + offset * 24 * 60 * 60 * 1000);
           resolvedDates.push(formatUtcDate(rd));
         }

@@ -12,6 +12,7 @@ import { type LocationInput } from '@sangam/panchang-engine';
 import { CANONICAL_RULES, isHinduObservance } from './rules';
 import { regionalCalendarProvenanceFor, sgpcProofToAdd } from './regional-calendar-provenance';
 import { HAND_DECIDED_WRITER, hasPersonReviewNote } from './hand-decided';
+import { founderDate } from './founder-dates';
 
 
 type MaterializeOccurrenceRow = {
@@ -1026,8 +1027,8 @@ export function calculateOccurrencesWithEvaluator(
         } : occ);
       } else if (baseSlug) {
         for (const baseOcc of baseOccs) {
-          const bd = new Date(baseOcc.date + 'T00:00:00Z');
-        const offset = rule.relation?.offset_days ?? rule.relative_offset_days ?? 0;
+          const bd = new Date(founderDate(baseSlug, baseOcc.date) + 'T00:00:00Z');
+          const offset = rule.relation?.offset_days ?? rule.relative_offset_days ?? 0;
           const rd = new Date(bd.getTime() + offset * 24 * 60 * 60 * 1000);
           const y = rd.getUTCFullYear();
           const m = String(rd.getUTCMonth() + 1).padStart(2, '0');

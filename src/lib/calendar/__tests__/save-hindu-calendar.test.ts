@@ -6,6 +6,8 @@
  * had left, so old and new days stood side by side.
  */
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { isFixedByPerson } from '../hand-decided';
+import { CANONICAL_RULES, isHinduObservance } from '../rules';
 import { makeFakeCalendarDb, type Row } from './fake-calendar-db';
 
 const generator = vi.hoisted(() => ({ days: [] as any[], version: 'rules-1' }));
@@ -14,7 +16,8 @@ vi.mock('../hindu-calendar', () => ({
   hinduCalendarVersion: () => generator.version,
 }));
 
-const { isHinduCalendarSaved, saveHinduCalendar, saveReferenceHinduCalendar } = await import('../save-hindu-calendar');
+const { APPROVED_FESTIVALS, isApprovedForReminders, isHinduCalendarSaved, saveHinduCalendar, saveReferenceHinduCalendar } =
+  await import('../save-hindu-calendar');
 
 const NOW = new Date('2027-03-10T06:00:00Z');
 const ujjain = { lat: 23.1765, lon: 75.7885, tz: 'Asia/Kolkata' };
@@ -60,7 +63,7 @@ describe('what is stored after a save', () => {
     expect(db.of('holi')).toHaveLength(1); // the days already gone by too
     expect(db.of('diwali')[0]).toMatchObject({
       date: '2027-10-29', occurrence_date: '2027-10-29', calculated_by: 'hindu_calendar', calculation_version: 'rules-1',
-      publication_status: 'published', final_date_source: 'calculation_engine', spiritual_tradition: null,
+      publication_status: 'published', final_date_source: 'calculation_engine_reviewed', spiritual_tradition: null,
     });
   });
 
@@ -127,10 +130,10 @@ describe('what a person decided', () => {
   });
 
   it('an approval does not pass to another day', async () => {
-    generator.days.push(day('diwali', '2027-10-29'));
-    const db = database([stored('diwali', '2027-10-28', approved)]);
+    generator.days.push(day('ekadashi-shraddha', '2027-09-26'));
+    const db = database([stored('ekadashi-shraddha', '2027-09-25', approved)]);
     await db.save();
-    expect(db.of('diwali').map(row => [row.date, row.review_status])).toEqual([['2027-10-29', null]]);
+    expect(db.of('ekadashi-shraddha').map(row => [row.date, row.review_status])).toEqual([['2027-09-26', null]]);
   });
 
   it.each([
@@ -154,17 +157,20 @@ describe('what a person decided', () => {
   });
 
   it('a day hidden because its date was in doubt is shown, unapproved, once the rules give it', async () => {
-    generator.days.push(day('diwali', '2027-10-29'));
-    const db = database([stored('diwali', '2027-10-29', {
+    generator.days.push(day('ekadashi-shraddha', '2027-09-26'));
+    const db = database([stored('ekadashi-shraddha', '2027-09-26', {
       ...approved, publication_status: 'withheld_disputed', review_notes: 'Withheld by an old clean-up.',
     })]);
     await db.save();
-    expect(db.of('diwali')[0]).toMatchObject({ publication_status: 'published', review_status: null, review_notes: null });
+    expect(db.of('ekadashi-shraddha')[0]).toMatchObject({ publication_status: 'published', review_status: null, review_notes: null });
   });
 });
 
 describe('which days may send a reminder', () => {
-  it('the monthly fasts and every named Ekadashi, both readings; no other name', async () => {
+  const mayRemind = (row: Row) =>
+    row.review_status === 'reviewed' && row.verification_status === 'verified' && row.audit_status === 'completed';
+
+  it('the monthly fasts, every named Ekadashi and the approved festivals, both readings; no other name', async () => {
     generator.days.push(
       day('pradosh-vrat', '2027-05-05', { recurring: true }), day('diwali', '2027-10-29'), day('ekadashi-shraddha', '2027-09-26'),
       day('kamika-ekadashi', '2027-07-29', { variant_key: 'smarta' }),
@@ -172,12 +178,30 @@ describe('which days may send a reminder', () => {
     );
     const db = database();
     await db.save();
-    const mayRemind = (row: Row) =>
-      row.review_status === 'reviewed' && row.verification_status === 'verified' && row.audit_status === 'completed';
     expect(db.of('pradosh-vrat').every(mayRemind)).toBe(true);
     expect(db.of('kamika-ekadashi').map(mayRemind)).toEqual([true, true]);
-    expect(db.of('diwali').some(mayRemind)).toBe(false);
+    expect(db.of('diwali').map(mayRemind)).toEqual([true]);
     expect(db.of('ekadashi-shraddha').some(mayRemind)).toBe(false);
+    expect(db.of('shravan-somvar').some(mayRemind)).toBe(false);
+  });
+
+  // 27 December 2026: an approval was one row of one year, so most big festivals sent no reminder at all.
+  it('an approved festival follows the rules to another day, because the writer\'s own note does not hold it', async () => {
+    generator.days.push(day('diwali', '2027-10-29'));
+    const db = database();
+    await db.save();
+    const [before] = db.of('diwali');
+    expect(isFixedByPerson(before)).toBe(false);
+    generator.days = [...filler(), day('diwali', '2027-10-30')];
+    await db.save();
+    expect(db.of('diwali').map(row => [row.date, mayRemind(row)])).toEqual([['2027-10-30', true]]);
+  });
+
+  it('every approved festival is a Hindu name with one rule of its own', () => {
+    expect(APPROVED_FESTIVALS.size).toBe(43);
+    const names = new Set(CANONICAL_RULES.flatMap(rule => [rule.slug, ...(rule.sub_observances ?? []).map(sub => sub.slug)]));
+    expect([...APPROVED_FESTIVALS].filter(slug => !names.has(slug) || !isHinduObservance(slug))).toEqual([]);
+    expect(isApprovedForReminders('navratri-day-1-shailaputri')).toBe(false);
   });
 });
 

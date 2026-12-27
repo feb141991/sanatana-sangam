@@ -55,7 +55,8 @@ test('independent relative rules are explicitly proposed and preserve legacy off
   assert.deepEqual(
     rules.map((rule) => rule.slug).sort(),
     // Dhanteras left this list 2026-11-26: the founder chose its own tithi rule over the Diwali-minus-2 offset.
-    ['guru-nanak-gurpurab', 'sangha-day-loy-krathong'],
+    // Loy Krathong left and the first day of Paryushana joined 2026-12-27 (founder decision).
+    ['guru-nanak-gurpurab', 'paryushana-parva-begins'],
   );
   for (const rule of rules) {
     assert.equal(rule.relation?.status, 'proposed', rule.slug);

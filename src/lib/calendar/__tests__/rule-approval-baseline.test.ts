@@ -69,6 +69,10 @@ import { calculateObservancesForYear } from '../engine';
  * Their day rules are readings of Dharmasindhu (the Mahadvadashis of Hari Bhakti Vilasa); none is pandit
  * reviewed and none of the new ones has card text.
  *
+ * Updated 2026-12-27 (founder approved the list of 2027 and 2028 dates): pavarana-end-of-vassa takes its day from the
+ * published Thai calendar, so it is computed and included. requiresTraditionProfile 1->0, implicitDefault 227->228,
+ * included 223->224, missing-citation 162->163 (its source is in published_dates, not in citation).
+ *
  * These numbers are expected to CHANGE as scholar/product work classifies
  * more rules and sources more citations -- a change here is real progress
  * or a real regression, not drift to silently absorb. When this test goes
@@ -87,22 +91,22 @@ describe('rule approval / source-evidence baseline (tripwire, not a content gate
     }
     expect(counts).toEqual({
       explicit: 0,
-      implicitDefault: 227,
-      requiresTraditionProfile: 1,
+      implicitDefault: 228,
+      requiresTraditionProfile: 0,
       externallyCurated: 1,
     });
   });
 
-  it('the blocked rules are exactly kathina and pavarana-end-of-vassa', () => {
+  it('the only blocked rule is kathina', () => {
     const blocked = CANONICAL_RULES
       .filter((r) => r.derivability === 'requires_tradition_profile' || r.derivability === 'externally_curated')
       .map((r) => r.slug)
       .sort();
-    expect(blocked).toEqual(['kathina', 'pavarana-end-of-vassa']);
+    expect(blocked).toEqual(['kathina']);
   });
 
   // Behavioral proof, not just a data check: the derivability gate
-  // (engine.ts:176) must actually exclude these two from the engine's real
+  // (engine.ts:176) must actually exclude it from the engine's real
   // computed output, in the actual production entry point -- not just be
   // classified correctly in rules.json. One real year, not two -- a second
   // year added rigor but roughly doubled this already-expensive
@@ -111,9 +115,9 @@ describe('rule approval / source-evidence baseline (tripwire, not a content gate
   // load. One year is already non-vacuous (see the both-directions check
   // below) and is the same scope materialize-commit.test.ts's own
   // full-year integration test uses.
-  it('the blocked rules never appear in calculateObservancesForYear output (fail-closed, both directions)', () => {
+  it('the blocked rule never appears in calculateObservancesForYear output (fail-closed, both directions)', () => {
     const occurrences2026 = calculateObservancesForYear(2026);
-    const blockedSlugs = new Set(['kathina', 'pavarana-end-of-vassa']);
+    const blockedSlugs = new Set(['kathina']);
     for (const occ of occurrences2026) {
       expect(blockedSlugs.has(occ.slug)).toBe(false);
     }
@@ -127,9 +131,9 @@ describe('rule approval / source-evidence baseline (tripwire, not a content gate
   it('included rules missing a citation', () => {
     const included = CANONICAL_RULES.filter((r) => r.launch_status === 'included');
     const missing = included.filter((r) => !r.citation);
-    expect(included.length).toBe(223);
+    expect(included.length).toBe(224);
     // 2026-12-20: 201 -> 162. The 39 Ekadashi rows now name the book their date rule follows (Dharmasindhu for
     // Smarta, Hari Bhakti Vilasa for Vaishnava). The citations say the readings are proposed, not pandit-checked.
-    expect(missing.length).toBe(162);
+    expect(missing.length).toBe(163);
   });
 });

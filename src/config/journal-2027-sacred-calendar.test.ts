@@ -1,7 +1,9 @@
 import { bookDays } from "@sangam/dharma-rules";
 import { describe, expect, it } from "vitest";
+import { CANONICAL_RULES } from "@/lib/calendar/rules";
 import { findJournalEssay, getAllJournalEssays } from "./journal";
 import { sacredCalendar2027Essay } from "./journal-2027-sacred-calendar";
+import { jainCalendar2027Essay } from "./journal-jain-calendar-2027";
 
 describe("2027 sacred calendar journal essay", () => {
   const fullText = JSON.stringify(sacredCalendar2027Essay);
@@ -23,7 +25,6 @@ describe("2027 sacred calendar journal essay", () => {
       "19 April 2027",
       "18 July 2027",
       "4 September 2027",
-      "5 September 2027",
       "29 October 2027",
       "13 November 2027",
     ]) {
@@ -46,6 +47,14 @@ describe("2027 sacred calendar journal essay", () => {
     const rows = sacredCalendar2027Essay.sections.flatMap((section) => section.table?.rows ?? []);
     expect(rows.filter((row) => row[1] === "Makar Sankranti").map((row) => row[0])).toEqual(["15 January 2027"]);
     expect(fullText).not.toContain("Makar Sankranti (14 January");
+  });
+
+  // 2026-12-27: both 2027 articles typed 5 September, the day a rule since corrected gave.
+  it("gives Samvatsari one day, the day of Rishi Panchami, in both 2027 articles", () => {
+    const rows = [...sacredCalendar2027Essay.sections, ...jainCalendar2027Essay.sections].flatMap((section) => section.table?.rows ?? []);
+    expect(rows.filter((row) => row[1] === "Samvatsari").map((row) => row[0])).toEqual(["4 September 2027", "Saturday, 4 September 2027"]);
+    const rishiPanchami = CANONICAL_RULES.find((rule) => rule.slug === "rishi-panchami");
+    expect(bookDays(rishiPanchami!.book_rule!, 2027, { lat: 23.1765, lon: 75.7885, tz: "Asia/Kolkata" }).map((day) => day.date)).toEqual(["2027-09-04"]);
   });
 
   it("carries non-empty citations and fasting safety guidance", () => {

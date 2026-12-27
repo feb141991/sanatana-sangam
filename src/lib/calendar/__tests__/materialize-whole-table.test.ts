@@ -106,23 +106,23 @@ describe('the daily date job against a table larger than one page', () => {
   it('one refused date costs only itself: the rest are written and the old date stays', async () => {
     let refuse = false;
     const db = await filled(
-      { refuse: (table, row) => refuse && table === 'observance_occurrences' && row.definition_id === 'def-vesak-buddha-purnima' && row.year === 2026 },
+      { refuse: (table, row) => refuse && table === 'observance_occurrences' && row.definition_id === 'def-akshaya-tritiya-jain' && row.year === 2026 },
     );
     // As after a rule change: every stored date is a day off, so all of them have to move.
     for (const row of db.rows('observance_occurrences').filter(r => r.computed_latitude === ujjain.computed_latitude)) {
       row.date = `was-${row.date}`; row.occurrence_date = row.date;
     }
-    const held = at(db.rows('observance_occurrences'), 'vesak-buddha-purnima', 2026)[0].date;
+    const held = at(db.rows('observance_occurrences'), 'akshaya-tritiya-jain', 2026)[0].date;
     refuse = true;
 
     const result = await run(db.client);
 
-    expect(result.failures).toEqual([{ slug: 'vesak-buddha-purnima', year: 2026, reason: '23514 refused by the test' }]);
-    expect(at(db.rows('observance_occurrences'), 'vesak-buddha-purnima', 2026).map(r => r.date)).toEqual([held]);
-    expect(at(db.rows('observance_occurrences'), 'vesak-buddha-purnima', 2027)[0].date).not.toMatch(/^was-/);
+    expect(result.failures).toEqual([{ slug: 'akshaya-tritiya-jain', year: 2026, reason: '23514 refused by the test' }]);
+    expect(at(db.rows('observance_occurrences'), 'akshaya-tritiya-jain', 2026).map(r => r.date)).toEqual([held]);
+    expect(at(db.rows('observance_occurrences'), 'akshaya-tritiya-jain', 2027)[0].date).not.toMatch(/^was-/);
     expect(at(db.rows('observance_occurrences'), 'mahavir-jayanti', 2026)[0].date).not.toMatch(/^was-/);
     const batch = db.rows('observance_materialisation_batches')
-      .find(b => b.definition_id === 'def-vesak-buddha-purnima' && b.year === 2026);
+      .find(b => b.definition_id === 'def-akshaya-tritiya-jain' && b.year === 2026);
     expect(batch?.status).toBe('failed');
   });
 });

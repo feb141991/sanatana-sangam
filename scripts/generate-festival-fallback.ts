@@ -95,7 +95,7 @@ const out = `/**
  *
  * Contents reflect, at generation time:
  *   - only rules with launch_status 'included'
- *   - only rules the derivability gate permits (no Kathina, no Pavarana)
+ *   - only rules the derivability gate permits (no Kathina)
  *   - the ratified dates as of that run
  *
  * Regenerate after ANY change to rules.json, the launch set, or a council

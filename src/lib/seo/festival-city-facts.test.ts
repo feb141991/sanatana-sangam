@@ -90,10 +90,9 @@ describe('lunar month on festival city pages', () => {
         checked += 1;
       }
     }
-    // 21 festivals have both a rule month and an engine date (18 prior Hindu rules plus 3 Sikh/Buddhist/Jain rules
-    // added 2026-12-11: vesak-buddha-purnima, asalha-puja, mahavir-jayanti), plus guru-purnima, computed since
-    // 2026-12-15: a skip must not pass quietly.
-    expect(checked).toBe(22 * TOP_DIASPORA_CITIES.length * years.length);
+    // 20 festivals have both a rule month and an engine date. Vesak and Asalha Puja left this list on 2026-12-27:
+    // their days come from the Thai calendar, not from a Hindu month. A skip must not pass quietly.
+    expect(checked).toBe(20 * TOP_DIASPORA_CITIES.length * years.length);
   });
 
   it('shows no lunar month when there is no festival date to take it from', () => {

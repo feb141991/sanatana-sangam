@@ -3,7 +3,7 @@
  *
  * One function for the reference calendar and for every city. It reads no stored row, so what was saved before cannot
  * change its answer: the same rules give the same days every time it runs. It does not decide any day itself. The rules
- * are in rules.json, conditions/book-days.ts and same-fast.ts; the only dates set by hand are in FOUNDER_DATES below.
+ * are in rules.json, conditions/book-days.ts and same-fast.ts; the only dates set by hand are in founder-dates.ts.
  *
  * Where Smartas and Vaishnavas keep different days it gives both, and own-reading.ts shows each person theirs. The
  * label says which is which, the same way for every observance and place:
@@ -16,6 +16,7 @@
 import { createHash } from 'node:crypto';
 import { REFERENCE_LOCATION_UJJAIN } from '@sangam/panchang-engine';
 import { RULE_ENGINE_VERSION } from './engine';
+import { FOUNDER_DATES, founderDate } from './founder-dates';
 import { calculateOccurrencesWithEvaluator } from './materialize';
 import { CANONICAL_RULES, isHinduObservance } from './rules';
 import { isVaishnavaReading } from './own-reading';
@@ -30,16 +31,6 @@ const REFERENCE_PLACE: Place = {
   lat: REFERENCE_LOCATION_UJJAIN.lat,
   lon: REFERENCE_LOCATION_UJJAIN.lon,
   tz: 'Asia/Kolkata',
-};
-
-/**
- * Dates the founder set, for every place, over what the rules give. Two only (24 December 2026): the day after Holika
- * Dahan and the day after Diwali, as most calendars print them. The rules give 23 March 2027 and 19 October 2028. Other
- * years follow the rules.
- */
-const FOUNDER_DATES: Record<string, string> = {
-  'rangwali-holi:2027': '2027-03-22',
-  'govardhan-puja:2028': '2028-10-18',
 };
 
 /**
@@ -64,7 +55,7 @@ export function buildHinduCalendar(year: number, place: Place = REFERENCE_PLACE)
     .filter(day => !(day.recurring && isSameFastAlreadyListed(day, hindu)))
     .map((day): HinduCalendarDay => ({
       ...day,
-      date: FOUNDER_DATES[`${day.slug}:${year}`] ?? day.date,
+      date: founderDate(day.slug, day.date),
       variant_key: day.variant_key ?? 'legacy-default',
       spiritual_tradition: null, // the label says it; a tradition here kept Janmashtami reminders from every Hindu
       is_primary_variant: day.is_primary_variant ?? true,

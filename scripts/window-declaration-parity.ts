@@ -1,15 +1,5 @@
 import rules from '../packages/dharma-rules/src/festivals/rules.json';
 
-export const DECLARED_AHEAD_OF_ENGINE = new Set([
-  'losar-tibetan-new-year',
-  'magha-puja',
-  'vesak-buddha-purnima',
-  'asalha-puja',
-  'vassa-begins-rains-retreat',
-  'ullambana-ancestor-day',
-  'pavarana-end-of-vassa',
-]);
-
 // A night window (nishita) has no sunrise tithi. These rules keep a legacy SUNRISE index that is the tithi BEFORE the
 // declared one, because the sunrise before the night holds the previous tithi. maha-shivaratri: Chaturdashi (Krishna 14)
 // prevails at nishita, the legacy index 28 is Krishna 13 at sunrise. Measured on the engine (Ujjain 2026-2045), neither
@@ -70,24 +60,24 @@ export function validateWindowDeclarationParity(input: readonly Rule[] = rules a
     const nightProxy = LEGACY_INDEX_IS_NIGHT_PROXY.has(rule.slug);
     if (nightProxy && declaration.period !== 'nishita') issues.push(`${key(rule)}: night-proxy rule must declare a nishita period`);
     const expectedLegacyTithi = nightProxy ? declaration.tithi - 1 : declaration.tithi;
-    if (!DECLARED_AHEAD_OF_ENGINE.has(rule.slug) && executableTithi !== undefined && withinPakshaTithi(executableTithi) !== expectedLegacyTithi) {
+    if (executableTithi !== undefined && withinPakshaTithi(executableTithi) !== expectedLegacyTithi) {
       issues.push(`${key(rule)}: tithi ${declaration.tithi} != executable ${executableTithi}`);
     }
-    if (!DECLARED_AHEAD_OF_ENGINE.has(rule.slug) && executableTithi !== undefined && pakshaFromTithi(executableTithi) !== declaration.paksha) {
+    if (executableTithi !== undefined && pakshaFromTithi(executableTithi) !== declaration.paksha) {
       issues.push(`${key(rule)}: paksha ${declaration.paksha} != executable ${pakshaFromTithi(executableTithi)}`);
     }
-    if (!DECLARED_AHEAD_OF_ENGINE.has(rule.slug) && paksha && paksha.value !== declaration.paksha) {
+    if (paksha && paksha.value !== declaration.paksha) {
       issues.push(`${key(rule)}: paksha ${declaration.paksha} != evaluator ${paksha.value}`);
     }
     const executableMonth = lunarMonth?.value ?? rule.corrected_lunar_masa_name;
-    if (!DECLARED_AHEAD_OF_ENGINE.has(rule.slug) && executableMonth && executableMonth !== declaration.lunar_month) {
+    if (executableMonth && executableMonth !== declaration.lunar_month) {
       issues.push(`${key(rule)}: lunar month ${declaration.lunar_month} != executable ${executableMonth}`);
     }
     const executableMonthSystem = lunarMonth?.monthSystem ?? rule.corrected_month_system;
-    if (!DECLARED_AHEAD_OF_ENGINE.has(rule.slug) && executableMonthSystem && executableMonthSystem !== declaration.month_system) {
+    if (executableMonthSystem && executableMonthSystem !== declaration.month_system) {
       issues.push(`${key(rule)}: month system ${declaration.month_system} != executable ${executableMonthSystem}`);
     }
-    if (presence && !DECLARED_AHEAD_OF_ENGINE.has(rule.slug)) {
+    if (presence) {
       if (withinPakshaTithi(presence.tithi) !== declaration.tithi) {
         issues.push(`${key(rule)}: tithi ${declaration.tithi} != evaluator condition ${presence.tithi}`);
       }
@@ -103,7 +93,7 @@ export function validateWindowDeclarationParity(input: readonly Rule[] = rules a
     } else if (raksha) {
       if (declaration.period !== 'aparahna') issues.push(`${key(rule)}: period ${declaration.period} != raksha_bandhan aparahna`);
       if (declaration.mode !== 'touches') issues.push(`${key(rule)}: mode ${declaration.mode} != raksha_bandhan touches`);
-    } else if (declaration.period !== 'sunrise' && !DECLARED_AHEAD_OF_ENGINE.has(rule.slug) && !DECLARATIVE_ONLY_PERIODS.has(rule.slug)) {
+    } else if (declaration.period !== 'sunrise' && !DECLARATIVE_ONLY_PERIODS.has(rule.slug)) {
       const reference: string = (rule as any).corrected_tithi_reference_time ?? 'sunrise';
       const expectedPeriod = reference === 'madhyahna' ? 'madhyahna' : 'sunrise';
       if (declaration.period !== expectedPeriod) {

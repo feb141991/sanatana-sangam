@@ -107,8 +107,26 @@
           "regional_calendar",
           "solar_sankranti",
           "solar_month_day",
-          "lunar_tithi_span"
+          "lunar_tithi_span",
+          "published_dates"
         ]
+      },
+      "published_dates": {
+        "type": "object",
+        "required": ["calendar", "source", "read_on", "dates"],
+        "additionalProperties": false,
+        "properties": {
+          "calendar": { "type": "string", "minLength": 1 },
+          "source": { "type": "string", "minLength": 1 },
+          "read_on": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+          "dates": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" }
+          }
+        },
+        "description": "The days of a rule_family 'published_dates' rule, read off another calendar's own published dates. A year with no date here gives no day."
       },
       "verification_type": {
         "type": "string",
@@ -811,6 +829,11 @@
             "window_source"
           ]
         }
+      },
+      {
+        "if": { "properties": { "rule_family": { "const": "published_dates" } } },
+        "then": { "required": ["published_dates"] },
+        "else": { "not": { "required": ["published_dates"] } }
       }
     ],
     "additionalProperties": false

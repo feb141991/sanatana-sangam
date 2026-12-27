@@ -7,12 +7,13 @@ test('every declared window matches the executable tithi/month/window fields', (
   assert.deepEqual(validateWindowDeclarationParity(rules as any), []);
 });
 
-test('the Buddhist declaration-only batch is recorded without executable rewiring', () => {
-  const declarationOnly = (rules as any[]).filter((rule) =>
-    ['losar-tibetan-new-year', 'magha-puja', 'vesak-buddha-purnima', 'asalha-puja', 'vassa-begins-rains-retreat', 'ullambana-ancestor-day', 'pavarana-end-of-vassa'].includes(rule.slug),
-  );
-  assert.equal(declarationOnly.filter((rule) => rule.date_assignment?.status === 'proposed').length, 7);
-  assert.equal(declarationOnly.filter((rule) => rule.evaluator_conditions).length, 0);
+// Until 2026-12-27 these seven declared a Hindu month and tithi, and Losar 2027 came out a month late.
+test('a day read off another calendar declares no Hindu month or tithi', () => {
+  const published = (rules as any[]).filter((rule) => rule.rule_family === 'published_dates');
+  assert.equal(published.length, 8);
+  for (const rule of published) {
+    assert.deepEqual(Object.keys(rule).filter((key) => /tithi|masa|month|assignment|window|adhika/.test(key)), [], rule.slug);
+  }
 });
 
 test('the approved calculation batch is wired to executable conditions', () => {
@@ -65,13 +66,12 @@ test('the three founder-approved Jain windows are recorded', () => {
 
 // Windows that exist only in code were mirrored into rules.json as `proposed` (never approved) on 2026-11-16.
 // A record here describes what the engine already does; it does not make the date correct or sourced.
-test('the nine mirrored code-only windows are recorded as proposed, not approved', () => {
+test('the eight mirrored code-only windows are recorded as proposed, not approved', () => {
   const mirrored: Array<[string, string | undefined]> = [
     ['ram-navami', undefined],
     ['ganesh-chaturthi', undefined],
     ['radha-ashtami', undefined],
     ['guru-ravidas-jayanti', undefined],
-    ['samvatsari-paryushana-ends', undefined],
     ['karva-chauth', undefined],
     ['diwali', undefined],
     ['naraka-chaturdashi', undefined],
@@ -88,7 +88,6 @@ test('the nine mirrored code-only windows are recorded as proposed, not approved
 // recorded faithfully yet. A new lunar rule must arrive with a window; remove an entry here when its window is recorded.
 const KNOWN_WITHOUT_WINDOW: Record<string, string> = {
   'krishna-janmashtami::gaudiya_iskcon': 'adds a Rohini nakshatra condition the record format cannot express; handled by its own evaluator conditions',
-  'paryushana-parva-begins::': 'no founder-approved window; council ruled 2027-08-28 and 2028-08-16; disputed; the engine returns no date for 2027 or 2028',
 };
 
 test('every lunar-tithi rule has a recorded window or is on the shrink-only list', () => {

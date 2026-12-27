@@ -389,8 +389,9 @@ Specifications are authoritative: `docs/calendar-domain-model.md`,
 
 1. **Never hard-code Gregorian festival dates.** A date belongs in an occurrence row
    produced by a rule, or in a council-approved `manual_date_override` — nowhere else.
-   One recorded exception: `FOUNDER_DATES` in `src/lib/calendar/hindu-calendar.ts`, two
-   dates the founder set on 24 December 2026. Only the founder adds one.
+   Two recorded exceptions: `FOUNDER_DATES` in `src/lib/calendar/founder-dates.ts`, two
+   dates the founder set on 24 December 2026 (only the founder adds one), and rules of family
+   `published_dates`, whose dates are read off another calendar's own list (last section).
 2. **All astronomical timestamps are stored in UTC.** ISO-8601 with `Z`.
 3. **All displayed times must use an IANA timezone.** Fixed offsets like `+05:30`
    are forbidden in storage and in computation.
@@ -819,3 +820,18 @@ Rules:
   2026-11-19 and the holds stayed. Other places' rows never looked at a hold and took the column's default, `published`:
   eleven days of 2027 at one other place, among them Losar on 9 March (7 February) and Ullambana on 17 August (the
   16th). Guard: `main-calendar-holds.test.ts` and the daily job's `route.test.ts` (eleven breaks each proven red).
+
+## A Day Kept by Another Calendar Is Read From That Calendar (2026-12-27)
+
+- Losar, Ullambana and the Thai days (Magha Puja, Vesak, Asalha Puja, Vassa, Pavarana, Loy Krathong) follow the Tibetan,
+  Chinese and Thai calendars. Their rules (`rule_family: 'published_dates'`) carry that calendar's published dates with
+  the source and the day it was read. A year that is not in the list gives no date. Never add a year from a Hindu month
+  and tithi, and never without the source open: Losar and Ullambana run to 2046, the Thai days to 2029.
+- Samvatsari is the day of Rishi Panchami and Paryushana starts seven days before it. Jain Kartik Purnima is the Hindu one.
+- The 43 names in `APPROVED_FESTIVALS` (`src/lib/calendar/save-hindu-calendar.ts`) are approved for reminders in every
+  year by the Hindu writer itself. Only the founder adds a name. Navratri and Ganeshotsav days, shraddha days, monthly
+  sankrantis and Shravan Mondays are shown without a reminder on purpose.
+- Changing what a rule gives means a new `RULE_ENGINE_VERSION`, or places already worked out keep the old day.
+- Origin: 2026-12-27. The founder asked for every date of 2027 and 2028 in one list and approved it. Hindu month rules had
+  put Losar 2027 on 9 March (7 February), Samvatsari 2027 on 5 September (4th) and Asalha Puja 2028 a month late. These
+  rules are founder-approved, not council ratified. Guard: `src/lib/calendar/__tests__/jain-buddhist-dates.test.ts`.

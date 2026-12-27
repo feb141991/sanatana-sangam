@@ -332,6 +332,9 @@ function formatCanonicalRuleText(rule: any): string {
   if (rule.rule_family === 'nakshatra_based') {
     return `Nakshatra based: Masa ${rule.lunar_masa_name || 'any'}, Nakshatra ${rule.nakshatra_name}`;
   }
+  if (rule.rule_family === 'published_dates') {
+    return `Dates taken from a published calendar: ${rule.published_dates?.calendar}`;
+  }
   if (rule.rule_family === 'regional_calendar') {
     return `Regional calendar rule: Masa ${rule.lunar_masa_name || 'any'}, Tithi Index ${rule.lunar_tithi_index || 'any'}`;
   }

@@ -4227,35 +4227,37 @@
     "description": "Tibetan Buddhist New Year — three days of prayer, ritual dances, offerings and community gatherings to welcome the new lunar year",
     "kind": "major",
     "tradition": "buddhist",
-    "rule_family": "lunar_tithi",
+    "rule_family": "published_dates",
     "verification_type": "regional_calendar",
-    "lunar_masa_name": "Pausha",
-    "corrected_lunar_masa_name": "Phalguna",
-    "corrected_month_system": "amanta",
-    "adhika_policy": "nija",
-    "lunar_tithi_index": 1,
-    "corrected_allow_skipped_tithi": true,
     "launch_status": "included",
-    "date_assignment": {
-      "status": "founder_approved",
-      "tithi": 1,
-      "paksha": "shukla",
-      "lunar_month": "Phalguna",
-      "month_system": "amanta",
-      "period": "sunrise",
-      "mode": "at",
-      "skipped_tithi": "first_qualifying_date",
-      "tie_break": "first_qualifying_date",
-      "basis": "lunar_tithi"
-    },
-    "window_source": {
-      "tier": 6,
-      "source_name": "UNSOURCED — authority record pending",
-      "location_in_source": "not yet identified",
-      "read_by_human": false,
-      "status": "unsourced"
-    },
-    "ratification_note": "Approved by Pt. Prince Sharma 2026-11-19. Promoted from deferred to launch_status: included with verified calendar calculation."
+    "ratification_note": "Founder decision 2026-12-27: dates from the published Tibetan calendar. It replaces a reading of the Hindu month, which gave 9 March 2027. Not council ratified.",
+    "published_dates": {
+      "calendar": "Tibetan calendar, Phugpa tradition",
+      "source": "S. Janson, \"Tibetan calendar mathematics\", Table 1 (https://www2.math.uu.se/~svantejs/papers/calendars/tibet.pdf)",
+      "read_on": "2026-12-27",
+      "dates": [
+        "2027-02-07",
+        "2028-02-26",
+        "2029-02-14",
+        "2030-03-05",
+        "2031-02-22",
+        "2032-02-12",
+        "2033-03-02",
+        "2034-02-19",
+        "2035-02-09",
+        "2036-02-27",
+        "2037-02-15",
+        "2038-03-06",
+        "2039-02-23",
+        "2040-02-13",
+        "2041-03-03",
+        "2042-02-21",
+        "2043-02-10",
+        "2044-02-29",
+        "2045-02-17",
+        "2046-02-06"
+      ]
+    }
   },
   {
     "slug": "magha-puja",
@@ -4264,35 +4266,20 @@
     "description": "Full moon day commemorating the spontaneous gathering of 1,250 enlightened disciples before the Buddha — Fourfold Assembly Day",
     "kind": "major",
     "tradition": "buddhist",
-    "rule_family": "lunar_tithi",
+    "rule_family": "published_dates",
     "verification_type": "lunar_tithi",
-    "lunar_masa_name": "Margashirsha",
-    "corrected_lunar_masa_name": "Magha",
-    "corrected_month_system": "amanta",
-    "adhika_policy": "nija",
-    "lunar_tithi_index": 15,
-    "corrected_allow_skipped_tithi": true,
     "launch_status": "included",
-    "date_assignment": {
-      "status": "founder_approved",
-      "tithi": 15,
-      "paksha": "shukla",
-      "lunar_month": "Magha",
-      "month_system": "amanta",
-      "period": "sunrise",
-      "mode": "at",
-      "skipped_tithi": "first_qualifying_date",
-      "tie_break": "first_qualifying_date",
-      "basis": "lunar_tithi"
-    },
-    "window_source": {
-      "tier": 6,
-      "source_name": "UNSOURCED — authority record pending",
-      "location_in_source": "not yet identified",
-      "read_by_human": false,
-      "status": "unsourced"
-    },
-    "ratification_note": "Approved by Pt. Prince Sharma 2026-11-19. Promoted from deferred to launch_status: included with verified calendar calculation."
+    "ratification_note": "Founder decision 2026-12-27: dates from the published Thai calendar, loaded to 2029. A later year shows nothing until its dates are added here. Other Theravada countries can keep another day. Not council ratified.",
+    "published_dates": {
+      "calendar": "Thai lunar calendar, Makha Bucha",
+      "source": "https://calendar.kapook.com/2570/important, /2571/important and /2572/important",
+      "read_on": "2026-12-27",
+      "dates": [
+        "2027-02-21",
+        "2028-02-10",
+        "2029-02-27"
+      ]
+    }
   },
   {
     "slug": "vesak-buddha-purnima",
@@ -4301,35 +4288,20 @@
     "description": "The most sacred Buddhist observance — marking the birth, enlightenment and Parinirvana of the Buddha on the full moon of Vaisakha",
     "kind": "major",
     "tradition": "buddhist",
-    "rule_family": "lunar_tithi",
+    "rule_family": "published_dates",
     "verification_type": "lunar_tithi",
-    "lunar_masa_name": "Phalguna",
-    "corrected_lunar_masa_name": "Vaishakha",
-    "corrected_month_system": "amanta",
-    "adhika_policy": "nija",
-    "lunar_tithi_index": 15,
-    "corrected_allow_skipped_tithi": true,
     "launch_status": "included",
-    "date_assignment": {
-      "status": "founder_approved",
-      "tithi": 15,
-      "paksha": "shukla",
-      "lunar_month": "Vaishakha",
-      "month_system": "amanta",
-      "period": "sunrise",
-      "mode": "at",
-      "skipped_tithi": "first_qualifying_date",
-      "tie_break": "first_qualifying_date",
-      "basis": "lunar_tithi"
-    },
-    "window_source": {
-      "tier": 6,
-      "source_name": "UNSOURCED — authority record pending",
-      "location_in_source": "not yet identified",
-      "read_by_human": false,
-      "status": "unsourced"
-    },
-    "ratification_note": "Approved by Pt. Prince Sharma 2026-11-19. Promoted from deferred to launch_status: included with verified calendar calculation."
+    "ratification_note": "Founder decision 2026-12-27: dates from the published Thai calendar, loaded to 2029. A later year shows nothing until its dates are added here. Other Theravada countries can keep another day. Not council ratified.",
+    "published_dates": {
+      "calendar": "Thai lunar calendar, Visakha Bucha",
+      "source": "https://calendar.kapook.com/2570/important, /2571/important and /2572/important",
+      "read_on": "2026-12-27",
+      "dates": [
+        "2027-05-20",
+        "2028-05-08",
+        "2029-05-27"
+      ]
+    }
   },
   {
     "slug": "asalha-puja",
@@ -4338,35 +4310,20 @@
     "description": "Dharma Day — commemorates the Buddha's first turning of the Wheel of Dharma, teaching the Four Noble Truths to five ascetics at Sarnath",
     "kind": "major",
     "tradition": "buddhist",
-    "rule_family": "lunar_tithi",
+    "rule_family": "published_dates",
     "verification_type": "lunar_tithi",
-    "lunar_masa_name": "Jyeshtha",
-    "corrected_lunar_masa_name": "Ashadha",
-    "corrected_month_system": "amanta",
-    "adhika_policy": "nija",
-    "lunar_tithi_index": 15,
-    "corrected_allow_skipped_tithi": true,
     "launch_status": "included",
-    "date_assignment": {
-      "status": "founder_approved",
-      "tithi": 15,
-      "paksha": "shukla",
-      "lunar_month": "Ashadha",
-      "month_system": "amanta",
-      "period": "sunrise",
-      "mode": "at",
-      "skipped_tithi": "first_qualifying_date",
-      "tie_break": "first_qualifying_date",
-      "basis": "lunar_tithi"
-    },
-    "window_source": {
-      "tier": 6,
-      "source_name": "UNSOURCED — authority record pending",
-      "location_in_source": "not yet identified",
-      "read_by_human": false,
-      "status": "unsourced"
-    },
-    "ratification_note": "Approved by Pt. Prince Sharma 2026-11-19. Promoted from deferred to launch_status: included with verified calendar calculation."
+    "ratification_note": "Founder decision 2026-12-27: dates from the published Thai calendar, loaded to 2029. A later year shows nothing until its dates are added here. Other Theravada countries can keep another day. Not council ratified.",
+    "published_dates": {
+      "calendar": "Thai lunar calendar, Asanha Bucha",
+      "source": "https://calendar.kapook.com/2570/important, /2571/important and /2572/important",
+      "read_on": "2026-12-27",
+      "dates": [
+        "2027-07-18",
+        "2028-07-06",
+        "2029-07-25"
+      ]
+    }
   },
   {
     "slug": "vassa-begins-rains-retreat",
@@ -4375,34 +4332,19 @@
     "description": "Beginning of the three-month Buddhist Rains Retreat — monks remain in monasteries for intensive meditation, study and teaching",
     "kind": "major",
     "tradition": "buddhist",
-    "rule_family": "lunar_tithi",
+    "rule_family": "published_dates",
     "verification_type": "lunar_tithi",
-    "lunar_masa_name": "Jyeshtha",
-    "corrected_lunar_masa_name": "Ashadha",
-    "corrected_month_system": "amanta",
-    "adhika_policy": "nija",
-    "lunar_tithi_index": 16,
-    "corrected_allow_skipped_tithi": true,
     "launch_status": "included",
-    "ratification_note": "Approved by Pt. Prince Sharma 2026-11-19. Promoted from deferred to launch_status: included with verified calendar calculation.",
-    "date_assignment": {
-      "status": "founder_approved",
-      "tithi": 1,
-      "paksha": "krishna",
-      "lunar_month": "Ashadha",
-      "month_system": "amanta",
-      "period": "sunrise",
-      "mode": "at",
-      "skipped_tithi": "first_qualifying_date",
-      "tie_break": "first_qualifying_date",
-      "basis": "lunar_tithi"
-    },
-    "window_source": {
-      "tier": 6,
-      "source_name": "UNSOURCED — authority record pending",
-      "location_in_source": "not yet identified",
-      "read_by_human": false,
-      "status": "unsourced"
+    "ratification_note": "Founder decision 2026-12-27: dates from the published Thai calendar, loaded to 2029. A later year shows nothing until its dates are added here. Other Theravada countries can keep another day. Not council ratified.",
+    "published_dates": {
+      "calendar": "Thai lunar calendar, Khao Phansa",
+      "source": "https://calendar.kapook.com/2570/important, /2571/important and /2572/important",
+      "read_on": "2026-12-27",
+      "dates": [
+        "2027-07-19",
+        "2028-07-07",
+        "2029-07-26"
+      ]
     }
   },
   {
@@ -4412,35 +4354,37 @@
     "description": "East Asian Buddhist observance for honouring ancestors and transferring merit to departed souls — held on the 15th day of the 7th lunar month",
     "kind": "major",
     "tradition": "buddhist",
-    "rule_family": "lunar_tithi",
+    "rule_family": "published_dates",
     "verification_type": "lunar_tithi",
-    "lunar_masa_name": "Jyeshtha",
-    "corrected_lunar_masa_name": "Shravana",
-    "corrected_month_system": "amanta",
-    "adhika_policy": "nija",
-    "lunar_tithi_index": 15,
-    "corrected_allow_skipped_tithi": true,
     "launch_status": "included",
-    "date_assignment": {
-      "status": "founder_approved",
-      "tithi": 15,
-      "paksha": "shukla",
-      "lunar_month": "Shravana",
-      "month_system": "amanta",
-      "period": "sunrise",
-      "mode": "at",
-      "skipped_tithi": "first_qualifying_date",
-      "tie_break": "first_qualifying_date",
-      "basis": "lunar_tithi"
-    },
-    "window_source": {
-      "tier": 6,
-      "source_name": "UNSOURCED — authority record pending",
-      "location_in_source": "not yet identified",
-      "read_by_human": false,
-      "status": "unsourced"
-    },
-    "ratification_note": "Approved by Pt. Prince Sharma 2026-11-19. Promoted from deferred to launch_status: included with verified calendar calculation."
+    "ratification_note": "Founder decision 2026-12-27: dates from the published Chinese calendar. It replaces a reading of the Hindu month, which gave 17 August 2027 and 5 August 2028. In 2044 the month comes twice; the first is used. Not council ratified.",
+    "published_dates": {
+      "calendar": "Chinese lunar calendar, 15th day of the 7th month",
+      "source": "Hong Kong Observatory, Gregorian-Lunar Calendar Conversion Tables (https://www.hko.gov.hk/en/gts/time/conversion.htm)",
+      "read_on": "2026-12-27",
+      "dates": [
+        "2027-08-16",
+        "2028-09-03",
+        "2029-08-24",
+        "2030-08-13",
+        "2031-09-01",
+        "2032-08-20",
+        "2033-08-09",
+        "2034-08-28",
+        "2035-08-18",
+        "2036-09-05",
+        "2037-08-25",
+        "2038-08-15",
+        "2039-09-03",
+        "2040-08-22",
+        "2041-08-11",
+        "2042-08-30",
+        "2043-08-19",
+        "2044-08-08",
+        "2045-08-27",
+        "2046-08-16"
+      ]
+    }
   },
   {
     "slug": "pavarana-end-of-vassa",
@@ -4449,36 +4393,20 @@
     "description": "End of the three-month Rains Retreat — monks invite feedback from the community and express gratitude for the retreat period",
     "kind": "major",
     "tradition": "buddhist",
-    "rule_family": "lunar_tithi",
+    "rule_family": "published_dates",
     "verification_type": "lunar_tithi",
-    "lunar_masa_name": "Shravana",
-    "corrected_lunar_masa_name": "Ashwin",
-    "corrected_month_system": "amanta",
-    "adhika_policy": "nija",
-    "lunar_tithi_index": 15,
-    "corrected_allow_skipped_tithi": true,
-    "derivability": "requires_tradition_profile",
-    "derivability_note": "Theravada observance. Sri Lanka's official 2026 calendar places Vap Full Moon Poya on 25 Oct 2026 (Central Bank of Sri Lanka, user-provided); other Theravada calendars place Pavarana on 26 Oct. Both are correct under their own reckoning, so this is profile-dependent, not wrong. The astronomical full-moon instant (2026-10-26T04:12Z) does not by itself fix the ritual civil date. Awaiting Sri Lankan / Thai / Burmese profiles.",
-    "launch_status": "deferred",
-    "date_assignment": {
-      "status": "proposed",
-      "tithi": 15,
-      "paksha": "shukla",
-      "lunar_month": "Ashwin",
-      "month_system": "amanta",
-      "period": "sunrise",
-      "mode": "at",
-      "skipped_tithi": "first_qualifying_date",
-      "tie_break": "first_qualifying_date",
-      "basis": "lunar_tithi"
+    "launch_status": "included",
+    "published_dates": {
+      "calendar": "Thai lunar calendar, Ok Phansa",
+      "source": "https://calendar.kapook.com/2570/important, /2571/important and /2572/important",
+      "read_on": "2026-12-27",
+      "dates": [
+        "2027-10-15",
+        "2028-10-03",
+        "2029-10-22"
+      ]
     },
-    "window_source": {
-      "tier": 6,
-      "source_name": "UNSOURCED — authority record pending",
-      "location_in_source": "not yet identified",
-      "read_by_human": false,
-      "status": "unsourced"
-    }
+    "ratification_note": "Founder decision 2026-12-27: dates from the published Thai calendar, loaded to 2029. A later year shows nothing until its dates are added here. Other Theravada countries can keep another day. Not council ratified."
   },
   {
     "slug": "kathina",
@@ -4507,18 +4435,20 @@
     "description": "Buddhist Sangha Day — celebration of the spiritual community. Coincides with Loy Krathong in Thailand, where lotus-shaped lanterns are floated on water.",
     "kind": "major",
     "tradition": "buddhist",
-    "rule_family": "relative_to_other_observance",
+    "rule_family": "published_dates",
     "verification_type": "lunar_tithi",
-    "relative_base_slug": "diwali",
-    "relative_offset_days": 16,
     "launch_status": "included",
-    "relation": {
-      "kind": "independent_offset",
-      "parent_slug": "diwali",
-      "offset_days": 16,
-      "status": "proposed"
-    },
-    "ratification_note": "Approved by Pt. Prince Sharma 2026-11-19. Promoted from deferred to launch_status: included with verified calendar calculation."
+    "ratification_note": "Founder decision 2026-12-27: dates from the published Thai calendar, loaded to 2029. A later year shows nothing until its dates are added here. Other Theravada countries can keep another day. Not council ratified.",
+    "published_dates": {
+      "calendar": "Thai lunar calendar, Loy Krathong",
+      "source": "https://calendar.kapook.com/2570/important, /2571/important and /2572/important",
+      "read_on": "2026-12-27",
+      "dates": [
+        "2027-11-13",
+        "2028-11-01",
+        "2029-11-20"
+      ]
+    }
   },
   {
     "slug": "bodhi-day",
@@ -4615,20 +4545,18 @@
     "description": "The holiest Jain festival — 8 days (Shvetambara) of intensive fasting, prayer, scripture study and self-purification. The apex of the Jain spiritual year.",
     "kind": "major",
     "tradition": "jain",
-    "rule_family": "lunar_tithi",
+    "rule_family": "relative_to_other_observance",
     "verification_type": "lunar_tithi",
-    "lunar_masa_name": "Jyeshtha",
-    "corrected_lunar_masa_name": "Shravana",
-    "corrected_month_system": "amanta",
-    "adhika_policy": "nija",
-    "lunar_tithi_index": 27,
-    "corrected_allow_skipped_tithi": true,
     "launch_status": "included",
-    "ratification_note": "DISPUTED, not proven wrong. Council ruled 2027-08-28 and 2028-08-16; the engine gives 08-29 and 08-17, and Drik Panchang (Tier 5, commercial -- QA signal only) agrees with the ENGINE for 2028. Our 2026 date (09-08) is council-confirmed and reproduces, so only these two years are withheld. There is no Paryushana evaluator, so this is NOT resolved by USE_CONDITION_EVALUATOR -- an earlier claim of mine that was wrong. May need a Jain-profile or externally-curated treatment. DEEPER DIAGNOSIS 2026-08-18 (still not resolved, but now a precise, falsifiable finding instead of 'no convention found'): sampled the raw tithi (elongation-based, bypassing all handlers) at sunrise/madhyahna/aparahna/sunset for both ruled dates and their neighbours. Target is absolute tithi index 27 (krishna dwadashi). For 2027: tithi 27 does NOT touch 08-28's sunrise (still 26) but DOES touch 08-28's madhyahna/aparahna/sunset (begins between sunrise and madhyahna that day) -- a madhyahna-vyapini-style convention (same family as D34's four fixed rules) would land exactly on the council's 08-28 ruling. For 2028: tithi 27 does NOT touch 08-16 at ANY sampled point of the day -- sunrise, madhyahna, aparahna, and sunset are all still tithi 26 throughout 08-16; tithi 27 only begins close to 08-17's own sunrise. No reference-time convention this engine knows how to express reproduces the 08-16 ruling. Since the same festival cannot correctly follow two different reference-time rules in different years, this rules out a simple fixed-convention fix for BOTH years at once. Two live hypotheses, neither confirmed: (a) 2028's council ruling is itself the outlier and needs an independent re-check against a primary Jain source, structurally the same situation karva-chauth 2028 turned out to be (D40) -- Drik Panchang already agrees with the engine's 08-17 for 2028, which is corroborating, not sourcing, evidence; or (b) Paryushana's real governing rule isn't 'tithi 27 at some fixed time of day' at all -- Jain paksha/tithi reckoning has genuine, documented sect-level calendar disputes (distinct from the Vedic madhyahna/nishitha family), and may need a dedicated Jain-calendar source, not an extension of this engine's existing reference-time mechanism. Needs a human with access to a primary Jain panchang (e.g. a Shvetambara Murtipujak source) to adjudicate -- engineering cannot pick between (a) and (b) from computation alone. PARKED 2026-08-18 (founder decision): no Tier 1-4 Jain calendar authority has ever been identified in this project (see docs/sources/candidate-sources-sikh-buddhist-jain.md) -- both hypotheses above require one before further work is useful. Jain and Buddhist calendar sourcing deprioritized as a body of work, to be picked up together later. 2026 (09-08) stays published; 2027/2028 stay withheld. No further engineering action until a primary Jain source is available.",
-    "disputed_years": [
-      2027,
-      2028
-    ]
+    "ratification_note": "Founder decision 2026-12-27: eight days that end on Samvatsari, so the first is seven days before it. This equals the Jain calendar of Drik Panchang (New Delhi) in every year 2021 to 2031, and keeps the approved 8 September 2026. It replaces Shravana Krishna Dwadashi at sunrise, which gave no date the two years could agree on: an earlier council ruling had 28 August 2027, which this gives, and 16 August 2028, where this gives 17 August. The founder was shown that difference and approved 17 August. No Jain text was read for it and it is not council ratified.",
+    "relative_base_slug": "samvatsari-paryushana-ends",
+    "relative_offset_days": -7,
+    "relation": {
+      "kind": "independent_offset",
+      "parent_slug": "samvatsari-paryushana-ends",
+      "offset_days": -7,
+      "status": "proposed"
+    }
   },
   {
     "slug": "paryushana-day-2",
@@ -4769,35 +4697,17 @@
     "description": "Samvatsari — the Jain day of universal forgiveness. Micchami Dukkadam: may all wrongdoing be forgiven. Jains seek and grant forgiveness from everyone.",
     "kind": "major",
     "tradition": "jain",
-    "rule_family": "lunar_tithi",
+    "rule_family": "relative_to_other_observance",
     "verification_type": "lunar_tithi",
-    "lunar_masa_name": "Ashadha",
-    "corrected_lunar_masa_name": "Bhadrapada",
-    "corrected_month_system": "amanta",
-    "adhika_policy": "nija",
-    "lunar_tithi_index": 5,
-    "corrected_allow_skipped_tithi": true,
     "launch_status": "included",
-    "corrected_tithi_reference_time": "madhyahna",
-    "ratification_note": "Official-source-backed, PENDING COUNCIL RATIFICATION -- not fully settled. D34 fix (2026-08-17): rule now declares corrected_tithi_reference_time: madhyahna (Panchami begins ~07:30-08:00 IST on 2026-09-15, absent at that day's sunrise). Corrected engine independently computes 2026-09-15, matching Rashtriya Panchang 1948 SE entry #42 exactly -- though that source entry itself lists two paksha variants (Chaturthi-paksha, Panchami-paksha) at the same printed date, an unresolved source-internal ambiguity separate from this engine fix. See docs/sources/rashtriya-panchang-saka-1948.manifest.md batch 2 and D34 in docs/CALENDAR_ENGINE_ASSESSMENT.md.",
-    "date_assignment": {
-      "status": "proposed",
-      "basis": "lunar_tithi",
-      "tithi": 5,
-      "paksha": "shukla",
-      "lunar_month": "Bhadrapada",
-      "month_system": "amanta",
-      "period": "madhyahna",
-      "mode": "at",
-      "skipped_tithi": "first_qualifying_date",
-      "tie_break": "first_qualifying_date"
-    },
-    "window_source": {
-      "tier": 6,
-      "source_name": "UNSOURCED — authority record pending",
-      "location_in_source": "not yet identified",
-      "read_by_human": false,
-      "status": "unsourced"
+    "ratification_note": "Founder decision 2026-12-27: the day of Rishi Panchami (Bhadrapada Shukla Panchami at midday). It was Panchami at solar noon with its own tie rule, which gave 5 September 2027. The linked day equals the Jain calendar of Drik Panchang (New Delhi) in every year 2021 to 2031. No Jain text was read for it and it is not council ratified. The Rashtriya Panchang of Saka 1948 prints two readings, Chaturthi-paksha and Panchami-paksha, on the same 2026 date.",
+    "relative_base_slug": "rishi-panchami",
+    "relative_offset_days": 0,
+    "relation": {
+      "kind": "alias",
+      "parent_slug": "rishi-panchami",
+      "offset_days": 0,
+      "status": "proposed"
     }
   },
   {
@@ -4855,7 +4765,7 @@
       "offset_days": 0,
       "status": "proposed"
     },
-    "ratification_note": "Approved by Pt. Prince Sharma 2026-11-19. Promoted from deferred to launch_status: included with verified calendar engine calculation."
+    "ratification_note": "Founder decision 2026-12-27: the day the Hindu calendar gives Govardhan Puja, with the founder's own date for 2028 (18 October). Drik Panchang (New Delhi) has the same day in 10 of the 11 years 2021 to 2031; it has 6 November 2029, ours is 7 November. First approved by Pt. Prince Sharma 2026-11-19. Not council ratified."
   },
   {
     "slug": "jain-diwali-nirvana-ladnun",
@@ -4886,22 +4796,15 @@
     "tradition": "jain",
     "rule_family": "relative_to_other_observance",
     "verification_type": "historical_commemoration",
+    "launch_status": "included",
+    "ratification_note": "Founder decision 2026-12-27: the same day as the Hindu Kartik Purnima, as in the Jain calendar of Drik Panchang (New Delhi) in every year 2021 to 2031. It had kept an evening-of-Purnima reading of its own, which agreed in 5 of those 11 years. Not council ratified.",
     "relative_base_slug": "kartik-purnima",
     "relative_offset_days": 0,
-    "launch_status": "included",
     "relation": {
       "kind": "alias",
       "parent_slug": "kartik-purnima",
       "offset_days": 0,
       "status": "proposed"
-    },
-    "ratification_note": "Approved by Pt. Prince Sharma 2026-11-19. Promoted from deferred to launch_status: included with verified calendar engine calculation. Keeps the earlier evening-of-Purnima reading: the Hindu book rule adopted for Kartik Purnima on 2026-12-15 is not applied to the Jain day.",
-    "book_rule": {
-      "id": "evening_tithi",
-      "month": "Kartika",
-      "tithis": [
-        15
-      ]
     }
   },
   {
