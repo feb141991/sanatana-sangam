@@ -1,15 +1,13 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-const { adminMock, sendPremium, sendHtml } = vi.hoisted(() => ({
+const { adminMock, sendPremium } = vi.hoisted(() => ({
   adminMock: { rpc: vi.fn(), from: vi.fn() },
   sendPremium: vi.fn(),
-  sendHtml: vi.fn(),
 }));
 
 vi.mock('@/lib/admin', () => ({ createServiceRoleSupabaseClient: () => adminMock }));
 vi.mock('@/lib/email', () => ({
   sendShoonayaEmail: (...args: unknown[]) => sendPremium(...args),
-  sendShoonayaHtmlEmail: (...args: unknown[]) => sendHtml(...args),
 }));
 
 import { hashEmailAddress, processEmailOutboxBatch } from './email-outbox';
@@ -80,9 +78,7 @@ beforeEach(() => {
   adminMock.rpc.mockReset();
   adminMock.from.mockReset();
   sendPremium.mockReset();
-  sendHtml.mockReset();
   sendPremium.mockResolvedValue({ success: true, id: 'resend-id' });
-  sendHtml.mockResolvedValue({ success: true, id: 'resend-id' });
 });
 
 describe('email outbox delivery', () => {

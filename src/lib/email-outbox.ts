@@ -1,12 +1,11 @@
 import { createHmac, randomUUID } from 'node:crypto';
 
 import { createServiceRoleSupabaseClient } from '@/lib/admin';
-import { sendShoonayaEmail, sendShoonayaHtmlEmail, type EmailOptions } from '@/lib/email';
+import { sendShoonayaEmail, type EmailOptions } from '@/lib/email';
 import { buildDeletionNotice } from '@/lib/account-deletion-email';
 import type { Database, Json } from '@/types/database';
 
 export type EmailOutboxTemplate =
-  | 'waitlist_welcome'
   | 'onboarding_welcome'
   | 'kul_invite'
   | 'festival_reminder'
@@ -22,7 +21,6 @@ type MarketingCategory = Exclude<EmailOutboxRow['marketing_category'], null>;
 type AdminClient = ReturnType<typeof createServiceRoleSupabaseClient>;
 
 type PremiumContent = Omit<EmailOptions, 'to'>;
-type HtmlContent = { subject: string; html: string; from?: string };
 
 export type EnqueueEmailInput = {
   idempotencyKey: string;
@@ -31,7 +29,7 @@ export type EnqueueEmailInput = {
   templateKey: EmailOutboxTemplate;
   emailClass: EmailClass;
   marketingCategory?: MarketingCategory;
-  content: PremiumContent | HtmlContent;
+  content: PremiumContent;
   context?: Record<string, Json>;
   priority?: number;
   availableAt?: string;
@@ -65,23 +63,17 @@ export function hashEmailAddress(value: string, secret = process.env.EMAIL_SUPPR
 
 function buildStoredPayload(input: EnqueueEmailInput): Json {
   const content = input.content;
-  const payload: Record<string, Json> = 'html' in content
-    ? {
-        subject: content.subject,
-        html: content.html,
-        ...(content.from ? { from: content.from } : {}),
-      }
-    : {
-        subject: content.subject,
-        shloka: content.shloka,
-        meaning: content.meaning,
-        title: content.title,
-        body: content.body,
-        ctaText: content.ctaText,
-        ctaUrl: content.ctaUrl,
-        ...(content.unsubUrl ? { unsubUrl: content.unsubUrl } : {}),
-        ...(content.unsubType ? { unsubType: content.unsubType } : {}),
-      };
+  const payload: Record<string, Json> = {
+    subject: content.subject,
+    shloka: content.shloka,
+    meaning: content.meaning,
+    title: content.title,
+    body: content.body,
+    ctaText: content.ctaText,
+    ctaUrl: content.ctaUrl,
+    ...(content.unsubUrl ? { unsubUrl: content.unsubUrl } : {}),
+    ...(content.unsubType ? { unsubType: content.unsubType } : {}),
+  };
   if (input.context) Object.assign(payload, input.context);
   return payload;
 }
@@ -121,14 +113,6 @@ function validPremiumContent(payload: Json): PremiumContent | null {
   const rawUnsubType = readString(payload.unsubType);
   const unsubType = rawUnsubType === 'newsletter' || rawUnsubType === 'festivals' ? rawUnsubType : undefined;
   return { subject, shloka, meaning, title, body, ctaText, ctaUrl, ...(unsubUrl ? { unsubUrl } : {}), ...(unsubType ? { unsubType } : {}) };
-}
-
-function validHtmlContent(payload: Json): HtmlContent | null {
-  if (!isRecord(payload)) return null;
-  const subject = readString(payload.subject);
-  const html = readString(payload.html);
-  const from = readString(payload.from) ?? undefined;
-  return subject && html ? { subject, html, ...(from ? { from } : {}) } : null;
 }
 
 async function updateClaimedRow(
@@ -207,13 +191,6 @@ async function shouldSuppressRow(admin: AdminClient, row: EmailOutboxRow): Promi
   return null;
 }
 
-async function markWaitlistWelcomeSent(admin: AdminClient, row: EmailOutboxRow) {
-  const waitlistId = readString(isRecord(row.payload) ? row.payload.waitlistId : undefined);
-  if (!waitlistId) return;
-  const { error } = await admin.from('waitlist').update({ email_sent: true }).eq('id', waitlistId);
-  if (error) throw new Error(`waitlist_email_status_update_failed:${error.code ?? 'unknown'}`);
-}
-
 function premiumContentForRow(row: EmailOutboxRow): PremiumContent | null {
   if (row.template_key === 'onboarding_welcome') {
     const name = isRecord(row.payload) ? readString(row.payload.name)?.trim() : null;
@@ -257,25 +234,12 @@ async function processClaimedRow(admin: AdminClient, row: EmailOutboxRow, worker
     return suppressionReason === 'suppression_key_not_configured' ? 'retried' : 'suppressed';
   }
 
-  let result;
-  if (row.template_key === 'waitlist_welcome') {
-    const content = validHtmlContent(row.payload);
-    if (!content) result = { success: false as const, error: 'invalid_email_payload', retryable: false };
-    else result = await sendShoonayaHtmlEmail({
-      to: row.recipient_email!,
-      subject: content.subject,
-      html: content.html,
-      ...(content.from ? { from: content.from } : {}),
-      idempotencyKey: row.idempotency_key,
-    });
-  } else {
-    const content = premiumContentForRow(row);
-    if (!content) result = { success: false as const, error: 'invalid_email_payload', retryable: false };
-    else result = await sendShoonayaEmail({ to: row.recipient_email!, ...content }, { idempotencyKey: row.idempotency_key });
-  }
+  const content = premiumContentForRow(row);
+  const result = content
+    ? await sendShoonayaEmail({ to: row.recipient_email!, ...content }, { idempotencyKey: row.idempotency_key })
+    : { success: false as const, error: 'invalid_email_payload', retryable: false };
 
   if (result.success) {
-    if (row.template_key === 'waitlist_welcome') await markWaitlistWelcomeSent(admin, row);
     const updated = await updateClaimedRow(admin, row, workerId, {
       status: 'sent',
       sent_at: new Date().toISOString(),

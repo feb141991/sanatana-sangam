@@ -9,7 +9,7 @@ import { NextRequest, NextResponse } from 'next/server';
 
 export const dynamic = 'force-dynamic';
 
-const WAITLIST_FIELDS = 'id, email, name, tradition, source, timezone, founding_number, email_sent, referred_by_number, referral_source, created_at';
+const WAITLIST_FIELDS = 'id, email, name, tradition, source, timezone, founding_number, referred_by_number, referral_source, created_at';
 const EXPORT_LIMIT = 10_000;
 const PAGE_SIZE = 500;
 
@@ -21,10 +21,6 @@ export interface EarlyAccessSeeker {
   source: string | null;
   timezone: string | null;
   founding_number: number | null;
-  email_sent: boolean;
-  email_status: 'accepted' | 'queued' | 'sending' | 'suppressed' | 'needs_attention' | 'not_queued';
-  email_error_code: string | null;
-  email_accepted_at: string | null;
   referred_by_number: number | null;
   referral_source: string | null;
   created_at: string;
@@ -77,51 +73,6 @@ function platformInterest(source: string | null): string {
   return 'Web interest';
 }
 
-async function attachEmailStatus(
-  supabase: ReturnType<typeof createServiceRoleSupabaseClient>,
-  rows: Array<{
-    id: string;
-    email_sent: boolean;
-  }>,
-): Promise<Map<string, { status: EarlyAccessSeeker['email_status']; errorCode: string | null; acceptedAt: string | null }>> {
-  const result = new Map<string, { status: EarlyAccessSeeker['email_status']; errorCode: string | null; acceptedAt: string | null }>();
-  if (rows.length === 0) return result;
-
-  for (const rowBatch of Array.from({ length: Math.ceil(rows.length / PAGE_SIZE) }, (_, index) => rows.slice(index * PAGE_SIZE, (index + 1) * PAGE_SIZE))) {
-    const keys = rowBatch.map((row) => `waitlist-welcome:${row.id}`);
-    const { data, error } = await supabase
-      .from('email_outbox')
-      .select('idempotency_key, status, last_error_code, sent_at')
-      .in('idempotency_key', keys);
-    if (error) throw error;
-
-    for (const outbox of data ?? []) {
-      const id = outbox.idempotency_key.slice('waitlist-welcome:'.length);
-      const status: EarlyAccessSeeker['email_status'] = outbox.status === 'sent'
-        ? 'accepted'
-        : outbox.status === 'pending'
-          ? 'queued'
-          : outbox.status === 'processing'
-            ? 'sending'
-            : outbox.status === 'suppressed'
-              ? 'suppressed'
-              : 'needs_attention';
-      result.set(id, { status, errorCode: outbox.last_error_code, acceptedAt: outbox.sent_at });
-    }
-  }
-
-  for (const row of rows) {
-    if (!result.has(row.id)) {
-      result.set(row.id, {
-        status: row.email_sent ? 'accepted' : 'not_queued',
-        errorCode: null,
-        acceptedAt: null,
-      });
-    }
-  }
-  return result;
-}
-
 async function exportCsv(
   supabase: ReturnType<typeof createServiceRoleSupabaseClient>,
   filters: EarlyAccessWaitlistFilter,
@@ -134,7 +85,6 @@ async function exportCsv(
     source: string | null;
     timezone: string | null;
     founding_number: number | null;
-    email_sent: boolean;
     referred_by_number: number | null;
     referral_source: string | null;
     created_at: string | null;
@@ -150,14 +100,12 @@ async function exportCsv(
     if (!data || data.length < PAGE_SIZE || rows.length >= (count ?? 0)) break;
   }
 
-  const emailStatuses = await attachEmailStatus(supabase, rows);
   const header = [
     'Request Number', 'Email', 'Name', 'Tradition', 'Platform Interest', 'Source', 'Timezone',
-    'Referred By', 'Confirmation Email Status', 'Email Error Code', 'Provider Accepted At', 'Registered At',
+    'Referred By', 'Registered At',
   ];
   const lines = [header.map(csvCell).join(',')];
   for (const row of rows) {
-    const emailStatus = emailStatuses.get(row.id);
     lines.push([
       row.founding_number,
       row.email,
@@ -167,9 +115,6 @@ async function exportCsv(
       row.source,
       row.timezone,
       row.referred_by_number,
-      emailStatus?.status ?? 'not_queued',
-      emailStatus?.errorCode,
-      emailStatus?.acceptedAt,
       row.created_at,
     ].map(csvCell).join(','));
   }
@@ -203,18 +148,10 @@ export async function GET(req: NextRequest) {
       .range(offset, offset + limit - 1);
     if (listError) throw listError;
 
-    const rows = seekers ?? [];
-    const emailStatuses = await attachEmailStatus(supabase, rows);
-    const enrichedSeekers: EarlyAccessSeeker[] = rows.map((seeker) => {
-      const status = emailStatuses.get(seeker.id);
-      return {
-        ...seeker,
-        created_at: seeker.created_at ?? '',
-        email_status: status?.status ?? 'not_queued',
-        email_error_code: status?.errorCode ?? null,
-        email_accepted_at: status?.acceptedAt ?? null,
-      };
-    });
+    const rows: EarlyAccessSeeker[] = (seekers ?? []).map((seeker) => ({
+      ...seeker,
+      created_at: seeker.created_at ?? '',
+    }));
 
     const now = new Date();
     const todayStart = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate())).toISOString();
@@ -253,7 +190,7 @@ export async function GET(req: NextRequest) {
       },
     };
 
-    return NextResponse.json({ seekers: enrichedSeekers, total: count ?? 0, page, limit, stats }, {
+    return NextResponse.json({ seekers: rows, total: count ?? 0, page, limit, stats }, {
       headers: { 'Cache-Control': 'private, no-store' },
     });
   } catch (error) {

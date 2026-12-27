@@ -25,7 +25,7 @@ in section 7.
 | Class | Examples (template) | Consent needed | Unsubscribe | Today |
 |---|---|---|---|---|
 | Security and account | new-device sign-in (`new_device_login`), account deletion notices (`account_deletion`) | none | none; no promotional text | 30 sent |
-| Service | welcome (`onboarding_welcome`), waitlist confirmation (`waitlist_welcome`) | none | none; one per event, no promotion | 20 + 2 sent, 1 failed |
+| Service | welcome (`onboarding_welcome`); the waitlist confirmation (`waitlist_welcome`) was removed on 2026-12-27 | none | none; one per event, no promotion | 20 + 2 sent, 1 failed |
 | Festival and vrat e-mail | `festival_reminder`, `/api/cron/festival-email` | yes, `email_festivals`, default OFF | link, one-click header, in-app switch | 0 sent; the cron is not scheduled anywhere found |
 | Newsletter and announcements | marketing campaigns (`newsletter`, `announcement`, `daily_content`) | yes, `marketing_consent` and `email_newsletter` | same | 0 sent; admin-triggered only |
 | WhatsApp | campaign variants | separate opt-in (`whatsapp_opt_in`) | n/a | out of scope here; no app switch exists |

@@ -133,7 +133,6 @@
 .admin-pages.admin-pages.admin-pages .border-slate-200\/70:not(.admin-light-island, .admin-light-island *) { border-color: rgba(255, 255, 255, 0.084); }
 .admin-pages.admin-pages.admin-pages .border-slate-200\/80:not(.admin-light-island, .admin-light-island *) { border-color: rgba(255, 255, 255, 0.096); }
 .admin-pages.admin-pages.admin-pages .border-slate-300:not(.admin-light-island, .admin-light-island *) { border-color: rgba(255, 255, 255, 0.18); }
-.admin-pages.admin-pages.admin-pages .border-stone-200:not(.admin-light-island, .admin-light-island *) { border-color: rgba(255, 255, 255, 0.12); }
 .admin-pages.admin-pages.admin-pages .border-stone-300:not(.admin-light-island, .admin-light-island *) { border-color: rgba(255, 255, 255, 0.18); }
 .admin-pages.admin-pages.admin-pages .border-zinc-200:not(.admin-light-island, .admin-light-island *) { border-color: rgba(255, 255, 255, 0.12); }
 .admin-pages.admin-pages.admin-pages .divide-black\/5:not(.admin-light-island, .admin-light-island *) > :not([hidden]) ~ :not([hidden]) { border-color: rgba(255, 255, 255, 0.08); }

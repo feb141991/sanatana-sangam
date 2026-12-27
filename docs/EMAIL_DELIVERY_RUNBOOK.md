@@ -11,7 +11,6 @@ This runbook describes the code and the external setup needed before production 
 | First sign-in from a new app installation | Native auth listener + authenticated backend route + `email_outbox` | Best-effort after `SIGNED_IN`; one email per account/installation. Server stores only an HMAC digest and broad OS family; no IP, city, or device model is collected. The route starts the worker right after its response (`src/lib/email-outbox-dispatch.ts`); the five-minute cron is the backup. |
 | KUL invitation email | Native-owned backend endpoint + `email_outbox` | In-app invite remains authoritative; queued email is idempotent and best-effort. |
 | Published festival reminder | Scheduled backend route + `email_outbox` | Enqueues only reviewed/published occurrences for opted-in recipients. Consent is checked again immediately before delivery. |
-| Waitlist welcome | Waitlist API + `email_outbox` | `email_sent` becomes true only after the provider accepts the message. |
 | Newsletter/announcement campaigns | Existing `marketing_dispatches` queue + Resend | Claimed row ID is now passed as the Resend idempotency key; unsubscribe category follows campaign type. |
 | Deletion scheduled/reminder/completion messages | Profile transition trigger + deletion cron + hard-delete path + `email_outbox` | The request confirmation is enqueued transactionally; reminders are queued by the daily job; a final receipt is queued only after auth and profile deletion succeed. Delivery is duplicate-safe and pending requests are rechecked. |
 

@@ -30,10 +30,6 @@ interface EarlyAccessSeeker {
   source: string | null;
   timezone: string | null;
   founding_number: number | null;
-  email_sent: boolean;
-  email_status: "accepted" | "queued" | "sending" | "suppressed" | "needs_attention" | "not_queued";
-  email_error_code: string | null;
-  email_accepted_at: string | null;
   referred_by_number: number | null;
   referral_source: string | null;
   created_at: string;
@@ -332,7 +328,6 @@ export default function EarlyAccessAdminPage() {
                 <th className="py-3.5 px-4">Seeker</th>
                 <th className="py-3.5 px-4">Tradition</th>
                 <th className="py-3.5 px-4">Platform Interest</th>
-                <th className="py-3.5 px-4">Confirmation Email</th>
                 <th className="py-3.5 px-4">Source Page</th>
                 <th className="py-3.5 px-4">Timezone</th>
                 <th className="py-3.5 px-4">Registered</th>
@@ -341,14 +336,14 @@ export default function EarlyAccessAdminPage() {
             <tbody className="divide-y divide-gray-100">
               {loading ? (
                 <tr>
-                  <td colSpan={8} className="py-12 text-center text-gray-500">
+                  <td colSpan={7} className="py-12 text-center text-gray-500">
                     <RefreshCw className="w-5 h-5 animate-spin mx-auto text-amber-700 mb-2" />
                     Loading early access seekers...
                   </td>
                 </tr>
               ) : seekers.length === 0 ? (
                 <tr>
-                  <td colSpan={8} className="py-12 text-center text-gray-500">
+                  <td colSpan={7} className="py-12 text-center text-gray-500">
                     <Mail className="w-8 h-8 mx-auto text-gray-300 mb-2" />
                     <p className="font-semibold text-gray-700">No seekers found</p>
                     <p className="text-gray-400 text-[11px] mt-0.5">Try clearing or adjusting your search filters.</p>
@@ -360,14 +355,6 @@ export default function EarlyAccessAdminPage() {
                   const isAndroid = seeker.source?.toLowerCase().includes("android");
                   const isIos = seeker.source?.toLowerCase().includes("ios");
                   const deviceLabel = isAndroid ? "Android interest" : isIos ? "iOS interest" : "Web interest";
-                  const emailStatusLabel: Record<EarlyAccessSeeker["email_status"], string> = {
-                    accepted: "Provider accepted",
-                    queued: "Queued",
-                    sending: "Sending",
-                    suppressed: "Suppressed",
-                    needs_attention: "Needs attention",
-                    not_queued: seeker.email_sent ? "Provider accepted" : "Not queued",
-                  };
 
                   return (
                     <tr key={seeker.id} className="hover:bg-amber-50/20 transition-colors">
@@ -418,20 +405,6 @@ export default function EarlyAccessAdminPage() {
                         }`}>
                           <Smartphone className="w-3 h-3" />
                           {deviceLabel}
-                        </span>
-                      </td>
-
-                      <td className="py-3 px-4 whitespace-nowrap">
-                        <span
-                          title={seeker.email_error_code ? `Last provider error: ${seeker.email_error_code}` : seeker.email_accepted_at ? `Provider accepted at ${seeker.email_accepted_at}` : "Provider acceptance does not confirm inbox delivery"}
-                          className={`inline-flex rounded-lg border px-2 py-1 text-[10px] font-semibold ${
-                            seeker.email_status === "accepted" ? "border-emerald-200 bg-emerald-50 text-emerald-800"
-                              : seeker.email_status === "needs_attention" ? "border-rose-200 bg-rose-50 text-rose-800"
-                                : seeker.email_status === "suppressed" ? "border-stone-200 bg-stone-100 text-stone-700"
-                                  : "border-amber-200 bg-amber-50 text-amber-900"
-                          }`}
-                        >
-                          {emailStatusLabel[seeker.email_status]}
                         </span>
                       </td>
 
