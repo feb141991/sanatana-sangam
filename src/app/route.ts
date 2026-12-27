@@ -35,7 +35,16 @@ export async function GET(request: Request) {
   return new Response(html, {
     headers: {
       "Content-Type": "text/html; charset=utf-8",
-      "Cache-Control": "no-store",
+      // landing.html is a static file that only changes on deploy, not per
+      // request -- no-store sent every homepage view through this function
+      // for identical bytes. The ?code= branch above returns before these
+      // headers are set, so OAuth redirects are unaffected.
+      "Cache-Control": "public, max-age=300, stale-while-revalidate=3600",
+      // The line above only lets a browser keep a copy: Vercel's CDN stores a
+      // function's reply only when it is told to with s-maxage. This header is
+      // read by Vercel alone. Middleware still runs before the CDN lookup, so
+      // the apex redirect and the text/markdown rewrite are unchanged.
+      "Vercel-CDN-Cache-Control": "s-maxage=86400, stale-while-revalidate=3600",
     },
   });
 }
