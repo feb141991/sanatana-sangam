@@ -674,6 +674,12 @@ Rules:
   details they contradict. A Purana read only as another book quotes it is credited as "quoting the ... Purana" in the
   locator (Jagannath Rath Yatra). Guard: `card-purana-credits.test.ts`; record:
   `docs/content-reviews/card-approval-2026-12-28.md`.
+- The story file the AI answers from (`python/ai_pipeline/corpus/manifests/katha_chapter_2.json`) follows the same rule:
+  an Ekadashi story names and cites only what its card credits, and rebuilding `katha_index_dense.json`
+  (`npx tsx scripts/build-dense-embeddings.mts katha`, a local model, no key) goes with a new
+  `GROUNDING_CORPUS_VERSION`. Origin: 2026-12-29, six stories there named other books and told events the chapter does
+  not have. Guard: `ai-katha-card-sources.test.ts`. Still open: `src/lib/katha-library.ts`, which the file was first
+  ingested from and which people read on the story pages, holds the earlier stories; do not re-ingest from it.
 
 ## A Published Story Never Gets Around the Card (2026-12-28)
 
