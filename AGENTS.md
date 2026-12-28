@@ -668,6 +668,12 @@ Rules:
   Jain and Buddhist story credits, the two Dasam Granth page numbers, the Rehat Maryada citation and the Sri Gur Sobha
   couplet were not.
 
+- A book named inside card text is a credit too. A card that names a Purana credits that Purana on the same field, and
+  the chapter is read before either is written. Origin: 2026-12-28, fourteen Ekadashi cards credited Padma Purana chapters
+  while their stories named another Purana, which none of those chapters names, and reading the chapters found story
+  details they contradict. Guard: `card-purana-credits.test.ts` (Jagannath Rath Yatra is listed there as not yet checked);
+  record: `docs/content-reviews/card-approval-2026-12-28.md`.
+
 ## A Source With No Recorded Rights Is Unverified (2026-12-22)
 
 - A passage's rights status comes from the source file it was taken from (`python/ai_pipeline/corpus/manifests`), per

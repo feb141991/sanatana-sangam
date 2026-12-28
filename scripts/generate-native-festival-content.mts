@@ -46,7 +46,7 @@ export interface FestivalContent {
   emoji: string;
   tradition: string;
   name: LocalizedEditorialField<{ en: string; hi?: string; pa?: string }>;
-  tagline: LocalizedEditorialField<{ en: string; hi?: string; pa?: string }>;
+  tagline: LocalizedEditorialField<{ en: string; hi?: string; pa?: string }> & { replacesStory?: boolean };
   /** replacesStory: this approved text is the page's text, so a published story's copy is not used. */
   significance: LocalizedEditorialField<{ en: string; hi?: string; pa?: string }> & { replacesStory?: boolean };
   rituals: LocalizedEditorialField<{ en: string[]; hi?: string[]; pa?: string[] }>;

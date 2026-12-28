@@ -1,0 +1,94 @@
+{
+  "record": "docs/content-reviews/card-approval-2026-12-28.md",
+  "fields": {
+    "nirjala-ekadashi": [
+      "tagline",
+      "significance",
+      "rituals",
+      "donts"
+    ],
+    "vaikunta-ekadashi": [
+      "tagline",
+      "significance"
+    ],
+    "devshayani-ekadashi": [
+      "rituals"
+    ],
+    "devutthana-ekadashi": [
+      "significance"
+    ],
+    "kamada-ekadashi": [
+      "significance",
+      "rituals"
+    ],
+    "amalaki-ekadashi": [
+      "tagline",
+      "significance"
+    ],
+    "papmochani-ekadashi": [
+      "significance"
+    ],
+    "apara-ekadashi": [
+      "significance"
+    ],
+    "kamika-ekadashi": [
+      "significance"
+    ],
+    "shravana-putrada-ekadashi": [
+      "significance"
+    ],
+    "aja-ekadashi": [
+      "significance"
+    ],
+    "parivartini-ekadashi": [
+      "tagline",
+      "significance"
+    ],
+    "rama-ekadashi": [
+      "significance"
+    ],
+    "utpanna-ekadashi": [
+      "significance"
+    ],
+    "saphala-ekadashi": [
+      "significance"
+    ],
+    "vijaya-ekadashi": [
+      "significance"
+    ],
+    "yogini-ekadashi": [
+      "significance"
+    ],
+    "ekadashi": [
+      "significance"
+    ],
+    "pausha-putrada-ekadashi": [
+      "significance"
+    ],
+    "shattila-ekadashi": [
+      "significance"
+    ],
+    "jaya-ekadashi": [
+      "significance"
+    ],
+    "varuthini-ekadashi": [
+      "significance"
+    ],
+    "mohini-ekadashi": [
+      "tagline",
+      "significance"
+    ],
+    "indira-ekadashi": [
+      "significance"
+    ],
+    "padmini-ekadashi": [
+      "donts"
+    ]
+  },
+  "replacesStory": [
+    "aja-ekadashi.significance",
+    "ekadashi.significance",
+    "parivartini-ekadashi.significance",
+    "parivartini-ekadashi.tagline"
+  ]
+}
