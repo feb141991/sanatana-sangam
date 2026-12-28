@@ -674,6 +674,22 @@ Rules:
   details they contradict. Guard: `card-purana-credits.test.ts` (Jagannath Rath Yatra is listed there as not yet checked);
   record: `docs/content-reviews/card-approval-2026-12-28.md`.
 
+## A Published Story Never Gets Around the Card (2026-12-28)
+
+- A published story is a second copy of a festival's text. Any route that sends story text to a person passes it through
+  `gatePublishedStory` (`src/lib/observance-story-gate.ts`) with the observance's card: a story that repeats a withheld
+  tagline or significance, or whose card text was approved over it (`replacesStory`), is not sent; withheld rituals and
+  verses are dropped from it. Card text is never put in its place, because the story lists its own sources under it.
+- The rule mirrors Native `lib/festival-content-helpers.ts`, which the app's festival page applies to the stories it
+  reads straight from the database. Change the two together. A server fix does not reach that page.
+- Origin: 2026-12-28. Home's story card printed the published story as stored, so the Aja Ekadashi story kept naming the
+  Brahmavaivarta Purana after the card was corrected to the Padma Purana chapter. Sweep: Home's builder was the one
+  place sending stories that a screen reads (`/api/native/home-summary` and `/api/calendar/upcoming`); only Aja and
+  Dussehra had an approved source and so could appear. `/api/observance-content` sends story text raw but no app or web
+  code calls it. Guard: `src/lib/__tests__/observance-story-gate.test.ts`.
+- Open: the Aja story's only source names the Brahmavaivarta Purana and links to a page of this site that returns 404.
+  Story rows are a database write and need the founder's yes.
+
 ## A Source With No Recorded Rights Is Unverified (2026-12-22)
 
 - A passage's rights status comes from the source file it was taken from (`python/ai_pipeline/corpus/manifests`), per

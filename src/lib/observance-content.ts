@@ -1,3 +1,5 @@
+import { lookupFestivalData } from '@/lib/festival-data';
+import { gatePublishedStory } from '@/lib/observance-story-gate';
 import { createAdminClient } from '@/lib/supabase-admin';
 import type {
   HomeObservanceStoryCard,
@@ -67,6 +69,10 @@ export async function getPublishedObservanceStoryCards(
       ?? versionTranslations.find((row) => row.language === 'en');
     if (!translation || !REQUIRED_LANGUAGES.every((lang) => versionTranslations.some((row) => row.language === lang))) return [];
 
+    // Home prints the story as sent, so what the card has withheld or replaced is stopped here.
+    const gate = gatePublishedStory(lookupFestivalData(occurrence.slug), versionTranslations);
+    if (!gate.serve) return [];
+
     const sources = (version.observance_story_source_links ?? [])
       .map((row: any) => row.observance_content_sources)
       .filter((row: any) => row?.approved)
@@ -103,8 +109,8 @@ export async function getPublishedObservanceStoryCards(
         teaser: translation.teaser,
         origin: translation.origin,
         significance: translation.significance,
-        rituals: Array.isArray(translation.rituals) ? translation.rituals.filter((item): item is string => typeof item === 'string') : [],
-        verse: translation.verse as any,
+        rituals: gate.rituals && Array.isArray(translation.rituals) ? translation.rituals.filter((item): item is string => typeof item === 'string') : [],
+        verse: gate.verse ? (translation.verse as any) : null,
         personalPractice: translation.personal_practice,
       },
       sources,
