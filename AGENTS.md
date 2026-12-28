@@ -878,3 +878,17 @@ Rules:
   earlier tests all used Ujjain, the one place stored unrounded. Guard: `src/lib/calendar/viewer-days.test.ts`.
 - Open: a member with a time zone but no saved city still gets Ujjain's days in these feeds, while Home and the reminders use
   the time zone's reference town. A city nobody has saved before has an empty list until Home or the daily job stores it.
+
+## E-mail Is Readable, Says Where to Write, and Names the Day (2026-12-28)
+- Every app e-mail goes through `buildPremiumHtml` (`src/lib/email.ts`). The body keeps its paragraphs and renders
+  Markdown, escaped first (campaigns are written in Markdown). Button and small print hold 4.5:1. The footer and the
+  reply address are `SUPPORT_EMAIL`; `SHOONAYA_EMAIL_FROM` overrides the sender, whose default is on `mail.shoonaya.com`.
+- An e-mail about a date names the date. Never "tomorrow" or "in 3 days": it is often read later.
+- A message about an observance reaches only members of that tradition, or everyone for a day kept by all:
+  `isObservanceForTradition`. A new job uses it.
+- Cancelling an account deletion e-mails the person. `payload.noticeKind = 'cancelled'` is the only deletion e-mail the
+  worker sends to an account that is not being deleted.
+- The files in `supabase/templates/` change nothing live until they are pasted into the Supabase dashboard.
+- Why: a review on 2026-12-28 found bodies collapsed into one paragraph with the Markdown marks showing, a festival
+  e-mail with no tradition filter, white on `#C5A059` (2.46:1), no address to write to, nothing sent after a cancelled
+  deletion, and most sign-in warnings being about a member's own first device.

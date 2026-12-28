@@ -1,8 +1,14 @@
-import { APP } from '@/lib/config';
+import { APP, SUPPORT_EMAIL } from '@/lib/config';
 
 const SHOONAYA_GOLD = '#C5A059';
 const SHOONAYA_IVORY = '#FAF6EF';
 const SHOONAYA_TEXT = '#1A140E';
+/** Button fill and small print. Both pass 4.5:1; white on the lighter gold was 2.46:1 and grey #999 was 2.73:1. */
+const SHOONAYA_DEEP_GOLD = '#8A5A14';
+const SHOONAYA_DIM = '#6B5D4D';
+
+/** Sends from a domain verified with the provider. SHOONAYA_EMAIL_FROM overrides it. */
+const DEFAULT_SENDER = 'Shoonaya <noreply@mail.shoonaya.com>';
 
 export interface EmailOptions {
   to: string;
@@ -15,6 +21,8 @@ export interface EmailOptions {
   ctaUrl: string;
   unsubUrl?: string;
   unsubType?: 'newsletter' | 'festivals';
+  /** The line an inbox shows beside the subject. Taken from the body when not given. */
+  preheader?: string;
 }
 
 export type EmailSendResult =
@@ -51,7 +59,7 @@ function postalAddressHtml(): string {
   const raw = process.env.SHOONAYA_POSTAL_ADDRESS?.trim();
   if (!raw) return '';
   const lines = raw.slice(0, 400).split(/\r?\n/).map((line) => line.trim()).filter(Boolean).slice(0, 4);
-  return lines.length > 0 ? `<p class="legal">${lines.map(escapeEmailHtml).join('<br>')}</p>` : '';
+  return lines.length > 0 ? `<p>${lines.map(escapeEmailHtml).join('<br>')}</p>` : '';
 }
 
 function reasonLine(unsubType: EmailOptions['unsubType']): string {
@@ -63,7 +71,99 @@ function reasonLine(unsubType: EmailOptions['unsubType']): string {
   return `You are receiving this because you chose to get ${what}. You can change this at any time in the Shoonaya app under Settings, then Email.`;
 }
 
-function buildPremiumHtml({ shloka, meaning, title, body, ctaText, ctaUrl, unsubUrl, unsubType }: EmailOptions) {
+const INLINE_MARKS = /\[([^\]\n]+)\]\((https?:\/\/[^\s)]+)\)|(https?:\/\/[^\s<>()[\]"']*[^\s<>()[\]"'.,;:!?])|\*\*([^*\n]+)\*\*|\*(?=\S)([^*\n]*?\S)\*/g;
+
+/** Links, bare web addresses, bold and italic. Everything else is escaped. */
+function renderInline(text: string): string {
+  let html = '';
+  let last = 0;
+  for (const match of text.matchAll(INLINE_MARKS)) {
+    const [whole, linkText, linkUrl, bareUrl, bold, italic] = match;
+    html += escapeEmailHtml(text.slice(last, match.index));
+    last = (match.index ?? 0) + whole.length;
+    const address = linkUrl ?? bareUrl;
+    if (address) {
+      const url = safeHttpUrl(address);
+      html += url
+        ? `<a href="${escapeEmailHtml(url.toString())}">${linkText ? renderInline(linkText) : escapeEmailHtml(address)}</a>`
+        : escapeEmailHtml(whole);
+    } else if (bold) {
+      html += `<strong>${renderInline(bold)}</strong>`;
+    } else {
+      html += `<em>${renderInline(italic ?? '')}</em>`;
+    }
+  }
+  return html + escapeEmailHtml(text.slice(last));
+}
+
+const HEADING_LINE = /^#{1,6}\s+(.+?)(?:\s+#+)?$/;
+const RULE_LINE = /^([-*_])\1{2,}$/;
+const BULLET_LINE = /^[-*•]\s+(.+)$/;
+const NUMBERED_LINE = /^\d{1,2}[.)]\s+(.+)$/;
+
+/**
+ * The body as HTML. Campaigns are written in Markdown and the app's own messages in plain paragraphs: both keep their
+ * line breaks. Raw HTML in a body is never passed through.
+ */
+export function renderEmailBody(body: string): string {
+  const out: string[] = [];
+  let paragraph: string[] = [];
+  let list: { tag: 'ul' | 'ol'; items: string[] } | null = null;
+  const endParagraph = () => {
+    if (paragraph.length) out.push(`<p>${paragraph.map(renderInline).join('<br>')}</p>`);
+    paragraph = [];
+  };
+  const endList = () => {
+    if (list) out.push(`<${list.tag}>${list.items.map((item) => `<li>${renderInline(item)}</li>`).join('')}</${list.tag}>`);
+    list = null;
+  };
+
+  for (const raw of body.split(/\r\n?|\n/)) {
+    const line = raw.trim();
+    const heading = HEADING_LINE.exec(line);
+    const bullet = BULLET_LINE.exec(line);
+    const numbered = NUMBERED_LINE.exec(line);
+    if (!line) {
+      endParagraph();
+      endList();
+    } else if (RULE_LINE.test(line)) {
+      endParagraph();
+      endList();
+      out.push('<hr>');
+    } else if (heading) {
+      endParagraph();
+      endList();
+      out.push(`<h2>${renderInline(heading[1])}</h2>`);
+    } else if (bullet || numbered) {
+      endParagraph();
+      const tag = bullet ? 'ul' : 'ol';
+      if (list && list.tag !== tag) endList();
+      list ??= { tag, items: [] };
+      list.items.push((bullet ?? numbered)![1]);
+    } else {
+      endList();
+      paragraph.push(line);
+    }
+  }
+  endParagraph();
+  endList();
+  return out.join('\n');
+}
+
+/** The first real sentence of the body, without its marks: what an inbox shows beside the subject. */
+export function emailPreheader(body: string): string {
+  const lines = body.split(/\r\n?|\n/).map((line) => line.trim())
+    .filter((line) => line && !HEADING_LINE.test(line) && !RULE_LINE.test(line));
+  const picked = (lines.find((line) => line.length >= 30) ?? lines[0] ?? '')
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+    .replace(/https?:\/\/\S+/g, '')
+    .replace(/^(?:[-*•]|\d{1,2}[.)])\s+/, '')
+    .replace(/\*/g, '')
+    .trim();
+  return picked.length > 130 ? `${picked.slice(0, 127).trimEnd()}…` : picked;
+}
+
+export function buildPremiumHtml({ shloka, meaning, title, body, ctaText, ctaUrl, unsubUrl, unsubType, preheader }: Omit<EmailOptions, 'to' | 'subject'>) {
   const safeCtaUrl = safeHttpUrl(ctaUrl) ?? new URL('https://www.shoonaya.com');
   const safeUnsubUrl = unsubUrl ? safeHttpUrl(unsubUrl) : null;
   const categoryUnsubUrl = safeUnsubUrl ? new URL(safeUnsubUrl) : null;
@@ -73,49 +173,54 @@ function buildPremiumHtml({ shloka, meaning, title, body, ctaText, ctaUrl, unsub
     : unsubType === 'festivals'
       ? 'Unsubscribe from festival emails'
       : 'Unsubscribe from optional emails';
+  const inboxLine = preheader ?? emailPreheader(body);
 
   return `
     <!DOCTYPE html>
-    <html>
+    <html lang="en">
     <head>
       <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
       <style>
-        body { font-family: 'Inter', -apple-system, sans-serif; background-color: ${SHOONAYA_IVORY}; color: ${SHOONAYA_TEXT}; margin: 0; padding: 0; }
-        .container { max-width: 600px; margin: 40px auto; background: #ffffff; border-radius: 24px; overflow: hidden; border: 1px solid #EAE2D5; box-shadow: 0 10px 40px rgba(142,94,42,0.08); }
-        .header { background: ${SHOONAYA_IVORY}; padding: 40px 20px; text-align: center; border-bottom: 1px solid #EAE2D5; }
-        .logo-text { font-family: 'Georgia', serif; font-size: 28px; font-weight: bold; letter-spacing: -1px; color: ${SHOONAYA_TEXT}; }
-        .subtitle { font-size: 10px; text-transform: uppercase; letter-spacing: 4px; color: #854F0B; opacity: 0.6; margin-top: 4px; }
-        .content { padding: 40px; text-align: center; }
-        .shloka { font-family: 'Georgia', serif; font-style: italic; font-size: 18px; color: ${SHOONAYA_TEXT}; margin-bottom: 24px; line-height: 1.6; }
-        .meaning { font-size: 13px; color: #854F0B; margin-bottom: 32px; opacity: 0.8; }
-        .button { display: inline-block; background: ${SHOONAYA_GOLD}; color: #ffffff !important; padding: 18px 40px; border-radius: 16px; text-decoration: none; font-weight: bold; font-size: 14px; letter-spacing: 1px; }
-        .footer { padding: 30px; text-align: center; background: #fafafa; border-top: 1px solid #eee; }
-        .signs { font-size: 24px; margin-bottom: 12px; letter-spacing: 15px; }
-        .legal { font-size: 11px; color: #999; }
+        body { font-family: -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; background-color: ${SHOONAYA_IVORY}; color: ${SHOONAYA_TEXT}; margin: 0; padding: 0; }
+        .container { max-width: 600px; margin: 24px auto; background: #ffffff; border-radius: 16px; overflow: hidden; border: 1px solid #EAE2D5; }
+        .header { padding: 22px 28px 16px; border-bottom: 3px solid ${SHOONAYA_GOLD}; }
+        .logo-text { font-family: Georgia, serif; font-size: 24px; font-weight: bold; color: ${SHOONAYA_TEXT}; }
+        .subtitle { font-size: 13px; color: #854F0B; margin-top: 2px; }
+        .content { padding: 24px 28px 28px; font-size: 16px; line-height: 1.6; }
+        .content h1 { font-family: Georgia, serif; font-size: 22px; line-height: 1.3; margin: 0 0 16px; }
+        .content h2 { font-family: Georgia, serif; font-size: 17px; line-height: 1.4; margin: 22px 0 8px; }
+        .content p { margin: 0 0 14px; }
+        .content ul, .content ol { margin: 0 0 14px; padding-left: 22px; }
+        .content li { margin-bottom: 6px; }
+        .content hr { border: 0; border-top: 1px solid #EAE2D5; margin: 18px 0; }
+        .content a { color: ${SHOONAYA_DEEP_GOLD}; }
+        .shloka { font-family: Georgia, serif; font-style: italic; font-size: 18px; margin-bottom: 20px; }
+        .meaning { font-size: 14px; color: #854F0B; margin-bottom: 24px; }
+        .content a.button { display: inline-block; margin-top: 8px; background: ${SHOONAYA_DEEP_GOLD}; color: #ffffff !important; padding: 14px 26px; border-radius: 12px; text-decoration: none; font-weight: bold; font-size: 15px; }
+        .footer { padding: 18px 28px; background: #fafafa; border-top: 1px solid #eee; color: ${SHOONAYA_DIM}; font-size: 13px; line-height: 1.5; }
+        .footer p { margin: 0 0 8px; }
+        .footer a { color: ${SHOONAYA_DIM}; }
       </style>
     </head>
     <body>
+      <div style="display:none;max-height:0;overflow:hidden;mso-hide:all">${escapeEmailHtml(inboxLine)}</div>
       <div class="container">
         <div class="header">
           <div class="logo-text">Shoonaya</div>
           <div class="subtitle">Find your infinite.</div>
-          <div style="font-size:12px;color:#854F0B;margin-top:8px;">A daily spiritual sanctuary for sacred time, practice, and connection.</div>
         </div>
         <div class="content">
           ${shloka ? `<div class="shloka">“${escapeEmailHtml(shloka)}”</div>` : ''}
           ${meaning ? `<div class="meaning">${escapeEmailHtml(meaning)}</div>` : ''}
-
-          <h2 style="font-size: 24px; margin-bottom: 16px;">${escapeEmailHtml(title)}</h2>
-          <p style="font-size: 15px; line-height: 1.6; color: #444; margin-bottom: 40px;">
-            ${escapeEmailHtml(body)}
-          </p>
-          
-          <a href="${escapeEmailHtml(safeCtaUrl.toString())}" class="button">${escapeEmailHtml(ctaText)}</a>
+          <h1>${escapeEmailHtml(title)}</h1>
+          ${renderEmailBody(body)}
+          <p><a href="${escapeEmailHtml(safeCtaUrl.toString())}" class="button">${escapeEmailHtml(ctaText)}</a></p>
         </div>
         <div class="footer">
-          <div class="signs">🕉️ ☬ ☸️ 🤲</div>
-          <p class="legal">A daily spiritual sanctuary for sacred time, practice, and connection.<br>© 2026 Shoonaya. All rights reserved.</p>
-          ${categoryUnsubUrl ? `<p class="legal">${escapeEmailHtml(reasonLine(unsubType))}</p><p class="legal"><a href="${escapeEmailHtml(categoryUnsubUrl.toString())}">${unsubscribeLabel}</a></p>${postalAddressHtml()}` : ''}
+          ${categoryUnsubUrl ? `<p>${escapeEmailHtml(reasonLine(unsubType))}</p><p><a href="${escapeEmailHtml(categoryUnsubUrl.toString())}">${unsubscribeLabel}</a></p>${postalAddressHtml()}` : ''}
+          <p>Need help? Write to <a href="mailto:${SUPPORT_EMAIL}">${SUPPORT_EMAIL}</a></p>
+          <p>© ${new Date().getFullYear()} Shoonaya</p>
         </div>
       </div>
     </body>
@@ -164,7 +269,8 @@ async function sendResendEmail(input: {
       headers,
       signal: AbortSignal.timeout(10_000),
       body: JSON.stringify({
-        from: input.from ?? process.env.SHOONAYA_EMAIL_FROM ?? 'Shoonaya <noreply@shoonaya.app>',
+        from: input.from ?? process.env.SHOONAYA_EMAIL_FROM ?? DEFAULT_SENDER,
+        reply_to: SUPPORT_EMAIL,
         to: [input.to],
         subject: input.subject,
         html: input.html,

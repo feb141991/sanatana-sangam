@@ -5,7 +5,9 @@ import type { EnqueueEmailInput } from './email-outbox';
 vi.mock('@/lib/admin', () => ({ createServiceRoleSupabaseClient: () => { throw new Error('not used'); } }));
 
 import { buildDeletionNotice, dueDeletionReminder } from './account-deletion-email';
-import { enqueueDeletionCompletedNotice, enqueueDeletionNotice, enqueueDueDeletionReminders } from './account-deletion-notices';
+import {
+  enqueueDeletionCancelledNotice, enqueueDeletionCompletedNotice, enqueueDeletionNotice, enqueueDueDeletionReminders,
+} from './account-deletion-notices';
 
 const DAY = 24 * 60 * 60 * 1000;
 const REQUESTED = '2026-10-01T10:00:00.000Z';
@@ -78,7 +80,7 @@ describe('enqueueDeletionNotice', () => {
       templateKey: 'account_deletion',
       emailClass: 'transactional',
       context: { deletionRequestedAt: REQUESTED },
-      content: expect.objectContaining({ subject: 'Your Shoonaya account is scheduled for deletion', shloka: '', meaning: '' }),
+      content: expect.objectContaining({ subject: 'Your Shoonaya account will be deleted on 31 October 2026', shloka: '', meaning: '' }),
     }));
   });
 
@@ -155,11 +157,46 @@ describe('enqueueDueDeletionReminders across the whole cool-off', () => {
 });
 
 describe('buildDeletionNotice', () => {
-  it('states the purge date and how to cancel, and carries no spiritual content', () => {
-    const notice = buildDeletionNotice('reminder_1d', REQUESTED);
-    expect(notice.subject).toBe('Your Shoonaya account will be deleted tomorrow');
-    expect(notice.body).toContain('31 October 2026');
-    expect(notice.body).toContain('Cancel deletion');
-    expect(notice.ctaUrl.endsWith('/profile')).toBe(true);
+  it('puts the deletion date in the subject, says how to cancel, and carries no spiritual content', () => {
+    for (const kind of ['scheduled', 'reminder_7d', 'reminder_1d'] as const) {
+      const notice = buildDeletionNotice(kind, REQUESTED);
+      expect(notice.subject).toContain('31 October 2026');
+      expect(notice.subject).not.toMatch(/tomorrow|in 7 days/);
+      expect(notice.body).toContain('tap "Cancel deletion"');
+      expect(notice.body).toContain('support@shoonaya.com');
+      expect(notice.ctaText).toBe('Keep my account');
+      expect(notice.ctaUrl.endsWith('/profile')).toBe(true);
+    }
+    expect(buildDeletionNotice('reminder_1d', REQUESTED).subject).toBe('Last reminder: your Shoonaya account will be deleted on 31 October 2026');
+    expect(buildDeletionNotice('scheduled', REQUESTED).body).toContain('On 1 October 2026 we received a request');
+  });
+
+  it('tells a person who cancelled that the account is safe', () => {
+    const notice = buildDeletionNotice('cancelled');
+    expect(notice.subject).toBe('Your Shoonaya account is safe');
+    expect(notice.body).toContain('will not be deleted');
+    expect(notice.body).toContain('support@shoonaya.com');
+  });
+});
+
+describe('enqueueDeletionCancelledNotice', () => {
+  const input = { userId: 'u1', email: 'seeker@example.com', deletionRequestedAt: REQUESTED };
+
+  it('queues one transactional notice for each cancelled request, marked so the worker may send it', async () => {
+    expect(await enqueueDeletionCancelledNotice(input, enqueue)).toBe('queued');
+    expect(await enqueueDeletionCancelledNotice(input, enqueue)).toBe('already_queued');
+    expect(await enqueueDeletionCancelledNotice({ ...input, deletionRequestedAt: '2026-10-05T10:00:00.000Z' }, enqueue)).toBe('queued');
+    expect(enqueue.mock.calls[0][0]).toMatchObject({
+      to: 'seeker@example.com',
+      recipientUserId: 'u1',
+      templateKey: 'account_deletion',
+      emailClass: 'transactional',
+      context: { noticeKind: 'cancelled' },
+    });
+  });
+
+  it('reports a failure instead of throwing into the request', async () => {
+    enqueue.mockRejectedValueOnce(new Error('queue down'));
+    expect(await enqueueDeletionCancelledNotice(input, enqueue)).toBe('failed');
   });
 });

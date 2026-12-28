@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { escapeEmailHtml, sendShoonayaEmail } from './email';
+import { buildPremiumHtml, emailPreheader, escapeEmailHtml, renderEmailBody, sendShoonayaEmail } from './email';
 
 const fetchMock = vi.fn();
 
@@ -45,7 +45,6 @@ describe('email rendering and delivery contract', () => {
     expect(payload.html).not.toContain('href="javascript:');
     expect(payload.html).toContain('href="https://www.shoonaya.com/"');
     expect(payload.html).toContain('Find your infinite.');
-    expect(payload.html).toContain('A daily spiritual sanctuary for sacred time, practice, and connection.');
   });
 
   it('returns an explicit failure when the provider is not configured', async () => {
@@ -157,5 +156,65 @@ describe('email rendering and delivery contract', () => {
     });
     expect(result).toMatchObject({ success: false, retryable, error });
     expect(JSON.stringify(result)).not.toContain('private-provider-detail');
+  });
+});
+
+describe('the body keeps its shape', () => {
+  it('keeps paragraphs and line breaks', () => {
+    expect(renderEmailBody('First line.\nSecond line.\n\nNew paragraph.'))
+      .toBe('<p>First line.<br>Second line.</p>\n<p>New paragraph.</p>');
+  });
+
+  it('formats a campaign written in Markdown instead of showing the marks', () => {
+    const html = renderEmailBody('## A pause\n\n---\n\n### This week • Ahead\n- **Japa** for *five* minutes\n- [See the day](https://www.shoonaya.com/panchang)\n\n1. one\n2. two');
+    expect(html).toContain('<h2>A pause</h2>');
+    expect(html).toContain('<h2>This week • Ahead</h2>');
+    expect(html).toContain('<hr>');
+    expect(html).toContain('<ul><li><strong>Japa</strong> for <em>five</em> minutes</li><li><a href="https://www.shoonaya.com/panchang">See the day</a></li></ul>');
+    expect(html).toContain('<ol><li>one</li><li>two</li></ol>');
+    expect(html).not.toMatch(/##|\*\*|---|\]\(/);
+  });
+
+  it('makes a bare address a link and leaves its closing full stop outside', () => {
+    expect(renderEmailBody('Open https://www.shoonaya.com/panchang.'))
+      .toBe('<p>Open <a href="https://www.shoonaya.com/panchang">https://www.shoonaya.com/panchang</a>.</p>');
+  });
+
+  it('never passes HTML or an unsafe address through any mark', () => {
+    const html = renderEmailBody('## <img src=x>\n**<b>bold</b>**\n[x](javascript:alert(1))\n- <script>a()</script>\n[<i>](https://a.example/"><script>)');
+    expect(html).not.toMatch(/<(img|b|script|i)\b/);
+    expect(html).not.toContain('href="javascript');
+    expect(html).not.toContain('"><script');
+  });
+
+  it('writes the inbox line from the first real sentence, without marks or addresses', () => {
+    expect(emailPreheader('## Weekly\n\nDear seeker,\n\nThe **week** that ended held [two days](https://x.example) worth noting.'))
+      .toBe('The week that ended held two days worth noting.');
+    expect(emailPreheader('Short.')).toBe('Short.');
+    expect(emailPreheader('x'.repeat(200))).toHaveLength(128);
+  });
+
+  it('gives a way to get help, this year, a preview line and readable colours', () => {
+    const html = buildPremiumHtml({
+      shloka: '', meaning: '', title: 'T', body: 'A sentence long enough to be the preview line.',
+      ctaText: 'Open', ctaUrl: 'https://www.shoonaya.com',
+    });
+    expect(html).toContain('mailto:support@shoonaya.com');
+    expect(html).toContain(`© ${new Date().getFullYear()} Shoonaya`);
+    expect(html).toContain('mso-hide:all">A sentence long enough to be the preview line.</div>');
+    expect(html).not.toMatch(/opacity|#999|A daily spiritual sanctuary|🕉/);
+    expect(html).toContain('background: #8A5A14; color: #ffffff');
+  });
+
+  it('replies go to the support mailbox, from a verified domain unless one is configured', async () => {
+    vi.stubEnv('SHOONAYA_EMAIL_FROM', undefined as unknown as string);
+    fetchMock.mockResolvedValueOnce(new Response('{}', { status: 200 }));
+    await sendShoonayaEmail({
+      to: 'devotee@example.com', subject: 'S', shloka: '', meaning: '', title: 'T', body: 'B',
+      ctaText: 'Open', ctaUrl: 'https://www.shoonaya.com',
+    });
+    const payload = JSON.parse(String((fetchMock.mock.calls[0][1] as RequestInit).body));
+    expect(payload.reply_to).toBe('support@shoonaya.com');
+    expect(payload.from).toBe('Shoonaya <noreply@mail.shoonaya.com>');
   });
 });
