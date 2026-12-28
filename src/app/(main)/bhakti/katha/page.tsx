@@ -4,10 +4,12 @@ import { ALL_KATHAS, getKathasByTradition, toKathaSummary } from '@/lib/katha-li
 
 // Public, SEO-indexed content -- no per-request auth/profile read here. A
 // signed-in reader's own tradition tab is applied client-side instead
-// (useReaderPreferences, in KathaClient), so this page can be ISR cached
-// and served to anonymous readers and crawlers without a Supabase
-// round-trip on every view.
-export const revalidate = 86400;
+// (useReaderPreferences, in KathaClient), so anonymous readers and crawlers
+// cost no Supabase round-trip.
+//
+// Rendered on every request, never cached: "Today's Pick" is chosen from the
+// date below, and a cached copy would still show an earlier day's.
+export const revalidate = 0;
 
 export const metadata: Metadata = {
   title: 'Sacred Kathas & Spiritual Stories with Meaning | Shoonaya',

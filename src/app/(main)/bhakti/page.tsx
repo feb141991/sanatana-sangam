@@ -4,10 +4,12 @@ import BhaktiClient from './BhaktiClient';
 
 // Public, SEO-indexed content -- no per-request auth/profile/sadhana read
 // here. The signed-in reader's tradition and today's practice counters are
-// applied client-side instead (useBhaktiHubStats, in BhaktiClient), so this
-// page can be ISR cached and served to anonymous readers and crawlers
-// without 3 Supabase round-trips on every view.
-export const revalidate = 86400;
+// applied client-side instead (useBhaktiHubStats, in BhaktiClient), so
+// anonymous readers and crawlers cost no Supabase round-trip.
+//
+// Rendered on every request, never cached: "Today's Stotram" is picked from
+// the date below, and a cached copy would still show an earlier day's.
+export const revalidate = 0;
 
 export const metadata: Metadata = {
   title: 'Bhakti: Mantras, Stotrams, Kathas & Japa | Shoonaya',

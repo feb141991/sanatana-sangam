@@ -6,10 +6,13 @@ import PanchangDetail from './PanchangDetail';
 
 // Public, SEO-indexed content -- no per-request auth/profile read here. The
 // signed-in reader's saved location/tradition is applied client-side instead
-// (useProfileLocation, in PanchangDetail), so this page can be ISR cached
-// and served to anonymous readers and crawlers without a Supabase
-// round-trip on every view.
-export const revalidate = 86400;
+// (useProfileLocation, in PanchangDetail), so anonymous readers and crawlers
+// cost no Supabase round-trip.
+//
+// Rendered on every request, never cached: the title, structured data and
+// server HTML all carry today's date and tithi. A cached copy serves an
+// earlier day to whoever arrives first after it expires.
+export const revalidate = 0;
 
 // Memoised per-request: generateMetadata and the page share one calculation.
 const getDefaultPanchang = cache(() => {
