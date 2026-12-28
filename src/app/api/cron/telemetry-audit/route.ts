@@ -3,7 +3,12 @@ import { createClient } from '@supabase/supabase-js';
 import { postSlackOperationalAlert } from '@/lib/slack-alerts';
 import { isChunkLoadError } from '@/lib/chunk-load-recovery';
 import { auditResolverBacklog } from '@/lib/notification-resolver-health';
-import { createTimedFetch, DEFAULT_SUPABASE_HEALTH_TIMEOUT_MS } from '@/lib/supabase-timed-fetch';
+import {
+  createTimedFetch,
+  DEFAULT_SUPABASE_HEALTH_TIMEOUT_MS,
+  formatSupabaseModuleSummary,
+  probeSupabaseModules,
+} from '@/lib/supabase-timed-fetch';
 
 export const dynamic = 'force-dynamic';
 
@@ -114,14 +119,16 @@ export async function GET(request: Request) {
     if (dbErr) {
       const errorMsg = dbErr.message || JSON.stringify(dbErr);
       console.error('[telemetry-audit] Database query error:', errorMsg);
+      const modules = await probeSupabaseModules(4000).catch(() => []);
+      const matrix = formatSupabaseModuleSummary(modules);
       await postSlackOperationalAlert({
         title: '[P0] Database Query Failure: Telemetry Audit Blocked',
-        desc: `Telemetry audit cron was unable to query Supabase tables. Database may be offline, timing out, or PostgREST is failing:\n\`\`\`${errorMsg}\`\`\``,
+        desc: `Telemetry audit cron was unable to query Supabase tables. Database may be offline, timing out, or PostgREST is failing:\n\`\`\`${errorMsg}\`\`\`${matrix ? `\n\n*Supabase Module Probe:*\n${matrix}` : ''}`,
         severity: 'P0',
         domain: 'monitoring',
         route: '/api/cron/telemetry-audit',
         href: '/admin/monitoring',
-        metadata: { error: errorMsg },
+        metadata: { error: errorMsg, modules },
       });
       return NextResponse.json({ error: 'Database query failed', details: errorMsg }, { status: 500 });
     }
