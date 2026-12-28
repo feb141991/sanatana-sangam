@@ -60,4 +60,5 @@ Home only where no named Ekadashi shares the date: in the occurrence table on 28
 - The verses were not part of either check.
 - Parivartini's Hindi name still says Vamana Jayanti, and which side the Lord is turned to differs between accounts.
   Both need a pandit.
-- Jagannath Rath Yatra names the Skanda Purana without crediting it. It was not checked.
+- Jagannath Rath Yatra names the Skanda Purana as quoted in Nirnayasindhu, and its source record credits it that way
+  (read for the 15 December approval; the scan was not re-read). No text change.

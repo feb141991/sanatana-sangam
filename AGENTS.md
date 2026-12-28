@@ -671,8 +671,9 @@ Rules:
 - A book named inside card text is a credit too. A card that names a Purana credits that Purana on the same field, and
   the chapter is read before either is written. Origin: 2026-12-28, fourteen Ekadashi cards credited Padma Purana chapters
   while their stories named another Purana, which none of those chapters names, and reading the chapters found story
-  details they contradict. Guard: `card-purana-credits.test.ts` (Jagannath Rath Yatra is listed there as not yet checked);
-  record: `docs/content-reviews/card-approval-2026-12-28.md`.
+  details they contradict. A Purana read only as another book quotes it is credited as "quoting the ... Purana" in the
+  locator (Jagannath Rath Yatra). Guard: `card-purana-credits.test.ts`; record:
+  `docs/content-reviews/card-approval-2026-12-28.md`.
 
 ## A Published Story Never Gets Around the Card (2026-12-28)
 

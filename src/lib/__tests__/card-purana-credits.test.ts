@@ -40,9 +40,13 @@ function puranasNamed(line: string): string[] {
 type Field = {
   status?: string;
   value?: Record<string, string | string[]>;
-  sourceRefs?: { sourceName?: string; textName?: string }[];
+  sourceRefs?: { sourceName?: string; textName?: string; pageOrSection?: string }[];
 };
 type Card = { definitionKey: string } & Record<string, unknown>;
+
+// A Purana read only as another book quotes it is credited where the locator says so: "quoting the Skanda Purana".
+// Any other mention in a locator is not a credit.
+const QUOTED = /quoting the (?:\w+[ -])?\w+ Pur[aā][nṇ]a/gi;
 
 const FIELDS = ['name', 'tagline', 'significance', 'rituals', 'dos', 'donts', 'pujaItems'];
 
@@ -53,7 +57,8 @@ function uncredited(cards: Card[]): string[] {
       const field = card[name] as Field | undefined;
       if (!field?.value || field.status !== 'council_reviewed_editorial') continue;
       const credited = new Set(
-        (field.sourceRefs ?? []).flatMap((ref) => puranasNamed(`${ref.sourceName ?? ''} | ${ref.textName ?? ''}`)),
+        (field.sourceRefs ?? []).flatMap((ref) =>
+          puranasNamed([ref.sourceName, ref.textName, ...(ref.pageOrSection?.match(QUOTED) ?? [])].join(' | '))),
       );
       for (const line of Object.values(field.value).flat()) {
         for (const purana of puranasNamed(line)) {
@@ -66,11 +71,24 @@ function uncredited(cards: Card[]): string[] {
 }
 
 // Named but not credited, and not yet checked against a source. This list may only shrink.
-const NOT_YET_CHECKED = ['jagannath-rath-yatra.significance: Skanda'];
+const NOT_YET_CHECKED: string[] = [];
 
 describe('the Puranas named on the festival cards', () => {
   it('are credited on the field that names them', () => {
     expect(uncredited(festivalContent.festivals as unknown as Card[])).toEqual(NOT_YET_CHECKED);
+  });
+
+  it('counts a book credited as quoted in another, and no other mention in a locator', () => {
+    const card = (pageOrSection: string): Card => ({
+      definitionKey: 'x',
+      significance: {
+        status: 'council_reviewed_editorial',
+        value: { en: 'The Skanda Purana says' },
+        sourceRefs: [{ sourceName: 'Nirnayasindhu', pageOrSection }],
+      },
+    });
+    expect(uncredited([card('Ashadha, quoting the Skanda Purana')])).toEqual([]);
+    expect(uncredited([card('Ashadha, not found in the Skanda Purana')])).toEqual(['x.significance: Skanda']);
   });
 
   it('catches a book named over another book’s credit, in either language', () => {
