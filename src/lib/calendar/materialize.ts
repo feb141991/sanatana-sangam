@@ -11,7 +11,7 @@ import {
 import { type LocationInput } from '@sangam/panchang-engine';
 import { CANONICAL_RULES, isHinduObservance } from './rules';
 import { regionalCalendarProvenanceFor, sgpcProofToAdd } from './regional-calendar-provenance';
-import { HAND_DECIDED_WRITER, hasPersonReviewNote } from './hand-decided';
+import { HAND_DECIDED_WRITER, hasPersonReviewNote, WRITER_JAIN_BUDDHIST_NOTE } from './hand-decided';
 import { founderDate } from './founder-dates';
 
 
@@ -31,6 +31,9 @@ type MaterializeOccurrenceRow = {
   calculated_by?: string | null;
   review_notes?: string | null;
   publication_status?: string | null;
+  review_status?: string | null;
+  verification_status?: string | null;
+  audit_status?: string | null;
 };
 
 type MaterializeMode = 'dry_run' | 'commit';
@@ -96,7 +99,7 @@ function canUpdateGeneratedRow(row: MaterializeOccurrenceRow): boolean {
   return source === 'calculation_engine' || source === 'calculation_engine_reviewed';
 }
 
-/** A generated date waits for a person's approval. */
+/** A generated date waits for a person's approval, unless its name is in APPROVED_JAIN_BUDDHIST. */
 const NOT_YET_REVIEWED = {
   final_date_source: 'calculation_engine',
   audit_status: 'not_run',
@@ -111,6 +114,36 @@ const NOT_YET_REVIEWED = {
   reviewed_at: null,
   review_notes: null,
 };
+
+/**
+ * The Jain and Buddhist days approved for reminders in every year (founder, 30 December 2026): the ones that already
+ * had reminders in 2027 and 2028. Only the founder adds a name. The Hindu ones are in save-hindu-calendar.ts; a Sikh day is final only with its printed SGPC date. Paryushana days 2 to 7 are shown without a
+ * reminder, and Kathina has no date.
+ */
+export const APPROVED_JAIN_BUDDHIST: ReadonlySet<string> = new Set([
+  'mahavir-jayanti', 'akshaya-tritiya-jain', 'paryushana-parva-begins', 'samvatsari-paryushana-ends',
+  'das-lakshana-dharma-begins', 'jain-diwali-nirvana-ladnun', 'jain-new-year-pratipada', 'kartik-purnima-jain',
+  'parinirvana-day', 'losar-tibetan-new-year', 'magha-puja', 'vesak-buddha-purnima', 'asalha-puja',
+  'vassa-begins-rains-retreat', 'ullambana-ancestor-day', 'pavarana-end-of-vassa', 'sangha-day-loy-krathong', 'bodhi-day',
+]);
+
+/** The writer's own note does not hold the date (hasPersonReviewNote), so the day still follows its rule. */
+const approvedEveryYear = (now: string) => ({
+  ...NOT_YET_REVIEWED,
+  final_date_source: 'calculation_engine_reviewed',
+  audit_status: 'completed',
+  last_audited_at: now,
+  verification_status: 'verified',
+  verification_note: 'Day from the calendar rules, for a festival the founder approved for every year.',
+  verification_confidence: 'medium',
+  verification_run_at: now,
+  review_status: 'reviewed',
+  reviewed_at: now,
+  review_notes: WRITER_JAIN_BUDDHIST_NOTE,
+});
+
+const mayRemind = (row: MaterializeOccurrenceRow) =>
+  row.review_status === 'reviewed' && row.verification_status === 'verified' && row.audit_status === 'completed';
 
 type EvaluatorVariantDefinition = {
   variantId: string;
@@ -1346,8 +1379,8 @@ export async function commitOccurrencesWithBatches(
   args: {
     toInsert: any[];
     toUpdate: Array<{ id: string; patch: Record<string, unknown> }>;
-    /** Rows the engine still owns whose date did not move; stamped, not rewritten. */
-    toStamp: Array<{ id: string; slug: string; anchor: string; date: string; identityKey: string }>;
+    /** Rows the engine still owns whose date did not move; stamped, not rewritten. `approval` is for a day not approved yet. */
+    toStamp: Array<{ id: string; slug: string; anchor: string; date: string; identityKey: string; approval?: Record<string, unknown> }>;
     /** Expected row count per batch identity, from the engine's full output. */
     expectedByIdentity: Map<string, number>;
     /** Identity metadata per key, so a batch can be opened for it. */
@@ -1530,6 +1563,7 @@ export async function commitOccurrencesWithBatches(
         rule_version: versions.rule,
         astronomy_version: versions.astronomy ?? null,
         ...(sourceProvenanceById.has(item.id) ? { source_provenance: sourceProvenanceById.get(item.id) } : {}),
+        ...item.approval,
       })
       .eq('id', item.id);
     if (error) recordFailure(key, error);
@@ -1766,11 +1800,13 @@ export async function materializeOccurrencesForYears({
   targetYears,
   calculatedBy,
   commit,
+  now = new Date(),
 }: {
   supabase: any;
   targetYears: number[];
   calculatedBy: string;
   commit: boolean;
+  now?: Date;
 }): Promise<MaterializeResult> {
   const { data: definitions, error: defsError } = await supabase
     .from('observance_definitions')
@@ -1785,7 +1821,7 @@ export async function materializeOccurrencesForYears({
   // were already there (24 December 2026).
   const existingRows = await readAllRows<any>((from, to) => supabase
     .from('observance_occurrences')
-    .select('id, definition_id, year, date, calendar_profile, variant_key, occurrence_date, manual_date_override, locked_for_regeneration, final_date_source, calculated_by, review_notes, publication_status, computed_latitude, computed_longitude, computed_timezone')
+    .select('id, definition_id, year, date, calendar_profile, variant_key, occurrence_date, manual_date_override, locked_for_regeneration, final_date_source, calculated_by, review_notes, publication_status, review_status, verification_status, audit_status, computed_latitude, computed_longitude, computed_timezone')
     .in('year', targetYears)
     .eq('calendar_profile', 'legacy-ujjain')
     .eq('computed_latitude', UJJAIN_PLACE.computed_latitude)
@@ -1794,6 +1830,7 @@ export async function materializeOccurrencesForYears({
     .order('id')
     .range(from, to));
 
+  const today = new Intl.DateTimeFormat('en-CA', { timeZone: UJJAIN_PLACE.computed_timezone }).format(now);
   const summary: Record<number, MaterializeYearSummary> = {};
   let totalInserted = 0;
   let totalUpdated = 0;
@@ -1821,7 +1858,7 @@ export async function materializeOccurrencesForYears({
     const toInsert: any[] = [];
     const toUpdate: Array<{ id: string; patch: Record<string, unknown> }> = [];
     // Rows whose date did not change. They still join this run's batch, or they would keep an older run's stamp.
-    const toStamp: Array<{ id: string; slug: string; anchor: string; date: string; identityKey: string }> = [];
+    const toStamp: Parameters<typeof commitOccurrencesWithBatches>[1]['toStamp'] = [];
     // What SHOULD exist, not what is left to write: a rerun with nothing to insert must not call itself 0 of 0.
     const expectedByIdentity = new Map<string, number>();
     const identityMeta = new Map<string, any>();
@@ -1846,6 +1883,16 @@ export async function materializeOccurrencesForYears({
       expectedByIdentity.set(identityKey, (expectedByIdentity.get(identityKey) ?? 0) + 1);
       if (!identityMeta.has(identityKey)) identityMeta.set(identityKey, { ...identity, __slug: occ.slug });
 
+      const existing = held.get(key)
+        ?? byReadingAndDate.get(`${key}:${occ.date}`)
+        ?? byReading.get(key)
+        // Rows written before readings had names are filed as 'legacy-default'. Where the main reading has no row of
+        // its own, a held one of those speaks for it. It comes last on purpose: it never costs a row already stored.
+        ?? (variant === 'standard' ? held.get(readingKey(definitionId, null)) : undefined);
+      // A hidden day waits for a person, also when its name is approved. A day gone by is not approved afterwards.
+      const approval = APPROVED_JAIN_BUDDHIST.has(occ.slug) && occ.date >= today && (!existing || existing.publication_status === 'published')
+        ? approvedEveryYear(now.toISOString()) : null;
+
       const anchor = occ.instance_anchor ?? occ.date;
       const columns = {
         ...identity,
@@ -1861,7 +1908,7 @@ export async function materializeOccurrencesForYears({
         source_refs: occ.source_refs || null,
         calculation_version: RULE_ENGINE_VERSION,
         calculated_by: calculatedBy,
-        ...NOT_YET_REVIEWED,
+        ...(approval ?? NOT_YET_REVIEWED),
         source_provenance: {
           source_name: 'condition_evaluator',
           source_kind: 'curated',
@@ -1869,12 +1916,6 @@ export async function materializeOccurrencesForYears({
         },
       };
 
-      const existing = held.get(key)
-        ?? byReadingAndDate.get(`${key}:${occ.date}`)
-        ?? byReading.get(key)
-        // Rows written before readings had names are filed as 'legacy-default'. Where the main reading has no row of
-        // its own, a held one of those speaks for it. It comes last on purpose: it never costs a row already stored.
-        ?? (variant === 'standard' ? held.get(readingKey(definitionId, null)) : undefined);
       if (!existing) {
         summary[year].insertable += 1;
         // The two __ facts are for the batch, which strips them before the insert.
@@ -1891,7 +1932,8 @@ export async function materializeOccurrencesForYears({
           patch: { __identityKey: identityKey, __slug: occ.slug, __anchor: anchor, ...columns, suggested_date: null },
         });
       } else {
-        toStamp.push({ id: existing.id, slug: occ.slug, anchor, date: occ.date, identityKey });
+        const joinsApproval = approval && !mayRemind(existing);
+        toStamp.push({ id: existing.id, slug: occ.slug, anchor, date: occ.date, identityKey, ...(joinsApproval ? { approval } : {}) });
       }
     }
 

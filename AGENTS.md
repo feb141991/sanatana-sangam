@@ -875,6 +875,11 @@ Rules:
 - The 43 names in `APPROVED_FESTIVALS` (`src/lib/calendar/save-hindu-calendar.ts`) are approved for reminders in every
   year by the Hindu writer itself. Only the founder adds a name. Navratri and Ganeshotsav days, shraddha days, monthly
   sankrantis and Shravan Mondays are shown without a reminder on purpose.
+- The 18 names in `APPROVED_JAIN_BUDDHIST` (`src/lib/calendar/materialize.ts`) are approved the same way by the daily job
+  (founder, 30 December 2026). It never approves a day gone by, a hidden day or a date a person corrected. Kathina and
+  Paryushana days 2 to 7 stay out. The founder's "Approve all" of 27 December covered these days for 2027 and 2028 only,
+  and unfinished code already said it covered every year: a comment that records an approval is checked against what was
+  asked. Guard: `src/lib/calendar/__tests__/jain-buddhist-yearly-approval.test.ts`.
 - Changing what a rule gives means a new `RULE_ENGINE_VERSION`, or places already worked out keep the old day.
 - Origin: 2026-12-27. The founder asked for every date of 2027 and 2028 in one list and approved it. Hindu month rules had
   put Losar 2027 on 9 March (7 February), Samvatsari 2027 on 5 September (4th) and Asalha Puja 2028 a month late. These
