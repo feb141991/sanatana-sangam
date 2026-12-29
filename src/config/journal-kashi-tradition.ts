@@ -51,7 +51,7 @@ export const kashiEssay: JournalEssay = {
       ],
       quote: {
         text: "अविमुक्तं महाक्षेत्रं परनिर्वाणकारणम् । क्षेत्राणां परमं क्षेत्रं मंगलानां च मंगलम् ॥",
-        source: "Skanda Purana, Kashi Khanda",
+        source: "Skanda Purana, Kashi Khanda, Chapter 35",
         context:
           "\"The great field of Avimukta is the cause of supreme liberation—highest among all sacred fields and most auspicious among all auspicious things.\"",
       },

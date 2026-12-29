@@ -3,8 +3,8 @@
  *
  * Unit and integration tests for observance API responses using ResolvedCalendarContext at read time.
  * Verifies:
- * 1. A Smarta sees only the Smarta day, with the Vaishnava day named under alternatives.
- * 2. A Vaishnava sees only the Vaishnava day, with the Smarta day named under alternatives.
+ * 1. A Smarta sees only the Smarta day; the Vaishnava day is not sent at all.
+ * 2. A Vaishnava sees only the Vaishnava day; the Smarta day is not sent at all.
  * 3. No sampradaya chosen: the Smarta day, labelled 'unspecified'.
  * 4. Nobody known (not signed in): the same default, and it says so (founder decision, 24 December 2026).
  * 5. Guest access resolves context resolutionStatus = 'guest' safely.
@@ -73,7 +73,7 @@ describe('Observance API Responses with ResolvedCalendarContext', () => {
     },
   ];
 
-  it('1. a Smarta sees the Smarta day only, with the Vaishnava day as an alternative', () => {
+  it('1. a Smarta sees the Smarta day only', () => {
     const context = resolveCalendarContext({
       calendarProfile: 'north_indian_purnimanta',
       traditionProfile: 'smarta',
@@ -106,11 +106,10 @@ describe('Observance API Responses with ResolvedCalendarContext', () => {
     expect(primary).toBeDefined();
     expect(primary!.civilDate).toBe('2026-09-04');
     expect(primary!.profile.tradition).toBe('smarta');
-    expect(primary!.alternatives).toHaveLength(1);
-    expect(primary!.alternatives[0].civilDate).toBe('2026-09-05');
+    expect(primary!.alternatives).toEqual([]);
   });
 
-  it('2. a Vaishnava sees the Vaishnava day only, with the Smarta day as an alternative', () => {
+  it('2. a Vaishnava sees the Vaishnava day only', () => {
     const context = resolveCalendarContext({
       calendarProfile: 'north_indian_purnimanta',
       traditionProfile: 'gaudiya_iskcon',
@@ -143,8 +142,7 @@ describe('Observance API Responses with ResolvedCalendarContext', () => {
     expect(primary).toBeDefined();
     expect(primary!.civilDate).toBe('2026-09-05');
     expect(primary!.profile.tradition).toBe('gaudiya_iskcon');
-    expect(primary!.alternatives).toHaveLength(1);
-    expect(primary!.alternatives[0].civilDate).toBe('2026-09-04');
+    expect(primary!.alternatives).toEqual([]);
   });
 
   it('2b. Janmashtami selection uses janmashtami_method, not ekadashi_method', () => {
@@ -219,7 +217,7 @@ describe('Observance API Responses with ResolvedCalendarContext', () => {
     );
 
     expect(results.map(r => [r.status, r.civilDate, r.isPrimary])).toEqual([['resolved', '2026-09-04', true]]);
-    expect(results[0].alternatives.map(a => [a.civilDate, a.profile.tradition])).toEqual([['2026-09-05', 'vaishnava']]);
+    expect(results[0].alternatives).toEqual([]);
     expect(results[0].diagnostics).toContain('unspecified_tradition_default');
   });
 

@@ -49,7 +49,7 @@ export const whatIsRashiEssay: JournalEssay = {
         "When people ask for their Rashi in Indian tradition, they usually mean their Chandra Rashi (Janma Rashi)—the sidereal sign where the Moon stood at birth—because the Moon moves swiftly (roughly 13 degrees per day) and governs Manas (mind, mood, and inner perception). Your Lagna (Ascendant) reflects the eastern horizon at the minute of birth.",
       ],
       quote: {
-        text: "Sixty vikalas (seconds) make a kala (a minute), and sixty minutes constitute an amsha (a degree). A rashi (a sign) consists of thirty degrees, and just twelve rashis (signs) make a bhagana.",
+        text: "Sixty seconds (vikala) make a minute (kala); sixty of these, a degree (bhaga); of thirty of the latter is composed a sign (rashi); twelve of these are a revolution (bhagana).",
         source: "Surya Siddhanta, Chapter 1, Verse 28 (trans. Ebenezer Burgess)",
         context:
           "Classical Siddhantic definition of the twelve 30-degree divisions of the zodiac.",

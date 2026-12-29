@@ -50,30 +50,31 @@ export const diwaliLakshmiPujaEssay: JournalEssay = {
         "3. Sthira Rashis (Fixed Signs: Taurus, Leo, Scorpio, Aquarius): Characterized by stability, unshakeable permanence, and endurance.",
         "Among all fixed signs, Vrishabha (Taurus) is considered the sovereign vehicle for Mahalakshmi. Taurus is an earthy, fertile sign governed by Shukra (Venus), the planetary embodiment of beauty, abundance, and material refinement. When Vrishabha Lagna rises on the eastern horizon during the post-sunset evening on Diwali, it anchors the divine presence into the home, transforming fleeting money into permanent, righteous abundance (Sthira Lakshmi)."
       ],
-      quote: {
-        text: "Let the wise merchant perform the worship of Mahalakshmi when the Bull (Vrishabha) rises on the horizon; for wealth anchored in a fixed sign remains steadfast through generations.",
-        source: "Nirnaya Sindhu, Pariccheda 2 (Deepavali Nirnaya)"
-      }
     },
     {
       heading: "The Triple Alignment: Amavasya, Pradosh Kaal, and Choghadiya",
       paragraphs: [
         "A truly auspicious Diwali muhurta requires the simultaneous convergence of three independent astronomical criteria:",
         "First, Kartika Krishna Amavasya (the new moon tithi) must be actively reigning. Amavasya represents the absolute stillness of the lunar mind—the complete absence of moonlight that allows the inner spiritual flame (Atma Jyoti) to shine unimpeded.",
-        "Second, the ritual must take place during Pradosh Kaal (the 96-minute twilight window following local sunset), when day merges into night and the energetic atmosphere is exceptionally receptive.",
+        "Second, the puja takes place during Pradosh Kaal, the evening window when day turns into night.",
         "Third, traditional practitioners synchronize this window with an auspicious Choghadiya segment—predominantly Shubh (auspicious), Labh (gainful), or Amrit (immortal). If Vrishabha Lagna, Pradosh Kaal, and a favorable Choghadiya overlap on Amavasya, that thirty-to-forty-minute window is considered the golden pinnacle of the annual economic calendar."
-      ]
+      ],
+      quote: {
+        text: "Then, at the time of Pradosha, one should worship the auspicious Indira (Lakshmi), and make a clean pavilion for her with cloths of many kinds.",
+        source: "Skanda Purana, Vaishnava Khanda, Kartikamasa Mahatmya, Chapter 9, Verse 74",
+        context: "Shoonaya's translation from the Sanskrit"
+      }
     },
     {
       heading: "Dhanteras and Yamadeepdaan: The Healing Foundations",
       paragraphs: [
         "The festival of Diwali does not begin on Amavasya; it is systematically prepared two days earlier on Dhanatrayodashi (popularly known as Dhanteras).",
         "While modern culture has turned Dhanteras into a consumerist frenzy of purchasing gold, automobiles, and electronic appliances, the Shastric origin is profoundly spiritual and medical. The Puranas record that on this thirteenth day of the waning moon, Lord Dhanvantari—an avatar of Lord Vishnu—materialized from the cosmic Churning of the Ocean (Samudra Manthan) carrying the Golden Kalash of Amrita (immortality) and the sacred scriptures of Ayurveda.",
-        "Dhanteras is fundamentally the celebration of health and immunity, without which material wealth is entirely useless. Furthermore, on this night, the Shastras mandate the practice of Yamadeepdaan: lighting a single, large four-wick lamp filled with mustard oil and placing it outside the threshold of the home facing South (the direction of Yamaraja, the lord of death), praying for the protection of all household members from untimely demise (Apamrityu)."
+        "Dhanteras is a celebration of health, without which wealth is of little use. Furthermore, on this night, a verse of the Skanda Purana quoted in the Nirnayasindhu gives the practice of Yamadeepdaan: at nightfall a lamp is set outside the home for Yama, the lord of death, and untimely death (Apamrityu) is kept away. In many homes it is a four-wick lamp of mustard oil facing South, Yama's direction."
       ],
       quote: {
-        text: "By offering a four-wick lamp facing South on the thirteenth day of the dark half of Kartika, one satisfies Yamaraja and averts the terror of untimely death.",
-        source: "Skanda Purana, Vaishnava Khanda (Kartika Masa Mahatmya)"
+        text: "On the thirteenth of the dark half of Kartika, at nightfall, let a lamp for Yama be set outside; untimely death is destroyed.",
+        source: "Skanda Purana, quoted in the Nirnayasindhu, Pariccheda 2"
       }
     },
     {
@@ -98,8 +99,8 @@ export const diwaliLakshmiPujaEssay: JournalEssay = {
   },
   citations: [
     {
-      text: "The requirement of Sthira Lagna (Taurus) for permanent wealth invocation on Deepavali.",
-      reference: "Kamalakara Bhatta, Nirnaya Sindhu, Pariccheda 2 (Kartika Amavasya Prakarana)."
+      text: "Lakshmi worshipped at Pradosha on the new moon of Diwali.",
+      reference: "Skanda Purana, Vaishnava Khanda, Kartikamasa Mahatmya, Chapter 9."
     },
     {
       text: "Astrological characteristics of Movable, Fixed, and Dual signs in horary and electional astrology.",

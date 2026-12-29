@@ -60,8 +60,8 @@ export const sacredCalendar2027Essay: JournalEssay = {
       ],
       quote: {
         text: "कालः सृजति भूतानि कालः संहरते प्रजाः।",
-        source: "Mahabharata, Adi Parva",
-        context: "Time brings forth all beings and gathers all generations within its sacred rhythm.",
+        source: "Mahabharata, Adi Parva, Chapter 1",
+        context: "Time creates beings; Time gathers all creatures back.",
       },
     },
     {

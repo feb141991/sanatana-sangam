@@ -83,8 +83,8 @@ export const amantaPurnimantaEssay: JournalEssay = {
       reference: "Positional Astronomy Centre, India Meteorological Department; Council of Scientific and Industrial Research, Government of India (Amanta and Purnimanta conventions).",
     },
     {
-      text: "Nirnaya Sindhu & Dharmasindhu: Masa-Nirnaya (Amanta vs Purnimanta Usage)",
-      reference: "Kamalakara Bhatta, Nirnaya Sindhu; Kashinatha Upadhyaya, Dharmasindhu.",
+      text: "Dharmasindhu: one new moon named by both month systems (Pausha in one, Magha in the other)",
+      reference: "Kashinatha Upadhyaya, Dharmasindhu, Pariccheda 2 (Ardhodaya).",
     },
     {
       text: "Surya Siddhanta: Lunar Months and Synodic Fortnights",

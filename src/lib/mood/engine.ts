@@ -154,7 +154,7 @@ export const MOOD_RECOMMENDATION_MAP: Record<string, MoodRecommendation[]> = {
       href: '/pathshala',
       type: 'dhyana',
       icon: 'wind',
-      explanation: 'Slowing the breath immediately calms the nervous system.',
+      explanation: 'Slowing the breath is a simple way to help the mind settle.',
     },
     {
       id: 'japa-shiva',

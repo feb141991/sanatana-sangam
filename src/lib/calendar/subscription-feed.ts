@@ -9,6 +9,7 @@ import { readAllRows } from './read-all-rows';
 import { whereCalculationPlace } from './response-location';
 import { readViewerRows } from './viewer-days';
 import { isReviewedCalendarEligibility } from './regional-calendar-provenance';
+import { withoutRepeatedFasts } from './same-fast';
 
 export type CalendarSubscriptionSettings = Pick<RequestProfile, 'calendarProfile' | 'tradition' | 'sampradaya' | 'timezone' | 'context'>;
 
@@ -59,12 +60,13 @@ export async function loadSubscriptionEvents(supabase: SupabaseClient, settings:
     }
   }
   const location = settings.context.effectiveCalculationLocation;
-  const events = formatted.filter(event => event.id && eligibleIds.has(event.id) && !incompleteIds.has(event.id)
+  const eligible = formatted.filter(event => event.id && eligibleIds.has(event.id) && !incompleteIds.has(event.id)
     && event.isPrimary && event.status === 'resolved' && event.civilDate && event.confidence === 'high'
     && event.profile.calendar === settings.calendarProfile
     && event.location.tz === location.timezone
     && event.location.lat.toFixed(6) === location.latitude!.toFixed(6)
     && event.location.lon.toFixed(6) === location.longitude!.toFixed(6));
+  const events = withoutRepeatedFasts(eligible, event => ({ slug: event.slug, date: event.civilDate }));
   return { from, to, events };
 }
 

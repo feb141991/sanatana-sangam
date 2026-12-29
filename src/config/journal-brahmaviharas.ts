@@ -49,9 +49,9 @@ export const brahmaviharasEssay: JournalEssay = {
         "Taken individually, any warm emotion can lose balance. Taken together, they form an ecosystem: Metta softens hostility, Karuna refuses to turn away from pain, Mudita cures envy when others prosper, and Upekkha keeps care grounded rather than frantic.",
       ],
       quote: {
-        text: "As a mother would risk her life to protect her child, her only child, even so should one cultivate a limitless heart with regard to all beings.",
+        text: "Even as a mother would protect with her life her child, her only child, so too for all creatures unfold a boundless heart.",
         source: "Karaṇīya Mettā Sutta, Sutta Nipāta 1.8",
-        context: "Translated by Thanissaro Bhikkhu, Access to Insight",
+        context: "Translated by Bhikkhu Sujato, SuttaCentral",
       },
     },
     {

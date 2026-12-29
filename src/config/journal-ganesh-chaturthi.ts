@@ -27,11 +27,11 @@ export const ganeshChaturthiEssay: JournalEssay = {
   excerpt: "Why is Lord Ganesha consecrated strictly at midday rather than morning or evening? We explore the astronomy of Madhyahna Kaal, the taboo on viewing the moon, and the Syamantaka remedy.",
   keyTakeaways: [
     "The Madhyahna Kaal Mandate: Unlike most Vedic deities whose worship is conducted at dawn or twilight, Lord Ganesha was manifested by Mother Parvati at the exact noon hour. His Prana Pratishtha must be conducted during Madhyahna Kaal (the middle one-third of the daylight span).",
-    "Madhyahna Vyapini Rule: Under the Nirnaya Sindhu and Dharma Sindhu, Ganesh Chaturthi is observed on the civil day when Bhadrapada Shukla Chaturthi tithi prevails during solar midday, not merely at sunrise.",
-    "The Chandra Darshan Taboo: Viewing the moon on the night of Bhadrapada Shukla Chaturthi is strictly forbidden. The Shastras declare that doing so attracts Mithya Kalank—unjust public accusations, false slander, and ruined reputation.",
-    "The Syamantaka Precedent: The Srimad Bhagavatam and Ganesha Purana record that even Bhagavan Sri Krishna accidentally looked upon the reflection of the Chaturthi moon in a bowl of milk, resulting in the famous false accusation of having stolen the miraculous Syamantaka jewel.",
-    "The Shastric Antidote: If the moon is sighted accidentally, reciting or listening to the sacred 28th chapter of Srimad Bhagavatam (Canto 10) or chanting the Simha-Prasenavadh-mantra completely dissolves the taint of the curse.",
-    "Ecological Shastra: Traditional Ganapatya Agamas mandate that the idol must be sculpted from sacred earth (Mrittika / Shadu clay) so that upon Visarjan (immersion), the earth element dissolves naturally back into water (Prithvi resolving into Jala)."
+    "Madhyahna Vyapini Rule: By the rule in the Dharmasindhu, Ganesh Chaturthi is kept on the day when Bhadrapada Shukla Chaturthi is present at midday, not just at sunrise.",
+    "The Chandra Darshan Taboo: Viewing the moon on the night of Bhadrapada Shukla Chaturthi is avoided. The Dharmasindhu says that it brings the fault of false accusation (Mithya Kalank).",
+    "The Syamantaka Precedent: The Srimad Bhagavatam (Canto 10, Chapter 56) tells how even Sri Krishna was wrongly blamed over the Syamantaka jewel. Popular tradition adds that he had seen the reflection of the Chaturthi moon in a bowl of milk.",
+    "The Remedy: If the moon is sighted by accident, the Dharmasindhu gives a verse to recite, 'Simhah prasenam avadhit…'. Many families also read the story of the Syamantaka jewel (Srimad Bhagavatam, Canto 10, Chapter 56).",
+    "Ecological Shastra: The Dharmasindhu calls for an image made of clay or the like. A clay idol dissolves back into the water upon Visarjan (immersion), Prithvi resolving into Jala."
   ],
   sections: [
     {
@@ -48,12 +48,13 @@ export const ganeshChaturthiEssay: JournalEssay = {
         "In Vedic liturgy, morning twilight (Pratah) belongs to Surya and the Vedic deities, while evening twilight (Pradosha) belongs to Shiva and Devi.",
         "Why, then, is Ganesha consecrated during the blinding heat of midday? The Ganesha Purana and Mudgala Purana explain that when Mother Parvati fashioned the divine boy from the turmeric paste (Ubtan) of her own body and breathed cosmic life into him, the Sun stood at its highest celestial zenith—the exact midpoint between sunrise and sunset.",
         "In classical Jyotisha, the daytime (Dinamaana) is divided into five equal segments: Pratah (early morning), Sangava (mid-morning), Madhyahna (midday), Aparahna (afternoon), and Sayahna (evening). Madhyahna represents the middle 20% of the day (roughly 11:00 AM to 1:30 PM under equinoctial conditions).",
-        "The Nirnaya Sindhu mandates that the Ganesha Prana Pratishtha must be conducted during Madhyahna Kaal. If Chaturthi prevails at sunrise on Monday but expires by 10:30 AM, while on Sunday it enters before noon, Sunday is designated as the true Ganesh Chaturthi because it captures the sacred Madhyahna window."
+        "The Dharmasindhu places the Siddhivinayaka vow on the day whose midday Chaturthi covers. Say Chaturthi begins on Sunday before noon and ends on Monday at 10:30 AM. Sunday is Ganesh Chaturthi, because only Sunday has it at midday. If it covers midday on both days, or on neither, the earlier day is kept."
       ],
       quote: {
-        text: "On the fourth day of the bright half of Bhadrapada, when midday arrives, let the wise devotee consecrate the clay form of Ganesha with sixteenfold offerings.",
-        source: "Ganesha Purana, Upasana Khanda, Chapter 13"
-      }
+        text: "On the bright fourth is the Siddhivinayaka vow. The tithi to take is the one that covers midday.",
+        source: "Dharmasindhu, Pariccheda 2",
+        context: "Shoonaya's translation from the Sanskrit"
+      },
     },
     {
       heading: "The Curse of the Fourth Moon: The Cosmic Danger of Vanity",
@@ -67,15 +68,15 @@ export const ganeshChaturthiEssay: JournalEssay = {
     {
       heading: "The Syamantaka Jewel Antidote: How Krishna Cleared the Curse",
       paragraphs: [
-        "Lest modern seekers dismiss this as mere folklore, the Srimad Bhagavatam (Canto 10, Chapter 56) recounts how even the Supreme Lord Sri Krishna was touched by the subtle mechanics of this cosmic law.",
-        "While residing in Dvaraka, Sri Krishna inadvertently glanced into a bowl of fresh milk and caught the reflection of the fourth moon on Bhadrapada Shukla Chaturthi. Shortly thereafter, a noble Yadava named Prasena disappeared in the forest while wearing the divine Syamantaka jewel (a miraculous talisman that produced gold daily). Rumors quickly swept through Dvaraka that Krishna had murdered Prasena out of greed.",
-        "To clear his spotless name, Krishna had to track the jewel through the wilderness, battle Jambavan (the king of bears) for twenty-eight days in a dark cave, and restore the jewel to Satrajit. Because Krishna heard the true history and propitiated Ganesha, his innocence was established.",
-        "The Shastras prescribe that if anyone accidentally catches a glimpse of the moon on Ganesh Chaturthi, they should immediately recite or listen to the Syamantaka jewel narrative, or chant the sacred redemption mantra: 'Simhah prasenamavadhitsimho jambavata hatah, Sukumaraka ma rodistava hyesha syamantakah.' Doing so completely neutralizes the planetary Dosha."
+        "Lest modern seekers dismiss this as mere folklore, the Srimad Bhagavatam (Canto 10, Chapter 56) recounts how even the Supreme Lord Sri Krishna had to clear himself of a false accusation.",
+        "Popular tradition, though not that chapter, begins the story with Sri Krishna catching the reflection of the fourth moon in a bowl of milk. In the Bhagavatam, a Yadava named Prasena went missing in the forest while wearing the Syamantaka, a jewel that gave gold every day. Rumors quickly swept through Dvaraka that Krishna had murdered Prasena out of greed.",
+        "To clear his name, Krishna followed the trail of the jewel through the forest. He fought Jambavan, the king of bears, for twenty-eight days in a dark cave, and then gave the jewel back to Satrajit. With the jewel returned, his innocence was established.",
+        "For anyone who catches a glimpse of the moon on Ganesh Chaturthi by accident, the Dharmasindhu gives this verse to recite: 'Simhah prasenamavadhitsimho jambavata hatah, Sukumaraka ma rodistava hyesha syamantakah.' Many families also read or listen to the story of the jewel."
       ],
       quote: {
         text: "सिंहः प्रसेनमवधीत्सिंहो जाम्बवता हतः । सुकुमारक मा रोदीस्तव ह्येष स्यमन्तकः ॥",
-        source: "Brahma Vaivarta Purana & Srimad Bhagavatam, Canto 10, Chapter 56",
-        context: "The universal Shastric antidote for accidental moon sighting on Ganesh Chaturthi"
+        source: "Quoted in the Dharmasindhu, Pariccheda 2 (Ganesha Chaturthi)",
+        context: "The verse recited after sighting the moon by accident on Ganesh Chaturthi"
       }
     },
     {
@@ -99,8 +100,8 @@ export const ganeshChaturthiEssay: JournalEssay = {
   },
   citations: [
     {
-      text: "The requirement of Madhyahna Kaal for Ganesha Prana Pratishtha and tithi vyapti rules.",
-      reference: "Ganesha Purana, Upasana Khanda, Chapter 13; Kamalakara Bhatta, Nirnaya Sindhu, Pariccheda 2."
+      text: "The Siddhivinayaka vow is kept on the day whose midday Chaturthi covers.",
+      reference: "Kashinatha Upadhyaya, Dharmasindhu, Pariccheda 2 (Bhadrapada)."
     },
     {
       text: "The curse of Chandra Darshan on Bhadrapada Shukla Chaturthi and the legend of Chandra's vanity.",
@@ -111,8 +112,8 @@ export const ganeshChaturthiEssay: JournalEssay = {
       reference: "Srimad Bhagavatam, Canto 10, Chapter 56; Vishnu Purana, Book 4, Chapter 13."
     },
     {
-      text: "The Shastric prescription of 21 Durva grass blades and unbaked clay for eco-friendly Ganapatya liturgy.",
-      reference: "Ganesha Atharvashirsha Upanishad (Rigvedic Khila)."
+      text: "An image of clay or the like, worship with 21 blades of Durva, and the verse recited after sighting the moon.",
+      reference: "Kashinatha Upadhyaya, Dharmasindhu, Pariccheda 2 (Ganesha Chaturthi)."
     }
   ],
   relatedSlugs: [

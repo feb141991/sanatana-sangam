@@ -15,7 +15,7 @@ export const navratriEssay: JournalEssay = {
   },
   slug: "navratri-ghatasthapana-muhurta-and-nine-devi-forms",
   title: "Navratri & Ghatasthapana: The Sacred Mathematics of the Nine Nights of Devi",
-  subtitle: "Why Chitra Nakshatra and Vaidhriti Yoga Are Shastrically Avoided, the Universal Abhijit Exception, and the Evolutionary Ladder of the Navadurgas.",
+  subtitle: "When to Install the Kalash, Why Chitra Nakshatra and Vaidhriti Yoga Are Avoided Where Possible, the Abhijit Option, and the Evolutionary Ladder of the Navadurgas.",
   tradition: "Sanatan Dharma",
   traditionColor: "text-[var(--brand-primary-strong)] border-[var(--brand-primary)]/30 bg-[var(--brand-primary-soft)]",
   readTime: "12 min read",
@@ -24,12 +24,12 @@ export const navratriEssay: JournalEssay = {
   authorBio: "Written and edited by the Shoonaya team from the sources listed with this essay. It is not the work of a single named scholar.",
   publishedDate: "November 2026",
   emblem: "/relics/durga-shield.png",
-  excerpt: "Why is invoking the Divine Mother during Chitra Nakshatra or Vaidhriti Yoga strictly forbidden? We explore the exact rules of Ghatasthapana and the ninefold awakening of cosmic consciousness.",
+  excerpt: "Why do families avoid installing the Kalash during Chitra Nakshatra or Vaidhriti Yoga? We explore the rules of Ghatasthapana and the ninefold awakening of cosmic consciousness.",
   keyTakeaways: [
     "The Ghatasthapana Mandate: Navratri begins with Kalash Sthapana (Ghatasthapana)—the invocation of the cosmic womb (Garbha) within an earthen pot. This must take place during Pratipada tithi within the first third of the daytime (Pratahkaala).",
-    "The Chitra & Vaidhriti Injunction: Ancient authorities (Devi Bhagavata and Dharma Sindhu) strictly prohibit performing Ghatasthapana while Chitra Nakshatra or Vaidhriti Yoga is active, as these astrological combinations produce subtle energetic conflict and mental agitation.",
-    "The Abhijit Muhurta Exception: If Chitra Nakshatra or Vaidhriti Yoga blankets the entire morning Pratipada window, the Shastras mandate the use of Abhijit Muhurta (the 8th Muhurta of the daytime, centered around solar noon) as the sovereign override.",
-    "The Four Seasonal Navratris: Beyond the widely celebrated Sharad Navratri (autumn) and Chaitra Navratri (spring), the Shastras prescribe two hidden (Gupt) Navratris in Magha and Ashadha dedicated to intense esoteric sadhana.",
+    "Chitra and Vaidhriti: The Dharmasindhu advises avoiding Chitra Nakshatra and Vaidhriti Yoga for Ghatasthapana where that is possible. It is advice on choosing the better time, not an absolute ban.",
+    "The Abhijit Option: If the morning cannot be used, the Dharmasindhu gives Abhijit Muhurta (the 8th Muhurta of the daytime, around solar noon), and not the afternoon.",
+    "The Other Navratris: The Devi Bhagavata Purana (3.26) teaches Navratri in Chaitra (spring) and Ashvina (autumn). Living tradition also keeps two quieter (Gupt) Navratris in Magha and Ashadha, dedicated to sadhana.",
     "The Evolutionary Ladder of Navadurgas: The nine forms of Durga represent a progressive psychological ascent: from root grounding (Shailaputri) to focused penance (Brahmacharini), sensory control (Chandraghanta), cosmic incubation (Kushmanda), maternal protection (Skandamata), fierce battle with ego (Katyayani), radical destruction of darkness (Kalaratri), luminous purification (Mahagauri), and non-dual perfection (Siddhidatri)."
   ],
   sections: [
@@ -37,33 +37,25 @@ export const navratriEssay: JournalEssay = {
       heading: "The Great Awakening: Invoking the Feminine Cosmic Principle",
       paragraphs: [
         "Twice each year, at the equinoctial junctions of seasonal change—spring (Vasanta) and autumn (Sharad)—the Hindu spiritual calendar enters the nine-night sanctuary of Navratri. Across the globe, millions of devotees engage in fasting, silent recitation of the Devi Mahatmya (Durga Saptashati), rhythmic Garba and Dandiya folk dances, and elaborate temple liturgies.",
-        "Yet in the classical Shakta Agamas, the spiritual efficacy of the entire nine-day festival depends entirely upon a single, delicate foundational moment: Ghatasthapana (the installation of the sacred Kalash on the morning of Pratipada).",
-        "If the sacred pot is installed during an inauspicious astrological window, the Shastras caution that the sadhana meets with energetic dissonance. What are the strict astrological rules governing this ritual, and why does modern society frequently violate them?"
+        "Yet the nine days rest on one founding moment: Ghatasthapana, the installation of the sacred Kalash on the morning of Pratipada.",
+        "When should the pot be installed, and what should a family do when the morning is not suitable?"
       ]
     },
     {
-      heading: "The Strict Shastric Injunctions: Chitra Nakshatra and Vaidhriti Yoga",
+      heading: "What the Dharmasindhu Says: Chitra Nakshatra and Vaidhriti Yoga",
       paragraphs: [
-        "In the Devi Bhagavata Purana and Kamalakara Bhatta's Nirnaya Sindhu, the rules for Ghatasthapana are formulated with uncompromising clarity:",
-        "Ghatasthapana must be performed on the first day of the bright fortnight (Shukla Pratipada) during the morning hours (Pratahkaala), within the first one-third of the daylight span (roughly the first four hours after sunrise). It must never be performed during nocturnal darkness, after midday (unless under emergency overrides), or during Amavasya tithi.",
-        "Furthermore, the texts establish an explicit prohibition: 'Chitrayam vaidhritau chaiva na kuryat ghatasthapanam'—Under no circumstances should the Kalash be consecrated while Chitra Nakshatra or Vaidhriti Yoga is active on Pratipada morning. Chitra is governed by the celestial architect Tvashtar and represents active worldly creation, while Vaidhriti represents severe planetary conflict; both disrupt the pure, receptive silence required to seat the supreme Mahashakti."
-      ],
-      quote: {
-        text: "Ghatasthapana must never be done during the night, nor in the afternoon, nor when Chitra Nakshatra or Vaidhriti Yoga reigns. Doing so brings loss of wealth and sorrow to the lineage.",
-        source: "Devi Bhagavata Purana, Skandha 3, Chapter 26"
-      }
+        "The Dharmasindhu sets out the timing of Ghatasthapana:",
+        "Ghatasthapana is performed on the first day of the bright fortnight (Shukla Pratipada) in the morning, within the first ten ghatikas after sunrise (about four hours). If that is not possible, it is done at midday in Abhijit Muhurta, and not in the afternoon.",
+        "It also advises avoiding the first sixteen nadis of Pratipada, Chitra Nakshatra and Vaidhriti Yoga where that is possible."
+      ]
     },
     {
-      heading: "The Shastric Remedy: The Sovereign Power of Abhijit Muhurta",
+      heading: "When the Morning Cannot Be Used: Abhijit Muhurta",
       paragraphs: [
         "Because planetary positions are dynamic, astronomical scenarios frequently arise where Chitra Nakshatra or Vaidhriti Yoga blankets the entire morning of Pratipada tithi, or where Pratipada begins only late in the forenoon.",
-        "When such calendar conflicts occur, panic often ensues among devotees. The Dharma Sindhu and Vratraj provide an ancient, authoritative solution: Abhijit Muhurta.",
-        "Abhijit Muhurta is the eighth Muhurta of the day, occurring precisely at the center of the daytime span (approximately 24 minutes before and 24 minutes after local astronomical noon). Named after Abhijit (the constellation of undisputed victory), this solar window is blessed with the grace of Lord Vishnu. The Shastras declare that Abhijit Muhurta possesses the divine power to neutralize 100,000 minor astrological flaws (Doshas), making it the universal, fail-safe window for Ghatasthapana when morning hours are afflicted."
-      ],
-      quote: {
-        text: "If Chitra or Vaidhriti prevails during the morning of Pratipada, let the wise householder perform the installation during Abhijit Muhurta, which burns away all astrological blemishes.",
-        source: "Dharma Sindhu, Navaratra Nirnaya Prakarana"
-      }
+        "When such calendar conflicts occur, panic often ensues among devotees. The Dharmasindhu gives a simple answer: Abhijit Muhurta.",
+        "Abhijit Muhurta is the eighth Muhurta of the day. It sits in the middle of the daytime, from about 24 minutes before local noon to 24 minutes after. Named after Abhijit (the constellation of undisputed victory), this solar window is blessed with the grace of Lord Vishnu. The Dharmasindhu names it as the time for Ghatasthapana when the morning cannot be used."
+      ]
     },
     {
       heading: "The Living Mandala: The Navadurgas as Stages of Consciousness",
@@ -101,12 +93,12 @@ export const navratriEssay: JournalEssay = {
   },
   citations: [
     {
-      text: "Ghatasthapana timing rules, Pratipada morning requirement, and Chitra/Vaidhriti prohibition.",
-      reference: "Devi Bhagavata Purana, Skandha 3, Chapters 26 and 27; Kamalakara Bhatta, Nirnaya Sindhu, Pariccheda 2."
+      text: "The timing of Ghatasthapana: the morning of Pratipada, what to avoid where possible, and Abhijit Muhurta when the morning cannot be used.",
+      reference: "Kashinatha Upadhyaya, Dharmasindhu, Pariccheda 2 (Navaratra)."
     },
     {
-      text: "The universal override of Abhijit Muhurta in cases of Nakshatra and Yoga afflictions.",
-      reference: "Kasinatha Upadhyaya, Dharma Sindhu, Navaratra Prakarana."
+      text: "Navratri in Chaitra and Ashvina, and the Kalash placed beside the Devi with five kinds of leaves.",
+      reference: "Devi Bhagavata Purana, Skandha 3, Chapter 26 (3–7 and 21–22)."
     },
     {
       text: "The theological and spiritual attributes of the nine Navadurga forms.",

@@ -1,3 +1,4 @@
+import { withoutRepeatedFasts } from './same-fast';
 import type { AtomicObservanceLocation } from './calendar-context';
 import type { ClientObservanceResult } from './observance-formatter';
 
@@ -63,7 +64,7 @@ export function filterObservancesToCalculationLocation<T extends Pick<ClientObse
   );
 }
 
-/** Collapses duplicate rows for the same observance, civil date, and location. */
+/** Collapses duplicate rows for the same observance, civil date, and location, and a plain fast listed beside its name. */
 export function deduplicateObservanceResults<T extends ClientObservanceResult>(
   results: readonly T[],
   preferredCalendarProfile: string,
@@ -77,7 +78,7 @@ export function deduplicateObservanceResults<T extends ClientObservanceResult>(
     const current = selected.get(key);
     if (!current || preferResult(result, current, preferredCalendarProfile)) selected.set(key, result);
   }
-  return [...selected.values()];
+  return withoutRepeatedFasts([...selected.values()], result => ({ slug: result.slug, date: result.civilDate }));
 }
 
 function preferResult(

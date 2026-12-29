@@ -50,15 +50,15 @@ export const homeMandirVastuEssay: JournalEssay = {
         "If the North-East is unavailable due to apartment constraints, the Shastras offer authorized secondary alternatives: the pure East (governed by Surya and Indra) or the pure North (governed by Kubera and Budha). Conversely, locating the altar in the South-West (Nairritya—the heavy, Tamasic realm of earth) or directly in the South creates subtle mental friction, agitation, and restless sleep."
       ],
       quote: {
-        text: "In the North-Eastern sector, which is the head of the Vastu Purusha, let the wise builder establish the shrine of the gods; therein prosperity, intellect, and spiritual bliss abide.",
-        source: "Mayamata, Chapter 18 (Prasada Vastu Vidhi)"
+        text: "The shrine of the gods should be in the north-east, and the kitchen in the south-east.",
+        source: "Varahamihira, Brihat Samhita, Chapter 52 (Vastu Vidya), Verse 116"
       }
     },
     {
       heading: "The Geometry of the Altar: Height, Materials, and Murti Size",
       paragraphs: [
         "A frequent error in modern homes is purchasing a tiny wooden temple and placing it directly on the floor in a corner, or placing murtis on a towering shelf where they cannot be comfortably beheld.",
-        "In the Manasara Shilpa Shastra, the vertical axis of worship is defined by the human heart: When the practitioner is seated cross-legged (in Sukhasana or Padmasana) upon an asana, the lotus feet of the consecrated deities should sit level with the devotee's Anahata (heart) chakra. Looking slightly forward and down into the eyes of the deity induces parasympathetic calm, whereas craning one's neck upward strains the cervical spine and scatters mental focus.",
+        "In the Manasara Shilpa Shastra, the vertical axis of worship is defined by the human heart: when you sit cross-legged on an asana, the feet of the deities should be about level with your heart. Looking slightly forward and down into the eyes of the deity is easier on the neck than craning upward, and helps the gaze and the mind stay still.",
         "Regarding materials: solid wood (such as teak, sheesham, or sandalwood), unpolished marble, or brass are optimal natural conductors of subtle prana. Synthetic resins, engineered particle boards with toxic adhesives, and plastic altars should be strictly avoided.",
         "Furthermore, the Shastras give a crucial injunction regarding murti dimensions: idols kept in a household shrine should not exceed the length of the span of one's hand (roughly 6 to 9 inches / 12 Angulas). Large murtis require continuous, uncompromising Agamic daily rituals (continuous Abhisheka, formal Naivedyam, wakefulness and sleep routines) which, if neglected by busy householders, incur spiritual fault. Small, loving murtis generate peaceful, gentle household blessings."
       ]
@@ -69,10 +69,6 @@ export const homeMandirVastuEssay: JournalEssay = {
         "To ensure that your sacred space retains its energetic purity, ancient texts like the Brihat Samhita and Matsya Purana delineate clear boundaries:",
         "1. No Common Bathroom Walls: The mandir altar must never share a wall with, be placed directly adjacent to, or face the door of a toilet or bathroom. The subtle pranic clash between physiological elimination and divine invocation drains the room's serenity.\n2. Avoid Under-Staircase Placements: In multi-level homes, builders often tuck a pooja cabinet into the unused alcove beneath a staircase. This is a severe Vastu violation: the continuous physical footsteps of residents trampling above the heads of the deities creates heavy, oppressive down-weight energy (Dabav).\n3. Keep Out of the Master Bedroom: A pooja altar should not be located in a marital bedroom. If living in a single-room studio, the altar should be fitted with a small natural silk or cotton curtain (Parda) drawn closed during nocturnal hours.\n4. Spacing and Alignment of Murtis: Idols of different deities should never be placed facing each other directly across an enclosed space. Maintain at least one inch of breathing space between the back of the murti and the altar wall, ensuring continuous air circulation."
       ],
-      quote: {
-        text: "Let not the shrine be built under the stairs, nor near the privy, nor in the bedchamber; let it stand pure, illuminated, and open to the morning sun.",
-        source: "Brihat Samhita, Prasada Lakshana, Chapter 56"
-      }
     },
     {
       heading: "Automating Your Sacred Space with Shoonaya",
@@ -96,11 +92,11 @@ export const homeMandirVastuEssay: JournalEssay = {
   citations: [
     {
       text: "The directional orientation and energy flows of the Vastu Purusha Mandala.",
-      reference: "Mayamata, Chapter 18 (Brahmasthana and Ishanya Vastu); Manasara Shilpa Shastra."
+      reference: "Varahamihira, Brihat Samhita (Vastu Vidya chapter); Manasara Shilpa Shastra."
     },
     {
       text: "Guidelines on temple height, eye-level alignment, and domestic idol proportions.",
-      reference: "Brihat Samhita of Varahamihira, Chapter 56 (Prasada Lakshana Adhyaya)."
+      reference: "Brihat Samhita of Varahamihira (Prasada Lakshana chapter)."
     },
     {
       text: "Injunctions against positioning shrines under stairs, near latrines, or in bedchambers.",

@@ -25,7 +25,7 @@ export const sankalpaEssay: JournalEssay = {
   author: "Shoonaya Editorial",
   authorRole: "Vedic Liturgy & Tradition Desk",
   authorBio:
-    "Documenting Smarta and Puranic ritual structures from the Dharma Sindhu, Nirnaya Sindhu, and Shukla Yajurveda.",
+    "On the form of the Sankalpa, from the Dharmasindhu and the Shukla Yajurveda.",
   publishedDate: "November 2026",
   emblem: "/relics/copper-lota.png",
   excerpt:
@@ -56,7 +56,7 @@ export const sankalpaEssay: JournalEssay = {
     {
       heading: "Anatomy of a Traditional Vedic Sankalpa",
       paragraphs: [
-        "Manuals such as the Dharma Sindhu and Nirnaya Sindhu organize the Sankalpa into six clear layers—zooming steadily from vast cosmic cycles down to the exact Panchang of the hour and the devotee's specific offering.",
+        "The Dharmasindhu tells the worshipper to name the place and the time first, and then to state the intention. Puja manuals fill this out in about six layers, from the great ages of time down to today’s tithi and your own offering.",
       ],
       table: {
         caption: "The six traditional components of a Smarta/Vedic Sankalpa",
@@ -88,12 +88,8 @@ export const sankalpaEssay: JournalEssay = {
       reference: "Shukla Yajurveda (Vajasaneyi Madhyandina Samhita), Adhyaya 34, Verses 1–6.",
     },
     {
-      text: "Dharmasindhu: Sankalpa Vidhi & Desha-Kala Kirtanam",
-      reference: "Kashinatha Upadhyaya, Dharmasindhu, Pariccheda 1–2, Kashi Sanskrit Series.",
-    },
-    {
-      text: "Nirnaya Sindhu: Vrata and Puja Sankalpa Guidelines",
-      reference: "Mahamahopadhyaya Kamalakara Bhatta, Nirnaya Sindhu, Chowkhamba Sanskrit Series.",
+      text: "Dharmasindhu: naming the place and time in the Sankalpa",
+      reference: "Kashinatha Upadhyaya, Dharmasindhu, Paricchedas 1 and 2.",
     },
   ],
   relatedSlugs: [

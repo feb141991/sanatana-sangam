@@ -4,7 +4,7 @@ import { isPublishable } from '../engine';
 import { CANONICAL_RULES } from '../rules';
 
 describe('candidate rules preserve publication boundaries', () => {
-  it.each(['padmini-ekadashi', 'parama-ekadashi', 'mokshada-ekadashi', 'vaikunta-ekadashi-dhanurmasa'])(
+  it.each(['padmini-ekadashi', 'parama-ekadashi', 'vaikunta-ekadashi-dhanurmasa'])(
     'holds %s pending review',
     (slug) => {
       const rule = CANONICAL_RULES.find(candidate => candidate.slug === slug);

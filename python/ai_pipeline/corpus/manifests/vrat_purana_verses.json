@@ -1,0 +1,337 @@
+{
+  "corpus_id": "vrat_purana_verses",
+  "doc_id": "vrat_purana_verses",
+  "title": "Purana verses for vrats and festivals",
+  "source_name": "Puranas",
+  "language": "sa",
+  "tradition": "Sanatana Dharma",
+  "source_class": "scripture",
+  "rights_status": "public_domain",
+  "rights_basis": "The Sanskrit is old and in the public domain. Each passage names its own book, chapter and verse.",
+  "review_status": "founder_approved_no_expert_review",
+  "is_pramana_grade": false,
+  "is_live_in_app": false,
+  "coverage_note": "The verses already printed on the festival story pages (src/lib/festival-stories.ts), copied by script. Not whole chapters.",
+  "content": [
+    {
+      "ref": "raksha_bandhan",
+      "original": "येन बद्धो बलिः राजा दानवेन्द्रो महाबलः।\nतेन त्वां प्रतिबध्नामि रक्षे मा चल मा चल।।",
+      "transliteration": "Yena baddho baliḥ rājā dānavendro mahābalaḥ,\ntena tvāṃ pratibadhnāmi rakṣe mā cala mā cala.",
+      "text": "By the same thread by which the mighty demon-king Bali was bound, I bind you O Raksha — be firm, do not yield, do not yield.",
+      "source_name": "Bhaviṣya Purāṇa, Uttara Parva 137.20",
+      "observance": "Raksha Bandhan"
+    },
+    {
+      "ref": "krishna_janmashtami",
+      "original": "कृष्णाय वासुदेवाय हरये परमात्मने।\nप्रणतक्लेशनाशाय गोविन्दाय नमो नमः।।",
+      "transliteration": "Kṛṣṇāya Vāsudevāya Haraye paramātmane,\nPraṇatakleshhanāśāya Govindāya namo namaḥ.",
+      "text": "Salutations to Krishna, son of Vasudeva, the remover of obstacles; to the Supreme Soul who destroys the sorrow of those who bow to him — I bow again and again to Govinda.",
+      "source_name": "Bhāgavata Purāṇa 10.73.16",
+      "observance": "Krishna Janmashtami"
+    },
+    {
+      "ref": "karva_chauth",
+      "original": "ततश्चंद्रोदये रात्रौ दत्त्वार्घं विधिपूर्वकम् ।\nभुञ्जीत मिष्टमन्नं च व्रतस्य परिपूर्तये ॥",
+      "transliteration": "Tataścaṃdrodaye rātrau dattvārghaṃ vidhipūrvakam |\nBhuñjīta miṣṭamannaṃ ca vratasya paripūrtaye ||",
+      "text": "Then, when the moon rises at night, she should offer arghya in the proper way and eat sweet food, to complete the vow.",
+      "source_name": "Nārada Purāṇa 1.113.47 (the Karaka vow of Kartika)",
+      "observance": "Karva Chauth"
+    },
+    {
+      "ref": "dhanteras",
+      "original": "स वै भगवतः साक्षाद्विष्णोरंशांशसम्भवः ।\nधन्वन्तरिरिति ख्यात आयुर्वेददृगिज्यभाक् ।",
+      "transliteration": "Sa vai bhagavataḥ sākṣādviṣṇoraṃśāṃśasambhavaḥ |\nDhanvantaririti khyāta āyurvedadṛgijyabhāk |",
+      "text": "He was born from a portion of a portion of Lord Vishnu himself. He is known as Dhanvantari, the seer of Ayurveda, who receives a share of the sacrifice.",
+      "source_name": "Bhāgavata Purāṇa 8.8.35–36",
+      "observance": "Dhanteras"
+    },
+    {
+      "ref": "naraka_chaturdashi",
+      "original": "तद्विसर्गात् पूर्वमेव नरकस्य शिरो हरिः ।\nअपाहरद् गजस्थस्य चक्रेण क्षुरनेमिना ॥",
+      "transliteration": "Tadvisargāt pūrvameva narakasya śiro hariḥ |\nApāharad gajasthasya cakreṇa kṣuraneminā ||",
+      "text": "Before he could throw it, Hari cut off the head of Naraka, seated on his elephant, with his razor-edged discus.",
+      "source_name": "Bhāgavata Purāṇa 10.59.21",
+      "observance": "Naraka Chaturdashi"
+    },
+    {
+      "ref": "govardhan_puja",
+      "original": "तस्मात् मच्छरणं गोष्ठं मन्नाथं मत्परिग्रहम् ।\nगोपाये स्वात्मयोगेन सोऽयं मे व्रत आहितः ॥",
+      "transliteration": "Tasmāt maccharaṇaṃ goṣṭhaṃ mannāthaṃ matparigraham |\nGopāye svātmayogena so'yaṃ me vrata āhitaḥ ||",
+      "text": "So this cowherd village, which takes refuge in me, whose lord I am and which is my own family, I will protect by my own power. This is the vow I have taken.",
+      "source_name": "Bhāgavata Purāṇa 10.25.18",
+      "observance": "Govardhan Puja"
+    },
+    {
+      "ref": "anant_chaturdashi",
+      "original": "अनन्तसंसारमहासमुद्रे मग्नं समभ्युद्धर वासुदेव । अनन्तरूपे विनियोजयस्व ह्यनन्तरूपाय नमो नमस्ते ॥",
+      "transliteration": "Ananta-saṃsāra-mahāsamudre magnaṃ samabhyuddhara vāsudeva | Ananta-rūpe viniyojayasva hyananta-rūpāya namo namas te ||",
+      "text": "O Lord Vasudeva, lift me who am drowning in the endless ocean of worldly existence; absorb me into Your infinite nature. Salutations unto You of endless forms!",
+      "source_name": "Bhaviṣya Purāṇa, Uttara Parva 94",
+      "observance": "Anant Chaturdashi"
+    },
+    {
+      "ref": "chintpurni_mata_navratri",
+      "original": "दुर्गे स्मृता हरसि भीतिमशेषजन्तोः\nस्वस्थैः स्मृता मतिमतीव शुभां ददासि ।\nदारिद्र्यदुःखभयहारिणि का त्वदन्या\nसर्वोपकारकरणाय सदाऽऽर्द्रचित्ता ॥",
+      "transliteration": "Durge smṛtā harasi bhītimaśeṣajantoḥ\nSvasthaiḥ smṛtā matimatīva śubhāṃ dadāsi |\nDāridryaduḥkhabhayahāriṇi kā tvadanyā\nSarvopakārakaraṇāya sadā''rdracittā ||",
+      "text": "Durga, when you are remembered you take away the fear of every creature. Remembered by those at ease, you give a mind full of goodness. Who but you takes away poverty, sorrow and fear, with a heart always tender to help everyone?",
+      "source_name": "Mārkaṇḍeya Purāṇa 84.17 (Devī Māhātmya, chapter 4)",
+      "observance": "Chintpurni Mata Navratri"
+    },
+    {
+      "ref": "akshaya_tritiya_hindu",
+      "original": "स्नानं दानं जपो होमः स्वाध्यायः पितृतर्पणम् ।\nयदस्यां क्रियते किञ्चित्सर्वं स्यात्तदिहाक्षयम् ॥",
+      "transliteration": "Snānaṃ dānaṃ japo homaḥ svādhyāyaḥ pitṛtarpaṇam |\nYadasyāṃ kriyate kiñcitsarvaṃ syāttadihākṣayam ||",
+      "text": "Bathing, giving, japa, fire offering, study of scripture, water offered to the ancestors: whatever is done on this day, all of it becomes unfailing.",
+      "source_name": "Bhaviṣya Purāṇa, Uttara Parva 30.2",
+      "observance": "Akshaya Tritiya (Hindu)"
+    },
+    {
+      "ref": "kartik_purnima_hindu",
+      "original": "ततः पुराणि दग्धानि चतुर्जलधिमेखलाम् ।\nगतानि युगपद्भूमिं त्रीणि दग्धानि भस्मशः ॥",
+      "transliteration": "Tataḥ purāṇi dagdhāni caturjaladhimekhalām |\nGatāni yugapadbhūmiṃ trīṇi dagdhāni bhasmaśaḥ ||",
+      "text": "Then the three cities, burnt to ashes, fell together to the earth that the four oceans encircle.",
+      "source_name": "Śiva Purāṇa, Rudra Saṃhitā, Yuddha Khaṇḍa 10.28",
+      "observance": "Kartik Purnima (Hindu)"
+    },
+    {
+      "ref": "vat_savitri_vrat",
+      "original": "जगत्पूज्ये जगन्मातः सावित्रि पतिदैवते ।\nपत्या सहावियोगं मे वटस्थे कुरु ते नमः ॥",
+      "transliteration": "Jagatpūjye jaganmātaḥ sāvitri patidaivate |\nPatyā sahāviyogaṃ me vaṭasthe kuru te namaḥ ||",
+      "text": "Savitri, honoured by the world, mother of the world, devoted to your husband, you who dwell in the banyan: let me never be parted from my husband. I bow to you.",
+      "source_name": "Nārada Purāṇa 1.124.11",
+      "observance": "Vat Savitri Vrat"
+    },
+    {
+      "ref": "hartalika_teej",
+      "original": "शुक्ले भाद्रपदस्यैव तृतीयायां समर्चयेत् ।\nसर्वधान्यैस्तां विरूढां भूतां हरितशाड्वलाम् ।\nहरकालीं देवदेवीं गौरीं शंकरवल्लभाम् ॥",
+      "transliteration": "Śukle bhādrapadasyaiva tṛtīyāyāṃ samarcayet |\nSarvadhānyaistāṃ virūḍhāṃ bhūtāṃ haritaśāḍvalām |\nHarakālīṃ devadevīṃ gaurīṃ śaṃkaravallabhām ||",
+      "text": "On the third day of the bright half of Bhadrapada one should worship Harakali, goddess of the gods: Gauri, beloved of Shankara, grown from all the grains into fresh green shoots.",
+      "source_name": "Bhaviṣya Purāṇa, Uttara Parva 20.1 (the Harakālī vow, kept on this same day)",
+      "observance": "Hartalika Teej"
+    },
+    {
+      "ref": "mahalaya_amavasya",
+      "original": "आयुः प्रजां धनं विद्यां स्वर्गं मोक्षं सुखानि च । प्रयच्छन्ति तथा राज्यं पितरः श्राद्धतर्पिताः ॥",
+      "transliteration": "Āyuḥ prajāṃ dhanaṃ vidyāṃ svargaṃ mokṣaṃ sukhāni ca | Prayacchanti tathā rājyaṃ pitaraḥ śrāddhatarpitāḥ ||",
+      "text": "Long life, virtuous progeny, wealth, sacred wisdom, heavenly peace, and liberation—all these are bestowed upon living souls by the ancestors who are satisfied through loving Shraddha and Tarpana.",
+      "source_name": "Mārkaṇḍeya Purāṇa 32.38",
+      "observance": "Mahalaya Amavasya"
+    },
+    {
+      "ref": "pradosh_vrat",
+      "original": "त्रयोदश्यां तिथौ सायं प्रदोषः परिकीर्त्तितः ।\nतत्र पूज्यो महादेवो नान्यो देवः फलार्थिभिः ॥",
+      "transliteration": "Trayodaśyāṃ tithau sāyaṃ pradoṣaḥ parikīrttitaḥ |\nTatra pūjyo mahādevo nānyo devaḥ phalārthibhiḥ ||",
+      "text": "The evening of the thirteenth tithi is called Pradosha. Those who seek its fruit should worship Mahadeva then, and no other god.",
+      "source_name": "Skanda Purāṇa, Brahma Khaṇḍa, Brahmottara Khaṇḍa 6.5",
+      "observance": "Pradosh Vrat"
+    },
+    {
+      "ref": "purnima_vrat",
+      "original": "अथ नारद वक्ष्यामि शृणु पूर्णाव्रतानि ते ।\nयानि कृत्वा नरो नारी प्राप्नुयात्सुखसंततिम् ॥",
+      "transliteration": "Atha nārada vakṣyāmi śṛṇu pūrṇāvratāni te |\nYāni kṛtvā naro nārī prāpnuyātsukhasaṃtatim ||",
+      "text": "Now listen, Narada: I will tell you the vows of the full moon. By keeping them a man or a woman gains unbroken happiness.",
+      "source_name": "Nārada Purāṇa 1.124.1",
+      "observance": "Purnima Vrat"
+    },
+    {
+      "ref": "amavasya_vrat",
+      "original": "अमावास्या यदा मैत्रविशाखास्वातियोगिनी ।\nश्राद्धैः पितृगणस्तृप्तिं तथाप्नोत्यष्टवार्षिकीम् ॥",
+      "transliteration": "Amāvāsyā yadā maitraviśākhāsvātiyoginī |\nŚrāddhaiḥ pitṛgaṇastṛptiṃ tathāpnotyaṣṭavārṣikīm ||",
+      "text": "When the new moon falls with the star Anuradha, Vishakha or Svati, the ancestors are satisfied for eight years by the shraddha offered then.",
+      "source_name": "Viṣṇu Purāṇa 3.14.7",
+      "observance": "Amavasya Vrat"
+    },
+    {
+      "ref": "shravan_somvar",
+      "original": "केवलेनापि ये कुर्युः सोमवारे शिवार्चनम् ।\nन तेषां विद्यते किंचिदिहामुत्र च दुर्लभम् ॥",
+      "transliteration": "Kevalenāpi ye kuryuḥ somavāre śivārcanam |\nNa teṣāṃ vidyate kiṃcidihāmutra ca durlabham ||",
+      "text": "For those who worship Shiva on a Monday, even with that alone, nothing is hard to gain in this world or the next.",
+      "source_name": "Skanda Purāṇa, Brahma Khaṇḍa, Brahmottara Khaṇḍa 8.9",
+      "observance": "Shravan Somvar"
+    },
+    {
+      "ref": "ekadashi",
+      "original": "एकादश्यां न भुञ्जीत पक्षयोरुभयोरपि।\nद्वादश्येकादशी यत्र तत्र सन्निहितो हरिः॥",
+      "transliteration": "",
+      "text": "One should not eat on Ekadashi, in either fortnight. Where Dvadashi and Ekadashi meet, there Hari is present.",
+      "source_name": "Agni Purāṇa 187.2",
+      "observance": "Ekadashi"
+    },
+    {
+      "ref": "nirjala_ekadashi",
+      "original": "ज्येष्ठे मासि तु वै भीम या शुक्लैकादशी शुभा ।\nनिर्जला समुपोष्यात्र जलकुंभान्सशर्करान् ॥\nप्रदाय विप्रमुख्येभ्यो मोदते विष्णुसन्निधौ ।",
+      "transliteration": "Jyeṣṭhe māsi tu vai bhīma yā śuklaikādaśī śubhā |\nNirjalā samupoṣyātra jalakuṃbhānsaśarkarān ||\nPradāya vipramukhyebhyo modate viṣṇusannidhau |",
+      "text": "O Bhima, the auspicious bright Ekadashi of the month of Jyeshtha is Nirjala. Whoever fasts on it and gives worthy Brahmins jars of water with sugar rejoices in the presence of Vishnu.",
+      "source_name": "Padma Purāṇa, Uttara Khaṇḍa 51.61–62",
+      "observance": "Nirjala Ekadashi"
+    },
+    {
+      "ref": "devshayani_ekadashi",
+      "original": "सुप्ते त्वयि जगन्नाथे जगत्सुप्तं भवेदिदम्।\nविबुद्धे त्वयि बुध्येत जगत्सर्वं चराचरम्॥",
+      "transliteration": "",
+      "text": "When You, the Lord of the Universe, are asleep, this world is asleep. When You awaken, the whole world, all that moves and all that does not, awakens.",
+      "source_name": "Padma Purāṇa, Uttara Khaṇḍa 64.15",
+      "observance": "Devshayani Ekadashi"
+    },
+    {
+      "ref": "parivartini_ekadashi",
+      "original": "पद्मा नामेति विख्याता नभस्यैकादशी सिता ।\nहृषीकेशः पूज्यतेऽस्यां कर्त्तव्यं व्रतमुत्तमम् ॥",
+      "transliteration": "Padmā nāmeti vikhyātā nabhasyaikādaśī sitā |\nHṛṣīkeśaḥ pūjyate'syāṃ karttavyaṃ vratamuttamam ||",
+      "text": "The bright Ekadashi of Nabhasya (Bhadrapada) is known as Padma. Hrishikesha is worshipped on it, and this best of vows should be kept.",
+      "source_name": "Padma Purāṇa, Uttara Khaṇḍa 57.5 (the book calls this day Padma)",
+      "observance": "Parivartini Ekadashi"
+    },
+    {
+      "ref": "amalaki_ekadashi",
+      "original": "फाल्गुनस्य विशेषेण विशेषः कथितो नृप ।\nआमलकीव्रतं पुण्यं विष्णुलोकफलप्रदम् ॥",
+      "transliteration": "Phālgunasya viśeṣeṇa viśeṣaḥ kathito nṛpa |\nĀmalakīvrataṃ puṇyaṃ viṣṇulokaphalapradam ||",
+      "text": "O king, the special glory of Phalguna has been told: the holy Amalaki vow, whose fruit is the world of Vishnu.",
+      "source_name": "Padma Purāṇa, Uttara Khaṇḍa 45.3",
+      "observance": "Amalaki Ekadashi"
+    },
+    {
+      "ref": "yogini_ekadashi",
+      "original": "संसारार्णवमग्नानां पोतभूता सनातनी ।\nजगत्त्रये सारभूता योगिनी व्रतकारिणाम् ॥",
+      "transliteration": "Saṃsārārṇavamagnānāṃ potabhūtā sanātanī |\nJagattraye sārabhūtā yoginī vratakāriṇām ||",
+      "text": "For those sinking in the ocean of worldly life, Yogini is an everlasting boat. In the three worlds it is the best of things for those who keep the vow.",
+      "source_name": "Padma Purāṇa, Uttara Khaṇḍa 52.4",
+      "observance": "Yogini Ekadashi"
+    },
+    {
+      "ref": "utpanna_ekadashi",
+      "original": "त्वां च शक्तिमहं मन्ये एकादशीव्रतस्थिताः ।\nमम पूजां करिष्यंति मोक्षगास्ते न संशयः ॥",
+      "transliteration": "Tvāṃ ca śaktimahaṃ manye ekādaśīvratasthitāḥ |\nMama pūjāṃ kariṣyaṃti mokṣagāste na saṃśayaḥ ||",
+      "text": "I count you as my own power. Those who keep the Ekadashi vow and worship me will reach liberation, without doubt. (Vishnu speaks to Ekadashi.)",
+      "source_name": "Padma Purāṇa, Uttara Khaṇḍa 38.104",
+      "observance": "Utpanna Ekadashi"
+    },
+    {
+      "ref": "saphala_ekadashi",
+      "original": "धन्यास्ते मानवा लोके सफलायां च ये रताः ।\nतेषां च सफलं जन्म नात्र कार्या विचारणा ॥",
+      "transliteration": "Dhanyāste mānavā loke saphalāyāṃ ca ye ratāḥ |\nTeṣāṃ ca saphalaṃ janma nātra kāryā vicāraṇā ||",
+      "text": "Blessed in this world are the people devoted to Saphala. Their birth bears fruit; there is no need to doubt it.",
+      "source_name": "Padma Purāṇa, Uttara Khaṇḍa 40.48",
+      "observance": "Saphala Ekadashi"
+    },
+    {
+      "ref": "pausha_putrada_ekadashi",
+      "original": "पूर्वेण विधिना राजन्कर्त्तव्यैषा प्रयत्नतः ।\nपुत्रदा नाम नाम्ना सा सर्वपापहरा परा ॥",
+      "transliteration": "Pūrveṇa vidhinā rājankarttavyaiṣā prayatnataḥ |\nPutradā nāma nāmnā sā sarvapāpaharā parā ||",
+      "text": "O king, it should be kept with care, in the way told before. Its name is Putrada, the great one that takes away all sins.",
+      "source_name": "Padma Purāṇa, Uttara Khaṇḍa 41.4",
+      "observance": "Pausha Putrada Ekadashi"
+    },
+    {
+      "ref": "shattila_ekadashi",
+      "original": "तिलस्नायी तिलोद्वर्ती तिलहोमी तिलोदकी।\nतिलदाता च भोक्ता च षट्तिलाः पापनाशनाः॥",
+      "transliteration": "",
+      "text": "Bathing in sesame water, applying sesame paste, offering sesame into fire, libations with sesame, giving sesame, and eating it—these six uses of sesame destroy sins.",
+      "source_name": "Padma Purāṇa, Uttara Khaṇḍa 42.21–22",
+      "observance": "Shattila Ekadashi"
+    },
+    {
+      "ref": "jaya_ekadashi",
+      "original": "कथयिष्यामि राजेंद्र शुक्ले माघस्य या भवेत् ।\nजया नामेति विख्याता सर्वपापहरा परा ॥",
+      "transliteration": "Kathayiṣyāmi rājeṃdra śukle māghasya yā bhavet |\nJayā nāmeti vikhyātā sarvapāpaharā parā ||",
+      "text": "Great king, I will tell you of the one in the bright half of Magha. It is known as Jaya, the great one that takes away all sins.",
+      "source_name": "Padma Purāṇa, Uttara Khaṇḍa 43.4",
+      "observance": "Jaya Ekadashi"
+    },
+    {
+      "ref": "vijaya_ekadashi",
+      "original": "पुरातनं व्रतं ह्येतत्पवित्रं पापनाशनम् ।\nजयं ददाति विजया नृपाणां वै न संशयः ॥",
+      "transliteration": "Purātanaṃ vrataṃ hyetatpavitraṃ pāpanāśanam |\nJayaṃ dadāti vijayā nṛpāṇāṃ vai na saṃśayaḥ ||",
+      "text": "This vow is ancient and pure, and it destroys sin. Vijaya gives victory to kings, without doubt.",
+      "source_name": "Padma Purāṇa, Uttara Khaṇḍa 44.4",
+      "observance": "Vijaya Ekadashi"
+    },
+    {
+      "ref": "papmochani_ekadashi",
+      "original": "चैत्रस्य कृष्णपक्षे तु भवेदेकादशी शुभा ।\nपापमोचनिका नाम सर्वपापक्षयंकरी ॥",
+      "transliteration": "Caitrasya kṛṣṇapakṣe tu bhavedekādaśī śubhā |\nPāpamocanikā nāma sarvapāpakṣayaṃkarī ||",
+      "text": "In the dark half of Chaitra comes an auspicious Ekadashi. Its name is Papamochanika, and it brings all sins to an end.",
+      "source_name": "Padma Purāṇa, Uttara Khaṇḍa 46.40",
+      "observance": "Papmochani Ekadashi"
+    },
+    {
+      "ref": "kamada_ekadashi",
+      "original": "चैत्रमासस्य रंभोरु शुक्लपक्षोऽस्ति सांप्रतम् ।\nकामदैकादशीनाम पापघ्नी ललिते परा ॥",
+      "transliteration": "Caitramāsasya raṃbhoru śuklapakṣo'sti sāṃpratam |\nKāmadaikādaśīnāma pāpaghnī lalite parā ||",
+      "text": "It is now the bright half of the month of Chaitra, fair Lalita. Its great Ekadashi is named Kamada, and it destroys sin.",
+      "source_name": "Padma Purāṇa, Uttara Khaṇḍa 47.29",
+      "observance": "Kamada Ekadashi"
+    },
+    {
+      "ref": "varuthini_ekadashi",
+      "original": "सौभाग्यदायिनी राजन्निहलोके परत्र च ।\nवैशाखकृष्णपक्षे तु नाम्ना चैव वरूथिनी ॥",
+      "transliteration": "Saubhāgyadāyinī rājannihaloke paratra ca |\nVaiśākhakṛṣṇapakṣe tu nāmnā caiva varūthinī ||",
+      "text": "O king, the one in the dark half of Vaishakha is named Varuthini. It gives good fortune in this world and the next.",
+      "source_name": "Padma Purāṇa, Uttara Khaṇḍa 48.2",
+      "observance": "Varuthini Ekadashi"
+    },
+    {
+      "ref": "mohini_ekadashi",
+      "original": "वैशाखस्य सिते पक्षे राम चैकादशी भवेत् ।\nमोहिनी नाम सा प्रोक्ता सर्वपापहरा परा ॥",
+      "transliteration": "Vaiśākhasya site pakṣe rāma caikādaśī bhavet |\nMohinī nāma sā proktā sarvapāpaharā parā ||",
+      "text": "O Rama, in the bright half of Vaishakha there is an Ekadashi. It is called Mohini, the great one that takes away all sins.",
+      "source_name": "Padma Purāṇa, Uttara Khaṇḍa 49.7",
+      "observance": "Mohini Ekadashi"
+    },
+    {
+      "ref": "apara_ekadashi",
+      "original": "अपरां समुपोष्यैव पूजयित्वा त्रिविक्रमम् ।\nसर्वपापविनिर्मुक्तो विष्णुलोके महीयते ॥",
+      "transliteration": "Aparāṃ samupoṣyaiva pūjayitvā trivikramam |\nSarvapāpavinirmukto viṣṇuloke mahīyate ||",
+      "text": "Whoever fasts on Apara and worships Trivikrama is freed from all sins and honoured in the world of Vishnu.",
+      "source_name": "Padma Purāṇa, Uttara Khaṇḍa 50.19–20",
+      "observance": "Apara Ekadashi"
+    },
+    {
+      "ref": "kamika_ekadashi",
+      "original": "ये संसारार्णवे मग्नाः पापपंकसमाकुले ।\nतेषामुद्धरणार्थाय कामिकाव्रतमुत्तमम् ॥",
+      "transliteration": "Ye saṃsārārṇave magnāḥ pāpapaṃkasamākule |\nTeṣāmuddharaṇārthāya kāmikāvratamuttamam ||",
+      "text": "For those sunk in the ocean of worldly life, thick with the mud of sin, the Kamika vow is the best way to be lifted out.",
+      "source_name": "Padma Purāṇa, Uttara Khaṇḍa 54.14",
+      "observance": "Kamika Ekadashi"
+    },
+    {
+      "ref": "shravana_putrada_ekadashi",
+      "original": "श्रावणे शुक्लपक्षे तु पुत्रदा नाम विश्रुता ।\nएकादशी वांच्छितदा कुरुध्वं तद्व्रतं जनाः ॥",
+      "transliteration": "Śrāvaṇe śuklapakṣe tu putradā nāma viśrutā |\nEkādaśī vāṃcchitadā kurudhvaṃ tadvrataṃ janāḥ ||",
+      "text": "In the bright half of Shravana is the Ekadashi known as Putrada, which gives what is wished for. Keep that vow, O people.",
+      "source_name": "Padma Purāṇa, Uttara Khaṇḍa 55.32",
+      "observance": "Shravana Putrada Ekadashi"
+    },
+    {
+      "ref": "aja_ekadashi",
+      "original": "मासि भाद्रपदे राजन्कृष्णपक्षेति शोभना ।\nएकादशी समायाता अजा नामेति पुण्यदा ॥",
+      "transliteration": "Māsi bhādrapade rājankṛṣṇapakṣeti śobhanā |\nEkādaśī samāyātā ajā nāmeti puṇyadā ||",
+      "text": "O king, in the dark half of the month of Bhadrapada a beautiful Ekadashi has come. Its name is Aja, and it gives merit.",
+      "source_name": "Padma Purāṇa, Uttara Khaṇḍa 56.14",
+      "observance": "Aja Ekadashi"
+    },
+    {
+      "ref": "indira_ekadashi",
+      "original": "आश्विने कृष्णपक्षे तु इंदिरा नाम नामतः ।\nतस्या व्रतप्रभावेन महापापं प्रणश्यति ॥",
+      "transliteration": "Āśvine kṛṣṇapakṣe tu iṃdirā nāma nāmataḥ |\nTasyā vrataprabhāvena mahāpāpaṃ praṇaśyati ||",
+      "text": "In the dark half of Ashvina is the one named Indira. By the power of its vow even great sin is destroyed.",
+      "source_name": "Padma Purāṇa, Uttara Khaṇḍa 58.2",
+      "observance": "Indira Ekadashi"
+    },
+    {
+      "ref": "papankusha_ekadashi",
+      "original": "पापांकुशेति विख्याता सर्वपापहरा परा ।\nपद्मनाभाभिधानं मां पूजयेत्तत्र मानवः ॥",
+      "transliteration": "Pāpāṃkuśeti vikhyātā sarvapāpaharā parā |\nPadmanābhābhidhānaṃ māṃ pūjayettatra mānavaḥ ||",
+      "text": "It is known as Papankusha, the great one that takes away all sins. On it a person should worship me under the name Padmanabha.",
+      "source_name": "Padma Purāṇa, Uttara Khaṇḍa 59.3",
+      "observance": "Papankusha Ekadashi"
+    },
+    {
+      "ref": "rama_ekadashi",
+      "original": "धेनुः श्वेता यथा कृष्णा उभयोः सदृशं पयः ।\nतथैव तुल्यफलदं स्मृतमेकादशीद्वयम् ॥",
+      "transliteration": "Dhenuḥ śvetā yathā kṛṣṇā ubhayoḥ sadṛśaṃ payaḥ |\nTathaiva tulyaphaladaṃ smṛtamekādaśīdvayam ||",
+      "text": "A white cow and a black cow give the same milk. In the same way, the two Ekadashis of the month are held to give equal fruit.",
+      "source_name": "Padma Purāṇa, Uttara Khaṇḍa 60.53",
+      "observance": "Rama Ekadashi"
+    }
+  ]
+}

@@ -30,7 +30,7 @@ export const karwaChauthEssay: JournalEssay = {
     "Topocentric Moonrise vs. Geocentric Tables: The Moon's proximity to Earth creates substantial parallax. Local elevation, horizon obstruction, and atmospheric refraction can alter visible moonrise by 10 to 18 minutes compared to flat-earth calculations.",
     "The Diaspora Timezone Divide: Because Chaturthi begins and terminates at an instantaneous universal cosmic time, the lunar rise in London or San Francisco may encounter a completely different tithi phase than sunrise in India.",
     "The Sargi Window: Pre-dawn nourishment must be concluded strictly prior to local Brahma Muhurta and astronomical dawn (Usha Kaal), not arbitrarily at 5:00 AM.",
-    "Canonical Resolution for Overcast Skies: If heavy fog, smog, or cloud cover obscures the lunar disc, the Nirnaya Sindhu explicitly provides a canonical procedure: calculate the astronomical moonrise time, perform Arghya facing the eastern celestial quadrant, and conclude the vrata."
+    "When Clouds Hide the Moon: Many families wait until the calculated moonrise time for their city has passed, then offer Arghya toward the moon. We have not found this in a classical text. It is family custom."
   ],
   sections: [
     {
@@ -45,13 +45,14 @@ export const karwaChauthEssay: JournalEssay = {
       heading: "The Shastric Rule: Chandrodaya Vyapini vs. Udaya Tithi",
       paragraphs: [
         "Most Hindu festivals—such as Diwali, Ram Navami, and Dussehra—are determined by the Udaya Tithi rule: the tithi prevailing when the sun rises over the eastern horizon governs the entire religious day.",
-        "Karwa Chauth, however, belongs to a rare category of nocturnal vrats governed strictly by Chandrodaya Vyapini (the tithi prevailing at moonrise). The Nirnaya Sindhu, the paramount 17th-century manual of Dharmic calendrical jurisprudence authored by Kamalakara Bhatta, explicitly defines this hierarchy:",
-        "If Chaturthi tithi touches the moonrise time on Day 1, but expires before moonrise on Day 2, the vrata MUST be observed on Day 1, even if Tritiya tithi was active at sunrise. Conversely, if Chaturthi does not touch moonrise on Day 1, the fast shifts to Day 2. Because moonrise occurs at radically different universal instants across longitudes, the correct civil date for Karwa Chauth can differ between India, Europe, and the Americas."
+        "Karwa Chauth is different. It goes by Chandrodaya Vyapini, the tithi present at moonrise. The Dharmasindhu gives this rule for the vow of Sankashta Chaturthi, which also falls on the fourth tithi of the dark half. The Narada Purana describes a vow of the karaka, or water pot, on the same day of Kartika, with Arghya offered at moonrise.",
+        "If Chaturthi tithi touches the moonrise time on Day 1, but expires before moonrise on Day 2, the vrata is kept on Day 1, even if Tritiya tithi was active at sunrise. Conversely, if Chaturthi does not touch moonrise on Day 1, the fast shifts to Day 2. The Moon rises at a different moment in each part of the world. So the date of Karwa Chauth can differ between India, Europe and the Americas."
       ],
       quote: {
-        text: "Karwa Chauth vrata must be performed on the day when the fourth tithi of the dark half coincides with the rising of the moon. If it touches moonrise on both days, the prior day is favored.",
-        source: "Nirnaya Sindhu, Pariccheda 2 (Kartika Masa Vratas)"
-      }
+        text: "Then, when the moon rises at night, she should offer arghya in the proper way and eat sweet food, to complete the vow.",
+        source: "Narada Purana, Part 1, Chapter 113, Verse 47",
+        context: "On the karaka vow of Kartika. Shoonaya's translation from the Sanskrit"
+      },
     },
     {
       heading: "Astronomical Dynamics: Parallax, Refraction, and Local Horizon",
@@ -90,8 +91,8 @@ export const karwaChauthEssay: JournalEssay = {
   },
   citations: [
     {
-      text: "Chandrodaya Vyapini requirement for Karwa Chauth and resolution of conflicting tithi overlap.",
-      reference: "Kamalakara Bhatta, Nirnaya Sindhu, Pariccheda 2 (Kartika Krishna Chaturthi Nirnaya)."
+      text: "The dark-half fourth tithi taken at moonrise, and the karaka vow of Kartika.",
+      reference: "Kashinatha Upadhyaya, Dharmasindhu, Pariccheda 1 (Sankashta Chaturthi); Narada Purana, Part 1, Chapter 113, Verses 43–49."
     },
     {
       text: "Topocentric lunar horizon transit algorithms, parallax correction, and atmospheric refraction geometry.",

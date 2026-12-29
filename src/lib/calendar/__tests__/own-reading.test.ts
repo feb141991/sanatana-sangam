@@ -20,7 +20,7 @@ describe('ownReading', () => {
     expect(days(putrada, { ekadashiMethod: 'unknown', janmashtamiMethod: 'unknown' })).toEqual(['2027-01-18']);
   });
 
-  it('says what the other day is', () => {
+  it('knows that another day exists', () => {
     const { rows, otherDays } = ownReading(putrada, vaishnava);
     expect(otherDays.get(rows[0])).toEqual([putrada[0]]);
   });

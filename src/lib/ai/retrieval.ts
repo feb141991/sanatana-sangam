@@ -827,7 +827,9 @@ export class PramanaDenseEmbeddingRetriever implements PramanaRetriever<Retrieva
     indexPath: string,
     sourceName: string,
     tradition: string,
-    sourceClass: string = 'scripture'
+    sourceClass: string = 'scripture',
+    /** How much a matching word may lift a passage in the ranking. Never changes the reported score. */
+    private lexical: { weight: number; cap: number } = { weight: 0.01, cap: 0.08 }
   ) {
     this.fallbackRetriever = fallbackRetriever;
     this.indexPath = indexPath;
@@ -847,7 +849,7 @@ export class PramanaDenseEmbeddingRetriever implements PramanaRetriever<Retrieva
       // mind" should rank Gita 6.26 above the semantically adjacent 8.8).
       const frequencies = new Map<string, number>();
       for (const doc of this.indexData.documents ?? []) {
-        const terms = new Set(String(doc.text ?? '').toLowerCase().match(/[a-z]{3,}/g) ?? []);
+        const terms = new Set(`${doc.heading ?? ''} ${doc.text ?? ''}`.toLowerCase().match(/[a-z]{3,}/g) ?? []);
         for (const term of terms) frequencies.set(term, (frequencies.get(term) ?? 0) + 1);
       }
       this.documentFrequency = frequencies;
@@ -899,18 +901,18 @@ export class PramanaDenseEmbeddingRetriever implements PramanaRetriever<Retrieva
     for (const doc of index.documents) {
       const score = PramanaDenseEmbeddingRetriever.cosine(queryVector, doc.vector);
       if (score > 0) {
-        const documentText = `${doc.text ?? ''} ${doc.transliteration ?? ''} ${doc.sanskrit ?? ''} ${doc.original ?? ''}`.toLowerCase();
+        const documentText = `${doc.heading ?? ''} ${doc.text ?? ''} ${doc.transliteration ?? ''} ${doc.sanskrit ?? ''} ${doc.original ?? ''}`.toLowerCase();
         let lexicalLift = 0;
         for (const term of queryTerms) {
           if (!new RegExp(`\\b${term}\\b`).test(documentText)) continue;
           const frequency = this.documentFrequency?.get(term) ?? 0;
           const inverseDocumentFrequency = Math.log((index.documents.length + 1) / (frequency + 1));
-          lexicalLift += inverseDocumentFrequency * 0.01;
+          lexicalLift += inverseDocumentFrequency * this.lexical.weight;
         }
         // Keep dense cosine as the relevance gate and public score; lexical
         // evidence only breaks close ranking ties and cannot make an off-topic
         // result pass the grounding threshold by itself.
-        docsWithScores.push({ doc, score, rankingScore: score + Math.min(0.08, lexicalLift) });
+        docsWithScores.push({ doc, score, rankingScore: score + Math.min(this.lexical.cap, lexicalLift) });
       }
     }
 
@@ -1539,6 +1541,44 @@ const jyotishDenseRetriever = new PramanaDenseEmbeddingRetriever(
 PramanaRetrieverSelector.register('jyotish_classics', jyotishDenseRetriever);
 PramanaRetrieverSelector.register('jyotish_classics_dense', jyotishDenseRetriever);
 
+const dharmasindhuManifestRetriever = new PramanaManifestRetriever({
+  prefix: 'dharmasindhu',
+  sourceName: 'Dharmasindhu of Kashinatha Upadhyaya',
+  sourceClass: 'dharmashastra_digest',
+  tradition: 'Sanatana Dharma',
+  maxChapters: 3,
+  fileNames: ['dharmasindhu.json'],
+});
+const dharmasindhuDenseRetriever = new PramanaDenseEmbeddingRetriever(
+  dharmasindhuManifestRetriever,
+  path.join(process.cwd(), 'python/ai_pipeline/corpus/dharmasindhu_index_dense.json'),
+  'Dharmasindhu of Kashinatha Upadhyaya',
+  'Sanatana Dharma',
+  'dharmashastra_digest',
+  // Rules on neighbouring rites read alike, so the name of the rite or tithi counts for more here.
+  { weight: 0.02, cap: 0.2 }
+);
+PramanaRetrieverSelector.register('dharmasindhu', dharmasindhuDenseRetriever);
+PramanaRetrieverSelector.register('dharmasindhu_dense', dharmasindhuDenseRetriever);
+
+const vratPuranaManifestRetriever = new PramanaManifestRetriever({
+  prefix: 'vrat_purana_verses',
+  sourceName: 'Puranas',
+  sourceClass: 'scripture',
+  tradition: 'Sanatana Dharma',
+  maxChapters: 1,
+  fileNames: ['vrat_purana_verses.json'],
+});
+const vratPuranaDenseRetriever = new PramanaDenseEmbeddingRetriever(
+  vratPuranaManifestRetriever,
+  path.join(process.cwd(), 'python/ai_pipeline/corpus/vrat_purana_verses_index_dense.json'),
+  'Puranas',
+  'Sanatana Dharma',
+  'scripture'
+);
+PramanaRetrieverSelector.register('vrat_purana_verses', vratPuranaDenseRetriever);
+PramanaRetrieverSelector.register('vrat_purana_verses_dense', vratPuranaDenseRetriever);
+
 const bhaktiManifestRetriever = new PramanaManifestRetriever({
   prefix: 'bhakti_sutras',
   sourceName: 'Narada Bhakti Sutras',
@@ -1693,6 +1733,7 @@ export async function retrievePathshalaContext(input: {
   title?: string;
   tradition?: string | null;
   corpus?: string | null;
+  topK?: number;
 }): Promise<RetrievalChunk[]> {
   const selector = new SimpleCorpusSelector();
   const corpusId = input.corpus || selector.selectCorpus(
@@ -1709,6 +1750,7 @@ export async function retrievePathshalaContext(input: {
   const retriever = PramanaRetrieverSelector.select(corpusId);
   const res = await retriever.retrieve({
     text: `${input.title ?? ''} ${input.source ?? ''}`.trim(),
+    ...(input.topK ? { topK: input.topK } : {}),
     filters: {
       source: input.source || null,
       title: input.title || null,

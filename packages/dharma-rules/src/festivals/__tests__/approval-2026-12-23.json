@@ -1,0 +1,700 @@
+{
+  "record": "docs/content-reviews/card-approval-2026-12-23.md",
+  "pages": {
+    "mokshada-ekadashi": [
+      "significance",
+      "dos",
+      "donts",
+      "pujaItems"
+    ],
+    "padmini-ekadashi": [
+      "name",
+      "tagline",
+      "significance",
+      "rituals",
+      "dos",
+      "donts",
+      "pujaItems"
+    ],
+    "parama-ekadashi": [
+      "name",
+      "tagline",
+      "significance",
+      "rituals",
+      "dos",
+      "pujaItems"
+    ],
+    "gita-jayanti": [
+      "name",
+      "tagline",
+      "significance",
+      "rituals",
+      "dos",
+      "donts"
+    ],
+    "onam": [
+      "name",
+      "tagline",
+      "significance",
+      "rituals"
+    ],
+    "ganeshotsav-day-2": [
+      "significance"
+    ],
+    "ganeshotsav-day-3": [
+      "significance"
+    ],
+    "ganeshotsav-day-4": [
+      "significance"
+    ],
+    "ganeshotsav-day-5": [
+      "significance"
+    ],
+    "ganeshotsav-day-6": [
+      "significance"
+    ],
+    "ganeshotsav-day-7": [
+      "significance"
+    ],
+    "ganeshotsav-day-8": [
+      "significance"
+    ],
+    "ganeshotsav-day-9": [
+      "significance"
+    ],
+    "ganeshotsav-day-10": [
+      "significance"
+    ],
+    "paryushana-day-2": [
+      "significance"
+    ],
+    "paryushana-day-3": [
+      "significance"
+    ],
+    "paryushana-day-5": [
+      "significance"
+    ],
+    "paryushana-day-6": [
+      "significance"
+    ],
+    "paryushana-day-7": [
+      "significance"
+    ]
+  },
+  "pageVerses": [
+    "mokshada-ekadashi",
+    "padmini-ekadashi",
+    "parama-ekadashi"
+  ],
+  "verses": [
+    "akshaya-tritiya-jain",
+    "asalha-puja",
+    "baisakhi",
+    "chhath-kharna",
+    "chhath-nahay-khay",
+    "chhath-puja",
+    "chhath-usha-arghya",
+    "chintpurni-mata-sharad-navratri",
+    "das-lakshana-dharma-begins",
+    "diwali",
+    "gita-jayanti",
+    "gupt-navratri-magha-begins",
+    "guru-amar-das-gurpurab",
+    "guru-arjan-dev-martyrdom",
+    "guru-nanak-gurpurab",
+    "guru-purnima",
+    "guru-ram-das-gurpurab",
+    "guru-ravidas-jayanti",
+    "guru-tegh-bahadur-martyrdom",
+    "hanuman-jayanti",
+    "holi",
+    "holla-mohalla",
+    "jain-diwali-nirvana-ladnun",
+    "jain-new-year-pratipada",
+    "kartik-purnima-jain",
+    "krishna-janmashtami",
+    "magha-puja",
+    "maha-shivaratri",
+    "mahalaya-amavasya",
+    "mahavir-jayanti",
+    "mangala-gauri-vrat",
+    "naraka-chaturdashi",
+    "narasimha-jayanti",
+    "parinirvana-day",
+    "paryushana-day-2",
+    "paryushana-day-3",
+    "paryushana-day-4",
+    "paryushana-day-5",
+    "paryushana-day-6",
+    "paryushana-day-7",
+    "paryushana-parva-begins",
+    "pradosh-vrat",
+    "radha-ashtami",
+    "ram-navami",
+    "rangwali-holi",
+    "sahibzade-elder-shaheedi-diwas",
+    "sahibzade-younger-shaheedi-diwas",
+    "samvatsari-paryushana-ends",
+    "sangha-day-loy-krathong",
+    "shani-jayanti",
+    "shravan-somvar"
+  ],
+  "hindi": {
+    "raksha-bandhan": [
+      "tagline",
+      "significance",
+      "rituals",
+      "dos",
+      "donts",
+      "pujaItems"
+    ],
+    "ganesh-chaturthi": [
+      "tagline",
+      "significance",
+      "rituals",
+      "dos",
+      "donts",
+      "pujaItems"
+    ],
+    "krishna-janmashtami": [
+      "tagline",
+      "significance",
+      "rituals",
+      "dos",
+      "pujaItems"
+    ],
+    "chhath-puja": [
+      "tagline",
+      "significance",
+      "rituals",
+      "dos",
+      "pujaItems"
+    ],
+    "maha-shivaratri": [
+      "tagline",
+      "significance",
+      "rituals",
+      "dos",
+      "pujaItems"
+    ],
+    "dhanteras": [
+      "tagline",
+      "significance",
+      "rituals",
+      "pujaItems"
+    ],
+    "naraka-chaturdashi": [
+      "tagline",
+      "significance",
+      "rituals",
+      "dos",
+      "pujaItems"
+    ],
+    "diwali": [
+      "tagline",
+      "significance",
+      "rituals",
+      "dos",
+      "pujaItems"
+    ],
+    "govardhan-puja": [
+      "tagline",
+      "significance",
+      "rituals",
+      "dos",
+      "pujaItems"
+    ],
+    "bhai-dooj": [
+      "tagline",
+      "significance",
+      "rituals",
+      "dos",
+      "donts",
+      "pujaItems"
+    ],
+    "holi": [
+      "tagline",
+      "significance",
+      "rituals",
+      "dos",
+      "donts",
+      "pujaItems"
+    ],
+    "rangwali-holi": [
+      "tagline",
+      "significance",
+      "rituals",
+      "pujaItems"
+    ],
+    "ram-navami": [
+      "tagline",
+      "significance",
+      "rituals",
+      "dos",
+      "donts",
+      "pujaItems"
+    ],
+    "hanuman-jayanti": [
+      "tagline",
+      "significance",
+      "rituals"
+    ],
+    "makar-sankranti": [
+      "tagline",
+      "significance",
+      "rituals",
+      "dos",
+      "donts",
+      "pujaItems"
+    ],
+    "vasant-panchami": [
+      "tagline",
+      "significance",
+      "rituals"
+    ],
+    "gudi-padwa": [
+      "tagline",
+      "significance",
+      "rituals",
+      "dos",
+      "pujaItems"
+    ],
+    "ugadi": [
+      "tagline",
+      "significance",
+      "rituals",
+      "dos",
+      "pujaItems"
+    ],
+    "akshaya-tritiya": [
+      "tagline",
+      "significance",
+      "rituals",
+      "dos",
+      "pujaItems"
+    ],
+    "narasimha-jayanti": [
+      "tagline",
+      "significance",
+      "rituals",
+      "pujaItems"
+    ],
+    "jagannath-rath-yatra": [
+      "tagline",
+      "significance",
+      "rituals",
+      "pujaItems"
+    ],
+    "nag-panchami": [
+      "tagline",
+      "significance",
+      "rituals",
+      "pujaItems"
+    ],
+    "hartalika-teej": [
+      "tagline",
+      "significance",
+      "rituals",
+      "dos",
+      "pujaItems"
+    ],
+    "karva-chauth": [
+      "tagline",
+      "significance",
+      "rituals",
+      "dos",
+      "pujaItems"
+    ],
+    "ahoi-ashtami": [
+      "name",
+      "tagline",
+      "significance",
+      "rituals"
+    ],
+    "baisakhi": [
+      "name",
+      "tagline",
+      "significance",
+      "rituals"
+    ],
+    "guru-nanak-gurpurab": [
+      "name",
+      "tagline",
+      "significance",
+      "rituals"
+    ],
+    "guru-gobind-singh-gurpurab": [
+      "name",
+      "tagline",
+      "significance",
+      "rituals"
+    ],
+    "bandhi-chhor-divas": [
+      "tagline",
+      "significance",
+      "rituals"
+    ],
+    "holla-mohalla": [
+      "tagline",
+      "significance",
+      "rituals"
+    ],
+    "lohri": [
+      "tagline",
+      "significance",
+      "rituals"
+    ],
+    "guru-arjan-dev-martyrdom": [
+      "tagline",
+      "significance",
+      "rituals"
+    ],
+    "guru-tegh-bahadur-martyrdom": [
+      "tagline",
+      "significance",
+      "rituals"
+    ],
+    "sahibzade-shaheedi-diwas": [
+      "tagline",
+      "significance",
+      "rituals"
+    ],
+    "sahibzade-elder-shaheedi-diwas": [
+      "tagline",
+      "significance",
+      "rituals"
+    ],
+    "sahibzade-younger-shaheedi-diwas": [
+      "tagline",
+      "significance",
+      "rituals"
+    ],
+    "guru-ravidas-jayanti": [
+      "tagline",
+      "significance"
+    ],
+    "vesak-buddha-purnima": [
+      "name",
+      "tagline",
+      "significance",
+      "rituals"
+    ],
+    "asalha-puja": [
+      "name",
+      "tagline",
+      "significance",
+      "rituals"
+    ],
+    "magha-puja": [
+      "tagline",
+      "significance",
+      "rituals"
+    ],
+    "vassa-begins-rains-retreat": [
+      "tagline",
+      "significance",
+      "rituals"
+    ],
+    "pavarana-end-of-vassa": [
+      "tagline",
+      "significance",
+      "rituals"
+    ],
+    "kathina": [
+      "tagline",
+      "significance",
+      "rituals"
+    ],
+    "ullambana-ancestor-day": [
+      "tagline",
+      "significance",
+      "rituals",
+      "dos",
+      "pujaItems"
+    ],
+    "bodhi-day": [
+      "tagline",
+      "significance",
+      "rituals"
+    ],
+    "parinirvana-day": [
+      "tagline",
+      "significance",
+      "rituals"
+    ],
+    "losar-tibetan-new-year": [
+      "tagline",
+      "significance",
+      "rituals",
+      "pujaItems"
+    ],
+    "sangha-day-loy-krathong": [
+      "tagline",
+      "significance",
+      "rituals"
+    ],
+    "mahavir-jayanti": [
+      "name",
+      "tagline",
+      "significance",
+      "rituals"
+    ],
+    "akshaya-tritiya-jain": [
+      "tagline",
+      "significance",
+      "rituals"
+    ],
+    "paryushana-parva-begins": [
+      "name",
+      "tagline",
+      "significance",
+      "rituals"
+    ],
+    "samvatsari-paryushana-ends": [
+      "name",
+      "tagline",
+      "significance",
+      "rituals",
+      "dos",
+      "donts"
+    ],
+    "das-lakshana-dharma-begins": [
+      "tagline",
+      "significance"
+    ],
+    "jain-new-year-pratipada": [
+      "tagline",
+      "significance"
+    ],
+    "jain-diwali-nirvana-ladnun": [
+      "tagline",
+      "significance",
+      "rituals"
+    ],
+    "kartik-purnima-jain": [
+      "name",
+      "tagline",
+      "significance",
+      "rituals"
+    ],
+    "paryushana-day-2": [
+      "tagline",
+      "rituals",
+      "dos",
+      "donts"
+    ],
+    "paryushana-day-3": [
+      "tagline",
+      "rituals",
+      "dos",
+      "donts"
+    ],
+    "paryushana-day-4": [
+      "tagline",
+      "significance",
+      "rituals"
+    ],
+    "paryushana-day-5": [
+      "tagline",
+      "rituals",
+      "dos",
+      "donts"
+    ],
+    "paryushana-day-6": [
+      "tagline",
+      "rituals",
+      "dos",
+      "donts"
+    ],
+    "paryushana-day-7": [
+      "tagline",
+      "rituals",
+      "dos",
+      "donts"
+    ],
+    "guru-amar-das-gurpurab": [
+      "tagline",
+      "significance",
+      "rituals"
+    ],
+    "guru-har-krishan-gurpurab": [
+      "tagline",
+      "significance",
+      "rituals"
+    ],
+    "guru-ram-das-gurpurab": [
+      "name",
+      "tagline",
+      "significance",
+      "rituals"
+    ],
+    "chhath-nahay-khay": [
+      "tagline",
+      "significance",
+      "rituals",
+      "donts"
+    ],
+    "chhath-kharna": [
+      "tagline",
+      "significance",
+      "rituals",
+      "dos",
+      "donts"
+    ],
+    "chhath-usha-arghya": [
+      "tagline",
+      "significance",
+      "rituals",
+      "pujaItems"
+    ],
+    "kartik-purnima": [
+      "tagline",
+      "significance",
+      "rituals",
+      "dos",
+      "pujaItems"
+    ],
+    "guru-purnima": [
+      "tagline",
+      "significance",
+      "rituals",
+      "dos"
+    ],
+    "vivah-panchami": [
+      "tagline",
+      "significance",
+      "rituals",
+      "dos"
+    ],
+    "chaitra-navratri-begins": [
+      "tagline",
+      "significance",
+      "rituals",
+      "dos",
+      "donts",
+      "pujaItems"
+    ],
+    "navratri-begins": [
+      "tagline",
+      "significance",
+      "rituals",
+      "dos",
+      "donts",
+      "pujaItems"
+    ],
+    "gupt-navratri-ashadha-begins": [
+      "tagline",
+      "significance",
+      "rituals"
+    ],
+    "gupt-navratri-magha-begins": [
+      "tagline",
+      "significance",
+      "rituals"
+    ],
+    "mahalaya-amavasya": [
+      "tagline",
+      "significance",
+      "rituals",
+      "dos",
+      "donts",
+      "pujaItems"
+    ],
+    "vat-savitri-amavasya": [
+      "tagline",
+      "significance",
+      "rituals",
+      "dos",
+      "pujaItems"
+    ],
+    "vat-savitri-purnima": [
+      "tagline",
+      "significance",
+      "rituals",
+      "dos",
+      "pujaItems"
+    ],
+    "chintpurni-mata-chaitra-navratri": [
+      "tagline",
+      "significance",
+      "rituals",
+      "dos",
+      "pujaItems"
+    ],
+    "chintpurni-mata-sharad-navratri": [
+      "tagline",
+      "significance",
+      "rituals",
+      "dos",
+      "pujaItems"
+    ],
+    "mokshada-ekadashi": [
+      "name",
+      "tagline",
+      "rituals"
+    ],
+    "pradosh-vrat": [
+      "tagline",
+      "significance",
+      "rituals"
+    ],
+    "purnima-vrat": [
+      "tagline",
+      "significance",
+      "rituals",
+      "dos",
+      "pujaItems"
+    ],
+    "amavasya-vrat": [
+      "tagline",
+      "significance",
+      "rituals",
+      "pujaItems"
+    ],
+    "vinayaka-chaturthi": [
+      "tagline",
+      "significance",
+      "rituals",
+      "dos"
+    ],
+    "sankashti-chaturthi": [
+      "tagline",
+      "significance",
+      "rituals",
+      "dos",
+      "pujaItems"
+    ],
+    "shravan-somvar": [
+      "tagline",
+      "significance",
+      "rituals"
+    ],
+    "mangala-gauri-vrat": [
+      "tagline",
+      "significance",
+      "rituals"
+    ],
+    "anant-chaturdashi-ganesh-visarjan": [
+      "tagline",
+      "significance",
+      "rituals",
+      "dos",
+      "pujaItems"
+    ],
+    "radha-ashtami": [
+      "tagline",
+      "significance",
+      "rituals",
+      "pujaItems"
+    ]
+  },
+  "hindiHeld": [
+    "paryushana-day-2.significance",
+    "paryushana-day-3.significance",
+    "paryushana-day-5.significance",
+    "paryushana-day-6.significance",
+    "paryushana-day-7.significance",
+    "mokshada-ekadashi.significance",
+    "mokshada-ekadashi.pujaItems"
+  ]
+}

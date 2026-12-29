@@ -49,8 +49,8 @@ export const pradosh2027Essay: JournalEssay = {
         "In Smarta and Puranic tradition, the weekday on which Trayodashi falls shapes the devotional focus: Mondays (Soma Pradosham) emphasize inner calm, Tuesdays (Bhauma Pradosham) emphasize steadiness and release from debt, and Saturdays (Shani Pradosham) are cherished for patience and karmic discipline.",
       ],
       quote: {
-        text: "The three Ghatikas of the evening, centered upon the setting of the sun, are known as Pradosha. Worship performed therein removes all sins accumulated through millions of births.",
-        source: "Skanda Purana, Brahma Khanda, Chapter 14",
+        text: "On the thirteenth tithi, the evening is called Pradosha. Mahadeva is to be worshipped then.",
+        source: "Skanda Purana, Brahma Khanda, Brahmottara Khanda, Chapter 6, Verse 5",
         context: "Classical Puranic definition of Trayodashi twilight worship",
       },
     },
@@ -104,9 +104,9 @@ export const pradosh2027Essay: JournalEssay = {
       reference: "21 verified Pradosh Vrat dates published for 2027 (read 28 November 2026).",
     },
     {
-      text: "Skanda Purana & Nirnaya Sindhu (Pradosha Kaal Definition)",
+      text: "Skanda Purana & Dharmasindhu (what Pradosha is)",
       reference:
-        "Skanda Purana, Brahma Khanda, Chapter 14; Kamalakara Bhatta, Nirnaya Sindhu, Pariccheda 2.",
+        "Skanda Purana, Brahma Khanda, Brahmottara Khanda, Chapter 6; Kashinatha Upadhyaya, Dharmasindhu, Pariccheda 1 (Trayodashi).",
     },
     {
       text: "Vratraj (Weekday Pradosha Classifications)",

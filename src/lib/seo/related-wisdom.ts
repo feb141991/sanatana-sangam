@@ -60,7 +60,7 @@ export function getRelatedWisdomForVrat(slug: string): RelatedWisdomPayload {
           category: 'journal',
           description: 'Exact astronomical rules for Harivasara, sunrise parana windows, and diaspora timezones.',
           url: '/journal/the-complete-ekadashi-parana-guide-shastric-rules-and-timing',
-          badge: 'Fasting Science',
+          badge: 'Fasting Guide',
         },
         {
           title: 'Today’s Panchang & Parana Windows',
@@ -317,9 +317,9 @@ export function getRelatedWisdomForVrat(slug: string): RelatedWisdomPayload {
           title: 'Dietary Purity & Ayurvedic Fasting',
           subtitle: 'Sattva & Langhana',
           category: 'journal',
-          description: 'How mindful intermittent fasting enhances mental clarity, sattvic awareness, and cellular renewal.',
+          description: 'The three kinds of food in the Bhagavad Gita, what Ayurveda means by Langhana, and the tiers of a vrata.',
           url: '/journal/dietary-purity-and-the-science-of-fasting-ayurvedic-autophagy',
-          badge: 'Fasting Science',
+          badge: 'Fasting Guide',
         },
         {
           title: 'Today’s Tithi & Rahu Kaal',

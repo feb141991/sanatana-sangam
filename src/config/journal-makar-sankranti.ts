@@ -1,6 +1,10 @@
 // ============================================================================
-// Journal Essay: Makar Sankranti & Uttarayana
-// An Astrometric and Shastric Exploration of Solar Ingress and Punya Kaal
+// Journal Essay: Makar Sankranti
+// Holy time, sesame and regional customs
+//
+// Written from a list of checked claims; approved by the founder on 2026-12-22.
+// The Dharmasindhu was read in an online transcription, not a printed edition,
+// and no pandit has checked the reading.
 // ============================================================================
 
 import type { JournalEssay } from "./journal";
@@ -10,106 +14,120 @@ export const makarSankrantiEssay: JournalEssay = {
   publishedAt: "2026-11-15T12:00:00.000Z",
   editorialReview: {
     reviewerName: "Shoonaya Editorial",
-    reviewedAt: "2026-11-15T12:00:00.000Z",
+    reviewedAt: "2026-12-22T12:00:00.000Z",
     sourcesVerified: true,
   },
   slug: "makar-sankranti-astronomy-punya-kaal-and-uttarayana",
-  title: "Makar Sankranti & Uttarayana: The Sacred Solar Physics of Punya Kaal vs. Civil Midnight",
-  subtitle: "Why the Sun's Ingress into Capricorn Governs Sacred Charity, the Precession of Equinoxes, and the Exact Windows of Mahapunya Kaal.",
+  title: "Makar Sankranti: A Day of Sesame",
+  subtitle: "When the holy time falls, what the Dharmasindhu asks, and how different places keep it.",
   tradition: "Sanatan Dharma",
   traditionColor: "text-[var(--brand-primary-strong)] border-[var(--brand-primary)]/30 bg-[var(--brand-primary-soft)]",
-  readTime: "11 min read",
+  readTime: "4 min read",
   author: "Shoonaya Editorial",
   authorRole: "Shoonaya editorial team",
   authorBio: "Written and edited by the Shoonaya team from the sources listed with this essay. It is not the work of a single named scholar.",
   publishedDate: "November 2026",
   emblem: "/relics/copper-lota.png",
-  excerpt: "Why is celebrating Makar Sankranti on an arbitrary civil date spiritually flawed? We explore the exact moment Surya crosses into Makara Rashi and the sacred physics of Punya Kaal.",
+  excerpt: "What the Dharmasindhu says about the holy time, the bath, sesame and giving at Makar Sankranti, and how people from Gujarat to Assam keep the day.",
   keyTakeaways: [
-    "The True Meaning of Sankranti: A Sankranti is the exact celestial instant when the center of the solar disc transits from one zodiacal sign (Rashi) to the next. In Makar Sankranti, the Sun enters sidereal Capricorn (Makara).",
-    "The Ayanamsha Divide: Many confuse the astronomical winter solstice (around December 21, the tropical Sayana Uttarayana) with the sidereal Nirayana Makar Sankranti (around January 14–15). The ~24° gap is the direct result of the precession of the equinoxes (Ayanamsha).",
-    "The Punya Kaal Windows: The Shastras divide the transit window into Punya Kaal (16 Ghatikas or ~6.4 hours) and Mahapunya Kaal (the initial 3 to 4 Ghatikas closest to the transit). Sacrificial charity (Daan) and sacred bathing (Snan) during this window yield boundless merit.",
-    "Ratri Sankranti Protocol: If the Sun enters Capricorn after local sunset or during the middle of the night, ancient authorities like Hemaadri and Nirnaya Sindhu mandate that the sacred Punya Kaal shifts entirely to the first half of the following morning.",
-    "Sesame (Til) & Solar Science: In classical Ayurveda and Jyotisha, offering black and white sesame seeds (Til) with jaggery (Gud) balances bodily Vata during the peak winter cold and invokes the blessings of Surya and his planetary son Shani (Saturn)."
+    "Makar Sankranti marks the Sun's move into Makara, the sign called Capricorn.",
+    "In the Dharmasindhu, a daytime entry makes the forty ghatikas after it holy, and a night entry makes the next day holy.",
+    "The Dharmasindhu, resting on a saying it quotes, makes a bath at the Sankranti a duty for every person.",
+    "The Dharmasindhu speaks of sesame in the bath, in giving, in the fire and as food.",
+    "The Sankranti is measured against the fixed stars, so it does not fall on the day of the astronomical Uttarayana.",
   ],
   sections: [
     {
-      heading: "The Solar Shift: Stepping Out of the Shadows",
+      heading: "The Sun enters Makara",
       paragraphs: [
-        "In the northern hemisphere, January represents the heart of winter—a period when daylight has been scarce, cold winds dominate, and human physiology naturally slows. Across the Indian subcontinent and its global diaspora, however, mid-January brings one of the most widely celebrated solar festivals: Makar Sankranti.",
-        "Celebrated under various regional names—Pongal in Tamil Nadu, Magh Bihu in Assam, Uttarayan in Gujarat, and Maghi in Punjab—the festival marks a turning of the cosmic wheel. The Sun, venerated as Pratyaksha Devata (the directly visible divine presence), begins its northward journey along the celestial horizon, heralding longer days, warming soil, and agricultural harvest.",
-        "Yet modern calendars often treat Makar Sankranti as a fixed civil holiday that falls on January 14th without examining the astronomical clock. In classical Jyotisha, a Sankranti is not a date on a wall calendar—it is an exact mathematical instant."
+        "Makar Sankranti marks the Sun's move into Makara, the sign called Capricorn.",
       ]
     },
     {
-      heading: "The Precession Riddle: Solstice vs. Sidereal Ingress",
+      heading: "When the holy time falls",
       paragraphs: [
-        "A common point of confusion among modern seekers and scientists is the distinction between the astronomical Winter Solstice and Makar Sankranti. Scientifically, the Sun begins its northward migration (Uttarayana) on the shortest day of the year, December 21st or 22nd.",
-        "Why, then, do traditional Hindu calendars celebrate Uttarayana in mid-January? The answer lies in the fundamental distinction between two astronomical coordinate systems: the Sayana (tropical) zodiac and the Nirayana (sidereal) zodiac.",
-        "The Earth undergoes a slow, continuous wobble on its rotational axis known as the precession of the equinoxes, completing one full cycle approximately every 25,772 years. Because of this wobble, the equinoxes shift backward against the fixed constellations at a rate of roughly 50.3 arcseconds per year. Over centuries, this creates a widening gap known as Ayanamsha (currently approximately 24.2 degrees under the standard Lahiri/Chitrapaksha ephemeris).",
-        "While Western tropical astrology locks its signs to the seasonal solstice, Vedic astrology anchors its signs to the real, physical star fields (Nakshatras). When the Sun transits into the physical constellation of Capricorn (Makara), it is Makar Sankranti. Several millennia ago, during the composition of early Vedic texts, the solstice and the sidereal ingress coincided; over centuries, precession has separated them by approximately 23 to 24 days."
+        "The Dharmasindhu sets the holy time by the moment the Sun enters Makara. If the Sun enters in daylight, the forty ghatikas that follow, about 16 hours, are holy. Within those, the ghatikas that come soonest after the entry are the holiest. If it enters at night, the holy time is the next day, and the first half of that day is better still. On that next day, the five ghatikas after sunrise, about 2 hours, are the best of all.",
+        "If only about a ghatika of daylight is left, the bath, the ancestral rite, the gifts and the meal are done just before the Sun enters, while it is still day.",
       ]
     },
     {
-      heading: "The Shastric Dynamics of Punya Kaal and Mahapunya Kaal",
+      heading: "What is done",
       paragraphs: [
-        "The exact second when the Sun's center crosses the 270° celestial longitude mark into Makara is the Sankranti Kshetra. But ordinary human beings cannot perform sacred ablutions or distribute food in a single fleeting second.",
-        "Therefore, ancient Dharmic lawgivers defined the Punya Kaal—an extended, energetically charged envelope of time surrounding the transit. In the Matsya Purana and Nirnaya Sindhu, the standard Punya Kaal for Makar Sankranti spans 16 Ghatikas (approximately 6 hours and 24 minutes) following the transit, while the most auspicious Mahapunya Kaal spans the initial 3 to 4 Ghatikas (roughly 1.5 to 2 hours) closest to the transit.",
-        "During this precise window, performing Snan (sacred immersion in a river or sanctified water infused with Ganga water and sesame), Tarpana (water offerings to the ancestors), and Daan (distributing warm clothing, sesame, jaggery, gold, or grains to the needy) carries transcendental spiritual potency."
-      ],
-      quote: {
-        text: "The merit accrued by sacred bathing and charitable gift-giving during the Punya Kaal of Makar Sankranti is unperishing; it removes the impurities of past lifetimes.",
-        source: "Matsya Purana, Chapter 205, Verse 12"
-      }
+        "The Dharmasindhu, resting on a saying it quotes, makes a bath at this time a duty for every person. It also requires shraddha, the rite for ancestors, of those entitled to perform it. The Dharmasindhu quotes a verse that what is offered at a Sankranti, the Sun gives back birth after birth.",
+      ]
     },
     {
-      heading: "The Nocturnal Transit Problem: When Sankranti Occurs at Night",
+      heading: "Sesame",
       paragraphs: [
-        "Because the Sun's ingress is governed purely by celestial motion, it frequently occurs in the late evening, at midnight, or before dawn. Since bathing and Vedic charity are strictly prohibited during nocturnal darkness, how is sacred time resolved?",
-        "Classical authorities such as Hemaadri (in the Chaturvarga Chintamani) and the Dharma Sindhu provide a clear, fail-closed rule: If the Sankranti occurs after local sunset, the entire Punya Kaal is pushed to the first half of the following civil day.",
-        "If the ingress occurs at 8:30 PM on January 14th, the spiritual festival of Makar Sankranti must be celebrated on January 15th, with the Punya Kaal active from sunrise through midday. Celebrating the festival on the 14th when the Sun has not yet entered Makara during daylight violates the Shastric canon."
-      ],
-      quote: {
-        text: "When the Sun enters Makara during the night, the sacred period of charity and ritual immersion belongs wholly to the following solar dawn.",
-        source: "Nirnaya Sindhu, Pariccheda 2 (Makar Sankranti Nirnaya)"
-      }
+        "Bathe with black sesame and rub sesame on the body, says the Dharmasindhu. It also says to give sesame, to offer it into the fire and to eat it. Water is offered with white sesame to the gods and with black sesame to the ancestors.",
+        "In Shiva's temple it calls for lamps of sesame oil and for worship with rice mixed with sesame. It praises bathing Shiva with ghee and giving cloth.",
+      ]
     },
     {
-      heading: "Automating Your Punya Kaal with Shoonaya",
+      heading: "What to hold back",
       paragraphs: [
-        "Because solar ingress occurs at one universal instant (UTC) but local civil sunrise varies across every continent, the valid Punya Kaal for Makar Sankranti differs whether you are celebrating in Varanasi, London, New York, or Sydney.",
-        "The Shoonaya Sacred Calendar performs these complex spherical conversions automatically. Our high-precision astronomical engine identifies the exact local moment of Makara transit, determines whether the nocturnal deferral rule applies to your city, and presents the exact start and end minutes of both Punya Kaal and Mahapunya Kaal.",
-        "Experience the warmth of the solar return with mathematically verified peace of mind."
+        "The fast it describes for this Sankranti is not for a householder with children. It records that auspicious undertakings are avoided on this day and the next.",
+      ]
+    },
+    {
+      heading: "Bhishma and the northward sun",
+      paragraphs: [
+        "In the Mahabharata, Yudhishthira goes back to Bhishma, who lies on a bed of arrows, at the time Bhishma had named for leaving the world. Bhishma tells him that \"the holy Surya has begun his northward course\". He adds that the month of Magha has come, in its bright fortnight. This part of the epic places the moment in Magha and does not name Makar Sankranti.",
+      ]
+    },
+    {
+      heading: "How different places keep it",
+      paragraphs: [
+        "In Maharashtra people share tilgul, sesame and jaggery sweets, saying \"Tilgul ghya ani god god bola\": have the sweet and speak sweetly. Women there gather for haldi-kumkum.",
+        "In Gujarat the day is Uttarayan, when kites fill the sky over most cities from before dawn until well after dark. Gujarat Tourism says no one knows exactly when the kite custom began.",
+        "Tamils keep Pongal over three days, Bhogi, Thai Pongal and Mattu Pongal, and some add a fourth, Kaanum Pongal. It is named for a dish of rice boiled with milk and jaggery, from a word meaning to boil over. On Mattu Pongal the cattle are bathed, their horns are painted and they are garlanded.",
+        "In Assam, Magh Bihu closes the harvest, and its eve, Uruka, is a night of feasting around a bonfire. Next morning people bathe, burn the Meji built of bamboo and wood, and pray to the fire.",
+        "In West Bengal, pilgrims at Sagar Island bathe where the Ganga meets the Bay of Bengal and pray at the Kapil Muni temple.",
+      ]
+    },
+    {
+      heading: "Why it is not the solstice",
+      paragraphs: [
+        "Makar Sankranti is measured against the fixed stars, while Uttarayana in the astronomical sense is measured from the equinox. So the two fall on different days: the Sankranti on 14 or 15 January, and the astronomical Uttarayana from 21 December.",
+        "Whichever custom is yours, settle the time of your bath before the day.",
       ]
     }
   ],
   practiceGuidance: {
-    title: "The 5-Step Classical Makar Sankranti Ritual",
+    title: "Keeping the day as the Dharmasindhu sets it out",
     steps: [
-      "Verify Your Exact Punya Kaal: Check the exact commencement and conclusion minutes of Punya Kaal for your city in the Shoonaya App.",
-      "Til-Snan (Sacred Sesame Bath): Add black sesame seeds (Til) and a few drops of holy river water to your morning bath, chanting 'Gange Cha Yamune Chaiva...' to purify the subtle energetic sheath.",
-      "Surya Arghya: Face the rising morning Sun and offer water infused with red kumkum, whole rice grains (akshat), and flowers through a clean copper vessel while reciting the sacred Gayatri or Surya Gayatri.",
-      "Ancestral Tarpan: Offer libations of water and black sesame facing south to honor and satiate the ancestral lineage (Pitrus).",
-      "Sattvic Daan & Feast: Distribute til-laddus (sesame and jaggery), warm blankets, or groceries to the needy, and partake of freshly prepared khichdi with family in gratitude for the earth's bounty."
+      "See whether the Sun enters Makara in daylight or at night, since the holy time follows from that.",
+      "Bathe in the holy time, with black sesame.",
+      "Offer water with white sesame to the gods and with black sesame to the ancestors.",
+      "Give sesame and cloth, and eat sesame.",
+      "If you keep a household with children, leave out the fast the Dharmasindhu describes.",
     ]
   },
   citations: [
     {
-      text: "Rules governing Makara transit, Punya Kaal duration, and nocturnal transit deferrals.",
-      reference: "Kamalakara Bhatta, Nirnaya Sindhu, Pariccheda 2; Hemaadri, Chaturvarga Chintamani (Kala Khanda)."
+      text: "When the holy time falls, the bath, shraddha, sesame, giving and the fast.",
+      reference: "Dharmasindhu, second pariccheda, Pausha month and Makara Sankranti (TransLiteral online transcription; not checked against a printed edition)"
     },
     {
-      text: "Spiritual benefits of sesame immersion and solar worship during Makara transit.",
-      reference: "Matsya Purana, Adhyaya 205; Kurma Purana, Purva Bhaga, Chapter 22."
+      text: "Bhishma's words about the northward sun and the month of Magha.",
+      reference: "Mahabharata, Anushasana Parva, Section CLXVII, tr. K. M. Ganguli (sacred-texts.com)"
     },
     {
-      text: "Nirayana vs. Sayana coordinate calculation, Ayanamsha calibration, and true solar longitude.",
-      reference: "Surya Siddhanta, Spashtadhikara; Lahiri Indian Ephemeris Tables."
+      text: "Tilgul and haldi-kumkum in Maharashtra, and the bathing fair at Sagar Island.",
+      reference: "Incredible India, the Makar Sankranti (Maharashtra) and Gangasagar Mela pages"
     },
     {
-      text: "Ayurvedic principles of sesame (Til) and jaggery (Guda) in balancing cold-season Vata dosha.",
-      reference: "Charaka Samhita, Sutra Sthana, Chapter 27 (Annapanavidhi Adhyaya)."
-    }
+      text: "Uttarayan and kite flying in Gujarat.",
+      reference: "Gujarat Tourism, International Kite Festival page"
+    },
+    {
+      text: "Magh Bihu in Assam.",
+      reference: "Assam State Portal, Fairs and Festivals page"
+    },
+    {
+      text: "Pongal, and how the Sankranti differs from the astronomical Uttarayana.",
+      reference: "Wikipedia, the articles Pongal (festival) and Makar Sankranti (CC BY-SA)"
+    },
   ],
   relatedSlugs: [
     "the-global-tithi-discrepancy-astronomy-and-timezones",

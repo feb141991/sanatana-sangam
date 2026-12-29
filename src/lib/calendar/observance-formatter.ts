@@ -255,16 +255,9 @@ function customAlternatives(row: any): ClientObservanceResult['alternatives'] {
     }));
 }
 
-/** The day the other tradition keeps, named beside this person's own. */
-function otherTraditionDays(rows: any[] = []): ClientObservanceResult['alternatives'] {
-  return rows.map(row => ({
-    variantKey: row.variant_key ?? null,
-    profile: { calendar: row.calendar_profile || 'legacy-ujjain', tradition: isVaishnavaReading(row) ? 'vaishnava' : 'smarta' },
-    civilDate: row.date ?? null,
-    sourceRefs: row.source_refs ?? [],
-    monthLabel: null,
-    note: null,
-  }));
+/** "Nirjala Ekadashi (Vaishnava)": added only to what is sent out, never to the stored definition. */
+function nameVaishnavaDay(item: ClientObservanceResult) {
+  if (!item.display_name.includes('(Vaishnava)')) item.display_name = `${item.display_name} (Vaishnava)`;
 }
 
 export function formatOccurrencesToResults(
@@ -310,7 +303,8 @@ export function formatOccurrencesToResults(
   // `requireCompleteBatch: false` -- see the parameter's note. Queue rows are
   // unresolved questions rather than materialised occurrences, so completeness
   // is not a property they can have.
-  const queueItems = resolveCalendarProfile(queueItemsRaw, calendarProfile, false);
+  // A Vaishnava day still under review is not shown to somebody who does not keep it.
+  const queueItems = ownReading(resolveCalendarProfile(queueItemsRaw, calendarProfile, false) as any[], context).rows;
   const results: ClientObservanceResult[] = [];
   // Instance year per emitted result. Held beside the results rather than on
   // them because ClientObservanceResult is the public API shape, and grouping is
@@ -404,7 +398,7 @@ export function formatOccurrencesToResults(
       corrected_lunar_masa_name: RULE_MONTH_FIELDS_BY_SLUG.get(def.slug)?.corrected_lunar_masa_name ?? null,
       corrected_month_system: RULE_MONTH_FIELDS_BY_SLUG.get(def.slug)?.corrected_month_system ?? null,
       lunar_tithi_index: RULE_MONTH_FIELDS_BY_SLUG.get(def.slug)?.lunar_tithi_index ?? null,
-      alternatives: [...customAlternatives(row), ...otherTraditionDays(own.otherDays.get(row))],
+      alternatives: customAlternatives(row),
       confidence: 'high',
       diagnostics: diagnosticsList,
       sourceRefs: (row.source_refs as any) || [],
@@ -588,10 +582,13 @@ export function formatOccurrencesToResults(
     groups.get(key)!.push(item);
   }
 
+  const otherReadings = new Set<ClientObservanceResult>();
   for (const [groupKey, list] of groups.entries()) {
     const slug = groupKey.slice(0, groupKey.lastIndexOf('@')).split('|')[0];
     if (list.length === 1) {
       list[0].isPrimary = true;
+      // The Vaishnava day is stored only where it differs, so it says so to the person who keeps it.
+      if (VAISHNAVA_DAY_SLUGS.has(slug) && list[0].variantKey === 'vaishnava_vidhava') nameVaishnavaDay(list[0]);
       continue;
     }
 
@@ -663,9 +660,13 @@ export function formatOccurrencesToResults(
           }
         }
 
-        for (let i = 0; i < list.length; i++) {
-          const item = list[i];
-          const otherVariants = list.filter((_, idx) => idx !== i);
+        // The other tradition's day is not sent at all, neither as a day nor as an alternative (own-reading.ts).
+        const isVaishnavaDay = (item: ClientObservanceResult) => isVaishnavaReading({ variant_key: variantOf(item) });
+        const sameReading = list.filter(item => isVaishnavaDay(item) === isVaishnavaDay(list[primaryIndex]));
+        for (const item of list) if (!sameReading.includes(item)) otherReadings.add(item);
+
+        for (const item of sameReading) {
+          const otherVariants = sameReading.filter(other => other !== item);
           item.alternatives = otherVariants.map(other => ({
             variantKey: other.variantKey ?? null,
             profile: other.profile,
@@ -748,7 +749,7 @@ export function formatOccurrencesToResults(
     }
   }
 
-  return results;
+  return results.filter(item => !otherReadings.has(item));
 }
 
 export type ObservanceDefinitionJoin = {

@@ -47,11 +47,11 @@ export const mahaShivratriEssay: JournalEssay = {
         "In modern society, 'midnight' is simply 12:00:00 AM on a digital clock. But the natural cosmos knows nothing of artificial political timezones.",
         "In classical Jyotisha, the night (Ratri) begins at the exact instant of sunset (Surya Astamaya) and concludes at sunrise (Surya Udaya). This nocturnal span is divided into 15 equal Muhurtas of approximately 48 minutes each. The eighth Muhurta—positioned precisely at the dead center of the night—is called Nishita Kaal.",
         "If sunset in a given city occurs at 6:10 PM and sunrise occurs at 6:30 AM, the total duration of the night is 12 hours and 20 minutes (740 minutes). The exact midpoint of the night occurs 370 minutes after sunset, at 12:20 AM. Nishita Kaal spans 24 minutes before and 24 minutes after this midpoint: from 11:56 PM to 12:44 AM.",
-        "Under the canonical rules of the Nirnaya Sindhu, the entire calendar decision for Maha Shivratri rests on which civil date contains this Nishita Kaal window under Chaturdashi tithi. If Chaturdashi prevails during Nishita Kaal on Tuesday night, but ends before midnight on Wednesday, Tuesday is unequivocally Maha Shivratri."
+        "The Dharmasindhu says that the day to keep is the one with Chaturdashi at Nishita. If Chaturdashi is present at Nishita on Tuesday night but ends before midnight on Wednesday, Maha Shivratri is Tuesday. If neither night has it, the later day is kept. If both nights have it, the Dharmasindhu reports two views and says that many authorities choose the later day."
       ],
       quote: {
-        text: "The fourteenth day of the dark half of Phalguna, when united with the midnight hour (Nishita), is celebrated as the auspicious Maha Shivratri, beloved of Hara.",
-        source: "Shiva Purana, Vidyeshvara Samhita, Chapter 9"
+        text: "This day shall be holier and greater for it. By the name Shivaratri, this tithi will be dear to me.",
+        source: "Shiva Purana, Vidyeshvara Samhita, Chapter 9, Verse 10"
       }
     },
     {
@@ -60,21 +60,22 @@ export const mahaShivratriEssay: JournalEssay = {
         "Why is astronomical midnight the sacred pivot of Shaiva metaphysics? The Shiva Purana recounts that in an age before physical creation, Brahma (the creative impulse) and Vishnu (the preservative impulse) became consumed by egoic contention, debating who held supreme supremacy over the universe.",
         "To dissolve their cosmic ignorance, Lord Shiva appeared between them at the exact midnight hour as an unmeasured, pillarless column of effulgent light (Anadi-Ananta Jyotirlinga). Neither Brahma flying upwards as a swan nor Vishnu delving downwards as a boar could fathom its beginning or end.",
         "When Shiva revealed his peaceful form from within the heart of this column, he declared that whoever worships the Linga during this midnight hour on Phalguna Chaturdashi shall be liberated from the recurring cycle of birth and death. Midnight represents the state of deep dissolution (Laya)—the suspension of worldly sensory distractions where the individual soul (Jiva) can merge effortlessly into the formless Absolute (Paramashiva)."
-      ]
+      ],
+      quote: {
+        text: "On the fourteenth of the dark half of Magha, at the dead of night, the first God appeared as the Shiva Linga, bright as ten million suns.",
+        source: "Ishana Samhita, quoted in the Shabdakalpadruma",
+        context: "Magha by the month that ends at new moon; the same day is Phalguna where months end at full moon. Shoonaya's translation from the Sanskrit"
+      }
     },
     {
       heading: "The Four-Pahar Nocturnal Sadhana: Sequential Abhisheka",
       paragraphs: [
-        "For the serious sadhaka, the night of Maha Shivratri is an unbroken four-stage meditation. The night is divided into four Prahars (quadrants of approximately three hours each), each marked by a specific sacred oblation to the Shiva Linga:",
+        "The night of Maha Shivratri is divided into four Prahars of about three hours each, with a puja in every one. In the Dharmasindhu each watch honours Shiva by a different name: Shiva, Shankara, Maheshvara and Rudra. Many families also use a different bath for the Linga in each watch:",
         "1. First Prahar (Twilight to Early Night): The Linga is bathed with fresh, raw cow's milk (Dugdha), accompanied by Vedic Rudram chants. Milk cools worldly agitation and invokes purity (Sattva).",
         "2. Second Prahar (Late Evening to Pre-Midnight): The Linga is bathed with curd/yogurt (Dadhi). Curd represents prosperity, grounding, and physical vitality.",
         "3. Third Prahar (Nishita Kaal / Midnight): The supreme quadrant. The Linga is bathed with clarified butter (Ghrita / Ghee). Ghee symbolizes intellect, spiritual illumination, and the burning away of karmic residue.",
         "4. Fourth Prahar (Post-Midnight to Dawn Twilight): The final quadrant leading into dawn. The Linga is bathed with pure honey (Madhu) and sugarcane juice, symbolizing the sweet nectar of spiritual liberation (Moksha) and divine bliss (Ananda)."
       ],
-      quote: {
-        text: "Milk in the first watch, yogurt in the second, ghee in the third, and honey in the fourth—thus let the devotee bathe the Linga through the four watches of the sacred night.",
-        source: "Linga Purana, Purva Bhaga, Chapter 85"
-      }
     },
     {
       heading: "Automating Your Nishita Kaal with Shoonaya",
@@ -98,11 +99,11 @@ export const mahaShivratriEssay: JournalEssay = {
   citations: [
     {
       text: "Lingodbhava appearance at midnight and the covenant of Phalguna Krishna Chaturdashi.",
-      reference: "Shiva Purana, Vidyeshvara Samhita, Chapters 9–11; Koti Rudra Samhita, Chapter 37."
+      reference: "Shiva Purana, Vidyeshvara Samhita, Chapter 9; Koti Rudra Samhita, Chapter 37."
     },
     {
       text: "Nishita Kaal mathematical definition and calendar selection rules based on nocturnal Chaturdashi vyapti.",
-      reference: "Kamalakara Bhatta, Nirnaya Sindhu, Pariccheda 2 (Maha Shivratri Nirnaya)."
+      reference: "Kashinatha Upadhyaya, Dharmasindhu, Pariccheda 2 (Shivaratri)."
     },
     {
       text: "The four nocturnal watches (Prahars) and the specific Panchamrita oblations prescribed for each.",

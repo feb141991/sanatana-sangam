@@ -15,7 +15,7 @@ export const amavasyaPurnimaEssay: JournalEssay = {
   },
   slug: "amavasya-vs-purnima-navigating-lunar-polarities-and-consciousness",
   title: "Amavasya vs. Purnima: Navigating Ancestral Silence vs. Luminous Expansion",
-  subtitle: "The Polar Energies of the Lunar Cycle, Why Tides Affect Human Consciousness, and the Shastric Mandates for New and Full Moon Days.",
+  subtitle: "The Two Poles of the Lunar Cycle, What Research Says About the Moon and the Mind, and the Observances of New and Full Moon Days.",
   tradition: "Sanatan Dharma",
   traditionColor: "text-[var(--brand-primary-strong)] border-[var(--brand-primary)]/30 bg-[var(--brand-primary-soft)]",
   readTime: "11 min read",
@@ -24,13 +24,13 @@ export const amavasyaPurnimaEssay: JournalEssay = {
   authorBio: "Written and edited by the Shoonaya team from the sources listed with this essay. It is not the work of a single named scholar.",
   publishedDate: "November 2026",
   emblem: "/relics/siddhashila-moon.png",
-  excerpt: "Why do emotions swing wildly on full and new moon days? We explore the lunar gravitational tidal pull on human neurochemistry, the ancestral gate of Amavasya, and the glory of Purnima.",
+  excerpt: "Do emotions really swing on full and new moon days? We look at what research has found, the ancestral gate of Amavasya, and the glory of Purnima.",
   keyTakeaways: [
-    "Chandrama Manaso Jatah: In the Rigveda's Purusha Sukta, the Moon is declared to be born from the cosmic mind. In Vedic psychology and astrology, Chandra rules Manas (the emotional, instinctual mind), sensory perception, and bodily water/lymphatic fluid balance.",
+    "Chandrama Manaso Jatah: In the Rigveda's Purusha Sukta, the Moon is declared to be born from the cosmic mind. In Jyotisha, the Moon (Chandra) rules Manas, the feeling mind.",
     "Spring Tides: On both Amavasya (Sun-Moon conjunction at 0°) and Purnima (Sun-Moon opposition at 180°), gravitational forces align to produce maximum ocean tides (Spring Tides) -- a real, well-understood astronomical fact. What is not established: that this tiny gravitational difference has any measurable effect on human neurotransmitters or blood volume. The oldest and largest body of research on a 'lunar effect' on human behavior and mood found essentially no reliable correlation (see citations).",
     "Amavasya (The Inward Void): The complete absence of reflected sunlight draws the vital breath downward (Apana Vayu). It is the sacred domain of the ancestors (Pitruloka); celebratory social events are paused, while ancestral Tarpan and deep internal meditation flourish.",
-    "Purnima (The Luminous Expansion): The full reflection of solar light draws the vital prana upward (Prana Vayu), expanding latent emotional states. It is the premier day for Sri Satyanarayan Puja, sacred river bathing, devotional chanting, and cognitive clarity.",
-    "The Fasting Protective Shield: In classical Ayurveda (Charaka Samhita), fasting or maintaining a light fruit diet on both Amavasya and Purnima prevents digestive toxification (Ama) and stabilizes emotional volatility during peak lunar gravity."
+    "Purnima (The Luminous Expansion): The full reflection of solar light draws the vital prana upward (Prana Vayu), expanding latent emotional states. It is the premier day for Sri Satyanarayan Puja, sacred river bathing, and devotional chanting.",
+    "Fasting on Both Days: Many households keep a fast or a light fruit diet on Amavasya and Purnima. It is kept as an act of devotion, not as a protection against the Moon's gravity."
   ],
   sections: [
     {
@@ -42,16 +42,16 @@ export const amavasyaPurnimaEssay: JournalEssay = {
       ]
     },
     {
-      heading: "The Gravitational Physics: Spring Tides and Neurochemistry",
+      heading: "The Astronomy: Spring Tides, and What They Do Not Show",
       paragraphs: [
-        "To understand why human consciousness fluctuates across the lunar fortnight, one must look at astrophysics and fluid mechanics.",
+        "The tides are the Moon's clearest mark on the Earth, so they are a good place to begin.",
         "The Earth's oceans experience two distinct tidal regimes:",
         "1. Neap Tides (during the first and third quarter moons): When the Sun and Moon stand at 90-degree angles to each other relative to Earth, their gravitational fields partially cancel each other out, producing modest, gentle tides.\n2. Spring Tides (during Amavasya and Purnima): When the Earth, Moon, and Sun align along a single straight line (Syzygy), their gravitational forces combine. The ocean waters bulge dramatically, producing maximum high tides and minimum low tides.",
         "The human body is mostly water, and the tidal metaphor is poetic rather than physical -- the Moon's pull on a body of water our size is vanishingly small next to the Earth-scale mass that moves oceans. The traditional teaching is better understood psychologically than gravitationally: Syzygy is a time when whatever emotional baseline is already present is held to come into sharper relief -- anger toward rage, anxiety toward panic, but also love toward devotion, and quiet toward stillness."
       ],
       quote: {
-        text: "The Moon is the lord of all waters, the sovereign ruler of medicinal herbs, and the indwelling presider over human thought and emotional flow.",
-        source: "Vishnu Purana, Book 1, Chapter 22"
+        text: "Brahma gave Soma, the Moon, kingship over the stars and planets, the brahmins and the plants, and over sacrifices and austerities.",
+        source: "Vishnu Purana, Book 1, Chapter 22, Verse 2"
       }
     },
     {
@@ -68,7 +68,7 @@ export const amavasyaPurnimaEssay: JournalEssay = {
         "Two weeks after the void of Amavasya, the Moon reaches exact opposition with the Sun (180° angular elongation), reflecting 100% of solar light onto the nocturnal Earth: this is Purnima.",
         "Energetically, the universe exhales: the subtle prana rises upward toward the crown of the head (Udana and Prana Vayu). The mind is fully illuminated, expansive, and expressive.",
         "Purnima is the supreme celebration of divine fullness (Purnatva). Across India, it is observed with the Sri Satyanarayan Vrat Katha—the worship of Lord Vishnu as the embodiment of absolute Truth (Satya). It is an auspicious day for taking sacred vows, bathing in sacred rivers, and engaging in nocturnal japa under the silver moonlight.",
-        "However, because the full moon expands all latent emotional energy, ancient Ayurvedic physicians (such as Acharya Charaka) cautioned that an undisciplined, over-fed person on Purnima easily becomes manic, agitated, and sleepless (the linguistic origin of the word 'lunatic'). Fasting or consuming only light milk and fruits on Purnima cools excess somatic heat and directs the expansive lunar prana into spiritual awakening."
+        "Many people keep a light fast of milk and fruit on Purnima, so that the evening is free for worship. The old idea that the full moon drives people mad survives in the word 'lunatic', but research has not borne it out (see citations)."
       ],
       quote: {
         text: "Om Purnamadah Purnamidam Purnat Purnamudachyate, Purnasya Purnamadaya Purnamevavashishyate — That is Whole; this is Whole; from Wholeness, Wholeness emerges; taking Wholeness from Wholeness, Wholeness alone remains.",
@@ -90,8 +90,8 @@ export const amavasyaPurnimaEssay: JournalEssay = {
       "Track the Exact Tithi Peak: Check the exact start and conclusion times of Amavasya and Purnima for your city in the Shoonaya App.",
       "The Amavasya Protocol (Inward Grounding): Abstain from heavy social gatherings; offer water, milk, and black sesame facing South for your ancestors; and meditate on Lord Shiva or Goddess Kali in the quiet darkness.",
       "The Purnima Protocol (Luminous Devotion): Take a morning snan, maintain a light fruit/milk fast, gather family in the evening to read or listen to the Sri Satyanarayan Vrat Katha, and light pure ghee lamps.",
-      "Moon Gazing (Trataka on Purnima): Spend ten to fifteen minutes sitting quietly under the direct rays of the full moon, gazing gently at the lunar disc to cool irritated eyes, soothe the nervous system, and cultivate mental tranquility.",
-      "Dietary Balance (Langhana): On both days, avoid heavy, oily, spicy, or processed foods to prevent digestive inflammation and maintain emotional equilibrium during peak gravitational tides."
+      "Moon Gazing (Trataka on Purnima): Spend ten to fifteen minutes sitting quietly under the direct rays of the full moon, gazing gently at the lunar disc and letting the mind settle.",
+      "A Light Diet: On both days, keep food simple and light. If you are ill, pregnant or frail, do not fast without asking your doctor."
     ]
   },
   citations: [
@@ -113,7 +113,7 @@ export const amavasyaPurnimaEssay: JournalEssay = {
     },
     {
       text: "A smaller, contested finding of a lunar-phase effect specifically on sleep EEG and melatonin in a controlled lab setting; a later replication attempt (also in Current Biology) did not reproduce it.",
-      reference: "Cajochen C, et al. Evidence that the lunar cycle influences human sleep. Current Biology. 2013;23(15):1485-1488."
+      reference: "Cajochen C, et al. Evidence that the lunar cycle influences human sleep. Current Biology. 2013;23(15):1485-1488. Contrary finding: Cordi M, et al. Lunar cycle effects on sleep and the file drawer problem. Current Biology. 2014;24(12):R549-R550."
     }
   ],
   relatedSlugs: [

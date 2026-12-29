@@ -48,7 +48,7 @@ export const hanuman12NamesEssay: JournalEssay = {
         "Rather than limiting his presence to a single map coordinate, traditional devotion echoes the boon connected to Lord Rama's promise: wherever the story of Rama (Rama-katha) is told with humility and love, Hanuman is revered as invisibly listening in service, guarding seekers with quiet strength and devotion.",
       ],
       quote: {
-        text: "हनुमानञ्जनासूनु वायुपुत्रो महाबलः । रामेष्टः फाल्गुनसखः पिङ्गाक्षोऽमितविक्रमः ॥",
+        text: "हनुमानञ्जनासूनुर्वायुपुत्रो महाबलः । रामेष्टः फाल्गुनसखः पिङ्गाक्षोऽमितविक्रमः ॥",
         source: "Hanuman Dwadasa Nama Stotram, Verse 1 (Ananda Ramayana Tradition)",
         context:
           "Hanuman, son of Anjana, son of Vayu, of great strength, beloved of Rama, friend of Arjuna, golden-eyed, of immeasurable valor.",

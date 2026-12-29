@@ -38,7 +38,7 @@ import type { LocalizedEditorialField } from './observance-series-contract.gener
 export interface FestivalMantraContent {
   sanskrit: string;
   transliteration: string;
-  translation: LocalizedEditorialField<{ en: string; hi?: string; pa?: string }>;
+  translation: LocalizedEditorialField<{ en: string; hi?: string; pa?: string }> & { replacesStory?: boolean };
 }
 
 export interface FestivalContent {
@@ -46,8 +46,9 @@ export interface FestivalContent {
   emoji: string;
   tradition: string;
   name: LocalizedEditorialField<{ en: string; hi?: string; pa?: string }>;
-  tagline: LocalizedEditorialField<{ en: string; hi?: string; pa?: string }>;
-  significance: LocalizedEditorialField<{ en: string; hi?: string; pa?: string }>;
+  tagline: LocalizedEditorialField<{ en: string; hi?: string; pa?: string }> & { replacesStory?: boolean };
+  /** replacesStory: this approved text is the page's text, so a published story's copy is not used. */
+  significance: LocalizedEditorialField<{ en: string; hi?: string; pa?: string }> & { replacesStory?: boolean };
   rituals: LocalizedEditorialField<{ en: string[]; hi?: string[]; pa?: string[] }>;
   dos?: LocalizedEditorialField<{ en: string[]; hi?: string[]; pa?: string[] }>;
   donts?: LocalizedEditorialField<{ en: string[]; hi?: string[]; pa?: string[] }>;

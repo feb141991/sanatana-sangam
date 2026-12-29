@@ -26,7 +26,7 @@ export const janmashtamiEssay: JournalEssay = {
   emblem: "/relics/krishna-flute.png",
   excerpt: "Why is Krishna Janmashtami celebrated on two different days almost every single year? We break down the mathematical divergence between Smarta midnight Ashtami and Vaishnava Rohini rules.",
   keyTakeaways: [
-    "The Dual Calendar Reality: Janmashtami regularly spans two consecutive civil days because the Smarta tradition (governed by general Vedic Smriti) and the Vaishnava tradition (governed by Sampradaya Agamas like Hari Bhakti Vilasa) apply fundamentally different astronomical criteria.",
+    "The Dual Calendar Reality: Janmashtami often falls on two days in a row, because two traditions use different rules. Smartas follow digests such as the Dharmasindhu. Vaishnavas follow the manuals of their own sampradaya.",
     "The Smarta Rule (Nishita Vyapini): Smartas celebrate on the night when the 8th lunar day (Krishna Ashtami) is active at the midnight hour (Nishita Kaal), regardless of whether Saptami tithi was present at that morning's sunrise.",
     "The Vaishnava Injunction (Saptami-Viddha Avoidance): Vaishnavas strictly reject any Ashtami that is contaminated (Viddha) by touching Saptami at sunrise or during pre-dawn Arunodaya. They defer the observance to the following day when Ashtami is pure (Shuddha) or aligned with Rohini Nakshatra.",
     "The Sacred Jayanti Yoga: When the eighth tithi, the asterism of Rohini, the midnight hour, and a Monday or Wednesday coincide, it forms the supreme cosmic configuration known as Jayanti Yoga, celebrated across all traditions simultaneously.",
@@ -44,26 +44,23 @@ export const janmashtamiEssay: JournalEssay = {
     {
       heading: "The Smarta Rule: Nishita Kaal and Midnight Ashtami",
       paragraphs: [
-        "For the Smarta tradition (which follows the general Vedic Smritis compiled by authorities like Kamalakara Bhatta in the Nirnaya Sindhu), the primary criterion for Janmashtami is temporal coincidence with the historical hour of the Lord's descent.",
+        "For the Smarta tradition, the main question is whether Ashtami is present at the hour of the Lord’s birth. The Dharmasindhu, a digest of ritual rules, works through each case.",
         "The Srimad Bhagavatam records that Sri Krishna took birth in the pitch darkness of the midnight hour inside the prison of Kamsa in Mathura, while the 8th tithi of the dark fortnight reigned and storm clouds thundered.",
-        "Therefore, the Smarta rule prioritizes Nishita Kaal (the 8th Muhurta of the night, centered around astronomical midnight). If Krishna Ashtami tithi is active during Nishita Kaal on Wednesday night, Smartas must observe Janmashtami on Wednesday, even if the tithi was not present when the sun rose on Wednesday morning."
+        "So the Smarta rule looks at Nishita Kaal, the eighth muhurta of the night, around midnight. If Ashtami is present at Nishita only on Wednesday night, Janmashtami is Wednesday, even if the tithi was not there at Wednesday’s sunrise. If it is present on both nights, or on neither, the Dharmasindhu gives the later day. Rohini Nakshatra can change the answer in some cases."
       ],
       quote: {
-        text: "When the eighth day of the dark half of Bhadrapada is joined with the midnight hour, let the householder observe the sacred birth of Krishna, even if the constellation of Rohini is absent.",
-        source: "Nirnaya Sindhu, Pariccheda 2 (Janmashtami Nirnaya)"
-      }
+        text: "At midnight, when darkness had risen and Janardana was being born, Vishnu, who dwells in every heart, appeared from the divine Devaki like the full moon in the east.",
+        source: "Bhagavata Purana, Canto 10, Chapter 3, Verse 8",
+        context: "Shoonaya's translation from the Sanskrit"
+      },
     },
     {
       heading: "The Vaishnava Mandate: Shuddha Tithi and Rohini Nakshatra",
       paragraphs: [
-        "In the Vaishnava sampradayas—including Gaudiya, Sri Vaishnava, Madhva, and Nimbarka lineages—the rules are governed by the Hari Bhakti Vilasa and Brahma Vaivarta Purana, which apply a far stricter standard of ritual purity.",
-        "Vaishnava jurisprudence strictly forbids observing any festival on a day that is 'Viddha' (pierced or contaminated). If Saptami (the 7th tithi) touches the eastern horizon at sunrise (or within the 96-minute Arunodaya period before sunrise), that entire day is considered Saptami-Viddha Ashtami. Eating grains or celebrating the supreme Lord's descent on a day tainted by Saptami is considered by Sanatana Goswami to be a spiritual offense.",
-        "Furthermore, Vaishnavas place enormous emphasis on Rohini Nakshatra (the Aldebaran star field), the maternal birth star of Krishna. If Ashtami is tainted by Saptami on Day 1, Vaishnavas universally defer the celebration to Day 2 (often termed Sri Krishna Jayanti), celebrating on the day that is pure (Shuddha) and united with Rohini Nakshatra, even if the calendar day is technically Navami."
+        "The Vaishnava traditions, among them the Gaudiya, Sri Vaishnava, Madhva and Nimbarka, follow a stricter rule. The manual most often named for it is the Hari Bhakti Vilasa. We have not yet read its chapter on Janmashtami, so what follows is the rule as these communities keep it.",
+        "In this rule the fast is not kept on a day that is 'Viddha', or pierced by the tithi before. If Saptami (the 7th tithi) is still present at sunrise, or in the 96 minutes of Arunodaya before it, the whole day counts as Saptami-Viddha Ashtami. The fast then moves to the next day.",
+        "Vaishnavas also give great weight to Rohini Nakshatra (the stars around Aldebaran), Krishna's birth star. If Ashtami is tainted by Saptami on Day 1, Vaishnavas move the celebration to Day 2, often called Sri Krishna Jayanti. They choose the day that is pure (Shuddha) and has Rohini, even if most of that day is Navami."
       ],
-      quote: {
-        text: "Even if joined with midnight, an Ashtami touched by Saptami must be rejected as one would reject venom; let the pure devotee observe the holy advent on the following day when the tithi is unmixed.",
-        source: "Hari Bhakti Vilasa, Vilasa 15, Verses 28–30"
-      }
     },
     {
       heading: "The Cosmic Miracle: The Rare Jayanti Yoga",
@@ -71,7 +68,7 @@ export const janmashtamiEssay: JournalEssay = {
         "In certain years, the celestial clock achieves an exquisite, rare alignment where the debates between Smartas and Vaishnavas vanish completely. This configuration is known in the Puranas as Jayanti Yoga.",
         "Jayanti Yoga occurs when four celestial factors align simultaneously:",
         "1. Krishna Paksha Ashtami tithi is actively reigning.\n2. Rohini Nakshatra is concurrently active.\n3. The alignment intersects the exact midnight hour (Nishita Kaal).\n4. The day falls on a Monday or a Wednesday (the traditional day of Krishna's birth).",
-        "The Bhavishya Purana declares that fasting and worshiping during a true Jayanti Yoga absolves the sins of three hundred past lifetimes, liberating the soul from maternal rebirth and granting unbroken residence in the transcendental realm of Goloka Vrindavan."
+        "The Agni Purana (183.2) says that one who fasts on this Ashtami, joined with Rohini at midnight, is freed from the sins of seven births."
       ]
     },
     {
@@ -97,11 +94,11 @@ export const janmashtamiEssay: JournalEssay = {
   citations: [
     {
       text: "The Smarta calculation rules for Nishita Vyapini Ashtami and midnight birth worship.",
-      reference: "Kamalakara Bhatta, Nirnaya Sindhu, Pariccheda 2 (Bhadrapada Krishna Ashtami Nirnaya)."
+      reference: "Kashinatha Upadhyaya, Dharmasindhu, Pariccheda 2 (Janmashtami)."
     },
     {
       text: "The Vaishnava injunction against Saptami-Viddha Ashtami and the prioritization of Rohini Nakshatra.",
-      reference: "Sanatana Goswami, Hari Bhakti Vilasa, Vilasa 15 (Janmashtami Prakarana)."
+      reference: "Practice of the Vaishnava sampradayas. The Hari Bhakti Vilasa is the manual usually named; its Janmashtami chapter has not yet been read for this essay."
     },
     {
       text: "The scriptural narrative of Sri Krishna's divine advent in the prison house of Mathura.",

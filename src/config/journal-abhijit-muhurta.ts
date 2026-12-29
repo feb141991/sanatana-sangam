@@ -33,7 +33,7 @@ export const abhijitMuhurtaEssay: JournalEssay = {
   keyTakeaways: [
     "Abhijit is the 8th of 15 equal diurnal Muhurtas between local sunrise and sunset (approximately 24 minutes before and after local solar noon).",
     "Local solar noon shifts by longitude, timezone offset, and season, so Abhijit Muhurta rarely equals a fixed 11:36 AM–12:24 PM wall-clock window.",
-    "Per Muhurta Chintamani, Abhijit Muhurta is celebrated for neutralizing minor timing flaws—except on Wednesdays (Budhavara / Saumya-vara), when traditional authorities omit it for new auspicious starts.",
+    "By tradition, Abhijit Muhurta makes up for small faults in timing. The Muhurta Chintamani says to avoid it on Wednesdays.",
   ],
   sections: [
     {
@@ -48,9 +48,9 @@ export const abhijitMuhurtaEssay: JournalEssay = {
         "Because standard timezones group wide regions onto one political clock and Earth's orbital tilt shifts seasonal daylight, true solar noon moves every day. In Mumbai, Bengaluru, or London, solar noon can fall twenty to forty minutes away from 12:00 PM, so Abhijit must be anchored to your local horizon.",
       ],
       quote: {
-        text: "निशीथवद् दिने ज्ञेयः सर्वदोषहरो महान्। अभिजित्संज्ञको योगः सौम्ये वारे विवर्जितः॥",
-        source: "Muhurta Chintamani, Shubhashubha Prakarana",
-        context: "Abhijit during the day resembles Nishitha at night in overcoming timing defects, yet is avoided on Wednesday (Saumya-vara).",
+        text: "रवावर्यमा ब्रह्मरक्षश्च सोमे कुजे वह्निपित्र्ये बुधे चाभिजित्स्यात् । गुरौ तोयरक्षो भृगौ ब्रह्मपित्र्ये शनावीशसार्पौ मुहूर्ता निषिद्धाः ॥",
+        source: "Muhurta Chintamani, Vivaha Prakarana, Verse 54",
+        context: "The Muhurtas to be avoided on each weekday. On Wednesday it is Abhijit.",
       },
     },
     {
@@ -84,16 +84,12 @@ export const abhijitMuhurtaEssay: JournalEssay = {
   },
   citations: [
     {
-      text: "Muhurta Chintamani: Definition of Abhijit Yoga and the Wednesday (Saumya-vara) Exemption",
-      reference: "Daivajna Rama (Rama Daivajna), Muhurta Chintamani, Shubhashubha Prakarana.",
+      text: "Muhurta Chintamani: Abhijit among the Muhurtas avoided on Wednesday",
+      reference: "Daivajna Rama (Rama Daivajna), Muhurta Chintamani, Vivaha Prakarana, Verse 54.",
     },
     {
       text: "Division of Dinamaana (Daytime) into Fifteen Muhurtas",
       reference: "Surya Siddhanta & Siddhanta Shiromani (Bhaskaracharya II), Kala-mana sections.",
-    },
-    {
-      text: "Dharmasindhu & Nirnaya Sindhu: Daily Muhurta and Sandhya Observance Rules",
-      reference: "Kashinatha Upadhyaya, Dharmasindhu; Kamalakara Bhatta, Nirnaya Sindhu.",
     },
   ],
   relatedSlugs: [

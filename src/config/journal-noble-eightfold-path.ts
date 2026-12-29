@@ -62,8 +62,9 @@ export const nobleEightfoldPathEssay: JournalEssay = {
         ],
       },
       quote: {
-        text: "Right Speech, Right Action, and Right Livelihood are included in the aggregate of virtue; Right Effort, Right Mindfulness, and Right Concentration in the aggregate of concentration; Right View and Right Intention in the aggregate of wisdom.",
+        text: "Right speech, right action, and right livelihood: these things are included in the spectrum of ethics. Right effort, right mindfulness, and right immersion: these things are included in the spectrum of immersion. Right view and right purpose: these things are included in the spectrum of wisdom.",
         source: "Majjhima Nikaya 44 (Culavedalla Sutta, Ven. Dhammadinna)",
+        context: "Translated by Bhikkhu Sujato, SuttaCentral",
       },
     },
     {

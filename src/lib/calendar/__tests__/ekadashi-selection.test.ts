@@ -94,7 +94,7 @@ describe('Prompt 4 End-to-End: Yogini Ekadashi Variant Selection & Governance', 
     expect(dbErrContext.ekadashiMethod).toBe('unknown');
   });
 
-  it('9. Both alternatives remain visible and exactly one isPrimary when supported', () => {
+  it('9. Only the chosen reading is sent when a row carries it in spiritual_tradition', () => {
     const rawOccurrences = [
       {
         date: '2026-09-04',
@@ -136,11 +136,8 @@ describe('Prompt 4 End-to-End: Yogini Ekadashi Variant Selection & Governance', 
       smartaContext
     );
 
-    const primaryItems = results.filter((r: ClientObservanceResult) => r.isPrimary);
-    expect(primaryItems).toHaveLength(1);
-    expect(primaryItems[0].profile.tradition).toBe('smarta');
-
-    expect(results[0].alternatives.length + results[1].alternatives.length).toBeGreaterThan(0);
+    expect(results.map((r: ClientObservanceResult) => [r.civilDate, r.profile.tradition, r.isPrimary, r.alternatives]))
+      .toEqual([['2026-09-04', 'smarta', true, []]]);
   });
 
   it('10. Disputed 2026 Yogini variants do not leak into 2026 materialized output', () => {
@@ -209,9 +206,8 @@ describe('Prompt 4 End-to-End: Yogini Ekadashi Variant Selection & Governance', 
     expect(primary).toBeDefined();
     expect(primary!.variantKey).toBe('smarta');
     expect(primary!.civilDate).toBe('2026-09-04');
-    expect(primary!.alternatives).toHaveLength(1);
-    expect(primary!.alternatives[0].variantKey).toBe('vaishnava');
-    expect(primary!.alternatives[0].civilDate).toBe('2026-09-05');
+    expect(results).toHaveLength(1);
+    expect(primary!.alternatives).toEqual([]);
   });
 
   it('13b. Real Yogini-shaped rows (variant_key, null spiritual_tradition) never reach selection -- withheld end-to-end', () => {
@@ -322,7 +318,7 @@ describe('Prompt 4 End-to-End: Yogini Ekadashi Variant Selection & Governance', 
     expect(items2027).toHaveLength(0);
   });
 
-  it('17. Read-time selection on unresolved queue items preserves status=under_review and null civilDate', () => {
+  it('17. Read-time selection on unresolved queue items keeps it unresolved, with a null civilDate', () => {
     const queueRows = [
       {
         id: 'q1',
@@ -372,20 +368,17 @@ describe('Prompt 4 End-to-End: Yogini Ekadashi Variant Selection & Governance', 
     );
 
     const yoginiResults = formatted.filter(r => r.festivalId === 'yogini-ekadashi');
-    expect(yoginiResults.length).toBeGreaterThan(0);
+    expect(yoginiResults).toHaveLength(1);
 
     const primary = yoginiResults.find(r => r.isPrimary);
     expect(primary).toBeDefined();
     expect(primary!.variantKey).toBe('smarta');
-    expect(primary!.status).toBe('under_review');
+    expect(primary!.status).toBe('unresolved');
     expect(primary!.civilDate).toBeNull();
     expect(primary!.date).toBe('');
 
-    // Check alternative candidate date disclosure
-    expect(primary!.alternatives).toHaveLength(1);
-    expect(primary!.alternatives[0].variantKey).toBe('vaishnava_vidhava');
-    expect(primary!.alternatives[0].civilDate).toBe('2026-07-11');
-    expect(primary!.alternatives[0].note).toBe('Under Review');
+    // The other tradition's candidate is not sent.
+    expect(primary!.alternatives).toEqual([]);
   });
 
   it('18. Asymmetric synthetic rule withholding test in withheld.ts', () => {

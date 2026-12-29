@@ -5974,16 +5974,16 @@
   },
   {
     "slug": "mokshada-ekadashi",
+    "citation": "Dharmasindhu, Ekadashi decision for householders (Smarta). Proposed reading, not checked by a pandit.",
     "display_name": "Mokshada Ekadashi",
     "emoji": "🌿",
     "description": "Margashirsha bright fortnight Ekadashi.",
     "kind": "vrat",
     "tradition": "hindu",
-    "verification_type": "lunar_tithi",
     "rule_family": "lunar_tithi",
+    "verification_type": "lunar_tithi",
     "corrected_lunar_masa_name": "Margashirsha",
     "corrected_month_system": "amanta",
-    "lunar_tithi_index": 11,
     "adhika_policy": "nija",
     "book_rule": {
       "id": "ekadashi_smarta",
@@ -5992,9 +5992,58 @@
         11
       ]
     },
+    "corrected_vrddhi_day": "second_sunrise",
+    "corrected_arunodaya_viddha": "next_day",
+    "lunar_tithi_index": 11,
+    "route_kind": "festival",
+    "route_slug": "mokshada-ekadashi",
+    "corrected_allow_skipped_tithi": true,
     "occurrence_policy": "per_lunar_cycle",
-    "launch_status": "deferred",
-    "citation": "https://www.iskconbangalore.org/blog/the-glories-of-mokshada-ekadashi/"
+    "launch_status": "included",
+    "ratification_note": "Switched on 2026-12-22 on the founder's instruction to sort unpublished items by the books. The observance is in the Narada Purana 1.120 and the Padma Purana, Uttara Khanda ch. 40 (docs/content-reviews/source-check-2026-12-16.md); the day follows the same Dharmasindhu Ekadashi rule as the other named Ekadashis. Not pandit reviewed and not council ratified.",
+    "window_source": {
+      "tier": 2,
+      "source_name": "Dharmasindhu",
+      "location_in_source": "Ekadashi decision for householders",
+      "read_by_human": false,
+      "status": "proposed"
+    }
+  },
+  {
+    "slug": "mokshada-ekadashi",
+    "citation": "Hari Bhakti Vilasa, Ekadashi rule for Vaishnavas (Dashami before dawn). Proposed reading, not checked by a pandit.",
+    "variant_key": "vaishnava_vidhava",
+    "display_name": "Mokshada Ekadashi (Vaishnava)",
+    "emoji": "🌿",
+    "description": "Margashirsha bright fortnight Ekadashi.",
+    "kind": "vrat",
+    "tradition": "hindu",
+    "rule_family": "lunar_tithi",
+    "verification_type": "lunar_tithi",
+    "corrected_lunar_masa_name": "Margashirsha",
+    "corrected_month_system": "amanta",
+    "adhika_policy": "nija",
+    "book_rule": {
+      "id": "ekadashi_vaishnava_distinct",
+      "month": "Margashirsha",
+      "tithis": [
+        11
+      ]
+    },
+    "lunar_tithi_index": 11,
+    "route_kind": "festival",
+    "route_slug": "mokshada-ekadashi",
+    "corrected_allow_skipped_tithi": true,
+    "occurrence_policy": "per_lunar_cycle",
+    "launch_status": "included",
+    "ratification_note": "Hari Bhakti Vilasa day, listed only where it differs from the Smarta day (founder instruction 2026-12-15: follow the books). Not pandit reviewed.",
+    "window_source": {
+      "tier": 2,
+      "source_name": "Hari Bhakti Vilasa",
+      "location_in_source": "Ekadashi rule for Vaishnavas",
+      "read_by_human": false,
+      "status": "proposed"
+    }
   },
   {
     "slug": "vaikunta-ekadashi-dhanurmasa",

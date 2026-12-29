@@ -673,6 +673,35 @@ Rules:
   Jain and Buddhist story credits, the two Dasam Granth page numbers, the Rehat Maryada citation and the Sri Gur Sobha
   couplet were not.
 
+- A book named inside card text is a credit too. A card that names a Purana credits that Purana on the same field, and
+  the chapter is read before either is written. Origin: 2026-12-28, fourteen Ekadashi cards credited Padma Purana chapters
+  while their stories named another Purana, which none of those chapters names, and reading the chapters found story
+  details they contradict. A Purana read only as another book quotes it is credited as "quoting the ... Purana" in the
+  locator (Jagannath Rath Yatra). Guard: `card-purana-credits.test.ts`; record:
+  `docs/content-reviews/card-approval-2026-12-28.md`.
+- The story file the AI answers from (`python/ai_pipeline/corpus/manifests/katha_chapter_2.json`) follows the same rule:
+  an Ekadashi story names and cites only what its card credits, and rebuilding `katha_index_dense.json`
+  (`npx tsx scripts/build-dense-embeddings.mts katha`, a local model, no key) goes with a new
+  `GROUNDING_CORPUS_VERSION`. Origin: 2026-12-29, six stories there named other books and told events the chapter does
+  not have. Guard: `ai-katha-card-sources.test.ts`. Still open: `src/lib/katha-library.ts`, which the file was first
+  ingested from and which people read on the story pages, holds the earlier stories; do not re-ingest from it.
+
+## A Published Story Never Gets Around the Card (2026-12-28)
+
+- A published story is a second copy of a festival's text. Any route that sends story text to a person passes it through
+  `gatePublishedStory` (`src/lib/observance-story-gate.ts`) with the observance's card: a story that repeats a withheld
+  tagline or significance, or whose card text was approved over it (`replacesStory`), is not sent; withheld rituals and
+  verses are dropped from it. Card text is never put in its place, because the story lists its own sources under it.
+- The rule mirrors Native `lib/festival-content-helpers.ts`, which the app's festival page applies to the stories it
+  reads straight from the database. Change the two together. A server fix does not reach that page.
+- Origin: 2026-12-28. Home's story card printed the published story as stored, so the Aja Ekadashi story kept naming the
+  Brahmavaivarta Purana after the card was corrected to the Padma Purana chapter. Sweep: Home's builder was the one
+  place sending stories that a screen reads (`/api/native/home-summary` and `/api/calendar/upcoming`); only Aja and
+  Dussehra had an approved source and so could appear. `/api/observance-content` sends story text raw but no app or web
+  code calls it. Guard: `src/lib/__tests__/observance-story-gate.test.ts`.
+- Open: the Aja story's only source names the Brahmavaivarta Purana and links to a page of this site that returns 404.
+  Story rows are a database write and need the founder's yes.
+
 ## A Source With No Recorded Rights Is Unverified (2026-12-22)
 
 - A passage's rights status comes from the source file it was taken from (`python/ai_pipeline/corpus/manifests`), per
@@ -754,7 +783,8 @@ Rules:
   when only code changed.
 - Where Smartas and Vaishnavas keep different days both are stored, labelled `smarta` and `vaishnava...`. A person sees the
   day of the sampradaya they chose; everybody else, a guest and a job that writes to no one in particular included, the
-  Smarta day (founder decision). A new reader of stored dates goes through `ownReading` or `ONLY_MAIN_READING`
+  Smarta day (founder decision). The other day is not sent at all, not even under `alternatives` (founder decision,
+  2026-12-27); a second day a family keeps by custom still is. A new reader of stored dates goes through `ownReading` or `ONLY_MAIN_READING`
   (`own-reading.ts`), or it shows people two fasts. A reminder passes `onlyIfSure`.
 - The monthly fasts and every named Ekadashi are approved for reminders as they are written (founder decision). Every other
   name waits for a person on the admin pages.

@@ -10,6 +10,19 @@ import { describe, it, expect } from 'vitest';
 import festivalContentJson from '../festival-content.json';
 import rulesJson from '../rules.json';
 import datedWithoutCard from '../dated-without-card.json';
+import approval23 from './approval-2026-12-23.json';
+import approval28 from './approval-2026-12-28.json';
+
+// Approved 2026-12-23 (docs/content-reviews/card-approval-2026-12-23.md): Hindi, 33 verses and 19 pages, field by field.
+// The founder's approval, not a native Hindi, Sikh or Jain scholar review.
+const PAGES_23: Record<string, string[]> = approval23.pages;
+const HINDI_23: Record<string, string[]> = approval23.hindi;
+const VERSES_23 = new Set<string>([...approval23.verses, ...approval23.pageVerses]);
+
+// Approved 2026-12-28 (docs/content-reviews/card-approval-2026-12-28.md): corrections to 25 Ekadashi cards after their
+// stories and credits were checked against the source pages. A listed field carries that record, not its earlier one.
+const APPROVED_28: Record<string, string[]> = approval28.fields;
+const approved28 = (key: string, field: string) => APPROVED_28[key]?.includes(field) ?? false;
 
 // Approved 2026-12-11 (docs/content-reviews/jain-festivals-2026-12-pilot.md). Only these fields are published;
 // every other field of these festivals stays withheld. Mirrors shoonaya-mobile __tests__/festival-batch1.test.ts.
@@ -23,8 +36,6 @@ const JAIN_PILOT_REVIEWED_FIELDS: Record<string, string[]> = {
 // Deferred Ekadashi candidates added in 7d3bf8c (docs/audits/ekadashi-coverage/FOLLOW-UP.md). They stay gated off the
 // calendar and have no sourced text yet. This list may only shrink: a rule leaves it when its reviewed content is added.
 const DEFERRED_WITHOUT_CONTENT = new Set([
-  'padmini-ekadashi',
-  'parama-ekadashi',
   'vaikunta-ekadashi-dhanurmasa',
 ]);
 
@@ -159,9 +170,6 @@ const CARD_APPROVAL_HELD = [
   ...Array.from({ length: 9 }, (_, i) => `ganeshotsav-day-${i + 2}`),
 ];
 
-// A card added with its approved fields only: no Do's or Don'ts were approved, so they stay empty and withheld (never
-// filled with drafts, AGENTS.md section 3), and no mantra was approved, so it has none. Precedent: Ahoi Ashtami.
-const CARD_WITHOUT_DOS_DONTS_OR_MANTRA = new Set(['mokshada-ekadashi']);
 
 // Approved 2026-12-21 in chat by the founder, group by group (docs/content-reviews/card-approval-2026-12-21.md): a card
 // for each observance that had a date rule and no text. Only these fields are published; a field not listed stays empty
@@ -269,7 +277,7 @@ describe('Single-Day Festival Content — Sourced Provenance & Zero Fabrication'
 
   it('1. has content for every rule except the listed deferred candidates', () => {
     const contentSlugs = new Set(data.festivals.map(f => f.definitionKey));
-    expect(data.festivals.length).toBe(201);
+    expect(data.festivals.length).toBe(203);
 
     for (const rule of rules) {
       if (DATED_WITHOUT_CARD.has(rule.slug)) {
@@ -301,8 +309,9 @@ describe('Single-Day Festival Content — Sourced Provenance & Zero Fabrication'
         CARD_APPROVAL_REVIEWED_FIELDS[f.definitionKey] ??
         DATED_CARDS_REVIEWED_FIELDS[f.definitionKey] ??
         [];
+      const rewritten = PAGES_23[f.definitionKey] ?? [];
       // A field rewritten from sources drops its old Hindi draft and is marked hi: 'pending' (checked below).
-      const expectHi = (fieldName: string) => !jainReviewed.includes(fieldName);
+      const expectHi = (fieldName: string) => !jainReviewed.includes(fieldName) && !rewritten.includes(fieldName);
 
       expect(f.name?.value?.en, `Missing EN name for ${f.definitionKey}`).toBeDefined();
       if (expectHi('name')) expect(f.name?.value?.hi, `Missing HI name for ${f.definitionKey}`).toBeDefined();
@@ -313,8 +322,9 @@ describe('Single-Day Festival Content — Sourced Provenance & Zero Fabrication'
       if (expectHi('significance')) expect(f.significance?.value?.hi?.length, `Significance HI too short for ${f.definitionKey}`).toBeGreaterThan(20);
 
       // A sourced list is as long as its source: the approved batch is never padded to three lines.
-      expect(f.rituals?.value?.en?.length, `Expected at least ${jainReviewed.includes('rituals') ? 1 : 3} EN rituals for ${f.definitionKey}`)
-        .toBeGreaterThanOrEqual(jainReviewed.includes('rituals') ? 1 : 3);
+      const shortRituals = jainReviewed.includes('rituals') || rewritten.includes('rituals');
+      expect(f.rituals?.value?.en?.length, `Expected at least ${shortRituals ? 1 : 3} EN rituals for ${f.definitionKey}`)
+        .toBeGreaterThanOrEqual(shortRituals ? 1 : 3);
       if (expectHi('rituals')) expect(f.rituals?.value?.hi?.length, `Expected at least 3 HI rituals for ${f.definitionKey}`).toBeGreaterThanOrEqual(3);
 
       const datedCard = DATED_CARDS_REVIEWED_FIELDS[f.definitionKey];
@@ -326,10 +336,8 @@ describe('Single-Day Festival Content — Sourced Provenance & Zero Fabrication'
       } else if (AHOI_REVIEWED_FIELDS[f.definitionKey]) {
         // No text or reviewer supplied these; they stay empty until one does.
         expect([f.dos.value.en, f.donts.value.en, f.pujaItems.value.en], `${f.definitionKey} lists`).toEqual([[], [], []]);
-      } else if (CARD_WITHOUT_DOS_DONTS_OR_MANTRA.has(f.definitionKey)) {
-        // The approved text has a puja item but no Do's or Don'ts: those stay empty, the puja item is checked below.
-        expect([f.dos.value.en, f.donts.value.en], `${f.definitionKey} dos and donts`).toEqual([[], []]);
-        expect(f.pujaItems.value.en.length, `${f.definitionKey} pujaItems`).toBeGreaterThanOrEqual(1);
+      } else if (PAGES_23[f.definitionKey]) {
+        // A list is as long as its source and may be absent (Parama has no Don'ts). Checked field by field in test 9.
       } else {
         expect(f.dos?.value?.en?.length, `Expected dos for ${f.definitionKey}`).toBeGreaterThanOrEqual(1);
         expect(f.donts?.value?.en?.length, `Expected donts for ${f.definitionKey}`).toBeGreaterThanOrEqual(1);
@@ -340,6 +348,7 @@ describe('Single-Day Festival Content — Sourced Provenance & Zero Fabrication'
 
       // A card added from the 15 December approval follows that approval's rules, not the Ekadashi series' (its own record).
       const isEkadashi = f.definitionKey.includes('ekadashi')
+        && !PAGES_23[f.definitionKey]
         && !CARD_APPROVAL_REVIEWED_FIELDS[f.definitionKey]
         && !DATED_CARDS_REVIEWED_FIELDS[f.definitionKey];
 
@@ -352,16 +361,25 @@ describe('Single-Day Festival Content — Sourced Provenance & Zero Fabrication'
         donts: f.donts,
         pujaItems: f.pujaItems,
       })) {
+        if (rewritten.includes(fieldName)) continue; // approved 23 December: test 9
+        const hindi23 = HINDI_23[f.definitionKey]?.includes(fieldName) ?? false;
         if (isEkadashi) {
           expect(field.status, `${f.definitionKey}.${fieldName} should be council reviewed`).toBe('council_reviewed_editorial');
-          expect(field.sourceRefs.length, `${f.definitionKey}.${fieldName} missing source refs`).toBeGreaterThan(0);
-          expect(field.reviewRef, `${f.definitionKey}.${fieldName} missing reviewRef`).toBe('docs/content-reviews/ekadashi-series-2026-v1.md');
+          // A list kept by household custom carries no credit (2026-12-22: the lists were credited to chapters that
+          // do not give them). Vaikuntha's name and rituals are the same case. The prose must still say where it is from.
+          const byCustom = ['dos', 'donts', 'pujaItems'].includes(fieldName)
+            || (f.definitionKey === 'vaikunta-ekadashi' && ['name', 'rituals'].includes(fieldName))
+            // 2026-12-28: the list holds the Tulsi wedding, which the credited chapter does not give.
+            || (f.definitionKey === 'devutthana-ekadashi' && fieldName === 'rituals');
+          if (!byCustom) expect(field.sourceRefs.length, `${f.definitionKey}.${fieldName} missing source refs`).toBeGreaterThan(0);
+          expect(field.reviewRef, `${f.definitionKey}.${fieldName} missing reviewRef`)
+            .toBe(approved28(f.definitionKey, fieldName) ? approval28.record : 'docs/content-reviews/ekadashi-series-2026-v1.md');
         } else if (jainReviewed.includes(fieldName)) {
           expect(field.status, `${f.definitionKey}.${fieldName} should be council reviewed`).toBe('council_reviewed_editorial');
           expect(field.sourceRefs.length, `${f.definitionKey}.${fieldName} missing source refs`).toBeGreaterThan(0);
           expect(field.reviewRef, `${f.definitionKey}.${fieldName} missing reviewRef`).toBe(reviewRefFor(f.definitionKey));
           expect(field.translationStatus?.hi, `${f.definitionKey}.${fieldName} must not show an unreviewed Hindi translation`)
-            .toBe(HINDI_APPROVED_22_DEC.includes(f.definitionKey) ? 'reviewed_translation' : 'pending');
+            .toBe(HINDI_APPROVED_22_DEC.includes(f.definitionKey) || hindi23 ? 'reviewed_translation' : 'pending');
           if ((field.value as { pa?: unknown }).pa) {
             expect(field.translationStatus?.pa, `${f.definitionKey}.${fieldName} must not show an unchecked Gurmukhi name`).toBe('pending');
           }
@@ -378,18 +396,30 @@ describe('Single-Day Festival Content — Sourced Provenance & Zero Fabrication'
     for (const f of data.festivals) {
       if (!f.mantra) {
         expect(
-          ['gupt-navratri-ashadha-begins', 'ahoi-ashtami', 'lohri', ...CARD_WITHOUT_DOS_DONTS_OR_MANTRA, ...Object.keys(DATED_CARDS_REVIEWED_FIELDS)],
-          'Only the teacher-guided Gupt Navratri card, Lohri (lines withdrawn 2026-12-22: not in Gurbani as written) and the cards with no sourced mantra (Ahoi, Mokshada) may omit one',
+          ['gupt-navratri-ashadha-begins', 'ahoi-ashtami', 'lohri', ...Object.keys(DATED_CARDS_REVIEWED_FIELDS)],
+          'Only the teacher-guided Gupt Navratri card, Lohri (lines withdrawn 2026-12-22: not in Gurbani as written) and the cards with no sourced mantra (Ahoi) may omit one',
         ).toContain(f.definitionKey);
         continue;
       }
       expect(f.mantra.sanskrit.length, `Mantra text too short for ${f.definitionKey}`).toBeGreaterThan(5);
       expect(f.mantra.transliteration.length, `Transliteration too short for ${f.definitionKey}`).toBeGreaterThan(5);
       expect(f.mantra.translation?.value?.en?.length, `Mantra EN translation too short for ${f.definitionKey}`).toBeGreaterThan(10);
-      expect(f.mantra.translation?.value?.hi?.length, `Mantra HI translation too short for ${f.definitionKey}`).toBeGreaterThan(10);
+      if (!approval23.pageVerses.includes(f.definitionKey)) {
+        expect(f.mantra.translation?.value?.hi?.length, `Mantra HI translation too short for ${f.definitionKey}`).toBeGreaterThan(10);
+      }
 
       const isEkadashi = f.definitionKey.includes('ekadashi');
-      if (isEkadashi) {
+      if (VERSES_23.has(f.definitionKey)) {
+        const t = f.mantra.translation as unknown as {
+          status: string; reviewRef?: string; replacesStory?: boolean;
+          value: { hi?: string; pa?: string }; translationStatus: { hi?: string; pa?: string };
+        };
+        expect(t.status, `${f.definitionKey} mantra`).toBe('council_reviewed_editorial');
+        expect(t.reviewRef, `${f.definitionKey} mantra reviewRef`).toBe(approval23.record);
+        expect(t.replacesStory, `${f.definitionKey}: a story's verse must not take this one's place`).toBe(true);
+        if (t.value.hi) expect(t.translationStatus.hi, `${f.definitionKey} mantra Hindi`).toBe('reviewed_translation');
+        if (t.value.pa) expect(t.translationStatus.pa, `${f.definitionKey} mantra Punjabi was not checked`).toBe('pending');
+      } else if (isEkadashi) {
         expect(f.mantra.translation.status, `${f.definitionKey} mantra should be council reviewed`).toBe('council_reviewed_editorial');
         // Which verse may carry a book credit is pinned in src/lib/__tests__/card-verse-credits.test.ts:
         // on 2026-12-22 no shown verse was in the chapter it was credited to.
@@ -442,6 +472,7 @@ describe('Single-Day Festival Content — Sourced Provenance & Zero Fabrication'
       const card = byKey.get(key);
       if (!card) continue;
       for (const fieldName of ['name', 'tagline', 'significance', 'rituals', 'dos', 'donts', 'pujaItems'] as const) {
+        if (PAGES_23[key]?.includes(fieldName)) continue; // written again from sources and approved 23 December
         expect(card[fieldName].status, `${key}.${fieldName} is held`).toBe('pending_source');
       }
     }
@@ -452,6 +483,8 @@ describe('Single-Day Festival Content — Sourced Provenance & Zero Fabrication'
       expect(CARD_APPROVAL_REVIEWED_FIELDS[key], `${key} lists no name, tagline or significance`).toEqual(expect.arrayContaining(['name', 'tagline', 'significance']));
       for (const fieldName of CARD_APPROVAL_REVIEWED_FIELDS[key] as ('name' | 'tagline' | 'significance' | 'rituals' | 'dos' | 'donts' | 'pujaItems')[]) {
         const field = card[fieldName];
+        if (PAGES_23[key]?.includes(fieldName)) continue; // replaced on 23 December: test 9
+        const hindi23 = HINDI_23[key]?.includes(fieldName) ?? false;
         expect(field.status, `${key}.${fieldName}`).toBe('council_reviewed_editorial');
         expect(field.reviewRef, `${key}.${fieldName} reviewRef`).toBe(CARD_APPROVAL_REVIEW_REF);
         expect(field.applicability, `${key}.${fieldName} applicability`).toEqual({ universal: true });
@@ -462,9 +495,9 @@ describe('Single-Day Festival Content — Sourced Provenance & Zero Fabrication'
           expect(Object.keys(value).every(k => ['en', 'hi', 'pa'].includes(k)), `${key}.name has an unknown language`).toBe(true);
           if (value.pa) expect(field.translationStatus?.pa, `${key}.name Gurmukhi`).toBe('pending');
         } else {
-          expect(Object.keys(field.value), `${key}.${fieldName} must be English only`).toEqual(['en']);
+          expect(Object.keys(field.value), `${key}.${fieldName} languages`).toEqual(hindi23 ? ['en', 'hi'] : ['en']);
         }
-        expect(field.translationStatus?.hi, `${key}.${fieldName} Hindi`).toBe('pending');
+        expect(field.translationStatus?.hi, `${key}.${fieldName} Hindi`).toBe(hindi23 ? 'reviewed_translation' : 'pending');
         expect(field.sourceRefs.length, `${key}.${fieldName} sources`).toBeGreaterThan(0);
         for (const source of field.sourceRefs as { sourceName?: string; tier?: number; url?: string; copyrightStatus?: string; usagePermitted?: string }[]) {
           expect(source.sourceName, `${key}.${fieldName} source name`).toBeTruthy();
@@ -483,7 +516,7 @@ describe('Single-Day Festival Content — Sourced Provenance & Zero Fabrication'
         }
       }
       // Mantras are not part of this approval.
-      if (card.mantra) expect(card.mantra.translation.status, `${key} mantra`).toBe('pending_source');
+      if (card.mantra && !VERSES_23.has(key)) expect(card.mantra.translation.status, `${key} mantra`).toBe('pending_source');
     }
   });
 
@@ -608,13 +641,100 @@ describe('Single-Day Festival Content — Sourced Provenance & Zero Fabrication'
       expect(JSON.stringify(byKey.get(key)), `${key} uses पाप where the English says wrongs`).not.toContain('पाप');
     }
 
-    // Nothing outside the 74 dated cards shows Hindi yet: every other card's Hindi is marked pending.
+    // Outside the 74 dated cards, Hindi shows only where the 23 December approval lists it.
     for (const card of festivalContentJson.festivals) {
       if (HINDI_APPROVED_22_DEC.includes(card.definitionKey)) continue;
       for (const [fieldName, field] of Object.entries(card)) {
         const f = field as { translationStatus?: { hi?: string } } | null;
         if (!f || typeof f !== 'object' || !f.translationStatus) continue;
+        if (HINDI_23[card.definitionKey]?.includes(fieldName)) continue;
         expect(f.translationStatus.hi, `${card.definitionKey}.${fieldName} shows Hindi that was not approved`).not.toBe('reviewed_translation');
+      }
+    }
+  });
+
+  it('9. the 23 December approval covers exactly its pages, verses and Hindi', () => {
+    const byKey = new Map(festivalContentJson.festivals.map((f) => [f.definitionKey, f]));
+    const record = readFileSync(fileURLToPath(new URL(`../../../../../${approval23.record}`, import.meta.url)), 'utf8');
+    expect(record).toContain('it is not a native Hindi review, a Sikh review or a Jain scholar review');
+    expect(Object.keys(PAGES_23).length).toBe(19);
+    expect(Object.keys(HINDI_23).length).toBe(90);
+    expect(approval23.verses.length).toBe(51);
+    type Field = {
+      status: string; reviewRef?: string; replacesStory?: boolean; sourceRefs: unknown[];
+      value: { en: string | string[]; hi?: string | string[] }; translationStatus?: { en?: string; hi?: string };
+    };
+    const fieldOf = (key: string, name: string) => (byKey.get(key) as unknown as Record<string, Field>)[name];
+
+    for (const [key, fields] of Object.entries(PAGES_23)) {
+      expect(fields, `${key} has no description`).toContain('significance');
+      for (const name of fields) {
+        const field = fieldOf(key, name);
+        const where = `${key}.${name}`;
+        expect(field.status, where).toBe('council_reviewed_editorial');
+        expect(field.reviewRef, where).toBe(approved28(key, name) ? approval28.record : approval23.record);
+        expect(field.translationStatus, where).toEqual({ en: 'source', hi: 'pending' });
+        expect(Object.keys(field.value), `${where}: old Hindi must not stay under new English`).toEqual(['en']);
+        expect(field.sourceRefs.length, `${where} sources`).toBeGreaterThan(0);
+        expect(([] as string[]).concat(field.value.en).join('').trim().length, `${where} is empty`).toBeGreaterThan(2);
+      }
+      expect(fieldOf(key, 'significance').replacesStory, `${key}: a story must not take this text's place`).toBe(true);
+    }
+
+    for (const [key, fields] of Object.entries(HINDI_23)) {
+      for (const name of fields) {
+        const field = fieldOf(key, name);
+        const where = `${key}.${name}`;
+        expect(field.translationStatus?.hi, where).toBe('reviewed_translation');
+        const en = ([] as string[]).concat(field.value.en);
+        const hi = ([] as string[]).concat(field.value.hi ?? []);
+        expect(hi.length, `${where} Hindi has a different number of lines`).toBe(en.length);
+        for (const line of hi) expect(line, `${where} has no Devanagari`).toMatch(/[\u0900-\u097F]/);
+      }
+    }
+    // Held Hindi stays held.
+    for (const item of approval23.hindiHeld) {
+      const [key, name] = item.split('.');
+      expect(fieldOf(key, name).translationStatus?.hi, item).toBe('pending');
+    }
+    // Nothing outside the list claims this approval.
+    for (const card of festivalContentJson.festivals) {
+      for (const [name, value] of Object.entries(card)) {
+        if ((value as { reviewRef?: string } | null)?.reviewRef !== approval23.record) continue;
+        expect(PAGES_23[card.definitionKey] ?? [], `${card.definitionKey}.${name} claims the 23 December approval`).toContain(name);
+      }
+      if (card.mantra && (card.mantra.translation as { reviewRef?: string }).reviewRef === approval23.record) {
+        expect(VERSES_23.has(card.definitionKey), `${card.definitionKey} verse claims the 23 December approval`).toBe(true);
+      }
+    }
+  });
+
+  it('10. the 28 December corrections cover exactly their fields, and no published story takes them over', () => {
+    const byKey = new Map(festivalContentJson.festivals.map((f) => [f.definitionKey, f]));
+    const record = readFileSync(fileURLToPath(new URL(`../../../../../${approval28.record}`, import.meta.url)), 'utf8');
+    expect(record).toContain('Apply both checks');
+    expect(Object.keys(APPROVED_28).length).toBe(25);
+    expect(Object.values(APPROVED_28).flat().length).toBe(33);
+    type Field = { status: string; reviewRef?: string; replacesStory?: boolean };
+    const fieldOf = (key: string, name: string) => (byKey.get(key) as unknown as Record<string, Field>)[name];
+
+    for (const [key, fields] of Object.entries(APPROVED_28)) {
+      for (const name of fields) {
+        expect(fieldOf(key, name).status, `${key}.${name}`).toBe('council_reviewed_editorial');
+        expect(fieldOf(key, name).reviewRef, `${key}.${name}`).toBe(approval28.record);
+      }
+    }
+    // A story published earlier still says what these fields were corrected from, among it a health claim.
+    for (const item of approval28.replacesStory) {
+      const [key, name] = item.split('.');
+      expect(fieldOf(key, name).replacesStory, `${item}: a story must not take this text's place`).toBe(true);
+    }
+    expect(approval28.replacesStory).toHaveLength(4);
+    // Nothing outside the list claims this approval.
+    for (const card of festivalContentJson.festivals) {
+      for (const [name, value] of Object.entries(card)) {
+        if ((value as { reviewRef?: string } | null)?.reviewRef !== approval28.record) continue;
+        expect(APPROVED_28[card.definitionKey] ?? [], `${card.definitionKey}.${name} claims the 28 December approval`).toContain(name);
       }
     }
   });

@@ -2,10 +2,13 @@ import festivalContentJson from '../../packages/dharma-rules/src/festivals/festi
 import { isEditorialFieldDisplayable } from '@/lib/calendar/series-card-helpers';
 import type { LocalizedEditorialField } from '../../contracts/observance-series-contract';
 
+/** Card text approved over an older published story (`observance-story-gate.ts`). Set by an approval, never by code. */
+type ReplacesStory = { replacesStory?: boolean };
+
 export interface FestivalMantraContent {
   sanskrit: string;
   transliteration: string;
-  translation: LocalizedEditorialField<{ en: string; hi?: string; pa?: string }>;
+  translation: LocalizedEditorialField<{ en: string; hi?: string; pa?: string }> & ReplacesStory;
 }
 
 export interface FestivalContent {
@@ -13,8 +16,8 @@ export interface FestivalContent {
   emoji: string;
   tradition: string;
   name: LocalizedEditorialField<{ en: string; hi?: string; pa?: string }>;
-  tagline: LocalizedEditorialField<{ en: string; hi?: string; pa?: string }>;
-  significance: LocalizedEditorialField<{ en: string; hi?: string; pa?: string }>;
+  tagline: LocalizedEditorialField<{ en: string; hi?: string; pa?: string }> & ReplacesStory;
+  significance: LocalizedEditorialField<{ en: string; hi?: string; pa?: string }> & ReplacesStory;
   rituals: LocalizedEditorialField<{ en: string[]; hi?: string[]; pa?: string[] }>;
   dos?: LocalizedEditorialField<{ en: string[]; hi?: string[]; pa?: string[] }>;
   donts?: LocalizedEditorialField<{ en: string[]; hi?: string[]; pa?: string[] }>;

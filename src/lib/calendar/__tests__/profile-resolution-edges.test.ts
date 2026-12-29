@@ -154,10 +154,8 @@ describe('grouping key includes the year', () => {
       '2026-09-30',
       context,
     );
-    expect(out).toHaveLength(2);
-    expect(out.filter(r => r.isPrimary)).toHaveLength(1);
-    expect(out.find(r => r.isPrimary)!.civilDate).toBe('2026-09-05');
-    expect(out.find(r => r.isPrimary)!.alternatives.length).toBeGreaterThan(0);
+    // One group, so one day: the person's own. Two groups would send both.
+    expect(out.map(r => [r.civilDate, r.isPrimary, r.alternatives])).toEqual([['2026-09-05', true, []]]);
   });
 });
 
@@ -309,7 +307,7 @@ describe('review-queue items are profile-resolved too', () => {
     expect(out).toHaveLength(1);
   });
 
-  it('keeps unresolved sampradaya variants distinct and selects one presentation primary', () => {
+  it('shows only the own reading of an unresolved day', () => {
     const queue = [
       queueRow('krishna-janmashtami', 2026, 'legacy-ujjain', '2026-09-04', 'smarta'),
       queueRow('krishna-janmashtami', 2026, 'legacy-ujjain', '2026-09-05', 'gaudiya_iskcon'),
@@ -334,9 +332,6 @@ describe('review-queue items are profile-resolved too', () => {
       '2026-09-01', '2026-09-30', context,
     );
 
-    expect(out).toHaveLength(2);
-    expect(out.filter(item => item.isPrimary)).toHaveLength(1);
-    expect(out.find(item => item.isPrimary)?.profile.tradition).toBe('gaudiya_iskcon');
-    expect(out.every(item => item.civilDate === null)).toBe(true);
+    expect(out.map(item => [item.profile.tradition, item.isPrimary, item.civilDate])).toEqual([['gaudiya_iskcon', true, null]]);
   });
 });

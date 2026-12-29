@@ -3,7 +3,8 @@
  *
  * A person sees the day of the sampradaya they chose. Everybody else (no sampradaya, not signed in, a job that writes
  * to no one in particular) sees the main day, which is the Smarta one: founder decision, 24 December 2026. Before that
- * the calendar listed both days for people who had signed in and neither for guests.
+ * the calendar listed both days for people who had signed in and neither for guests. Since 27 December 2026 (founder
+ * decision) the other tradition's day is not named beside it either: one person, one day.
  *
  * Every reader of stored dates goes through ownReading(), or through ONLY_MAIN_READING when it asks for no one in
  * particular. Without one of them a person gets the other tradition's fast as well as their own.
@@ -49,8 +50,8 @@ function keepsVaishnavaDay(slug: string, methods: ReadingMethods): boolean {
 }
 
 /**
- * The rows this person sees. `otherDays` holds, for a kept row, the other tradition's row for the same occasion, so a
- * screen can still name it under "Other traditions".
+ * The rows this person sees. `otherDays` holds, for a kept row, the other tradition's row for the same occasion. It only
+ * tells the code that two days exist, so a default can be called a default; it is never shown.
  *
  * `onlyIfSure` is for reminders. A row labelled 'smarta' says the Vaishnava day is another one; when that day is not
  * among the rows (not approved, say), a screen may still show the Smarta day to a Vaishnava, a reminder must not.

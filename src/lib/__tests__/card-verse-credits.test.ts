@@ -7,6 +7,10 @@ import { FESTIVAL_STORIES } from '../festival-stories';
 // locator; add it here in the same change.
 const CREDITED: Record<string, string> = {
   'devshayani-ekadashi': 'Padma Purana, Uttarakhanda | Adhyaya 64, verse 15',
+  // The Ekadashi vow, read at this verse on 2026-12-22 (approved 2026-12-23).
+  'mokshada-ekadashi': 'Padma Purana, Uttara Khanda | chapter 62, verse 33',
+  'padmini-ekadashi': 'Padma Purana, Uttara Khanda | chapter 62, verse 33',
+  'parama-ekadashi': 'Padma Purana, Uttara Khanda | chapter 62, verse 33',
 };
 
 // Padma Purana, Uttara Khanda 64.15, as the copy the card links to reads it.
@@ -34,7 +38,7 @@ const verseOf = (key: string) => {
 
 describe('the verses shown on the festival cards', () => {
   it('credits a book only for a verse that was read there', () => {
-    expect(shown).toHaveLength(25);
+    expect(shown).toHaveLength(79);
     const credits = Object.fromEntries(
       shown
         .filter((card) => card.mantra!.translation.sourceRefs.length > 0)

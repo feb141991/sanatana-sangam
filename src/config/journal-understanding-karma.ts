@@ -50,8 +50,8 @@ export const understandingKarmaEssay: JournalEssay = {
         "Because a single human lifetime is far too brief and emotionally limited to experience the fruits of billions of past actions, the vast majority of our karmic balance remains stored in the causal body (Karana Sharira), deep beneath conscious awareness. It lies dormant, awaiting the specific cosmic conditions required for its seeds to germinate."
       ],
       quote: {
-        text: "Just as a thousand cows find their mother in a pasture, so the deeds performed in the past inevitably find their doer across the ocean of time.",
-        source: "Mahabharata, Shanti Parva, Chapter 181"
+        text: "As a calf finds its mother among a thousand cows, so the karma of the past surely finds the one who did it.",
+        source: "Vishnu Smriti, Chapter 20, Verse 47"
       }
     },
     {
@@ -63,8 +63,8 @@ export const understandingKarmaEssay: JournalEssay = {
         "Prarabdha dictates what the Shastras call the threefold unchosen conditions of existence: Jati (the biological form, species, and lineage into which you are born), Ayus (the natural physical lifespan of your vehicle), and Bhoga (the baseline experiences of pain and pleasure that must be encountered). When a noble soul suffers, they are not being punished; they are courageously exhausting a painful volley of past Prarabdha arrows so that their soul may be permanently liberated."
       ],
       quote: {
-        text: "The arrow loosed from the bow cannot be recalled; even so, Prarabdha karma must exhaust itself through direct experience, while Sanchita is consumed by the fire of wisdom.",
-        source: "Adi Shankara, Vivekachudamani, Verses 451–453"
+        text: "Karma that had begun to bear fruit before knowledge dawned is not destroyed by knowledge until it has given its fruit, like an arrow already shot at its target.",
+        source: "Vivekachudamani, Verse 452 (attributed to Adi Shankara)"
       }
     },
     {

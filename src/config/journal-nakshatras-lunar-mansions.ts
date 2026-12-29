@@ -48,8 +48,8 @@ export const nakshatrasEssay: JournalEssay = {
         "Ancient Vedic liturgy—such as the Nakshatra Suktam of the Taittiriya Brahmana (Kanda 3) and the Atharva Veda (19.7)—preserves an older sequence of twenty-eight asterisms opening with Krittika and placing Abhijit between Uttara Ashadha and Shravana. Classical Siddhantic Panchangs standardize twenty-seven equal divisions from Ashwini to Revati.",
       ],
       quote: {
-        text: "The time which contains sixty ghatikas is called a nakshatra ahoratra (a sidereal day and night); and a nakshatra masa (a sidereal month) consists of thirty nakshatra ahoratras.",
-        source: "Surya Siddhanta, Chapter 1, Verse 12 (trans. Ebenezer Burgess)",
+        text: "Six respirations make a vinadi, sixty of these a nadi; and sixty nadis make a sidereal day and night.",
+        source: "Surya Siddhanta, Chapter 1, Verses 11–12 (trans. Ebenezer Burgess)",
         context: "Classical Siddhantic definition of sidereal timekeeping",
       },
     },

@@ -48,8 +48,9 @@ export const whatIsBuddhismEssay: JournalEssay = {
         "To enter the Buddhist path is to take refuge in the Three Jewels: the Buddha as an attainable human awakening rather than an external savior; the Dhamma as verifiable teachings to be tested through direct insight; and the Sangha as the noble and supportive community guarding the path across generations.",
       ],
       quote: {
-        text: "Not to do any evil; to embrace the good; to purify one's mind: this is the instruction of the Buddhas.",
+        text: "Not to commit any sin, to do good, and to purify one's mind, that is the teaching of (all) the Awakened.",
         source: "Dhammapada, Verse 183 (Buddhavagga)",
+        context: "Translated by F. Max Müller",
       },
     },
     {
