@@ -1,6 +1,7 @@
 import { getNotificationSafetyState } from '@/lib/notification-safety';
 import { recordNotificationDeliveryBatch, type AuditRecordPayload } from '@/lib/notification-delivery-audit';
 import { createServiceRoleSupabaseClient } from '@/lib/admin';
+import { SUPABASE_CRON_TIMEOUT_MS } from '@/lib/supabase-timeouts';
 import { findDeletingUserIds } from '@/lib/deleting-recipients';
 import { DISCREET_PUSH_COPY, findFullTextPushRecipients, shouldShowDiscreetCopy } from '@/lib/discreet-recipients';
 import { hashPushToken } from '@/lib/push-token-audit';
@@ -145,7 +146,7 @@ async function sendViaExpo(
   const sentUserIds = new Set<string>();
   const skippedUserIds = new Set<string>();
   const failedUserIds = new Set<string>();
-  const supabase = createServiceRoleSupabaseClient();
+  const supabase = createServiceRoleSupabaseClient({ timeoutMs: SUPABASE_CRON_TIMEOUT_MS });
 
   // An account in its deletion cool-off is never pushed to, whichever producer
   // built the message. A failed check stops the send (retryable) instead of

@@ -6,11 +6,12 @@ import {
   getSampradayaLabel
 } from "@/lib/traditions";
 import { sampradayaDateMethod, type TraditionProfileMethodRow } from "@/lib/calendar/tradition-profile-lookup";
+import { SUPABASE_INTERACTIVE_TIMEOUT_MS } from '@/lib/supabase-timeouts';
 
 export const dynamic = "force-dynamic";
 
 export async function GET() {
-  const supabase = createAdminClient();
+  const supabase = createAdminClient({ timeoutMs: SUPABASE_INTERACTIVE_TIMEOUT_MS });
 
   try {
     // 1. Try fetching live catalogue from database

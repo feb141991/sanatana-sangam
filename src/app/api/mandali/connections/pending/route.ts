@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getApiAuthFailureResponse, getApiUser } from '@/lib/api-auth';
 import { createAdminClient } from '@/lib/supabase-admin';
+import { SUPABASE_INTERACTIVE_TIMEOUT_MS } from '@/lib/supabase-timeouts';
 
 type PendingRow = { id: string; requester_id: string; created_at: string };
 type IdentityRow = { id: string; username: string; avatar_url: string | null };
@@ -9,7 +10,7 @@ export async function GET(request: NextRequest) {
   const { user, error: authError } = await getApiUser(request);
   if (!user) return getApiAuthFailureResponse(authError);
 
-  const admin = createAdminClient();
+  const admin = createAdminClient({ timeoutMs: SUPABASE_INTERACTIVE_TIMEOUT_MS });
   const { data, error } = await admin
     .from('mandali_connections')
     .select('id, requester_id, created_at')

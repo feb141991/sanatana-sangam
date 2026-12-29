@@ -18,6 +18,7 @@ import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
 import { createAdminClient } from '@/lib/supabase-admin';
+import { SUPABASE_INTERACTIVE_TIMEOUT_MS } from '@/lib/supabase-timeouts';
 
 // Same deterministic code as HomeDashboard → InviteModal (6 hex chars, uppercase)
 function generateInviteCode(userId: string): string {
@@ -82,7 +83,7 @@ interface PageProps {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { userId } = await params;
-  const supabase = createAdminClient();
+  const supabase = createAdminClient({ timeoutMs: SUPABASE_INTERACTIVE_TIMEOUT_MS });
   const { data: profileRaw } = await supabase
     .from('profiles')
     .select('username')
@@ -121,7 +122,7 @@ export default async function InvitePage({ params }: PageProps) {
   const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
   if (!UUID_RE.test(userId)) notFound();
 
-  const supabase = createAdminClient();
+  const supabase = createAdminClient({ timeoutMs: SUPABASE_INTERACTIVE_TIMEOUT_MS });
   const { data: profileRaw } = await supabase
     .from('profiles')
     .select('username, avatar_url')

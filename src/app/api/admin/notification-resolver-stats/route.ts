@@ -6,6 +6,7 @@ import {
   isCandidateResolverGloballyEnabled,
   getAllPipelineModesSnapshot,
 } from '@/lib/notification-candidate-pipeline-mode';
+import { SUPABASE_CRON_TIMEOUT_MS } from '@/lib/supabase-timeouts';
 
 export const dynamic = 'force-dynamic';
 
@@ -105,7 +106,7 @@ export async function GET(request: NextRequest) {
   if ('response' in admin) return admin.response;
 
   try {
-    const supabase = createAdminClient();
+    const supabase = createAdminClient({ timeoutMs: SUPABASE_CRON_TIMEOUT_MS });
     const now = new Date();
     const oneDayAgoIso = new Date(now.getTime() - 24 * 60 * 60 * 1000).toISOString();
     const sevenDaysAgoIso = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000).toISOString();

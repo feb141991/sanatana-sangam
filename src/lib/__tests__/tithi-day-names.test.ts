@@ -55,6 +55,8 @@ vi.mock('@/lib/calendar/resolve-occurrences', () => ({
   getOrMaterializeOccurrences: async () => ({ rows: state.calendarRows, materializationPending: false }),
 }));
 vi.mock('@/lib/push-server', () => ({ sendPushNotification: vi.fn().mockResolvedValue({ sent: 0, failed: 0 }) }));
+// Each cron run also records its own duration; that row is not a message.
+vi.mock('@/lib/monitoring/cron-telemetry', () => ({ recordCronTelemetry: vi.fn() }));
 vi.mock('@/lib/notification-schedule-queue', () => ({
   enqueueNotificationSchedule: async (_supabase: unknown, rows: unknown[]) => {
     state.written.push(...rows);

@@ -2,6 +2,7 @@ import { verifyAdminCookieAuth } from "@/lib/admin-auth";
 import { NextRequest, NextResponse } from "next/server";
 import { requireAdminAccess } from "@/lib/admin";
 import { createAdminClient } from "@/lib/supabase-admin";
+import { SUPABASE_CRON_TIMEOUT_MS } from '@/lib/supabase-timeouts';
 
 export interface UserActivityEvent {
   id: string;
@@ -41,7 +42,7 @@ export async function GET(
   }
 
   try {
-    const supabase = createAdminClient() as any;
+    const supabase = createAdminClient({ timeoutMs: SUPABASE_CRON_TIMEOUT_MS }) as any;
 
     // 1. Fetch Profile and Core Data in Parallel
     const [
@@ -281,7 +282,7 @@ export async function POST(
   }
 
   try {
-    const supabase = createAdminClient() as any;
+    const supabase = createAdminClient({ timeoutMs: SUPABASE_CRON_TIMEOUT_MS }) as any;
 
     // 1. Fetch current profile
     const { data: profile, error: pErr } = await supabase.from("profiles").select("karma_points").eq("id", userId).single();

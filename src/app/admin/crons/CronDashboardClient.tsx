@@ -24,7 +24,7 @@ interface ExecutionLog {
   errorMessage?: string | null;
   errorCode?: string | null;
   payloadSummary?: Record<string, unknown> | null;
-  triggeredBy: "vercel_cron" | "admin_manual";
+  triggeredBy: "vercel_cron" | "pg_cron" | "admin_manual";
 }
 
 interface HourlyBucket24h {

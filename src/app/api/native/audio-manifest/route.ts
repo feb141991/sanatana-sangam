@@ -1,3 +1,4 @@
+import { SUPABASE_INTERACTIVE_TIMEOUT_MS } from '@/lib/supabase-timeouts';
 import { NextRequest, NextResponse } from 'next/server';
 import { createAdminClient } from '@/lib/supabase-admin';
 import { buildAudioCatalogue } from '@/lib/tts/audio-catalogue';
@@ -20,7 +21,7 @@ export async function GET(req: NextRequest) {
   const limited = rateLimitByIp(req, { keyPrefix: 'audio-manifest', limit: 20, windowMs: 60_000 });
   if (limited) return limited;
   try {
-    const storage = createAdminClient().storage.from('shoonaya-tts-cache');
+    const storage = createAdminClient({ timeoutMs: SUPABASE_INTERACTIVE_TIMEOUT_MS }).storage.from('shoonaya-tts-cache');
     const keys = new Set<string>();
     let exhausted = false;
     for (let page = 0; page < MAX_PAGES; page++) {

@@ -1,5 +1,6 @@
 import type { User } from '@supabase/supabase-js';
 import { createAdminClient } from '@/lib/supabase-admin';
+import { SUPABASE_INTERACTIVE_TIMEOUT_MS } from '@/lib/supabase-timeouts';
 import { createServerSupabaseClient } from '@/lib/supabase-server';
 import type { Database } from '@/types/database';
 
@@ -84,7 +85,7 @@ export async function resolveAuthProfile(
   };
 
   const canUseAdmin = Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY);
-  const supabase = canUseAdmin ? createAdminClient() : sessionSupabase;
+  const supabase = canUseAdmin ? createAdminClient({ timeoutMs: SUPABASE_INTERACTIVE_TIMEOUT_MS }) : sessionSupabase;
 
   if (!supabase) {
     console.error('[auth-profile] profile repair is unavailable: no database client');

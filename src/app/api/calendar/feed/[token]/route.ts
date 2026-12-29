@@ -1,6 +1,7 @@
 import { NextRequest } from 'next/server';
 import { createServiceRoleSupabaseClient } from '@/lib/admin';
 import { loadSubscriptionEvents, renderSubscriptionCalendar, subscriptionSettings, type CalendarSubscriptionSettings } from '@/lib/calendar/subscription-feed';
+import { SUPABASE_CRON_TIMEOUT_MS } from '@/lib/supabase-timeouts';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -10,7 +11,7 @@ export async function GET(_request: NextRequest, { params }: { params: Promise<{
   const { token } = await params;
   if (!/^[a-f0-9]{64}$/.test(token)) return new Response(null, { status: 404, headers });
   try {
-    const admin = createServiceRoleSupabaseClient();
+    const admin = createServiceRoleSupabaseClient({ timeoutMs: SUPABASE_CRON_TIMEOUT_MS });
     const { data, error } = await admin.from('calendar_subscriptions').select('settings').eq('token', token).maybeSingle();
     if (error) return new Response(null, { status: 503, headers });
     if (!data) return new Response(null, { status: 404, headers });

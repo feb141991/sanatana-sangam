@@ -1,6 +1,7 @@
 import { createServiceRoleSupabaseClient } from '@/lib/admin';
 import { EmailConsentError, setEmailConsent, type EmailWithdrawCategory } from '@/lib/email-consent';
 import { escapeEmailHtml } from '@/lib/email';
+import { SUPABASE_INTERACTIVE_TIMEOUT_MS } from '@/lib/supabase-timeouts';
 
 const APP_BASE = process.env.NEXT_PUBLIC_APP_URL ?? 'https://www.shoonaya.com';
 const VALID_TYPES = new Set(['all', 'newsletter', 'festivals']);
@@ -41,7 +42,7 @@ export async function GET(request: Request) {
     return new Response('Invalid unsubscribe link', { status: 400, headers: { 'Content-Type': 'text/plain' } });
   }
 
-  const admin = createServiceRoleSupabaseClient();
+  const admin = createServiceRoleSupabaseClient({ timeoutMs: SUPABASE_INTERACTIVE_TIMEOUT_MS });
   const { data, error } = await admin
     .from('profiles')
     .select('id')
@@ -79,7 +80,7 @@ export async function POST(request: Request) {
     return new Response('Invalid unsubscribe request', { status: 400, headers: { 'Content-Type': 'text/plain' } });
   }
 
-  const admin = createServiceRoleSupabaseClient();
+  const admin = createServiceRoleSupabaseClient({ timeoutMs: SUPABASE_INTERACTIVE_TIMEOUT_MS });
   const { data: profile, error: lookupError } = await admin
     .from('profiles')
     .select('id')

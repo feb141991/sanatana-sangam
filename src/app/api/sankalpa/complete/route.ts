@@ -1,3 +1,4 @@
+import { SUPABASE_CRON_TIMEOUT_MS } from '@/lib/supabase-timeouts';
 import { NextRequest, NextResponse } from 'next/server';
 import { getApiAuthFailureResponse, getApiUser } from '@/lib/api-auth';
 import { createAdminClient } from '@/lib/supabase-admin';
@@ -73,7 +74,7 @@ export async function POST(req: NextRequest) {
 
       const profile = profileRow as ProfileKarmaRow | null;
       // karma_points is server-only. The id comes from the verified session.
-      const { error: karmaError } = await (createAdminClient() as any)
+      const { error: karmaError } = await (createAdminClient({ timeoutMs: SUPABASE_CRON_TIMEOUT_MS }) as any)
         .from('profiles')
         .update({ karma_points: (profile?.karma_points ?? 0) + 50 })
         .eq('id', user.id);

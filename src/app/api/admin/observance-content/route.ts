@@ -3,6 +3,7 @@ import { ADMIN_COOKIE, verifyAdminCookieAuth, verifyAdminToken } from "@/lib/adm
 import { createAdminClient } from "@/lib/supabase-admin";
 import { generateWithProvider } from "@/lib/ai/providers/inference";
 import { readAllRows } from "@/lib/calendar/read-all-rows";
+import { SUPABASE_CRON_TIMEOUT_MS } from '@/lib/supabase-timeouts';
 
 export const runtime = "nodejs";
 
@@ -25,7 +26,7 @@ export async function GET(request: NextRequest) {
   const authError = await verifyAdminCookieAuth(request);
   if (authError) return authError;
 
-  const db = createAdminClient() as any;
+  const db = createAdminClient({ timeoutMs: SUPABASE_CRON_TIMEOUT_MS }) as any;
   const { searchParams } = new URL(request.url);
   const storyId = searchParams.get("storyId");
   const definitionId = searchParams.get("definitionId");
@@ -301,7 +302,7 @@ export async function POST(request: NextRequest) {
   const authError = await verifyAdminCookieAuth(request);
   if (authError) return authError;
   const body = await request.json();
-  const db = createAdminClient() as any;
+  const db = createAdminClient({ timeoutMs: SUPABASE_CRON_TIMEOUT_MS }) as any;
   const reviewer = await reviewerName(request);
 
   if (body.action === "add_source") {

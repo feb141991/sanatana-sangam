@@ -15,6 +15,8 @@ import { fetchIncompleteSeriesOccurrenceIds } from '@/lib/calendar/observance-se
 import { ownReading } from '@/lib/calendar/own-reading';
 import { fetchMemberObservances, MEMBER_PLACE_COLUMNS } from '@/lib/member-observances';
 import { shiftCivilDate } from '@/lib/observance-timing';
+import { withCronTelemetry } from '@/lib/monitoring/with-cron-telemetry';
+import { SUPABASE_CRON_TIMEOUT_MS, supabaseGlobalOptions } from '@/lib/supabase-timeouts';
 
 // The job runs every hour and reaches each member between 09:00 and 11:59 on their own clock. The first run in that window
 // sends; the later ones are refused by the notification key, and catch a member whose quiet hours or a failed run got in
@@ -53,7 +55,7 @@ function buildFestivalReminderBody(tradition: string | null | undefined, festiva
 // (member-observances.ts). Sends only tradition-relevant or shared festivals.
 // The app notification surfaces read from this notifications table.
 
-export async function GET(request: Request) {
+async function handleGET(request: Request) {
   // Verify this is called by Vercel Cron (not a random request).
   // Vercel automatically adds "Authorization: Bearer <CRON_SECRET>" if CRON_SECRET
   // is set in the project's environment variables. If CRON_SECRET is not set we skip
@@ -77,7 +79,7 @@ export async function GET(request: Request) {
     );
   }
 
-  const supabase = createClient(supabaseUrl, serviceRoleKey);
+  const supabase = createClient(supabaseUrl, serviceRoleKey, supabaseGlobalOptions(SUPABASE_CRON_TIMEOUT_MS));
   const { isDryRun, skipDelivery, disabledReason } = getNotificationSafetyState('festival', request);
 
   const pipelineMode = getObservancePipelineMode('festival');
@@ -358,3 +360,5 @@ export async function GET(request: Request) {
     );
   }
 }
+
+export const GET = withCronTelemetry('/api/cron/festival-reminder', handleGET);

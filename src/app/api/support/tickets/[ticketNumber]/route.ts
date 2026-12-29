@@ -3,6 +3,7 @@ import { rateLimitByIp, rejectLargeRequest, asBoundedString } from '@/lib/api-se
 import { getApiUser } from '@/lib/api-auth';
 import { createAdminClient } from '@/lib/supabase-admin';
 import { accessCodeMatches, TICKET_NUMBER_PATTERN } from '@/lib/support/ticket-access';
+import { SUPABASE_CRON_TIMEOUT_MS, SUPABASE_INTERACTIVE_TIMEOUT_MS } from '@/lib/supabase-timeouts';
 
 export const dynamic = 'force-dynamic';
 
@@ -19,7 +20,7 @@ async function authorise(
   columns: string,
 ): Promise<{ ticket: any; authedUserId: string | null; authedName: string | null } | null> {
   if (!TICKET_NUMBER_PATTERN.test(ticketNumber)) return null;
-  const admin = createAdminClient() as any;
+  const admin = createAdminClient({ timeoutMs: SUPABASE_INTERACTIVE_TIMEOUT_MS }) as any;
   const { data: ticket, error } = await admin
     .from('support_tickets')
     .select(`${columns}, access_token_hash, user_id`)
@@ -53,7 +54,7 @@ export async function GET(
     if (!access) return NextResponse.json(NOT_FOUND, { status: 404 });
     const { ticket } = access;
 
-    const admin = createAdminClient() as any;
+    const admin = createAdminClient({ timeoutMs: SUPABASE_INTERACTIVE_TIMEOUT_MS }) as any;
     const { data: messages, error: messagesError } = await admin
       .from('support_ticket_messages')
       .select('id, sender_type, sender_name, message, created_at')
@@ -115,7 +116,9 @@ export async function POST(
       return NextResponse.json({ error: 'Message must be at least 2 characters' }, { status: 400 });
     }
 
-    const admin = createAdminClient() as any;
+    // Longer bound than the reads on purpose: this is a multi-step write (the ticket or message is inserted, then more rows are inserted or updated
+    // in separate calls). Cutting it off at 10 s after the first insert committed would leave a half-made ticket, and the person's retry would make a second one.
+    const admin = createAdminClient({ timeoutMs: SUPABASE_CRON_TIMEOUT_MS }) as any;
     const { data: newMsg, error: msgError } = await admin
       .from('support_ticket_messages')
       .insert({

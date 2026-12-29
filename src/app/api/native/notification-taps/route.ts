@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { checkDurableRateLimit, rejectLargeRequest } from '@/lib/api-security';
 import { getApiAuthFailureResponse, getApiUser } from '@/lib/api-auth';
 import { createAdminClient } from '@/lib/supabase-admin';
+import { SUPABASE_INTERACTIVE_TIMEOUT_MS } from '@/lib/supabase-timeouts';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -32,7 +33,7 @@ export async function POST(request: NextRequest) {
   const auth = await getApiUser(request);
   if (!auth.user || !auth.supabase) return getApiAuthFailureResponse(auth.error);
 
-  const admin = createAdminClient();
+  const admin = createAdminClient({ timeoutMs: SUPABASE_INTERACTIVE_TIMEOUT_MS });
   const rateLimit = await checkDurableRateLimit(`notification-taps:user:${auth.user.id}`, 60, 60_000, admin);
   if (rateLimit) return rateLimit;
 

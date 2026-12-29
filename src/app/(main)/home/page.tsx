@@ -25,13 +25,14 @@ import { localSpiritualDate } from '@/lib/sacred-time';
 import { createAdminClient } from '@/lib/supabase-admin';
 import { isReviewedCalendarEligibility } from '@/lib/calendar/regional-calendar-provenance';
 import { whereReferenceCalendar } from '@/lib/calendar/reference-calendar';
+import { SUPABASE_INTERACTIVE_TIMEOUT_MS } from '@/lib/supabase-timeouts';
 
 // ── Cached public/shared data — non-user-specific, served from the Next.js
 //    data cache so repeated home-page loads don't hammer the DB for these rows. ─
 
 const getCachedHeroAssets = unstable_cache(
   async () => {
-    const admin = createAdminClient();
+    const admin = createAdminClient({ timeoutMs: SUPABASE_INTERACTIVE_TIMEOUT_MS });
     const { data } = await admin
       .from('hero_assets')
       .select('id, label, hero_image, hero_alt, object_position, traditions, sampradayas, ishta_devatas, festival_slugs, priority, is_active')
@@ -45,7 +46,7 @@ const getCachedHeroAssets = unstable_cache(
 
 const getCachedLiveDarshans = unstable_cache(
   async () => {
-    const admin = createAdminClient();
+    const admin = createAdminClient({ timeoutMs: SUPABASE_INTERACTIVE_TIMEOUT_MS });
     const { data } = await admin
       .from('live_darshans')
       .select('id, title, location, schedule, category, tradition, current_video_id, is_active, health_status')
@@ -58,7 +59,7 @@ const getCachedLiveDarshans = unstable_cache(
 
 const getCachedObservances = unstable_cache(
   async (fromDate: string, toDate: string) => {
-    const admin = createAdminClient();
+    const admin = createAdminClient({ timeoutMs: SUPABASE_INTERACTIVE_TIMEOUT_MS });
     const { data } = await whereReferenceCalendar(
       admin
         .from('observance_occurrences')
@@ -76,7 +77,7 @@ const getCachedObservances = unstable_cache(
 
 const getCachedDharmVeer = unstable_cache(
   async (tradition: string | null) => {
-    const admin = createAdminClient();
+    const admin = createAdminClient({ timeoutMs: SUPABASE_INTERACTIVE_TIMEOUT_MS });
     const roster = await getDharmVeerRoster(admin);
     const today = selectDharmVeerOfTheDayFromRoster(roster, tradition);
     return { today, roster };

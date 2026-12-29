@@ -12,11 +12,13 @@ import { findSourceCandidates } from '@/lib/dharm-veer-source-finder';
 import { dharamVeerRetriever } from '@/lib/ai/retrieval';
 import { HERO_SEEDS } from '@/lib/dharm-veer-seeds';
 import { DHARM_VEER_RUNWAY, evaluateDharmVeerRunway } from '@/lib/content-job-policy';
+import { withCronTelemetry } from '@/lib/monitoring/with-cron-telemetry';
+import { SUPABASE_CRON_TIMEOUT_MS, supabaseGlobalOptions } from '@/lib/supabase-timeouts';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
 
-export async function GET(request: Request) {
+async function handleGET(request: Request) {
   const cronSecret = process.env.CRON_SECRET;
   if (!cronSecret) {
     return NextResponse.json({ error: 'CRON_SECRET is not configured' }, { status: 500 });
@@ -32,7 +34,7 @@ export async function GET(request: Request) {
     return NextResponse.json({ error: 'Missing Supabase configuration' }, { status: 500 });
   }
 
-  const supabase = createClient(supabaseUrl, serviceRoleKey);
+  const supabase = createClient(supabaseUrl, serviceRoleKey, supabaseGlobalOptions(SUPABASE_CRON_TIMEOUT_MS));
 
   try {
     const { count: approvedCount, error: countError } = await supabase
@@ -216,3 +218,5 @@ export async function GET(request: Request) {
     return NextResponse.json({ error: message }, { status: 500 });
   }
 }
+
+export const GET = withCronTelemetry('/api/cron/generate-dharm-veer', handleGET);

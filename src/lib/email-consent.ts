@@ -1,3 +1,4 @@
+import { SUPABASE_CRON_TIMEOUT_MS } from '@/lib/supabase-timeouts';
 import { createServiceRoleSupabaseClient } from '@/lib/admin';
 
 /**
@@ -117,7 +118,7 @@ function isChange(value: unknown): value is EmailConsentChange {
  * Changes e-mail consent for ONE account through the database function that records it. The caller passes the account id it derived
  * itself (a verified session, or an unsubscribe token it resolved): never an id taken from a request body.
  */
-export async function setEmailConsent(input: SetEmailConsentInput, client: RpcClient = createServiceRoleSupabaseClient()): Promise<EmailConsentChange> {
+export async function setEmailConsent(input: SetEmailConsentInput, client: RpcClient = createServiceRoleSupabaseClient({ timeoutMs: SUPABASE_CRON_TIMEOUT_MS })): Promise<EmailConsentChange> {
   let result: { data: unknown; error: { code?: string } | null };
   try {
     result = await client.rpc('set_email_consent', {
@@ -154,7 +155,7 @@ type ReadClient = {
  * What the person has chosen now, and when it last changed. The newsletter counts as ON only when BOTH flags the campaign audience reads
  * are on. A failed read is an error, never "everything off": a screen must not offer to switch on what may already be on.
  */
-export async function getEmailConsentSummary(userId: string, client: ReadClient = createServiceRoleSupabaseClient() as unknown as ReadClient): Promise<EmailConsentSummary> {
+export async function getEmailConsentSummary(userId: string, client: ReadClient = createServiceRoleSupabaseClient({ timeoutMs: SUPABASE_CRON_TIMEOUT_MS }) as unknown as ReadClient): Promise<EmailConsentSummary> {
   const profile = await client.from('profiles').select('marketing_consent, email_newsletter, email_festivals').eq('id', userId).maybeSingle!();
   if (profile.error || !profile.data || typeof profile.data !== 'object') throw new EmailConsentError(profile.error ? 'unavailable' : 'not_found', providerCodeFor(profile.error));
   const row = profile.data as { marketing_consent: boolean | null; email_newsletter: boolean | null; email_festivals: boolean | null };

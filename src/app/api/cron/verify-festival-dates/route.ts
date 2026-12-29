@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { createAdminClient } from '@/lib/supabase-admin';
+import { SUPABASE_BATCH_TIMEOUT_MS } from '@/lib/supabase-timeouts';
 import { attachFestivalTrust, mapOccurrenceToFestival, getFallbackFestivalCalendar, type FestivalSourceRow } from '@/lib/festivals';
 import { verifyFestivalDatesWithAI, type VerificationReport } from '@/lib/festival-verify';
 import { applyAiCheckResults } from '@/lib/calendar/ai-check-write';
@@ -8,8 +9,9 @@ import type { Database } from '@/types/database';
 import { invalidatePublicCalendarSnapshot } from '@/lib/calendar/public-calendar-snapshot';
 import { readAllRows } from '@/lib/calendar/read-all-rows';
 import { whereCalculationPlace } from '@/lib/calendar/response-location';
+import { withCronTelemetry } from '@/lib/monitoring/with-cron-telemetry';
 
-export async function GET(request: Request) {
+async function handleGET(request: Request) {
   const cronSecret = process.env.CRON_SECRET;
   if (!cronSecret) {
     return NextResponse.json({ error: 'CRON_SECRET is not configured' }, { status: 500 });
@@ -20,7 +22,7 @@ export async function GET(request: Request) {
   }
 
   const year = new Date().getFullYear();
-  const supabase = createAdminClient() as any;
+  const supabase = createAdminClient({ timeoutMs: SUPABASE_BATCH_TIMEOUT_MS }) as any;
 
   let report: VerificationReport;
   let usedFallback = false;
@@ -111,3 +113,5 @@ export async function GET(request: Request) {
     leftAsSettled,
   });
 }
+
+export const GET = withCronTelemetry('/api/cron/verify-festival-dates', handleGET);

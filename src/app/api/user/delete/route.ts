@@ -3,6 +3,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { getApiAuthFailureResponse, getApiUser } from '@/lib/api-auth';
 import { createAdminClient } from '@/lib/supabase-admin';
 import { enqueueDeletionCompletedNotice } from '@/lib/account-deletion-notices';
+import { SUPABASE_CRON_TIMEOUT_MS } from '@/lib/supabase-timeouts';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
@@ -26,7 +27,7 @@ export async function POST(req: NextRequest) {
     return getApiAuthFailureResponse(authError);
   }
 
-  const admin = createAdminClient();
+  const admin = createAdminClient({ timeoutMs: SUPABASE_CRON_TIMEOUT_MS });
 
   const { error: profileLookupError } = await admin
     .from('profiles')

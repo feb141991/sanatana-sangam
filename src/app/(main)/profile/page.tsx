@@ -5,13 +5,14 @@ import { redirect } from 'next/navigation';
 import ProfileClient from './ProfileClient';
 import type { Profile } from '@/types/database';
 import { createAdminClient } from '@/lib/supabase-admin';
+import { SUPABASE_INTERACTIVE_TIMEOUT_MS } from '@/lib/supabase-timeouts';
 
 export default async function ProfilePage() {
   const user = await getAuthUser();
   if (!user) redirect('/login');
 
   const supabase = await createServerSupabaseClient();
-  const admin = createAdminClient();
+  const admin = createAdminClient({ timeoutMs: SUPABASE_INTERACTIVE_TIMEOUT_MS });
 
   let profile: (Profile & { show_sadhana_highlights?: boolean | null }) | null = null;
 

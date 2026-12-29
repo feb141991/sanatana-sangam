@@ -3,6 +3,7 @@ import { getApiAuthFailureResponse, getApiUser } from '@/lib/api-auth';
 import { createAdminClient } from '@/lib/supabase-admin';
 import { enqueueShoonayaEmail } from '@/lib/email-outbox';
 import { APP } from '@/lib/config';
+import { SUPABASE_INTERACTIVE_TIMEOUT_MS } from '@/lib/supabase-timeouts';
 
 type InvitePayload = { targetUserId?: string; inviteCode?: string };
 
@@ -42,7 +43,7 @@ export async function POST(request: NextRequest) {
   if (error) return NextResponse.json({ error: 'Could not send invitation.' }, { status: 400 });
 
   try {
-    const admin = createAdminClient();
+    const admin = createAdminClient({ timeoutMs: SUPABASE_INTERACTIVE_TIMEOUT_MS });
     const { data: target, error: targetError } = await admin.auth.admin.getUserById(payload.targetUserId);
     if (targetError) throw targetError;
     if (target.user.email) {

@@ -5,6 +5,7 @@ import { randomUUID } from 'node:crypto';
 import { createServerSupabaseClient } from "@/lib/supabase-server";
 import { classifyApiAuthFailure } from "@/lib/api-auth-status";
 import { getPinnedProjectJwksOptions } from '@/lib/api-auth-jwks-config';
+import { createTimeoutFetch, SUPABASE_INTERACTIVE_TIMEOUT_MS } from '@/lib/supabase-timeouts';
 
 // Deliberately untyped (no `<Database>` generic) — matching every other
 // working Supabase client factory in this repo (`createClient()` in
@@ -174,7 +175,12 @@ export async function getApiUser(req: NextRequest): Promise<ApiUserResult> {
           process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
           {
             auth: { autoRefreshToken: false, persistSession: false, detectSessionInUrl: false },
-            global: { headers: { Authorization: `Bearer ${token}` } },
+            // Acts as the signed-in person (role `authenticated`, 8 s statement timeout), so the bound
+            // sits above the database limit and only frees the function when a request is stuck.
+            global: {
+              headers: { Authorization: `Bearer ${token}` },
+              fetch: createTimeoutFetch(SUPABASE_INTERACTIVE_TIMEOUT_MS),
+            },
           },
         );
 

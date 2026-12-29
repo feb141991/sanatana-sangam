@@ -1,3 +1,4 @@
+import { SUPABASE_CRON_TIMEOUT_MS } from '@/lib/supabase-timeouts';
 import { NextRequest, NextResponse } from 'next/server';
 import {
   checkAdminCredentials,
@@ -29,7 +30,7 @@ function limiterKey(kind: string, value: string): string {
 
 function limiterClient() {
   try {
-    return createServiceRoleSupabaseClient();
+    return createServiceRoleSupabaseClient({ timeoutMs: SUPABASE_CRON_TIMEOUT_MS });
   } catch {
     return undefined; // falls back to the in-memory limiter
   }

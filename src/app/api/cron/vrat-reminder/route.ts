@@ -21,6 +21,8 @@ import { fetchIncompleteSeriesOccurrenceIds } from '@/lib/calendar/observance-se
 import { ownReading } from '@/lib/calendar/own-reading';
 import { fetchMemberObservances, MEMBER_PLACE_COLUMNS } from '@/lib/member-observances';
 import { shiftCivilDate } from '@/lib/observance-timing';
+import { withCronTelemetry } from '@/lib/monitoring/with-cron-telemetry';
+import { SUPABASE_CRON_TIMEOUT_MS, supabaseGlobalOptions } from '@/lib/supabase-timeouts';
 
 // The job runs every hour and reaches each member between 09:00 and 11:59 on their own clock. The first run in that window
 // sends; the later ones are refused by the notification key, and catch a member whose quiet hours or a failed run got in
@@ -77,7 +79,7 @@ function buildVratTitle(
   return `${vrat.emoji} ${label} — ${suffix}`;
 }
 
-export async function GET(request: Request) {
+async function handleGET(request: Request) {
   const cronSecret = process.env.CRON_SECRET;
   if (!cronSecret) {
     return NextResponse.json({ error: 'CRON_SECRET is not configured' }, { status: 500 });
@@ -93,7 +95,7 @@ export async function GET(request: Request) {
     return NextResponse.json({ error: 'Missing Supabase env vars' }, { status: 500 });
   }
 
-  const supabase = createClient(supabaseUrl, serviceRoleKey);
+  const supabase = createClient(supabaseUrl, serviceRoleKey, supabaseGlobalOptions(SUPABASE_CRON_TIMEOUT_MS));
   const { isDryRun, skipDelivery, disabledReason } = getNotificationSafetyState('vrat', request);
 
   const pipelineMode = getObservancePipelineMode('vrat');
@@ -361,3 +363,5 @@ export async function GET(request: Request) {
     );
   }
 }
+
+export const GET = withCronTelemetry('/api/cron/vrat-reminder', handleGET);

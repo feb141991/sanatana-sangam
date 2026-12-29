@@ -7,6 +7,7 @@ import {
   isCandidateResolverGloballyEnabled,
   getAllPipelineModesSnapshot,
 } from '@/lib/notification-candidate-pipeline-mode';
+import { SUPABASE_CRON_TIMEOUT_MS } from '@/lib/supabase-timeouts';
 
 export const dynamic = 'force-dynamic';
 
@@ -18,7 +19,7 @@ export async function GET(request: NextRequest) {
   if ('response' in admin) return admin.response;
 
   try {
-    const supabase = createAdminClient() as any;
+    const supabase = createAdminClient({ timeoutMs: SUPABASE_CRON_TIMEOUT_MS }) as any;
     const url = new URL(request.url);
     const batchLimit = Math.max(1, Math.min(500, Number(url.searchParams.get('limit') ?? 50) || 50));
     const eventType = url.searchParams.get('eventType') || undefined;

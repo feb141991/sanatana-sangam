@@ -1,6 +1,7 @@
 import { createServiceRoleSupabaseClient } from '@/lib/admin';
 import { hashPushToken } from '@/lib/push-token-audit';
 import { prunePushBindings, type PushBindingSnapshot } from '@/lib/push-binding';
+import { SUPABASE_CRON_TIMEOUT_MS } from '@/lib/supabase-timeouts';
 
 const EXPO_RECEIPTS_API_URL = 'https://exp.host/--/api/v2/push/getReceipts';
 const MIN_AGE_MS = 15 * 60 * 1000;
@@ -38,7 +39,7 @@ function chunk<T>(items: T[], size: number) {
 }
 
 export async function checkPendingExpoPushReceipts() {
-  const supabase = createServiceRoleSupabaseClient();
+  const supabase = createServiceRoleSupabaseClient({ timeoutMs: SUPABASE_CRON_TIMEOUT_MS });
   const now = Date.now();
   const readyBefore = new Date(now - MIN_AGE_MS).toISOString();
   // Terminal evidence persists 30 days after checking, including late expiry.

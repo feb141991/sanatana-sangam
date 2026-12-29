@@ -6,6 +6,8 @@ import { getNextLocalHourUtc, isHourInQuietWindow, resolveTimeZone } from "@/lib
 import { getRoutinePipelineMode } from '@/lib/notification-candidate-pipeline-mode';
 import { produceMadhyahnNityaCandidate } from '@/lib/nitya-candidate-producer';
 import type { NotificationCandidateInsert } from '@/types/database';
+import { withCronTelemetry } from '@/lib/monitoring/with-cron-telemetry';
+import { SUPABASE_CRON_TIMEOUT_MS, supabaseGlobalOptions } from '@/lib/supabase-timeouts';
 
 // ─── Nitya Karma Madhyahn Reminder Enqueuer Cron ────────────────────────────
 // Schedule: runs daily (e.g. 6:30 AM UTC ≈ 12:00 PM IST).
@@ -37,7 +39,7 @@ const TRADITION_NUDGE: Record<string, { title: string; body: string }> = {
   },
 };
 
-export async function GET(request: Request) {
+async function handleGET(request: Request) {
   const startTime = Date.now();
   const cronSecret = process.env.CRON_SECRET;
   if (!cronSecret) {
@@ -65,7 +67,7 @@ export async function GET(request: Request) {
     return NextResponse.json({ error: "Missing Supabase env vars" }, { status: 500 });
   }
 
-  const supabase = createClient(supabaseUrl, serviceRoleKey);
+  const supabase = createClient(supabaseUrl, serviceRoleKey, supabaseGlobalOptions(SUPABASE_CRON_TIMEOUT_MS));
   const now      = new Date();
 
   try {
@@ -255,3 +257,5 @@ export async function GET(request: Request) {
     );
   }
 }
+
+export const GET = withCronTelemetry('/api/cron/nitya-reminder-madhyahn', handleGET);

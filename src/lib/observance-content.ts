@@ -1,6 +1,7 @@
 import { lookupFestivalData } from '@/lib/festival-data';
 import { gatePublishedStory } from '@/lib/observance-story-gate';
 import { createAdminClient } from '@/lib/supabase-admin';
+import { SUPABASE_INTERACTIVE_TIMEOUT_MS } from '@/lib/supabase-timeouts';
 import type {
   HomeObservanceStoryCard,
   ObservanceShareAudience,
@@ -38,7 +39,7 @@ export async function getPublishedObservanceStoryCards(
   const slugs = [...new Set(observances.map((item) => item.slug))];
   if (slugs.length === 0) return [];
 
-  const db = createAdminClient() as any;
+  const db = createAdminClient({ timeoutMs: SUPABASE_INTERACTIVE_TIMEOUT_MS }) as any;
   const { data: versions, error: versionError } = await db
     .from('observance_story_versions')
     .select(`

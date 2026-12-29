@@ -1,6 +1,7 @@
 import { verifyAdminCookieAuth } from '@/lib/admin-auth';
 import { NextRequest, NextResponse } from 'next/server';
 import { createAdminClient } from '@/lib/supabase-admin';
+import { SUPABASE_CRON_TIMEOUT_MS } from '@/lib/supabase-timeouts';
 
 export async function GET(req: NextRequest) {
   const authError = await verifyAdminCookieAuth(req);
@@ -12,7 +13,7 @@ export async function GET(req: NextRequest) {
   const sort = searchParams.get('sort') || 'newest'; // newest, streak, karma, name
   const userId = searchParams.get('userId');
 
-  const supabase = createAdminClient();
+  const supabase = createAdminClient({ timeoutMs: SUPABASE_CRON_TIMEOUT_MS });
 
   try {
     const sevenDaysAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
@@ -95,7 +96,7 @@ export async function POST(req: NextRequest) {
   if (authError) return authError;
 
   const { userId, action } = await req.json();
-  const supabase = createAdminClient();
+  const supabase = createAdminClient({ timeoutMs: SUPABASE_CRON_TIMEOUT_MS });
 
   try {
     if (action === 'ban' || action === 'unban') {

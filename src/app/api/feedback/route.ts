@@ -4,6 +4,7 @@ import { createAdminClient } from '@/lib/supabase-admin';
 import { rateLimitByIp, rejectLargeRequest } from '@/lib/api-security';
 import { postSlackModerationReport, scheduleSlack } from '@/lib/slack-alerts';
 import { parseFeedbackInput } from '@/lib/feedback-contract';
+import { SUPABASE_INTERACTIVE_TIMEOUT_MS } from '@/lib/supabase-timeouts';
 
 /**
  * Customer Feedback & App Review endpoint.
@@ -33,7 +34,7 @@ export async function POST(request: NextRequest) {
   }
 
   const { user } = await getApiUser(request);
-  const admin = createAdminClient();
+  const admin = createAdminClient({ timeoutMs: SUPABASE_INTERACTIVE_TIMEOUT_MS });
 
   // content_reports needs a reporter. A guest is filed under the official system account,
   // never under a member: a borrowed profile receives the report receipt and could be banned for it.

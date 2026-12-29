@@ -12,6 +12,8 @@ import {
 } from '@/lib/observance-notification-source';
 import { fetchMemberObservances } from '@/lib/member-observances';
 import { shiftCivilDate } from '@/lib/observance-timing';
+import { withCronTelemetry } from '@/lib/monitoring/with-cron-telemetry';
+import { SUPABASE_CRON_TIMEOUT_MS, supabaseGlobalOptions } from '@/lib/supabase-timeouts';
 
 function isMissingObservanceModel(error: unknown): boolean {
   const message = error instanceof Error ? error.message : String(error ?? '');
@@ -19,7 +21,7 @@ function isMissingObservanceModel(error: unknown): boolean {
 }
 
 // ─── Observance Schedule Enqueuer Cron ──────────────────────────────────────
-// Schedule: runs daily (e.g. 06:00 UTC).
+// Schedule: runs daily (06:08 UTC per vercel.json; kept off 06:00 so it does not share a slot with shloka-reminder).
 //
 // Evaluates reviewed canonical occurrences across user preferences, traditions,
 // timezones, and lead days (D-7, D-1, D0). Generates deterministic pending rows
@@ -32,7 +34,7 @@ function isMissingObservanceModel(error: unknown): boolean {
 // When category pipeline mode is 'schedule', legacy crons abort and this job
 // safely schedules notifications to be delivered by notification-dispatch.
 
-export async function GET(request: Request) {
+async function handleGET(request: Request) {
   const cronSecret = process.env.CRON_SECRET;
   if (!cronSecret) {
     return NextResponse.json({ error: 'CRON_SECRET is not configured' }, { status: 500 });
@@ -49,7 +51,7 @@ export async function GET(request: Request) {
     return NextResponse.json({ error: 'Missing Supabase env vars' }, { status: 500 });
   }
 
-  const supabase = createClient(supabaseUrl, serviceRoleKey);
+  const supabase = createClient(supabaseUrl, serviceRoleKey, supabaseGlobalOptions(SUPABASE_CRON_TIMEOUT_MS));
   const url = new URL(request.url);
   const isPreview = url.searchParams.get('preview') === 'true' || url.searchParams.get('dryRun') === 'true';
   const categoryParamRaw = url.searchParams.get('category')?.toLowerCase();
@@ -263,3 +265,5 @@ export async function GET(request: Request) {
     );
   }
 }
+
+export const GET = withCronTelemetry('/api/cron/observance-schedule', handleGET);

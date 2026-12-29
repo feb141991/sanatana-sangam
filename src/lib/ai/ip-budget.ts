@@ -1,5 +1,6 @@
 import { checkDurableRateLimit, clientIp } from '@/lib/api-security';
 import { createAdminClient } from '@/lib/supabase-admin';
+import { SUPABASE_INTERACTIVE_TIMEOUT_MS } from '@/lib/supabase-timeouts';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -11,7 +12,7 @@ const DAY_MS = 24 * 60 * 60 * 1000;
 export async function checkAiDailyBudget(req: Request, keyPrefix: string, limit: number) {
   let client: ReturnType<typeof createAdminClient> | undefined;
   try {
-    client = createAdminClient();
+    client = createAdminClient({ timeoutMs: SUPABASE_INTERACTIVE_TIMEOUT_MS });
   } catch {
     client = undefined; // checkDurableRateLimit then counts in memory
   }

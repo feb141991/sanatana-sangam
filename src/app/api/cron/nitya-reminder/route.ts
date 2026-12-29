@@ -9,6 +9,8 @@ import { getAshramaNudgeSuffix, type LifeStage } from '@/lib/ashrama';
 import { getRoutinePipelineMode } from '@/lib/notification-candidate-pipeline-mode';
 import { produceMorningNityaCandidate } from '@/lib/nitya-candidate-producer';
 import type { NotificationCandidateInsert } from '@/types/database';
+import { withCronTelemetry } from '@/lib/monitoring/with-cron-telemetry';
+import { SUPABASE_CRON_TIMEOUT_MS, supabaseGlobalOptions } from '@/lib/supabase-timeouts';
 
 // ─── Nitya Karma Morning Reminder Cron ───────────────────────────────────────
 // Schedule: runs twice daily — 10:30 PM UTC (≈ 4 AM IST) and 6 AM UTC.
@@ -24,7 +26,7 @@ const TARGET_LOCAL_HOUR   = 5;          // ~5 AM in user's local timezone
 const RAHU_TOLERANCE_MS   = 5 * 60_000; // 5-min grace on Rahu window edges
 const BRAHMA_TOLERANCE_MS = 60 * 60_000; // ±60 min around Brahma Muhurta window
 
-export async function GET(request: Request) {
+async function handleGET(request: Request) {
   const cronSecret = process.env.CRON_SECRET;
   if (!cronSecret) {
     return NextResponse.json({ error: 'CRON_SECRET is not configured' }, { status: 500 });
@@ -44,7 +46,7 @@ export async function GET(request: Request) {
     );
   }
 
-  const supabase = createClient(supabaseUrl, serviceRoleKey);
+  const supabase = createClient(supabaseUrl, serviceRoleKey, supabaseGlobalOptions(SUPABASE_CRON_TIMEOUT_MS));
   // Pipeline Mode check: legacy | candidate | disabled
   const pipelineMode = getRoutinePipelineMode('nitya');
   if (pipelineMode === 'disabled') {
@@ -335,3 +337,5 @@ export async function GET(request: Request) {
     );
   }
 }
+
+export const GET = withCronTelemetry('/api/cron/nitya-reminder', handleGET);

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createServerSupabaseClient } from '@/lib/supabase-server';
 import { createAdminClient } from '@/lib/supabase-admin';
+import { SUPABASE_CRON_TIMEOUT_MS } from '@/lib/supabase-timeouts';
 
 export async function POST(req: NextRequest) {
   try {
@@ -66,7 +67,7 @@ export async function POST(req: NextRequest) {
 
     // If approved, award karma to the submitter using the service role admin client
     if (status === 'approved') {
-      const adminClient = createAdminClient() as any;
+      const adminClient = createAdminClient({ timeoutMs: SUPABASE_CRON_TIMEOUT_MS }) as any;
       const today = new Date().toISOString().slice(0, 10);
 
       const { data: rpcData, error: rpcError } = await adminClient.rpc('award_karma', {

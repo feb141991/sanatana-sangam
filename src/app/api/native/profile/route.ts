@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 
 import { getApiAuthFailureResponse, getApiUser } from "@/lib/api-auth";
 import { createAdminClient } from "@/lib/supabase-admin";
+import { SUPABASE_INTERACTIVE_TIMEOUT_MS } from '@/lib/supabase-timeouts';
 import { isValidObservanceReminderTime, sanitizeObservanceLeadDays } from "@/lib/observance-preferences";
 import { parseIsoDate } from "@/lib/iso-date";
 
@@ -415,7 +416,7 @@ export async function PATCH(req: NextRequest) {
     }
 
     if ("username" in updates && typeof updates.username === "string") {
-      const admin = createAdminClient();
+      const admin = createAdminClient({ timeoutMs: SUPABASE_INTERACTIVE_TIMEOUT_MS });
       const { data: existingUsername, error: usernameError } = await admin
         .from("profiles")
         .select("id")

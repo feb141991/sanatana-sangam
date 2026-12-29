@@ -2,6 +2,7 @@ import crypto from 'crypto';
 import { createAdminClient } from '@/lib/supabase-admin';
 import { emitEvent } from '@/lib/monitoring/events';
 import type { PathshalaExplainInput } from '@/lib/ai/contracts';
+import { SUPABASE_CRON_TIMEOUT_MS } from '@/lib/supabase-timeouts';
 
 /**
  * Persistent cache for stable reasoning outputs (explanations, generations).
@@ -90,7 +91,7 @@ export async function fetchReasoningCache(
   }
 
   try {
-    const supabase = createAdminClient();
+    const supabase = createAdminClient({ timeoutMs: SUPABASE_CRON_TIMEOUT_MS });
     const path = getStoragePath(task, key);
 
     const { data, error } = await supabase.storage
@@ -146,7 +147,7 @@ export async function storeReasoningCache(
   setToL1(task, key, output);
 
   try {
-    const supabase = createAdminClient();
+    const supabase = createAdminClient({ timeoutMs: SUPABASE_CRON_TIMEOUT_MS });
     const path = getStoragePath(task, key);
     const jsonContent = JSON.stringify(output, null, 2);
     const buffer = Buffer.from(jsonContent, 'utf-8');

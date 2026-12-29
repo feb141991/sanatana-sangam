@@ -11,7 +11,7 @@ export async function GET(request: NextRequest) {
   const authError = await verifyAdminCookieAuth(request);
   if (authError) return authError;
 
-  const supabase = createAdminClient(DEFAULT_SUPABASE_HEALTH_TIMEOUT_MS);
+  const supabase = createAdminClient({ timeoutMs: DEFAULT_SUPABASE_HEALTH_TIMEOUT_MS });
 
   try {
     const [

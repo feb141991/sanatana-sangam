@@ -6,6 +6,7 @@ import { createServiceRoleSupabaseClient } from '@/lib/admin';
 import { loadSubscriptionEvents, subscriptionSettings } from '@/lib/calendar/subscription-feed';
 import type { CalendarSubscriptionSettings } from '@/lib/calendar/subscription-feed';
 import type { Json } from '@/types/database';
+import { SUPABASE_CRON_TIMEOUT_MS } from '@/lib/supabase-timeouts';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -46,7 +47,7 @@ export async function POST(request: NextRequest) {
     await loadSubscriptionEvents(resolved.supabase, settings);
     const token = randomBytes(32).toString('hex');
     feedUrl(token);
-    const admin = createServiceRoleSupabaseClient();
+    const admin = createServiceRoleSupabaseClient({ timeoutMs: SUPABASE_CRON_TIMEOUT_MS });
     // PK user_id makes retries/concurrent requests idempotent. Never rotate an
     // existing link silently: callers explicitly revoke before changing settings.
     const { error } = await admin.from('calendar_subscriptions').upsert({ user_id: resolved.userId!, token,

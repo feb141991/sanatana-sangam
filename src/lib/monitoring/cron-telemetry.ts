@@ -1,5 +1,9 @@
 import { createAdminClient } from '@/lib/supabase-admin';
 import { emitEvent, type MonitoringEvent } from '@/lib/monitoring/events';
+import { SUPABASE_CRON_TIMEOUT_MS } from '@/lib/supabase-timeouts';
+
+/** Upper bound for the monitoring_events write that records one cron run. */
+export const CRON_TELEMETRY_WRITE_TIMEOUT_MS = 5_000;
 
 export type CronCategory = 'reminders' | 'calendar' | 'ai' | 'maintenance';
 
@@ -24,7 +28,7 @@ export interface CronExecutionTelemetry {
   errorMessage?: string | null;
   errorCode?: string | null;
   payloadSummary?: Record<string, unknown> | null;
-  triggeredBy: 'vercel_cron' | 'admin_manual';
+  triggeredBy: 'vercel_cron' | 'pg_cron' | 'admin_manual';
 }
 
 export interface HourlyBucket24h {
@@ -319,7 +323,7 @@ export const CRON_CATALOGUE: CronDefinition[] = [
     id: 'sync-live-darshans',
     name: 'Sync Live Darshan Streams',
     route: '/api/cron/sync-live-darshans',
-    schedule: '0 5 * * *',
+    schedule: '8 5 * * *',
     scheduleHuman: 'Daily at 05:00 UTC',
     category: 'maintenance',
     description: 'Verifies active YouTube streams and RTMP health for partnered temples.',
@@ -329,7 +333,7 @@ export const CRON_CATALOGUE: CronDefinition[] = [
     id: 'check-live-darshans',
     name: 'Check Darshan Heartbeat',
     route: '/api/cron/check-live-darshans',
-    schedule: '30 5 * * *',
+    schedule: '38 5 * * *',
     scheduleHuman: 'Daily at 05:30 UTC',
     category: 'maintenance',
     description: 'Heartbeat probe on live feeds, marking offline streams automatically.',
@@ -373,9 +377,15 @@ export async function recordCronTelemetry(params: {
   durationMs: number;
   error?: unknown;
   responseData?: unknown;
-  triggeredBy?: "vercel_cron" | "admin_manual";
-}): Promise<void> {
-  const { route, statusCode, durationMs, error, responseData, triggeredBy = "vercel_cron" } = params;
+  triggeredBy?: "vercel_cron" | "pg_cron" | "admin_manual";
+  /**
+   * Also pass the event to emitEvent (default true, as before): that keeps it in the in-process buffer, queues a
+   * SECOND insert of the same row for the next flush, and posts a Slack alert for every 5xx. `withCronTelemetry`
+   * passes false: it wants exactly one durable row and no page.
+   */
+  emit?: boolean;
+}): Promise<boolean> {
+  const { route, statusCode, durationMs, error, responseData, triggeredBy = "vercel_cron", emit = true } = params;
 
   const isOk = statusCode >= 200 && statusCode < 300;
   const severity: "P0" | "P1" | "P2" | "P3" = isOk ? "P3" : statusCode >= 500 ? "P1" : "P2";
@@ -413,18 +423,27 @@ export async function recordCronTelemetry(params: {
   };
 
   // Immediate durable insert to Supabase so that status matrix reflects changes instantly
+  let written = false;
   try {
-    const supabase = createAdminClient() as any;
-    await supabase.from("monitoring_events").insert([eventPayload]);
+    // Bounded: recording a run must never hold a function open behind a database that cannot answer.
+    const supabase = createAdminClient({ timeoutMs: CRON_TELEMETRY_WRITE_TIMEOUT_MS }) as any;
+    const { error: insertError } = await supabase.from("monitoring_events").insert([eventPayload]);
+    if (insertError) {
+      // supabase-js reports a failed insert (a timeout, a constraint, a full table) as a value, not a throw.
+      console.warn("[Cron Telemetry] Immediate insert failed:", insertError.code || insertError.name || "unknown");
+    } else {
+      written = true;
+    }
   } catch (err) {
     console.warn("[Cron Telemetry] Immediate insert warning:", err);
   }
 
-  emitEvent(eventPayload);
+  if (emit) emitEvent(eventPayload);
+  return written;
 }
 
 export async function fetchCronStatusMatrix(): Promise<CronStatusSummary[]> {
-  const supabase = createAdminClient();
+  const supabase = createAdminClient({ timeoutMs: SUPABASE_CRON_TIMEOUT_MS });
   const twentyFourHoursAgo = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
 
   const { data: eventsData } = await supabase

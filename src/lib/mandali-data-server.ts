@@ -17,6 +17,7 @@ import {
 } from '@/lib/mandali-prompts';
 import type { MandaliCommentPreview, MandaliData, MandaliFeedPage, MandaliFeedPost, MandaliPoll, MandaliProfile, MandaliPublicIdentity } from '@/lib/mandali-contract';
 import type { EventRsvp, Post, PostComment, PostCommentWithAuthor, PostWithAuthor, Profile } from '@/types/database';
+import { SUPABASE_CRON_TIMEOUT_MS } from '@/lib/supabase-timeouts';
 
 const BLEND_THRESHOLD = 5;
 const FEED_PAGE_DEFAULT_LIMIT = 20;
@@ -194,7 +195,7 @@ function commentAuthorRelation(author?: SafeAuthor): PostCommentWithAuthor['prof
 
 async function loadSafeAuthors(ids: string[]) {
   if (ids.length === 0) return new Map<string, SafeAuthor>();
-  const admin = createAdminClient();
+  const admin = createAdminClient({ timeoutMs: SUPABASE_CRON_TIMEOUT_MS });
   const { data, error } = await admin
     .from('profiles')
     .select('id, username, avatar_url')
@@ -250,7 +251,7 @@ async function hydrateComments(rows: PostComment[]) {
 }
 
 export async function loadMandaliDataForUser(userId: string): Promise<MandaliData> {
-  const admin = createAdminClient();
+  const admin = createAdminClient({ timeoutMs: SUPABASE_CRON_TIMEOUT_MS });
   const [profileResult, safetyState] = await Promise.all([
     admin.from('profiles').select('*, mandalis(name, city, country, member_count)').eq('id', userId).single(),
     getUserSafetyState(admin, userId),
@@ -533,7 +534,7 @@ export async function loadPostComments(
   postId: string,
   { cursor, limit }: { cursor?: string | null; limit?: number } = {},
 ): Promise<PostCommentsPage> {
-  const admin = createAdminClient();
+  const admin = createAdminClient({ timeoutMs: SUPABASE_CRON_TIMEOUT_MS });
   const safetyState = await getUserSafetyState(admin, userId);
   const pageSize = Math.min(Math.max(limit ?? COMMENT_PAGE_DEFAULT_LIMIT, 1), COMMENT_PAGE_MAX_LIMIT);
   const decodedCursor = cursor ? decodeFeedCursor(cursor) : null;
@@ -601,7 +602,7 @@ export async function loadSingleComment(
   postId: string,
   commentId: string,
 ): Promise<PostCommentWithAuthor | null> {
-  const admin = createAdminClient();
+  const admin = createAdminClient({ timeoutMs: SUPABASE_CRON_TIMEOUT_MS });
   const safetyState = await getUserSafetyState(admin, userId);
 
   const { data, error } = await admin
@@ -624,7 +625,7 @@ export async function loadMandaliFeedPage(
   userId: string,
   { cursor, limit }: { cursor?: string | null; limit?: number } = {},
 ): Promise<MandaliFeedPage> {
-  const admin = createAdminClient();
+  const admin = createAdminClient({ timeoutMs: SUPABASE_CRON_TIMEOUT_MS });
   const pageSize = Math.min(Math.max(limit ?? FEED_PAGE_DEFAULT_LIMIT, 1), FEED_PAGE_MAX_LIMIT);
   const decodedCursor = cursor ? decodeFeedCursor(cursor) : null;
   const isFirstPage = !decodedCursor;
@@ -740,7 +741,7 @@ export async function loadMandaliNotificationTarget(
   userId: string,
   target: { postId: string; commentId?: string } | { requestId: string },
 ): Promise<MandaliNotificationTarget | null> {
-  const admin = createAdminClient();
+  const admin = createAdminClient({ timeoutMs: SUPABASE_CRON_TIMEOUT_MS });
   const [profileResult, safety] = await Promise.all([
     admin.from('profiles').select('mandali_id, app_language, is_banned, is_deleting').eq('id', userId).maybeSingle(),
     getUserSafetyState(admin, userId),

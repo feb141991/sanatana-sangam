@@ -3,6 +3,7 @@ import { verifyAdminCookieAuth } from '@/lib/admin-auth';
 import { createServiceRoleSupabaseClient } from '@/lib/admin';
 import { sendPushNotification } from '@/lib/push-server';
 import { interpolateTemplate } from '@/lib/notification-templates';
+import { SUPABASE_CRON_TIMEOUT_MS } from '@/lib/supabase-timeouts';
 
 export const dynamic = 'force-dynamic';
 
@@ -20,7 +21,7 @@ export async function POST(request: NextRequest) {
   const renderedTitle = interpolateTemplate(titleTemplate, sampleVars || {});
   const renderedBody = interpolateTemplate(bodyTemplate, sampleVars || {});
 
-  const supabase = createServiceRoleSupabaseClient();
+  const supabase = createServiceRoleSupabaseClient({ timeoutMs: SUPABASE_CRON_TIMEOUT_MS });
   let userIds: string[] = [];
 
   if (targetUserId) {

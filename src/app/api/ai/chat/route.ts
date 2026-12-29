@@ -27,6 +27,7 @@ import {
 } from '@/lib/ai/chat-answer-cache';
 import { getActiveChatModelId } from '@/lib/ai/providers/inference';
 import { createAdminClient } from '@/lib/supabase-admin';
+import { SUPABASE_CRON_TIMEOUT_MS } from '@/lib/supabase-timeouts';
 
 // ─── Config ────────────────────────────────────────────────────────────────
 const MAX_CHAT_BODY_BYTES = 32 * 1024;
@@ -186,7 +187,7 @@ function systemPromptFingerprint(): string {
 /** The remembered-answer store uses the service role (the table has no user policies). Unavailable means no memory, not an outage. */
 function answerCacheDb(): AnswerCacheDb | null {
   try {
-    return createAdminClient() as unknown as AnswerCacheDb;
+    return createAdminClient({ timeoutMs: SUPABASE_CRON_TIMEOUT_MS }) as unknown as AnswerCacheDb;
   } catch {
     return null;
   }

@@ -3,6 +3,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { getApiAuthFailureResponse, getApiUser } from '@/lib/api-auth';
 import { createAdminClient } from '@/lib/supabase-admin';
 import { rateLimitByIp, rejectLargeRequest } from '@/lib/api-security';
+import { SUPABASE_INTERACTIVE_TIMEOUT_MS } from '@/lib/supabase-timeouts';
 
 const REASONS = new Set(['harassment', 'hate', 'sexual_content', 'violence', 'spam', 'impersonation', 'privacy', 'other']);
 const TARGETS = {
@@ -32,7 +33,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: 'You cannot report your own profile.' }, { status: 400 });
   }
 
-  const admin = createAdminClient();
+  const admin = createAdminClient({ timeoutMs: SUPABASE_INTERACTIVE_TIMEOUT_MS });
   const target = TARGETS[targetType as keyof typeof TARGETS];
   const { data: row, error: targetError } = await admin
     .from(target.table)

@@ -1,8 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createAdminClient } from '@/lib/supabase-admin';
+import { SUPABASE_BATCH_TIMEOUT_MS } from '@/lib/supabase-timeouts';
 import { emitError, emitEvent } from '@/lib/monitoring/events';
 import { fetchYouTubeVideoMeta, isValidYouTubeChannelId, isValidYouTubeVideoId } from '@/lib/live-darshan-validation';
 import type { LiveDarshanHealthStatus } from '@/lib/live-streams';
+import { withCronTelemetry } from '@/lib/monitoring/with-cron-telemetry';
 
 type LiveDarshanHealthRow = {
   id: string;
@@ -51,7 +53,7 @@ async function applyHealthUpdate(
   }
 }
 
-export async function GET(req: NextRequest) {
+async function handleGET(req: NextRequest) {
   const cronSecret = process.env.CRON_SECRET;
   if (!cronSecret) {
     return NextResponse.json({ error: 'CRON_SECRET is not configured' }, { status: 500 });
@@ -61,7 +63,7 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
 
-  const supabase = createAdminClient();
+  const supabase = createAdminClient({ timeoutMs: SUPABASE_BATCH_TIMEOUT_MS });
   const startTime = Date.now();
   const now = new Date().toISOString();
 
@@ -220,3 +222,5 @@ export async function GET(req: NextRequest) {
 
   return NextResponse.json({ success: true, audited: activeRows.length, issues });
 }
+
+export const GET = withCronTelemetry('/api/cron/check-live-darshans', handleGET);

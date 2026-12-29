@@ -4,6 +4,8 @@ import { getCandidateTypePipelineMode, shouldProcessCandidateType } from '@/lib/
 import { getLocalDateIso, isValidTimeZone } from '@/lib/sacred-time';
 import { produceSankalpaMidpointCandidate } from '@/lib/sankalpa-midpoint-candidate';
 import type { NotificationCandidateInsert } from '@/types/database';
+import { withCronTelemetry } from '@/lib/monitoring/with-cron-telemetry';
+import { SUPABASE_CRON_TIMEOUT_MS, supabaseGlobalOptions } from '@/lib/supabase-timeouts';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
@@ -53,7 +55,7 @@ function parseActiveSankalpas(value: unknown): ActiveSankalpa[] {
   });
 }
 
-export async function GET(request: Request) {
+async function handleGET(request: Request) {
   const secret = process.env.CRON_SECRET;
   if (!secret) return NextResponse.json({ error: 'CRON_SECRET is not configured' }, { status: 500 });
   if (request.headers.get('authorization') !== `Bearer ${secret}`) {
@@ -76,7 +78,7 @@ export async function GET(request: Request) {
     return NextResponse.json({ error: 'Missing Supabase environment' }, { status: 500 });
   }
 
-  const supabase = createClient(supabaseUrl, serviceRoleKey);
+  const supabase = createClient(supabaseUrl, serviceRoleKey, supabaseGlobalOptions(SUPABASE_CRON_TIMEOUT_MS));
   const now = new Date();
 
   try {
@@ -175,3 +177,5 @@ export async function GET(request: Request) {
     );
   }
 }
+
+export const GET = withCronTelemetry('/api/cron/sankalpa-checkin', handleGET);

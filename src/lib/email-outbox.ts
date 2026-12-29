@@ -4,6 +4,7 @@ import { createServiceRoleSupabaseClient } from '@/lib/admin';
 import { sendShoonayaEmail, type EmailOptions } from '@/lib/email';
 import { buildDeletionNotice } from '@/lib/account-deletion-email';
 import type { Database, Json } from '@/types/database';
+import { SUPABASE_CRON_TIMEOUT_MS } from '@/lib/supabase-timeouts';
 
 export type EmailOutboxTemplate =
   | 'onboarding_welcome'
@@ -79,7 +80,7 @@ function buildStoredPayload(input: EnqueueEmailInput): Json {
 }
 
 export async function enqueueShoonayaEmail(input: EnqueueEmailInput): Promise<'queued' | 'already_queued'> {
-  const admin = createServiceRoleSupabaseClient();
+  const admin = createServiceRoleSupabaseClient({ timeoutMs: SUPABASE_CRON_TIMEOUT_MS });
   const { data, error } = await admin
     .from('email_outbox')
     .upsert({
@@ -270,7 +271,7 @@ async function processClaimedRow(admin: AdminClient, row: EmailOutboxRow, worker
 }
 
 export async function processEmailOutboxBatch(
-  admin: AdminClient = createServiceRoleSupabaseClient(),
+  admin: AdminClient = createServiceRoleSupabaseClient({ timeoutMs: SUPABASE_CRON_TIMEOUT_MS }),
   workerId: string = randomUUID(),
   limit: number = 20,
 ): Promise<EmailOutboxRunResult> {

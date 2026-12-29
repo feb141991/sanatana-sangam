@@ -3,6 +3,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { getApiAuthFailureResponse, getApiUser } from '@/lib/api-auth';
 import { createServiceRoleSupabaseClient } from '@/lib/admin';
 import { deliverQueuedEmailSoon } from '@/lib/email-outbox-dispatch';
+import { SUPABASE_INTERACTIVE_TIMEOUT_MS } from '@/lib/supabase-timeouts';
 import { createHmac } from 'node:crypto';
 
 export const dynamic = 'force-dynamic';
@@ -31,7 +32,7 @@ export async function POST(request: NextRequest) {
   }
   const platform = payload.platform === 'ios' || payload.platform === 'android' ? payload.platform : 'other';
   const deviceHash = createHmac('sha256', secret).update(payload.installationId.toLowerCase()).digest('hex');
-  const { data, error } = await createServiceRoleSupabaseClient().rpc('register_email_security_device', {
+  const { data, error } = await createServiceRoleSupabaseClient({ timeoutMs: SUPABASE_INTERACTIVE_TIMEOUT_MS }).rpc('register_email_security_device', {
     p_user_id: user.id,
     p_device_hash: deviceHash,
     p_platform: platform,

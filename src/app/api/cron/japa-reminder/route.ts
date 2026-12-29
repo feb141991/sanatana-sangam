@@ -12,6 +12,8 @@ import {
   produceJapaCandidate,
 } from '@/lib/japa-candidate-producer';
 import type { NotificationCandidateInsert } from '@/types/database';
+import { withCronTelemetry } from '@/lib/monitoring/with-cron-telemetry';
+import { SUPABASE_CRON_TIMEOUT_MS, supabaseGlobalOptions } from '@/lib/supabase-timeouts';
 
 export const dynamic = 'force-dynamic';
 
@@ -38,7 +40,7 @@ type UserDateGroup = {
   notification_quiet_hours_end?: number | null;
 };
 
-export async function GET(request: Request) {
+async function handleGET(request: Request) {
   // Auth
   const cronSecret = process.env.CRON_SECRET;
   if (!cronSecret) {
@@ -68,7 +70,7 @@ export async function GET(request: Request) {
   }
 
   const { isDryRun, skipDelivery, disabledReason } = getNotificationSafetyState('japa', request);
-  const supabase = createClient(supabaseUrl, serviceRoleKey);
+  const supabase = createClient(supabaseUrl, serviceRoleKey, supabaseGlobalOptions(SUPABASE_CRON_TIMEOUT_MS));
   const now = new Date();
 
   try {
@@ -295,3 +297,5 @@ export async function GET(request: Request) {
     );
   }
 }
+
+export const GET = withCronTelemetry('/api/cron/japa-reminder', handleGET);

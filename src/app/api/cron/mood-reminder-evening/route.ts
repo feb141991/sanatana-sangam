@@ -5,6 +5,8 @@ import { enqueueNotificationSchedule } from '@/lib/notification-schedule-queue';
 import { getRoutinePipelineMode } from '@/lib/notification-candidate-pipeline-mode';
 import { produceMoodCandidate } from '@/lib/mood-candidate-producer';
 import type { NotificationCandidateInsert } from '@/types/database';
+import { withCronTelemetry } from '@/lib/monitoring/with-cron-telemetry';
+import { SUPABASE_CRON_TIMEOUT_MS, supabaseGlobalOptions } from '@/lib/supabase-timeouts';
 
 // ─── Evening Mood Check-In Reminder ──────────────────────────────────────────
 // Schedule: 30 12 * * * (12:30 PM UTC = ~6 PM IST, early evening UK time)
@@ -17,7 +19,7 @@ import type { NotificationCandidateInsert } from '@/types/database';
 // Under 'disabled' mode: halts immediately.
 // ─────────────────────────────────────────────────────────────────────────────
 
-export async function GET(request: Request) {
+async function handleGET(request: Request) {
   const cronSecret = process.env.CRON_SECRET;
   if (!cronSecret) {
     return NextResponse.json({ error: 'CRON_SECRET is not configured' }, { status: 500 });
@@ -44,7 +46,7 @@ export async function GET(request: Request) {
     return NextResponse.json({ error: 'Missing Supabase env vars' }, { status: 500 });
   }
 
-  const supabase = createClient(supabaseUrl, serviceRoleKey);
+  const supabase = createClient(supabaseUrl, serviceRoleKey, supabaseGlobalOptions(SUPABASE_CRON_TIMEOUT_MS));
 
   try {
     const now = new Date();
@@ -198,3 +200,5 @@ export async function GET(request: Request) {
     );
   }
 }
+
+export const GET = withCronTelemetry('/api/cron/mood-reminder-evening', handleGET);

@@ -6,6 +6,7 @@ import {
 } from '@/lib/early-access-policy';
 import { createServiceRoleSupabaseClient } from '@/lib/admin';
 import { NextRequest, NextResponse } from 'next/server';
+import { SUPABASE_CRON_TIMEOUT_MS } from '@/lib/supabase-timeouts';
 
 export const dynamic = 'force-dynamic';
 
@@ -138,7 +139,7 @@ export async function GET(req: NextRequest) {
   const { searchParams } = new URL(req.url);
   const filters = parseEarlyAccessFilters(searchParams);
   try {
-    const supabase = createServiceRoleSupabaseClient();
+    const supabase = createServiceRoleSupabaseClient({ timeoutMs: SUPABASE_CRON_TIMEOUT_MS });
     if (searchParams.get('format') === 'csv') return await exportCsv(supabase, filters);
 
     const page = parsePositiveInteger(searchParams.get('page'), 1, 1_000_000);

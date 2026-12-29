@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 
 import { getApiAuthFailureResponse, getApiUser } from '@/lib/api-auth';
 import { createServiceRoleSupabaseClient } from '@/lib/admin';
+import { SUPABASE_CRON_TIMEOUT_MS } from '@/lib/supabase-timeouts';
 import { sendPushNotification } from '@/lib/push-server';
 
 export const runtime = 'nodejs';
@@ -39,7 +40,11 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: 'notificationKey is required' }, { status: 400 });
   }
 
-  const supabase = createServiceRoleSupabaseClient();
+  // Longer bound than other user-facing routes, on purpose: the row is claimed (pushed_at set) BEFORE the push is sent, so a retry after a
+
+  // claim that committed but was cut off finds it already pushed and sends nothing. Cutting the claim off at 10 s would lose that push.
+
+  const supabase = createServiceRoleSupabaseClient({ timeoutMs: SUPABASE_CRON_TIMEOUT_MS });
   const { data: claimed, error: claimError } = await supabase
     .from('notifications')
     .update({ pushed_at: new Date().toISOString() })

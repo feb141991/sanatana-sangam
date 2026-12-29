@@ -2,11 +2,15 @@ import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
 import { cookies } from 'next/headers';
 import { verifyAdminToken, ADMIN_COOKIE } from '@/lib/admin-auth';
-import { createTimedFetch } from '@/lib/supabase-timed-fetch';
+import { SUPABASE_CRON_TIMEOUT_MS, supabaseGlobalOptions, type SupabaseClientTimeoutOptions } from '@/lib/supabase-timeouts';
 
 // ── Service-role Supabase client (for admin DB operations) ────────────────────
 
-export function createServiceRoleSupabaseClient(timeoutMs?: number) {
+/**
+ * Pass `timeoutMs` (see src/lib/supabase-timeouts.ts) where the right bound is known. Without it the
+ * client has no request bound, exactly as before.
+ */
+export function createServiceRoleSupabaseClient(options: SupabaseClientTimeoutOptions = {}) {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
 
@@ -20,7 +24,7 @@ export function createServiceRoleSupabaseClient(timeoutMs?: number) {
       persistSession: false,
       detectSessionInUrl: false,
     },
-    ...(timeoutMs ? { global: { fetch: createTimedFetch(timeoutMs) } } : {}),
+    ...supabaseGlobalOptions(options.timeoutMs),
   });
 }
 
@@ -48,6 +52,6 @@ export async function requireAdminAccess(req?: NextRequest): Promise<AdminContex
 
   return {
     username: session.username,
-    supabase: createServiceRoleSupabaseClient(),
+    supabase: createServiceRoleSupabaseClient({ timeoutMs: SUPABASE_CRON_TIMEOUT_MS }),
   };
 }

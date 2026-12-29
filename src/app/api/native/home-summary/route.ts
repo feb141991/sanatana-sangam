@@ -5,6 +5,7 @@ import { ServerTimingCollector } from '@/lib/server-timing';
 import { mapHeroAssetToTheme, resolveHomeHeroTheme, type HeroAssetRow, type HomeHeroTheme } from '@/config/festivalThemes';
 import { getApiAuthFailureResponse, getApiUser, getDeletedAccountResponse } from '@/lib/api-auth';
 import { createAdminClient } from '@/lib/supabase-admin';
+import { SUPABASE_INTERACTIVE_TIMEOUT_MS } from '@/lib/supabase-timeouts';
 import { resolveAuthProfile, type AuthProfileOutcome } from '@/lib/auth-profile';
 import { getDharmVeerRoster, selectDharmVeerOfTheDayFromRoster } from '@/lib/dharm-veer-db';
 import { NATIVE_NITYA_STEP_ORDER, countCompletedNativeNityaSteps } from '@/lib/native-nitya-karma';
@@ -740,7 +741,7 @@ export async function GET(request: NextRequest) {
           // observance_occurrences itself (this function's other reads) is
           // public, published content, not per-user data, so reading it via the
           // admin client changes nothing about what's exposed.
-          supabase: createAdminClient(),
+          supabase: createAdminClient({ timeoutMs: SUPABASE_INTERACTIVE_TIMEOUT_MS }),
           fromDate: today,
           toDate: calendarTo,
           tradition,
@@ -1075,7 +1076,7 @@ export async function GET(request: NextRequest) {
       // The viewport window stays unchanged. Completeness needs earlier and later
       // siblings too; a forward-only slice otherwise falsely marks active journeys pending.
       const familySection = await settleOptionalSection(
-        fetchSeriesCompositionResults(createAdminClient(), seriesResults, seriesOptions),
+        fetchSeriesCompositionResults(createAdminClient({ timeoutMs: SUPABASE_INTERACTIVE_TIMEOUT_MS }), seriesResults, seriesOptions),
         DB_TIMEOUT, seriesResults,
       );
       if (familySection.status !== 'ready') degradedSections.add('calendar_series_siblings');

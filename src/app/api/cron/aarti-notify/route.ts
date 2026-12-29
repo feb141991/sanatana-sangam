@@ -3,6 +3,8 @@ import { createClient } from '@supabase/supabase-js';
 import { sendPushNotification } from '@/lib/push-server';
 import { buildNotificationSafetyResponse, getNotificationSafetyState } from '@/lib/notification-safety';
 import { AARTI_TIMES, resolveActiveLiveStreams } from '@/lib/live-streams';
+import { withCronTelemetry } from '@/lib/monitoring/with-cron-telemetry';
+import { SUPABASE_CRON_TIMEOUT_MS, supabaseGlobalOptions } from '@/lib/supabase-timeouts';
 
 /**
  * Aarti Notify Cron
@@ -15,7 +17,7 @@ import { AARTI_TIMES, resolveActiveLiveStreams } from '@/lib/live-streams';
  * one stream, groups them by stream, and sends a personalised push notification.
  */
 
-export async function GET(request: Request) {
+async function handleGET(request: Request) {
   // ── Auth ──────────────────────────────────────────────────────────────────
   const cronSecret = process.env.CRON_SECRET;
   if (!cronSecret) {
@@ -37,7 +39,7 @@ export async function GET(request: Request) {
     return NextResponse.json({ error: 'Missing Supabase env vars' }, { status: 500 });
   }
 
-  const supabase   = createClient(supabaseUrl, serviceRoleKey);
+  const supabase   = createClient(supabaseUrl, serviceRoleKey, supabaseGlobalOptions(SUPABASE_CRON_TIMEOUT_MS));
   const safetyState = getNotificationSafetyState('aarti', request);
   const notifyCol  = slot === 'morning' ? 'notify_morning' : 'notify_evening';
   const baseUrl    = new URL(request.url).origin;
@@ -133,3 +135,5 @@ export async function GET(request: Request) {
   }
   return NextResponse.json({ slot, totalSent, streams: results.length, details: results });
 }
+
+export const GET = withCronTelemetry('/api/cron/aarti-notify', handleGET);

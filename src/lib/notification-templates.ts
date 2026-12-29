@@ -1,4 +1,5 @@
 import { createAdminClient } from '@/lib/supabase-admin';
+import { SUPABASE_CRON_TIMEOUT_MS } from '@/lib/supabase-timeouts';
 
 export interface PlaceholderDef {
   key: string;
@@ -381,7 +382,7 @@ export async function getActiveNotificationTemplates(): Promise<Map<string, { ti
   }
 
   try {
-    const supabase = createAdminClient();
+    const supabase = createAdminClient({ timeoutMs: SUPABASE_CRON_TIMEOUT_MS });
     const { data: rows, error } = await supabase
       .from('notification_templates' as any)
       .select('id, title_template, body_template, is_active');

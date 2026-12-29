@@ -1,5 +1,6 @@
 import { createServiceRoleSupabaseClient } from '@/lib/admin';
 import type { SupabaseClient } from '@supabase/supabase-js';
+import { SUPABASE_CRON_TIMEOUT_MS } from '@/lib/supabase-timeouts';
 
 export type DispatchDecision = 'sent' | 'skipped' | 'failed';
 
@@ -30,7 +31,7 @@ export async function recordNotificationDispatchBatch(
   if (!payloads.length) return;
 
   try {
-    const supabase = client ?? createServiceRoleSupabaseClient();
+    const supabase = client ?? createServiceRoleSupabaseClient({ timeoutMs: SUPABASE_CRON_TIMEOUT_MS });
     const rows = payloads.map(buildDispatchEventRow);
 
     // Insert in batches of 100 to avoid payload size constraints

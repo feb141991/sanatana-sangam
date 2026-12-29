@@ -3,6 +3,7 @@ import { createServerSupabaseClient } from '@/lib/supabase-server';
 import { createServiceRoleSupabaseClient } from '@/lib/admin';
 import { getTierFromScore } from '@/lib/seva-tiers';
 import { getNextLocalHourUtc, resolveTimeZone } from '@/lib/sacred-time';
+import { SUPABASE_INTERACTIVE_TIMEOUT_MS } from '@/lib/supabase-timeouts';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
@@ -36,7 +37,7 @@ export async function POST(req: Request) {
       const body = `You have risen to ${newTier.label} (${newTier.sanskrit}). Your sadhana is bearing fruit. 🙏`;
       const timezone = resolveTimeZone(profile.timezone);
       const { sendAt, localDateIso } = getNextLocalHourUtc(new Date(), timezone, 10, 0);
-      const { data: updateResult, error: updateError } = await createServiceRoleSupabaseClient().rpc(
+      const { data: updateResult, error: updateError } = await createServiceRoleSupabaseClient({ timeoutMs: SUPABASE_INTERACTIVE_TIMEOUT_MS }).rpc(
         'update_seva_tier_and_queue_notification',
         {
           p_user_id: user.id,

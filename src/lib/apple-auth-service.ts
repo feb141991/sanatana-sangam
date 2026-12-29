@@ -21,6 +21,7 @@
 
 import { createSign, scryptSync } from 'node:crypto';
 import { createServiceRoleSupabaseClient } from '@/lib/admin';
+import { SUPABASE_CRON_TIMEOUT_MS } from '@/lib/supabase-timeouts';
 
 // Derives a proper 32-byte AES-256 key from APPLE_TOKEN_ENC_KEY via scrypt,
 // instead of naively zero-padding the raw string to 32 bytes. Zero-padding
@@ -168,7 +169,7 @@ function extractSubFromIdToken(idToken: string): string | null {
  * Returns null if the user has no Apple identity on record.
  */
 async function getAppleSubForSupabaseUser(userId: string): Promise<string | null> {
-  const admin = createServiceRoleSupabaseClient();
+  const admin = createServiceRoleSupabaseClient({ timeoutMs: SUPABASE_CRON_TIMEOUT_MS });
 
   // auth.identities is accessible via service_role
   const { data, error } = await admin
@@ -194,7 +195,7 @@ async function encryptAndStoreRefreshToken(
   const { encKey } = getAppleEnv();
   if (!encKey) throw new Error('APPLE_TOKEN_ENC_KEY is not set');
 
-  const admin = createServiceRoleSupabaseClient();
+  const admin = createServiceRoleSupabaseClient({ timeoutMs: SUPABASE_CRON_TIMEOUT_MS });
 
   // pgp_sym_encrypt returns bytea; cast to text for the text column.
   // We call the Postgres function directly via rpc.
@@ -290,7 +291,7 @@ export async function revokeAppleAuthorizationForUser(
   userId: string,
 ): Promise<'revoked' | 'not_found' | 'apple_error' | 'decrypt_error' | 'db_error'> {
   try {
-    const admin = createServiceRoleSupabaseClient();
+    const admin = createServiceRoleSupabaseClient({ timeoutMs: SUPABASE_CRON_TIMEOUT_MS });
     const { encKey, clientId } = getAppleEnv();
 
     if (!encKey) {

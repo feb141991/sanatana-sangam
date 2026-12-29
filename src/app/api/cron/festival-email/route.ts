@@ -11,6 +11,8 @@ import { fetchReadingMethods, type ReviewedObservance } from '@/lib/observance-n
 import { shiftCivilDate } from '@/lib/observance-timing';
 import { getLocalDateIso, resolveTimeZone } from '@/lib/sacred-time';
 import { resolveRecipientEmails } from '@/lib/server/recipient-emails';
+import { withCronTelemetry } from '@/lib/monitoring/with-cron-telemetry';
+import { SUPABASE_CRON_TIMEOUT_MS, supabaseGlobalOptions } from '@/lib/supabase-timeouts';
 
 // fetchMemberObservances gives approved, published, not withheld days only. RULED_SLUGS then drops a slug with no rule in
 // rules.json (the manual seeds, such as gudi-padwa-ugadi), which the withheld check lets through because it has nothing to
@@ -34,7 +36,7 @@ function chunk<T>(arr: T[], size: number): T[][] {
   return chunks;
 }
 
-export async function GET(request: Request) {
+async function handleGET(request: Request) {
   const cronSecret = process.env.CRON_SECRET;
   if (!cronSecret) {
     return NextResponse.json({ error: 'CRON_SECRET is not configured' }, { status: 500 });
@@ -49,7 +51,7 @@ export async function GET(request: Request) {
   if (!supabaseUrl || !serviceRoleKey) {
     return NextResponse.json({ error: 'Missing Supabase config' }, { status: 500 });
   }
-  const supabase = createClient(supabaseUrl, serviceRoleKey);
+  const supabase = createClient(supabaseUrl, serviceRoleKey, supabaseGlobalOptions(SUPABASE_CRON_TIMEOUT_MS));
 
   // ----- Users opted-in for festival emails -----
   // profiles carries no email column (see src/lib/server/recipient-emails.ts) --
@@ -169,3 +171,5 @@ export async function GET(request: Request) {
   // delivery and records sent/suppressed/retried/dead outcomes separately.
   return NextResponse.json({ queued: totalQueued, alreadyQueued: totalAlreadyQueued, failed: totalFailed, towns_without_dates: memberDays.townsWithoutDates });
 }
+
+export const GET = withCronTelemetry('/api/cron/festival-email', handleGET);

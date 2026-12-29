@@ -4,8 +4,9 @@ import { start } from 'workflow/api';
 import { checkPendingExpoPushReceipts } from '@/lib/push-receipts';
 import { shouldUseVercelWorkflowRuntime } from '@/lib/workflow-runtime';
 import { pushReceiptCheckWorkflow } from '@/workflows/push-notifications';
+import { withCronTelemetry } from '@/lib/monitoring/with-cron-telemetry';
 
-export async function GET(request: Request) {
+async function handleGET(request: Request) {
   const cronSecret = process.env.CRON_SECRET;
   if (!cronSecret) {
     return NextResponse.json({ error: 'CRON_SECRET is not configured' }, { status: 500 });
@@ -38,3 +39,5 @@ export async function GET(request: Request) {
     }
   }
 }
+
+export const GET = withCronTelemetry('/api/cron/push-receipt-check', handleGET);

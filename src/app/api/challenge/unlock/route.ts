@@ -1,3 +1,4 @@
+import { SUPABASE_CRON_TIMEOUT_MS } from '@/lib/supabase-timeouts';
 import { NextRequest, NextResponse } from 'next/server';
 import { createServerSupabaseClient } from '@/lib/supabase-server';
 import { createAdminClient } from '@/lib/supabase-admin';
@@ -71,7 +72,7 @@ export async function POST(req: NextRequest) {
       // Atomically deduct 50 credits and log to the karma ledger
       // ─────────────────────────────────────────────────────────────────────────
       // deduct_karma is callable by the service role only. The id comes from the verified session, the price is fixed here.
-      const { data: success, error: rpcError } = await (createAdminClient() as any).rpc('deduct_karma', {
+      const { data: success, error: rpcError } = await (createAdminClient({ timeoutMs: SUPABASE_CRON_TIMEOUT_MS }) as any).rpc('deduct_karma', {
         p_user_id: user.id,
         p_amount: 50
       });

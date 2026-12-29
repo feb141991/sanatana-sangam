@@ -20,6 +20,8 @@ import {
   buildSanskaraEarlyConfirmCandidates,
   type SanskaraEarlyApprovalDueRow,
 } from '@/lib/sanskara-early-approval-candidate';
+import { withCronTelemetry } from '@/lib/monitoring/with-cron-telemetry';
+import { SUPABASE_CRON_TIMEOUT_MS, supabaseGlobalOptions } from '@/lib/supabase-timeouts';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -88,7 +90,7 @@ async function createAll(
  * Off unless NOTIFICATION_RESOLVER_ENABLED is true and NOTIFICATION_CANDIDATE_MODE_SANSKAR_MILESTONE is `candidate`.
  * Nothing in the response or the logs names a person, a record or an id.
  */
-export async function GET(request: Request) {
+async function handleGET(request: Request) {
   const secret = process.env.CRON_SECRET;
   if (!secret) return NextResponse.json({ error: 'CRON_SECRET is not configured' }, { status: 500 });
   if (request.headers.get('authorization') !== `Bearer ${secret}`) {
@@ -112,7 +114,7 @@ export async function GET(request: Request) {
   const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!url || !serviceKey) return NextResponse.json({ error: 'Missing Supabase environment' }, { status: 500 });
 
-  const supabase = createClient(url, serviceKey);
+  const supabase = createClient(url, serviceKey, supabaseGlobalOptions(SUPABASE_CRON_TIMEOUT_MS));
   try {
     const now = new Date();
     const { data, error } = await supabase.rpc('sanskara_reminders_due').limit(MAX_ROWS_PER_RUN);
@@ -203,3 +205,5 @@ export async function GET(request: Request) {
     return NextResponse.json({ error: 'Sanskara reminder generation failed' }, { status: 503 });
   }
 }
+
+export const GET = withCronTelemetry('/api/cron/sanskara-reminders', handleGET, { record: 'slow_or_failed' });

@@ -1,3 +1,4 @@
+import { SUPABASE_CRON_TIMEOUT_MS } from '@/lib/supabase-timeouts';
 import { NextRequest, NextResponse } from 'next/server';
 import { createServerSupabaseClient } from '@/lib/supabase-server';
 import { localSpiritualDate } from '@/lib/sacred-time';
@@ -88,7 +89,7 @@ export async function POST(req: NextRequest) {
     const nextFreezeCount = Math.max(0, freezesAvailable - 1);
 
     // Server-only columns. The id comes from the verified session.
-    const { error: profileUpdateError } = await (createAdminClient() as any)
+    const { error: profileUpdateError } = await (createAdminClient({ timeoutMs: SUPABASE_CRON_TIMEOUT_MS }) as any)
       .from('profiles')
       .update({
         streak_freeze_count: nextFreezeCount,

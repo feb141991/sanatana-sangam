@@ -1,10 +1,11 @@
 import { createAdminClient } from '@/lib/supabase-admin';
 import ModerationClient from './ModerationClient';
+import { SUPABASE_CRON_TIMEOUT_MS } from '@/lib/supabase-timeouts';
 
 export const dynamic = 'force-dynamic';
 
 export default async function ModerationPage() {
-  const supabase = createAdminClient();
+  const supabase = createAdminClient({ timeoutMs: SUPABASE_CRON_TIMEOUT_MS });
 
   // Fetch reports
   const { data: reports } = await supabase
