@@ -6656,6 +6656,8 @@ export type Database = {
           entitlement_source: string | null
           entitlement_updated_at: string | null
           evening_reminder_time: string | null
+          family_occasion_opt_in_generation: number
+          family_occasion_time: string
           family_remembrance_opt_in_generation: number
           family_remembrance_time: string
           founding_number: number | null
@@ -6737,6 +6739,7 @@ export type Database = {
           wants_community_notifications: boolean
           wants_evening_reminder: boolean | null
           wants_family_notifications: boolean
+          wants_family_occasion_reminders: boolean
           wants_family_remembrance_reminders: boolean
           wants_festival_reminders: boolean
           wants_madhyahn_reminder: boolean | null
@@ -6783,6 +6786,8 @@ export type Database = {
           entitlement_source?: string | null
           entitlement_updated_at?: string | null
           evening_reminder_time?: string | null
+          family_occasion_opt_in_generation?: number
+          family_occasion_time?: string
           family_remembrance_opt_in_generation?: number
           family_remembrance_time?: string
           founding_number?: number | null
@@ -6864,6 +6869,7 @@ export type Database = {
           wants_community_notifications?: boolean
           wants_evening_reminder?: boolean | null
           wants_family_notifications?: boolean
+          wants_family_occasion_reminders?: boolean
           wants_family_remembrance_reminders?: boolean
           wants_festival_reminders?: boolean
           wants_madhyahn_reminder?: boolean | null
@@ -6910,6 +6916,8 @@ export type Database = {
           entitlement_source?: string | null
           entitlement_updated_at?: string | null
           evening_reminder_time?: string | null
+          family_occasion_opt_in_generation?: number
+          family_occasion_time?: string
           family_remembrance_opt_in_generation?: number
           family_remembrance_time?: string
           founding_number?: number | null
@@ -6991,6 +6999,7 @@ export type Database = {
           wants_community_notifications?: boolean
           wants_evening_reminder?: boolean | null
           wants_family_notifications?: boolean
+          wants_family_occasion_reminders?: boolean
           wants_family_remembrance_reminders?: boolean
           wants_festival_reminders?: boolean
           wants_madhyahn_reminder?: boolean | null
@@ -11141,6 +11150,15 @@ export type Database = {
       }
       cancel_family_link_invitation: {
         Args: { p_invitation_id: string }
+        Returns: undefined
+      }
+      cancel_family_occasion: {
+        Args: {
+          p_event_id: string
+          p_kul_id: string
+          p_reason: string
+          p_user_id: string
+        }
         Returns: undefined
       }
       cancel_family_remembrance_for_event: {

@@ -74,6 +74,16 @@ export const CRON_CATALOGUE: CronDefinition[] = [
     method: 'GET',
   },
   {
+    id: 'kul-family-occasions',
+    name: 'Family Birthdays & Anniversaries',
+    route: '/api/cron/kul-family-occasions',
+    schedule: '47 * * * *',
+    scheduleHuman: 'Hourly at :47',
+    category: 'reminders',
+    description: 'Queues opted-in reminders for birthdays and anniversaries saved in a Kutumb, the day before and on the day.',
+    method: 'GET',
+  },
+  {
     id: 'vrat-reminder',
     name: 'Vrat & Fasting Reminder',
     route: '/api/cron/vrat-reminder',

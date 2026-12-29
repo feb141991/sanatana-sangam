@@ -81,6 +81,17 @@ describe("notification delivery policy", () => {
     });
   });
 
+  it("delivers family birthday reminders only when opted in, to the family dates, at the person's chosen hour", () => {
+    const row = { notification_type: "family_occasion", notification_key: "family_occasion:kul-family-occasion:day-a:2027-01-05:general" };
+    for (const profile of [{}, { wants_family_occasion_reminders: false }, { wants_family_remembrance_reminders: true }]) {
+      expect(getNotificationPreferenceSkipReason(row, profile)).toBe("family_occasion_reminders_disabled");
+    }
+    expect(getNotificationPreferenceSkipReason(row, { wants_family_occasion_reminders: true })).toBeNull();
+    expect(getScheduledNotificationActionPath(row)).toBe("/kul?section=home");
+    // 22:30 in India is inside the default night window; a time the person chose is not overridden by it.
+    expect(getQuietHoursSkipReason(row, { timezone: "Asia/Kolkata" }, new Date("2027-01-05T17:00:00.000Z"))).toBeNull();
+  });
+
   it("delivers Japa reminders only when opted in, suppresses when absent or false", () => {
     const row = { notification_type: "japa", notification_key: "japa:2026-09-29" };
     expect(getNotificationPreferenceSkipReason(row, {})).toBe("japa_reminders_disabled");

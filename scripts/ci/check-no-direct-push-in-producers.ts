@@ -46,6 +46,8 @@ function scanProducers(): { violations: Array<{ file: string; line: number; text
   producerPaths.push(
     'src/lib/kul-family-remembrance-candidate.ts',
     'src/app/api/cron/kul-family-remembrance/route.ts',
+    'src/lib/kul-family-occasion-candidate.ts',
+    'src/app/api/cron/kul-family-occasions/route.ts',
   );
 
   const violations: Array<{ file: string; line: number; text: string }> = [];

@@ -13,8 +13,8 @@ type ScheduledNotificationRow = {
 export const DEFAULT_QUIET_HOURS = { startHour: 22, endHour: 6 } as const;
 
 /**
- * Types sent at a time the user chose (Japa, quiz, family remembrance, and
- * observance reminders at observance_reminder_time) or explicitly opted into
+ * Types sent at a time the user chose (Japa, quiz, family remembrance, family
+ * birthdays and anniversaries, and observance reminders at observance_reminder_time) or explicitly opted into
  * as a night-time push (Brahma Muhurta). The default night window does not
  * override that choice; a quiet window the user set still does.
  */
@@ -22,6 +22,7 @@ const USER_TIMED_NOTIFICATION_TYPES: ReadonlySet<string> = new Set([
   "japa",
   "quiz",
   "family_remembrance",
+  "family_occasion",
   "festival",
   "vrat",
   "tithi",
@@ -71,6 +72,7 @@ export type NotificationProfile = {
   wants_family_notifications?: boolean | null;
   wants_sanskara_reminders?: boolean | null;
   wants_family_remembrance_reminders?: boolean | null;
+  wants_family_occasion_reminders?: boolean | null;
   wants_festival_reminders?: boolean | null;
   wants_vrat_reminders?: boolean | null;
   wants_tithi_reminders?: boolean | null;
@@ -184,6 +186,13 @@ export function getNotificationPreferenceSkipReason(
   }
 
   if (
+    row.notification_type === "family_occasion" &&
+    profile.wants_family_occasion_reminders !== true
+  ) {
+    return "family_occasion_reminders_disabled";
+  }
+
+  if (
     row.notification_type === "festival" &&
     profile.wants_festival_reminders !== true
   ) {
@@ -218,7 +227,7 @@ export function getScheduledNotificationActionPath(row: ScheduledNotificationRow
   }
 
   const notificationType = row.notification_type ?? "generic";
-  if (notificationType === "family_remembrance") return "/kul?section=home";
+  if (notificationType === "family_remembrance" || notificationType === "family_occasion") return "/kul?section=home";
   if (notificationType === "sankalpa_midpoint") return "/sankalpa";
   if (notificationType === "shloka") return "/home?focus=shloka";
   if (notificationType === "quiz") return "/quiz";

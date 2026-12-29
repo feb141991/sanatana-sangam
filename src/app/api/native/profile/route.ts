@@ -24,6 +24,7 @@ const EDITABLE_BOOLEAN_FIELDS = new Set([
   "wants_community_notifications",
   "wants_family_notifications",
   "wants_family_remembrance_reminders",
+  "wants_family_occasion_reminders",
   "wants_brahma_muhurta_reminders",
   "consent_religious_data",
   "consent_activity_personalization",
@@ -283,6 +284,15 @@ export async function PATCH(req: NextRequest) {
         return NextResponse.json({ error: "family_remembrance_time must be between 08:00 and 21:59 in HH:MM 24-hour format" }, { status: 400 });
       }
       updates.family_remembrance_time = value;
+    }
+
+    if ("family_occasion_time" in rawBody) {
+      const value = rawBody.family_occasion_time;
+      // The same daytime window as family remembrance, matching the database check.
+      if (!isValidFamilyRemembranceTime(value)) {
+        return NextResponse.json({ error: "family_occasion_time must be between 08:00 and 21:59 in HH:MM 24-hour format" }, { status: 400 });
+      }
+      updates.family_occasion_time = value;
     }
 
     if ("date_of_birth" in rawBody) {

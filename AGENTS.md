@@ -963,3 +963,21 @@ Rules:
 - Why: a review on 2026-12-28 found bodies collapsed into one paragraph with the Markdown marks showing, a festival
   e-mail with no tradition filter, white on `#C5A059` (2.46:1), no address to write to, nothing sent after a cancelled
   deletion, and most sign-in warnings being about a member's own first device.
+
+- Still one request, so they see only the first 1000 rows when more match: `admin/calendar-dates`, `admin/festivals`,
+  `admin/verify-festivals`, `cron/verify-festival-dates`, `cron/calendar-health` and `admin/notification-resolver-stats`.
+  The public calendar lists (`calendar/day`, `month`, `upcoming`) are not limited by place in the query and will need
+  the same care as more places are stored.
+
+## Kutumb Birthday and Anniversary Reminders (2026-12-24)
+- Sent the day before and on the day, for `birthday` and `anniversary` rows in `kul_events`, only to members who turned on `profiles.wants_family_occasion_reminders` (default off, existing accounts included). It never reuses `wants_family_remembrance_reminders`, which is on for most accounts only because of that column's default.
+- The text never names anyone and never carries an event title: it shows on a lock screen. English and Hindi (Hindi not reviewed by a native reader); Punjabi profiles get English.
+- Nothing for a linked family member marked as passed away, nothing for an anniversary when either partner is, and nobody is told of their own birthday: a linked account, or a Gregorian birthday on the day and month of their own `date_of_birth` (the app links no family member to an account today, so the second is what works).
+- `/api/cron/kul-family-occasions` runs hourly and queues only what is due within 72 hours. It needs `NOTIFICATION_CANDIDATE_MODE_FAMILY_OCCASION=candidate` and the resolver. One reminder per person, send day and "day before / on the day": a newer one supersedes the queued one in the database, and a cancelled one is planned again under a new `.rN` revision. Once one has gone out, nothing more is queued for that person, day and kind, so a later change of time, time zone or language cannot send it twice. Event instances carry no colon, because notification keys are split on it.
+- The database (`validate_family_occasion_candidate`) refuses a candidate whose consent or family data changed after it was read, so the job inserts one at a time and carries on past a refusal. A rule added to the builder about who may be reminded is added to that function in the same change.
+- A new profile switch is read by the dispatcher on its own query, not added to the shared column list: the list falls back in steps when a column is missing, and one more column there would switch other reminders off until the migration is applied.
+- What would make it stop: the environment setting missing (that is why the family remembrance reminder has never queued anything in production), a failed job (503, nothing queued), or a lunar date for a family with no calendar place (counted as unresolved in the job's summary).
+- Origin: 2026-12-24. The app saved birthdays and anniversaries but nothing reminded anyone; only repeating death anniversaries had a reminder. Guards: `src/lib/kul-family-occasion-candidate.test.ts`, `src/app/api/cron/kul-family-occasions/route.test.ts`, `scripts/db-tests/verify-kul-family-occasion-migration.sh` (local PostgreSQL; not run by `npm test`). Not verified: production, a deploy or a real device.
+- `POST /api/native/kul/family` stores `isAlive` and `spouseId`; an app that sends neither gets a living, unlinked
+  person as before. Until 2026-12-26 both were dropped, so a relative added as passed away was stored as living and
+  their birthday would have been reminded. Guard: `src/app/api/native/kul/family/route.test.ts`.

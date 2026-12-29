@@ -114,6 +114,14 @@ export async function POST(request: NextRequest) {
       : typeof body.parentId === "string" && UUID_RE.test(body.parentId)
         ? body.parentId
         : undefined;
+  const spouseId =
+    body.spouseId == null || body.spouseId === ""
+      ? null
+      : typeof body.spouseId === "string" && UUID_RE.test(body.spouseId)
+        ? body.spouseId
+        : undefined;
+  // Older apps send neither field: such a person is living and has no partner link, as before.
+  const isAlive = body.isAlive == null ? true : typeof body.isAlive === "boolean" ? body.isAlive : undefined;
   if (
     !name ||
     (generation !== null &&
@@ -121,7 +129,9 @@ export async function POST(request: NextRequest) {
         (generation as number) < 0 ||
         (generation as number) > 20)) ||
     (body.relationship != null && body.relationship !== "" && !role) ||
-    parentId === undefined
+    parentId === undefined ||
+    spouseId === undefined ||
+    isAlive === undefined
   ) {
     return NextResponse.json(
       { error: "Check the name, relationship, and generation." },
@@ -141,19 +151,20 @@ export async function POST(request: NextRequest) {
         { error: "Only a family guardian can edit the family tree." },
         { status: 403 },
       );
-    if (parentId) {
-      const parent = await supabase
+    for (const [relatedId, message] of [
+      [parentId, "Choose a parent already in this family tree."],
+      [spouseId, "Choose a partner already in this family tree."],
+    ] as const) {
+      if (!relatedId) continue;
+      const related = await supabase
         .from("kul_family_members")
         .select("id")
-        .eq("id", parentId)
+        .eq("id", relatedId)
         .eq("kul_id", membership.kulId)
         .maybeSingle();
-      if (parent.error) throw new Error("KUL family parent validation failed");
-      if (!parent.data)
-        return NextResponse.json(
-          { error: "Choose a parent already in this family tree." },
-          { status: 400 },
-        );
+      if (related.error) throw new Error("KUL family relation validation failed");
+      if (!related.data)
+        return NextResponse.json({ error: message }, { status: 400 });
     }
 
     const { data, error } = await supabase
@@ -165,7 +176,8 @@ export async function POST(request: NextRequest) {
         role,
         generation,
         parent_id: parentId,
-        is_alive: true,
+        spouse_id: spouseId,
+        is_alive: isAlive,
       })
       .select("id, name, role, generation, parent_id, spouse_id, is_alive, linked_user_id")
       .single();
