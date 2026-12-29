@@ -50,6 +50,11 @@ jobs:
       - name: Run calendar engine tests
         run: npm test --workspace=@sangam/panchang-engine
 
+      # The site's own tests under src/ and its node contract tests. The calendar package's suites run in the steps
+      # above and below. A failure turns the check red but does not stop the deploy, which Vercel makes on each push.
+      - name: Run application tests
+        run: npm test
+
       - name: Decide whether the calendar fixture check must run
         id: calendar-scope
         env:

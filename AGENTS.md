@@ -746,8 +746,10 @@ Rules:
   the unique key; six of its tests fail against the previous writer) and `route.test.ts` beside the cron route.
 - A test's stand-in database for one of these reads answers the page asked for (it honours `range`). One that returns its
   rows whatever is asked never ends the read. Origin: 2026-12-29, `same-fast-lists.test.ts` ran out of memory: the
-  calendar-file feed had begun reading every page on 2026-12-28 and the stand-in had not. CI does not run the root
-  `vitest run`, so nothing showed it. Guard: that test hands out one row a request and fails after ten.
+  calendar-file feed had begun reading every page on 2026-12-28 and the stand-in had not. CI did not run the root
+  `vitest run`, so nothing showed it; it does now (`npm test` in `.github/workflows/ci.yml`). A red check still does not
+  stop the live deploy, which Vercel makes on every push to `main`, so run the tests before pushing. Guard: that test
+  hands out one row a request and fails after ten.
 - A list for one viewer reads one place: `calendar/day`, `month` and `upcoming` narrow the query to the viewer's place
   (`whereCalculationPlace`, `src/lib/calendar/response-location.ts`) and then read every page of it, ordered by `date` and
   `id`. The festival admin list, both AI date checks and the calendar health check read the reference place the same way,
