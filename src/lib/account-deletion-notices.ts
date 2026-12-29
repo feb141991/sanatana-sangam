@@ -82,6 +82,29 @@ export async function enqueueDeletionNotice(
   }
 }
 
+/** Tells the person their account is safe, once for each request they cancel. */
+export async function enqueueDeletionCancelledNotice(
+  input: { userId: string; email: string; deletionRequestedAt: string | null },
+  enqueue: EnqueueEmail = enqueueShoonayaEmail,
+): Promise<'queued' | 'already_queued' | 'failed'> {
+  try {
+    const request = new Date(input.deletionRequestedAt ?? Date.now()).toISOString();
+    return await enqueue({
+      idempotencyKey: `account-deletion:${input.userId}:${request}:cancelled`,
+      to: input.email,
+      recipientUserId: input.userId,
+      templateKey: 'account_deletion',
+      emailClass: 'transactional',
+      content: { shloka: '', meaning: '', ...buildDeletionNotice('cancelled') },
+      context: { noticeKind: 'cancelled' },
+      priority: 10,
+    });
+  } catch (error) {
+    console.error('[account-deletion-notices] cancellation notice enqueue failed:', error instanceof Error ? error.message : 'unknown');
+    return 'failed';
+  }
+}
+
 /** Daily: enqueue due 7-day / 1-day reminders for still-pending deletions. */
 export async function enqueueDueDeletionReminders(
   admin: SupabaseClient,

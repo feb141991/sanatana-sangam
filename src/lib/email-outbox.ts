@@ -170,6 +170,10 @@ async function shouldSuppressRow(admin: AdminClient, row: EmailOutboxRow): Promi
 
   if (!profile) return 'recipient_account_missing';
   if (row.template_key === 'account_deletion') {
+    // The "your account is safe" notice is the one deletion e-mail that goes to an account no longer being deleted.
+    if (isRecord(row.payload) && readString(row.payload.noticeKind) === 'cancelled') {
+      return profile.is_deleting ? 'deletion_requested_again' : null;
+    }
     if (!profile.is_deleting) return 'deletion_request_cancelled';
     const expectedRequestAt = isRecord(row.payload) ? readString(row.payload.deletionRequestedAt) : null;
     const actualRequestAt = typeof profile.deletion_requested_at === 'string' ? profile.deletion_requested_at : null;
@@ -197,12 +201,12 @@ function premiumContentForRow(row: EmailOutboxRow): PremiumContent | null {
     const name = isRecord(row.payload) ? readString(row.payload.name)?.trim() : null;
     const greeting = name ? `Welcome, ${name}` : 'Welcome to Shoonaya';
     return {
-      subject: 'Welcome to Shoonaya: Find your infinite',
+      subject: 'Welcome to Shoonaya',
       shloka: '',
       meaning: '',
       title: greeting,
-      body: 'Your account is ready. Explore sacred time, begin a daily practice such as Japa, and create a private KUL circle whenever you are ready. Shoonaya is here to help you stay connected to the moments and practices you value.',
-      ctaText: 'Explore Shoonaya',
+      body: "Your account is ready. Three things to try this week:\n\n- Check your city, so dates and reminder times follow where you live.\n- Open Panchang to see today's tithi and timings.\n- Start a round of Japa.\n\nWhen you are ready, create a Kutumb: a private circle for your family.",
+      ctaText: 'Open Shoonaya',
       ctaUrl: 'https://www.shoonaya.com',
     };
   }

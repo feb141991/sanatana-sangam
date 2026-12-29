@@ -172,6 +172,43 @@ describe('email outbox delivery', () => {
     expect(updates.at(-1)).toMatchObject({ status: 'suppressed', last_error_code: 'deletion_request_cancelled' });
   });
 
+  it.each([
+    [false, { sent: 1, suppressed: 0 }],
+    [true, { sent: 0, suppressed: 1 }],
+  ])('sends the account-is-safe notice only while no new deletion is pending (deleting: %s)', async (isDeleting, outcome) => {
+    const row = makeRow({
+      template_key: 'account_deletion',
+      payload: {
+        noticeKind: 'cancelled',
+        subject: 'Your Shoonaya account is safe',
+        shloka: '',
+        meaning: '',
+        title: 'Your account is safe',
+        body: 'Your deletion request was cancelled.',
+        ctaText: 'Open Shoonaya',
+        ctaUrl: 'https://www.shoonaya.com',
+      },
+    });
+    configureAdmin(row, { is_deleting: isDeleting, deletion_requested_at: isDeleting ? '2026-10-05T10:00:00.000Z' : null });
+    sendPremium.mockResolvedValue({ success: true, id: 'email_1' });
+    const result = await processEmailOutboxBatch(adminMock as never, 'worker-1', 20);
+
+    expect(result).toMatchObject({ claimed: 1, ...outcome });
+  });
+
+  it('greets a new person by name with three things to try, as a list', async () => {
+    const row = makeRow({ template_key: 'onboarding_welcome', payload: { name: 'Asha' } });
+    configureAdmin(row);
+    sendPremium.mockResolvedValue({ success: true, id: 'email_1' });
+    await processEmailOutboxBatch(adminMock as never, 'worker-1', 20);
+
+    const content = sendPremium.mock.calls[0][0] as { subject: string; title: string; body: string; ctaText: string };
+    expect(content).toMatchObject({ subject: 'Welcome to Shoonaya', title: 'Welcome, Asha', ctaText: 'Open Shoonaya' });
+    expect(content.body.split('\n').filter((line) => line.startsWith('- '))).toHaveLength(3);
+    expect(content.body).toContain('Kutumb');
+    expect(content.body).not.toMatch(/KUL/);
+  });
+
   it('delivers the account-deletion completion receipt without looking up the deleted profile', async () => {
     const row = makeRow({
       template_key: 'account_deletion',

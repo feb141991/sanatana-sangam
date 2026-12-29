@@ -949,3 +949,17 @@ Rules:
 - `monitoring_events` has no retention by founder decision (2026-11-01: the purge was unscheduled because the table holds the only record of AI-provider usage; a daily rollup comes before any raw-row
   deletion). Do not schedule a purge without that rollup. At the current rate the table grows by about 60 rows a day (about 4.8 MB at 3,278 rows on 2026-11-18).
   Not verified: any of this against production or a live deploy.
+
+## E-mail Is Readable, Says Where to Write, and Names the Day (2026-12-28)
+- Every app e-mail goes through `buildPremiumHtml` (`src/lib/email.ts`). The body keeps its paragraphs and renders
+  Markdown, escaped first (campaigns are written in Markdown). Button and small print hold 4.5:1. The footer and the
+  reply address are `SUPPORT_EMAIL`; `SHOONAYA_EMAIL_FROM` overrides the sender, whose default is on `mail.shoonaya.com`.
+- An e-mail about a date names the date. Never "tomorrow" or "in 3 days": it is often read later.
+- A message about an observance reaches only members of that tradition, or everyone for a day kept by all:
+  `isObservanceForTradition`. A new job uses it.
+- Cancelling an account deletion e-mails the person. `payload.noticeKind = 'cancelled'` is the only deletion e-mail the
+  worker sends to an account that is not being deleted.
+- The files in `supabase/templates/` change nothing live until they are pasted into the Supabase dashboard.
+- Why: a review on 2026-12-28 found bodies collapsed into one paragraph with the Markdown marks showing, a festival
+  e-mail with no tradition filter, white on `#C5A059` (2.46:1), no address to write to, nothing sent after a cancelled
+  deletion, and most sign-in warnings being about a member's own first device.

@@ -4,6 +4,8 @@
 import { NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
 import { enqueueShoonayaEmail } from '@/lib/email-outbox';
+import { isFestivalPublishable, lookupFestivalData } from '@/lib/festival-data';
+import { isObservanceForTradition } from '@/lib/observance-tradition';
 import { RULED_SLUGS } from '@/lib/marketing/sources/published-observance';
 import { ownReading } from '@/lib/calendar/own-reading';
 import { fetchMemberObservances, MEMBER_PLACE_COLUMNS, type MemberPlace } from '@/lib/member-observances';
@@ -34,6 +36,27 @@ function chunk<T>(arr: T[], size: number): T[][] {
     chunks.push(arr.slice(i, i + size));
   }
   return chunks;
+}
+
+const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June',
+  'July', 'August', 'September', 'October', 'November', 'December'];
+
+/** A civil date as "Wednesday 13 January". */
+function weekdayAndDay(date: string): string {
+  const day = new Date(`${date}T12:00:00Z`);
+  return `${WEEKDAYS[day.getUTCDay()]} ${day.getUTCDate()} ${MONTHS[day.getUTCMonth()]}`;
+}
+
+/**
+ * The page about this day: a vrat guide, or a festival page whose text has been approved. Both open in the app as well
+ * as on the website. Otherwise Panchang.
+ */
+function linkFor(fest: ReviewedObservance): string {
+  const slug = fest.route_slug ?? fest.slug;
+  if (slug && fest.route_kind === 'vrat') return `/vrat/${slug}`;
+  const card = slug ? lookupFestivalData(slug) : null;
+  return card && isFestivalPublishable(card) ? `/festival/${slug}` : '/panchang';
 }
 
 async function handleGET(request: Request) {
@@ -104,6 +127,7 @@ async function handleGET(request: Request) {
     const targetDate = shiftCivilDate(getLocalDateIso(now, resolveTimeZone(user.timezone)), DAYS_BEFORE);
     return ownReading(memberDays.of(user), methodsOf(user.sampradaya), { onlyIfSure: true }).rows
       .filter(day => day.date === targetDate && RULED_SLUGS.has(day.slug ?? ''))
+      .filter(day => isObservanceForTradition(day.tradition, user.tradition))
       .slice(0, MAX_PER_EMAIL_RUN)
       .map(fest => ({ user, fest }));
   });
@@ -117,26 +141,23 @@ async function handleGET(request: Request) {
   let totalAlreadyQueued = 0;
   let totalFailed = 0;
 
-  const subjects: Record<string, string> = {
-    diwali: 'Diwali is in 3 days 🪔 — the festival of inner light',
-    guru_nanak: "Gurpurab in 3 days ☬ — the Guru's light shines for all",
-    buddha_purnima: 'Buddha Purnima in 3 days ☸️ — the moon of awakening',
-    mahavir_jayanti: 'Mahavir Jayanti in 3 days 🤲 — the path of Ahimsa',
-  };
-
   const contentOf = (fest: ReviewedObservance) => {
-    const subject = subjects[fest.name.toLowerCase().replace(/\s+/g, '_')] || `${fest.name} is in 3 days ✨`;
-    // Only the definition's own description is used. There is no sourced
-    // per-festival practice list, so none is shown -- this used to send the
-    // literal placeholder lines "Practice 1/2/3 related to <festival>".
-    const lead = fest.description ? `${fest.description}\n\n` : '';
-    return { subject, body: `${lead}Set your reminder in Shoonaya → ${APP_BASE}/panchang` };
+    // The date, never "in 3 days": an e-mail is often read a day or two later.
+    const subject = `${fest.name} is on ${weekdayAndDay(fest.date)}`;
+    const link = linkFor(fest);
+    return {
+      subject,
+      // Only the definition's own description is used. There is no sourced per-festival practice list, so none is shown.
+      body: fest.description?.trim() || 'Open Shoonaya to see the day.',
+      ctaText: link === '/panchang' ? 'Open Panchang' : 'See the day',
+      ctaUrl: new URL(link, APP_BASE).toString(),
+    };
   };
 
   for (const batch of chunk(mails, 50)) {
     const results = await Promise.allSettled(
       batch.map(async ({ user, fest }) => {
-        const { subject, body } = contentOf(fest);
+        const { subject, body, ctaText, ctaUrl } = contentOf(fest);
         const unsub = new URL('/api/unsubscribe', APP_BASE);
         if (user.unsubscribe_token) unsub.searchParams.set('token', user.unsubscribe_token);
         return enqueueShoonayaEmail({
@@ -152,8 +173,8 @@ async function handleGET(request: Request) {
             meaning: '',
             title: subject,
             body,
-            ctaText: 'Explore',
-            ctaUrl: new URL('/panchang', APP_BASE).toString(),
+            ctaText,
+            ctaUrl,
             ...(user.unsubscribe_token ? { unsubUrl: unsub.toString(), unsubType: 'festivals' as const } : {}),
           },
         });

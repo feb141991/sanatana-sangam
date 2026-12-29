@@ -136,3 +136,8 @@ export const MANDIR = {
   OPEN_HOUR:  6,
   CLOSE_HOUR: 21,
 } as const;
+
+// ─── Support ──────────────────────────────────────────────────────────────────
+
+/** The mailbox every e-mail names for help, and the reply address of what the app sends. */
+export const SUPPORT_EMAIL = 'support@shoonaya.com';

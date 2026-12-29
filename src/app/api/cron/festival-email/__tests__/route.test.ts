@@ -128,14 +128,14 @@ const inLosAngeles = { latitude: 34.05, longitude: -118.24, timezone: 'America/L
 
 /** Every field the query/filters touch, defaulted to the "should send" case at one place. */
 function rowAt(place: Row, overrides: Row = {}): Row {
-  const { slug = 'diwali', display_name = 'Diwali', description = null, kind = 'major', ...columns } = overrides;
+  const { slug = 'diwali', display_name = 'Diwali', description = null, kind = 'major', tradition, ...columns } = overrides;
   return {
     id: `occurrence-${Math.random().toString(36).slice(2)}`,
     date: targetDate(), occurrence_date: targetDate(), year: 2027, definition_id: slug, calendar_profile: 'legacy-ujjain',
     variant_key: 'standard', manual_date_override: null, publication_status: 'published', review_status: 'reviewed',
     verification_status: 'verified', audit_status: 'completed', final_date_source: 'calculation_engine_reviewed',
     ...place, ...columns,
-    observance_definitions: { slug, display_name, description, emoji: null, kind, tradition: 'hindu', active: true },
+    observance_definitions: { slug, display_name, description, emoji: null, kind, tradition: tradition ?? 'hindu', active: true },
   };
 }
 /** The same day in the reference calendar, which decides what may be sent, and in u1's town. */
@@ -300,26 +300,63 @@ describe('GET /api/cron/festival-email — withheld filtering', () => {
   });
 });
 
-describe('GET /api/cron/festival-email — body content', () => {
-  it('queues the sourced description and CTA, and no placeholder practice lines', async () => {
+describe('GET /api/cron/festival-email — what the e-mail says', () => {
+  const content = () => enqueueShoonayaEmail.mock.calls[0][0].content as Record<string, string>;
+
+  it('names the day in the subject, gives the sourced description and links to the page about it', async () => {
     occurrenceRows = row({ description: 'The festival of lights, celebrating the victory of light over darkness.' });
 
     await GET(makeRequest());
 
-    expect(enqueueShoonayaEmail).toHaveBeenCalledTimes(1);
-    const { body } = enqueueShoonayaEmail.mock.calls[0][0].content as { body: string };
-    expect(body).toBe('The festival of lights, celebrating the victory of light over darkness.\n\nSet your reminder in Shoonaya → https://www.shoonaya.com/panchang');
-    expect(body).not.toMatch(/Practice \d related to/);
+    expect(content()).toMatchObject({
+      subject: 'Diwali is on Wednesday 13 January',
+      title: 'Diwali is on Wednesday 13 January',
+      body: 'The festival of lights, celebrating the victory of light over darkness.',
+      ctaText: 'See the day',
+      ctaUrl: 'https://www.shoonaya.com/festival/diwali',
+    });
+    expect(`${content().subject} ${content().body}`).not.toMatch(/in 3 days|https?:|Practice \d/);
   });
 
-  it('queues only the CTA when the definition has no description, never filler', async () => {
+  it('adds no filler when the definition has no description', async () => {
     occurrenceRows = row({ description: null });
 
     await GET(makeRequest());
 
-    expect(enqueueShoonayaEmail).toHaveBeenCalledTimes(1);
-    const { body } = enqueueShoonayaEmail.mock.calls[0][0].content as { body: string };
-    expect(body).toBe('Set your reminder in Shoonaya → https://www.shoonaya.com/panchang');
+    expect(content().body).toBe('Open Shoonaya to see the day.');
+  });
+
+  it('opens Panchang for a day that has no page of its own', async () => {
+    occurrenceRows = row({ slug: 'shani-jayanti', display_name: 'Shani Jayanti' });
+
+    await GET(makeRequest());
+
+    expect(content()).toMatchObject({ ctaText: 'Open Panchang', ctaUrl: 'https://www.shoonaya.com/panchang' });
+  });
+});
+
+describe('GET /api/cron/festival-email — the member\u2019s own tradition', () => {
+  const rows = [
+    ...row({ slug: 'diwali', display_name: 'Diwali' }),
+    ...row({ slug: 'holi', display_name: 'Holi' }),
+    ...row({ slug: 'maha-shivaratri', display_name: 'Maha Shivaratri' }),
+    ...row({ slug: 'vasant-panchami', display_name: 'Kept by all', tradition: 'all' }),
+  ];
+
+  it.each([
+    ['sikh', ['Kept by all is on Wednesday 13 January']],
+    ['jain', ['Kept by all is on Wednesday 13 January']],
+    ['hindu', 3],
+    [null, 3],
+  ])('tells a %s member only their own days and the days kept by all', async (tradition, expected) => {
+    profileRows = [member('u1', { tradition })];
+    occurrenceRows = rows;
+
+    await GET(makeRequest());
+
+    const subjects = enqueueShoonayaEmail.mock.calls.map(([mail]) => mail.content.subject);
+    if (typeof expected === 'number') expect(subjects).toHaveLength(expected);
+    else expect(subjects).toEqual(expected);
   });
 });
 

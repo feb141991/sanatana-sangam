@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { getApiAuthFailureResponse, getApiUser } from '@/lib/api-auth';
 import { createAdminClient } from '@/lib/supabase-admin';
 import { enqueueShoonayaEmail } from '@/lib/email-outbox';
+import { buildKutumbInviteEmail } from '@/lib/kul-invite-email';
 import { APP } from '@/lib/config';
 import { SUPABASE_INTERACTIVE_TIMEOUT_MS } from '@/lib/supabase-timeouts';
 
@@ -47,8 +48,6 @@ export async function POST(request: NextRequest) {
     const { data: target, error: targetError } = await admin.auth.admin.getUserById(payload.targetUserId);
     if (targetError) throw targetError;
     if (target.user.email) {
-      const inviterName = senderProfile.full_name?.trim() || 'A Shoonaya family member';
-      const familyName = ownedKul.name?.trim() || 'your family';
       const ctaUrl = new URL('/kul', APP.BASE_URL);
       ctaUrl.searchParams.set('invite', normalizedCode);
       await enqueueShoonayaEmail({
@@ -58,12 +57,9 @@ export async function POST(request: NextRequest) {
         templateKey: 'kul_invite',
         emailClass: 'transactional',
         content: {
-          subject: `You are invited to ${familyName} on Shoonaya`,
+          ...buildKutumbInviteEmail({ inviterName: senderProfile.full_name, kutumbName: ownedKul.name }),
           shloka: '',
           meaning: '',
-          title: `Join ${familyName} on Shoonaya`,
-          body: `${inviterName} has invited you to join the private ${familyName} family circle. Open the invitation in Shoonaya to review and join.`,
-          ctaText: 'View family invitation',
           ctaUrl: ctaUrl.toString(),
         },
         priority: 30,

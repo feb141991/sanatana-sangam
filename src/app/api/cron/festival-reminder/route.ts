@@ -17,6 +17,7 @@ import { fetchMemberObservances, MEMBER_PLACE_COLUMNS } from '@/lib/member-obser
 import { shiftCivilDate } from '@/lib/observance-timing';
 import { withCronTelemetry } from '@/lib/monitoring/with-cron-telemetry';
 import { SUPABASE_CRON_TIMEOUT_MS, supabaseGlobalOptions } from '@/lib/supabase-timeouts';
+import { isObservanceForTradition } from '@/lib/observance-tradition';
 
 // The job runs every hour and reaches each member between 09:00 and 11:59 on their own clock. The first run in that window
 // sends; the later ones are refused by the notification key, and catch a member whose quiet hours or a failed run got in
@@ -234,11 +235,7 @@ async function handleGET(request: Request) {
 
       for (const festival of ownReading(memberDays.of(user as any), methodsOf((user as any).sampradaya), { onlyIfSure: true }).rows) {
         const festivalTradition = (festival as any).tradition ?? null;
-        const isRelevantTradition = !userTradition
-          || !festivalTradition
-          || festivalTradition === 'all'
-          || festivalTradition === userTradition;
-        if (!isRelevantTradition) continue;
+        if (!isObservanceForTradition(festivalTradition, userTradition)) continue;
 
         const daysAway = isoDateDiff(festival.date, localDate);
         if (daysAway !== 0 && daysAway !== 1) continue;

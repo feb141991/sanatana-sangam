@@ -18,7 +18,7 @@ export function deliverQueuedEmailSoon(): void {
   try {
     after(async () => {
       try {
-        const supabase = createServiceRoleSupabaseClient(DEFAULT_SUPABASE_HEALTH_TIMEOUT_MS);
+        const supabase = createServiceRoleSupabaseClient({ timeoutMs: DEFAULT_SUPABASE_HEALTH_TIMEOUT_MS });
         await processEmailOutboxBatch(supabase, undefined, IMMEDIATE_BATCH_LIMIT);
       } catch (error) {
         console.error('[email-outbox] immediate run failed; the cron will retry', error instanceof Error ? error.message : 'unknown');
