@@ -54,12 +54,22 @@ describe('a calendar, day or month list', () => {
 describe('the calendar file people subscribe to', () => {
   it('shows a fast once, under its own name', async () => {
     mocks.formatted = [entry('ekadashi'), entry('nirjala-ekadashi'), entry('pradosh-vrat', '2027-06-16')];
-    const query: any = new Proxy({}, {
-      get: (_target, method) => method === 'then'
-        ? (resolve: (value: unknown) => void) => resolve({ data: mocks.formatted.map(row => ({ ...row, publication_status: 'published' })), error: null })
-        : () => query,
-    });
-    const rows = await loadSubscriptionEvents({ from: () => query } as any, {
+    const stored = mocks.formatted.map(row => ({ ...row, publication_status: 'published' }));
+    // One row a request, so each day above arrives on a page of its own. The feed stops only on an empty page: a
+    // stand-in that ignores `range` is read for ever, so this one also gives up after a few requests.
+    let requests = 0;
+    const from = () => {
+      let first = 0;
+      const query: any = new Proxy({}, {
+        get: (_target, method) => method === 'then'
+          ? (resolve: (value: unknown) => void, reject: (reason: unknown) => void) => ++requests > 10
+            ? reject(new Error('the feed is not moving past its first page'))
+            : resolve({ data: stored.slice(first, first + 1), error: null })
+          : (start: number) => { if (method === 'range') first = start; return query; },
+      });
+      return query;
+    };
+    const rows = await loadSubscriptionEvents({ from } as any, {
       calendarProfile: 'legacy-ujjain', tradition: 'hindu', sampradaya: null, timezone: 'Asia/Kolkata',
       context: {
         calendarProfile: 'legacy-ujjain', locationSource: 'user_explicit',
