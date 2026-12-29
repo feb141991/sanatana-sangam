@@ -53,6 +53,24 @@ Parivartini will show their older story there on their days. The general Ekadash
 Home only where no named Ekadashi shares the date: in the occurrence table on 28 December 2026 that is one day ahead,
 27 November 2028, reference Ujjain calendar. Changing the story rows, or gating them on the server, would cover it.
 
+## Story pages and source notes, 29 December 2026
+
+The Home gap above was closed on 28 December: the server now keeps replaced or withheld card text off Home's story
+cards.
+
+The founder approved new text for the Prabodhini, Devshayani and Kamika story pages (`src/lib/katha-library.ts`), in
+English and Hindi, written from Padma Purana, Uttara Khanda 61, 53 and 54 read in Sanskrit on Wikisource. It was not
+checked against a printed edition, and no pandit or native Hindi reader has read it. Only chapter 53 tells a tale
+(Vamana and Bali). Left out: the second sin named beside brahmin-slaying in 54.28, the householder rule in 53.36, and
+Tulsi Vivah, which is custom and not in chapter 61.
+
+The source notes of two cards no longer name a king: chapter 53 (Devshayani) never mentions Mandhata, and chapter 50
+(Apara) tells no story of any king.
+
+Seen and not changed: the Apara story shown on the website's Home (`src/lib/festival-stories.ts`) tells the tale of a
+King Mahadhwaja and credits the Padma Purana, whose chapter 50 does not have it. The other Ekadashi stories in that
+file, and the Mokshada, Mohini and Vijaya story pages, were not compared with their chapters.
+
 ## Not covered
 
 - The ritual lists on most Ekadashi cards are still credited to chapters that do not give all of their items.

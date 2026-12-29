@@ -683,8 +683,12 @@ Rules:
   an Ekadashi story names and cites only what its card credits, and rebuilding `katha_index_dense.json`
   (`npx tsx scripts/build-dense-embeddings.mts katha`, a local model, no key) goes with a new
   `GROUNDING_CORPUS_VERSION`. Origin: 2026-12-29, six stories there named other books and told events the chapter does
-  not have. Guard: `ai-katha-card-sources.test.ts`. Still open: `src/lib/katha-library.ts`, which the file was first
-  ingested from and which people read on the story pages, holds the earlier stories; do not re-ingest from it.
+  not have. Guard: `ai-katha-card-sources.test.ts`.
+- The story pages people read (`src/lib/katha-library.ts`) follow the same rule, and a source note names a person or
+  tale only when the chapter does. Origin: 2026-12-29, the Prabodhini, Devshayani and Kamika pages told tales their
+  chapters do not have, and the Devshayani and Apara source notes named kings chapters 53 and 50 never mention. The
+  three pages were rewritten from chapters 61, 53 and 54 with the founder's approval; no pandit has read them. The
+  Mokshada, Mohini and Vijaya pages have not been compared with their chapters. Guard: `ekadashi-public-katha.test.ts`.
 
 ## A Published Story Never Gets Around the Card (2026-12-28)
 
