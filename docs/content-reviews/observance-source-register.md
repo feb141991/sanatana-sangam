@@ -10,11 +10,11 @@ pandit's.
 | Nothing recorded | 0 | 0 |
 | A text is named but no page read gives the day | 2 | 0 |
 | A day within a longer observance, with no date rule of its own | 19 | 0 |
-| Only the card has a source | 41 | 11 |
+| Only the card has a source | 43 | 5 |
 | Date taken from a printed calendar | 5 | 0 |
-| The day follows a book rule, page not noted | 29 | 16 |
+| The day follows a book rule, page not noted | 28 | 16 |
 | A book page is recorded for the date | 109 | 24 |
-| All listed | 218 | 53 |
+| All listed | 219 | 47 |
 
 ## Searched for and not found in the books (13)
 
@@ -78,21 +78,22 @@ Navratri days. The sources are those credited on their text, not a check of the 
 | Navratri Day 7 — Kalaratri (`navratri-day-7-kalaratri`) | hindu | not recorded | Its text credits: Rashtriya Panchang Saka 1948; Devi Mahatmya (Durga Saptashati); Devi Bhagavata Purana; Kali… |
 | Vijayadashami / Dussehra (`dussehra`) | hindu | not recorded | Its text credits: Rashtriya Panchang Saka 1948; Valmiki Ramayana; Devi Mahatmya (Durga Saptashati); Bhavishya… |
 
-## Only the card has a source (41)
+## Only the card has a source (43)
 
 A text is credited for what the day is. No page is recorded for which date it falls on.
 
 | Observance | Tradition | Date checked | Note |
 | --- | --- | --- | --- |
-| Asalha Puja (`asalha-puja`) | buddhist | founder approved | Card: Samyutta Nikaya 56.11 — Dhammacakkappavattana Sutta (tr. Bhikkhu Sujato), sn56.11:1.1–14.3 |
+| Asalha Puja (`asalha-puja`) | buddhist | not recorded | Card: Samyutta Nikaya 56.11 — Dhammacakkappavattana Sutta (tr. Bhikkhu Sujato), sn56.11:1.1–14.3 |
 | Bodhi Day (`bodhi-day`) | buddhist | not recorded | Card: Majjhima Nikaya 36 (tr. Bhikkhu Sujato), |
-| Losar (Tibetan New Year) (`losar-tibetan-new-year`) | buddhist | founder approved | Card: Central Tibetan Administration, “A brief introduction to Losar” |
-| Magha Puja (`magha-puja`) | buddhist | founder approved | Card: Digha Nikaya 14 (tr. Bhikkhu Sujato), |
+| Losar (Tibetan New Year) (`losar-tibetan-new-year`) | buddhist | not recorded | Card: Central Tibetan Administration, “A brief introduction to Losar” |
+| Magha Puja (`magha-puja`) | buddhist | not recorded | Card: Digha Nikaya 14 (tr. Bhikkhu Sujato), |
 | Parinirvana Day (`parinirvana-day`) | buddhist | not recorded | Card: Digha Nikaya 16 (tr. Bhikkhu Sujato), |
+| Pavarana (End of Vassa) (`pavarana-end-of-vassa`) | buddhist | not recorded | Card: Vinaya, Mahavagga 4 (tr. Bhikkhu Brahmali), |
 | Sangha Day (Loy Krathong) (`sangha-day-loy-krathong`) | buddhist | not recorded | Card: Thailand Foundation, “Loy Krathong Festival” |
-| Ullambana (Ancestor Day) (`ullambana-ancestor-day`) | buddhist | founder approved | Card: Yulanpen Sutra (Taisho 685), Chinese text |
-| Vassa begins (Rains Retreat) (`vassa-begins-rains-retreat`) | buddhist | founder approved | Card: Vinaya, Mahavagga 3 (tr. Bhikkhu Brahmali), |
-| Vesak / Buddha Purnima (`vesak-buddha-purnima`) | buddhist | founder approved | Card: Digha Nikaya 16 — Mahaparinibbana Sutta (tr. Bhikkhu Sujato), dn16:5.1.2–7, dn16:5.8.1–9, dn16:6.7.2–3 |
+| Ullambana (Ancestor Day) (`ullambana-ancestor-day`) | buddhist | not recorded | Card: Yulanpen Sutra (Taisho 685), Chinese text |
+| Vassa begins (Rains Retreat) (`vassa-begins-rains-retreat`) | buddhist | not recorded | Card: Vinaya, Mahavagga 3 (tr. Bhikkhu Brahmali), |
+| Vesak / Buddha Purnima (`vesak-buddha-purnima`) | buddhist | not recorded | Card: Digha Nikaya 16 — Mahaparinibbana Sutta (tr. Bhikkhu Sujato), dn16:5.1.2–7, dn16:5.8.1–9, dn16:6.7.2–3 |
 | Chhath Day 1 — Nahay Khay (`chhath-nahay-khay`) | hindu | not recorded | Card: Varsha Kritya (Mithila), Vivasvat Shashthi |
 | Chhath Day 2 — Kharna (`chhath-kharna`) | hindu | not recorded | Card: Varsha Kritya (Mithila), Vivasvat Shashthi |
 | Chhath Day 4 — Usha Arghya (`chhath-usha-arghya`) | hindu | not recorded | Card: Varsha Kritya (Mithila), Vivasvat Shashthi |
@@ -106,6 +107,7 @@ A text is credited for what the day is. No page is recorded for which date it fa
 | Das Lakshana Dharma begins (`das-lakshana-dharma-begins`) | jain | founder approved | Card: Tattvartha Sutra (tr. Vijay K. Jain), 9.6 |
 | Jain Diwali (Nirvana Ladnun) (`jain-diwali-nirvana-ladnun`) | jain | not recorded | Card: Kalpa Sutra (tr. Hermann Jacobi), |
 | Jain New Year (Pratipada) (`jain-new-year-pratipada`) | jain | not recorded | Card: Kalpa Sutra (tr. Hermann Jacobi), |
+| Kartik Purnima (Jain) (`kartik-purnima-jain`) | jain | not recorded | Card: Akaranga Sutra (tr. Hermann Jacobi), Book II, Lecture 3, Lesson 1, §§ 1–4, pp. 136–137 |
 | Mahavir Jayanti (`mahavir-jayanti`) | jain | founder approved | Card: Kalpa Sutra, Lives of the Ginas & Akaranga Sutra (tr. Hermann Jacobi), Kalpa Sutra §§ 95, 108–122 (pp.… |
 | Paryushana Day 2 (`paryushana-day-2`) | jain | not recorded | Card: Compendium of Jainism, JAINA Education Committee, page 245-246, read 2026-12-22 |
 | Paryushana Day 3 (`paryushana-day-3`) | jain | not recorded | Card: Compendium of Jainism, JAINA Education Committee, page 245-246, read 2026-12-22 |
@@ -138,7 +140,7 @@ An almanac or the SGPC calendar prints the date. No day rule from a book is reco
 | Guru Ram Das Gurpurab (`guru-ram-das-gurpurab`) | sikh | not recorded | SGPC Nanakshahi 558 sidebar, 11 Katak row; docs/sources/sgpc-nanakshahi-558.manifest.md |
 | Younger Sahibzade Shaheedi Diwas (`sahibzade-younger-shaheedi-diwas`) | sikh | not recorded | SGPC Nanakshahi 558 sidebar, 13 Poh row; docs/sources/sgpc-nanakshahi-558.manifest.md |
 
-## The day follows a book rule, page not noted (29)
+## The day follows a book rule, page not noted (28)
 
 The calendar works the day out by a rule taken from the books; the rule does not record the page.
 
@@ -172,7 +174,6 @@ The calendar works the day out by a rule taken from the books; the rule does not
 | Vasant Panchami (`vasant-panchami`) | hindu | founder approved | Page not noted on the rule. |
 | Vinayaka Chaturthi (`vinayaka-chaturthi`) | hindu | founder approved | Page not noted on the rule. |
 | Yogini Ekadashi (Smarta) (`yogini-ekadashi`) | hindu | founder approved | Also matches: Rashtriya Panchang, Saka 1948 (2026-27 A.D.), Positional Astronomy Centre / India Meteorologica… |
-| Kartik Purnima (Jain) (`kartik-purnima-jain`) | jain | not recorded | Page not noted on the rule. |
 
 ## A book page is recorded for the date (109)
 

@@ -17,7 +17,8 @@ const NOT_WRAPPED: string[] = [];
 
 // Routes that run more than a few times a day write only slow or failed runs. Every run still reaches the function log.
 const HIGH_FREQUENCY = ['email-outbox', 'sanskara-reminders', 'notification-resolver', 'notification-dispatch',
-  'quiz-reminder-candidates', 'social-pipeline-tick', 'telemetry-audit'];
+  'quiz-reminder-candidates', 'social-pipeline-tick', 'telemetry-audit',
+  'festival-reminder', 'vrat-reminder', 'kul-family-occasions'];
 // Started by pg_cron from the database (cron.job), not by Vercel.
 const FROM_PG_CRON = ['notification-resolver', 'notification-dispatch', 'quiz-reminder-candidates', 'social-pipeline-tick'];
 

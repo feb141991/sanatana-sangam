@@ -1,6 +1,8 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 const createClient = vi.fn();
+// The run record has its own tests; here it would count as a database call.
+vi.mock('@/lib/monitoring/cron-telemetry', () => ({ recordCronTelemetry: vi.fn() }));
 vi.mock('@supabase/supabase-js', () => ({ createClient: (...args: unknown[]) => createClient(...args) }));
 
 import { GET } from './route';

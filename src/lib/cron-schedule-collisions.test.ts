@@ -18,9 +18,10 @@ const crons: Cron[] = JSON.parse(
 const route = (cron: Cron) => cron.path.split('?')[0].replace('/api/cron/', '');
 
 // Times at which a person is notified. Do not move these to fix a collision; move the other job.
+// The festival and vrat jobs run hourly and send in each member's own morning (member-observances.ts, 2026-12-27).
 const REMINDER_SCHEDULES: Record<string, string> = {
   'tithi-reminder': '0 5 * * *',
-  'festival-reminder': '30 5 * * *',
+  'festival-reminder': '30 * * * *',
   'shloka-reminder': '0 6 * * *',
   'nitya-reminder': '0 4 * * *',
   'nitya-reminder-madhyahn': '30 6 * * *',
@@ -30,7 +31,7 @@ const REMINDER_SCHEDULES: Record<string, string> = {
   'guided-plan-reminder': '0 7 * * *',
   'mood-reminder-evening': '30 14 * * *',
   'pitru-paksha-reminder': '10 3 * * *',
-  'vrat-reminder': '20 4 * * *',
+  'vrat-reminder': '20 * * * *',
   'japa-reminder': '0 16 * * *',
   'kul-family-remembrance': '0 17 * * *',
   'journal-anniversary': '0 8 * * *',
@@ -46,13 +47,13 @@ const MOVED = {
   'telemetry-audit': '9 */4 * * *',
 } as const;
 
-// "H:M" slots a simple cron expression fires at (plain numbers and step fields only, which is all vercel.json uses).
+// "H:M" slots a simple cron expression fires at (a plain number, a step or a star, which is all vercel.json uses).
 function slots(schedule: string): Set<string> {
   const [minute, hour] = schedule.split(' ');
   const expand = (field: string, max: number) =>
     field.startsWith('*/')
       ? Array.from({ length: Math.ceil(max / Number(field.slice(2))) }, (_, i) => i * Number(field.slice(2)))
-      : [Number(field)];
+      : field === '*' ? Array.from({ length: max }, (_, i) => i) : [Number(field)];
   const result = new Set<string>();
   for (const h of expand(hour, 24)) for (const m of expand(minute, 60)) result.add(`${h}:${m}`);
   return result;

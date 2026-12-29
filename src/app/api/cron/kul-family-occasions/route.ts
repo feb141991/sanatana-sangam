@@ -196,4 +196,4 @@ async function handleGET(request: Request) {
   }
 }
 
-export const GET = withCronTelemetry('/api/cron/kul-family-occasions', handleGET);
+export const GET = withCronTelemetry('/api/cron/kul-family-occasions', handleGET, { record: 'slow_or_failed' });

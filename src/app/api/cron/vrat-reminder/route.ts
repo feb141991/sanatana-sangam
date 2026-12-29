@@ -364,4 +364,4 @@ async function handleGET(request: Request) {
   }
 }
 
-export const GET = withCronTelemetry('/api/cron/vrat-reminder', handleGET);
+export const GET = withCronTelemetry('/api/cron/vrat-reminder', handleGET, { record: 'slow_or_failed' });

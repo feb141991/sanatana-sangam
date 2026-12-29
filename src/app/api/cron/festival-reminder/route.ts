@@ -358,4 +358,4 @@ async function handleGET(request: Request) {
   }
 }
 
-export const GET = withCronTelemetry('/api/cron/festival-reminder', handleGET);
+export const GET = withCronTelemetry('/api/cron/festival-reminder', handleGET, { record: 'slow_or_failed' });
