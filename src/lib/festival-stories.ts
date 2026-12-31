@@ -1298,8 +1298,8 @@ export const FESTIVAL_STORIES: FestivalStory[] = [
       "Immersing the clay Ganesha idol respectfully into natural flowing water, meditating upon the Lord's return to the formless cosmic essence"
     ],
     "shloka": {
-      "text": "अनन्तसंसारमहासमुद्रे मग्नं समभ्युद्धर वासुदेव । अनन्तरूपे विनियोजयस्व ह्यनन्तरूपाय नमो नमस्ते ॥",
-      "transliteration": "Ananta-saṃsāra-mahāsamudre magnaṃ samabhyuddhara vāsudeva | Ananta-rūpe viniyojayasva hyananta-rūpāya namo namas te ||",
+      "text": "अनन्तसंसारमहासमुद्रे मग्नान् समभ्युद्धर वासुदेव । अनन्तरूपे विनियोजितात्मा ह्यनन्तरूपाय नमो नमस्ते ॥",
+      "transliteration": "Ananta-saṃsāra-mahāsamudre magnān samabhyuddhara vāsudeva | Ananta-rūpe viniyojitātmā hyananta-rūpāya namo namas te ||",
       "translation": "O Lord Vasudeva, lift me who am drowning in the endless ocean of worldly existence; absorb me into Your infinite nature. Salutations unto You of endless forms!",
       "source": "Bhaviṣya Purāṇa, Uttara Parva 94"
     },
