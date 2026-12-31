@@ -141,3 +141,6 @@ export const MANDIR = {
 
 /** The mailbox every e-mail names for help, and the reply address of what the app sends. */
 export const SUPPORT_EMAIL = 'support@shoonaya.com';
+
+/** Direct founder inbox used as reply-to on the personal welcome note. */
+export const FOUNDER_EMAIL = 'prince@shoonaya.com';

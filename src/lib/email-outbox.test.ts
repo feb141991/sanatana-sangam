@@ -196,17 +196,50 @@ describe('email outbox delivery', () => {
     expect(result).toMatchObject({ claimed: 1, ...outcome });
   });
 
-  it('greets a new person by name with three things to try, as a list', async () => {
-    const row = makeRow({ template_key: 'onboarding_welcome', payload: { name: 'Asha' } });
+  it('sends the personalized founder note welcome with avatar and direct reply-to', async () => {
+    const row = makeRow({ template_key: 'onboarding_welcome', payload: { name: 'Asha Sharma', tradition: 'hindu' } });
     configureAdmin(row);
     sendPremium.mockResolvedValue({ success: true, id: 'email_1' });
     await processEmailOutboxBatch(adminMock as never, 'worker-1', 20);
 
-    const content = sendPremium.mock.calls[0][0] as { subject: string; title: string; body: string; ctaText: string };
-    expect(content).toMatchObject({ subject: 'Welcome to Shoonaya', title: 'Welcome, Asha', ctaText: 'Open Shoonaya' });
-    expect(content.body.split('\n').filter((line) => line.startsWith('- '))).toHaveLength(3);
+    const content = sendPremium.mock.calls[0][0] as {
+      subject: string;
+      title: string;
+      body: string;
+      ctaText: string;
+      replyTo: string;
+      fromName: string;
+      founderNote: { headline: string; authorName: string; authorRole: string; avatarUrl: string };
+    };
+    expect(content).toMatchObject({
+      subject: 'A note from Prince at Shoonaya',
+      title: 'A note from Prince at Shoonaya',
+      ctaText: 'Open Shoonaya',
+      replyTo: 'prince@shoonaya.com',
+      fromName: 'Prince from Shoonaya',
+      founderNote: {
+        headline: 'A note from Prince at Shoonaya',
+        authorName: 'Prince Sharma',
+        authorRole: 'Founder of Shoonaya',
+        avatarUrl: 'https://www.shoonaya.com/email/founder.png',
+      },
+    });
+    expect(content.body).toContain('Hi Asha,');
+    expect(content.body).toContain('Hindu calendar and daily practice');
+    expect(content.body).toContain('prince@shoonaya.com');
     expect(content.body).toContain('Kutumb');
     expect(content.body).not.toMatch(/KUL/);
+  });
+
+  it('falls back to a neutral greeting when name or tradition is missing on welcome', async () => {
+    const row = makeRow({ template_key: 'onboarding_welcome', payload: { name: '', tradition: 'all' } });
+    configureAdmin(row);
+    sendPremium.mockResolvedValue({ success: true, id: 'email_2' });
+    await processEmailOutboxBatch(adminMock as never, 'worker-1', 20);
+
+    const content = sendPremium.mock.calls[0][0] as { body: string };
+    expect(content.body).toContain('Namaste,');
+    expect(content.body).toContain('your daily calendar and practice are ready.');
   });
 
   it('delivers the account-deletion completion receipt without looking up the deleted profile', async () => {

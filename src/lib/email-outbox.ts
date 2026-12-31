@@ -1,6 +1,7 @@
 import { createHmac, randomUUID } from 'node:crypto';
 
 import { createServiceRoleSupabaseClient } from '@/lib/admin';
+import { APP, FOUNDER_EMAIL } from '@/lib/config';
 import { sendShoonayaEmail, type EmailOptions } from '@/lib/email';
 import { buildDeletionNotice } from '@/lib/account-deletion-email';
 import type { Database, Json } from '@/types/database';
@@ -196,19 +197,41 @@ async function shouldSuppressRow(admin: AdminClient, row: EmailOutboxRow): Promi
   return null;
 }
 
+const WELCOME_TRADITION_LABELS: Record<string, string> = {
+  hindu: 'Hindu',
+  sikh: 'Sikh',
+  buddhist: 'Buddhist',
+  jain: 'Jain',
+};
+
 function premiumContentForRow(row: EmailOutboxRow): PremiumContent | null {
   if (row.template_key === 'onboarding_welcome') {
-    const name = isRecord(row.payload) ? readString(row.payload.name)?.trim() : null;
-    const greeting = name ? `Welcome, ${name}` : 'Welcome to Shoonaya';
+    const rawName = isRecord(row.payload) ? readString(row.payload.name)?.trim() : null;
+    const firstName = rawName ? rawName.split(/\s+/)[0] : '';
+    const rawTradition = isRecord(row.payload) ? readString(row.payload.tradition)?.trim().toLowerCase() : null;
+    const tradition = rawTradition ? WELCOME_TRADITION_LABELS[rawTradition] : undefined;
+    const greeting = firstName ? `Hi ${firstName},` : 'Namaste,';
+    const welcomeLine = tradition
+      ? `Welcome to Shoonaya — your ${tradition} calendar and daily practice are ready.`
+      : 'Welcome to Shoonaya — your daily calendar and practice are ready.';
+    const headline = 'A note from Prince at Shoonaya';
     return {
-      subject: 'Welcome to Shoonaya',
+      subject: headline,
       shloka: '',
       meaning: '',
-      title: greeting,
-      body: "Your account is ready. Three things to try this week:\n\n- Check your city, so dates and reminder times follow where you live.\n- Open Panchang to see today's tithi and timings.\n- Start a round of Japa.\n\nWhen you are ready, create a Kutumb: a private circle for your family.",
+      title: headline,
+      body: `${greeting}\n\n${welcomeLine}\n\nI'm Prince, I built Shoonaya. This welcome is sent automatically, but your replies come straight to ${FOUNDER_EMAIL} and I answer them myself. No AI and no support bot, just me.\n\nTake a moment to check your city in Panchang so timings and festival dates follow where you live. Whenever you want to keep family dates together, you can also set up a private Kutumb.\n\nIf anything is confusing, broken or missing, reply here. I'm happy to help, and small things are worth mentioning too.\n\nPrince`,
       ctaText: 'Open Shoonaya',
-      ctaUrl: 'https://www.shoonaya.com',
+      ctaUrl: APP.BASE_URL,
       footer: 'full',
+      fromName: 'Prince from Shoonaya',
+      replyTo: FOUNDER_EMAIL,
+      founderNote: {
+        headline,
+        authorName: 'Prince Sharma',
+        authorRole: 'Founder of Shoonaya',
+        avatarUrl: 'https://www.shoonaya.com/email/founder.png',
+      },
     };
   }
   if (row.template_key === 'kul_invite') {

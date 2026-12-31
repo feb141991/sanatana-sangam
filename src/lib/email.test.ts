@@ -217,4 +217,37 @@ describe('the body keeps its shape', () => {
     expect(payload.reply_to).toBe('support@shoonaya.com');
     expect(payload.from).toBe('Shoonaya <noreply@mail.shoonaya.com>');
   });
+
+  it('renders founder note header and overrides reply-to and sender display name safely', async () => {
+    vi.stubEnv('SHOONAYA_EMAIL_FROM', undefined as unknown as string);
+    fetchMock.mockResolvedValueOnce(new Response('{}', { status: 200 }));
+    await sendShoonayaEmail({
+      to: 'devotee@example.com',
+      subject: 'A note from Prince at Shoonaya',
+      shloka: '',
+      meaning: '',
+      title: 'A note from Prince at Shoonaya',
+      body: 'Hi Asha,\n\nWelcome to Shoonaya.',
+      ctaText: 'Open Shoonaya',
+      ctaUrl: 'https://www.shoonaya.com',
+      footer: 'full',
+      fromName: 'Prince from Shoonaya',
+      replyTo: 'prince@shoonaya.com',
+      founderNote: {
+        headline: 'A note from Prince at Shoonaya',
+        authorName: 'Prince Sharma',
+        authorRole: 'Founder of Shoonaya',
+        avatarUrl: 'https://www.shoonaya.com/email/founder.png',
+      },
+    });
+    const payload = JSON.parse(String((fetchMock.mock.calls[0][1] as RequestInit).body));
+    expect(payload.reply_to).toBe('prince@shoonaya.com');
+    expect(payload.from).toBe('Prince from Shoonaya <noreply@mail.shoonaya.com>');
+    expect(payload.html).toContain('<h1>A note from Prince at Shoonaya</h1>');
+    expect(payload.html).toContain('https://www.shoonaya.com/email/founder.png');
+    expect(payload.html).toContain('Prince Sharma');
+    expect(payload.html).toContain('Founder of Shoonaya');
+    expect(payload.html).not.toContain('<div class="header">');
+    expect(payload.html).toContain('Get the app on Google Play');
+  });
 });

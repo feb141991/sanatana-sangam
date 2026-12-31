@@ -10,6 +10,13 @@ const SHOONAYA_DEEP_GOLD = '#8A5A14';
 /** Sends from a domain verified with the provider. SHOONAYA_EMAIL_FROM overrides it. */
 const DEFAULT_SENDER = 'Shoonaya <noreply@mail.shoonaya.com>';
 
+export interface EmailFounderNote {
+  headline: string;
+  authorName: string;
+  authorRole: string;
+  avatarUrl: string;
+}
+
 export interface EmailOptions {
   to: string;
   subject: string;
@@ -25,6 +32,12 @@ export interface EmailOptions {
   preheader?: string;
   /** Optional mail always gets the full footer. Everything else is quiet unless it asks. */
   footer?: EmailFooterKind;
+  /** Overrides default SUPPORT_EMAIL reply-to for founder-answered messages. */
+  replyTo?: string;
+  /** Overrides display name while preserving the verified sender email domain. */
+  fromName?: string;
+  /** Renders a founder letter header block (headline, circular avatar, name, role). */
+  founderNote?: EmailFounderNote;
 }
 
 export type EmailSendResult =
@@ -165,7 +178,23 @@ export function emailPreheader(body: string): string {
   return picked.length > 130 ? `${picked.slice(0, 127).trimEnd()}…` : picked;
 }
 
-export function buildPremiumHtml({ shloka, meaning, title, body, ctaText, ctaUrl, unsubUrl, unsubType, preheader, footer }: Omit<EmailOptions, 'to' | 'subject'>) {
+function founderNoteHtml(note: EmailFounderNote): string {
+  const safeAvatar = safeHttpUrl(note.avatarUrl);
+  const avatarCell = safeAvatar
+    ? `<td width="64" valign="middle" style="padding:0 12px 0 0"><img src="${escapeEmailHtml(safeAvatar.toString())}" width="52" height="52" alt="${escapeEmailHtml(note.authorName)}" style="display:block;border:0;border-radius:26px"></td>`
+    : '';
+  return `<h1>${escapeEmailHtml(note.headline)}</h1>
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 18px">
+  <tr>
+    ${avatarCell}<td valign="middle">
+      <div style="font-size:15px;font-weight:bold;color:${SHOONAYA_TEXT};line-height:1.3">${escapeEmailHtml(note.authorName)}</div>
+      <div style="font-size:13px;color:#854F0B;line-height:1.35">${escapeEmailHtml(note.authorRole)}</div>
+    </td>
+  </tr>
+</table>`;
+}
+
+export function buildPremiumHtml({ shloka, meaning, title, body, ctaText, ctaUrl, unsubUrl, unsubType, preheader, footer, founderNote }: Omit<EmailOptions, 'to' | 'subject'>) {
   const safeCtaUrl = safeHttpUrl(ctaUrl) ?? new URL('https://www.shoonaya.com');
   const safeUnsubUrl = unsubUrl ? safeHttpUrl(unsubUrl) : null;
   const categoryUnsubUrl = safeUnsubUrl ? new URL(safeUnsubUrl) : null;
@@ -179,6 +208,12 @@ export function buildPremiumHtml({ shloka, meaning, title, body, ctaText, ctaUrl
     ? `${escapeEmailHtml(reasonLine(unsubType))}<br><a href="${escapeEmailHtml(categoryUnsubUrl.toString())}" style="${EMAIL_FOOTER_LINK_STYLE}">${unsubscribeLabel}</a>${postalAddressHtml()}`
     : '';
   const inboxLine = preheader ?? emailPreheader(body);
+  const topBannerHtml = founderNote
+    ? `<div style="height:4px;background:${SHOONAYA_GOLD};font-size:0;line-height:0">&nbsp;</div>`
+    : `<div class="header">
+          <div class="logo-text">Shoonaya</div>
+          <div class="subtitle">Find your infinite.</div>
+        </div>`;
 
   return `
     <!DOCTYPE html>
@@ -208,14 +243,11 @@ export function buildPremiumHtml({ shloka, meaning, title, body, ctaText, ctaUrl
     <body>
       <div style="display:none;max-height:0;overflow:hidden;mso-hide:all">${escapeEmailHtml(inboxLine)}</div>
       <div class="container">
-        <div class="header">
-          <div class="logo-text">Shoonaya</div>
-          <div class="subtitle">Find your infinite.</div>
-        </div>
+        ${topBannerHtml}
         <div class="content">
+          ${founderNote ? founderNoteHtml(founderNote) : `<h1>${escapeEmailHtml(title)}</h1>`}
           ${shloka ? `<div class="shloka">“${escapeEmailHtml(shloka)}”</div>` : ''}
           ${meaning ? `<div class="meaning">${escapeEmailHtml(meaning)}</div>` : ''}
-          <h1>${escapeEmailHtml(title)}</h1>
           ${renderEmailBody(body)}
           <p><a href="${escapeEmailHtml(safeCtaUrl.toString())}" class="button">${escapeEmailHtml(ctaText)}</a></p>
         </div>
@@ -224,6 +256,14 @@ export function buildPremiumHtml({ shloka, meaning, title, body, ctaText, ctaUrl
     </body>
     </html>
   `;
+}
+
+function senderWithDisplayName(baseSender: string, fromName?: string): string {
+  const cleanName = fromName?.replace(/[\r\n<>"]+/g, ' ').trim();
+  if (!cleanName) return baseSender;
+  const match = /<([^>\s]+)>/.exec(baseSender);
+  const address = match ? match[1] : baseSender.trim();
+  return address ? `${cleanName} <${address}>` : baseSender;
 }
 
 /**
@@ -236,6 +276,8 @@ async function sendResendEmail(input: {
   subject: string;
   html: string;
   from?: string;
+  fromName?: string;
+  replyTo?: string;
   idempotencyKey?: string;
   unsubUrl?: string;
   unsubType?: 'newsletter' | 'festivals';
@@ -267,8 +309,8 @@ async function sendResendEmail(input: {
       headers,
       signal: AbortSignal.timeout(10_000),
       body: JSON.stringify({
-        from: input.from ?? process.env.SHOONAYA_EMAIL_FROM ?? DEFAULT_SENDER,
-        reply_to: SUPPORT_EMAIL,
+        from: senderWithDisplayName(input.from ?? process.env.SHOONAYA_EMAIL_FROM ?? DEFAULT_SENDER, input.fromName),
+        reply_to: (input.replyTo ?? SUPPORT_EMAIL).replace(/[\r\n]+/g, '').trim(),
         to: [input.to],
         subject: input.subject,
         html: input.html,
@@ -307,6 +349,8 @@ export async function sendShoonayaEmail(
     to: options.to,
     subject: options.subject,
     html: buildPremiumHtml(options),
+    fromName: options.fromName,
+    replyTo: options.replyTo,
     idempotencyKey: delivery.idempotencyKey,
     unsubUrl: options.unsubUrl,
     unsubType: options.unsubType,
