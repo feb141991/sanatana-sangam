@@ -141,7 +141,9 @@ function cleanSlice(text) {
     .filter((line) => !/^\s*\d+\s*$/.test(line))
     .filter((line) => !/^\s*(PHILOSOPHY OF THE UPANISHADS|BIBLIOGRAPHY)\s*$/i.test(line))
     .filter((line) => !/^\s*[-\[\]0-9. iIvVxXJ]+ ?(?:BRIHAD-ARANYAKA|CHANDOGYA|TAITTIRIYA|AITAREYA|KAUSHITAKI|KENA|KATHA|ISA|MUNDAKA|PRASNA|MANDUKYA|SVETASVATARA|MAITRI) UPANISHAD/i.test(line))
-    .map((line) => line.trimEnd())
+    // A backslash alone before a space or the end of a line is a scanning mark, never text (src/lib/upanishads-full-data.test.ts).
+    // Backslashes inside words are left: a misread letter is corrected against the book's page, not guessed.
+    .map((line) => line.replace(/(?<!\\)\\(?= |$)/g, '').trimEnd())
     .join('\n')
     .replace(/\n{3,}/g, '\n\n')
     .trim();

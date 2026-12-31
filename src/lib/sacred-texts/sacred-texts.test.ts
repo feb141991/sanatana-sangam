@@ -161,3 +161,46 @@ describe('Sacred Texts & Traditions Pool', () => {
     expect(getDailySacredText('hindu', 0)).toBeNull(); // Hindu uses shlokas.ts
   });
 });
+
+// A verse breaks its lines with a real line break. The two characters backslash and "n" are never text a person should
+// read: both apps print the string as it comes, so they show up on screen between the two halves of the verse.
+// Origin: 2026-12-31, seen on Native Home and Pathshala in place of the line break of Gita 2.47. 234 strings in
+// hindu.ts (121 original, 113 transliteration) had been written with a doubled escape since e230a02 (2026-11-13);
+// the other pools use the single escape. The words were right; only the break character was wrong.
+describe('verse text holds line breaks, never a literal backslash', () => {
+  const stray = (rows: ReadonlyArray<Record<string, unknown>>, label: string) =>
+    rows.flatMap((row) =>
+      Object.entries(row)
+        .filter(([, value]) => typeof value === 'string' && value.includes('\\'))
+        .map(([field]) => `${label}#${String(row.id)}.${field}`),
+    );
+
+  it('no verse field in any tradition pool contains a backslash', () => {
+    const offenders = [
+      ...stray(HINDU_SHLOKAS, 'hindu'),
+      ...stray(BUDDHIST_VERSES, 'buddhist'),
+      ...stray(JAIN_SUTRAS, 'jain'),
+      ...stray(SHABADS, 'sikh'),
+      ...stray(DAILY_WISDOM_TEXTS, 'other'),
+    ];
+    // Reported by name so a failure says which verse and field to open.
+    expect(offenders).toEqual([]);
+  });
+
+  it('what the daily shloka and sacred-text routes read has none either', () => {
+    expect(stray(SHLOKAS, 'shlokas')).toEqual([]);
+    const served = (['sikh', 'buddhist', 'jain', 'other'] as const).flatMap((tradition) =>
+      Array.from({ length: 365 }, (_, day) => getDailySacredText(tradition, day)).flatMap((verse, day) =>
+        stray([{ id: `${tradition}-day-${day}`, ...(verse as Record<string, unknown>) }], 'served'),
+      ),
+    );
+    expect(served).toEqual([]);
+  });
+
+  it('Gita 2.47, the first daily verse, is two real lines in Sanskrit and in transliteration', () => {
+    const first = HINDU_SHLOKAS[0];
+    expect(first.original.split('\n')).toHaveLength(2);
+    expect(first.transliteration.split('\n')).toHaveLength(2);
+    expect(first.original.split('\n')[0]).toBe('कर्मण्येवाधिकारस्ते मा फलेषु कदाचन।');
+  });
+});

@@ -1001,3 +1001,22 @@ Rules:
 - `POST /api/native/kul/family` stores `isAlive` and `spouseId`; an app that sends neither gets a living, unlinked
   person as before. Until 2026-12-26 both were dropped, so a relative added as passed away was stored as living and
   their birthday would have been reminded. Guard: `src/app/api/native/kul/family/route.test.ts`.
+
+## A Verse's Line Breaks Are Real Line Breaks (2026-12-31)
+
+- A verse in `src/lib/sacred-texts/*.ts` breaks its lines with the single escape `\n` in a quoted string, never the doubled `\\n`. Both apps print the string
+  as it comes, so a doubled escape shows the two characters backslash and "n" between the halves of the verse. No consumer converts them back.
+- Origin: 2026-12-31, seen on the Native Home and Pathshala verse cards for Gita 2.47. 234 strings in `hindu.ts` (121 `original`, 113 `transliteration`,
+  196 verse fields) had carried the doubled escape since `e230a02` (2026-11-13, the 365-verse expansion); `jain.ts` and `universal.ts` were already right. Only the
+  break character changed in the fix (the file is identical to the old one once every break escape is removed from both). Guard:
+  `src/lib/sacred-texts/sacred-texts.test.ts` ("verse text holds line breaks, never a literal backslash": every field of every pool, `SHLOKAS`, and what
+  `getDailySacredText` serves; red against the old file with 196 named fields, red again with one escape put back).
+- Sweep 2026-12-31 (every `.ts`, `.tsx`, `.json`, `.js`, `.mjs`, `.sql` and `.py` file under `src`, `packages`, `python`, `scripts`, `supabase/seed`, `content`, `public`):
+  the only other content hit is `src/lib/upanishads-full-data.ts`, which is a different defect (below). The rest are code (an ICS escape, a PEM-key regex, a regex over source text, scripts).
+- Upanishad full texts (closed the same day): the 13 texts are the scan of Hume's 1921 translation, and 31 backslashes of the scan were left in them. 14 stood alone before a
+  space or a line break: a lost clause mark, never text. They are removed in the data and in `scripts/generate-upanishads-full.mjs` (`cleanSlice`), so a regeneration keeps
+  the result; nothing was put in their place, so the fix asserts nothing about the book. The other 17 sit inside words or against signs (`\Vell-dressed` for "Well", `I\Iitra`
+  for "Mitra", `fa\t>red` for "favoured"): a letter was misread, which letter is a fact of the book's page, and none was guessed (AGENTS.md section 3 of the Native repository).
+  They stay, counted by a ceiling that only goes down. Guard: `src/lib/upanishads-full-data.test.ts` (red against the old data with the 14 named). Not checked against the book's pages.
+- Native holds no copy of these strings (`lib/guestShlokas.ts` uses the single escape), so it needed no change; the fix reaches phones when the backend is deployed.
+  Not verified on a device after the fix. Nothing was written to the database: the verse text is in the code, not in a table.
