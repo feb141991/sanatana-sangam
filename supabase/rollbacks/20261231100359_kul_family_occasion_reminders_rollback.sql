@@ -1,4 +1,4 @@
--- Undo 20261224160000_kul_family_occasion_reminders. Turn the producer off first (remove
+-- Undo 20261231100359_kul_family_occasion_reminders (formerly 20261224160000). Turn the producer off first (remove
 -- NOTIFICATION_CANDIDATE_MODE_FAMILY_OCCASION), and deploy a backend that no longer selects these columns, or accept
 -- that the dispatcher falls back to treating the reminder as off. Run this BEFORE any rollback of 20261003174633.
 -- It deletes every family_occasion opt-in; export them first if they must be restored.

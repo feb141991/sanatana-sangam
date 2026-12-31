@@ -3,7 +3,7 @@
 --
 -- Same name, arguments, return type and privileges, so no overload is created and no caller changes. No table or row
 -- is altered. Safe to apply before or after the website deploy: the body's line breaks show as spaces on the old
--- layout. Rollback: supabase/rollbacks/20261228150000_new_device_warning_wording_rollback.sql
+-- layout. Rollback: supabase/rollbacks/20261231095812_new_device_warning_wording_rollback.sql
 create or replace function public.register_email_security_device(
   p_user_id uuid,
   p_device_hash text,

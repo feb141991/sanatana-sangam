@@ -31,7 +31,7 @@ export type NotificationCadenceClass = 'exempt' | 'shloka' | 'learning' | 'other
 export type CountedCadenceClass = Exclude<NotificationCadenceClass, 'exempt'>;
 export type CadenceBlockKey = 'daily_ceiling' | 'shloka_slot' | 'learning_slot' | 'other_nudge';
 
-/** Mirrors the array in public.notification_is_budget_exempt (migration 20261224160000). */
+/** Mirrors the array in public.notification_is_budget_exempt (migration 20261231100359). */
 export const BUDGET_EXEMPT_EVENT_TYPES: readonly string[] = [
   'security', 'account', 'moderation', 'auth', 'transactional', 'critical_alert',
   'user_reminder', 'custom_reminder', 'explicit_request', 'user_sadhana_reminder',

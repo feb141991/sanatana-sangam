@@ -1,4 +1,4 @@
--- Assertions for 20261228150000_new_device_warning_wording.sql.
+-- Assertions for 20261231095812_new_device_warning_wording.sql.
 -- Run against an isolated Supabase branch/local database after applying the migration. Rolls back.
 begin;
 

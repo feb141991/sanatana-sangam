@@ -1,5 +1,5 @@
 -- Reminders for birthdays and anniversaries saved in a Kutumb (family_occasion): the day before and on the day.
--- NOT APPLIED. Apply on its own, never with `supabase db push`, and only with the founder's approval.
+-- Applied on 2026-12-31 as version 20261231100359 (local filename aligned from 20261224160000 per AGENTS.md section 2).
 --
 -- The reminder is opt-in and OFF for everyone, existing accounts included. It has its own switch: it does not reuse
 -- wants_family_remembrance_reminders, which is on for most accounts only because that column's default is on.
@@ -14,7 +14,7 @@
 --      No existing preference is read, changed or inferred.
 --   4. Locks: ADD COLUMN with a constant default does not rewrite the table. The CHECK constraints scan profiles once
 --      (tens of rows). lock_timeout makes it fail fast instead of queueing behind a long transaction.
---   5. Rollback: supabase/rollbacks/20261224160000_kul_family_occasion_reminders_rollback.sql.
+--   5. Rollback: supabase/rollbacks/20261231100359_kul_family_occasion_reminders_rollback.sql.
 --
 -- Depends on 20261003174633 (remembrance_generation on kuls, kul_events and kul_family_members, which its triggers bump
 -- on every edit of any event, not only death anniversaries). Also needs the event date columns of 20261003140809 and

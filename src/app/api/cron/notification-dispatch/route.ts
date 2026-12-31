@@ -214,7 +214,7 @@ async function handleGET(request: Request) {
     const profileMap = new Map((profiles ?? []).map((p: any) => [p.id, p]));
 
     // The family birthdays and anniversaries switch is read on its own, only when such a reminder is waiting: its
-    // column does not exist until migration 20261224160000 is applied, and that must not disturb any other check.
+    // column was added by migration 20261231100359, and that fallback must not disturb any other check.
     // A missing column leaves those rows failing closed; any other read error retries them, like the read above.
     const occasionRows = claimedRows.filter((row) => row.notification_type === "family_occasion");
     if (occasionRows.length > 0) {

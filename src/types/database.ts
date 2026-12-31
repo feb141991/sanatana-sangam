@@ -290,7 +290,7 @@ export interface Database {
           wants_family_remembrance_reminders?: boolean;
           family_remembrance_time?: string;
           family_remembrance_opt_in_generation?: number;
-          // Added by 20261224160000_kul_family_occasion_reminders.sql (default off; optional until applied).
+          // Added by 20261231100359_kul_family_occasion_reminders.sql (default off; applied 2026-12-31).
           wants_family_occasion_reminders?: boolean;
           family_occasion_time?: string;
           family_occasion_opt_in_generation?: number;

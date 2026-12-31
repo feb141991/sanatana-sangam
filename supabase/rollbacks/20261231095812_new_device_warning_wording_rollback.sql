@@ -1,4 +1,4 @@
--- Rollback for 20261228150000_new_device_warning_wording.sql: puts back the function exactly as
+-- Rollback for 20261231095812_new_device_warning_wording.sql (formerly 20261228150000): puts back the function exactly as
 -- 20261004113946_email_outbox_delivery.sql defined it. Device rows and queued e-mails are left as they are.
 create or replace function public.register_email_security_device(
   p_user_id uuid,

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Behaviour test for 20261224160000_kul_family_occasion_reminders.sql on a scratch PostgreSQL.
+# Behaviour test for 20261231100359_kul_family_occasion_reminders.sql on a scratch PostgreSQL.
 #
 # Applies the real remembrance migration first (its generation triggers are what this one builds on), then this one,
 # checks opt-in, invalidation, supersede and refusal behaviour, then runs the rollback and re-applies.
@@ -11,8 +11,8 @@
 set -euo pipefail
 
 BASE="${BASE_FILE:-supabase/migrations/20261003174633_native_kul_deceased_remembrance_notifications.sql}"
-MIGRATION="${MIGRATION_FILE:-supabase/migrations/20261224160000_kul_family_occasion_reminders.sql}"
-ROLLBACK="${ROLLBACK_FILE:-supabase/rollbacks/20261224160000_kul_family_occasion_reminders_rollback.sql}"
+MIGRATION="${MIGRATION_FILE:-supabase/migrations/20261231100359_kul_family_occasion_reminders.sql}"
+ROLLBACK="${ROLLBACK_FILE:-supabase/rollbacks/20261231100359_kul_family_occasion_reminders_rollback.sql}"
 
 export PGHOST="${PGHOST:-/tmp}"
 export PGPORT="${PGPORT:-5432}"
