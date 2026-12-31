@@ -54,7 +54,8 @@ The promise is about all sacred days, not only Ekadashi, and for all four tradit
 | Apple subtitle (30) | Panchang, Japa & Sacred Days |
 | Google Play short description (80) | Know when tomorrow is sacred. Festival reminders, Panchang, japa & daily verse. |
 | First line of the full description | Know when tomorrow is sacred. |
-| Header, search picture, feature graphic | Emblem + SHOONAYA + "Know when tomorrow is sacred." Leave the signature out: the store title already says it |
+| Google Play banner, share picture | Emblem + SHOONAYA + "Know when tomorrow is sacred." large, then "Find your infinite." smaller, below it |
+| Apple header and search picture | Emblem + SHOONAYA + "Know when tomorrow is sacred." |
 
 Social bios, captions and the "Tomorrow is ..." post series are in the app repository: `docs/growth/SOCIAL_COPY.md`.
 

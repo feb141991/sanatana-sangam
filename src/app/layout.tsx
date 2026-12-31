@@ -94,7 +94,7 @@ export const metadata: Metadata = {
     siteName: "Shoonaya",
     images: [
       {
-        url: "https://www.shoonaya.com/og-image.png?v=4",
+        url: "https://www.shoonaya.com/og-image.png?v=5",
         width: 1200,
         height: 630,
         alt: "Know when tomorrow is sacred. Festival and vrat reminders, Panchang for your city, japa and daily practice for Hindu, Sikh, Buddhist and Jain traditions.",
@@ -107,7 +107,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Shoonaya: Find Your Infinite",
     description: brandDescription,
-    images: ["https://www.shoonaya.com/og-image.png?v=4"],
+    images: ["https://www.shoonaya.com/og-image.png?v=5"],
   },
   itunes: {
     appId: "6793055966",
