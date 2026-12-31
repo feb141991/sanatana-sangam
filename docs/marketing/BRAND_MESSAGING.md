@@ -20,6 +20,8 @@ The promise is about all sacred days, not only Ekadashi, and for all four tradit
 - Where the page has its own place for a tagline (Product Hunt, Facebook, LinkedIn, YouTube): the name is **Shoonaya**.
 - Where the name is the main place people see the brand (store titles, the Instagram name, a browser tab):
   **Shoonaya: Find Your Infinite**. Colon, no space before it, capitals, no full stop. 28 characters.
+- The homepage's title in search: **Shoonaya: Find Your Infinite | Panchang & Sacred Days**. Nobody searches for the signature, so it also says what this is.
+  Other pages put their topic first: "Ekadashi 2027 Dates | Shoonaya".
 - As a line of its own: **Find your infinite.** Small letters and a full stop.
 - In art: the emblem with SHOONAYA in spaced capitals.
 
