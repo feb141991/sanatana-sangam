@@ -750,6 +750,11 @@ Rules:
   `vitest run`, so nothing showed it; it does now (`npm test` in `.github/workflows/ci.yml`). A red check still does not
   stop the live deploy, which Vercel makes on every push to `main`, so run the tests before pushing. Guard: that test
   hands out one row a request and fails after ten.
+- A new CI step that can fail goes after the calendar check and the build, or in its own job: a failed step skips every
+  step after it. A test's time limit stops a hung test and does not measure speed, so there is one, in
+  `vitest.config.ts`; calendar tests take no shorter one. Origin: 2026-12-31, the first GitHub run of `npm test` stopped
+  at a Sikh calendar test that took 127 to 139 s against its own 120 s limit (58 s alone on a Mac), and because the step
+  came before them, the calendar fixture check and the build did not run.
 - A list for one viewer reads one place: `calendar/day`, `month` and `upcoming` narrow the query to the viewer's place
   (`whereCalculationPlace`, `src/lib/calendar/response-location.ts`) and then read every page of it, ordered by `date` and
   `id`. The festival admin list, both AI date checks and the calendar health check read the reference place the same way,

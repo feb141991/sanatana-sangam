@@ -61,6 +61,9 @@ export default defineConfig({
     // Commit-mode materialisation computes a full year of panchanga per run, so
     // a single test can legitimately take tens of seconds. The default 5 s is
     // for unit tests; these are integration tests against a constraint oracle.
-    testTimeout: 120_000,
+    // The limit is there to stop a hung test, not to measure speed: on GitHub's
+    // shared runners, with every file running at once, the slowest tests take
+    // well over two minutes. Do not give a test a shorter limit of its own.
+    testTimeout: 360_000,
   },
 });

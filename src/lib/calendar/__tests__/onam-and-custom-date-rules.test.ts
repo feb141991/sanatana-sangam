@@ -23,13 +23,13 @@ describe('Onam and the custom-date rules', () => {
       const sun = computeAstronomy(getSunriseForDateStr(date, UJJAIN).sunrise!).sunSidereal;
       expect(Math.floor(sun / 30)).toBe(4); // Simha
     }
-  }, 120000);
+  });
 
   it('dates Vivah Panchami at sunrise and Shani Jayanti on the later new-moon day', () => {
     const rows = calculateObservancesForYearCorrected(2027, UJJAIN);
     expect(dates(rows, 'vivah-panchami')).toEqual(['2027-12-03']);
     expect(dates(rows, 'shani-jayanti')).toEqual(['2027-06-04']);
-  }, 120000);
+  });
 
   it('dates Ahoi Ashtami by the moonrise of its night, with the star-breaking day beside it', () => {
     const ahoi = (year: number) => calculateOccurrencesWithEvaluator(year, UJJAIN).resolved

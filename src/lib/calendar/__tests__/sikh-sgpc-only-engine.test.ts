@@ -56,7 +56,7 @@ describe('Sikh SGPC-only engine path', () => {
     }
 
     expect(Object.fromEntries(actualCounts)).toEqual({ 2026: 10, 2027: 2, 2028: 0, 2029: 0 });
-  }, 120_000);
+  });
 
   it('a printed date is emitted even for a rule-year the rule marks disputed: for Sikh rules SGPC is the authority', () => {
     // guru-ravidas-jayanti lists 2027 in disputed_years (Magha Purnima begins mid-morning on 2027-02-20 and is absent at sunrise). The dispute is
@@ -64,7 +64,7 @@ describe('Sikh SGPC-only engine path', () => {
     expect(printedForNonPublishable([2026, 2027, 2028, 2029])).toEqual(['guru-ravidas-jayanti@2027-02-20']);
     const emitted = calculateObservancesForYearCorrected(2027).filter(row => row.slug === 'guru-ravidas-jayanti').map(row => row.date);
     expect(emitted).toEqual(['2027-02-20']);
-  }, 120_000);
+  });
 
   it('a Sikh rule with no printed row in a loaded edition emits nothing: it is never calculated', () => {
     // guru-ravidas-jayanti has no printed row for 2026. Commit 7ebdf70 let such a rule fall through to a calculated date (2026-02-01, outside
@@ -72,5 +72,5 @@ describe('Sikh SGPC-only engine path', () => {
     expect(printedDates('guru-ravidas-jayanti', 2026)).toEqual([]);
     const emitted = calculateObservancesForYearCorrected(2026).filter(row => row.slug === 'guru-ravidas-jayanti');
     expect(emitted).toEqual([]);
-  }, 120_000);
+  });
 });
