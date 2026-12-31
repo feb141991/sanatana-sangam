@@ -70,8 +70,8 @@ const TRADITION_COPY: Record<string, TraditionCopy> = {
   other: {
     symbol: '✨',
     label: 'Dharmic practice',
-    headline: 'Find your infinite.',
-    subline: 'A daily spiritual sanctuary for sacred time, practice, and connection.',
+    headline: 'Know when tomorrow is sacred.',
+    subline: 'Festival and vrat reminders, Panchang and daily practice in one calm place.',
     bullets: ['Explore your local Panchang and selected observances', 'Return to daily practice, scripture, and reflection', 'Connect through family and community features'],
     accentHex: '#C5A059',
   },

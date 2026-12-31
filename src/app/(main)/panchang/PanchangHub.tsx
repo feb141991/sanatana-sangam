@@ -284,7 +284,7 @@ export default function PanchangHub({ panchang }: Props) {
               Free 1-line widget for temple and community sites
             </p>
             <span className="inline-block text-[10px] font-bold uppercase tracking-wider mt-2" style={{ color: 'var(--premium-gold)' }}>
-              40+ Global Cities · Ad-Free · Daily Auto-Update
+              40+ Global Cities · Daily Auto-Update
             </span>
           </div>
           <ChevronRight size={18} className="text-gray-400 group-hover:translate-x-0.5 transition-transform" />

@@ -36,7 +36,7 @@ const FAQ_ITEMS: FaqItem[] = [
     categoryLabel: "Traditions & Philosophy",
     question: "What is Shoonaya and what is the vision behind it?",
     answer:
-      "Shoonaya: Find your infinite. A daily spiritual sanctuary for sacred time, practice, and connection. It helps people with full lives notice what is unfolding in their local Panchang, understand sacred days, and make room for daily practice.",
+      "Shoonaya is an app for sacred days and daily practice. It reminds you before a festival or vrat, shows the Panchang for the city you set, and gives you a japa mala, a daily verse, Live Darshan and stories. Hindu, Sikh, Buddhist and Jain practice each have their own experience.",
     bullets: [
       "Notice upcoming observances such as Ekadashi and Amavasya, with local context where available.",
       "Return to Japa, daily sadhana, scripture, and reflection at a pace that fits your life.",

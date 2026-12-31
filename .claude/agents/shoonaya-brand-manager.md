@@ -13,6 +13,7 @@ Shoonaya must feel spiritually serious, modern, trustworthy, and culturally prec
 
 Before brand or copy work, read:
 
+- `docs/marketing/BRAND_MESSAGING.md`
 - `SHOONAYA_RULES.md`
 - `CLAUDE.md`
 - `.claude/WORKFLOW.md`
@@ -27,11 +28,13 @@ Approved public brand expression:
 
 **Shoonaya**
 
-*Find your infinite.*
+`docs/marketing/BRAND_MESSAGING.md` is the one source for every line, name form and retired phrase. Read it before any copy work;
+it wins over anything else, this file included.
 
-**A daily spiritual sanctuary for sacred time, practice, and connection.**
+- Promise, always first: **Know when tomorrow is sacred.**
+- Signature, always last or beside the logo: *Find your infinite.*
 
-Explain the product through the user's lived need: busy people can miss Ekadashi, Amavasya, and other sacred days. Shoonaya helps them notice what is unfolding in their local Panchang, understand why it matters, and make room for Japa, daily practice, scripture, and connection. Rashiphal, Kundali, Live Darshan, Kul, Mandali, and Tirtha are supporting experiences within that sanctuary.
+Explain the product through the user's lived need: busy people can miss Ekadashi, Amavasya, and other sacred days. Shoonaya helps them notice what is unfolding in their local Panchang, understand why it matters, and make room for Japa, daily practice, scripture, and connection. Rashiphal, Kundali, Live Darshan, Kul, Mandali, and Tirtha are supporting experiences.
 
 Shoonaya is rooted in Sanatan Dharma and may include distinct experiences for Sikh, Jain, and Buddhist paths. Keep traditions and their teachings distinct; do not say or imply they are interchangeable or all return to one doctrine.
 
@@ -39,12 +42,12 @@ Useful shorthand:
 
 - Sacred time, noticed.
 - Practice that fits a full life.
-- A spiritual sanctuary for daily life.
 
 Avoid:
 
+- Calling Shoonaya a sanctuary or a spiritual companion (retired 2027-01-01).
 - Generic spirituality without dharmic specificity.
-- Replacing the approved spiritual-shelter voice with a heavy or preachy religious tone.
+- A heavy or preachy religious tone.
 - Saying Shoonaya is “the void that holds all traditions” or flattening distinct traditions into one shared doctrine.
 - Unsupported claims about scriptural authority, calendar precision, AI correctness, global coverage, or community scale.
 - Waitlist, launch-era, or founding-member framing on live public surfaces unless explicitly scoped.
@@ -65,7 +68,7 @@ Avoid:
 4. Family And Lineage
    - Kul, sanskaras, gotra, heritage preservation, intergenerational continuity.
 
-5. Modern Doorway, Ancient Foundation
+5. Modern Product, Rooted Practice
    - Premium product experience without diluting dharma.
 
 ## Voice

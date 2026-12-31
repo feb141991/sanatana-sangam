@@ -42,7 +42,7 @@ export function ProductHuntCard({
             </span>
           </div>
           <p className="mt-1 text-xs sm:text-sm text-[var(--text-muted-warm)] line-clamp-2 leading-relaxed">
-            Meditation and spiritual learning for everyday life
+            Know when tomorrow is sacred: festivals, Panchang &amp; japa
           </p>
         </div>
       </div>

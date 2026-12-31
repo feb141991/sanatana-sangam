@@ -44,7 +44,7 @@ describe("buildMorningCaption", () => {
           line === "Good morning from Shoonaya." ||
           verseLines.has(line) ||
           line.startsWith("— ") ||
-          line.startsWith("Find your infinite: https://www.shoonaya.com/get?") ||
+          line.startsWith("Know when tomorrow is sacred: https://www.shoonaya.com/get?") ||
           (verse.translation !== null && line.includes(verse.translation.split("\n")[0]));
         expect(known, `unexpected line: ${line}`).toBe(true);
       }

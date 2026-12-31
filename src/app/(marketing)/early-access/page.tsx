@@ -41,7 +41,7 @@ export default function DownloadAppPage() {
       <MarketingPageHero
         eyebrow="Now Live on Google Play"
         title="Download Shoonaya on Android."
-        intro="Shoonaya is now publicly available on Google Play for Android. Follow your local Panchang, sacred observances, Japa mala, and Pathshala study in one calm sanctuary. iOS is coming soon."
+        intro="Shoonaya is now publicly available on Google Play for Android. Follow your local Panchang, sacred observances, Japa mala, and Pathshala study in one calm place. iOS is coming soon."
       >
         <AppStoreBadges />
       </MarketingPageHero>
@@ -59,7 +59,7 @@ export default function DownloadAppPage() {
               Get the Shoonaya App Today
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-[var(--text-muted-warm)] sm:text-base">
-              Download Shoonaya directly from Google Play on Android. No ads, no third-party tracking, and free to begin your daily practice.
+              Download Shoonaya directly from Google Play on Android. Free to begin your daily practice.
             </p>
 
             <div className="mt-7">
@@ -120,7 +120,7 @@ export default function DownloadAppPage() {
             <div className="rounded-3xl border border-[var(--card-border)] bg-[var(--card-bg)] p-8 sm:p-10 shadow-[var(--shadow-soft)]">
               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[var(--brand-primary-strong)]">
                 <Sparkles className="size-4" />
-                Our Sanctuary Commitments
+                Our Commitments
               </div>
               <ul className="mt-4 space-y-3">
                 {[

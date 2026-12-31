@@ -7,14 +7,14 @@ import EmbedGeneratorClient from './EmbedGeneratorClient';
 export const metadata: Metadata = {
   title: 'Free Embeddable Vedic Panchang Widget for Temples & Community Sites | Shoonaya',
   description:
-    'Embed an ad-free, city-accurate daily Hindu Panchang widget on your temple, mandir, or community website. Free 1-line copy-paste iframe updated automatically every dawn with verified Udaya Tithi and Muhurta.',
+    'Embed a free daily Hindu Panchang widget on your temple, mandir, or community website. Free 1-line copy-paste iframe updated automatically every dawn with verified Udaya Tithi and Muhurta.',
   alternates: {
     canonical: 'https://www.shoonaya.com/panchang/embed',
   },
   openGraph: {
     title: 'Free Embeddable Vedic Panchang Widget | Shoonaya',
     description:
-      'Embed an ad-free, city-accurate daily Hindu Panchang on your website. Provides verified Tithi, Nakshatra, Sunrise, and Rahu Kaal for 40+ global diaspora cities.',
+      'Embed a free daily Hindu Panchang on your website. Provides verified Tithi, Nakshatra, Sunrise, and Rahu Kaal for 40+ global diaspora cities.',
     type: 'website',
     url: 'https://www.shoonaya.com/panchang/embed',
   },
@@ -52,13 +52,13 @@ export default function PanchangEmbedPage() {
                 Embed Daily Panchang Widget
               </h1>
               <p className="text-sm sm:text-base text-stone-600 dark:text-stone-400 mt-1 max-w-2xl">
-                Add an ad-free, astronomically verified Vedic Panchang to your temple or community website with a single line of HTML code.
+                Add a free daily Panchang to your temple or community website with a single line of HTML code.
               </p>
             </div>
 
             <div className="flex items-center gap-2 shrink-0 text-xs text-stone-500 bg-white dark:bg-stone-900 p-3 rounded-2xl border border-stone-200 dark:border-stone-800">
               <ShieldCheck className="w-4 h-4 text-emerald-600" />
-              <span>Ad-Free · Pure Astrometry · 100% Free</span>
+              <span>Free · Updates every day</span>
             </div>
           </div>
         </div>

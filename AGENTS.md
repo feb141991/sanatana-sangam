@@ -1025,3 +1025,13 @@ Rules:
   They stay, counted by a ceiling that only goes down. Guard: `src/lib/upanishads-full-data.test.ts` (red against the old data with the 14 named). Not checked against the book's pages.
 - Native holds no copy of these strings (`lib/guestShlokas.ts` uses the single escape), so it needed no change; the fix reaches phones when the backend is deployed.
   Not verified on a device after the fix. Nothing was written to the database: the verse text is in the code, not in a table.
+
+## One Brand Voice, From One File (2027-01-01)
+
+- Before writing anything a person outside the team reads (a page, metadata, an e-mail, a share text, a post, store text, an AI writer's prompt), read
+  `docs/marketing/BRAND_MESSAGING.md`. Promise first: "Know when tomorrow is sacred." Signature last: "Find your infinite." Code takes the lines from
+  `src/lib/brand.ts`; the raw HTML of `public/landing.html` holds them as text and `jsonld.test.ts` keeps the two equal.
+- "A daily spiritual sanctuary", "Ancient foundation, modern doorway", "spiritual companion" (for the app) and "ad-free" are retired. "Sanctuary" stays only as
+  the name of a real thing (The Sanctuary Journal). Never put a retired line back to match an older page: change the page.
+- Origin: 2027-01-01, one audit found four different taglines across the website, Google Play, Product Hunt and the app, and the approved promise in none of the
+  documents other AI sessions read, so each new draft revived an old line. Guard: `src/lib/marketing/brand-voice.test.ts`.

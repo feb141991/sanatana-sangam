@@ -1,7 +1,7 @@
 # App Store & Google Play Review Notes
 
 ## Overview
-Shoonaya is a spiritual companion app. Below are specific notes regarding the use of sensitive device permissions to facilitate a smooth review process.
+Shoonaya is an app for sacred days and daily practice. Below are specific notes regarding the use of sensitive device permissions to facilitate a smooth review process.
 
 ## Location Usage
 **Why we request it:**

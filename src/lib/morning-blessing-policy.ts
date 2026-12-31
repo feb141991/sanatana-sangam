@@ -44,5 +44,5 @@ export function buildMorningBlessingMessage(params: {
   const cityDisplay = params.cityName ? ` in ${params.cityName}` : '';
   const snippet = params.verseSnippet || 'May your day be filled with peace, virtue, and sacred stillness.';
 
-  return `🙏 Suprabhat! ${tithiDisplay}${cityDisplay}.\n\n"${snippet}"\n\n(Shared from Shoonaya Spiritual Sanctuary: https://www.shoonaya.com/get?utm_source=whatsapp&utm_medium=morning_card&utm_campaign=suprabhat_loop)`;
+  return `🙏 Suprabhat! ${tithiDisplay}${cityDisplay}.\n\n"${snippet}"\n\n(Shared from Shoonaya: https://www.shoonaya.com/get?utm_source=whatsapp&utm_medium=morning_card&utm_campaign=suprabhat_loop)`;
 }

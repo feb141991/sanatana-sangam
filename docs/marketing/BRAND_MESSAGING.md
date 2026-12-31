@@ -1,59 +1,104 @@
-# Shoonaya: Brand Positioning & Messaging Guide
+# Shoonaya brand voice
 
-> **Founder Core Pitch**:
-> *"Shoonaya: The Daily Spiritual Sanctuary Bringing Astronomy-Backed Sacred Time, Timeless Kathas, 365 Heroes of Dharma, and Authentic Practice to the Next Generation."*
+**For every person, AI and agent that writes anything with Shoonaya's name on it.** This is the one source. If another
+document, prompt or old page says something different, this file wins. Decided by the founder: the promise on 27 December
+2026, its use everywhere on 1 January 2027.
 
----
+## The three things to remember
 
-## 1. Ready-to-Use Copy for Different Platforms
+| | Words | Job |
+|---|---|---|
+| **Name** | Shoonaya | What it is called |
+| **Promise** | Know when tomorrow is sacred. | Why someone needs it. Comes **first** |
+| **Signature** | Find your infinite. | How we sign off. Comes **last**, or beside the logo |
 
-### A. Google Play Store & Apple App Store (Full Description Intro)
-> **Shoonaya: Find Your Infinite**
->
-> A daily spiritual sanctuary for sacred time, practice, and connection.
->
-> Experience the timeless depth of dharmic living in one serene, distraction-free space:
-> - **Astronomy-Backed Sacred Time**: High-precision local Panchang, tithi, sunrise, muhurta, and canonical festival calendars tailored to your exact city.
-> - **Dharm Veer (365 Heroes of Dharma)**: Daily handcrafted accounts of unsung heroes, rishis, gurus, and warrior-saints across Hindu, Sikh, Jain, and Buddhist traditions, complete with primary source citations.
-> - **Panchatantra Illustrated Fables**: 98 depth-expanded, bilingual wisdom tales with practical life morals for seekers and families.
-> - **Sacred Daily Sadhana**: Haptic digital Japa Mala counter, streak reflections, and scripturally authentic fasting (Vrat) guidance.
-> - **Four Distinct Traditions**: Separate, dedicated experiences for Sanatan Dharma, Sikh Gurmat, Jain Dharma, and Buddhist Dhamma.
-> - **Traditional Chausar (Dyuta)**: Play the timeless strategy board game of ancient India.
-> - **Kul (Family Heritage & Lineage)**: Honor ancestral tithis and preserve family traditions in private family spaces.
+The promise is about all sacred days, not only Ekadashi, and for all four traditions.
 
----
+## How to write the name
 
-### B. Google Play Store "Short Description" (80 Characters Max)
-> `Daily Panchang, Japa Mala, 365 Dharm Veer heroes, Panchatantra & sacred time.`
+- In a sentence: **Shoonaya**. Never "Shoonaya Sanctuary", "the Shoonaya App" or "Shoonaya- Find your Infinite".
+- Where the page has its own place for a tagline (Product Hunt, Facebook, LinkedIn, YouTube): the name is **Shoonaya**.
+- Where the name is the main place people see the brand (store titles, the Instagram name, a browser tab):
+  **Shoonaya: Find Your Infinite**. Colon, no space before it, capitals, no full stop. 28 characters.
+- As a line of its own: **Find your infinite.** Small letters and a full stop.
+- In art: the emblem with SHOONAYA in spaced capitals.
 
----
+## Ready to paste
 
-### C. Apple App Store "Subtitle" (30 Characters Max)
-> `Sacred Time, Japa & Tradition`
+**One line** (61 characters)
+> Know when tomorrow is sacred. Festivals, Panchang, japa and more.
 
----
+**Search and share description** (used on the website and in link previews)
+> Know when tomorrow is sacred. Festival and vrat reminders, Panchang for your city, japa and daily practice for Hindu, Sikh, Buddhist and Jain traditions.
 
-### D. Product Hunt & Startup Directories (Tagline & Description)
-* **Tagline**: *A daily spiritual sanctuary for sacred time, practice, and connection.*
-* **Short Pitch**:
-  > *Shoonaya is a serene spiritual sanctuary that bridges ancient dharmic traditions with modern design. Track high-precision astronomical Panchangs tailored to your city, read 365 sourced Dharm Veer hero stories and 98 Panchatantra fables, maintain your daily Japa practice, and connect with heritage — all in one privacy-first app.*
+**What is Shoonaya?** (answers, FAQs, press, "about" boxes)
+> Shoonaya is an app for sacred days and daily practice. It reminds you before a festival or vrat, shows the Panchang for the city you set, and gives you a japa mala, a daily verse, Live Darshan and stories. Hindu, Sikh, Buddhist and Jain practice each have their own experience.
 
----
+**Inviting a friend**
+> Join me on Shoonaya. Know when tomorrow is sacred: festival and vrat reminders, Panchang, japa and a daily verse in one calm place.
 
-### E. Digital PR & Media Pitch (YourStory, Inc42, LinkedIn Announcement)
-> **Headline**: *Shoonaya: The Ad-Free Spiritual Companion Bringing Astronomy-Backed Sacred Time and Heritage to the Next Generation.*
->
-> **Elevator Pitch**:
-> *While existing religious apps are cluttered with intrusive ads, dubious claims, and outdated interfaces, Shoonaya re-imagines daily spiritual life for modern seekers. Anchored in high-precision astronomy, Shoonaya combines accurate Panchang and Muhurtas with authentic scriptural kathas, Panchatantra wisdom, private family lineage vaults (Kul), and ancient games like Chausar — creating an authentic, ad-free sanctuary for Dharma.*
+**Longer line for videos and long posts**
+> Your phone remembers every meeting. Shoonaya remembers the sacred days.
 
----
+**Product Hunt tagline** (limit 60)
+> Know when tomorrow is sacred: festivals, Panchang & japa
 
-## 2. Core Pillars & Value Propositions
+**Product Hunt description**
+> Know when tomorrow is sacred. Festival and vrat reminders, a calendar for the city you set, a japa mala, a daily verse and Live Darshan in one calm place. Hindu, Sikh, Buddhist and Jain practice each have their own experience. Find your infinite.
 
-1. **Ad-Free & Sacred**: Zero banner ads, zero popups, zero commercial noise.
-2. **Precision Astronomy**: Calculated from planetary ephemeris, Lahiri ayanamsha, and council review — not copied Gregorian charts.
-3. **Heritage & Lineage (Kul)**: Private spaces to record family tithis, ancestor remembrance, and sacred memories.
-4. **Stories That Shape Us**: Verified historical sakhis, puranic kathas, and Panchatantra morals.
-5. **Cultural Play**: Classical Chausar (Gyan Chaupar / Leela) as an interactive spiritual contemplation tool.
-6. **Unified Four Traditions**: Authentic reverence for Hindu, Sikh, Buddhist, and Jain wisdom.
+**Stores**
 
+| Field | Text |
+|---|---|
+| Title / name (30) | Shoonaya: Find Your Infinite |
+| Apple subtitle (30) | Panchang, Japa & Sacred Days |
+| Google Play short description (80) | Know when tomorrow is sacred. Festival reminders, Panchang, japa & daily verse. |
+| First line of the full description | Know when tomorrow is sacred. |
+| Header, search picture, feature graphic | Emblem + SHOONAYA + "Know when tomorrow is sacred." Leave the signature out: the store title already says it |
+
+Social bios, captions and the "Tomorrow is ..." post series are in the app repository: `docs/growth/SOCIAL_COPY.md`.
+
+## How it sounds
+
+Calm, clear, warm and specific. Short words. Speak to one person. Say what they get, not how special we are.
+
+| Write | Not |
+|---|---|
+| Know when a vrat is coming. | Experience the timeless depth of dharmic living. |
+| The Panchang for your city. | High-precision astronomical ephemeris. |
+| Count your japa, one round at a time. | Elevate your spiritual journey. |
+
+- Balance the reminders with the rest: Panchang, japa, a daily verse, Live Darshan, stories, quiz, Pathshala.
+- Name the four traditions separately. Never blend them, and never let one stand for all.
+- Never invent scripture, a quotation, a date, a review, a user number or a founder quote.
+
+## Retired: do not use
+
+| Retired | Use |
+|---|---|
+| "A daily spiritual sanctuary for sacred time, practice, and connection" and every "spiritual sanctuary" line about Shoonaya | The promise, or the search description |
+| "Ancient foundation, modern doorway" | Find your infinite. |
+| "Your daily path to sadhana" | The promise |
+| "Rooted in tradition. At home in your life." | The promise |
+| "Meditation and spiritual learning for everyday life" | The Product Hunt tagline |
+| "Spiritual companion" about the app | "App for sacred days and daily practice" |
+| "To the next generation", "timeless", "authentic", "distraction-free" as selling words | Say what the feature does |
+
+**"Sanctuary" is still fine as the name of a real thing**: The Sanctuary Journal, a Sanctuary backdrop, Family Sanctuary, a
+temple's sanctuary. It is not a description of Shoonaya. Dharma Mitra, the assistant, may be called a companion.
+
+## Do not claim
+
+- **Ad-free, no ads, no tracking.** The website can load Google ads and analytics for a visitor who agrees.
+- **On iPhone, iOS or the App Store**, until the store page opens. Google Play is live.
+- **"Wherever you are."** Reminders follow the city a member saved, not their phone.
+- "Most accurate", "verified by a council", "all stories sourced", download numbers or ratings.
+
+The full list of what may be said is `src/lib/marketing/diaspora/claims.ts`.
+
+## Keeping it this way
+
+- A test fails if a retired line returns: `src/lib/marketing/brand-voice.test.ts` here, and an ESLint rule in the app.
+- To change a line, the founder decides; then change this file, `src/lib/brand.ts`, the raw HTML in `public/landing.html`
+  and the app's `lib/brand.ts` together.
+- Hindi and Punjabi versions of the promise do not exist yet. Show the English line until a native speaker has written one.

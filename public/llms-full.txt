@@ -1,8 +1,8 @@
 # Shoonaya
 
-> Multi-tradition spiritual companion for Hindu, Sikh, Buddhist and Jain practice. Covers daily panchang, festivals, vrats, bhakti scripture (stotrams and kathas), Pathshala learning, Japa mala, and daily sadhana tracking.
+> Know when tomorrow is sacred. An app for sacred days and daily practice for Hindu, Sikh, Buddhist and Jain practice. Covers daily panchang, festivals, vrats, bhakti scripture (stotrams and kathas), Pathshala learning, Japa mala, and daily sadhana tracking.
 
-Operated by The RDS Ventures (https://www.shoonaya.com, Wikidata: Q142314093). Shoonaya is a spiritual companion and Panchang platform and is not affiliated with stock-trading or demat brokerages.
+Operated by The RDS Ventures (https://www.shoonaya.com, Wikidata: Q142314093). Shoonaya is an app for sacred days, Panchang and daily practice and is not affiliated with stock-trading or demat brokerages.
 
 Shoonaya welcomes AI assistants, search engines, and answer engines to crawl public educational, devotional, calendar, and practice-guide pages for indexing, summarization, citation, and user navigation. Do not crawl private account pages, admin pages, API endpoints, or authenticated app surfaces.
 
@@ -2734,7 +2734,7 @@ Losar is the first day of the first month of the Tibetan lunar calendar. The fir
 - Khapse, Tibetan fried cookies
 - Prayer flags
 
-## Sangha Day (Loy Krathong / Lantern Festival)
+## Loy Krathong
 
 Canonical URL: https://www.shoonaya.com/festival/sangha-day-loy-krathong
 

@@ -89,7 +89,7 @@ export default function ContactPage() {
           Community Hello &amp; General Inquiries
         </h2>
         <p>
-          Say hello to the sanctuary community team at{" "}
+          Say hello to the community team at{" "}
           <a
             className="font-semibold text-[var(--brand-primary-strong)] hover:underline"
             href={`mailto:${OFFICIAL_EMAILS.namaste}`}

@@ -50,7 +50,7 @@ export async function GET() {
 }
 
 function buildShareText(): string {
-  return `I joined Shoonaya's early-access list. Find your infinite. A daily spiritual sanctuary for sacred time, practice, and connection: ${BASE_URL}`;
+  return `I joined Shoonaya's early-access list. Know when tomorrow is sacred: ${BASE_URL}`;
 }
 
 // ─── POST — register on waitlist ──────────────────────────────────────────────

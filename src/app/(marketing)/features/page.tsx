@@ -10,12 +10,12 @@ import { marketingFeatures, upcomingMarketingFeatures } from "@/config/marketing
 export const metadata: Metadata = {
   title: "Shoonaya Features | Living Tools & Upcoming Roadmap",
   description:
-    "Explore Shoonaya's spiritual sanctuary: astronomy-backed Panchang, digital Japa mala, verified scriptures, Vedic astrology charts, temple darshans, family spaces, and upcoming features.",
+    "Know when tomorrow is sacred. Explore Shoonaya's Panchang, digital Japa mala, verified scriptures, Vedic astrology charts, temple darshans, family spaces, and upcoming features.",
   alternates: { canonical: "https://www.shoonaya.com/features" },
   openGraph: {
-    title: "Shoonaya Features | Sacred Time, Practice & Connection",
+    title: "Shoonaya Features | Sacred Days & Daily Practice",
     description:
-      "Explore Shoonaya's daily spiritual sanctuary: local Panchang, Japa mala, scripture study, family spaces, community, and upcoming roadmap.",
+      "Know when tomorrow is sacred. Explore Shoonaya's local Panchang, Japa mala, scripture study, family spaces, community, and upcoming roadmap.",
     url: "https://www.shoonaya.com/features",
   },
 };
@@ -26,8 +26,8 @@ export default function FeaturesPage() {
       {/* ── Hero Section (Expansive, Edge-to-Edge) ─────────────────────────── */}
       <MarketingPageHero
         eyebrow="Shoonaya Ecosystem"
-        title="Sacred time. Practice. Connection."
-        intro="Shoonaya brings sacred time, daily sadhana, scripture study, family spaces, and community into one tranquil sanctuary. Explore our live tools and preview what is coming next on our roadmap."
+        title="Know when tomorrow is sacred."
+        intro="Shoonaya brings festival and vrat reminders, Panchang, japa, scripture study, family spaces and community into one calm place. Explore our live tools and preview what is coming next on our roadmap."
       >
         <div className="flex flex-wrap items-center gap-3 pt-2">
           <a

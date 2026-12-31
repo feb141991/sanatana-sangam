@@ -8,14 +8,14 @@ import { ArrowLeft, BookOpen, Sparkles, ShieldCheck } from 'lucide-react';
 export const metadata: Metadata = {
   title: 'Free Embeddable Panchatantra Story of the Day Widget | Shoonaya',
   description:
-    'Embed a free, ad-free Panchatantra Story of the Day widget on your school, homeschooling blog, or cultural website. Includes 3D claymation artwork and bilingual moral takeaways.',
+    'Embed a free Panchatantra Story of the Day widget on your school, homeschooling blog, or cultural website. Includes 3D claymation artwork and bilingual moral takeaways.',
   alternates: {
     canonical: 'https://www.shoonaya.com/stories/panchatantra/embed',
   },
   openGraph: {
     title: 'Embed Panchatantra Fables Widget | Shoonaya',
     description:
-      'Add a daily rotating illustrated Panchatantra moral story to your website in 1 line of HTML. Free and ad-free for educators.',
+      'Add a daily rotating illustrated Panchatantra moral story to your website in 1 line of HTML. Free for educators.',
     type: 'website',
     url: 'https://www.shoonaya.com/stories/panchatantra/embed',
   },
@@ -55,13 +55,13 @@ export default function PanchatantraEmbedPage() {
                 Embed Panchatantra Story Widget
               </h1>
               <p className="text-sm sm:text-base text-stone-600 dark:text-stone-400 mt-1 max-w-2xl">
-                Add an ad-free, claymation-illustrated daily moral fable to your classroom portal or parenting blog in 30 seconds.
+                Add a free, claymation-illustrated daily moral fable to your classroom portal or parenting blog in 30 seconds.
               </p>
             </div>
 
             <div className="flex items-center gap-2 shrink-0 text-xs text-stone-500 bg-white dark:bg-stone-900 p-3 rounded-2xl border border-stone-200 dark:border-stone-800">
               <ShieldCheck className="w-4 h-4 text-emerald-600" />
-              <span>Ad-Free · Bilingual · 100% Free</span>
+              <span>Free · Bilingual</span>
             </div>
           </div>
         </div>

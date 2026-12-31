@@ -4,23 +4,23 @@ import PublicPageShell from "@/components/public/PublicPageShell";
 import { BreadcrumbJsonLd, JsonLd } from "@/components/seo/JsonLd";
 
 export const metadata: Metadata = {
-  title: "What Is Shoonaya? Free Daily Spiritual & Panchang App",
+  title: "What Is Shoonaya? Sacred Days & Panchang App",
   description:
-    "Shoonaya is a free daily spiritual sanctuary and Panchang app for Hindu, Sikh, Buddhist, and Jain sacred calendars, Japa, scriptures, and community.",
+    "Know when tomorrow is sacred. A free Panchang app with festival and vrat reminders and japa, for Hindu, Sikh, Buddhist and Jain traditions.",
   alternates: {
     canonical: "https://www.shoonaya.com/what-is-shoonaya",
   },
   openGraph: {
-    title: "What Is Shoonaya? Free Daily Spiritual & Panchang App",
+    title: "What Is Shoonaya? Sacred Days & Panchang App",
     description:
-      "Shoonaya is a free daily spiritual sanctuary and Panchang app for Hindu, Sikh, Buddhist, and Jain sacred calendars, Japa, scriptures, and community.",
+      "Know when tomorrow is sacred. A free Panchang app with festival and vrat reminders and japa, for Hindu, Sikh, Buddhist and Jain traditions.",
     url: "https://www.shoonaya.com/what-is-shoonaya",
   },
 };
 
 export default function WhatIsShoonayaPage() {
   const disambiguationAnswer =
-    "No. Shoonaya (shoonaya.com, operated by The RDS Ventures) is a free multi-tradition spiritual companion, Panchang, scripture, and meditation app. It is not affiliated with any stock brokerage, demat account, or financial trading platform.";
+    "No. Shoonaya (shoonaya.com, operated by The RDS Ventures) is a free multi-tradition app for sacred days, Panchang, scripture and daily practice. It is not affiliated with any stock brokerage, demat account, or financial trading platform.";
 
   const faqSchema = {
     "@context": "https://schema.org",
@@ -57,7 +57,7 @@ export default function WhatIsShoonayaPage() {
     <PublicPageShell
       eyebrow="About the App"
       title="What is Shoonaya?"
-      intro="Shoonaya: Find your infinite. A daily spiritual sanctuary for sacred time, practice, and connection. It helps people with full lives notice sacred days, understand their local context, and make room for practice."
+      intro="Know when tomorrow is sacred. Shoonaya is an app for sacred days and daily practice. It reminds you before a festival or vrat, shows the Panchang for the city you set, and gives you a japa mala, a daily verse, Live Darshan and stories. Hindu, Sikh, Buddhist and Jain practice each have their own experience."
       asideTitle="The Name"
       asideBody="Shoonaya draws inspiration from śūnya (शून्य), a Sanskrit word associated with zero and emptiness. ‘Find your infinite’ is an invitation to pause, return inward, and make space for what matters."
     >

@@ -13,7 +13,7 @@ export default function GuidelinesPage() {
     <PublicPageShell
       eyebrow="Community Standards"
       title="How we gather."
-      intro="Shoonaya is a digital sanctuary for sincere discussion, family continuity, and spiritual belonging. These guidelines define the baseline for our global community."
+      intro="Shoonaya is a place for sincere discussion, family continuity, and spiritual belonging. These guidelines define the baseline for our global community."
       asideTitle="Moderation"
       asideBody="Our community is moderated by a combination of human guardians and AI-assisted safety tools to ensure these standards are upheld for everyone, everywhere."
     >

@@ -1,7 +1,7 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
   "name": "shoonaya-mcp",
-  "title": "Shoonaya Spiritual Companion & Panchang MCP Server",
+  "title": "Shoonaya Sacred Days & Panchang MCP Server",
   "description": "Model Context Protocol server for Shoonaya providing astronomy-backed Panchang calculations, canonical multi-tradition festival calendars, Bhakti scripture library search, and Pathshala learning modules.",
   "version": "1.0.0",
   "homepage": "https://www.shoonaya.com",

@@ -96,7 +96,7 @@ const FOOTER_COLUMNS = [
       { href: "/discover", label: "Discover: Dharma Q&A" },
       { href: "/features", label: "All Living Features & Roadmap" },
       { href: "/features/sacred-calendar", label: "Astronomical Calendar" },
-      { href: "/about", label: "About Sanctuary" },
+      { href: "/about", label: "About Shoonaya" },
       { href: "/sources", label: "Scriptural Sources & Lineage" },
       { href: "/faq", label: "Frequently Asked Questions" },
       { href: "/help", label: "Help Center & Support Desk" },
@@ -196,8 +196,8 @@ export function MarketingFooter() {
           </Link>
 
           <p className="max-w-sm text-sm leading-7 text-[var(--text-muted-warm)]">
-            Find your infinite. A daily spiritual sanctuary for sacred time,
-            practice, and connection. Ancient foundation, modern doorway.
+            Know when tomorrow is sacred. Festival and vrat reminders,
+            Panchang for your city, and daily practice.
           </p>
 
           <div className="space-y-2 border-t border-[var(--card-border)]/60 pt-4">
@@ -314,7 +314,7 @@ export function MarketingFooter() {
           <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-center md:text-left">
             <span>© {new Date().getFullYear()} Shoonaya by The RDS Ventures. All rights reserved.</span>
             <span>•</span>
-            <span>Ancient foundation, modern doorway.</span>
+            <span>Find your infinite.</span>
           </div>
 
           <div className="flex items-center gap-2 rounded-full border border-[var(--card-border)] bg-[var(--surface-soft)] px-3.5 py-1 text-[11px] text-[var(--text-muted-warm)]">

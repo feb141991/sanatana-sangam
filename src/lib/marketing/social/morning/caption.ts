@@ -43,7 +43,7 @@ export function buildMorningCaption(verse: MorningVerse, date: string): MorningC
   } else {
     parts.push(`— ${source}`);
   }
-  parts.push(`Find your infinite: ${link}`);
+  parts.push(`Know when tomorrow is sacred: ${link}`);
 
   return { caption: parts.join("\n\n"), hashtags: HASHTAGS[verse.tradition] };
 }

@@ -47,10 +47,10 @@ const TIMELINE_NODES = [
   {
     year: "2026 CE",
     name: "Shoonaya",
-    tradition: "A daily spiritual sanctuary",
+    tradition: "Know when tomorrow is sacred.",
     color: "#D88A1C",
     bgSoft: "rgba(216, 138, 28, 0.15)",
-    description: "Sacred time, practice, and connection for everyday life.",
+    description: "Festival and vrat reminders, Panchang and daily practice.",
     isCurrent: true,
   },
 ];

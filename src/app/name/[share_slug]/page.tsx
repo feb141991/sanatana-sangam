@@ -419,8 +419,8 @@ export default async function NameStorySharePage({
 
         <div className="cta-divider" />
         <p className="cta-text">
-          Shoonaya: Find your infinite.<br />
-          A daily spiritual sanctuary for sacred time, practice, and connection.
+          Shoonaya. Know when tomorrow is sacred.<br />
+          Find your infinite.
         </p>
         <Link className="cta-btn" href={ref ? `/?ref=${encodeURIComponent(ref)}&from=name_story` : "/?from=name_story"}>
           Enter Shoonaya →

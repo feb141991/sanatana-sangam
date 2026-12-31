@@ -7,8 +7,8 @@
 
 ## 1. Executive Status & Core Positioning
 
-* **Official Brand Line**: *"Shoonaya — Find your infinite. A daily spiritual sanctuary for sacred time, practice, and connection."*
-* **Core Value Differentiator**: The ad-free, culturally authentic sanctuary that bridges ancient dharmic traditions with modern design — completely devoid of commercial fear-mongering, clickbait astrology, or spiritual commodification.
+* **Brand lines**: promise *"Know when tomorrow is sacred."* (first), signature *"Find your infinite."* (last). Source: `docs/marketing/BRAND_MESSAGING.md`.
+* **What sets it apart**: it tells people a sacred day is coming, for their city and their tradition, without fear or clickbait.
 * **Tradition Parity**: Separate, dedicated experiences for **Hindu, Sikh, Jain, and Buddhist** seekers.
 
 ---
@@ -28,13 +28,13 @@
 ## 3. App Store Optimization (ASO 2026) Master Specifications
 
 ### Google Play Store
-* **Title (≤ 30 characters)**: `Shoonaya: Sacred Daily Panchang` *(30 chars)*
-* **Short Description (≤ 80 characters)**: `Daily Panchang, Japa Mala, 365 Dharm Veer heroes, Panchatantra & sacred time.` *(77 chars)*
-* **Full Description**: Sourced from `docs/marketing/BRAND_MESSAGING.md` Section 1A.
+* **Title (≤ 30 characters)**: `Shoonaya: Find Your Infinite` *(28 chars)*
+* **Short Description (≤ 80 characters)**: `Know when tomorrow is sacred. Festival reminders, Panchang, japa & daily verse.` *(79 chars)*
+* **Full Description**: Sourced from `docs/marketing/BRAND_MESSAGING.md` (Stores).
 
 ### Apple App Store
-* **Name (≤ 30 characters)**: `Shoonaya: Panchang & Practice` *(29 chars)*
-* **Subtitle (≤ 30 characters)**: `Sacred Time, Japa & Tradition` *(29 chars)*
+* **Name (≤ 30 characters)**: `Shoonaya: Find Your Infinite` *(28 chars)*
+* **Subtitle (≤ 30 characters)**: `Panchang, Japa & Sacred Days` *(28 chars)*
 * **Primary Category**: Lifestyle (or Books / Reference)
 * **Keywords (≤ 100 characters, comma-separated, no spaces)**:  
   `panchang,hindu calendar,ekadashi,japa,mala counter,kundali,tithi,muhurta,sikh,jain,panchatantra` *(96 chars)*
@@ -43,8 +43,8 @@
 *Canonical capture manifest: `store-assets/google-play/screenshots-manifest.json` (1080x1920 PNG, 9:16 aspect ratio)*
 1. **Frame 1 (01-home.png — Home & Sacred Time)**: Localized Panchang tailored to user's city (Sunrise, Tithi, Rahu Kaal, Brahma Muhurta).  
    *Caption*: *"Sacred Time, Noticed. Panchang Tailored to Your Exact City."*
-2. **Frame 2 (02-japa.png — Distraction-Free Sadhana)**: Minimalist haptic Japa Mala counter in warm clay dark mode.  
-   *Caption*: *"Daily Japa Sadhana. Pure, Minimal, Distraction-Free."*
+2. **Frame 2 (02-japa.png — Japa Mala)**: Minimalist haptic Japa Mala counter in warm clay dark mode.  
+   *Caption*: *"Daily Japa Sadhana. Choose a mantra and count each round."*
 3. **Frame 3 (03-bhakti.png — Bhakti & Katha Library)**: Sourced sacred texts, stotrams, and katha readers.  
    *Caption*: *"Sacred Bhakti & Kathas. Authentic Texts from Verified Sources."*
 4. **Frame 4 (04-dharm-veer.png — Dharm Veer 365)**: Trilingual hero card of Baba Deep Singh ji / Rani Durgavati with primary citation.  

@@ -25,9 +25,9 @@ export const runtime = "nodejs";
 
 const BASE_URL = "https://www.shoonaya.com";
 
-const ABOUT_MD = `# About Shoonaya: Find your infinite.
+const ABOUT_MD = `# About Shoonaya
 
-> A daily spiritual sanctuary for sacred time, practice, and connection across Hindu, Sikh, Buddhist, and Jain traditions.
+> Know when tomorrow is sacred. Festival and vrat reminders, Panchang for your city, japa and daily practice for Hindu, Sikh, Buddhist and Jain traditions.
 
 Canonical URL: https://www.shoonaya.com/about
 
@@ -59,7 +59,7 @@ const PRICING_MD = `# Shoonaya Pricing & Access Policy
 
 Canonical URL: https://www.shoonaya.com/pricing
 
-## Seeker Sanctuary Plan: ₹0 / Free Forever
+## Seeker Plan: ₹0 / Free Forever
 We believe foundational dharmic time, sacred scripture, and daily sadhana belong to every seeker without subscription barriers or commercial pressures.
 
 ### What is Included
@@ -86,7 +86,7 @@ Canonical URL: https://www.shoonaya.com/contact
 - **Privacy & Data Rights**: privacy@shoonaya.com (Data deletion requests, DPDP/GDPR rights, and grievances)
 - **Suggestions & Feedback**: suggestions@shoonaya.com (Feature ideas, calendar improvements, and feedback)
 - **Partnerships**: partners@shoonaya.com (Temple organizers, satsang leaders, schools, and educators)
-- **Community Hello**: namaste@shoonaya.com (General seeker welcome and sanctuary dialogue)
+- **Community Hello**: namaste@shoonaya.com (General questions and hello)
 - **General & Press**: info@shoonaya.com (Official The RDS Ventures correspondence)
 - **Official Website**: https://www.shoonaya.com
 - **LinkedIn**: https://www.linkedin.com/company/shoonaya
@@ -97,7 +97,7 @@ Canonical URL: https://www.shoonaya.com/contact
 
 const FEATURES_MD = `# Shoonaya Living Features & Architecture
 
-> An integrated spiritual companion honoring sacred time, practice, learning, and lineage.
+> Know when tomorrow is sacred. Festival and vrat reminders, Panchang for your city, japa and daily practice for Hindu, Sikh, Buddhist and Jain traditions.
 
 Canonical URL: https://www.shoonaya.com/features
 
@@ -158,7 +158,7 @@ export async function GET(req: NextRequest) {
       const llms = readFileSync(resolve(process.cwd(), "public/llms.txt"), "utf8");
       return new NextResponse(llms, { headers });
     } catch {
-      return new NextResponse("# Shoonaya\n\n> Multi-tradition spiritual sanctuary.", { headers });
+      return new NextResponse("# Shoonaya\n\n> Know when tomorrow is sacred. Festival and vrat reminders, Panchang for your city, japa and daily practice for Hindu, Sikh, Buddhist and Jain traditions.", { headers });
     }
   }
 
@@ -663,7 +663,7 @@ export async function GET(req: NextRequest) {
     const llms = readFileSync(resolve(process.cwd(), "public/llms.txt"), "utf8");
     return new NextResponse(llms, { headers });
   } catch {
-    return new NextResponse("# Shoonaya\n\n> Multi-tradition spiritual sanctuary.", { headers });
+    return new NextResponse("# Shoonaya\n\n> Know when tomorrow is sacred. Festival and vrat reminders, Panchang for your city, japa and daily practice for Hindu, Sikh, Buddhist and Jain traditions.", { headers });
   }
 }
 

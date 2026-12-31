@@ -11,7 +11,7 @@ type AppStoreBadgesProps = {
 export const PRODUCT_HUNT_EMBED = {
   href: "https://www.producthunt.com/products/shoonaya?embed=true&utm_source=badge-featured&utm_medium=badge&utm_campaign=badge-shoonaya",
   imgSrc: "https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1323867&theme=neutral&t=1795157969891",
-  alt: "Shoonaya - Meditation and spiritual learning for everyday life | Product Hunt",
+  alt: "Shoonaya on Product Hunt",
 };
 
 export function AppStoreBadges({

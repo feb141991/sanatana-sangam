@@ -202,7 +202,7 @@ export default function PanchatantraEmbedClient({ stories }: Props) {
             <li><strong>Daily Moral Lesson:</strong> Automatically delivers a fresh, timeless fable every 24 hours.</li>
             <li><strong>Claymation Artwork:</strong> High-definition visual storytelling that captures children&apos;s imagination.</li>
             <li><strong>Bilingual Support:</strong> Seamlessly switch between English and Devanagari Hindi.</li>
-            <li><strong>Safe & Ad-Free:</strong> Zero commercial advertisements, third-party trackers, or sponsored content.</li>
+            <li><strong>Free:</strong> No cost and no sign-up for schools and families.</li>
           </ul>
         </div>
       </div>

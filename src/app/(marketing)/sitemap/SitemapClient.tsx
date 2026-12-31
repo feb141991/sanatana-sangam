@@ -133,7 +133,7 @@ const SITEMAP_DIRECTORY: SitemapCategory[] = [
     summary: "Our commitment to privacy, scholar council oversight, and transparency.",
     icon: ShieldCheck,
     links: [
-      { label: "About Shoonaya", href: "/about", description: "Find your infinite. A daily spiritual sanctuary for sacred time, practice, and connection." },
+      { label: "About Shoonaya", href: "/about", description: "Know when tomorrow is sacred. What Shoonaya is and why it exists." },
       { label: "Editorial & Scholarly Guidelines", href: "/guidelines", description: "Rigorous standards for scriptural translation and tradition accuracy." },
       { label: "Privacy Policy", href: "/privacy", description: "Zero ad tracking, zero user data sale, strict privacy standards." },
       { label: "Terms of Service", href: "/terms", description: "Terms governing use of the Shoonaya website and mobile app." },

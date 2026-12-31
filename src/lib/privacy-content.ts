@@ -83,7 +83,7 @@ export const PRIVACY_DATA: { global: PrivacySection[]; appendices: PrivacyAppend
     },
     {
       title: 'Security Measures',
-      summary: 'Protecting your digital sanctuary.',
+      summary: 'How we protect your data.',
       content: [
         'We use industry-standard encryption and security protocols to protect your personal information.',
         'All data is stored in secure, audited cloud environments.',

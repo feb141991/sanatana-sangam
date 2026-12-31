@@ -1180,7 +1180,7 @@ export default function MarketingCampaignDetailPage({ params }: { params: Promis
                   <div className="aspect-square w-full rounded-xl bg-gradient-to-br from-amber-50 to-orange-100 flex flex-col items-center justify-center p-6 text-center border border-amber-200/50">
                     <p className="text-2xl font-serif text-amber-900 mb-2">ॐ</p>
                     <p className="text-sm font-serif font-bold text-slate-800 leading-snug">{campaign.title}</p>
-                    <p className="text-[9px] uppercase tracking-widest text-amber-950 font-bold mt-2">Shoonaya Sanctuary</p>
+                    <p className="text-[9px] uppercase tracking-widest text-amber-950 font-bold mt-2">Shoonaya</p>
                   </div>
                   <div className="text-xs text-slate-800 leading-relaxed whitespace-pre-wrap max-h-48 overflow-y-auto">
                     {instagramBody || "Instagram caption preview will render here..."}
@@ -1297,7 +1297,7 @@ export default function MarketingCampaignDetailPage({ params }: { params: Promis
                     {twitterBody || "Tweet preview content will appear here..."}
                   </div>
                   <div className="border-t pt-2 text-[10px] text-slate-400 flex items-center justify-between">
-                    <span>{new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })} • Shoonaya Sanctuary</span>
+                    <span>{new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })} • Shoonaya</span>
                     <span className="text-sky-600 font-semibold">shoonaya.com</span>
                   </div>
                 </div>
@@ -1384,7 +1384,7 @@ export default function MarketingCampaignDetailPage({ params }: { params: Promis
                     </div>
                     <div>
                       <p className="text-xs font-bold text-slate-900">Shoonaya</p>
-                      <p className="text-[10px] text-slate-500">Spiritual Tech &amp; Sanctuary • 1,200+ followers</p>
+                      <p className="text-[10px] text-slate-500">Spiritual Tech • 1,200+ followers</p>
                     </div>
                   </div>
                   <div className="text-xs text-slate-800 leading-relaxed whitespace-pre-wrap max-h-56 overflow-y-auto">

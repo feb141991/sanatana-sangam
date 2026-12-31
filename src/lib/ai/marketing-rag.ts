@@ -191,7 +191,7 @@ Output strictly valid JSON with this exact schema:
     { "slideNumber": 2, "header": "The Crucible", "body": "1-2 sentences on their defining trial", "visualDirection": "Visual cue" },
     { "slideNumber": 3, "header": "The Wisdom", "body": "Their core teaching and quote", "visualDirection": "Visual cue" },
     { "slideNumber": 4, "header": "The Modern Mirror", "body": "How this applies to modern daily life", "visualDirection": "Visual cue" },
-    { "slideNumber": 5, "header": "Shoonaya Sacred Companion", "body": "Explore all 365 Dharmic heroes ad-free in the Shoonaya app.", "visualDirection": "App screen visual" }
+    { "slideNumber": 5, "header": "Know when tomorrow is sacred", "body": "Explore all 365 Dharmic heroes in the Shoonaya app.", "visualDirection": "App screen visual" }
   ],
   "caption": "Full social caption with storytelling, line breaks, quote, and clear download CTA for https://shoonaya.com/get",
   "hashtags": ["#DharmVeer", "#Shoonaya", "#SanatanDharma", "#History"]
@@ -254,7 +254,7 @@ Output strictly valid JSON with this exact schema:
         {
           slideNumber: 5,
           header: 'Explore on Shoonaya',
-          body: 'Immerse yourself in authentic Dharmic histories with zero ads. Download the Shoonaya app.',
+          body: 'Immerse yourself in authentic Dharmic histories. Download the Shoonaya app.',
           visualDirection: 'Shoonaya app interface showing the Dharm Veer archive',
         },
       ],
@@ -453,7 +453,7 @@ Task: Write the weekly newsletter. Output strictly valid JSON with this schema:
       '',
       ...sections.map((s: { title: string; body: string; source?: string }) => `### ${s.title}\n${s.body}\n${s.source ? `[Source: ${s.source}]` : ''}\n`),
       '--------------------------------------------------',
-      'Experience ad-free daily sadhana and accurate astronomical reminders on the Shoonaya App:',
+      'Know when tomorrow is sacred. Festival reminders, Panchang and japa on Shoonaya:',
       'https://shoonaya.com/get?utm_source=newsletter&utm_medium=email&utm_campaign=dispatch',
     ].join('\n');
 

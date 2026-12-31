@@ -277,7 +277,7 @@ export default function EmbedGeneratorClient() {
           <ul className="list-disc pl-4 space-y-1 text-stone-700 dark:text-stone-300">
             <li><strong>Zero Maintenance:</strong> Recalculates every midnight according to high-precision astronomical ephemeris.</li>
             <li><strong>True Local Precision:</strong> Displays exact Udaya Tithi and Rahu Kaal for your city—never a generic Indian timezone copy.</li>
-            <li><strong>Completely Free & Ad-Free:</strong> No commercial ads, trackers, or popup banners for your temple congregation.</li>
+            <li><strong>Completely free:</strong> No cost and no sign-up for your temple or community website.</li>
           </ul>
         </div>
       </div>

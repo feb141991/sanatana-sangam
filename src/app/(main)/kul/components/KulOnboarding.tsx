@@ -36,7 +36,7 @@ const STEPS: Array<{
   {
     title: 'Stay Connected',
     subtitle: 'Kul Sabha',
-    description: 'A dedicated, distraction-free space for family conversations. No ads, no noise—just pure connection.',
+    description: 'A private space for family conversations.',
     icon: 'mandali',
     color: '#164d54',
   }

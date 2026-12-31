@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
+import { BRAND_DESCRIPTION, BRAND_PROMISE } from "@/lib/brand";
 import { OFFICIAL_SOCIAL_LINKS, OFFICIAL_WIKIDATA_URL } from "@/config/official-links";
 
 const landingHtml = readFileSync("public/landing.html", "utf8");
@@ -34,13 +35,13 @@ describe("AEO & SEO JSON-LD Configuration", () => {
   });
 
   it("keeps Shoonaya distinct in the raw HTML homepage identity", () => {
-    expect(landingHtml).toContain('<title>Shoonaya: Find your infinite.</title>');
+    expect(landingHtml).toContain('<title>Shoonaya: Find Your Infinite</title>');
     expect(landingHtml).toMatch(
       /<h1 id="splash-title">Shoonaya\.<em>Find your infinite\.<\/em><\/h1>/,
     );
     expect(softwareApplication?.name).toBe("Shoonaya");
     expect(softwareApplication?.description).toContain(
-      "A daily spiritual sanctuary for sacred time, practice, and connection.",
+      BRAND_PROMISE,
     );
     expect(softwareApplication?.alternateName).toBeUndefined();
     expect(softwareApplication?.sameAs).toEqual([
@@ -51,14 +52,14 @@ describe("AEO & SEO JSON-LD Configuration", () => {
 
   it("keeps homepage, Organization, and WebSite identity copy aligned", () => {
     const brandDescription =
-      "Shoonaya: Find your infinite. A daily spiritual sanctuary for sacred time, practice, and connection.";
+      BRAND_DESCRIPTION;
 
     expect(organization?.name).toBe("Shoonaya");
     expect(website?.name).toBe("Shoonaya");
     expect(organization?.description).toBe(brandDescription);
     expect(website?.description).toBe(brandDescription);
     expect(softwareApplication?.description).toBe(brandDescription);
-    expect(String(organization?.disambiguatingDescription)).toContain("spiritual companion");
+    expect(String(organization?.disambiguatingDescription)).toContain("app for sacred days");
     expect(String(softwareApplication?.disambiguatingDescription)).toContain("The RDS Ventures");
     expect(landingHtml).toContain('<meta name="application-name" content="Shoonaya" />');
     expect(landingHtml).toContain('<meta property="og:site_name" content="Shoonaya" />');

@@ -6,7 +6,7 @@ const steps = [
   {
     title: "The Vision",
     icon: <Sunrise className="w-8 h-8 text-[#C5A059]" />,
-    description: "Shoonaya is a daily spiritual sanctuary for sacred time, practice, and connection. Notice the day’s sacred rhythm, understand what matters, and make room for a practice that fits your life.",
+    description: "Know when tomorrow is sacred. Shoonaya reminds you before a festival or vrat, and gives you a practice that fits your day.",
     accent: "from-[#C5A059]/20 to-[#D4784A]/20"
   },
   {
@@ -64,7 +64,7 @@ export default function DigitalDeeksha({ onComplete }: { onComplete: () => void 
                 }}
                 className="w-full py-4 rounded-full bg-[#C5A059] text-white font-bold uppercase tracking-[0.2em] shadow-lg shadow-[#C5A059]/20 flex items-center justify-center gap-2 group transition-all hover:bg-[#B48E4A]"
               >
-                {currentStep === steps.length - 1 ? "Enter Sanctuary" : "Continue"}
+                {currentStep === steps.length - 1 ? "Enter Shoonaya" : "Continue"}
                 <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
               </button>
               

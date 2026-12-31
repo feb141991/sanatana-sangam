@@ -92,7 +92,7 @@ export const marketingFeatures: readonly MarketingFeature[] = [
     summary:
       "Keep a focused mantra practice with a tactile 108-bead virtual mala counter and serene ambient audio.",
     description:
-      "A calm, distraction-free space for mantra repetition, mala sessions, and daily reflection. Features 27, 54, and 108-bead cycles, gentle milestone chimes, ambient temple soundscapes, and tradition-curated mantras with Devanagari lyrics, phonetic transliteration, and spiritual meanings.",
+      "A calm space for mantra repetition, mala sessions, and daily reflection. Features 27, 54, and 108-bead cycles, gentle milestone chimes, ambient temple soundscapes, and tradition-curated mantras with Devanagari lyrics, phonetic transliteration, and spiritual meanings.",
     highlights: [
       "27, 54, and 108-bead cycles with natural bead slip and vibration feedback",
       "Tradition-curated mantras with original lyrics, transliteration, and meanings",

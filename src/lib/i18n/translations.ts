@@ -173,7 +173,7 @@ const en: TranslationMap = {
   // Bhakti
   bhakti: 'Bhakti', pathOfDevotion: 'The path of devotion', sacredSounds: 'Sacred Sounds',
   // Onboarding
-  welcomeTitle: 'Shoonaya', welcomeSub: 'A daily spiritual sanctuary',
+  welcomeTitle: 'Shoonaya', welcomeSub: 'Know when tomorrow is sacred.',
   yourTradition: 'Your Tradition', yourLanguage: 'Your Language',
   yourLocation: 'Your Location', whatBringsYou: 'What brings you here?',
   enterApp: 'Enter Shoonaya',

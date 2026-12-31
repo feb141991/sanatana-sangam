@@ -368,7 +368,7 @@ export async function renderSocialPostCard(input: SocialPostCardInput): Promise<
                 marginTop: 6
               }
             },
-            "Sanctuary of Sacred Living"
+            "Know when tomorrow is sacred"
           )
         ]
       )

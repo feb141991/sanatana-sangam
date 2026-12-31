@@ -7,7 +7,8 @@ Before making changes, read:
 1. `SHOONAYA_WORKFLOW.md`
 2. `SHOONAYA_RULES.md`
 3. Relevant `.claude/agents/*.md` role files
-4. The files being changed
+4. `docs/marketing/BRAND_MESSAGING.md` before writing any public text
+5. The files being changed
 
 ## Working Rule
 

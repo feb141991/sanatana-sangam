@@ -61,7 +61,7 @@ describe("Agent-Readiness 8-Pillars Validation", () => {
   it("Pillar 4: llms.txt strictly adheres to llmstxt.org and links machine endpoints", () => {
     const llms = readFileSync(resolve(process.cwd(), "public/llms.txt"), "utf8");
     expect(llms.startsWith("# Shoonaya")).toBe(true);
-    expect(llms).toContain("> Multi-tradition spiritual companion");
+    expect(llms).toContain("> Know when tomorrow is sacred.");
     expect(llms).toContain("/.well-known/mcp/server-card.json");
     expect(llms).toContain("/api/mcp");
     expect(llms).toContain("/assets/js/webmcp.js");

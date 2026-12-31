@@ -103,7 +103,7 @@ describe('individual pages', () => {
 
   it('/what-is-shoonaya keeps title <=60 chars and clarifies spiritual Panchang app in description', () => {
     expect(String(whatIsShoonayaMetadata.title).length).toBeLessThanOrEqual(60);
-    expect(String(whatIsShoonayaMetadata.title)).toContain('Spiritual & Panchang App');
+    expect(String(whatIsShoonayaMetadata.title)).toContain('Sacred Days & Panchang App');
     expect(String(whatIsShoonayaMetadata.description).length).toBeLessThanOrEqual(160);
   });
 

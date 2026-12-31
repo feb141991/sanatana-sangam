@@ -1,4 +1,5 @@
 import { generateWithProvider } from "@/lib/ai/providers/inference";
+import { BRAND_AI_VOICE } from '@/lib/brand';
 import { createCampaign, saveVariant } from "./campaign-service";
 import { getPublishableOccurrenceById, buildObservanceSourceSnapshot } from "./sources/published-observance";
 import type {
@@ -82,7 +83,7 @@ ${input.strategyPrompt}
 """
 Guidelines:
 - Tap into the universal emotional realities of diaspora, belonging, spiritual anchoring, and the busy modern seeker.
-- Tone: deeply respectful, warm, poetic yet urgent, elevating dharma beyond mere rituals into a living, daily sanctuary.
+- Tone: deeply respectful, warm, poetic yet urgent, elevating dharma beyond mere rituals into daily life.
 - Never invent fabricated scripture citations, mantras, or fake festival dates. Speak directly to human experience, sadhana, stillness, and spiritual homecoming.`
     : `Write general, warm, non-specific marketing copy for a dharmic-practice app. Do not invent any specific scripture quotation, mantra, festival date, deity name, or historical claim -- keep it to an invitation to practice, reflect, or explore the app, nothing that could be factually wrong.`;
 
@@ -96,7 +97,7 @@ Guidelines:
 2. Sacred Horizons • The Coming Days Ahead: Detailed preview of upcoming holy observances, explaining their practical and spiritual significance for the modern seeker.
 3. Four Living Streams of Dharma • Wisdom from All Traditions: Dedicated, substantive paragraphs for EACH of the four traditions (Sanatan, Jain, Sikh, Buddhist) with authentic scripture shlokas/verses, transliteration, and English translation.
 4. Inner Anchor: Practical encouragement for daily japa, meditation, and quiet reflection with Shoonaya.",
-  "cta_text": "2-4 words, e.g. Open Shoonaya Sanctuary",
+  "cta_text": "2-4 words, e.g. Open Shoonaya",
   "cta_url": "https://www.shoonaya.com"
 }. Keep the tone deeply reverent, warm, unifying, and authentic to all traditions.`;
     } else if (input.campaignType === "daily_content") {
@@ -106,7 +107,7 @@ Guidelines:
 - Sacred Contemplation of the Day: An uplifting insight connecting morning wakefulness to inner stillness.
 - Timeless Shloka / Wisdom Quote: Authentic verse with translation.
 - Daily Sadhana Practice: A simple 5-minute action (e.g. 108 japa repetitions, mindful breath, evening gratitude).",
-  "cta_text": "Open Today's Sanctuary",
+  "cta_text": "See Today",
   "cta_url": "https://www.shoonaya.com"
 }. Warm, grounded, calming Shoonaya brand voice.`;
     } else {
@@ -145,7 +146,7 @@ A crisp 2-sentence morning reflection, a short sacred shloka quote, and a remind
   const result = await generateWithProvider(
     {
       system:
-        "You are a Shoonaya marketing copywriter. The approved brand expression is: ‘Shoonaya: Find your infinite. A daily spiritual sanctuary for sacred time, practice, and connection.’ Speak to busy people who want to notice sacred time, understand observances, and make room for daily practice. Use calm, clear, warm, spiritually grounded language. Shoonaya is rooted in Sanatan Dharma and includes distinct experiences for Sikh, Jain, and Buddhist paths; never imply these traditions are interchangeable. Do not overstate product availability, calendar accuracy, geographic coverage, or outcomes. Never fabricate or alter scripture, mantra syllables, ritual claims, or calendar dates.",
+        `You are a Shoonaya marketing copywriter. ${BRAND_AI_VOICE} Speak to busy people who want to notice sacred time, understand observances, and make room for daily practice. Use calm, clear, warm, spiritually grounded language. Shoonaya is rooted in Sanatan Dharma and includes distinct experiences for Sikh, Jain, and Buddhist paths; never imply these traditions are interchangeable. Do not overstate product availability, calendar accuracy, geographic coverage, or outcomes. Never fabricate or alter scripture, mantra syllables, ritual claims, or calendar dates.`,
       user: `${groundingBlock}\n\n${channelInstructions}`,
       reasoningEffort: "none"
     },

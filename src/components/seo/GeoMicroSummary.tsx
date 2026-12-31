@@ -87,7 +87,7 @@ export function GeoMicroSummary({
 
       {/* ── Footer Attribution ────────────────────────────────────── */}
       <div className="pt-2 border-t flex items-center justify-between text-[11px] opacity-50" style={{ borderColor }}>
-        <span>Canonical Summary · Shoonaya Spiritual Sanctuary</span>
+        <span>Canonical Summary · Shoonaya</span>
         <span>Verified Canonical Sources</span>
       </div>
     </section>

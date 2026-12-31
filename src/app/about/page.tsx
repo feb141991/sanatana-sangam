@@ -18,16 +18,16 @@ import { MarketingShell } from "@/components/marketing/MarketingShell";
 import { BreadcrumbJsonLd } from "@/components/seo/JsonLd";
 
 export const metadata: Metadata = {
-  title: "About Shoonaya | Find your infinite.",
+  title: "About Shoonaya | Find Your Infinite",
   description:
-    "Shoonaya: Find your infinite. A daily spiritual sanctuary for sacred time, practice, and connection. Local Panchang, daily Japa, scripture, family spaces, and community.",
+    "Know when tomorrow is sacred. Festival and vrat reminders, Panchang for your city, japa and daily practice for Hindu, Sikh, Buddhist and Jain traditions.",
   alternates: {
     canonical: "https://www.shoonaya.com/about",
   },
   openGraph: {
-    title: "About Shoonaya | Find your infinite.",
+    title: "About Shoonaya | Find Your Infinite",
     description:
-      "A daily spiritual sanctuary for sacred time, practice, and connection. Notice sacred time, understand what it means to you, and make room for what matters.",
+      "Know when tomorrow is sacred. Festival and vrat reminders, Panchang for your city, japa and daily practice for Hindu, Sikh, Buddhist and Jain traditions.",
     url: "https://www.shoonaya.com/about",
   },
 };
@@ -109,14 +109,14 @@ export default function AboutPage() {
               About Shoonaya
             </p>
             <h1 className="mt-5 max-w-4xl font-display text-5xl font-medium leading-[0.98] tracking-[-0.035em] text-[var(--text-cream)] sm:text-6xl lg:text-8xl">
-              Find your infinite.
+              Know when tomorrow is sacred.
             </h1>
             <p className="mt-7 max-w-3xl text-lg leading-8 text-[var(--text-muted-warm)] sm:text-2xl sm:leading-relaxed">
-              A daily spiritual sanctuary for sacred time, practice, and connection.
+              Festival and vrat reminders, Panchang for your city, and a daily practice of your own. Find your infinite.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <a
-                href="#sanctuary-story"
+                href="#our-story"
                 className="inline-flex min-h-12 items-center gap-2 rounded-full bg-[var(--brand-primary)] px-7 text-xs font-semibold uppercase tracking-wider text-[var(--surface-base)] shadow-sm hover:opacity-90 transition active:scale-95"
               >
                 Our Purpose
@@ -133,7 +133,7 @@ export default function AboutPage() {
         </section>
 
         {/* ── 2. The Sanctuary Story (Unboxed Full-Width Narrative) ──────────── */}
-        <section id="sanctuary-story" className="w-full px-6 py-20 sm:px-10 lg:px-14 xl:px-20 lg:py-28">
+        <section id="our-story" className="w-full px-6 py-20 sm:px-10 lg:px-14 xl:px-20 lg:py-28">
           <div className="mx-auto max-w-[1440px]">
             <div className="max-w-4xl">
               <p className="text-xs font-semibold uppercase tracking-[0.26em] text-[var(--brand-primary-strong)]">

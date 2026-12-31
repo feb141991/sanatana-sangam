@@ -1,8 +1,8 @@
 {
   "id": "/?source=pwa",
-  "name": "Shoonaya: Find your infinite.",
+  "name": "Shoonaya: Find Your Infinite",
   "short_name": "Shoonaya",
-  "description": "A daily spiritual sanctuary for sacred time, practice, and connection. Explore Panchang, observances, Japa, scripture, reflection, family, and community.",
+  "description": "Know when tomorrow is sacred. Festival and vrat reminders, Panchang for your city, japa and daily practice for Hindu, Sikh, Buddhist and Jain traditions.",
   "start_url": "/?source=pwa",
   "scope": "/",
   "display": "standalone",
