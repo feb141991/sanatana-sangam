@@ -1,11 +1,11 @@
 import { APP, SUPPORT_EMAIL } from '@/lib/config';
+import { EMAIL_FOOTER_LINK_STYLE, emailFooterHtml, type EmailFooterKind } from '@/lib/email-footer';
 
 const SHOONAYA_GOLD = '#C5A059';
 const SHOONAYA_IVORY = '#FAF6EF';
 const SHOONAYA_TEXT = '#1A140E';
-/** Button fill and small print. Both pass 4.5:1; white on the lighter gold was 2.46:1 and grey #999 was 2.73:1. */
+/** Button fill. Passes 4.5:1; white on the lighter gold was 2.46:1. */
 const SHOONAYA_DEEP_GOLD = '#8A5A14';
-const SHOONAYA_DIM = '#6B5D4D';
 
 /** Sends from a domain verified with the provider. SHOONAYA_EMAIL_FROM overrides it. */
 const DEFAULT_SENDER = 'Shoonaya <noreply@mail.shoonaya.com>';
@@ -23,6 +23,8 @@ export interface EmailOptions {
   unsubType?: 'newsletter' | 'festivals';
   /** The line an inbox shows beside the subject. Taken from the body when not given. */
   preheader?: string;
+  /** Optional mail always gets the full footer. Everything else is quiet unless it asks. */
+  footer?: EmailFooterKind;
 }
 
 export type EmailSendResult =
@@ -59,7 +61,7 @@ function postalAddressHtml(): string {
   const raw = process.env.SHOONAYA_POSTAL_ADDRESS?.trim();
   if (!raw) return '';
   const lines = raw.slice(0, 400).split(/\r?\n/).map((line) => line.trim()).filter(Boolean).slice(0, 4);
-  return lines.length > 0 ? `<p>${lines.map(escapeEmailHtml).join('<br>')}</p>` : '';
+  return lines.length > 0 ? `<br><br>${lines.map(escapeEmailHtml).join('<br>')}` : '';
 }
 
 function reasonLine(unsubType: EmailOptions['unsubType']): string {
@@ -163,7 +165,7 @@ export function emailPreheader(body: string): string {
   return picked.length > 130 ? `${picked.slice(0, 127).trimEnd()}…` : picked;
 }
 
-export function buildPremiumHtml({ shloka, meaning, title, body, ctaText, ctaUrl, unsubUrl, unsubType, preheader }: Omit<EmailOptions, 'to' | 'subject'>) {
+export function buildPremiumHtml({ shloka, meaning, title, body, ctaText, ctaUrl, unsubUrl, unsubType, preheader, footer }: Omit<EmailOptions, 'to' | 'subject'>) {
   const safeCtaUrl = safeHttpUrl(ctaUrl) ?? new URL('https://www.shoonaya.com');
   const safeUnsubUrl = unsubUrl ? safeHttpUrl(unsubUrl) : null;
   const categoryUnsubUrl = safeUnsubUrl ? new URL(safeUnsubUrl) : null;
@@ -173,6 +175,9 @@ export function buildPremiumHtml({ shloka, meaning, title, body, ctaText, ctaUrl
     : unsubType === 'festivals'
       ? 'Unsubscribe from festival emails'
       : 'Unsubscribe from optional emails';
+  const optionalMail = categoryUnsubUrl
+    ? `${escapeEmailHtml(reasonLine(unsubType))}<br><a href="${escapeEmailHtml(categoryUnsubUrl.toString())}" style="${EMAIL_FOOTER_LINK_STYLE}">${unsubscribeLabel}</a>${postalAddressHtml()}`
+    : '';
   const inboxLine = preheader ?? emailPreheader(body);
 
   return `
@@ -198,9 +203,6 @@ export function buildPremiumHtml({ shloka, meaning, title, body, ctaText, ctaUrl
         .shloka { font-family: Georgia, serif; font-style: italic; font-size: 18px; margin-bottom: 20px; }
         .meaning { font-size: 14px; color: #854F0B; margin-bottom: 24px; }
         .content a.button { display: inline-block; margin-top: 8px; background: ${SHOONAYA_DEEP_GOLD}; color: #ffffff !important; padding: 14px 26px; border-radius: 12px; text-decoration: none; font-weight: bold; font-size: 15px; }
-        .footer { padding: 18px 28px; background: #fafafa; border-top: 1px solid #eee; color: ${SHOONAYA_DIM}; font-size: 13px; line-height: 1.5; }
-        .footer p { margin: 0 0 8px; }
-        .footer a { color: ${SHOONAYA_DIM}; }
       </style>
     </head>
     <body>
@@ -217,11 +219,7 @@ export function buildPremiumHtml({ shloka, meaning, title, body, ctaText, ctaUrl
           ${renderEmailBody(body)}
           <p><a href="${escapeEmailHtml(safeCtaUrl.toString())}" class="button">${escapeEmailHtml(ctaText)}</a></p>
         </div>
-        <div class="footer">
-          ${categoryUnsubUrl ? `<p>${escapeEmailHtml(reasonLine(unsubType))}</p><p><a href="${escapeEmailHtml(categoryUnsubUrl.toString())}">${unsubscribeLabel}</a></p>${postalAddressHtml()}` : ''}
-          <p>Need help? Write to <a href="mailto:${SUPPORT_EMAIL}">${SUPPORT_EMAIL}</a></p>
-          <p>© ${new Date().getFullYear()} Shoonaya</p>
-        </div>
+        ${emailFooterHtml(optionalMail ? 'full' : footer ?? 'quiet', optionalMail, new Date().getFullYear())}
       </div>
     </body>
     </html>

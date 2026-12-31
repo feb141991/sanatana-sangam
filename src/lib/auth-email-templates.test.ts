@@ -1,5 +1,7 @@
-import { readdirSync, readFileSync } from 'node:fs';
+import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+
+import { emailFooterHtml } from './email-footer';
 
 /**
  * The sign-in service sends these files as they are (they are pasted into the Supabase dashboard), so there is no
@@ -19,5 +21,15 @@ describe('the sign-in service e-mails', () => {
     expect(html).toContain('mailto:support@shoonaya.com');
     expect(html).not.toMatch(/contact support|background:#c5a059|color:#999/i);
     for (const link of html.match(/<a [^>]*\.ConfirmationURL[^>]*>/g) ?? []) expect(link).toContain('background:#8A5A14');
+  });
+
+  // After changing the footer: UPDATE_EMAIL_FOOTERS=1 npx vitest run src/lib/auth-email-templates.test.ts
+  it.each(templates)('%s ends with the same footer as the app e-mails', (name) => {
+    const path = `${FOLDER}/${name}`;
+    const html = readFileSync(path, 'utf8');
+    const wanted = html.replace(/<!-- footer -->[\s\S]*<!-- \/footer -->/, () => `<!-- footer -->\n${emailFooterHtml('quiet')}\n<!-- /footer -->`);
+    if (process.env.UPDATE_EMAIL_FOOTERS) writeFileSync(path, wanted);
+    expect(readFileSync(path, 'utf8')).toBe(wanted);
+    expect(wanted).toContain('Know when tomorrow is sacred.');
   });
 });

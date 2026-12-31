@@ -980,6 +980,11 @@ Rules:
 - Cancelling an account deletion e-mails the person. `payload.noticeKind = 'cancelled'` is the only deletion e-mail the
   worker sends to an account that is not being deleted.
 - The files in `supabase/templates/` change nothing live until they are pasted into the Supabase dashboard.
+- Every e-mail ends with the one footer in `src/lib/email-footer.ts` (founder request, 2027-01-01): moon, promise, social
+  pages, help, policies. Only friendly and optional mail offers the app. Tables and inline styles only, and the words must
+  stand without the pictures in `public/email/`. After a change, rewrite the sign-in templates with
+  `UPDATE_EMAIL_FOOTERS=1 npx vitest run src/lib/auth-email-templates.test.ts` and paste them again, after the website
+  that holds the pictures is live. Add the App Store link when its page opens (404 on 2027-01-01).
 - Why: a review on 2026-12-28 found bodies collapsed into one paragraph with the Markdown marks showing, a festival
   e-mail with no tradition filter, white on `#C5A059` (2.46:1), no address to write to, nothing sent after a cancelled
   deletion, and most sign-in warnings being about a member's own first device.

@@ -208,7 +208,12 @@ function premiumContentForRow(row: EmailOutboxRow): PremiumContent | null {
       body: "Your account is ready. Three things to try this week:\n\n- Check your city, so dates and reminder times follow where you live.\n- Open Panchang to see today's tithi and timings.\n- Start a round of Japa.\n\nWhen you are ready, create a Kutumb: a private circle for your family.",
       ctaText: 'Open Shoonaya',
       ctaUrl: 'https://www.shoonaya.com',
+      footer: 'full',
     };
+  }
+  if (row.template_key === 'kul_invite') {
+    const stored = validPremiumContent(row.payload);
+    return stored && { ...stored, footer: 'full' };
   }
   if (row.template_key === 'account_deletion') {
     const stored = validPremiumContent(row.payload);
