@@ -474,7 +474,7 @@ export const FESTIVAL_STORIES: FestivalStory[] = [
       "Deepmala and distribution of Karah Parshad and communal Langar"
     ],
     "shloka": {
-      "text": "ਦੇਹ ਸਿਵਾ ਬਰੁ ਮੋਹਿ ਇਹੈ ਸੁਭ ਕਰਮਨ ਤੇ ਕਬਹੂੰ ਨ ਟਰੋਂ।\nਨ ਡਰੋਂ ਅਰਿ ਸੋ ਜਬ ਜਾਇ ਲਰੋਂ ਨਿਸਚੈ ਕਰਿ ਅਪੁਨੀ ਜੀਤ ਕਰੋਂ॥",
+      "text": "ਦੇਹ ਸਿਵਾ ਬਰੁ ਮੋਹਿ ਇਹੈ ਸੁਭ ਕਰਮਨ ਤੇ ਕਬਹੂੰ ਨ ਟਰੋ।\nਨ ਡਰੋ ਅਰਿ ਸੋ ਜਬ ਜਾਇ ਲਰੋ ਨਿਸਚੈ ਕਰਿ ਅਪੁਨੀ ਜੀਤ ਕਰੋ॥",
       "transliteration": "Deh sivā baru mohi ihai subha karaman te kabhūṃ na ṭaroṃ,\nNa ḍaroṃ ari so jaba jāi laroṃ nisacai kari apunī jīta karoṃ.",
       "translation": "Grant me this boon, O Lord: may I never hesitate from performing righteous deeds.\nMay I fear no adversary when entering the fray for truth, and with unwavering resolve, achieve victory.",
       "source": "Chandi Charitar Ukti Bilas, Sri Dasam Granth 231"
@@ -514,7 +514,7 @@ export const FESTIVAL_STORIES: FestivalStory[] = [
       "Offering prayers (Ardas) for human rights and the freedom of prisoners worldwide"
     ],
     "shloka": {
-      "text": "ਸਤਿਗੁਰ ਬੰਦੀਛੋੜੁ ਹੈ ਜੀਵਣ ਮੁਕਤਿ ਕਰੈ ਓਡੀਣਾ॥",
+      "text": "ਸਤਿਗੁਰੁ ਬੰਦੀਛੋੜੁ ਹੈ ਜੀਵਣ ਮੁਕਤਿ ਕਰੈ ਓਡੀਣਾ॥",
       "transliteration": "Satigur bandīchoṛu hai jīvaṇa mukati karai oḍīṇā.",
       "translation": "The True Guru is the Liberator from all bondage;\nHe brings liberation to the soul even while living in this world.",
       "source": "Bhai Gurdas Ji Vaaran (Vaar 26, Pauri 20)"
