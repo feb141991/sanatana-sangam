@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { buildAudioCatalogue, splitAudioText } from './audio-catalogue';
-import { generateTTSCacheKey } from './cache';
+import { buildFallbackTtsCacheKeys, generateTTSCacheKey } from './cache';
 import { resolveTtsRequestProfile } from './request-profile';
 
 describe('audio catalogue contracts', () => {
@@ -28,5 +28,21 @@ describe('audio catalogue contracts', () => {
     expect(resolveTtsRequestProfile('हिन्दी कथा', 'pandit', 'hi-IN', null)).toMatchObject({ provider: 'sarvam', voice: 'shubh', rate: 0.75 });
     expect(resolveTtsRequestProfile('ਵਾਹਿਗੁਰੂ', 'pandit', 'pa-IN', null)).toMatchObject({ provider: 'sarvam', voice: 'mani' });
     expect(resolveTtsRequestProfile('Story', 'standard', 'en', 0.9)).toMatchObject({ voice: 'ishita', rate: 0.9 });
+  });
+  it('resolves mobile Phal-labeled and 0.75-rate Katha requests back to canonical warmed cache keys', () => {
+    const mobileText = 'Krishna and Sudama\n\nBody line\n\nPhal:\nBlessings follow.';
+    const canonicalText = 'Krishna and Sudama\n\nBody line\n\nBlessings follow.';
+    const primaryProfile = resolveTtsRequestProfile(mobileText, 'pandit', 'en-IN', 0.75);
+    const primaryKey = generateTTSCacheKey(mobileText, primaryProfile.provider, primaryProfile.voice, primaryProfile.rate, 'pandit');
+    const warmedKey = generateTTSCacheKey(canonicalText, 'sarvam', 'ratan', 1, 'pandit');
+    const fallbacks = buildFallbackTtsCacheKeys({
+      text: mobileText,
+      quality: 'pandit',
+      language: 'en-IN',
+      requestedRate: 0.75,
+      primaryKey,
+    });
+    expect(fallbacks).toContain(warmedKey);
+    expect(fallbacks).not.toContain(primaryKey);
   });
 });

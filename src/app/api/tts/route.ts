@@ -2,7 +2,7 @@ import { checkAiDailyBudget } from '@/lib/ai/ip-budget';
 import { resolveTtsRequestProfile } from '@/lib/tts/request-profile';
 import { NextRequest, NextResponse } from 'next/server';
 
-import { generateTTSCacheKey, getCachedAudio, setCachedAudio, fetchFromStorage, uploadToStorage } from '@/lib/tts/cache';
+import { buildFallbackTtsCacheKeys, generateTTSCacheKey, getCachedAudio, setCachedAudio, fetchFromStorage, uploadToStorage } from '@/lib/tts/cache';
 import { synthesizeBhashini } from '@/lib/tts/bhashini';
 import { chunkText, mergeAudioChunks } from '@/lib/tts/chunk';
 import { preprocessTTS, stripSSMLForPlainTTS } from '@/lib/tts/preprocessing';
@@ -80,45 +80,57 @@ export async function POST(req: NextRequest) {
 
   const cacheKey = generateTTSCacheKey(text, providerLabel, voiceLabel, effectiveRate, quality);
 
-  let cachedAudio = getCachedAudio(cacheKey);
-  if (cachedAudio) {
+  const respondCached = (audioContent: string, status: 'cached_memory' | 'cached_storage') => {
     emitEvent({
       severity: 'P3',
       domain: 'tts',
       route: '/api/tts',
       latency_ms: Date.now() - startTime,
       context: {
-        status: 'memory_cache',
+        status: status === 'cached_memory' ? 'memory_cache' : 'storage_cache',
         quality,
         provider: providerLabel,
         text_length: text.length
       }
     });
     return NextResponse.json({
-      audioContent: cachedAudio,
-      meta: { provider: providerLabel, voiceUsed: voiceLabel, qualityUsed: quality, status: 'cached_memory' }
+      audioContent,
+      meta: { provider: providerLabel, voiceUsed: voiceLabel, qualityUsed: quality, status }
     });
+  };
+
+  let cachedAudio = getCachedAudio(cacheKey);
+  if (cachedAudio) return respondCached(cachedAudio, 'cached_memory');
+
+  const fallbackKeys = buildFallbackTtsCacheKeys({
+    text,
+    quality,
+    language: textLanguage,
+    requestedRate,
+    primaryKey: cacheKey,
+  });
+
+  for (const fallbackKey of fallbackKeys) {
+    const memoryHit = getCachedAudio(fallbackKey);
+    if (memoryHit) {
+      setCachedAudio(cacheKey, memoryHit);
+      return respondCached(memoryHit, 'cached_memory');
+    }
   }
 
   cachedAudio = await fetchFromStorage(cacheKey);
   if (cachedAudio) {
     setCachedAudio(cacheKey, cachedAudio);
-    emitEvent({
-      severity: 'P3',
-      domain: 'tts',
-      route: '/api/tts',
-      latency_ms: Date.now() - startTime,
-      context: {
-        status: 'storage_cache',
-        quality,
-        provider: providerLabel,
-        text_length: text.length
-      }
-    });
-    return NextResponse.json({
-      audioContent: cachedAudio,
-      meta: { provider: providerLabel, voiceUsed: voiceLabel, qualityUsed: quality, status: 'cached_storage' }
-    });
+    return respondCached(cachedAudio, 'cached_storage');
+  }
+
+  for (const fallbackKey of fallbackKeys) {
+    const storageHit = await fetchFromStorage(fallbackKey);
+    if (storageHit) {
+      setCachedAudio(fallbackKey, storageHit);
+      setCachedAudio(cacheKey, storageHit);
+      return respondCached(storageHit, 'cached_storage');
+    }
   }
 
   // Only new audio costs money, so cached playback is never counted against the day.
