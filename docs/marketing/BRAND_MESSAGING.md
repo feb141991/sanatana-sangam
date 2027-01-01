@@ -14,6 +14,23 @@ document, prompt or old page says something different, this file wins. Decided b
 
 The promise is about all sacred days, not only Ekadashi, and for all four traditions.
 
+## Positioning
+
+For people with full lives who don't want to miss what is sacred to them, Shoonaya is the app that tells them when a sacred day is coming and
+helps them keep a daily practice, in their own tradition and for their own city.
+
+## What we value
+
+Approved by the founder on 1 January 2027. When a line is hard to judge, judge it by these.
+
+1. **Truth before beauty.** We never invent a verse, a date or a source.
+2. **Each tradition in its own words.** Hindu, Sikh, Buddhist and Jain paths are never blended.
+3. **Calm, never fear.** No guilt, scare stories or promised miracles.
+4. **Useful every day.** We say what something does, not how special it is.
+5. **Your practice is private.** What you share is your choice.
+
+The values guide how we write. They are not claims to print: "private" does not allow "no tracking" (see "Do not claim").
+
 ## How to write the name
 
 - In a sentence: **Shoonaya**. Never "Shoonaya Sanctuary", "the Shoonaya App" or "Shoonaya- Find your Infinite".

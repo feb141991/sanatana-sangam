@@ -28,7 +28,7 @@ Approved public brand expression:
 
 **Shoonaya**
 
-`docs/marketing/BRAND_MESSAGING.md` is the one source for every line, name form and retired phrase. Read it before any copy work;
+`docs/marketing/BRAND_MESSAGING.md` is the one source for the positioning, the values, every line, name form and retired phrase. Read it before any copy work;
 it wins over anything else, this file included.
 
 - Promise, always first: **Know when tomorrow is sacred.**

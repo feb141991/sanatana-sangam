@@ -5,7 +5,7 @@
 
 ## What we decided
 
-The lines, the forms of the name, ready-to-paste copy and retired phrases are in `docs/marketing/BRAND_MESSAGING.md`.
+The positioning, the values, the lines, the forms of the name, ready-to-paste copy and retired phrases are in `docs/marketing/BRAND_MESSAGING.md`.
 
 > **Know when tomorrow is sacred.** (the promise, first)
 >
@@ -15,7 +15,7 @@ The October descriptor, "a daily spiritual sanctuary", is retired: it says how S
 
 ## Why
 
-People with full lives miss sacred days. The promise says so in one line that no other app uses, for all four traditions. Panchang, japa,
+People with full lives miss sacred days. The promise says so in one line, for all four traditions. Panchang, japa,
 the daily verse, Live Darshan and stories support it; Rashiphal, Kundali, Kul, Mandali and Tirtha come after.
 
 Shoonaya is rooted in Sanatan Dharma. Where the product includes Sikh, Jain, and Buddhist experiences, public copy must name those paths distinctly and avoid presenting them as one blended doctrine.
