@@ -12,6 +12,9 @@ document, prompt or old page says something different, this file wins. Decided b
 | **Promise** | Know when tomorrow is sacred. | Why someone needs it. Comes **first** |
 | **Signature** | Find your infinite. | How we sign off. Comes **last**, or beside the logo |
 
+They never compete: one headline, the promise; the signature stays small, gold and italic, as part of the logo. Never set both in the same size, or join
+them in one sentence.
+
 The promise is about all sacred days, not only Ekadashi, and for all four traditions.
 
 ## Positioning
@@ -73,7 +76,7 @@ The values guide how we write. They are not claims to print: "private" does not 
 | Apple subtitle (30) | Panchang, Japa & Sacred Days |
 | Google Play short description (80) | Know when tomorrow is sacred. Festival reminders, Panchang, japa & daily verse. |
 | First line of the full description | Know when tomorrow is sacred. |
-| Google Play banner, share picture | Emblem + SHOONAYA + "Know when tomorrow is sacred." large, then "Find your infinite." smaller, below it |
+| Google Play banner, share picture | Emblem + SHOONAYA, "Find your infinite." small and italic right under the name, then "Know when tomorrow is sacred." large |
 | Apple header and search picture | Emblem + SHOONAYA + "Know when tomorrow is sacred." |
 
 Social bios, captions and the "Tomorrow is ..." post series are in the app repository: `docs/growth/SOCIAL_COPY.md`.
